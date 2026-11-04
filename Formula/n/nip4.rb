@@ -1,8 +1,8 @@
 class Nip4 < Formula
   desc "Image processing spreadsheet"
   homepage "https://github.com/libvips/nip4"
-  url "https://github.com/libvips/nip4/releases/download/v9.1.5/nip4-9.1.5.tar.xz"
-  sha256 "ceea7a00f9e8182195c3b4a62416145dbc303f44f62a09bfce0690fd6fbf1ecc"
+  url "https://github.com/libvips/nip4/releases/download/v9.2.3/nip4-9.2.3.tar.xz"
+  sha256 "31fab6ef584e8c273a5983e42c4902014f4d9fa45fb3f704e9d6839bbdad008a"
   license "GPL-2.0-or-later"
   head "https://github.com/libvips/nip4.git", branch: "main"
 
