@@ -1,8 +1,8 @@
 class Vipsdisp < Formula
   desc "Viewer for large images"
   homepage "https://github.com/libvips/vipsdisp"
-  url "https://github.com/libvips/vipsdisp/releases/download/v4.1.4/vipsdisp-4.1.4.tar.xz"
-  sha256 "c9d29b371782b550512e36abbe9191c105837ea34af5514958e55284a86a09f3"
+  url "https://github.com/libvips/vipsdisp/releases/download/v4.2.1/vipsdisp-4.2.1.tar.xz"
+  sha256 "885a12971eeb9f963cfcb3141c43b8f5e08836d8dcba2d97b7c5cce3b1b5ad70"
   license "MIT"
 
   livecheck do
@@ -27,11 +27,10 @@ class Vipsdisp < Formula
   depends_on "pkgconf" => :build
 
   depends_on "cairo"
-  depends_on "gdk-pixbuf"
   depends_on "glib"
-  depends_on "graphene"
   depends_on "gtk4"
   depends_on "hicolor-icon-theme"
+  depends_on "pango"
   depends_on "vips"
 
   deny_network_access!
