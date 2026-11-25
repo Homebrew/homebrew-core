@@ -1,10 +1,9 @@
 class Librime < Formula
   desc "Rime Input Method Engine"
   homepage "https://rime.im"
-  url "https://github.com/rime/librime/archive/refs/tags/1.17.0.tar.gz"
-  sha256 "a60274da5d8b8a7187e6c7e9ba5023334ed7bdd182535e93c4e96de8cf188377"
+  url "https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz"
+  sha256 "5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c"
   license "BSD-3-Clause"
-  revision 2
 
   bottle do
     manifest_sha256 "dec30b99b6e868f2f9d541c573a34f091b9dc0ff49c7827b20a104656a663c42"
@@ -22,22 +21,22 @@ class Librime < Formula
   depends_on "pkgconf" => :build
 
   depends_on "capnp"
-  depends_on "gflags"
-  depends_on "glog"
+  depends_on "fmt"
   depends_on "leveldb"
   depends_on "lua"
   depends_on "marisa"
   depends_on "opencc"
+  depends_on "spdlog"
   depends_on "yaml-cpp"
 
   resource "lua" do
-    url "https://github.com/hchunhui/librime-lua/archive/ec52e48ea18f11af37717a01c337f853215cf70b.tar.gz"
-    sha256 "73247eb0b506934f8518459d303fe4a31f681a9c1623867b20889a985c4b6e8e"
+    url "https://github.com/hchunhui/librime-lua/archive/40a921789af817afbd8691a2f2a08b63812f1cc0.tar.gz"
+    sha256 "1b44cffcb1770d476089b0aa57a8d564f8bb7f67bfcffd14c17898276de5aee3"
   end
 
   resource "octagram" do
-    url "https://github.com/lotem/librime-octagram/archive/dfcc15115788c828d9dd7b4bff68067d3ce2ffb8.tar.gz"
-    sha256 "7da3df7a5dae82557f7a4842b94dfe81dd21ef7e036b132df0f462f2dae18393"
+    url "https://github.com/lotem/librime-octagram/archive/57d18b9f58e5284bd891d559f6bdd16cf60341e9.tar.gz"
+    sha256 "7b9c77bcf17566b64204791b72cdb1b4471e22efec5eef9b79ca764ab99a1576"
   end
 
   resource "predict" do
@@ -50,6 +49,8 @@ class Librime < Formula
     sha256 "69af91b1941781be6eeceb2dbdc6c0860e279c4cf8ab76509802abbc5c0eb7b3"
   end
 
+  deny_network_access!
+
   def install
     resources.each do |r|
       r.stage buildpath/"plugins"/r.name
@@ -61,6 +62,7 @@ class Librime < Formula
       -DCMAKE_INSTALL_RPATH=#{rpath};#{plugins_rpath}
       -DENABLE_EXTERNAL_PLUGINS=ON
       -DBUILD_TEST=OFF
+      -DCMAKE_PROJECT_INCLUDE=#{formula_opt_lib("spdlog")}/cmake/spdlog/spdlogConfig.cmake
     ]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
