@@ -13,7 +13,6 @@ class Newsraft < Formula
     sha256 cellar: :any, x86_64_linux:      "5352ed608aaac177ef060b26b45ab06bca89a3eda3a7395c7de357bd7550a06d"
   end
 
-  depends_on "scdoc" => :build
   depends_on "gumbo-parser"
 
   uses_from_macos "curl"
@@ -21,11 +20,7 @@ class Newsraft < Formula
   uses_from_macos "sqlite"
 
   def install
-    # On macOS `_XOPEN_SOURCE` masks cfmakeraw() / SIGWINCH; override FEATURECFLAGS.
-    featureflags = "-D_DEFAULT_SOURCE -D_BSD_SOURCE"
-    featureflags << " -D_DARWIN_C_SOURCE" if OS.mac?
-
-    system "make", "FEATURECFLAGS=#{featureflags}"
+    system "make"
     system "make", "install", "PREFIX=#{prefix}"
   end
 
@@ -37,5 +32,10 @@ class Newsraft < Formula
 
     system "#{bin}/newsraft -l test 2>&1 || :"
     assert_match "[INFO] Okay... Here we go", File.read("test")
+
+    (testpath/"feeds").write <<~BASH
+      $(echo '{"items":[{"date_modified":"2000-01-01T00:00:00"}]}')
+    BASH
+    system bin/"newsraft", "-f", "feeds", "-d", ":memory:", "-e", "reload-all"
   end
 end
