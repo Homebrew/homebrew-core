@@ -24,11 +24,9 @@ class HttpServer < Formula
   test do
     port = free_port
 
-    pid = spawn bin/"http-server", "-p#{port}"
-    sleep 10
-    output = shell_output("curl -sI http://localhost:#{port}")
-    assert_match "200 OK", output
-  ensure
-    Process.kill("HUP", pid)
+    with_test_process(bin/"http-server", "-p#{port}", signal: "HUP") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused --head http://localhost:#{port}")
+      assert_match "200 OK", output
+    end
   end
 end
