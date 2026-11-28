@@ -1,8 +1,8 @@
 class Bootterm < Formula
   desc "Simple, reliable and powerful terminal to ease connection to serial ports"
   homepage "https://github.com/wtarreau/bootterm"
-  url "https://github.com/wtarreau/bootterm/archive/refs/tags/v0.5.tar.gz"
-  sha256 "95cc154236655082fb60e8cdae15823e4624e108b8aead59498ac8f2263295ad"
+  url "https://github.com/wtarreau/bootterm/archive/refs/tags/v0.6.tar.gz"
+  sha256 "4167b2ef292c34d305b8814ceb2241545a17099906856bb6ff778659c8e6ca1f"
   license "MIT"
   head "https://github.com/wtarreau/bootterm.git", branch: "master"
 
