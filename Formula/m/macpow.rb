@@ -1,8 +1,8 @@
 class Macpow < Formula
   desc "Real-time power consumption monitor for Apple Silicon Macs"
   homepage "https://github.com/k06a/macpow"
-  url "https://github.com/k06a/macpow/archive/refs/tags/v0.1.20.tar.gz"
-  sha256 "63cbe257c52ebbedc8a2252e6f050055573cb7c87277528233cd309805d7adc9"
+  url "https://github.com/k06a/macpow/archive/refs/tags/v0.1.22.tar.gz"
+  sha256 "ebbb10c734b947db20a026b61dff8e3fd8273f31fc8fc96010e5cc39efee519d"
   license "MIT"
   head "https://github.com/k06a/macpow.git", branch: "main"
 
@@ -33,12 +33,9 @@ class Macpow < Formula
 
     assert_match version.to_s, shell_output("#{bin}/macpow --version")
 
-    json = testpath/"macpow.json"
-    with_test_process(bin/"macpow", "--json", out: json.to_s) do
-      sleep 0.1 until json.exist? && json.read.include?("\n}\n")
-    end
+    json = JSON.parse(shell_output("#{bin}/macpow --json | head -n 1"))
     dram_gb = Utils.safe_popen_read("sysctl", "-n", "hw.memsize").to_i / (1024 ** 3)
-    assert_equal dram_gb, JSON.parse(json.read[/\A.*?^\}$/m])["dram_gb"]
+    assert_equal dram_gb, json["dram_gb"]
 
     PTY.spawn(bin/"macpow") do |r, w, pid|
       r.winsize = [40, 120]
