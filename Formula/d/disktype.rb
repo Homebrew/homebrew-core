@@ -28,6 +28,8 @@ class Disktype < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "4b0dcc67cc8fee509011e50ff1299b4205b424f83ee9aedff5d97fb2e603b6bc"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "disktype"
