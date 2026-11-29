@@ -24,12 +24,20 @@ class ErlangLanguagePlatform < Formula
   depends_on "openjdk"
   depends_on "rebar3"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Build eqwalizer and copy the relevant artifacts to the buildpath
     cd "eqwalizer/eqwalizer" do
+      # TODO: See if possible to prefetch dependencies and run build offline
+      # https://github.com/sbt/sbt/wiki/User-Stories:--Offline-mode-and-Dependency-Locking
       system "sbt", "assembly"
       cp Dir["target/scala-*/eqwalizer.jar"].first, buildpath/"eqwalizer.jar"
     end
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     # Build ELP, using the generated artifacts
     ENV["ELP_EQWALIZER_PATH"] = buildpath/"eqwalizer.jar"
     ENV["EQWALIZER_DIR"] = "eqwalizer/eqwalizer_support"
