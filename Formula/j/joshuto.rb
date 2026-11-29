@@ -36,8 +36,8 @@ class Joshuto < Formula
 
   test do
     (testpath/"test.txt").write("Hello World!")
-    spawn bin/"joshuto", "--path", testpath
-
-    assert_match "joshuto-#{version}", shell_output("#{bin}/joshuto --version")
+    with_test_process(bin/"joshuto", "--path", testpath) do
+      assert_match "joshuto-#{version}", shell_output("#{bin}/joshuto --version")
+    end
   end
 end
