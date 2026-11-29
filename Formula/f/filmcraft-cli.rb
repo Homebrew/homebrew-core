@@ -1,8 +1,8 @@
 class FilmcraftCli < Formula
   desc "Headless FilmCraft CLI and MCP server to edit, render and export video projects"
   homepage "https://getartcraft.com/apps/filmcraft"
-  url "https://github.com/storytold/filmcraft/archive/refs/tags/v0.20.1.tar.gz"
-  sha256 "1f442d91aa31858ddd4dec9817a466e76c6dafb47f3e402f0f8b6be467c53fe4"
+  url "https://github.com/storytold/filmcraft/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "50a3fc695259b3e2d301a239dcdee72d010826ef8f9b650a69fa0c3fade97faa"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/filmcraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class FilmcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "00bfbcca9a85cb9236218c8e71109a2ac3ec5a43a921ec6ffbd5d8783e29ca2c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e2e7c3745ac0cffa86fac520fcbc6b6a752f1928620d353f382dfa4b5cfc47a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98a58ffc5aeccc4fd90ec2e51b17fdbd3a57daab0b257ba139ffb4ef7bf3e852"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edd7c8a67c18b3f7fae7e14582805a67ff78715735d6887bf6debb9fab2b1a70"
-    sha256 cellar: :any,                 arm64_linux:       "76eee1ad4d781daf90bf4f28f0d5175fa299a71f6f4b07f4142c4cbac78b37de"
-    sha256 cellar: :any,                 x86_64_linux:      "b52e7548255bd789d6e015615f89525966c62dcb2e474d7fbfa6c0e530927588"
+    manifest_sha256 "39f45e7d31cd5854a723697f9c39d33d33359a096df3aa15db5380dd5c12ec9a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f9fa5063c6a9b4a950e9130f99e2fcb9ab168d69552e0a55ff1bd32cbeee9e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f056e64f972d369bc0cf98d11ff299ef1662ae697f4fdc418b01287411bbb607"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a167df338bdcf81859b5ac2c3bd58a2e59f8aa57857f1ef16fe506c17a055d2"
+    sha256 cellar: :any,                 arm64_linux:       "ec7265a30aa2e1225d3e2369db8d7187adcdf660c7d3c1834f92f27dce8cd9a6"
+    sha256 cellar: :any,                 x86_64_linux:      "fedcb0c09d8731fa2b52273473ef5dbd0a8df10d479d3140e64d920c134efc07"
   end
 
   depends_on "rust" => :build
