@@ -41,6 +41,8 @@ class VulkanTools < Formula
     depends_on "wayland-protocols"
   end
 
+  deny_network_access!
+
   def install
     if OS.mac?
       # account for using already-built MoltenVK instead of the source repo
