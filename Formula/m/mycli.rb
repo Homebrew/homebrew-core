@@ -3,17 +3,17 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/96/1e/d24faf489daa8686981346adccf4103ea79c63199488526eebbe2d50c5d3/mycli-2.32.1.tar.gz"
-  sha256 "e52fd79530f92ea7395ac7a9c5fe9a22929c8480e3c9b1861f1ca5e8da481d13"
+  url "https://files.pythonhosted.org/packages/d9/51/9f5440986de3bfdb87e7d49f1eca8cc18444d98bd08e08a21d2d8c39738d/mycli-2.32.2.tar.gz"
+  sha256 "99aa8401846a75445141c319b563cfeb51180106370a0fd04a4db1ee8bc7d63b"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "936810430e50511335c97e07b67ef1f314c2a8303e41bc9e197d6b0b714c4f62"
-    sha256 cellar: :any, arm64_golden_gate: "dcc19169831341a34aa6d24acfb5a28b6c22223b558c658875b70a7dcc796672"
-    sha256 cellar: :any, arm64_tahoe:       "26ef6c828f509729756769073db5776b78055fa03b5f2b46455cd14b96c35588"
-    sha256 cellar: :any, arm64_sequoia:     "96f2c4dd31cc2f518475b27a71324bef33b0e91c006fb797d6a1f4aec40103e0"
-    sha256 cellar: :any, arm64_linux:       "ff3205d263a86dbfef8b933dc4a110e51916e67fb9cffb387a928fa85a0df4a7"
-    sha256 cellar: :any, x86_64_linux:      "dfd469a4faf46c2a83aa155431bd93ea2937371d61cb07886d1e09897671959b"
+    manifest_sha256 "996de870efec0765062205c2043e5b202f2beb2331057bd0e9c2c00c1ec1a158"
+    sha256 cellar: :any, arm64_golden_gate: "e134f41082e6627903e971918644002bfe2e607ad885d7ba44bd78eeac3a1ea2"
+    sha256 cellar: :any, arm64_tahoe:       "6506fa1e02f15a0537008eaa0a0bf608f8f9db1a3b8d607fdef76e8d28831e98"
+    sha256 cellar: :any, arm64_sequoia:     "89997f3edbd11985bc83e7de94643d7ea01c4f24a1e19a21f38d74aea388da2d"
+    sha256 cellar: :any, arm64_linux:       "8be422dad526a4b1d2a494697c2b1ee776b90e1b9059297a0f6f7338042cbe80"
+    sha256 cellar: :any, x86_64_linux:      "3cfaf6ce64dfe895eb92118dca6bd6160266c790ab522f9df82be5c036408fc9"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -167,8 +167,8 @@ class Mycli < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/7d/ca/d9d1549c71723eb8fd2af7173b1c22ed065d10107b1b6438453a1b3f2ae2/openai-3.59.0.tar.gz"
-    sha256 "e4e57d5c28bed6efe6483c9f61ba59be13fa16edde4b771cdaf5c7ca70bc9ff1"
+    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
+    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
   end
 
   resource "packaging" do
