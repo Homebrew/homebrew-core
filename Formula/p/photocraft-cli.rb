@@ -6,6 +6,11 @@ class PhotocraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/photocraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "c50ccc4b4ada1c32d00a0e39d216a9661447ec168d977a3034d7e1b9a4c304cf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "336ce07304dbd2d0aaa476f4874b546e210b3ac8390035544c403f0c30400f5d"
