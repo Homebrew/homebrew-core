@@ -1,9 +1,9 @@
 class DashShell < Formula
   desc "POSIX-compliant descendant of NetBSD's ash (the Almquist SHell)"
   homepage "http://gondor.apana.org.au/~herbert/dash/"
-  url "https://cdn.netbsd.org/pub/pkgsrc/distfiles/dash-0.5.13.5.tar.gz"
-  mirror "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz"
-  sha256 "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d"
+  url "https://cdn.netbsd.org/pub/pkgsrc/distfiles/dash-0.5.13.6.tar.gz"
+  mirror "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.6.tar.gz"
+  sha256 "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1"
   license "BSD-3-Clause"
   head "https://git.kernel.org/pub/scm/utils/dash/dash.git", branch: "master"
 
@@ -13,14 +13,12 @@ class DashShell < Formula
   end
 
   bottle do
-    manifest_sha256 "b033b16dcfb1a67e5f12c4d414dc45609665e11da8ba86dc5057a2cd6c2261f8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60f067fd978346305a6b4e9de3c636cec7b1499e71df4d940d3ceff6339d5337"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b16ec78b4230ba8826c6991666acacb8489621c4faad001c775526f3709899e8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0e104457d0d188129596ee04e4f88ab6039baf9a03e183820caf0aa333d581d0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "d0d1db055b541d6fe8bb74ea606c3d231e73d2ab8585fd69f1698d111c1db8a4"
-    sha256 cellar: :any_skip_relocation, sonoma:            "67a77615d9fc06d64aaf8bc8674c0064db8e2eb86b11387340115099e9d60291"
-    sha256 cellar: :any,                 arm64_linux:       "75c41698c960677b3f093033378b3360cdf63298929b8c9e8faf2f3281a1f836"
-    sha256 cellar: :any,                 x86_64_linux:      "48677dd2cc480fe1f2dc977a7c8c7284cb4a35e1ac2c005f81d22426a9396b54"
+    manifest_sha256 "5b5aedffcecb27eb14c903db477adee94a718ccf1eb33c95f47158f4d51a01c3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6abf133411ebf24785f43395ee4a44cfef893c571da728f57accd3ae9d299ec6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0efdd4314307276a15600e8d21f3cf5010b48ebe24710d4a7c41a080b9bee1b3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0680862f9204ab39b103c2c3c2fd0d7edf65d03ac077930f9f5fb4cf5a8f3651"
+    sha256 cellar: :any,                 arm64_linux:       "e60a439b480f28c5bfa9af1bec94b936bc72cc1d9c11ed8e64e7fac71f146556"
+    sha256 cellar: :any,                 x86_64_linux:      "c8e439b511ee8365878c9c6a7f83ccc824e71d910a61edf96531a5ff1da793ae"
   end
 
   depends_on "autoconf" => :build
