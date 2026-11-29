@@ -1,18 +1,18 @@
 class Wtfutil < Formula
   desc "Personal information dashboard for your terminal"
   homepage "https://wtfutil.com"
-  url "https://github.com/wtfutil/wtf/archive/refs/tags/v0.51.0.tar.gz"
-  sha256 "f34f37f01e44db4b60ae0ec56524ffb8420b037d3f7ca6515b177a0b9b7789c2"
+  url "https://github.com/wtfutil/wtf/archive/refs/tags/v0.51.1.tar.gz"
+  sha256 "d06cf62027b2f213d9f666ca11edf1d4b298a379f0a6790fbfd0a8c32162d3d2"
   license "MPL-2.0"
   head "https://github.com/wtfutil/wtf.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "51bce32f99eba9b6a21f879cfb44e728f869043aaf0145eaa031b38ac9b50802"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e56470f59b6f176883a2d18ccd1e089a480637b82fdc3ce8c60977697c7d5a43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1424b2560d1c16aedec250f3fbf5de6b6c0b4b0eb969c75b44d6b8931c9b935a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01dc0e8918d34779805aab6de96f2101cd3e21005ae3456c4372a8cb820b5ae6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c312809ed29beff62cecb05c7d929dc29fde3ec9c5ce682781f76282bee37093"
-    sha256 cellar: :any,                 x86_64_linux:      "cc60dac6fb09a85ed7f6dda9e75d20b9345ed0ae2a60d024e2f291ca54ced68d"
+    manifest_sha256 "84181a77889f80d56ff7e9c7ace33477240cf4f67578f118f892b599847ba9cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "760f4e20cdab02487cebb7f3e2beb671d988d132ff77cd2bf626f482417198ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94f6737d867324df357b812cd221b6dea284710352a840fb7e5459b2cac395d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fead1bff75d0c08872051477d94b3bf6370e6496b97b0906a0204cbfb26287f6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea2e074dbec296e56fd465d454609f8fa47b8ae50ac28a101310de2f16d93dc5"
+    sha256 cellar: :any,                 x86_64_linux:      "9bf1cfe93930e33bcad10145493a1ef50256bb6b9f899f6ca2b6784d679071a6"
   end
 
   depends_on "go" => :build
