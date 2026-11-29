@@ -17,6 +17,8 @@ class DitaOt < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.bat", "config/env.bat", "startcmd.*"])
     libexec.install Dir["*"]

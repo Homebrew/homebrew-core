@@ -14,6 +14,8 @@ class Ditaa < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "ditaa-#{version}-standalone.jar"
     bin.write_jar_script libexec/"ditaa-#{version}-standalone.jar", "ditaa"

@@ -30,6 +30,8 @@ class Dirt < Formula
   depends_on "libsamplerate"
   depends_on "libsndfile"
 
+  deny_network_access!
+
   def install
     # Work-around for newer clang
     # upstream bug report, https://github.com/tidalcycles/Dirt/issues/66

@@ -24,6 +24,8 @@ class Dfmt < Formula
 
   depends_on "ldc" => :build
 
+  deny_network_access!
+
   def install
     system "make", "ldc"
     bin.install "bin/dfmt"

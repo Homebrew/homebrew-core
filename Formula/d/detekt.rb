@@ -17,6 +17,8 @@ class Detekt < Formula
 
   depends_on "openjdk@21"
 
+  deny_network_access!
+
   def install
     libexec.install "detekt-cli-#{version}-all.jar"
     bin.write_jar_script libexec/"detekt-cli-#{version}-all.jar", "detekt", java_version: "21"

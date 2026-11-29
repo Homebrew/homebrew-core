@@ -25,6 +25,8 @@ class Diary < Formula
   uses_from_macos "libxml2"
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "CC=#{ENV.cc}", "PREFIX=#{prefix}", "install"
