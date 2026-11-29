@@ -1,8 +1,8 @@
 class Metabase < Formula
   desc "Business intelligence report server"
   homepage "https://www.metabase.com/"
-  url "https://downloads.metabase.com/v0.65.6/metabase.jar"
-  sha256 "3f2ae1dcf20bf6a0ee8947e243a8fb45de7a2b9477d210ede40e97aa4bdcb6ab"
+  url "https://downloads.metabase.com/v0.65.7/metabase.jar"
+  sha256 "ad839118f7e3889994b6ecdffc30aa936ae245ef431b7685f17b74b17b50d251"
   license "AGPL-3.0-only"
 
   # The first-party download page only provides an unversioned link to the
