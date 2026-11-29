@@ -24,6 +24,8 @@ class Dhcpdump < Formula
 
   uses_from_macos "libpcap"
 
+  deny_network_access!
+
   def install
     # the interactive TUI (-t) needs yascreen, which isn't packaged
     system "make", "NO_TUI=1"
