@@ -13,12 +13,16 @@ class EgExamples < Formula
     sha256 cellar: :any_skip_relocation, all: "cb81851daf9392a718d867de6024ff0a40a1b3642d4b027338b01e37226a4c03"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
   conflicts_with "eg", because: "both install `eg` binaries"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do
