@@ -1,18 +1,18 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI-v5.0.1-source.tar.gz"
-  sha256 "d2ca736513a89a56761e5ba5d1c9659db177ad605855cb3b66a94b61d5a559f7"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI-v5.1.0-source.tar.gz"
+  sha256 "fa42340a76dc1cbbfdacf2779f21c7b4858221237a7a94e9fe695ec6f9166164"
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
-    manifest_sha256 "92a3e2a7c699a2391208c41bfe3337c7163c05a0b0c1a9e8011831a2f7305ae8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b46ebaed77089a4867f52439ac0a7ec159d91abda10d89f494ade8776a77a3d9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa50ea17d435592cb16fa26556b203358185da243d35a47efbdcd55a81274d9c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2e1c7b1795752954a25cba8f4ae3a9c5af012cd5d5277d9a83c4449c83090248"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5506bf3978f0489e84d8d757878cd80d6caae96f13b4c1506178d1044c059a94"
-    sha256 cellar: :any,                 x86_64_linux:      "a8acbbff5fa8aaf434968a00b4e65f14db86407a6516b86944714aa960ae89ed"
+    manifest_sha256 "703923e69a1515dab1d4f46191e64d5930615322e52dbd900def132b137290ab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6aaa4025d3924e30ebe39d301c706a36613a46eff4e1258b3238c5069b6aff90"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae556cfcadda80e13abe43e0c76ad54f4e72ee01999f9e9bfd06e449f9a2728e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8553117680de661070a23b3ea0905d03541379aae63fbc13ef8210ec7a861cdf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c07f1faf9552f352cd3bc8604cfe3ceb0479ba315627d1ff52b79192c3d878e7"
+    sha256 cellar: :any,                 x86_64_linux:      "2c74765fe0bef24e5bf6c4d71e8a56be8d619c22251e54c29b2f81364f819ddc"
   end
 
   depends_on "go" => :build
