@@ -1,8 +1,8 @@
 class CppHttplib < Formula
   desc "C++ header-only HTTP/HTTPS server and client library"
   homepage "https://yhirose.github.io/cpp-httplib/"
-  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.68.0.tar.gz"
-  sha256 "637eb1e976c613b035bfa36f158bb4710eb48127da6947c20cda24c19d43f4d8"
+  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.69.0.tar.gz"
+  sha256 "b3c60c5bc4c86dfa5b84281229d31c5ac975bc1b99707104fa912f9982e342f1"
   license "MIT"
   compatibility_version 1
 
