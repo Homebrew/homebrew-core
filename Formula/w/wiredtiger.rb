@@ -33,6 +33,8 @@ class Wiredtiger < Formula
 
   conflicts_with "worktrunk", because: "both install `wt` binaries"
 
+  deny_network_access!
+
   def install
     # CRC32 hardware detection: https://github.com/wiredtiger/wiredtiger/tree/develop/src/checksum
     ENV.runtime_cpu_detection
