@@ -62,6 +62,8 @@ class Efl < Formula
   # Fix build on macOS where OpenGL headers lack `glGetShaderPrecisionFormat`
   patch :DATA
 
+  deny_network_access!
+
   def install
     args = %w[
       -Davahi=false
