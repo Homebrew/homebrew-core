@@ -12,8 +12,8 @@ class UsbIds < Formula
   end
 
   bottle do
-    manifest_sha256 "71c3b2fe57a4bd875998dd9a1a60c0e9cea231100e50783ac3044a564dbcdbab"
-    sha256 cellar: :any_skip_relocation, all: "c9491342e01272aa6c99d7a721050ba0aea50334eb462541d2d657ff8b74707e"
+    manifest_sha256 "e22fe2a84909fd894c4e09391501244135ad471ebfd3be3b00928d3d4d9be009"
+    sha256 cellar: :any_skip_relocation, all: "ff5a989ae95954f0e88395677498ab436be9913051f627ef709a8b6594bcf0a5"
   end
 
   deny_network_access!
