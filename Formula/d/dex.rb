@@ -28,6 +28,8 @@ class Dex < Formula
 
   conflicts_with "dexidp", because: "both install `dex` binaries"
 
+  deny_network_access!
+
   def install
     args = ["prefix=#{prefix}",
             "CC=#{ENV.cc}",
