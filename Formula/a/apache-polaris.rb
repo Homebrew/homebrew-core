@@ -1,8 +1,8 @@
 class ApachePolaris < Formula
   desc "Interoperable, open source catalog for Apache Iceberg"
   homepage "https://polaris.apache.org/"
-  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.9.0.tar.gz"
-  sha256 "272cca5ea964339a48fc9cf2e6d5548107ce2160e26bc048695020fe39706089"
+  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.9.1.tar.gz"
+  sha256 "67f472d661ac4dea61b82bf5fc8ba2a0cf8b63727f839fdbc613c15f1a225834"
   license "Apache-2.0"
 
   livecheck do
