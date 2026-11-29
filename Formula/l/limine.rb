@@ -11,12 +11,12 @@ class Limine < Formula
   end
 
   bottle do
-    manifest_sha256 "816bd4e0e56f35f91165382d788818ea002eb51366a15d75db8d3ffa2aa849b2"
-    sha256 arm64_golden_gate: "2c3c2c039aa0f785e70b813f401c66294268367d846b4947adf54f59a7c68a66"
-    sha256 arm64_tahoe:       "8edb6cb936a05a3bbfa0c2c5f70c34d57497c9bd21753ef02784298a05d40e50"
-    sha256 arm64_sequoia:     "f2bffd49e1865eec723debda1c881c4ced26fed394c62d5334f8dd793be81d10"
-    sha256 arm64_linux:       "5bbd9607857262f230840ed4bd82bbee914a9e5bc43513bf1d4d8bd4ff76e07f"
-    sha256 x86_64_linux:      "2a77ebae897783a2198313bdf43bf3ebe93bcbb5b4105541e402f84bf308a48a"
+    manifest_sha256 "817616c8d3df927a091a74f848b7b388e1bdb65919b42d010e6a59580a26b592"
+    sha256 arm64_golden_gate: "f5f97f4d8b6b9f8790af427608ef53f43697154e95ec3963f87dcbcad7483ef7"
+    sha256 arm64_tahoe:       "7bad507dd69d2ab8a94c85ead9f45310f53c3166c8080fa548a222b248e64820"
+    sha256 arm64_sequoia:     "7afe78d66ce0ddced7ee5fedcf2ccb56c497fd186ded2d618868efe36028b8bb"
+    sha256 arm64_linux:       "2b69a0d59b66052d8ba7e3db2f3af9e77970eff402824ea1ce75d481a6a3a17e"
+    sha256 x86_64_linux:      "c5b5df0ad85af42e50c1066656b3254484f8f0bf0c127a1560bb5bdbcdbcbd26"
   end
 
   # The reason to have LLVM and LLD as dependencies here is because building the
