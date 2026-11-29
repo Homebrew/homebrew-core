@@ -41,7 +41,15 @@ class Watchman < Formula
     depends_on "openssl@4"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "vendor", "--manifest-path", "watchman/cli/Cargo.toml"
+  end
+
   def install
+    ENV["RUST_VENDORED_CRATES_DIR"] = buildpath/"vendor"
+
     # Match the F14 ABI in bottled Folly instead of compiling for the host CPU.
     if OS.linux? && Tab.for_formula(Formula["folly"]).built_as_bottle
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
