@@ -42,6 +42,8 @@ class VpnSlice < Formula
     sha256 "cafe209d064a6efb88cb45a03e97981ff8832802b2b5d009dde0197a3b7b41c8"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

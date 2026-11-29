@@ -32,6 +32,8 @@ class Vstr < Formula
   # Fix flat namespace usage on macOS.
   patch :DATA
 
+  deny_network_access!
+
   def install
     ENV.append "CFLAGS", "--std=gnu89"
     ENV["ac_cv_func_stat64"] = "no" if OS.mac? && Hardware::CPU.arm?
