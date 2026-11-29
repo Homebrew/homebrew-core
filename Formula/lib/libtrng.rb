@@ -1,8 +1,8 @@
 class Libtrng < Formula
   desc "Tina's Random Number Generator Library"
   homepage "https://www.numbercrunch.de/trng/"
-  url "https://github.com/rabauke/trng4/archive/refs/tags/v4.28.tar.gz"
-  sha256 "50432094f8a4b079bcf1c4a9075691c34f4ed5be54835d7ea1a38ccb00ebc89e"
+  url "https://github.com/rabauke/trng4/archive/refs/tags/v4.29.tar.gz"
+  sha256 "ded3d63df471214592fde6df65d864b87b544d7bf169d603fd58b0965ca519c3"
   license "BSD-3-Clause"
   head "https://github.com/rabauke/trng4.git", branch: "master"
 
@@ -24,6 +24,8 @@ class Libtrng < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     args = %w[
@@ -47,7 +49,7 @@ class Libtrng < Formula
         return 0;
       }
     CPP
-    system ENV.cxx, "-std=c++11", "test.cpp", "-o", "test", "-I#{include}", "-L#{lib}", "-ltrng4"
+    system ENV.cxx, "test.cpp", "-o", "test", "-I#{include}", "-L#{lib}", "-ltrng4"
     system "./test"
   end
 end
