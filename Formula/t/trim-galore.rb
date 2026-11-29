@@ -1,8 +1,8 @@
 class TrimGalore < Formula
   desc "Quality and adapter trimming for FastQ sequencing reads"
   homepage "https://github.com/FelixKrueger/TrimGalore"
-  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "1e45c78d4bb3f2b9b9cef8c54fadc4b0bc874061091c1c67b2d4ffacd6ef86dc"
+  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "b7b8652521e1b75deca4ac49dc87e945ddca1f719c34c5337689f47e1cdbbf50"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/TrimGalore.git", branch: "master"
 
@@ -12,12 +12,12 @@ class TrimGalore < Formula
   end
 
   bottle do
-    manifest_sha256 "4e5f339de70445e56cba7b861fe9bf2f8191ba6e642b5bd5080ba4ec7dc49040"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c76e3d0e4e28b7b01c0c45eff72423fe693fdcd30f9da965df40aa1c211e45c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "745f09adb68fc85785fda1783b23807326e0f9b1828598727d748a021be950a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dbfe987ec7e4173e4dd43e0ff79c7063beb51928949c86b5d64cadc29260ca71"
-    sha256 cellar: :any,                 arm64_linux:       "65e84f728de9d2acc769bbea1b514441cb213b96c38d44bfb80c4a6a083be3ab"
-    sha256 cellar: :any,                 x86_64_linux:      "7919ea95001bea63b65a7c192abcf29a10263c33e454f84ebe4ff239e82468e9"
+    manifest_sha256 "da6682d42351554f6805b81b7cd6c9a5c92ba29db9367fd391c2c06c21fd27ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70b9f20afeea89b456561fbb47cd3554d83880a8aa2148342824657d8d6cc8ca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0e0b6d8f1eaaa75f1e60b103d26e0f6add841e55c26b3a7d466a4a7401c4e39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8edcedcdf7024fc36bbe0c630897435f7a134ec8b7e18677c9ed37eb45112597"
+    sha256 cellar: :any,                 arm64_linux:       "d5314a545b3a729056eea914cd6b03ada846d021afb8094c3bd062fa0d7172bf"
+    sha256 cellar: :any,                 x86_64_linux:      "4454534aa2c065e9a055829cfb6ff4a300c4279236d4c6cb6fadfe078e71692d"
   end
 
   depends_on "rust" => :build
