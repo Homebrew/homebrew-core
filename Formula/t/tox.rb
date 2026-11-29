@@ -3,24 +3,24 @@ class Tox < Formula
 
   desc "Generic Python virtualenv management and test command-line tool"
   homepage "https://tox.wiki/en/latest/"
-  url "https://files.pythonhosted.org/packages/ee/da/21b91a62f39b4a9f1a3dca15563d255143b1127416107c445ea9ebcc1289/tox-4.67.16.tar.gz"
-  sha256 "5aebaa21a648bb4c129724a2e7aeb4ce951f0d93a37f8709b630719fd5b78ab5"
+  url "https://files.pythonhosted.org/packages/74/60/ec895684edbd69456be42e699ee143163e1d8b053453cf0602171b5967e9/tox-4.67.17.tar.gz"
+  sha256 "8b170aa8d97cd3020f221fb876902aa70878b9fcbdbd1440ab3a33502b6c4d4e"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b37a86b267a584af578bd644d316e73f9dd570effb8e60a7f9f82e000083a082"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b19ef4bb8bc14a8057726056d602375127ec2886bfa035150d1bedbce2b71b21"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b19ef4bb8bc14a8057726056d602375127ec2886bfa035150d1bedbce2b71b21"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b19ef4bb8bc14a8057726056d602375127ec2886bfa035150d1bedbce2b71b21"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "525dfbb24d6321719461208bf1a9adbf34f1479fa1ef67ee3f4baf59720ff0b2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "525dfbb24d6321719461208bf1a9adbf34f1479fa1ef67ee3f4baf59720ff0b2"
+    manifest_sha256 "472834c37b53e8d6027c365bb6d57580172f569f4c02e2cd64225e5d18dd0364"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b12e80dd867f6f709c1d68fbdb818761957beba2e385dd5a657653642f592820"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b12e80dd867f6f709c1d68fbdb818761957beba2e385dd5a657653642f592820"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b12e80dd867f6f709c1d68fbdb818761957beba2e385dd5a657653642f592820"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a3f59c6f2d182bd3b591bf4805ba68c7db1f0fc144aca93bafde44dc536d91a9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a3f59c6f2d182bd3b591bf4805ba68c7db1f0fc144aca93bafde44dc536d91a9"
   end
 
   depends_on "python@3.15"
 
   resource "cachetools" do
-    url "https://files.pythonhosted.org/packages/75/28/eb1ac766e4c0c439506a654186de8e2cfcd99035218a9393986103a0fdf0/cachetools-8.0.2.tar.gz"
-    sha256 "30ac523adfc118b51d2b2e7bad8a0ddb31370dfe2700c7f10ca224f36ccf81e0"
+    url "https://files.pythonhosted.org/packages/de/4a/e1204e16df86b6381abdba73cde2e59cda5fbedb110400f335c5dd86fade/cachetools-8.0.3.tar.gz"
+    sha256 "79245d0d90464e29355f13658cd769e57d98ed06242d3c6fbd71796ca0938ef9"
   end
 
   resource "colorama" do
@@ -34,8 +34,8 @@ class Tox < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
-    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
+    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
+    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
   end
 
   resource "packaging" do
@@ -44,8 +44,8 @@ class Tox < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pluggy" do
@@ -59,8 +59,8 @@ class Tox < Formula
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/0c/72/8e1d062fa1eed059b49a981394ab3ae26fffea6bbcffa4f7545aa2fb8c4f/python_discovery-1.9.7.tar.gz"
-    sha256 "cea89e8a8b86e19731c67f8393f34eb1a2f96c9f97f3e406929a99c646a2358d"
+    url "https://files.pythonhosted.org/packages/e1/07/81ae90b187d2fa1731fbb3e729beb63aa28f51f4c1744cf46269e47d67aa/python_discovery-1.9.8.tar.gz"
+    sha256 "5d66dd004e6972687438a799fa0895b7a900c1b7324a525196f1826bf7cebb03"
   end
 
   resource "tomli-w" do
@@ -69,8 +69,8 @@ class Tox < Formula
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/a1/89/e84f19b1a87f70637694494018fdedb395aed90da17872d31e1eb2314d41/virtualenv-21.15.13.tar.gz"
-    sha256 "f3ad23551343034e613f9c4d8279f282958a19729f5fc2bcb758afcf95fe3a01"
+    url "https://files.pythonhosted.org/packages/20/e2/3f823c1394acf9e22d1f0e700d0edf3398209e99c04f69bcd50c279913ea/virtualenv-21.15.14.tar.gz"
+    sha256 "6c6e7aaf88064767c75c32a9df92eaa425cee5db4cc21caf031a78d89375d57f"
   end
 
   def install
