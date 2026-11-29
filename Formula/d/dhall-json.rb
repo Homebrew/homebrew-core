@@ -29,7 +29,12 @@ class DhallJson < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+  def args = ["--allow-newer=base,containers,template-haskell"]
+
+  def fetch
     if build.stable?
       # Backport support for GHC 9.10
       inreplace "#{name}.cabal" do |s|
@@ -41,12 +46,13 @@ class DhallJson < Formula
                 "text                      >= 0.11.1.0  && < 2.2 ,"
       end
     end
-
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
-
     cd "dhall-json" if build.head?
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
+    cd "dhall-json" if build.head?
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 
