@@ -1,19 +1,18 @@
 class Kubelogin < Formula
   desc "OpenID Connect authentication plugin for kubectl"
   homepage "https://github.com/int128/kubelogin"
-  url "https://github.com/int128/kubelogin/archive/refs/tags/v1.36.4.tar.gz"
-  sha256 "ddae6975006895791d0bbf8464f228b3911f697b869446fdf1b8233c12c30544"
+  url "https://github.com/int128/kubelogin/archive/refs/tags/v1.36.5.tar.gz"
+  sha256 "c22864749dfc7d299ec18bead6e32501de6f278fcb0d82781feb63d65f3d80ed"
   license "Apache-2.0"
   head "https://github.com/int128/kubelogin.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bfa9bd7139f60b00dc34ed8c01eee191f4de48f9c08743c862f8a262245b4e4c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94a45b967a6e111e8ee741a456262fab855e2520b25c2b6dce7fcdb7edff48f1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94a45b967a6e111e8ee741a456262fab855e2520b25c2b6dce7fcdb7edff48f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94a45b967a6e111e8ee741a456262fab855e2520b25c2b6dce7fcdb7edff48f1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "94a45b967a6e111e8ee741a456262fab855e2520b25c2b6dce7fcdb7edff48f1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "51c27a653bd82c93db98d931b05324b3f48cfd10e8d982d633f9eac3d7deb99e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2cc8ac23815afccdc9291068c23592b3a6a94a61d29a7a08873e763846af83a5"
+    manifest_sha256 "2136a215abb64a57008a382780a234bc39ec96afdb11222e69b5f8eda5d6759b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3df0b24e35f46fb69ab5a36b3f58391c5ec6ab3431c5651c70d2a188e1acb07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "44d69d1464a24aa8a75724d3aa2c7d2c93f0f750fa44f1ce3415c9c2eedf9834"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "69ffa49d5f5baadcf2cdec61e0a01b8501dc0214b5a2916152bbf044fb456f69"
   end
 
   depends_on "go" => :build
