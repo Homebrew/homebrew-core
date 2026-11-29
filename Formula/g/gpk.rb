@@ -1,8 +1,8 @@
 class Gpk < Formula
   desc "TUI and CLI that unifies every package manager on the system"
   homepage "https://github.com/neur0map/glazepkg"
-  url "https://github.com/neur0map/glazepkg/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "2571f6005046d77dee9d5f0f4d2e5981887988d43c3cf6c8d1da5e8aa7d91c48"
+  url "https://github.com/neur0map/glazepkg/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "41ecc9a6de8aece57bd89dfe0692d169458b64e08509890edc279d54a99d2574"
   license "GPL-3.0-or-later"
   head "https://github.com/neur0map/glazepkg.git", branch: "main"
 
