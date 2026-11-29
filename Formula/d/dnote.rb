@@ -12,12 +12,12 @@ class Dnote < Formula
   end
 
   bottle do
-    manifest_sha256 "4d7e76d8ca15882c7b60d80dbd13874e9b28437c3b89a09ccb85d4406ea70ff8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55e8e4e406b2bd714718a2dad07c17c7905eab5bb8fd1919476bd82c1e8f64eb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c01c66cbd20df34fb11c2218e354739ac5b7c8bf604ad2f912b1bdd0d54d1df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d35446509a6ad0b4fc59bf74e5bc98ce52447e7c232d7b166c3bc44f754a498f"
-    sha256 cellar: :any,                 arm64_linux:       "ef0fe75fd1d133942668505c4cd64c802b2b45c6b8dfab63c6275af508c38d23"
-    sha256 cellar: :any,                 x86_64_linux:      "2067229c0323e07c133dd84a9b21d9d01fea3c7958b3985d8ddfa120dd85b882"
+    manifest_sha256 "71fc47fccb1004a40513cea4cb6d851a96c73ec5793adc0959dd8faead8f950a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17ec36a4eae6d01a9264351c8ca450bf2cb282c7aa3fb140f3dd4b0882158e44"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6dfec13c627b5005ca5a7df1315eded99c1933670cd60721ea0fa65232a92917"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3a4c81f74b151669475ab2833d785a4db4b7752cdf3179a2423c584999e8d87"
+    sha256 cellar: :any,                 arm64_linux:       "7a813700dbac658431a0e981a0a944df7f1a118f8b9ad63275d40c72283b86b0"
+    sha256 cellar: :any,                 x86_64_linux:      "599cd9d12d1e5ca4a9d0f33a6db999b02b9d2963d4320a208a6025da074d62e8"
   end
 
   depends_on "go" => :build
