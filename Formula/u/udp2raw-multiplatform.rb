@@ -1,8 +1,8 @@
 class Udp2rawMultiplatform < Formula
   desc "Multi-platform(cross-platform) version of udp2raw-tunnel client"
   homepage "https://github.com/wangyu-/udp2raw-multiplatform"
-  url "https://github.com/wangyu-/udp2raw-multiplatform/archive/refs/tags/20230206.0.tar.gz"
-  sha256 "a4c2aece9e302a7895319efe940e5693522bafe9ae35b3f8088f091b35599e8a"
+  url "https://github.com/wangyu-/udp2raw/archive/refs/tags/20261129.0.tar.gz"
+  sha256 "fc36e331a859e6b7d033d7f568d63eae8b59104723ccc8abd81ff45b20ebce71"
   license "MIT"
 
   bottle do
@@ -22,18 +22,15 @@ class Udp2rawMultiplatform < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "23603c4582835dcb9428c1c3e553802937568f9e7ea1bd283bf329541562ffdc"
   end
 
-  depends_on "libnet"
-
   uses_from_macos "libpcap"
 
   allow_network_access! :test
 
   def install
-    ENV["OPT"] = Utils.safe_popen_read("libnet-config", "--cflags")
+    os = OS.linux? ? "linux" : "mac"
+    system "make", os
 
-    system "make", (OS.linux? ? "linux" : "mac")
-
-    bin.install "udp2raw_mp"
+    bin.install "udp2raw_#{os}" => "udp2raw_mp"
     etc.install "example.conf" => "udp2raw_client.conf"
   end
 
@@ -46,7 +43,7 @@ class Udp2rawMultiplatform < Formula
   end
 
   test do
-    assert_match(/.+SOCK_RAW allocation failed: Operation not permitted/,
+    assert_match("pcap_activate failed",
       shell_output(
         "#{bin}/udp2raw_mp -c -r 127.0.0.1:#{free_port} -l 127.0.0.1:#{free_port} --log-level 1 --disable-color", 255
       ))
