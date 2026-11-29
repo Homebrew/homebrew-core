@@ -6,6 +6,11 @@ class PdfcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/pdfcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "2e113773c6abb7f3e9d6d98e0c2677496bb1338b99f45f245f5e92fae92cd364"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10611a63e50aaf96cf09fb70de3e96c30e5f69610f38cb0c8951b44bdfa6251c"
