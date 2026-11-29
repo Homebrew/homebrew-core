@@ -46,12 +46,10 @@ class DhallLspServer < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    args = if build.head?
-      # Skip trying to resolve constraints for packages that are not compatible with GHC 9.10
-      # Remove after https://github.com/dhall-lang/dhall-haskell/pull/2637
-      inreplace "cabal.project", %r{^\s*\./dhall-nix.*\n}, "", audit_result: false
+  deny_network_access!
 
+  def args
+    res = if build.head?
       ["./#{name}"]
     else
       # Workaround until dhall-json has a new package release or metadata revision
@@ -61,9 +59,19 @@ class DhallLspServer < Formula
     end
 
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args << "--allow-newer=base,containers,template-haskell"
+    res << "--allow-newer=base,containers,template-haskell"
+
+    res
+  end
+
+  def fetch
+    inreplace "cabal.project", %r{^\s*\./dhall-nix.*\n}, "", audit_result: false if build.head?
 
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 
