@@ -9,13 +9,12 @@ class Uvicorn < Formula
   head "https://github.com/Kludex/uvicorn.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ed866d04e1c6296f750dfae1124440dcc79aa2b6d4031e988c478601173fb9f4"
-    sha256 cellar: :any, arm64_golden_gate: "d80d5a5454697acbd05d821bd1834a4b2e86b6fcf5867156add22d7165330c07"
-    sha256 cellar: :any, arm64_tahoe:       "12b3a31a7308d1870bf387512591247f39c7634aabab1c6a3af68ec67f64e76a"
-    sha256 cellar: :any, arm64_sequoia:     "72646366ccd5ef892684fd4ef45aa643780de708e14f20ab64829d27364867a7"
-    sha256 cellar: :any, arm64_linux:       "976e3860e72bb9f8d44decfccc022dc62d04da1ad0691d6c1ac1ebe47b51182b"
-    sha256 cellar: :any, x86_64_linux:      "127ec3405db02b20bcaa3590a55ce4c64ebf50318f272b9e5b028b12e307a9d6"
+    manifest_sha256 "864da69708b2a12b5084f5ad81314579cd880e745af773d1c60653a75abddc3c"
+    sha256 cellar: :any, arm64_golden_gate: "cd38194f9ba3465e6660a6b0df871e2f034ccdb26381314f75b869b155cc37d7"
+    sha256 cellar: :any, arm64_tahoe:       "411a6ab321a855cf565120b368584519725350e65dbb5a99966ccde4d1892c5a"
+    sha256 cellar: :any, arm64_sequoia:     "8399e2cb080c3cf4e4af0efa283452873d56d20418c5150c20096abaa54bbf70"
+    sha256 cellar: :any, arm64_linux:       "c08224e15ddc1b8fe8dadcce4b2e5eeb808b336755bbcd655026a73745008047"
+    sha256 cellar: :any, x86_64_linux:      "8c4aef16ef63904fde3800e7bc7ded90a0db49fab580e58a10c811f9a834e145"
   end
 
   depends_on "rust" => :build
