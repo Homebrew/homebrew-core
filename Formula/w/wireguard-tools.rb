@@ -32,6 +32,8 @@ class WireguardTools < Formula
     depends_on "bash" # Bash 4+
   end
 
+  deny_network_access!
+
   def install
     if HOMEBREW_PREFIX.to_s != HOMEBREW_DEFAULT_PREFIX
       inreplace ["src/completion/wg-quick.bash-completion", "src/wg-quick/darwin.bash"],
