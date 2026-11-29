@@ -1,9 +1,9 @@
 class Duck < Formula
   desc "Command-line interface for Cyberduck (a multi-protocol file transfer tool)"
   homepage "https://duck.sh/"
-  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-5-4.tar.gz"
-  version "9.5.4.45528"
-  sha256 "dce8e54c5f7b813b3cc42595f939b1f0135679cb4c802a5c0a1c4464a7086c75"
+  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-6-0.tar.gz"
+  version "9.6.0.46406"
+  sha256 "5f7e04a2c3ca32f7d35069f4d53b7d424f8b8f31936656fb6df68a011f21ff02"
   license "GPL-3.0-only"
   head "https://github.com/iterate-ch/cyberduck.git", branch: "master"
 
