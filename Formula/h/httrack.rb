@@ -1,17 +1,17 @@
 class Httrack < Formula
   desc "Website copier/offline browser"
   homepage "https://www.httrack.com/"
-  url "https://github.com/xroche/httrack/releases/download/3.51.0/httrack-3.51.0.tar.gz"
-  sha256 "1daa7ec0153ec16e6bea809c2d8829ceddf0e06f74471fa0528ffbf20275f5f1"
+  url "https://github.com/xroche/httrack/releases/download/3.52.0/httrack-3.52.0.tar.gz"
+  sha256 "b88b280c56de520ff0dc4edee2c678bc1ad3a7fd8538021754d78b9469ccb6c2"
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
 
   bottle do
-    manifest_sha256 "3ec0e92420d576dc5ad3abd1e7784ddda603bc9ff4186f6211d079c031d0a302"
-    sha256 arm64_golden_gate: "4316907b3240798feb96c0ccac246806d4c502ade968c066ed2b9cc44ecec386"
-    sha256 arm64_tahoe:       "734be379b4d142c51786562ff8378033c673e5d59f6cefd8d407f7feaa162d4d"
-    sha256 arm64_sequoia:     "4a0d677e57916c1017c1145b976154f0c2e7dafe6c885e3904413a696cf8e5f6"
-    sha256 arm64_linux:       "e38289df30e88de0e038c264c1c6871b50767a3938233756bf22d8098480cc2b"
-    sha256 x86_64_linux:      "b961010bc9552db428f695e8a5521bc828bc93ab4260868758ae66a4537e2186"
+    manifest_sha256 "732be85af48dc41183e72c96f33872a1d269d582621c110535163995935def30"
+    sha256 arm64_golden_gate: "fb9f60ac1f4888ea76601466298a243f0f8ea5b0460280112a57909b5a7bffc2"
+    sha256 arm64_tahoe:       "b4c153e3759a733b28efae07a295cd756e928369acda50eb5e052b30ec83c161"
+    sha256 arm64_sequoia:     "7ae308bee7e8081f33f9e9aff409a05660c3efaf5f150b4a01ae80ab218fc99b"
+    sha256 arm64_linux:       "9b77223a61d15e389d9c980b9d1a4a9447d43d482a3da93dc9c235e4979cfea5"
+    sha256 x86_64_linux:      "bc093b06af452f7dd960da035d6b50aea865123c65df5d2791a2b2280d7345f2"
   end
 
   depends_on "openssl@4"
