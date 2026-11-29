@@ -1,20 +1,18 @@
 class Uncrustify < Formula
   desc "Source code beautifier"
   homepage "https://uncrustify.sourceforge.net/"
-  url "https://github.com/uncrustify/uncrustify/archive/refs/tags/uncrustify-0.83.0.tar.gz"
-  sha256 "1d4d3ab3a991c66eb24cb0a3e690573b4882fd98bc6ec64a01c283998c20dc87"
+  url "https://github.com/uncrustify/uncrustify/archive/refs/tags/uncrustify-0.84.0.tar.gz"
+  sha256 "598d8a47b2d4e162e8466d61dccfd62f72a9f3a74e58318bfc99b1d187d13733"
   license "GPL-2.0-or-later"
   head "https://github.com/uncrustify/uncrustify.git", branch: "master"
 
   bottle do
-    manifest_sha256 "531c08c366d8685d0324fb35028ab82b98a99ad8fd15409813ad2cb9cfd33f50"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b469b747d2ab64f7b64f46cfdb7c4843b7233d203032f437c36881b93194f91"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "134d4f23548f37e9bcd1473e631356aa661c8932f5d0a7e921651b9c2a845476"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e7415d06eeb5fb68674acf1fc13d75bb48c91786067bc1173bf8bf9b3d62111"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "9d7aa4f2db4a166e7ab54f519ca24d77fd03d6a0b1d7f9a6766e71d9898b8faf"
-    sha256 cellar: :any_skip_relocation, sonoma:            "ca8cf7e06ca7c3c4dce17357161c6bfde9916b44737de009ea85c30a5611606d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cc65d0aceb78338ff319e0a29d4e6f74e462dcd2e0e5b873eaba957c1ba7a8a4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "36ee588a84777f80672a003e012b940ae10437a6f546076128c62ff75debc969"
+    manifest_sha256 "e6eed0bea0d55dd5df7ae935e7e47e174c8bcb8c13ae80cf1c461f89e782e49f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "419002ec4194d7315282dca2f00f3df03ba370e7f6b1db4adccdbd24256094b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c789a9eb041756728c6990bfb629ccc7538d7774c3de6c93501ed23c2eb479b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97498e3de7372c9b2693b86a85dbdd617b908f56b6f55094a76086ef46d47033"
+    sha256 cellar: :any,                 arm64_linux:       "cb15e12da8f0ce99631be532567a8a802ad4e1324147a03be1d3e9dbd4f926c2"
+    sha256 cellar: :any,                 x86_64_linux:      "c8a521969be32e94fd413c21cc3564f3dda5563fc7355e05ff1ec756adf9d6ec"
   end
 
   depends_on "cmake" => :build
