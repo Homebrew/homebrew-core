@@ -25,6 +25,13 @@ class ErlangLs < Formula
   depends_on "erlang"
   depends_on "rebar3"
 
+  deny_network_access!
+
+  def fetch
+    ENV.prepend_path "PATH", formula_opt_bin("erlang@28")
+    system "rebar3", "get-deps"
+  end
+
   def install
     ENV.prepend_path "PATH", formula_opt_bin("erlang@28")
     system "make", "PREFIX=#{prefix}", "install"
