@@ -1,8 +1,8 @@
 class Dhcpdump < Formula
   desc "Monitor DHCP traffic for debugging purposes"
   homepage "https://github.com/dhcpdump-org/dhcpdump"
-  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.00/dhcpdump-2.00.tar.xz"
-  sha256 "41c79aa975662f33b1b7acaa0ab4c071b654cc78166c6475e82e3f0cfbe4b009"
+  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.01/dhcpdump-2.01.tar.xz"
+  sha256 "57db400d0d691e24b880692570e908dee0deb60a10f7559b5c41088380c51f1e"
   license "BSD-2-Clause"
 
   livecheck do
@@ -12,14 +12,12 @@ class Dhcpdump < Formula
   end
 
   bottle do
-    manifest_sha256 "c5c1c609b07d4728ea1bb6d33ee2f73370cb344189876a6fbbc4fb2189c9ba2f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a6cf4df59a7a16f4f2379af5b72151b9d8f2f314ce2ee2570714295c81ffe0d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7d8e967b3562351014a01c6158a8e84fa2aaa66eba6cda344148b7c1040e14f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78a5cf4fa7e3f43c35a0fc0f9bfcef0b6564cc22fa29705f6fd7c71968096195"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "6c29f8cddc375fa941d9b2f7093001a09954a61fba0173e78f06f02b8bf3ccbf"
-    sha256 cellar: :any_skip_relocation, sonoma:            "edaea8254e1b3d8d0e1ce8cad5c7a6315ec3baeaa00eb38cc51d59a8722438f0"
-    sha256 cellar: :any,                 arm64_linux:       "9dfb5f7053c6bfe261ab26affdc1d401bc953d3a1d3c0236b270853fd0baa08b"
-    sha256 cellar: :any,                 x86_64_linux:      "0f42ecb8a2a6d0988124c7d03947f91027bb08c27ee8cbee6092e4022fe32bf8"
+    manifest_sha256 "85a7c01cb4989bb3315bee566f240c706215299b865ef43901afc21666e6ce17"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7d69a89c8a29c92997a089ad18aee50596e1745c7da3163bf3c8fa709e4f252"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc46556aa4779777ac76a7923ba5a6a968ea7be1d4080b97dbde0d43c48c9fe0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f483c6619af4d3c6a1ed701ecf07f814f0fc858057af17c6ccc3d513a78b210"
+    sha256 cellar: :any,                 arm64_linux:       "43158fa5aff516742336cf37b5a5516fabfc9dace79804a32bab06c46a9d5457"
+    sha256 cellar: :any,                 x86_64_linux:      "0f97376c1dc29de664ed427907371c7f17a0ee476fad0d86a4815294fe84d9f3"
   end
 
   uses_from_macos "libpcap"
