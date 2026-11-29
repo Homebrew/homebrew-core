@@ -1,8 +1,8 @@
 class Io < Formula
   desc "Small prototype-based programming language"
   homepage "http://iolanguage.com/"
-  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.11.29.tar.gz"
-  sha256 "bf65a5fd81c91bbd0613680b20efdda089b9c8ea350db8b00bd173e310e33023"
+  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.11.30.tar.gz"
+  sha256 "1e436c1d5fdc409ba5d2591ef70fd4cb3d4ca53103e1ab14d2e3095e438dcf64"
   license "BSD-3-Clause"
 
   bottle do
@@ -22,7 +22,15 @@ class Io < Formula
 
   resource "parson" do
     url "https://github.com/kgabis/parson/archive/ba29f4eda9ea7703a9f6a9cf2b0532a2605723c3.tar.gz"
+    version "ba29f4eda9ea7703a9f6a9cf2b0532a2605723c3"
     sha256 "d311cd3d051965485bff1c89a3980df7ad0ee3f9c0f33c18964d8c1cc32ef2cf"
+
+    livecheck do
+      url "https://api.github.com/repos/IoLanguage/io/contents/deps/parson?ref=#{LATEST_VERSION}"
+      strategy :json do |json|
+        json["sha"]
+      end
+    end
   end
 
   deny_network_access!
