@@ -2,9 +2,8 @@ class Puzzles < Formula
   desc "Collection of one-player puzzle games"
   homepage "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
   # Extract https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles.tar.gz to get the version number
-  url "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-20260923.616da16.tar.gz"
-  version "20260923.616da16"
-  sha256 "cc419c8060b4e22be398aa03e30651fbce146eee510645c303fb6f5f1b77b78e"
+  url "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-20261129.8291b01.tar.gz"
+  sha256 "6692bd2f089c92a7fa912c5c6de32a595d20eafe422cc130f027c0349192b7e1"
   license "MIT"
   head "https://git.tartarus.org/simon/puzzles.git", branch: "main"
 
@@ -18,12 +17,12 @@ class Puzzles < Formula
   end
 
   bottle do
-    manifest_sha256 "95222267bd91b8db95669c420ed8d1ceacb35389cb218571a386ef3a1ef50fbf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d2dde5e14b56e30fe518228a95d073c69103d83966e9bda0a136bd6b627ccd5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f37b6594a62e3229ed97777a339ab9c76dc388c1b2564274545fca7bd669689"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45b6378ea2b57396d2585ed89fc028dc07a08eed9b752022e7b32b106ad7e888"
-    sha256                               arm64_linux:       "6b537ec6936749be286578a522797822c71a9ee4aa6081c7f60603a65ac98ebc"
-    sha256                               x86_64_linux:      "6c87fd9ee8319d796dead44d88c6647394bb1cf493cf9979839294db3d14c94d"
+    manifest_sha256 "d81fb5c3f56355deaae36e2309ce698833787f316686848658963665710bfcf3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4bdb4545d4ffe349da92f17373baeb590fe8615c929e45ce6dbdc0e385747a31"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2098f3eec2142d1dcb2a4e50476fc61175f53d7d18fd41c44818fbe2df7cb911"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e965828f415d5cbcb428a87020187fe528b9933f2bf167c2ad3b03819a20875c"
+    sha256                               arm64_linux:       "451b5ba87113f54927d9f7a0618cd9e19e4c6dc6e6c8c749629185ed794b3d14"
+    sha256                               x86_64_linux:      "ab440b68d2d4e26d09ed346d99e4697e7966e1334ff833a2a255e01542d212e3"
   end
 
   depends_on "cmake" => :build
