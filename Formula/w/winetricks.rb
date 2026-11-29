@@ -21,6 +21,8 @@ class Winetricks < Formula
 
   uses_from_macos "unzip"
 
+  deny_network_access!
+
   def install
     bin.install "src/winetricks"
     man1.install "src/winetricks.1"
