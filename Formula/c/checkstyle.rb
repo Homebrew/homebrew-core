@@ -11,8 +11,8 @@ class Checkstyle < Formula
   end
 
   bottle do
-    manifest_sha256 "124aaf307b20eccdc048176bafa0d3cea3a61305d0f7b5657d4b6d9e4418fc44"
-    sha256 cellar: :any_skip_relocation, all: "23ea3679c05a774e053c2e7a293dea0f579f774c5314570ec67547ad9ca86486"
+    manifest_sha256 "304af538f1776ae2cadaf97f02f557d1a00983ad5fe0255c2f8e1c8678e97555"
+    sha256 cellar: :any_skip_relocation, all: "8fd10c68d711a7f5af5ae8023f5321c81a0ab606dce6a0dd15d08b7c2542c306"
   end
 
   depends_on "openjdk"
