@@ -12,12 +12,12 @@ class Bismark < Formula
   end
 
   bottle do
-    manifest_sha256 "0e27de4c7b5e0f4ff5ef515c7dde262723fe641e327afee7961c1209ea36e237"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b2edf9ef4d3e53174417446f9a37273dd8cf1b11a58455e06738b8d6055ecc5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d0959a48de80f9bc21f01df832a9f19a56aaf19e9d2b9aad4726e8809d5f22e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf65cbbb0a8784333c4ca5e053964d03199ca3e94380bb1838716cdb31cb2bb0"
-    sha256 cellar: :any,                 arm64_linux:       "6a695fd9c444bf40a011dbf9931ef265fc307288a27f7ead4c119ef04af84721"
-    sha256 cellar: :any,                 x86_64_linux:      "e84cf58d1a3ae86a191f6c7b92da2c2a0d4412dccf7e4fa5d835a8b0d1bf0a50"
+    manifest_sha256 "c8838d42813cc801c23f7f610d66d7929b01ab8fdc91f32e6037f80ce643e80e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "592f9fc422436137bb26273aa36bf7b0851e041f901a5adedeeda720a91245c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba5f61620432375f5dfec8588cd59fcfa391375cc74a932d631b43ca4d132ee5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7afa7542066861d3fb58bc727320fc73f7e06ef9dc69370918ebf29ab3456095"
+    sha256 cellar: :any,                 arm64_linux:       "cb632bd993687f2985e8a5eea5f2c5ef6b55a8e543fd928d0c123a597145c43f"
+    sha256 cellar: :any,                 x86_64_linux:      "6959c73042ce633eed3a698dde4606880bca09f6b902420220e10f83f461252e"
   end
 
   depends_on "rust" => :build
