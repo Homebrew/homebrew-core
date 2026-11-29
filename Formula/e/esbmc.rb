@@ -39,6 +39,8 @@ class Esbmc < Formula
   # Avoid std::atomic<double> arithmetic, which needs libc++ 18 or newer.
   patch :DATA
 
+  deny_network_access!
+
   def install
     llvm_lib = dep("llvm").opt_lib
     args = %W[

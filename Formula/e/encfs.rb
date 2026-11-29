@@ -26,6 +26,7 @@ class Encfs < Formula
   head do
     url "https://github.com/vgough/encfs.git", branch: "master"
 
+    depends_on "llvm" => :build
     depends_on "rust" => :build
     depends_on "libfuse"
   end
@@ -37,6 +38,12 @@ class Encfs < Formula
   depends_on "pkgconf" => :build
   depends_on :linux # on macOS, requires closed-source macFUSE
   depends_on "openssl@4"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args if build.head?
+  end
 
   def install
     if build.head?
