@@ -1,18 +1,18 @@
 class Libredwg < Formula
   desc "DWG utilities"
   homepage "https://www.gnu.org/software/libredwg/"
-  url "https://ftpmirror.gnu.org/libredwg/libredwg-0.14.tar.gz"
-  sha256 "cb6ee0b078c6d9e0f09d66f1feac33ba6342df88ae544e9f9335fab475218351"
+  url "https://ftpmirror.gnu.org/libredwg/libredwg-0.15.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.gz"
+  sha256 "5e6ffef2d680079e25029a88058ca8a1ccae735924ce0bc576331107da740fe6"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "341499289cf83c3823366f1488ecc4da6adff6be661507b4acaf95bcfac2243f"
-    sha256 cellar: :any, arm64_golden_gate: "52af574f09f32d0b027b86ae788c63bc7abbbd9c4fa60782db4e80a7cc9258b3"
-    sha256 cellar: :any, arm64_tahoe:       "2e5efe7bb02a7067cd67e028da20b90a56d45fb126352d7d963de8ff8c6a2298"
-    sha256 cellar: :any, arm64_sequoia:     "88669a054da909cb7af46735a28230457a623f24fe729e9ba638d49ae883850c"
-    sha256 cellar: :any, arm64_sonoma:      "74a6c08fd39ff26029d8e5b784f878a8081602f7d5f3bb77f7df95849c5c89cd"
-    sha256 cellar: :any, arm64_linux:       "278b4958a068dc54174990420d5ed0f496368f143559551e74332bb395182f65"
-    sha256 cellar: :any, x86_64_linux:      "699b040982d5ba32013f54f09f13883b026c9c9c3bed42e56a8ef0a6193991fd"
+    manifest_sha256 "30db1d1d9211599dc9d478275b74731610e6306d2139e10af6505787f7d48c7c"
+    sha256 cellar: :any, arm64_golden_gate: "5aeddca5b226abc1514ae35d58d152c9c2ffaaac29c516fce2414dfe4b6e4b3f"
+    sha256 cellar: :any, arm64_tahoe:       "1f9851ec9c6ca2568d08103a2553384845f2b5b8736844591d14542440cb5293"
+    sha256 cellar: :any, arm64_sequoia:     "1bd96cc918ad05f71961a904a31dc7b9a48b80bc77d4270777a70d3e7e2ffd4f"
+    sha256 cellar: :any, arm64_linux:       "c5c7578acbe6b171297c1f712a1f14f75e0ca5409627f784265e8d2a58dd094c"
+    sha256 cellar: :any, x86_64_linux:      "a2f2aedebac3f625bce765f89cfa3e98e16bfa9365c9f120189a4dced4c3f7c8"
   end
 
   depends_on "autoconf" => :build
