@@ -9,12 +9,12 @@ class Harlequin < Formula
   head "https://github.com/tconbeer/harlequin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b1da60e5b992e01583377615aa53c79a68c879f2e4381d2b2f0e9d1a6c29d2c1"
-    sha256 cellar: :any, arm64_golden_gate: "991e65115a82cf7a8492f3c7728ff1e360f534cd5bc852bc247ef7317a45c924"
-    sha256 cellar: :any, arm64_tahoe:       "cafa0f170a7f2acc4108410cf0e9aee4d49a33f068b9836d397a4a6d3ed5d144"
-    sha256 cellar: :any, arm64_sequoia:     "62071d2e9d49cb11e8c06e76c8ed94440d3d420ebc4f2b5fedd4294565f459ec"
-    sha256 cellar: :any, arm64_linux:       "90bec23ab073fb2248cfd7e8825ca4a54c1233a19b0846e1fac97a1a3ac23a6c"
-    sha256 cellar: :any, x86_64_linux:      "c46b3a044485781bf5831e33f6907839512b23564098a5d6bf3628f436610e73"
+    manifest_sha256 "c0b98c3a3cfa5962e225afd30321eb16a003a335b45c750b39887cc6248798f1"
+    sha256 cellar: :any, arm64_golden_gate: "d758f545bfd4d8eb663741a26dacc2eb698cb423ea977cee3da6ead07a5fde25"
+    sha256 cellar: :any, arm64_tahoe:       "6178b69acd0554785bacf7d7d44c4e71c27c1ce9ee40d1e802f6634a9a1e0b09"
+    sha256 cellar: :any, arm64_sequoia:     "4dba2a46195fe64e8493fdc7103551e9ff13eacd5df023a3a6c4c1e84c45e521"
+    sha256 cellar: :any, arm64_linux:       "3f024c1a4644cedae0d115b99ceae84597c3818ee05ac7e6dd863dc8e1097cf7"
+    sha256 cellar: :any, x86_64_linux:      "4f499f927a8ce18e50fde0d4480cb4475bf5409da00fb585f342b4ab8beaf2d5"
   end
 
   depends_on "cmake" => :build
