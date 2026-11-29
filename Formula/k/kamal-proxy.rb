@@ -32,16 +32,12 @@ class KamalProxy < Formula
 
     read, write = IO.pipe
     port = free_port
-    pid = fork do
-      exec "#{bin}/kamal-proxy run --http-port=#{port}", out: write
+    with_test_process(bin/"kamal-proxy", "run", "--http-port=#{port}", out: write, signal: "HUP") do
+      system "curl -A 'HOMEBREW' http://localhost:#{port} > /dev/null 2>&1"
+      sleep 2
+
+      output = read.gets
+      assert_match "Starting kamal-proxy", output
     end
-
-    system "curl -A 'HOMEBREW' http://localhost:#{port} > /dev/null 2>&1"
-    sleep 2
-
-    output = read.gets
-    assert_match "Starting kamal-proxy", output
-  ensure
-    Process.kill("HUP", pid)
   end
 end
