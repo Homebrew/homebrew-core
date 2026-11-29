@@ -43,19 +43,10 @@ class Jetty < Formula
     system "#{bin}/jetty --add-module=demos > #{log} 2>&1"
     assert_match "Base directory was modified", log.read
 
-    pid = fork do
-      $stdout.reopen(log, "a")
-      $stderr.reopen(log, "a")
-      exec bin/"jetty", *ENV["JETTY_ARGS"].split
-    end
-
-    begin
+    with_test_process(bin/"jetty", *ENV["JETTY_ARGS"].split, [:out, :err] => [log.to_s, "a"], signal: "KILL") do
       sleep 20 # grace time for server start
       assert_match "webapp is deployed. DO NOT USE IN PRODUCTION!", log.read
       assert_match "Welcome to Jetty #{version.major}", shell_output("curl --silent localhost:#{http_port}")
-    ensure
-      Process.kill 9, pid
-      Process.wait pid
     end
   end
 end
