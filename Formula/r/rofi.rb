@@ -1,8 +1,8 @@
 class Rofi < Formula
   desc "Window switcher, application launcher and dmenu replacement"
   homepage "https://davatorium.github.io/rofi/"
-  url "https://github.com/davatorium/rofi/releases/download/2.1.1/rofi-2.1.1.tar.gz"
-  sha256 "5fe33afce841994eebfc0302ba869e7b9c035b97c26858fb0142a54a1627d3e4"
+  url "https://github.com/davatorium/rofi/releases/download/2.1.2/rofi-2.1.2.tar.gz"
+  sha256 "f5321c8babb2c6cbecd133549f33fbeb62aa3051d8c191d62a2fa748f25d75d7"
   license "MIT"
   head "https://github.com/davatorium/rofi.git", branch: "next"
 
