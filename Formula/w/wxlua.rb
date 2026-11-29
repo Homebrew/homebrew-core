@@ -31,6 +31,8 @@ class Wxlua < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def lua
     Formula["lua@5.4"]
   end
