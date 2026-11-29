@@ -17,7 +17,7 @@ class Teslamate < Formula
   depends_on "elixir" => :build
   depends_on "erlang" => :build
   depends_on "node" => :build
-  depends_on "postgresql@18" => :test
+  depends_on "postgresql@19" => :test
   depends_on "openssl@4"
 
   uses_from_macos "ncurses"
@@ -26,23 +26,31 @@ class Teslamate < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # See https://docs.teslamate.org/docs/installation/unsupported/debian
-    cd "elixir"
-    system "mix", "local.hex", "--force"
-    system "mix", "local.rebar", "--force"
-    system "mix", "deps.get", "--only", "prod"
-    system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
-    system "npm", "run", "deploy", "--prefix", "./assets"
+  allow_network_access! :test
 
-    with_env("MIX_ENV" => "prod") do
+  def fetch
+    cd "elixir" do
+      system "mix", "local.hex", "--force"
+      system "mix", "local.rebar", "--force"
+      system "mix", "deps.get", "--only", "prod"
+      system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
+    end
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+
+    # See https://docs.teslamate.org/docs/installation/unsupported/debian
+    cd "elixir" do
+      system "npm", "run", "deploy", "--prefix", "./assets"
       system "mix", "do", "phx.digest,", "release", "--overwrite"
+      libexec.install Dir["_build/prod/rel/teslamate/*"]
     end
 
     touch "teslamate.env"
     etc.install "teslamate.env"
-    libexec.install Dir["_build/prod/rel/teslamate/*"]
-    bin.install_symlink Dir["#{libexec}/bin/teslamate"]
+    bin.install_symlink libexec/"bin/teslamate"
 
     # Corresponds to https://github.com/teslamate-org/teslamate/blob/main/entrypoint.sh
     (bin/"teslamate_brew_services").write <<~BASH
