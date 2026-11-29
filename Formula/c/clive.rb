@@ -1,20 +1,18 @@
 class Clive < Formula
   desc "Automates terminal operations"
   homepage "https://github.com/koki-develop/clive"
-  url "https://github.com/koki-develop/clive/archive/refs/tags/v0.12.17.tar.gz"
-  sha256 "fda25e28dece565770d192633aee113f8cfc8f24fc974f0a8ecd59a7fe224f3f"
+  url "https://github.com/koki-develop/clive/archive/refs/tags/v0.12.18.tar.gz"
+  sha256 "9bd82d738d36e1198959ffbf31fa7525f17e9210aca5005774729dcece03d026"
   license "MIT"
   head "https://github.com/koki-develop/clive.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5e2d3b2a874642be65967029ec567737909a4e8d1cb5a2ac57ba932f40019aa1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0f25e22abcbb0dc6285fa14bcd19687913c6a95abe6e499aa082f020b73a251"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40adb7ec45e6109de0a0029e42184903c38755a66357eec7eb40a7121256b3be"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40adb7ec45e6109de0a0029e42184903c38755a66357eec7eb40a7121256b3be"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "40adb7ec45e6109de0a0029e42184903c38755a66357eec7eb40a7121256b3be"
-    sha256 cellar: :any_skip_relocation, sonoma:            "5d0f533017db7893b99ca20abd6173c0e8d0f4a63121955c688d511c8110f4cf"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "92664c1c45f1690ce7ccf89e336e4509d2d10ec04cc7401f9e5012e9030b7c6e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "daa51afb0ece345c9695c767927ba439e11e31f1de9ec5026d65737f3652623d"
+    manifest_sha256 "4d53e88384e2ae571f8e6785ccba295a1a5a02972c653ef70572730dfaa43836"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1fe8b55904d62546deff31606ab76a73a26bb662cec35a492a83640a062166f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1fe8b55904d62546deff31606ab76a73a26bb662cec35a492a83640a062166f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1fe8b55904d62546deff31606ab76a73a26bb662cec35a492a83640a062166f7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40f01ac507b7dc24c4d47d4d2cce8211ecdf048a07ff62d194f1fc48898fcb97"
+    sha256 cellar: :any,                 x86_64_linux:      "39ea7d5fb448cb517878c5473fc3b724a0ab6fdc355eed9ea2a925e58cc149c2"
   end
 
   depends_on "go" => :build
