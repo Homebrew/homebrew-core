@@ -1,10 +1,9 @@
 class Memcached < Formula
   desc "High performance, distributed memory object caching system"
   homepage "https://memcached.org/"
-  url "https://www.memcached.org/files/memcached-1.6.45.tar.gz"
-  sha256 "d362c64e6d8d5287153501eabf7c85b4a761432fbf53f5d7b085d0bb1653c1dd"
+  url "https://www.memcached.org/files/memcached-1.6.46.tar.gz"
+  sha256 "a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -28,6 +27,7 @@ class Memcached < Formula
     depends_on "automake" => :build
   end
 
+  depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "openssl@4"
 
