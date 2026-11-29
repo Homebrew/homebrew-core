@@ -4,7 +4,7 @@ class Fricas < Formula
   url "https://github.com/fricas/fricas/releases/download/1.4.0/fricas-1.4.0-full.tar.bz2"
   sha256 "e113c721aaba673226d0806076a12ec82c07562c2954479443047d4264172514"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "3d451f22341bcdc1f302f0c18848d6702cdba5135fa57a572356d241b48b7955"
