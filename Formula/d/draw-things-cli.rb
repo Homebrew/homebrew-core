@@ -1,8 +1,8 @@
 class DrawThingsCli < Formula
   desc "Local inference and LoRA training CLI for Draw Things"
   homepage "https://github.com/drawthingsai/draw-things-community"
-  url "https://github.com/drawthingsai/draw-things-community/archive/refs/tags/v26.1118.0.tar.gz"
-  sha256 "8f6b973607731aaf5c1d8c158cad62fd5785a8ed487b55fb8ae6569f6c523f18"
+  url "https://github.com/drawthingsai/draw-things-community/archive/refs/tags/v26.1128.0.tar.gz"
+  sha256 "4ba4d0696862c667523c1ab05a29dcaecccc0de1a6270ac38fceb6e3e6ea21ec"
   license "GPL-3.0-or-later"
 
   bottle do
