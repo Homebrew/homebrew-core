@@ -2,9 +2,9 @@ class GnuWhich < Formula
   desc "GNU implementation of which utility"
   # Previous homepage is dead. Have linked to the GNU Projects page for now.
   homepage "https://savannah.gnu.org/projects/which/"
-  url "https://ftpmirror.gnu.org/which/which-2.25.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/which/which-2.25.tar.gz"
-  sha256 "1cb83e4f702e60b8211ab5ec4c2afbab1b1dec80209456a7d2faf7584ed225ea"
+  url "https://ftpmirror.gnu.org/which/which-2.26.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/which/which-2.26.tar.gz"
+  sha256 "758dc7d6fb44b9a2812a2884cacc6d19227dd3258d165357381a752cfa94f4b2"
   license "GPL-3.0-or-later"
 
   bottle do
