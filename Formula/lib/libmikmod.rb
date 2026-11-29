@@ -1,8 +1,8 @@
 class Libmikmod < Formula
   desc "Portable sound library"
   homepage "https://mikmod.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/mikmod/libmikmod/3.3.16/libmikmod-3.3.16.tar.gz"
-  sha256 "7b24e41468b0dfe7fae1104ae6a0d7c52e04a65e1851b268c7074e4d06685a53"
+  url "https://downloads.sourceforge.net/project/mikmod/libmikmod/3.3.17/libmikmod-3.3.17.tar.gz"
+  sha256 "5bc13934eea726d6a8d6494ddce76b5a56a0388c1439bc48b857e384b164726b"
   license "LGPL-2.0-or-later"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libmikmod < Formula
   end
 
   bottle do
-    manifest_sha256 "e5f4833636d2ff2968de689c8c34005d3f270fe28582afcfb14c3e06a92e83ce"
-    sha256 cellar: :any, arm64_golden_gate: "7381c5f385a259badb7c64f91e8f0980f74b5d1bd659e2a7c3b071e79b0b2690"
-    sha256 cellar: :any, arm64_tahoe:       "6ea51e8c9075edbd6c69609a1cbbff78dc255ebf65563eef342bb39ce1508b85"
-    sha256 cellar: :any, arm64_sequoia:     "01e0d8558366a914db9912127103d31c30df44667eab6bbaedf98939014e8eec"
-    sha256 cellar: :any, arm64_linux:       "c2f86b6d443462a961be14eb86fae10c310820aeb4158c0b37a26949579800c9"
-    sha256 cellar: :any, x86_64_linux:      "232cf91bec8db7f780a45ce8753662a523f0ce8a6b5114009ddb78cb379ffe05"
+    manifest_sha256 "ab3a79a0a7c47aaabc868d52f647bd4d9fc2e02cd6843ccd4f9f4ec7eacc40a6"
+    sha256 cellar: :any, arm64_golden_gate: "cc30503086a98d3844a1edf32328f0df7fde26a4ac47acf36790881d4f789c75"
+    sha256 cellar: :any, arm64_tahoe:       "e768511022dd20ce7448ddcf6e230edb645fd1cb97dc872a6d54121ceea5f40f"
+    sha256 cellar: :any, arm64_sequoia:     "a5d302cf223972edd5c3824fee228904a98a9145875d788c7ab6cbcccca9364d"
+    sha256 cellar: :any, arm64_linux:       "1180314fb42d25c136e449d7ddab9f098a33023997a3e6fec6e6d6a6662eae9f"
+    sha256 cellar: :any, x86_64_linux:      "f44ce4438d96def94e1062907d9383e1f899f4359b0a2489a0fc3a74a04bac8e"
   end
 
   def install
