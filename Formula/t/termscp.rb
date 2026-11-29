@@ -2,18 +2,18 @@ class Termscp < Formula
   desc "Feature rich terminal file transfer and explorer"
   # https://termscp.veeso.dev is not accessible, upstream bug report, https://github.com/veeso/termscp/issues/420
   homepage "https://termscp.rs"
-  url "https://github.com/veeso/termscp/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "d660d7dc47ce7230d426d3d20a875d2b675d610f3e91b79385fc946f1ec45adf"
+  url "https://github.com/veeso/termscp/archive/refs/tags/v1.2.3.tar.gz"
+  sha256 "ec3f9f01200a3c948c5acd738ed6a7f227e902c7448caa07beefcc37f0e3efcf"
   license "MIT"
   head "https://github.com/veeso/termscp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cbe82db71e3eb08ecc42810862d996d87abbfae5deca881d5cafee58abb4001a"
-    sha256 cellar: :any, arm64_golden_gate: "6e4734f7db2dc7d3837cecd9bc37555c84bd80934670bdedc9521b98e3af9139"
-    sha256 cellar: :any, arm64_tahoe:       "0b40c361a17a5da72c7473c23c08736c4a075b240640c911cd825492155074fe"
-    sha256 cellar: :any, arm64_sequoia:     "1a62ad52c72a57f819332b44d8ea828376a2ac6fffeb9e40f8699b830f2ca6dc"
-    sha256 cellar: :any, arm64_linux:       "05a1199d6f7c1686ab6fda3c651eed1bb5f7a18f733397958d3868a8a20e1795"
-    sha256 cellar: :any, x86_64_linux:      "11f222a9fd6539aedfe329106560a053236b479fbb2691b27f683c4d7dbfd2a1"
+    manifest_sha256 "1936996c0e2c57bd949620fbcd929b060e5cbdf93aee23b8b4184eb47e5e6ab0"
+    sha256 cellar: :any, arm64_golden_gate: "5ceb1ce1f912b20db2e996c1b947cb78c776bd11e9356fa5ff78376ed0640bfc"
+    sha256 cellar: :any, arm64_tahoe:       "a06e03c870553a33727df80995d0f1aea07a28bb377344dc4b6fc33de7ec23c2"
+    sha256 cellar: :any, arm64_sequoia:     "33cf57a04070e3dc951ce8ad2c89cf0c68524b6d730c363e054394729b4aa33d"
+    sha256 cellar: :any, arm64_linux:       "27077e7d19ce0983f8fb57070b50da46bd9a11913d7991a9f6f0b8201f839140"
+    sha256 cellar: :any, x86_64_linux:      "de59381b028f7c3d8594f60cee2660e6f137231c12b832d0daf6c78a2317f7fd"
   end
 
   depends_on "pkgconf" => :build
