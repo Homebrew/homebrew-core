@@ -1,8 +1,8 @@
 class Bismark < Formula
   desc "Bisulfite read mapper and methylation caller"
   homepage "https://github.com/FelixKrueger/Bismark"
-  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.5.1.tar.gz"
-  sha256 "1411b030b0866bd9ba3082ec25783a5110f54703c47e2e00e558627d4df1eaa4"
+  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.6.0.tar.gz"
+  sha256 "98dc84c27167fd749f98cf461109aa6cf1341554a0be0dd9d46b89dcf165ad7c"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/Bismark.git", branch: "master"
 
