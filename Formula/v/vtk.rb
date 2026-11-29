@@ -73,6 +73,8 @@ class Vtk < Formula
     resolves "https://gitlab.kitware.com/vtk/vtk/-/work_items/20014"
   end
 
+  deny_network_access!
+
   def install
     vtkmodules_dir = prefix/Language::Python.site_packages(python3)/"vtkmodules"
     rpaths = [rpath, rpath(source: vtkmodules_dir)]
