@@ -1,8 +1,8 @@
 class Httrack < Formula
   desc "Website copier/offline browser"
   homepage "https://www.httrack.com/"
-  url "https://github.com/xroche/httrack/releases/download/3.51.0/httrack-3.51.0.tar.gz"
-  sha256 "1daa7ec0153ec16e6bea809c2d8829ceddf0e06f74471fa0528ffbf20275f5f1"
+  url "https://github.com/xroche/httrack/releases/download/3.52.0/httrack-3.52.0.tar.gz"
+  sha256 "b88b280c56de520ff0dc4edee2c678bc1ad3a7fd8538021754d78b9469ccb6c2"
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
 
   bottle do
