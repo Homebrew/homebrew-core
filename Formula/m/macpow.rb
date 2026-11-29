@@ -7,10 +7,10 @@ class Macpow < Formula
   head "https://github.com/k06a/macpow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e0c4b6d77bed124054b705ebcf39372fc089d204e8faa726beb0276da6e44fd5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "695c53a338abf6fa3d00ee4464266088ef9a84735cefe3395d2c7d104a2af794"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56d7ca0f96bbc0de2efad0b911174907fede1db1c280b3c62882f11df9251823"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2832f75b5b9190ed33903b9deab84d06ddc2d6d9b96ddcc6e2eaf641bf9acba"
+    manifest_sha256 "85f06f9c72092bb1d940ec5b9bf92e243c14333d4202957bd2c126bdaa1df7ec"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0538b091fc5c1e210eca389d4501042b0206ce9dc498f390e06c0afbed70c7dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "965590c7e5a83b21658be46c53e7bf7de3148da425c4edf370aba248c2070326"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "122c2cb7524fc41cc0518f608074124481f5839ccfc47f7a78a19bc60d91ed21"
   end
 
   depends_on "rust" => :build
