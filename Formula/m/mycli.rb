@@ -3,8 +3,8 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/96/1e/d24faf489daa8686981346adccf4103ea79c63199488526eebbe2d50c5d3/mycli-2.32.1.tar.gz"
-  sha256 "e52fd79530f92ea7395ac7a9c5fe9a22929c8480e3c9b1861f1ca5e8da481d13"
+  url "https://files.pythonhosted.org/packages/d9/51/9f5440986de3bfdb87e7d49f1eca8cc18444d98bd08e08a21d2d8c39738d/mycli-2.32.2.tar.gz"
+  sha256 "99aa8401846a75445141c319b563cfeb51180106370a0fd04a4db1ee8bc7d63b"
   license "BSD-3-Clause"
 
   bottle do
@@ -167,8 +167,8 @@ class Mycli < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/7d/ca/d9d1549c71723eb8fd2af7173b1c22ed065d10107b1b6438453a1b3f2ae2/openai-3.59.0.tar.gz"
-    sha256 "e4e57d5c28bed6efe6483c9f61ba59be13fa16edde4b771cdaf5c7ca70bc9ff1"
+    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
+    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
   end
 
   resource "packaging" do
