@@ -1,10 +1,9 @@
 class Memcached < Formula
   desc "High performance, distributed memory object caching system"
   homepage "https://memcached.org/"
-  url "https://www.memcached.org/files/memcached-1.6.45.tar.gz"
-  sha256 "d362c64e6d8d5287153501eabf7c85b4a761432fbf53f5d7b085d0bb1653c1dd"
+  url "https://www.memcached.org/files/memcached-1.6.46.tar.gz"
+  sha256 "a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,12 +12,12 @@ class Memcached < Formula
   end
 
   bottle do
-    manifest_sha256 "e5b5a77362a4392ba90a041435f5211300ebb9ea83ca7ce8d968bbddbfb4509a"
-    sha256 cellar: :any, arm64_golden_gate: "adcec2656cc32726c9e67fb454b1d9beb7b1309ec5e2a9fe7dc95dc357e64047"
-    sha256 cellar: :any, arm64_tahoe:       "ed2644aa3dcaf9d01babe0119a2c36e61a7d31f6102ac0a76730a2d5b1720dd1"
-    sha256 cellar: :any, arm64_sequoia:     "3a2adb1dcb72fe37ea2088612107cbdc25e4c7c41e032c2ba6bfae891bcd21b2"
-    sha256 cellar: :any, arm64_linux:       "a3be4be81ed3a670a80df36db63c2768f8350af307f5f702e228cc02f59ccd88"
-    sha256 cellar: :any, x86_64_linux:      "8a3a653b86bafa6c73c79b5f4e36c9bea21dcced2c6d84cced8223aa587664e6"
+    manifest_sha256 "7618a232614f235160f7c5aa9456edae8c3e27a6f78741859117353d5118cb7f"
+    sha256 cellar: :any, arm64_golden_gate: "a891294e9915a060510cf9c68b5ee1a80acf0f82497ce6b37e6720aea0dba174"
+    sha256 cellar: :any, arm64_tahoe:       "aceb92e0e428380a13d240ac74a837fd8267cfc93936a9482798688ddfd82309"
+    sha256 cellar: :any, arm64_sequoia:     "0b40610fa5317580c3ba93928fbe59bf3c3e03a8cc01f0321795b0eb93aeefe0"
+    sha256 cellar: :any, arm64_linux:       "4fc96969479d5438c343c3635d81a168430110244e0118593f2ae9e2a9b22bed"
+    sha256 cellar: :any, x86_64_linux:      "69b2c7627da8734d527a78ab5afdf3fb3acbf964e70d8940a71bcf470786e3b6"
   end
 
   head do
@@ -28,6 +27,7 @@ class Memcached < Formula
     depends_on "automake" => :build
   end
 
+  depends_on "pkgconf" => :build
   depends_on "libevent"
   depends_on "openssl@4"
 
