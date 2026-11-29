@@ -1,18 +1,18 @@
 class Pspg < Formula
   desc "Unix pager optimized for psql"
   homepage "https://github.com/okbob/pspg"
-  url "https://github.com/okbob/pspg/archive/refs/tags/5.9.1.tar.gz"
-  sha256 "d61d82a2e8c8980d52d2715bb2cc32bfb20e8a2a15ea15bdb7105a2ff5ea1ac4"
+  url "https://github.com/okbob/pspg/archive/refs/tags/5.9.2.tar.gz"
+  sha256 "f86494dfef4f8d8961ea663a746d17dc3aed5fdf8cc79a566423d3b81a1ab857"
   license "BSD-2-Clause"
   head "https://github.com/okbob/pspg.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5305d052ec40405f078f7096e03141ecc62ac81f7397d6c802a8f03651e12072"
-    sha256 cellar: :any, arm64_golden_gate: "09e68266ea986a95c024d87023451026c91f831e528e6b8a9c8490b10807b458"
-    sha256 cellar: :any, arm64_tahoe:       "110bec0bf578f49195b7fdfa4e22d9cd39c109ab8d2af148096dbb73ca6bda84"
-    sha256 cellar: :any, arm64_sequoia:     "b65c628460a8a5f7393c1c55e56559f1d8c549cf7bf1dd5af3ca7ebcde51330e"
-    sha256 cellar: :any, arm64_linux:       "ec763de30aa6ef014c0610963bd07d294b9d4b6053ed9e99dc6be41d7c4a60d8"
-    sha256 cellar: :any, x86_64_linux:      "5833088f4683898828ad19fe53511e89e0c3236d179c4c9f13a4fb9471c41cf9"
+    manifest_sha256 "a106f7056679c4ced21e6f9af0d6239e728ef04005778b8d6f579519decd978e"
+    sha256 cellar: :any, arm64_golden_gate: "6e38442ed6719f2da63bd4910ba22473633c1aece02e19c17b636feadbd9d1ff"
+    sha256 cellar: :any, arm64_tahoe:       "2659cffde4a04e623e3ac330ad7f10c143ff60086c75f968c167bb5756ad0433"
+    sha256 cellar: :any, arm64_sequoia:     "f80384dcaafe685ca0a0ea847755f24c5357251e9ad12df44d0fc66b5a6ddc5a"
+    sha256 cellar: :any, arm64_linux:       "94e081093fa23a4932d09580eb8794076f06ffb5b29671d9bcaed02e1f02b839"
+    sha256 cellar: :any, x86_64_linux:      "e2c65cfd7bb892354155e46cbf28e545d0673687e470d2b4ff7b62fd27c00c21"
   end
 
   depends_on "pkgconf" => :build
