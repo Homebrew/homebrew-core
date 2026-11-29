@@ -1,10 +1,9 @@
 class GnustepBase < Formula
   desc "Library of general-purpose, non-graphical Objective C objects"
   homepage "https://www.gnustep.org/"
-  url "https://github.com/gnustep/libs-base/releases/download/base-1_31_1/gnustep-base-1.31.1.tar.gz"
-  sha256 "e7546f1c978a7c75b676953a360194a61e921cb45a4804497b4f346a460545cd"
+  url "https://github.com/gnustep/libs-base/releases/download/base-1_32_0/gnustep-base-1.32.0.tar.gz"
+  sha256 "65222e80a9f2afec40da2f1080f0c66a65a065706398ad6d87a0f7c127ca629e"
   license "GPL-2.0-or-later"
-  revision 4
   compatibility_version 1
 
   livecheck do
@@ -49,13 +48,6 @@ class GnustepBase < Formula
 
   fails_with :gcc do
     cause "GCC Objective-C support is insufficient"
-  end
-
-  patch do
-    url "https://github.com/gnustep/libs-base/commit/bace6f54fd5fb882cb3adc79c87cc82d5c6d9c70.patch?full_index=1"
-    sha256 "7b8a8a4465c5807ff6df48a23b9a3085eaa7ff0fef44bf8aeb4c7d9d05df10bf"
-    type :backport
-    resolves "https://github.com/gnustep/libs-base/issues/589"
   end
 
   deny_network_access!
