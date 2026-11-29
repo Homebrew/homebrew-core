@@ -1,21 +1,19 @@
 class GameMusicEmu < Formula
   desc "Videogame music file emulator collection"
   homepage "https://github.com/libgme/game-music-emu"
-  url "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.5.tar.gz"
-  sha256 "8531678502451c2cf04248cda45c8b4645e19fcfb63e6a7ec2549641c47bb392"
+  url "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.6.tar.gz"
+  sha256 "26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d"
   license one_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://github.com/libgme/game-music-emu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6f2eff98f6b95e529c7abd6169d97b22bd2f6344865409fe7228d54129eb256b"
-    sha256 cellar: :any,                 arm64_golden_gate: "3b880a6e5bb5184e4fe39c25144d5f877a3a9020be5abe278f82d6849c885414"
-    sha256 cellar: :any,                 arm64_tahoe:       "19b1c4f3047bfe80135bcafe84bbccb56b9771d36ecb7a5e02d3b9e1595fd395"
-    sha256 cellar: :any,                 arm64_sequoia:     "0b676cefce47fae8276bbd21f3e446b95f2c87f065bfaf498db2950a404a33d2"
-    sha256 cellar: :any,                 arm64_sonoma:      "0b4a845baf5d9a8827eb9a87be3da1f187501641e5c7c0c732dca6a5c140a090"
-    sha256 cellar: :any,                 sonoma:            "9408ded8839fe3d477632fc55da1aa4b179100dad3ca8d993f7a957d5f4d734f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "390ae9dba17bc5ab1c6f97c482e75fe870c6647f42b5684be5aa67adb00ce5f3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ab8380ec3254fee092a5d3bc8b5c03bd794cdae031613ec3811fbe9db92d49d7"
+    manifest_sha256 "d6cec6271517322baf7ef3b2118ce5d5d32b81faa44fb1f0545f3cf00e94538b"
+    sha256 cellar: :any, arm64_golden_gate: "a0763683cdf9358817319602a361950762b4681190d85dbba4f6aa2684ce42d0"
+    sha256 cellar: :any, arm64_tahoe:       "36945554c58a358b3ecbbfd68c9a37933340dd724e123776e44942de9c65eaa0"
+    sha256 cellar: :any, arm64_sequoia:     "76c969c1cc16c0d3dd387c9111c840abc4b0afff5c6dcf36bbb8c551ba8162a9"
+    sha256 cellar: :any, arm64_linux:       "dd340c6e6f2abf334c0ddb0e7b55e0904cee033d1a477c313c4dba993411b4a6"
+    sha256 cellar: :any, x86_64_linux:      "e726df372bad376138ed3992c5b1e204358c353217ea6721d41170415fe4fb23"
   end
 
   depends_on "cmake" => :build
