@@ -1,15 +1,15 @@
 class Duck < Formula
   desc "Command-line interface for Cyberduck (a multi-protocol file transfer tool)"
   homepage "https://duck.sh/"
-  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-5-4.tar.gz"
-  version "9.5.4.45528"
-  sha256 "dce8e54c5f7b813b3cc42595f939b1f0135679cb4c802a5c0a1c4464a7086c75"
+  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-6-0.tar.gz"
+  version "9.6.0.46406"
+  sha256 "5f7e04a2c3ca32f7d35069f4d53b7d424f8b8f31936656fb6df68a011f21ff02"
   license "GPL-3.0-only"
   head "https://github.com/iterate-ch/cyberduck.git", branch: "master"
 
   livecheck do
-    url "https://dist.duck.sh/"
-    regex(/href=.*?duck[._-]v?(\d+(?:\.\d+)+)[._-][^"]*?\.deb/i)
+    url "https://version.cyberduck.io/changelog.rss"
+    regex(/Cyberduck[._-]v?(\d+(?:\.\d+)+)\.zip/i)
   end
 
   no_autobump! because: :incompatible_version_format
@@ -66,6 +66,9 @@ class Duck < Formula
     url "https://github.com/apple/openjdk/archive/refs/tags/iTunesOpenJDK-1014.0.2.12.1.tar.gz"
     sha256 "e8556a73ea36c75953078dfc1bafc9960e64593bc01e733bc772d2e6b519fd4a"
   end
+
+  # Skip the build number plugin needing `.git` and the unused Linux rpm/deb packages
+  patch :DATA
 
   def install
     # Consider creating a formula for this if other formulae need the same library
@@ -156,8 +159,10 @@ class Duck < Formula
     end
 
     revision = version.to_s.rpartition(".").last
-    system "mvn", "-DskipTests", "-Dconfiguration=default", "-Dgit.commitsCount=#{revision}",
-                  "--projects", "cli/#{os}", "--also-make", "verify"
+    args = %W[-DskipTests -Dconfiguration=default -Dgit.commitsCount=#{revision} --projects cli/#{os} --also-make]
+    # The `installer` profile building `duck.bundle` is only activated with `CI` set
+    args << "-Pinstaller" if OS.mac?
+    system "mvn", "verify", *args
 
     libdir, bindir = if OS.mac?
       %w[Contents/Frameworks Contents/MacOS]
@@ -195,3 +200,30 @@ class Duck < Formula
     assert_equal "93fb96b0f48a20ff5be0d9d9d3c4a986b469cb853131f9d5fe4cc9cecbc8b5b5", (testpath/"test").sha256
   end
 end
+
+__END__
+--- a/pom.xml
++++ b/pom.xml
+@@ -844,6 +844,7 @@
+                 <configuration>
+                     <repositoryDirectory>${main.basedir}</repositoryDirectory>
+                     <runOnlyAtExecutionRoot>false</runOnlyAtExecutionRoot>
++                    <skip>true</skip>
+                 </configuration>
+             </plugin>
+             <plugin>
+--- a/cli/linux/build.xml
++++ b/cli/linux/build.xml
+@@ -51,12 +51,6 @@
+         <copy file="${setup}/deb/duck.postrm" tofile="${build.resources}/postrm"/>
+         <copy file="${license}" tofile="${build.resources}/copyright"/>
+         <antcall target="jpackage">
+-            <param name="type" value="rpm"/>
+-        </antcall>
+-        <antcall target="jpackage">
+-            <param name="type" value="deb"/>
+-        </antcall>
+-        <antcall target="jpackage">
+             <param name="type" value="app-image"/>
+         </antcall>
+     </target>
