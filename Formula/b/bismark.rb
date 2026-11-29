@@ -1,8 +1,8 @@
 class Bismark < Formula
   desc "Bisulfite read mapper and methylation caller"
   homepage "https://github.com/FelixKrueger/Bismark"
-  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.5.0.tar.gz"
-  sha256 "d81688b1457be6e1238cf2e353face61d5c2cb91ebcf1a108934517a3074e440"
+  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.5.1.tar.gz"
+  sha256 "1411b030b0866bd9ba3082ec25783a5110f54703c47e2e00e558627d4df1eaa4"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/Bismark.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Bismark < Formula
   end
 
   bottle do
-    manifest_sha256 "b9fe5ee157769e13fc6c7292128ccca339303fa8e0e78d68f85deabbd12f426d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad132d3db498156295dbb1fe6f54a44f38644ae0d879c687d2bb422b05458f45"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "039c171563d58638b7663b13d93a4862f807ecea0f9fdc05543da1f7635671c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37650678f4e60ca346fa66f69238ffc8223820b9b06dc4cc770c0fce3153941e"
-    sha256 cellar: :any,                 arm64_linux:       "16f83cc4e822c9b578f4288fa12bb8eb7fb5e3e7ed3e2b8cd59922bd0100e873"
-    sha256 cellar: :any,                 x86_64_linux:      "1be71673ad53f0430de7967b4111a4120ec6b845d14e6d62d17d76aa914232ca"
+    manifest_sha256 "0e27de4c7b5e0f4ff5ef515c7dde262723fe641e327afee7961c1209ea36e237"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b2edf9ef4d3e53174417446f9a37273dd8cf1b11a58455e06738b8d6055ecc5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d0959a48de80f9bc21f01df832a9f19a56aaf19e9d2b9aad4726e8809d5f22e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf65cbbb0a8784333c4ca5e053964d03199ca3e94380bb1838716cdb31cb2bb0"
+    sha256 cellar: :any,                 arm64_linux:       "6a695fd9c444bf40a011dbf9931ef265fc307288a27f7ead4c119ef04af84721"
+    sha256 cellar: :any,                 x86_64_linux:      "e84cf58d1a3ae86a191f6c7b92da2c2a0d4412dccf7e4fa5d835a8b0d1bf0a50"
   end
 
   depends_on "rust" => :build
