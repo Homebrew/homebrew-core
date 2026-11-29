@@ -3,8 +3,8 @@ class ArxivLatexCleaner < Formula
 
   desc "Clean LaTeX code to submit to arXiv"
   homepage "https://github.com/google-research/arxiv-latex-cleaner"
-  url "https://files.pythonhosted.org/packages/02/23/86755a9722b62e8f24fe090755e2b8b6454f304f1eff86126ecf257e9fbe/arxiv_latex_cleaner-1.4.0.tar.gz"
-  sha256 "7c52ca979909ea0dbfa8b0ee7f8bb76cbb0c81a4b6c52e7b348b550b32e72be5"
+  url "https://files.pythonhosted.org/packages/d6/58/821d6ceb815eee35bbc45a4c46b28fc2154c03f599cb8cd7ca9cea7e53df/arxiv_latex_cleaner-1.4.2.tar.gz"
+  sha256 "fca5712358cfc499bdc1baf381d661ab9f502103edb43882f7ec90b63b61665d"
   license "Apache-2.0"
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
