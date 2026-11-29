@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-3.10.tar.bz2"
-  sha256 "70444c2c71dc246eee3a8a31cd9807b450a647364249d43882bd32ed4f2c5a0f"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.0.tar.bz2"
+  sha256 "efa35b0c615a69c2dc005ff6a6b0790b544f83b9131975c0e38e8f6c378c14bd"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -32,18 +32,19 @@ class GraphTool < Formula
 
   depends_on "boost"
   depends_on "boost-python3"
+  depends_on "cairo"
   depends_on "cairomm"
   depends_on "gmp"
   depends_on "numpy" => :no_linkage
   depends_on "python@3.15"
   depends_on "scipy" => :no_linkage
+  depends_on "xz"
   depends_on "zstd"
 
   uses_from_macos "expat", since: :sequoia
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 2100
-    depends_on "cairo"
     depends_on "libomp"
     depends_on "libsigc++"
   end
