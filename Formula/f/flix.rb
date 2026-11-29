@@ -1,8 +1,8 @@
 class Flix < Formula
   desc "Statically typed functional, imperative, and logic programming language"
   homepage "https://flix.dev/"
-  url "https://github.com/flix/flix/archive/refs/tags/v0.80.0.tar.gz"
-  sha256 "7a6bdc6d87b607001122e82846bf113d74b5dc6615f1b532015d354537efcc83"
+  url "https://github.com/flix/flix/archive/refs/tags/v0.81.0.tar.gz"
+  sha256 "5cfa30b79539152b2dfad148e69999ddef47c52e42809c579042dcb7d855550b"
   license "Apache-2.0"
   head "https://github.com/flix/flix.git", branch: "master"
 
@@ -12,8 +12,8 @@ class Flix < Formula
   end
 
   bottle do
-    manifest_sha256 "3e84682cf1acea76959afc8f28bc8d84d7ab20a942e06b050f7b6f44f96581db"
-    sha256 cellar: :any_skip_relocation, all: "b534a13557372bee17af0e3d22ef52635be7b87e57991d64085881fd21202563"
+    manifest_sha256 "727879d8de0f55b32617a915a4ad97d089549c58ddfecce4c33fa350b1dca03a"
+    sha256 cellar: :any_skip_relocation, all: "9cac68b8c6d9a5c6e6de1bfd08d673ad77327b41677a58c03db24799ec18bcec"
   end
 
   depends_on "mill" => :build
