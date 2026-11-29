@@ -6,12 +6,8 @@ class N8nMcp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7202d2d3bfe4ab21464be55e8004f82c34ae83ed105351083e49d9b9aa791e29"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e05b84ab574dc7aa788d4c34ed3f991b4645106a9490e01568c19d696909e7c7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27e1a8a5ea22094a0a5e5e8b0e34e279f6282d457ebe393a5f75656c349c07a1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e05b84ab574dc7aa788d4c34ed3f991b4645106a9490e01568c19d696909e7c7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e05b84ab574dc7aa788d4c34ed3f991b4645106a9490e01568c19d696909e7c7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e05b84ab574dc7aa788d4c34ed3f991b4645106a9490e01568c19d696909e7c7"
+    manifest_sha256 "5a566d769bf72826c5ac07ffaf65e1f4e3cb8f2158790a40abb81c88aa0d967a"
+    sha256 cellar: :any_skip_relocation, all: "079e9d57bcbc156669cc23683a37a3b2cb761ebb18649bdfd31706d9b321469d"
   end
 
   depends_on "node"
