@@ -4,6 +4,7 @@ class Ocicl < Formula
   url "https://github.com/ocicl/ocicl/archive/refs/tags/v2.21.0.tar.gz"
   sha256 "4ed3f547768d412f7910e3ce2d1067f8fb426a4de65094ed748078b7e59375a5"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "60d58ea055ae1e0049a8f1e4caafafc62375ac47ed08f81ac35dfd1420502454"
