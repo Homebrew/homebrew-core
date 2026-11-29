@@ -59,9 +59,10 @@ class Logcli < Formula
       s.gsub! "/tmp", testpath
     end
 
-    spawn formula_opt_bin("loki")/"loki", "-config.file=loki-local-config.yaml"
-    sleep 3
+    with_test_process(formula_opt_bin("loki")/"loki", "-config.file=loki-local-config.yaml") do
+      sleep 3
 
-    assert_empty shell_output("#{bin}/logcli --addr=http://localhost:#{port} labels")
+      assert_empty shell_output("#{bin}/logcli --addr=http://localhost:#{port} labels")
+    end
   end
 end
