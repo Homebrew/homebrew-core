@@ -25,6 +25,8 @@ class Digitemp < Formula
 
   depends_on "libusb-compat"
 
+  deny_network_access!
+
   def install
     mkdir_p "build-serial/src"
     mkdir_p "build-serial/userial/ds9097"
