@@ -1,18 +1,18 @@
 class Chainsaw < Formula
   desc "Rapidly Search and Hunt through Windows Forensic Artefacts"
   homepage "https://github.com/WithSecureLabs/chainsaw"
-  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.0.tar.gz"
-  sha256 "2f30875fac34ca8482ddf3de888949f94a5983cda35e4ee81abe78e19175c87e"
+  url "https://github.com/WithSecureLabs/chainsaw/archive/refs/tags/v2.18.1.tar.gz"
+  sha256 "68b9abf1037ab0460554cfc3fa1d2d79505204fa2fea2b2b0547e39d5a99603e"
   license "GPL-3.0-only"
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
   bottle do
-    manifest_sha256 "52729b72265864c83252fb72515340dde25d32e20081c22a9a7b07aa7b1a9fb2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b728684fcfe4e10716e1ef2272dc2f447eec097db3be31ce458f6d386d9bb9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cb643a20618d755be4009ff058fd2ab766cdc995ba5622f608881b332624d55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc4fd5a7f779623eac609143daa376704da1b3c82276d2ae8cd84baecd07446e"
-    sha256 cellar: :any,                 arm64_linux:       "0f6c1282c4b9192bdc1e333cacd331c78bcfd414726b6cee1b09cd03ccb41f74"
-    sha256 cellar: :any,                 x86_64_linux:      "30c3fa969b93fea3bad35efed4c5c2fb421ba2bf1778c15cd7f3ec3194797a1d"
+    manifest_sha256 "ce32fe412e95a351fb80e5e9395b47c5bd4fa4a36210352b0df921af9c491e82"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49b1bcbab58288d6570c40c39bffc5c3766ff59e1d0d5942d1ecc2ff446be8dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f66321484360158cdae0d9ebe1e0d25d9fbb6b35ebb046453c840889dd4acdf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb5edceabaef539efd82187c352c0baac47e7f402bec5931f5c8b68d5353256c"
+    sha256 cellar: :any,                 arm64_linux:       "e3af2836366908b6897d38e5bf07ab55255963585d085533538bf78c6d7138ae"
+    sha256 cellar: :any,                 x86_64_linux:      "7fedd6122c2eacd05451fec8180aea63a70647c490c6426e970eedf465d95f41"
   end
 
   depends_on "rust" => :build
