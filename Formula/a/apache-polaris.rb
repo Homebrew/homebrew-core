@@ -1,8 +1,8 @@
 class ApachePolaris < Formula
   desc "Interoperable, open source catalog for Apache Iceberg"
   homepage "https://polaris.apache.org/"
-  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.9.0.tar.gz"
-  sha256 "272cca5ea964339a48fc9cf2e6d5548107ce2160e26bc048695020fe39706089"
+  url "https://github.com/apache/polaris/archive/refs/tags/apache-polaris-1.9.1.tar.gz"
+  sha256 "67f472d661ac4dea61b82bf5fc8ba2a0cf8b63727f839fdbc613c15f1a225834"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class ApachePolaris < Formula
   end
 
   bottle do
-    manifest_sha256 "6e5bfa7ee29ca7ceaf0c3212f69cc7c4a3d211fdb570da592176718058ce1872"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0ac5bec114d12a4f0b6e942823f6f166062a99bb0384d4257460682f3f7ce3e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb9e0aa6bb8b2fdc360ad34cdc16e489f7f6c3a03d1905a61d6673a0fd15cf10"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "31ad1440589b42e3b985dfa1ae18a6da5557f3ed7ff4c29de7539325dbd9f176"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "da502dfc18d4619cb9455ded9cdcce58ec703eb7cde3e40b0551a2632aa44704"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c971aed910476b6617b947895ed9c735c4f7056729e41cd68c755fc7b9440a78"
+    manifest_sha256 "6ce3a3469791d2a46bac2b9a39cf51f7d7393740dd0b0e1ca5937e4f25b08bdc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8e9cbf450f0f0d84b19ab159a172020b72d0900bda11309e82d9c114a2e92a9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b0774b23a6d468b5ae8b47a974fd4e16ded386ed3b7f45ff490f34be9e90678e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b579b9ab3127c8394c686a4e1cb6cf0e170c084ddb25de34ddca95234ad4275"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "002ca9e15830a1afa823b3cecde0f9fd360a96ef9ce9141ebba46aa04ffdea73"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9a5887bf0072d7f24051bdcac09246a4e689e0e77eb95e701c1ceb7df0ea7333"
   end
 
   depends_on "gradle" => :build
