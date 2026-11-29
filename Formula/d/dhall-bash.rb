@@ -38,7 +38,12 @@ class DhallBash < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+  def args = ["--allow-newer=base,containers,template-haskell"]
+
+  def fetch
     if build.stable?
       # Backport support for GHC 9.10
       odie "Remove resource and workaround!" if version > "1.0.41"
@@ -47,12 +52,13 @@ class DhallBash < Formula
       inreplace "#{name}.cabal", "text                      >= 0.2      && < 2.1",
                                  "text                      >= 0.2      && < 2.2"
     end
-
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
-
     cd "dhall-bash" if build.head?
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
+    cd "dhall-bash" if build.head?
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 
