@@ -1,8 +1,8 @@
 class Clive < Formula
   desc "Automates terminal operations"
   homepage "https://github.com/koki-develop/clive"
-  url "https://github.com/koki-develop/clive/archive/refs/tags/v0.12.17.tar.gz"
-  sha256 "fda25e28dece565770d192633aee113f8cfc8f24fc974f0a8ecd59a7fe224f3f"
+  url "https://github.com/koki-develop/clive/archive/refs/tags/v0.12.18.tar.gz"
+  sha256 "9bd82d738d36e1198959ffbf31fa7525f17e9210aca5005774729dcece03d026"
   license "MIT"
   head "https://github.com/koki-develop/clive.git", branch: "main"
 
