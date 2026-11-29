@@ -1,8 +1,8 @@
 class Commitlint < Formula
   desc "Lint commit messages according to a commit convention"
   homepage "https://commitlint.js.org/#/"
-  url "https://registry.npmjs.org/commitlint/-/commitlint-21.2.4.tgz"
-  sha256 "2943f4661aefbe10ccdb2a5da1b795e92b475a821eece7a687094a100619b4b6"
+  url "https://registry.npmjs.org/commitlint/-/commitlint-21.3.0.tgz"
+  sha256 "69577795a45180b3c39edffb84f3a5b3bcffdc9c10287d7ef04fcf11ef447823"
   license "MIT"
 
   bottle do
