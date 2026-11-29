@@ -8,14 +8,12 @@ class GnuWhich < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "f560a2b4ef1c6ae72e87f3a14e347ce638cebb068737d2b4f57ecd92e3b8c20e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d7831cea0890480d06c5a63d93bc3d867e5926a1ffc2aa718aa7f3f3c655dafa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c60eef184cebfc5062ed02eb9e7e5ad318666427399fc1bba804831f4dac4c97"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aef34aeb6d43af64a60914a19483da99bbf430107adf5668c6e77872254fdb50"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "9fc44e542bd27b51dd2ec27b208a93f29fbcf177716fee27616ed624bb0192d3"
-    sha256 cellar: :any_skip_relocation, sonoma:            "fed8cbaaf03246121a0c7b50201693894f1bfa86aef25cfe4024ac6943462708"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "01024cb856e5918d9ace6d021848e8d512a24ed6a6ab77898b5430d81b143bbc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c71ab83aed2402d38566a99d30a9421a86fb8bffac25d66f5beeac27a576c096"
+    manifest_sha256 "2a3e3797dceda262d014ffb74d9c2c5d7759ccb64519f818be721665be80f647"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de82ad0140ea0b55e81ee61e81cb4d372cbf8da21b8eacbb728eee592d8f2e61"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "63ea2b93195dec34612ba6a5fb09788041a73f5e7058d9f2039baa141850ba8b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e58b8e68927ecdacc3b7ba72472d6daf30599dad8d4ccb254d42014e8a8c767b"
+    sha256 cellar: :any,                 arm64_linux:       "151fa67dc4737f259c6e371317332900278f00ca4fbb605a394900dfbfcf5cce"
+    sha256 cellar: :any,                 x86_64_linux:      "13dc841ae19c501479b2daec9f0f44470db7b51c2b35b8701446aa6485446a94"
   end
 
   deny_network_access!
