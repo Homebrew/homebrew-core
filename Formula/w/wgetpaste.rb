@@ -12,6 +12,8 @@ class Wgetpaste < Formula
 
   depends_on "wget"
 
+  deny_network_access!
+
   def install
     bin.install "wgetpaste"
     zsh_completion.install "_wgetpaste"
