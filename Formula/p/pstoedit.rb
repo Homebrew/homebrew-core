@@ -1,8 +1,8 @@
 class Pstoedit < Formula
   desc "Convert PostScript and PDF files to editable vector graphics"
   homepage "http://www.pstoedit.net/"
-  url "https://github.com/woglu/pstoedit/archive/refs/tags/v4.3.tar.gz"
-  sha256 "36dfdc79c750930dd57e2c4a4dee2a6ab1a1fe65cd8fc4dc047dbfb6f2cfa15b"
+  url "https://github.com/woglu/pstoedit/archive/refs/tags/v4.4.tar.gz"
+  sha256 "da1ba1f1ef9c96f2b8845fafb430f0492314eafb7570976f4c5b44a97bb20fd3"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -19,6 +19,7 @@ class Pstoedit < Formula
   end
 
   depends_on "autoconf" => :build
+  depends_on "autoconf-archive" => :build
   depends_on "automake" => :build
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
