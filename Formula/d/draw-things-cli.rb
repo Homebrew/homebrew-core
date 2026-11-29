@@ -1,15 +1,15 @@
 class DrawThingsCli < Formula
   desc "Local inference and LoRA training CLI for Draw Things"
   homepage "https://github.com/drawthingsai/draw-things-community"
-  url "https://github.com/drawthingsai/draw-things-community/archive/refs/tags/v26.1118.0.tar.gz"
-  sha256 "8f6b973607731aaf5c1d8c158cad62fd5785a8ed487b55fb8ae6569f6c523f18"
+  url "https://github.com/drawthingsai/draw-things-community/archive/refs/tags/v26.1128.0.tar.gz"
+  sha256 "4ba4d0696862c667523c1ab05a29dcaecccc0de1a6270ac38fceb6e3e6ea21ec"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "7475629549e1c786f631e131a0d58fc39ba4e734e0351df0f7d95233f450ba0c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49f9668ff1058453b6e6195f0fe120058a9adc0be36b4010f934fadc13859440"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "642a6652bcb502c4dec0ba7b6a5a7343e41c1e344fd8a7d9a3a1e8229ce43db7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7101b8ba38e7a9b392f2c3589c8d123ebeafd2886ba91aa1ce1df60c0e249956"
+    manifest_sha256 "e732ac554e85b857ca20738c2fca9fdd22418829aa9ead528fba6922fe5de6ef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b98f1a11eea46ab920b27e49014d28e7be23566f9c459dd0177598ba2b3b5f3d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "729cd7cf496c7f75e0b6572f280bebd2a05f871ae79ac3478b890631d68586d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5546ec6dd87930e5bb26f61cf0aa9756fc90d1513d62d66fe5cfe8dec7eee526"
   end
 
   depends_on xcode: ["26.3", :build]
