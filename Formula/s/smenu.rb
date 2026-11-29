@@ -1,8 +1,8 @@
 class Smenu < Formula
   desc "Powerful and versatile CLI selection tool for interactive or scripting use"
   homepage "https://github.com/p-gen/smenu"
-  url "https://github.com/p-gen/smenu/releases/download/v1.5.0/smenu-1.5.0.tar.bz2"
-  sha256 "2de2217d322a5e28cb20f9128e60df6c00b4e8e8879381ac8ed8bdcdccc4c5ca"
+  url "https://github.com/p-gen/smenu/releases/download/v1.6.0/smenu-1.6.0.tar.bz2"
+  sha256 "dd7affa67149b5ebb792764cf70ed982712b4008352aed3a43f7dad6b8bbe7dd"
   license "MPL-2.0"
 
   # Exclude release candidate tags
@@ -12,16 +12,12 @@ class Smenu < Formula
   end
 
   bottle do
-    manifest_sha256 "7365c50ba4059b4dcc896875a4b8b1a5eaee130d8c820acc640cb78ccaa63e6d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9613f6e672ec4724e72b07149f6a8d4f31285e07de935cc071a7239ce919331b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "78a219ab9e9b09653e73a48168c5acf40cf2f2cbe40d4cb3280baab5fbd6bd60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "680882f063d437bba1303cea04f8f9124f0b968c842c2604684146716631eade"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "4b8d5074b8284658922ef4cd3590cfa37c26d9decfe9a83b79d807d1031849b6"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "06eec1603896abc1d532b34543758e15560c5146bc1a6c54ce49254c25c794ad"
-    sha256 cellar: :any_skip_relocation, sonoma:            "491e32cc6c966d6edbeedae5c8b76968b28a7f07e522ff22bbcab1a040424795"
-    sha256 cellar: :any_skip_relocation, ventura:           "680bc214f78a5a4dbb8668244a4c700fbe1d54fe41547fb73bf694c4d7048057"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e85de8deb4fd6158ba1d6d22dc58c1364ece296b58dcb87027ded530e24d7e76"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fb922f2d14b6ee961ce7f50015069b2877a539fe14e9661b63d2a195df3b83fa"
+    manifest_sha256 "57dfd902af6feb871460e4acc09aad981ae7b7f6b8a4e69bc68178dfbad2752c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9558f2bb6d765c4ec8661d62606c41118a4811def61a8337b491d973a2ab9cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26050c0fa1f581ad189544cce44e5e7e2de81d060958968baf232c5659080d91"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81410daf2356d0b83bdf8dc5e768f2e51555ca3f7706d2941a8336e228c27041"
+    sha256 cellar: :any,                 arm64_linux:       "84171879fac33ccc3afaa67f552a048deb2a6b3a39e45758e0950e58d22d6273"
+    sha256 cellar: :any,                 x86_64_linux:      "e1e2284eb6a5ef17cb957d0d7223cefdaac8da0ca6c22c2660cd5fd9f1c39863"
   end
 
   uses_from_macos "ncurses"
