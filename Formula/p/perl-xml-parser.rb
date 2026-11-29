@@ -1,10 +1,9 @@
 class PerlXmlParser < Formula
   desc "Perl module for parsing XML documents"
   homepage "https://github.com/cpan-authors/XML-Parser"
-  url "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz"
-  sha256 "a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58"
+  url "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz"
+  sha256 "d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311"
   license "Artistic-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/cpan-authors/XML-Parser.git", branch: "main"
 
