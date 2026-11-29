@@ -1,8 +1,8 @@
 class Dnote < Formula
   desc "Simple command-line notebook"
   homepage "https://www.getdnote.com"
-  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.18.1.tar.gz"
-  sha256 "e9c71470cd1b0e82d252388d29a4817a8821010618465f631d62902576b11ba2"
+  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.19.0.tar.gz"
+  sha256 "072b61dbd5820f7cd9c1648fed2a8591651f72da4196684a88a073ac6043bf1d"
   license "Apache-2.0"
   head "https://github.com/dnote/dnote.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Dnote < Formula
   end
 
   bottle do
-    manifest_sha256 "310f05f60d0874b4c8197f888d8c0d956f6785e899db8259e9c909188f8e4784"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "872f619fcd080164917f4ccc947322afb7d039e7bf5202970588f33ec53de5f7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fdc4fe74ec4102f82674b4a117cc302c9d663aca664b88c6995079b1295380e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9d15b34e9fbf9b673edc1f20b8ff37f3cd72866a58270fbfecc8af3e180d3bc"
-    sha256 cellar: :any,                 arm64_linux:       "b35424b84c73df4d9b69aa1650eaca954ca96bb95465191e43821a92afdbaad8"
-    sha256 cellar: :any,                 x86_64_linux:      "67036b3177dc5ee8e3e9aee5f38e74e1b70e189153d157188bbd7124dec9b26d"
+    manifest_sha256 "a2261764968294c5f094843930d113492cd342b2e3b65615d10a6a2d1f6f249b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27420ee17b65ef1aff4354988cfce08638bc5a6adc3a5ed89950ae9334513ae8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8040f5b0f605e384a16dfff0f2ecf9af6511489d047e064d8e6fe7be73e5510"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c27ee958e04c3adafab6c9a869d8a903f88a9eac0ca9fd92fc167aeb29dfdc04"
+    sha256 cellar: :any,                 arm64_linux:       "54442fe640cc5d081122af2fd921323c0c2011209a1242ac6f8d48282b18206a"
+    sha256 cellar: :any,                 x86_64_linux:      "e996476e0c0fd896976c9349cd677129ec782122b10680970280b6ea322e78d5"
   end
 
   depends_on "go" => :build
