@@ -42,6 +42,8 @@ class Emqx < Formula
 
   conflicts_with "cassandra", because: "both install `nodetool` binaries"
 
+  allow_network_access! [:build, :test]
+
   def install
     # Workaround for cmake version 4
     ENV["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
