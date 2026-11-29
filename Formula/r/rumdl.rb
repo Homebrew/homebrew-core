@@ -1,8 +1,8 @@
 class Rumdl < Formula
   desc "Markdown Linter and Formatter written in Rust"
   homepage "https://github.com/rvben/rumdl"
-  url "https://github.com/rvben/rumdl/archive/refs/tags/v0.3.9.tar.gz"
-  sha256 "a0033a5cceda433fd44de04c4bb2a5790346985f6b5ffa74feed2d3097653801"
+  url "https://github.com/rvben/rumdl/archive/refs/tags/v0.3.10.tar.gz"
+  sha256 "3794a92e182970505528cbdbac0a172a4d293cb6c1483fdc9c7f6efb7795594d"
   license "MIT"
 
   livecheck do
