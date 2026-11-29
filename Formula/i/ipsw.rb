@@ -1,8 +1,8 @@
 class Ipsw < Formula
   desc "Research tool for iOS & macOS devices"
   homepage "https://blacktop.github.io/ipsw"
-  url "https://github.com/blacktop/ipsw/archive/refs/tags/v3.1.752.tar.gz"
-  sha256 "06407cceb8e591774ffe285a7bfb430692f5914b3ba4bf21a20b4c2c0a9ad4fc"
+  url "https://github.com/blacktop/ipsw/archive/refs/tags/v3.1.754.tar.gz"
+  sha256 "2facf4e7490bd94f8600cf79372fa295774a054005c88831f52c9584cfcfc61f"
   license "MIT"
   head "https://github.com/blacktop/ipsw.git", branch: "master"
 
