@@ -23,6 +23,8 @@ class When < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "d49cbde109823dc26ff8f009d3ea47ec366f0fe459e3e36373797c486fc5ab08"
   end
 
+  deny_network_access!
+
   def install
     system "make", "prefix=#{prefix}", "install"
   end
