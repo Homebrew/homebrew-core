@@ -9,12 +9,12 @@ class CheckJsonschema < Formula
   head "https://github.com/python-jsonschema/check-jsonschema.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8520c91cee0591b0a64a4a3083c21e0de81adefe231a05a48c2df3f0e538ca90"
-    sha256 cellar: :any, arm64_golden_gate: "16a70e0608e2a48eb99bdec6a1d0d2b923aaf7a9d1a494494ca749af863170c0"
-    sha256 cellar: :any, arm64_tahoe:       "6dd0cc67e06595c11162a14713bbe11ef69cc7fcb7d8f2d53794f95b1e6d9eb2"
-    sha256 cellar: :any, arm64_sequoia:     "54c2e3c49866902cebfced9b0f5533a5000629d9d4aa7e199b63cfe0582e97b1"
-    sha256 cellar: :any, arm64_linux:       "074d320930f8e643582a3e1707332b93c2a9b4280796d0d528491691326e86dc"
-    sha256 cellar: :any, x86_64_linux:      "1091f18dea09ec12604c8fdac83e7df8f4037d5b3fa0931457cb1b670f1c5e9e"
+    manifest_sha256 "47ada2c3943a4c51d1e798b6e6706ffc7cf6a0c950eeb906b8578b550dcc4534"
+    sha256 cellar: :any, arm64_golden_gate: "fb52fa54614f18f8b208c852f625f4c4001221a736db8ddd14423ea8ac131c1e"
+    sha256 cellar: :any, arm64_tahoe:       "8ca1eae809c7d43fa6f25d017c47c261b30a2fdef9021777c45a8c4502aa5821"
+    sha256 cellar: :any, arm64_sequoia:     "5d33978378cbf4cc721cd1af9f96bfdf30ef3072a3d34eea7a7a36fcf250397a"
+    sha256 cellar: :any, arm64_linux:       "52051bf1128ebfccc03784087d4b428e242168687816d37553ada83106d55c04"
+    sha256 cellar: :any, x86_64_linux:      "74282fd537b2f3d0ffb74d1903844587583233984252cfac2277c5ba75f5d9d4"
   end
 
   depends_on "rust" => :build # for regress
