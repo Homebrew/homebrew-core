@@ -6,6 +6,11 @@ class LightcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/lightcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "20b6d2238f1f909cbbd261f8aaa001d69c32f879bdf4a595f169b2eb99534b02"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "523b83edc5b079d9a0fd0933d0db83430b2caf5e4ea41067f8820e20e6449b91"
