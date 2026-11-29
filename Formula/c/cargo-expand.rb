@@ -1,18 +1,18 @@
 class CargoExpand < Formula
   desc "Show what Rust code looks like with macros expanded"
   homepage "https://github.com/dtolnay/cargo-expand"
-  url "https://github.com/dtolnay/cargo-expand/archive/refs/tags/1.0.127.tar.gz"
-  sha256 "8b462a65b4f3291c99ca7312447e0b7550654a02d8964d4000612447e6870b6d"
+  url "https://github.com/dtolnay/cargo-expand/archive/refs/tags/1.0.128.tar.gz"
+  sha256 "55e1870d2d3283f0bb65168018994751f06a126f214814dc385e58d950a02fe2"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/dtolnay/cargo-expand.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c3146312aeec586fa6d3f285fe122b3b1343f5f33098853120e197354af6e90d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00a80bd332605a3c6aa41cf121d8129164902bb5957e0efae6e1161e6c862e3e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "80f05b65ec49fbdd451b74bec72654a06d48cbcf95dd4288cb0298221741022a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df58cf81963aed4fb58b4956f07e39c9bbc84b0c202d112582cc3d24dd4452a4"
-    sha256 cellar: :any,                 arm64_linux:       "d71c5a15785b42bbd5d297cab7e2f95f9b9cb19be3b67aedb7d9e73998095bbe"
-    sha256 cellar: :any,                 x86_64_linux:      "ec3c1b83117b2bdcf2b14ce0cb7f9094e1e09dcd6393ecfaef118a866031ff84"
+    manifest_sha256 "c5db22bc4ca4f0c92b25f025e68648c9fa87d611ed27d1bec93c4c586815726c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41c8e7805c5812653add06b4dfdf7761cc7eff67a8a865e650b27a8581c0330e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "afb64c14f17fccd0fef70c069e4a31b552e40671f4d27e69ce1c96b08dbfd74b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6ac2eb306c36d6eaa918946ae02ab47dc0ffc79cdc7b3a16c86055fff414d5c"
+    sha256 cellar: :any,                 arm64_linux:       "f8ed19cf23356e2a382c18548df7f0730636de9ef28ee09193002016c0836c8a"
+    sha256 cellar: :any,                 x86_64_linux:      "2bec8431ea6c102d96fb41fe14fca589d6520ff86990887ac98edc3f833ddafb"
   end
 
   depends_on "rust" => :build
