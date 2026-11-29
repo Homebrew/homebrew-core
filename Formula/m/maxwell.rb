@@ -30,16 +30,13 @@ class Maxwell < Formula
   test do
     log = testpath/"maxwell.log"
 
-    fork do
-      $stdout.reopen(log)
-      $stderr.reopen(log)
-      # Tell Maxwell to connect to a bogus host name so we don't actually connect to a local instance
-      # The '.invalid' TLD is reserved as never to be installed as a valid TLD.
-      exec "#{bin}/maxwell --host not.real.invalid"
-    end
-    sleep 15
+    # Tell Maxwell to connect to a bogus host name so we don't actually connect to a local instance
+    # The '.invalid' TLD is reserved as never to be installed as a valid TLD.
+    with_test_process(bin/"maxwell", "--host", "not.real.invalid", [:out, :err] => log.to_s) do
+      sleep 15
 
-    # Validate that we actually got in to Maxwell far enough to attempt to connect.
-    assert_match "CommunicationsException: Communications link failure", log.read
+      # Validate that we actually got in to Maxwell far enough to attempt to connect.
+      assert_match "CommunicationsException: Communications link failure", log.read
+    end
   end
 end

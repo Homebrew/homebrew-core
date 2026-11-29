@@ -80,10 +80,11 @@ class Lighthouse < Formula
       "--allow-insecure-genesis-sync", "--ignore-ws-check", "--http",
       "--http-port=#{http_port}", "--port=#{free_port}"
     ]
-    spawn bin/"lighthouse", "beacon_node", *args
-    sleep 18
+    with_test_process(bin/"lighthouse", "beacon_node", *args) do
+      sleep 18
 
-    output = shell_output("curl -sS -XGET http://127.0.0.1:#{http_port}/eth/v1/node/syncing")
-    assert_match "is_syncing", output
+      output = shell_output("curl -sS -XGET http://127.0.0.1:#{http_port}/eth/v1/node/syncing")
+      assert_match "is_syncing", output
+    end
   end
 end

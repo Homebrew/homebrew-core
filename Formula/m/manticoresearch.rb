@@ -167,8 +167,7 @@ class Manticoresearch < Formula
       response
     end
 
-    pid = spawn bin/"searchd", "--config", testpath/"manticore.conf", "--nodetach"
-    begin
+    with_test_process(bin/"searchd", "--config", testpath/"manticore.conf", "--nodetach") do
       query.call("SHOW TABLES", retry_connection: true)
       query.call("CREATE TABLE abi_test(body text, group_id uint)")
       query.call("INSERT INTO abi_test(id,body,group_id) VALUES" \
@@ -176,9 +175,6 @@ class Manticoresearch < Formula
       matches = query.call("SELECT id FROM abi_test WHERE MATCH('bitmap') AND group_id=7")
       assert_equal [{ "id" => 1 }], matches.fetch("data")
       assert_empty query.call("SELECT id FROM abi_test WHERE MATCH('bitmap') AND group_id=8").fetch("data")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

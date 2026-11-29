@@ -53,11 +53,10 @@ class LuaLanguageServer < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/lua-language-server --version")
-    pid = spawn bin/"lua-language-server", "--logpath=."
-    sleep 5
-    assert_path_exists testpath/"service.log"
-    refute_predicate testpath/"service.log", :empty?
-  ensure
-    Process.kill "TERM", pid
+    with_test_process(bin/"lua-language-server", "--logpath=.") do
+      sleep 5
+      assert_path_exists testpath/"service.log"
+      refute_predicate testpath/"service.log", :empty?
+    end
   end
 end
