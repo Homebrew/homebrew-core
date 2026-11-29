@@ -227,6 +227,8 @@ class Vsview < Formula
     sha256 "b02c1985e527c9539396cc85b909857d810dafaaa318a30266e585a0e7135f54"
   end
 
+  allow_network_access! :build
+
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
