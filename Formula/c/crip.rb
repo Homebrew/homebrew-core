@@ -23,6 +23,18 @@ class Crip < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    ENV["JAVA_HOME"] = if OS.mac?
+      formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"
+    else
+      formula_opt_libexec("graalvm")
+    end
+    system "mvn", "dependency:go-offline"
+    system "mvn", "dependency:go-offline", "-Pnative-image"
+  end
+
   def install
     ENV["JAVA_HOME"] = if OS.mac?
       formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"
