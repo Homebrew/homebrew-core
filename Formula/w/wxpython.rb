@@ -34,6 +34,8 @@ class Wxpython < Formula
   # and reports it as an attribute, so `constexpr` members get a setter and fail to build.
   patch :DATA
 
+  deny_network_access!
+
   def install
     wxwidgets = dep("wxwidgets").to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
