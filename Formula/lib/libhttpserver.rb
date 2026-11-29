@@ -48,12 +48,9 @@ class Libhttpserver < Formula
     system ENV.cxx, "hello_world.cpp",
       "-std=c++20", "-o", "hello_world", "-L#{lib}", "-lhttpserver", "-lcurl"
 
-    pid = spawn "./hello_world"
-
-    assert_match "Hello, World!",
-                 shell_output("curl --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:#{port}/hello")
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process("./hello_world") do
+      output = shell_output("curl --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:#{port}/hello")
+      assert_match "Hello, World!", output
+    end
   end
 end
