@@ -1,18 +1,17 @@
 class Biber < Formula
   desc "Backend processor for BibLaTeX"
   homepage "https://sourceforge.net/projects/biblatex-biber/"
-  url "https://github.com/plk/biber/archive/refs/tags/v2.22.tar.gz"
-  sha256 "82adcff9e71b4fc02ad6132f9ccd79137ad390e4d3392c7f681a85246c0cdc01"
+  url "https://github.com/plk/biber/archive/refs/tags/v2.23.tar.gz"
+  sha256 "eeef5c5da9b921fdd3d339fda0c365276acf132b8f84930dfaa555944b5305ec"
   license "Artistic-2.0"
-  revision 1
 
   bottle do
-    manifest_sha256 "453d6844f6829c0f993e2ba5ff7fad53c3813c898849f99aaa1cc1219939d751"
-    sha256 cellar: :any, arm64_golden_gate: "fe83fcf2b2966d87e30ff12ed6a11ee38225598ff3103d185e69df34279bbbdb"
-    sha256 cellar: :any, arm64_tahoe:       "a89d5a44f32f29dd167b8abdfddc5656aceeae49f39618143a25ef4087a76b6f"
-    sha256 cellar: :any, arm64_sequoia:     "4534d8a7164307634cbbea6c68eaa61a3c33e76301f6c39a19e6777022f07720"
-    sha256 cellar: :any, arm64_linux:       "d141089193d6bae8c82a9864fc581e8d3f75f281a63e1d7c1142904951a49838"
-    sha256 cellar: :any, x86_64_linux:      "17020b2b91ca32d72b37223489394772b1ce0b32c7ac7092b356d92b812b76b2"
+    manifest_sha256 "d379a5eeb33fa5dc1dba02ff6b40546baf137fb212ef9c44bbb977be1510fe55"
+    sha256 cellar: :any, arm64_golden_gate: "d4792c591e6bece651be9fde3001fe8d2e9d3930a5db54c073bf430205c9148d"
+    sha256 cellar: :any, arm64_tahoe:       "ddeb34c14e28ca6919e5e289b59f34fcbf7e51d8052e5d9cb61ffc8509edf3d7"
+    sha256 cellar: :any, arm64_sequoia:     "b3025ef375d030cb1e006d5ea3793887ab41d47be527fa35c9a6e0a0cd862273"
+    sha256 cellar: :any, arm64_linux:       "6c132b979555023ab2850830c00eb3b79c91ab1577990026ab4d74ec796705c6"
+    sha256 cellar: :any, x86_64_linux:      "2496c71496462288ac36be90bb5c376d04292c324c97415ef479ccd0abfda3e8"
   end
 
   depends_on "pkgconf" => :build
