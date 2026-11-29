@@ -1,8 +1,8 @@
 class TrimGalore < Formula
   desc "Quality and adapter trimming for FastQ sequencing reads"
   homepage "https://github.com/FelixKrueger/TrimGalore"
-  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "1e45c78d4bb3f2b9b9cef8c54fadc4b0bc874061091c1c67b2d4ffacd6ef86dc"
+  url "https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "b7b8652521e1b75deca4ac49dc87e945ddca1f719c34c5337689f47e1cdbbf50"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/TrimGalore.git", branch: "master"
 
