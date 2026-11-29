@@ -29,6 +29,8 @@ class Dhex < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     inreplace "Makefile", "$(DESTDIR)/man", "$(DESTDIR)/share/man"
     bin.mkpath
