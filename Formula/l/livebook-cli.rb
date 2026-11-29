@@ -15,18 +15,26 @@ class LivebookCli < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "befd34fdb21f7417dec6f1d04c43b36ea39c12c5f6af5f1fc06bb4d242e5a52b"
   end
 
+  depends_on "bun" => :build
   depends_on "elixir" => :build
-  depends_on "node" => :build
   depends_on "erlang"
+
+  allow_network_access! :test
+
+  def fetch
+    system "mix", "local.hex", "--force"
+    system "mix", "local.rebar", "--force"
+    system "mix", "deps.get", "--only", "prod"
+    system "bun", "--cwd=assets", "install", "--frozen-lockfile", "--ignore-scripts"
+  end
 
   def install
     ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
     # aws_credentials and its plugins use callbacks and catch syntax deprecated by OTP 29.
     ENV["ERL_COMPILER_OPTIONS"] = "[nowarn_deprecated_callback, nowarn_deprecated_catch]"
 
-    system "mix", "local.hex", "--force"
-    system "mix", "local.rebar", "--force"
-    system "mix", "setup.prod"
+    system "bun", "--cwd=assets", "run", "build"
     system "mix", "escript.build"
 
     bin.install "livebook"
@@ -36,19 +44,12 @@ class LivebookCli < Formula
   test do
     ENV["LIVEBOOK_TOKEN_ENABLED"] = "false"
 
-    require "open3"
-
+    output_log = testpath/"out.log"
     port = free_port
-    Open3.popen3(bin/"livebook", "server", "--port=#{port}") do |_stdin, stdout, _stderr, wait_thr|
-      # Ensure that the server starts
-      expected = %r{^\[Livebook\] Application running at http://localhost:#{port}/$}i
-      assert_match expected, stdout.readline
-
-      # Ensure that there is a page to visit
-      output = shell_output("curl -fsSm5 --retry 5 http://localhost:#{port}")
+    with_test_process(bin/"livebook", "server", "--port=#{port}", out: output_log.to_s) do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{port}")
       assert_match %r{<title>\s*Livebook\s*</title>}i, output
-    ensure
-      Process.kill "TERM", wait_thr.pid
     end
+    assert_match "[Livebook] Application running at http://localhost:#{port}/", output_log.read
   end
 end
