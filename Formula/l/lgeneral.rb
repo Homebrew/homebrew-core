@@ -56,8 +56,8 @@ class Lgeneral < Formula
 
     system bin/"lgeneral", "--version"
 
-    pid = spawn bin/"lgeneral"
-    sleep 3
-    Process.kill "TERM", pid
+    with_test_process(bin/"lgeneral") do
+      sleep 3
+    end
   end
 end
