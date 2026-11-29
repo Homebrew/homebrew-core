@@ -41,6 +41,8 @@ class Bazel < Formula
 
   conflicts_with "bazelisk", because: "Bazelisk replaces the bazel binary"
 
+  allow_network_access! :test
+
   def bazel_real
     libexec/"bin/bazel-real"
   end
@@ -83,20 +85,18 @@ class Bazel < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
+
+      generate_completions_from_executable("./output/bazel", "--batch", "help", "completion", shells: [:bash])
+      with_env(PYTHONPATH: "third_party/py/abseil") do
+        system "python3", "scripts/generate_fish_completion.py", "--bazel=output/bazel", "--output=bazel.fish"
+      end
+      fish_completion.install "bazel.fish"
+      zsh_completion.install "scripts/zsh_completion/_bazel"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
-
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
-      zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.
