@@ -1,19 +1,18 @@
 class Tunnelite < Formula
   desc "Secure tunneling to local applications"
   homepage "https://tunnelite.com"
-  url "https://github.com/cristipufu/tunnelite/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "384af1fbac09b5cda738127b55cd178deb5e43bd7dbb90e7f2e73f458212e726"
+  url "https://github.com/cristipufu/tunnelite/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "9aed032b15e9d72effeae5f14cb93738e02df0e02c4191327e1d43a79aaea77e"
   license "MIT"
-  revision 1
   head "https://github.com/cristipufu/tunnelite.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5399dbf8fc7758c337068a4a5c65798a82b227c0e72b55d3f84efde266a1c00b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "385f05239ee2e68b1fb7761733270a7118f7be2d3b3cd8e8d24281c61d2ffa3c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb199688b93d47ecfcbaad2d7d44934383458f2a5e02cf06cad30e83e09a697d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d78dd84b3bc1ad4f0b2c86e9a5a3aa2b5b4b475337e7c544a2ac999ed9949735"
-    sha256 cellar: :any,                 arm64_linux:       "1ce8d713e7febf6fc88f106c2fbb268017edf09fd1d8c696aba235ff61324ed2"
-    sha256 cellar: :any,                 x86_64_linux:      "5911cab9ee7d0db3616ec9fd865c6488061b5e658752f68d5eae2609c0075410"
+    manifest_sha256 "16053d807721308c731424aa32d2d0b5616d773ecc579f3abf393289b062cb35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6d00aae061f5fbedb6bbb00b272eac2fa4dd0380fad27a40953050d2b6c5183"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47e531f4184aede3cd9fd169c4fb1a9c07600cf42b00d20a514dace4b1880ec2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c49193587aa25896e43b8623264bd512f3a6270a27911ef9f0ec2f48a34c2aa8"
+    sha256 cellar: :any,                 arm64_linux:       "af59df5aeb75bf01f3654d0df5ed2c9eff3f6ad17d0cb5643e16c2de11fc7f83"
+    sha256 cellar: :any,                 x86_64_linux:      "853b9853b02ce48756a6790a6678a02937e0318396aa2779e306589ee8a07bb7"
   end
 
   depends_on "dotnet@10"
