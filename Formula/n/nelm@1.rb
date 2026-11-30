@@ -2,8 +2,8 @@ class NelmAT1 < Formula
   desc "Kubernetes deployment tool that manages and deploys Helm Charts"
   homepage "https://github.com/werf/nelm"
   # Check stable version at https://github.com/werf/nelm/blob/main/trdl_channels.yaml
-  url "https://github.com/werf/nelm/archive/refs/tags/v1.30.4.tar.gz"
-  sha256 "23d7af4dbd8e0a1f39e6e377008bc9f7f0a014c9351a1d0139ddbbaded22e752"
+  url "https://github.com/werf/nelm/archive/refs/tags/v1.32.0.tar.gz"
+  sha256 "f13e23044c31fe82bf438fdee8c183e9adf3726032c3b64af896aa274b3da22f"
   license "Apache-2.0"
 
   # Track the stable channel of official Nelm binaries. This accounts for the
@@ -15,12 +15,12 @@ class NelmAT1 < Formula
   end
 
   bottle do
-    manifest_sha256 "1383146a07dda238bf6003a4a319761db10baae5773299cbed56904a1bca20d3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f837d613dde0b98db3285689b320c5cb9e42599a71ec484e92516623dc48d793"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53f8edd30d1303df52d762976e90009e90a132e5a58a315092a1710e8e8a20b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5cadd15d9c85516144e699e7f523deef166fea0a7ddbb14a509f5de3455a6da4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8929c66087cea3b7b549f9955d110efc6b09b7e17cf9d36221b4496ed1809062"
-    sha256 cellar: :any,                 x86_64_linux:      "719ce16a0b6a4e94a20dda8643aad29c89bdaf10eb2662978cb9f17dd6322e76"
+    manifest_sha256 "a9f71f6e3ae6a7574d2474a91954ca9203d5731688f7c3bf885f61653743ee5c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2e848d6688a524276a626ba9d7c69a484b3d741c992d40dcb6df06358f40eba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7cd1249ad08bcbeb502ff1f0b6992148d7b86d6c83cd79077df11755c66fb2f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67b282d77da72082bc3e22d391f877280bf0c1961524b4e848880cd744ccfdcc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "70cb76ffa687cf1f70efe458d550cd9aeb13b5c0fbbb4e2ba4e9f75b9efb7e1a"
+    sha256 cellar: :any,                 x86_64_linux:      "44f30d6cab5f19f194ca27e7b5de70b7413020299bebaf0cd546e586ebd00b51"
   end
 
   keg_only :versioned_formula
