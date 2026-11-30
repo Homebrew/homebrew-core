@@ -1,8 +1,8 @@
 class Pocketbase < Formula
   desc "Open source backend for your next project in 1 file"
   homepage "https://pocketbase.io/"
-  url "https://ganigeorgiev.com/api/git/pocketbase/pocketbase/archive?rev=refs/tags/v0.42.3"
-  sha256 "35e6d0ba99995a37380ce966ff1c7aa95aa193940c8917151ed2c76280e87e29"
+  url "https://ganigeorgiev.com/api/git/pocketbase/pocketbase/archive?rev=refs/tags/v0.43.0"
+  sha256 "3802293fc86c5527ae105780c7e52fa3234405b120cfc1f7abe3170a70230b5f"
   license "MIT"
 
   livecheck do
