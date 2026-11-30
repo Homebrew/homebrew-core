@@ -24,12 +24,14 @@ class Levelrail < Formula
   end
 
   def install
-    ldflags = "-X github.com/GLINCKER/levelrail/internal/version.Version=v#{version}"
+    ldflags = "-X github.com/glincker/levelrail/internal/version.Version=v#{version}"
     system "go", "build", *std_go_args(output: bin/"levelrail-cli", ldflags:), "./cmd/levelrail-cli"
     generate_completions_from_executable(bin/"levelrail-cli", "completion")
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/levelrail-cli version")
+
     (testpath/"compose.yaml").write <<~YAML
       services:
         web:
