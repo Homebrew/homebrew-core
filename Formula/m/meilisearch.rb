@@ -15,12 +15,12 @@ class Meilisearch < Formula
   end
 
   bottle do
-    manifest_sha256 "dbe1b1381cd1f4bcb2872e31224588fb271a1b8d283eb932f1e08dbe42e20dd2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66751752bc8989f535af1a80fb731445bfb1ea3df8612298a57184a64688fea4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ff400de127d459f0e5ad2c629e433e0dc4978ab3599cadc17836f1b98febc76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8aac4db9ffab96016effb90c72113f4084ed5296ec3a2f78ed1d37c2b59ace17"
-    sha256 cellar: :any,                 arm64_linux:       "5d77fc02405722cae6df161e0d6267ce8bf233e4ed82c9f9320613a232c655de"
-    sha256 cellar: :any,                 x86_64_linux:      "c45266bcd59dea08fee727421067c66c1d0fbdd1bd64f94ea46c65fb9ef4e020"
+    manifest_sha256 "a252431ba40249408c8af3ff9eada331327e5c92275f595a5fc31fb785177c21"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0bf8975ca0cb8b304a0a479b71f0734c95dd552dc74c076dd8600cc08e85d78b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0a8307651f6424eddbf7c4563c0c0aa984ef06ba6d13bafd08deaf29195fded"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "221656ee48aeb55a7d466a0790c78ae681462907d1d5dc716398591858cba1f7"
+    sha256 cellar: :any,                 arm64_linux:       "cf2c27d4e919b7c687091fa4858bd602262af257b7ad48e4432719684eaea234"
+    sha256 cellar: :any,                 x86_64_linux:      "f963d96b8e497c5eda6941c95f7d802b5abffda0a464117fc9916b6db9a8ab39"
   end
 
   depends_on "rust" => :build
