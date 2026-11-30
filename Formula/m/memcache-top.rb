@@ -18,12 +18,9 @@ class MemcacheTop < Formula
   end
 
   test do
-    pid = spawn bin/"memcache-top", "--instances=127.0.0.1:#{free_port}", "--port=#{free_port}"
-    sleep 10
-    assert_nil Process.wait(pid, Process::WNOHANG), "memcache-top exited early"
-    Process.kill "TERM", pid
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process(bin/"memcache-top", "--instances=127.0.0.1:#{free_port}", "--port=#{free_port}") do |pid|
+      sleep 10
+      assert_nil Process.wait(pid, Process::WNOHANG), "memcache-top exited early"
+    end
   end
 end
