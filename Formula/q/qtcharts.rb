@@ -1,15 +1,14 @@
 class Qtcharts < Formula
   desc "UI Components for displaying visually pleasing charts"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtcharts-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtcharts-everywhere-src-6.12.0.tar.xz"
-  sha256 "dc5e0599455c78729248a1bb95824fe6a3420e860b8cabc5ac0c7a93c2062bfb"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtcharts-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtcharts-everywhere-src-6.12.1.tar.xz"
+  sha256 "ba7ef1ec8fcd1b70d0a0d39d31924009b146ebc38db92b657a39387e33c2cd07"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtcharts.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtcharts < Formula
   end
 
   bottle do
-    manifest_sha256 "5133835949aa3325701397d20c65999d020a92a062185dc924c220aef29f619c"
-    sha256 cellar: :any, arm64_golden_gate: "92bb58b8ef3c32e06f1eaf45d253c604f79e3d4e227d55c5d85b46f90bfaf6d9"
-    sha256 cellar: :any, arm64_tahoe:       "a57e6a43e6239130009db7aee3063a3562ae7744e96bf7a4e4a965b4d1c70964"
-    sha256 cellar: :any, arm64_sequoia:     "fe7f0666280a1f19ff274eedde82163cc136bec2e446682ec44bab8475c6030f"
-    sha256 cellar: :any, arm64_linux:       "0070ce4ae89782c4a2297f4a140a121dfd032f6e93dc35080542475d2db73893"
-    sha256 cellar: :any, x86_64_linux:      "e200fc51e6127566f465e8d60cb0694735b85c9e624e42c7328975fb823a36f4"
+    manifest_sha256 "4c915d3d6a204841e9b641c4c83b69911fa32863248ad72ff7a127fe35fd3076"
+    sha256 cellar: :any, arm64_golden_gate: "0573adf34f75b3482d37ee06ce3f64ece256da5eda226d76ec9c5b8125e0a868"
+    sha256 cellar: :any, arm64_tahoe:       "3ac078a401efae6acbd0d9bca0f9e5bf94397e519d8d5c224cbd6c6973dd6744"
+    sha256 cellar: :any, arm64_sequoia:     "9ce7ad025d4b75f89cda390d4b2a779799069a4d9f3640a98aa27d8fec4b1069"
+    sha256 cellar: :any, arm64_linux:       "6a6a62121d938dad97b26c133e36bc5f9d25ea7c3ead6d19ce9dd3b6f35fa3e2"
+    sha256 cellar: :any, x86_64_linux:      "b225f150ec582d95896da9a7ed6f907c9e3e5fbf4c093a1e44b4c84cec2b224d"
   end
 
   depends_on "cmake" => [:build, :test]

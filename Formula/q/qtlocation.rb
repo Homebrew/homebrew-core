@@ -1,15 +1,14 @@
 class Qtlocation < Formula
   desc "Provides C++ interfaces to retrieve location and navigational information"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtlocation-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtlocation-everywhere-src-6.12.0.tar.xz"
-  sha256 "218696d57c9eb95e8756e9fda62a8eabf94badc507db5f6e8ab9a640c4b0f50d"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlocation-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtlocation-everywhere-src-6.12.1.tar.xz"
+  sha256 "2bf9c9f48550412b2d4d18f3fa7bacd9af9a236a88a1376dc5741be2f6f9eb7b"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtlocation.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtlocation < Formula
   end
 
   bottle do
-    manifest_sha256 "8a4980b1e6709addd33a00db2566a3cab4d2b95c06bd0f2eca552a4ff7c99b10"
-    sha256 cellar: :any, arm64_golden_gate: "1bce6b6cf3c4ee0b2ae44e9f53c8d3f0f9534ab1a7a2cd358b125c75bd576a71"
-    sha256 cellar: :any, arm64_tahoe:       "72811f07a0189d3cd97a35d2bfe7986259d532af6e3fb7ab30fd2764c82d925c"
-    sha256 cellar: :any, arm64_sequoia:     "4ea807c0e8193276e8be59b1a44ec74dc9da9d0566b14d7a01b378dc729e71e5"
-    sha256 cellar: :any, arm64_linux:       "758119b8a2d1b6b89997dd8667c9fc4e41451966a690d75b65d58bf7d06cb460"
-    sha256 cellar: :any, x86_64_linux:      "82bb25d19e039237b6cab8165f1a3277aea76acd1933049426726f52a23f68ae"
+    manifest_sha256 "d626cdd734c448daec7d83d40eeeddb7d48db03e0b7e20884c13e742337ff547"
+    sha256 cellar: :any, arm64_golden_gate: "2b561729542eb173ebf83f1200a95b0b53369baa14edf402eea93752ebf6d63f"
+    sha256 cellar: :any, arm64_tahoe:       "4e33aea0b8192f7b395e3551ea8cb7f8071e2a089364679d461b3acf7bf3cc5e"
+    sha256 cellar: :any, arm64_sequoia:     "99eca371cd4bc40fe16d7b56fe84040689727de03b717137221187567ced9ba9"
+    sha256 cellar: :any, arm64_linux:       "fa2f804a4afcd4d6e25855bf4d2505ba593aea10868f286200fcd39e21c324c8"
+    sha256 cellar: :any, x86_64_linux:      "5f21716c1d9c4192bd838077471c0cf69f5a176c1ef86baabc5fc5ee5a1d3add"
   end
 
   depends_on "cmake" => [:build, :test]

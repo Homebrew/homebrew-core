@@ -1,15 +1,14 @@
 class Qtquick3dphysics < Formula
   desc "High-level QML module adding physical simulation capabilities to Qt Quick 3D"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtquick3dphysics-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtquick3dphysics-everywhere-src-6.12.0.tar.xz"
-  sha256 "8ddb23147e4677c759d36a65ae50f6b0d0d79fa8590ac89576b91f572918b481"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquick3dphysics-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtquick3dphysics-everywhere-src-6.12.1.tar.xz"
+  sha256 "4aefd34b370eac6cd122124bf2e90cd0a9fe8b329bf7c14e2c8ea013bbd3548e"
   license all_of: [
     "GPL-3.0-only",
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # cooker
     "BSD-3-Clause", # bundled PhysX; *.cmake
   ]
-  revision 1
   compatibility_version 1
   head "https://code.qt.io/qt/qtquick3dphysics.git", branch: "dev"
 
@@ -18,12 +17,12 @@ class Qtquick3dphysics < Formula
   end
 
   bottle do
-    manifest_sha256 "7c882fb5dc5520cab9ba234a6f2e87b08c579db876fdd64870cb21ade29600db"
-    sha256 cellar: :any, arm64_golden_gate: "832491a2ac014c14a2c4698002f92d4ab7f6ee802253fbca6ef5745e6c66d3e6"
-    sha256 cellar: :any, arm64_tahoe:       "9854eac2835edfa18987f713ddf0fe2b84d339b4561480b5a7f3fc712929f9d9"
-    sha256 cellar: :any, arm64_sequoia:     "1ce3eb673a6124ef352d5988050484a37c01ffc8ffbd3a2fa3832415c4ac9be2"
-    sha256 cellar: :any, arm64_linux:       "7d2eb79526cd3b61d283f0b008247d254981a4afd2d4d53c46bd464a25bf59e3"
-    sha256 cellar: :any, x86_64_linux:      "74967a22f58a5f897af08e83305e50ce34d869e1a7c5584e84ea8823f9a4d841"
+    manifest_sha256 "26d06b0b5191a1d24efcb9fad4df30c16748363ada7e7925f6425037d638b60b"
+    sha256 cellar: :any, arm64_golden_gate: "e59257d7e83a9640a78ed62bb7209a402ce084f6b7e118cfa48a5e883f21f957"
+    sha256 cellar: :any, arm64_tahoe:       "91e3648d1f9062498f6159ec6783da514d59aa9144b895d2e8f94d27eea0edb8"
+    sha256 cellar: :any, arm64_sequoia:     "103741c5fc9dc92974b963660b1fc72694a13876132d1bc73fb214140f4d6a66"
+    sha256 cellar: :any, arm64_linux:       "75ac9a41776d1cf756971c2aa57c36a5fd1205baa573ee3d65a54e5e59242a59"
+    sha256 cellar: :any, x86_64_linux:      "979e0f506ce5e183e95b5f3682171fe5a14aa950fb5ca5816c7d07ea51e60840"
   end
 
   depends_on "cmake" => :build

@@ -1,15 +1,14 @@
 class Qthttpserver < Formula
   desc "Framework for embedding an HTTP server into a Qt application"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qthttpserver-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qthttpserver-everywhere-src-6.12.0.tar.xz"
-  sha256 "ede040264551d0930ea5f6c1a4c18a7a3dea59d635e71cd2e81f02567d7814a4"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qthttpserver-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qthttpserver-everywhere-src-6.12.1.tar.xz"
+  sha256 "eb2004bc8a9703f19530bc2f95e1b5ab7bbdd719ece8b8b028a7f304d623c02b"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qthttpserver.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qthttpserver < Formula
   end
 
   bottle do
-    manifest_sha256 "8309ee9cdeb24211b4b644a731430a0fc2d0194a97a299e2d790fa7020db1b73"
-    sha256 cellar: :any, arm64_golden_gate: "ec36f218e451c5039fc0ba44e6c591ec164df8fa97e2fa72a76e556c626b36a0"
-    sha256 cellar: :any, arm64_tahoe:       "4072c5e676409d2d5400e069ffe419849923660c9381018983ec3debc89cf191"
-    sha256 cellar: :any, arm64_sequoia:     "02a3db78f1db552b517538dd439efe30a60c8e85c77a1189288337ea136968bc"
-    sha256 cellar: :any, arm64_linux:       "ecf666685ebc2ee4cd6a165b1ae1ff028894f87ee03cadc3019242bf3b55bc7a"
-    sha256 cellar: :any, x86_64_linux:      "720b1df9fb3554160822d7347988661ce2f459c7d8d8685d5b10f0a123415eb0"
+    manifest_sha256 "c33a5d75b8f7c070986b2c5864e549ea4ee7fd946f49dfe3fb7a58c969f6f848"
+    sha256 cellar: :any, arm64_golden_gate: "0a8e83724dd008b40d0691f1cf6879cea28c2ee8b1b09396f9adfadc8095c9b3"
+    sha256 cellar: :any, arm64_tahoe:       "19d2baee0efec457d839c40ee7d5c2ce3507dad7aa78fe3a0cf341cc92ee8ab8"
+    sha256 cellar: :any, arm64_sequoia:     "56f4ef648e4827c0a5d0a4a9dbfbddbe4e98b489a3977274099ecfeeef47f4e6"
+    sha256 cellar: :any, arm64_linux:       "8e6967f03d7a3f8a2ca047e83b9b379c6faae3550d57b717ea455c328efd0ce7"
+    sha256 cellar: :any, x86_64_linux:      "281ecc42540449212f8d6d34c5d161bc6a6291e732b6e744570c64e97ac3e661"
   end
 
   depends_on "cmake" => [:build, :test]

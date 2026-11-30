@@ -1,9 +1,9 @@
 class QtPostgresql < Formula
   desc "Qt SQL Database Driver"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz"
-  sha256 "a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz"
+  sha256 "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only", "LGPL-3.0-only"]
 
   livecheck do
@@ -11,12 +11,12 @@ class QtPostgresql < Formula
   end
 
   bottle do
-    manifest_sha256 "93a882b0966562c8b68382bf393d4357a802b4d455d43589b524ee1a0aaf749d"
-    sha256 cellar: :any, arm64_golden_gate: "fa7feb235139b080e430c6ef5d8d82f3dcd74231cdb0cc511105c8123a047da6"
-    sha256 cellar: :any, arm64_tahoe:       "4925bf7bc0e0c0e53b7c4ab56318bbbee32518bcb2431c5aa9821f1d1c55b612"
-    sha256 cellar: :any, arm64_sequoia:     "14145d6df02f2d72b92b2713ad05155a51da9dd7777844ac9ef76870a154b78c"
-    sha256 cellar: :any, arm64_linux:       "4c80fe482705bd472aa51f054fb272e0bcaaeea4ed22c2882d1eef9212cce7c8"
-    sha256 cellar: :any, x86_64_linux:      "eaab7d49de636802b4cd6b0be7428d23e9e05532ce00a1dbf03d83dbddb5c474"
+    manifest_sha256 "267a7e669d84c721d16038d43c293a0226aed2a5656de13d224325edcf6ce5ef"
+    sha256 cellar: :any, arm64_golden_gate: "a5f30d79aed31fb2bb9aaf2c55f3c4bc9c63494b89301d5b7b89f00e68c98736"
+    sha256 cellar: :any, arm64_tahoe:       "d070a68dcd8bb1284901ae5fc948b57ba6f76db2c093efda6777ea58a2095c66"
+    sha256 cellar: :any, arm64_sequoia:     "b0af9a69ff669ed9836fef0feff53a85566ac1fec6056b3f82abf1d093fb0d13"
+    sha256 cellar: :any, arm64_linux:       "4bac6583ab1b11e373645dde74d54a91ec4864cf441c88a6a5b9dc8caec8ed11"
+    sha256 cellar: :any, x86_64_linux:      "dc4edd3ca77579db12240e95de0d4fcde9f23f43a50f593080c1854301ffa88b"
   end
 
   depends_on "cmake" => [:build, :test]

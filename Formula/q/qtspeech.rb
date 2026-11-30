@@ -1,15 +1,14 @@
 class Qtspeech < Formula
   desc "Enables access to text-to-speech engines"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtspeech-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtspeech-everywhere-src-6.12.0.tar.xz"
-  sha256 "9a60ce5bee54a9343740feab2582bffb996812f43d6c5585aade26dbd04933db"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtspeech-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtspeech-everywhere-src-6.12.1.tar.xz"
+  sha256 "9df7bab664597abf09d5f3a012a487545125e2a2f8b585681ccfd184d9eacdbd"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtspeech.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtspeech < Formula
   end
 
   bottle do
-    manifest_sha256 "4ded314817859caa820fb88cbcc9baf86b9ccd90df70ed1b62df8bf80991bacb"
-    sha256 cellar: :any, arm64_golden_gate: "d2b90d48c9b2f0e5e000060c360d536088ea4220810efcc5105dc5a44f5a3d28"
-    sha256 cellar: :any, arm64_tahoe:       "9ddbb7fb6484edf036f581f4c4b1328b2216ae4cabe51073f9e58ada1d4693d2"
-    sha256 cellar: :any, arm64_sequoia:     "803df3b6612d164b97e482165bc614302b14b978b26ef79c5038ae9330088f16"
-    sha256 cellar: :any, arm64_linux:       "256b4ed578df4f93fe1f1885bd1b431bc8e45c011e658b8144dea50c60d8bb7e"
-    sha256 cellar: :any, x86_64_linux:      "2fb06bc281c97ea967160b21d3195bf2b24026f474c9ad5663acca6befd00ce3"
+    manifest_sha256 "666005e66f7a065bf326474985e785641c3c5549f7488abd388373b15646842c"
+    sha256 cellar: :any, arm64_golden_gate: "7f2ea4d0c91e1fc4934948fb7711ee936d6291a7d17b508b1cde11ba4ac73565"
+    sha256 cellar: :any, arm64_tahoe:       "82f77b4fc8a5c725a23b696c01b93b2ff4ff5b6d3c13d38a7df66bae2d49bee8"
+    sha256 cellar: :any, arm64_sequoia:     "96653783ed89a20933fae59d33fa10d77dfe6c9191716fc3edd56c28eb5d7144"
+    sha256 cellar: :any, arm64_linux:       "f4bae12dbf0372b3ea8ee3a382712276c5f9f4e0470895e78153026a2b6cd48e"
+    sha256 cellar: :any, x86_64_linux:      "ef9cbe1e061ad0fe2c06f9d6c05faec67937b2c9b0cd8c58735d11898a6bdaa6"
   end
 
   depends_on "cmake" => [:build, :test]

@@ -1,15 +1,14 @@
 class Qtconnectivity < Formula
   desc "Provides access to Bluetooth hardware"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtconnectivity-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtconnectivity-everywhere-src-6.12.0.tar.xz"
-  sha256 "ed51f7f02c1f437fcf8a42940c7a84f6c0908c0ec7a4f5a5304fe68f47521954"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtconnectivity-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtconnectivity-everywhere-src-6.12.1.tar.xz"
+  sha256 "e0319d2f365bc128b45b051ac9de54240279d26188256bb9b1e89d3a99f3be62"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtconnectivity.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtconnectivity < Formula
   end
 
   bottle do
-    manifest_sha256 "5b3a06b70ad268be6c96aad192cf1ccdab58544ee39432c70cab12829c0eead1"
-    sha256 cellar: :any, arm64_golden_gate: "276aeb46883320717bcf17b114b4d3886c5e45a9e163b60fda6882b8521b11a6"
-    sha256 cellar: :any, arm64_tahoe:       "093afb7946cd05be0f8454fbf0c1bbab1d117b02f6eac9f2f1a97e62ef70d934"
-    sha256 cellar: :any, arm64_sequoia:     "180887340213edff5abdf471ab94ad111751420666aa57d33932be64b3d9c6ce"
-    sha256 cellar: :any, arm64_linux:       "3741a7533163a016c4287e94bd022c0fb46392db4da4bd5c7b482ec06691f344"
-    sha256 cellar: :any, x86_64_linux:      "49c327f696faa14fe8e2ec4d554a626f09e181c798bdf1b7d203eaabd7fd5ead"
+    manifest_sha256 "c0e7ff343decb3deb69bbd31ba9f323274edd88f6034e853a6f3aedeeabaccb7"
+    sha256 cellar: :any, arm64_golden_gate: "6c60c6f5c30a472a59a36bd1ce83c21097f5275e2985e10f54a572e5ec7837f0"
+    sha256 cellar: :any, arm64_tahoe:       "3173dedc6241b04efeb451e5a3bbeffe2ce1f3065353030cb02c82f5bf37cc41"
+    sha256 cellar: :any, arm64_sequoia:     "715a8becd3817c175c9295f48f06bdb35094dc7acb38491575e53ed6bd421cc1"
+    sha256 cellar: :any, arm64_linux:       "cecd845c9135e77bb90189a085b17472f767dd9d90cc606e7b56b4b96cc49ed5"
+    sha256 cellar: :any, x86_64_linux:      "d23900c0f1e7a1023f61d55933deac8d361616f245b197b1964f06d60a1fc28b"
   end
 
   depends_on "cmake" => [:build, :test]

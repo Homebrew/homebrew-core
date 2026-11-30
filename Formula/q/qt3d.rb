@@ -1,16 +1,15 @@
 class Qt3d < Formula
   desc "Provides functionality for near-realtime simulation systems"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qt3d-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qt3d-everywhere-src-6.12.0.tar.xz"
-  sha256 "d16f7489945c6c9e971cedd4362202a2681f3c10393461e1f5e74425f7fef59a"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qt3d-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qt3d-everywhere-src-6.12.1.tar.xz"
+  sha256 "e5f062d3c9ca492e1e2e172f7bf0e35be529805b1294d0b734d77222daad4849"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
     "MIT", # bundled imgui
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qt3d.git", branch: "dev"
 
   livecheck do
@@ -18,12 +17,12 @@ class Qt3d < Formula
   end
 
   bottle do
-    manifest_sha256 "229b4136f39dd5fb4825afc59f57f0926fcc4c26e984fa5dd18a965aa2d64457"
-    sha256 cellar: :any, arm64_golden_gate: "ea8a51b7c696adba02f1be4e5c4e84b44965416e29e5a619516153c562f54813"
-    sha256 cellar: :any, arm64_tahoe:       "0ab93fd0a6448735eeb72d8bbc6c1d1c9e962dbcc2c2b4206d0986e798a04bc7"
-    sha256 cellar: :any, arm64_sequoia:     "fe7c4a922801af5a658764e45f97a785bc1d8ec597efbe268db2f61d88909500"
-    sha256 cellar: :any, arm64_linux:       "26af039492dd460fdc35e1e8c8aff5d9fb3c03b48ec1427f2f76ce4900c2c275"
-    sha256 cellar: :any, x86_64_linux:      "c7d3d305868ab95e2686c6b090fd61d7814d577ed8c1c6c6dcaf2fd6e4b929d5"
+    manifest_sha256 "0b7a68f35bbadbd07dc8599930a46bb3fad8796f73fd3755f2f1f18355970572"
+    sha256 cellar: :any, arm64_golden_gate: "355346ceeac48aff1295368424bd5bee1927a2d441ba6e5c8b0e90066f77f050"
+    sha256 cellar: :any, arm64_tahoe:       "745191120d4cd05c52c110165aaa3b053a6da2e8cdb0b49a265844338cf2fbff"
+    sha256 cellar: :any, arm64_sequoia:     "fc1e466a26d3e4e313200997a78a02f0b8af306df83da3ac751a3618c3b103e4"
+    sha256 cellar: :any, arm64_linux:       "e494757da2e54c498df53864f5bc57d75bdafbc1063c985db769cd0a2f1c2228"
+    sha256 cellar: :any, x86_64_linux:      "e2e30ede85a05ed73d72135003f29a59676bf1a95144e668882d6ab1bb4a143a"
   end
 
   depends_on "cmake" => [:build, :test]

@@ -1,16 +1,15 @@
 class Qtserialbus < Formula
   desc "Provides access to serial industrial bus interfaces"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtserialbus-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtserialbus-everywhere-src-6.12.0.tar.xz"
-  sha256 "1099cc24aff9d20c5ba7897c0b617c318098f009edf92f4e6ca97c815f5bdf38"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtserialbus-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtserialbus-everywhere-src-6.12.1.tar.xz"
+  sha256 "a8932fe92971e6db8d4694067b485d59f507554f56468d4e000ba285b4b0d010"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # canbusutil
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtserialbus.git", branch: "dev"
 
   livecheck do
@@ -18,12 +17,12 @@ class Qtserialbus < Formula
   end
 
   bottle do
-    manifest_sha256 "0b03c0dee886684e3870840d965ee4f6f0257c31001c9cf146a7104f13f73268"
-    sha256 cellar: :any, arm64_golden_gate: "a161b39fe46416abb48c66601ab66b9a93172edf4ac430edd95eaa891a33f5e4"
-    sha256 cellar: :any, arm64_tahoe:       "8dc903baa16bd557615bb375d0686477e856a16aede6b641d4a9dfe1e3d72159"
-    sha256 cellar: :any, arm64_sequoia:     "d3f01cf7fbe46daa51bed40905ef0267b91a2ef703411f122db3049c21f5649c"
-    sha256 cellar: :any, arm64_linux:       "6a0342f22c0138a9ab53b11cd21b610301fcd1cceb7ead52c7ad06c7d78fef24"
-    sha256 cellar: :any, x86_64_linux:      "ca92c9b4d9c385a509a0724234e2306f327c70b79a3942feaaadcec081cca1e0"
+    manifest_sha256 "fafd6b8f54334c4636a6b17088f5f846edddde9984ee8d81527157a8485b3c62"
+    sha256 cellar: :any, arm64_golden_gate: "70c40733e03866c5d010c6b0e0b89a24c3ac100139226c96f11fa26861a3e4cb"
+    sha256 cellar: :any, arm64_tahoe:       "214b0d2924776a5c970aba4330e154fb75265f11cbfa855d70cb35afca2476e0"
+    sha256 cellar: :any, arm64_sequoia:     "178f702351b798eeab2a25ee57d931c57ec829d1584e4c22a499a57b03bb12d1"
+    sha256 cellar: :any, arm64_linux:       "bd6e85f3b2bcc18819817503cea8aefe5c9f922427ddcccfa59447c97f9047d9"
+    sha256 cellar: :any, x86_64_linux:      "2dee9e590ec7110ded07ad6254d319a596ff2a60f891701ce53aeff990b80e6a"
   end
 
   depends_on "cmake" => [:build, :test]

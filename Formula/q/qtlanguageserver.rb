@@ -1,14 +1,14 @@
 class Qtlanguageserver < Formula
   desc "Implementation of the Language Server Protocol and JSON-RPC"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtlanguageserver-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtlanguageserver-everywhere-src-6.12.0.tar.xz"
-  sha256 "552119e37360c06c5fb0b54e91bbfdf8da5a80d2cb1441ef93e966eb3b7a426d"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlanguageserver-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtlanguageserver-everywhere-src-6.12.1.tar.xz"
+  sha256 "4e9315a05fb9ef7c8e33d1077b11ea40a364947a8a77768bb4dab58a189ea7e7"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtlanguageserver.git", branch: "dev"
 
   livecheck do
@@ -16,12 +16,12 @@ class Qtlanguageserver < Formula
   end
 
   bottle do
-    manifest_sha256 "431c4bf06547a20e9327ebb0ac1dfaab9fce648746b9eb634c7749e78b7d6be1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc7b4b78756cd958f876fe68b7b64ebb8ad7027b3fe7f8643c6493928ea3d177"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6afc4fe59493d7b6e9b76d41cd25f2b953340d53bcc45b95f9ba19435bcdfe73"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2276931f0537d7b7f92f926586d631f6ed0b3a5d1c9a4a1c8045d685457ab7be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e865b32c902f08d00bba8ba4a698f4be508e4d392f8c19a3eb92ddc454f71bd1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a4589da9e77d54e18daab31474180f259ee120c5fff4afa2a6539e166758286a"
+    manifest_sha256 "ea0d3b26211cf9db65c4aeada5427d59aaeec30a046e1d04ad6d8d9266b714fa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb409c8dd14caea12a8c107b578278fec79a05a01f003feee6174aa57e9ffaa7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33a26ddd7af0212ad9704b7d2d63e78f5c00522ea3aaaf5806a107903a61ca85"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c027f8a7867017a8163d59975a0653a977743c8c418a72ef1f4951d8c31f8558"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f3705f23ca5633c6da587e6a20f8a7bf3a354e08b53df5c0df92d71bd8c83eb9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "831bbba7564f2da729bbc4e8755dc6a0d11d51ede1d67f17380076be985453d5"
   end
 
   depends_on "cmake" => [:build, :test]

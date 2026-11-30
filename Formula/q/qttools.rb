@@ -1,17 +1,16 @@
 class Qttools < Formula
   desc "Facilitate the design, development, testing and deployment of applications"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qttools-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qttools-everywhere-src-6.12.0.tar.xz"
-  sha256 "8dab8f3611496486a470ad5f115ceea584f36bc22a2b8b6f6ebdbafbb8160693"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz"
+  sha256 "0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } },
     "BSD-3-Clause", # *.cmake
     "BSL-1.0", # bundled catch2
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qttools.git", branch: "dev"
 
   livecheck do
@@ -19,12 +18,12 @@ class Qttools < Formula
   end
 
   bottle do
-    manifest_sha256 "be1dfeed2821a2e01bac6b503591e18d25853a1ee9f29bed63d016fcb342d240"
-    sha256 cellar: :any, arm64_golden_gate: "7dfee97bbb7d1b4a2474e3449f2a2d0e836439bac5da1de4cb672e0b1eb4215a"
-    sha256 cellar: :any, arm64_tahoe:       "f04dfe220eb9a4bf083001e7885785fd4c177168a346f7243a87bb07818ca3b3"
-    sha256 cellar: :any, arm64_sequoia:     "dda285ceee6e4547ed2da70b80089df0946a812f31747513901c09c35e53cf00"
-    sha256 cellar: :any, arm64_linux:       "962a181d0da98cce3852b61139fe7f9134f45fccf19428fc9ce9d6b7eac33483"
-    sha256 cellar: :any, x86_64_linux:      "0526289e13b3fee48968d455f82d32856b257fb668c17b28c40f88cd912dcb0b"
+    manifest_sha256 "17f639277812c391ada14a289fa1f9a07487b1bac1fdb0357130ece920ab6e96"
+    sha256 cellar: :any, arm64_golden_gate: "96b5153572e587d9955dd95747bcbf9a0b128b001d2e54b0aa82294ace399fa5"
+    sha256 cellar: :any, arm64_tahoe:       "bca9b2a7c13603d4d1bddaa7dc55e1434623e3288133dcb1082ec0289df27299"
+    sha256 cellar: :any, arm64_sequoia:     "d2365946dff985660a0a2648f71b8a2f0589bfd905858186eaf9c2c78af9c87e"
+    sha256 cellar: :any, arm64_linux:       "bc91dd337b8aab6dce68b0c2a189db1efa7aa99172ba6f52fd2fca8f33110cf6"
+    sha256 cellar: :any, x86_64_linux:      "f8e84a04244854b73a0f722a5b429bda060f5adfaa99ee2bdd31d4cf4b753f1e"
   end
 
   depends_on "cmake" => [:build, :test]

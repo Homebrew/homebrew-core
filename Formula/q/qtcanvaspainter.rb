@@ -1,17 +1,16 @@
 class Qtcanvaspainter < Formula
   desc "Accelerated 2D painting solution for Qt Quick and QRhi-based render targets"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtcanvaspainter-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtcanvaspainter-everywhere-src-6.12.0.tar.xz"
-  sha256 "09c0747c3bef7c58e3154346ca5fe2702ab09f7ad4083243e6d20307245119e2"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtcanvaspainter-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtcanvaspainter-everywhere-src-6.12.1.tar.xz"
+  sha256 "61689df289faeef4a832f4ed6ee8b2e408f0a577101e61070daa42c54c22ce3d"
   license all_of: [
     "GPL-3.0-only",
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # qcshadergen
     "BSD-3-Clause", # *.cmake
     "Zlib", # nanovg
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtcanvaspainter.git", branch: "dev"
 
   livecheck do
@@ -19,12 +18,12 @@ class Qtcanvaspainter < Formula
   end
 
   bottle do
-    manifest_sha256 "4347d9b20fc26c424fea0dc2a8b3d442c9f421022b55c6ccdd05acead5af8779"
-    sha256 cellar: :any, arm64_golden_gate: "6b137b07df5e98359bd3620fbc6517648199c8e7f240a785371014eccb93cc1c"
-    sha256 cellar: :any, arm64_tahoe:       "6907281a4aa62b2396e9626de0957f675108920d9f2a0fbf1a5947d67f5101c7"
-    sha256 cellar: :any, arm64_sequoia:     "28dc91ed03c7eb3e413b2768857a5bee1544a4641639d31aa725e951bd9b39f4"
-    sha256 cellar: :any, arm64_linux:       "febd792b408cad59e0af64225395af89113d9e8c108b578f9beb4df912e67149"
-    sha256 cellar: :any, x86_64_linux:      "2ca1313d26f18d61969cb2d594d3439c8409deb945d6d78a4e96537dc7bf84d3"
+    manifest_sha256 "b348cbd768d3ef1020735c639336aaa2f6f9fd3ecc7870724cd6c84931f5aa33"
+    sha256 cellar: :any, arm64_golden_gate: "d48f1a4b9469c0bba9a2b7cc43ac40d696d9fcb24fda3304b30729c0c2db8d37"
+    sha256 cellar: :any, arm64_tahoe:       "4f43cf990ff2204ba976fa8348065171cf6f8e4d99f3fc3d9d40c21bc059a8a0"
+    sha256 cellar: :any, arm64_sequoia:     "d0d36d801d797c9c642a4639c1f4311d6af9c5433169b13d568cdc7e60047c5d"
+    sha256 cellar: :any, arm64_linux:       "b1b2ccba1a2113a46297045a6aae5badaec6f50343b906169915578e525ca999"
+    sha256 cellar: :any, x86_64_linux:      "5a22d35bbcc48f013aaaa289378df8bf90425c356166f18763ca801803d0112a"
   end
 
   depends_on "cmake" => [:build, :test]

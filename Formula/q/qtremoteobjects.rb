@@ -1,16 +1,15 @@
 class Qtremoteobjects < Formula
   desc "Provides APIs for inter-process communication"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtremoteobjects-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtremoteobjects-everywhere-src-6.12.0.tar.xz"
-  sha256 "54faf680f7cc84d7f54ae9bd5f98255e5d2d7ab2d6f4d0464a3fbe50f8a55509"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtremoteobjects-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtremoteobjects-everywhere-src-6.12.1.tar.xz"
+  sha256 "be13ec1de1b9362a1112913871f390abb0bc85a61ff239eea3929264ace10ad8"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } }, # repc
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtremoteobjects.git", branch: "dev"
 
   livecheck do
@@ -18,12 +17,12 @@ class Qtremoteobjects < Formula
   end
 
   bottle do
-    manifest_sha256 "eba2137730390c62a1e1f0e94d5e27d27f7cb7162aa81c906c5a4dd17b570ec4"
-    sha256 cellar: :any, arm64_golden_gate: "91fb3dd8cae44195eb225e367c13358509cd966f466a0619aea0e27b3821ce8a"
-    sha256 cellar: :any, arm64_tahoe:       "84f2d9cdb4c9475f1ec7761f435eb398c8691a373457176fbb1e8820875afa06"
-    sha256 cellar: :any, arm64_sequoia:     "86d5a3ef38ea893c7c08bc8752ff8734bb68d7dcb551d8d0cbcfc5f9b52916dc"
-    sha256 cellar: :any, arm64_linux:       "553ec13f2bf71bf5f5488303357da4dad3832e3002a800865e2115d8a9cf6952"
-    sha256 cellar: :any, x86_64_linux:      "090880f27cd7a22b25a0973450a7255918d55ebbcbb73119227016b5f881ec74"
+    manifest_sha256 "1cfad6836b5e0948e3b446071033755f78df1d5b79d82c949cedfa906e556e3f"
+    sha256 cellar: :any, arm64_golden_gate: "5cdcc2d60f7be5f4c6d844ca7624de629d8c4e4072c6b5bc07824d6e1aac8ff7"
+    sha256 cellar: :any, arm64_tahoe:       "209967fe020ec2547b9fb1a2d225357fa9c6cfc75ef457018a8b7eede79f40e3"
+    sha256 cellar: :any, arm64_sequoia:     "caac8487fc33e39a3e2e027c5f8252e394db4ad0220827246a202144699f7625"
+    sha256 cellar: :any, arm64_linux:       "154c44dc8a0062cd31b8123835d5a87d40996d331edbf3aa27520e4a5a498ab9"
+    sha256 cellar: :any, x86_64_linux:      "f58dedfc863fbca0876625dfcc77679339e3708edec4fdf7c92fbe424be81e43"
   end
 
   depends_on "cmake" => [:build, :test]

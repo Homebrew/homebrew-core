@@ -1,15 +1,14 @@
 class Qtnetworkauth < Formula
   desc "Provides support for OAuth-based authorization to online services"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtnetworkauth-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtnetworkauth-everywhere-src-6.12.0.tar.xz"
-  sha256 "17d47be1a724d21775daa873ac7a52c30fd5c4935ba377af48d9b37b39765ed8"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtnetworkauth-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtnetworkauth-everywhere-src-6.12.1.tar.xz"
+  sha256 "796fce05afe25a7100e74192567f90ac08f677a02abedbfd436b52efdaed7487"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtnetworkauth.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtnetworkauth < Formula
   end
 
   bottle do
-    manifest_sha256 "f0c11bc6c111b5f45aad122720e3fdebfeefe28a468842b4334004951847688d"
-    sha256 cellar: :any, arm64_golden_gate: "166eebdb9b1f587f252c1ecf5bba11715080f6c2c9993c917ba9b647a1cc6e58"
-    sha256 cellar: :any, arm64_tahoe:       "0c8b19cccbf8a6024b83727cca865636f29207e94bc55d692311033055f960c6"
-    sha256 cellar: :any, arm64_sequoia:     "9c28e80a98532ce825b55d3afbb6615e654a931f8eb4e93b9ad60cac710dce19"
-    sha256 cellar: :any, arm64_linux:       "72c465c1048274465fd1829f5f8e4fee5947b3cf5676a08e978f21fd8dfaf831"
-    sha256 cellar: :any, x86_64_linux:      "31bc22b0969775e6a8cdfbcd0d4264edde853ae1854ae123575b7360b6675780"
+    manifest_sha256 "2b224283618a3012aa8ea60f7ec6e1776ee0d294f77f0fc63ecde81a2349c133"
+    sha256 cellar: :any, arm64_golden_gate: "050a855016fa0ab061798f64aeb885cf18c7a346e11789e19df4007dfb4c82aa"
+    sha256 cellar: :any, arm64_tahoe:       "00f4fb4918a2a92dbe22a980597ee845cda48ac527993df0dcad7a5964181037"
+    sha256 cellar: :any, arm64_sequoia:     "329124f86992692d18d1adb4de4b822cae68c5752340535fa44e4eb3f8d188ca"
+    sha256 cellar: :any, arm64_linux:       "200a701cab33957000f7f4044487df07657aee76dc7dea808d81073ebe9300a6"
+    sha256 cellar: :any, x86_64_linux:      "0d0dfa65c557d4cf7ef4ca2b473b4f242c30b3d749de359d7e174c69e261862c"
   end
 
   depends_on "cmake" => [:build, :test]

@@ -1,15 +1,14 @@
 class Qtsensors < Formula
   desc "Provides access to sensors via QML and C++ interfaces"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtsensors-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtsensors-everywhere-src-6.12.0.tar.xz"
-  sha256 "861df58be8808cef777a1b531d7bec804d25733ec34e8ebbdafbe27040319090"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsensors-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtsensors-everywhere-src-6.12.1.tar.xz"
+  sha256 "68965b9ad073c4f535cb6028858f0217cca320a7fca087005d85d7750caaf7fb"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtsensors.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtsensors < Formula
   end
 
   bottle do
-    manifest_sha256 "81d4b7bd8592a12db3fbb64b86f8b0a472a752c233f39aca83ec1dfe7d5cb362"
-    sha256 cellar: :any, arm64_golden_gate: "a03e285541994faaf99a30e393e3edfc1ccdc5fa4f2e0c2551ad6be37ad6c63f"
-    sha256 cellar: :any, arm64_tahoe:       "8d05df705300592e5c1803664de9d67fd2ce73117fa49aa27580d3493b5e96b3"
-    sha256 cellar: :any, arm64_sequoia:     "909556471da23b841a01db80a956ff621a858a153966930bbbee24fef73f20f0"
-    sha256 cellar: :any, arm64_linux:       "4f553db5a2fc5721b7f6eddbab50d3539dd0d9e954167c977e40fbbaf481eb71"
-    sha256 cellar: :any, x86_64_linux:      "f92b4c15811c1bd64ead66a0d2e8b99cd3f57688d5db008d5608446f342cccf2"
+    manifest_sha256 "50d6ff71a0ee1cdca76c9885c97fce676a0b3c2f7d626cc7caa4d7994af1f525"
+    sha256 cellar: :any, arm64_golden_gate: "90ba0614e490838034f0944105dda2658a999800285b9d5e190eda5144855bee"
+    sha256 cellar: :any, arm64_tahoe:       "6154a41fa12821bf767335db7b9aae7fe1c63e1b15064a0f674ffd5f5655356f"
+    sha256 cellar: :any, arm64_sequoia:     "32bbc4c48ab35afdf06792b82ddd732b687f11a7f2b1ae55fda677e370d52791"
+    sha256 cellar: :any, arm64_linux:       "ce18fae5981311f29df0e6da0d4e417c78a93b243215971defbed2eda2e44ae6"
+    sha256 cellar: :any, x86_64_linux:      "007831787b081e2e7a8889c9bdfbfaa037310b32f4e1af24410002cd5a4a08c9"
   end
 
   depends_on "cmake" => [:build, :test]

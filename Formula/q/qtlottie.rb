@@ -1,14 +1,13 @@
 class Qtlottie < Formula
   desc "Display graphics and animations exported by the Bodymovin plugin"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtlottie-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtlottie-everywhere-src-6.12.0.tar.xz"
-  sha256 "6b8f04c917f2666f8cca4e7804bcabb6edffe151406b89fb28de3bba5a5d997e"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlottie-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtlottie-everywhere-src-6.12.1.tar.xz"
+  sha256 "90e63b85d853be7a46c05cd46bef6ed21e452aa0de77f509fe372cb165a16d34"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
   compatibility_version 1
   head "https://code.qt.io/qt/qtlottie.git", branch: "dev"
 
@@ -17,12 +16,12 @@ class Qtlottie < Formula
   end
 
   bottle do
-    manifest_sha256 "052aee2921f4e5f56912bce4a27800e0e7519742c3b2dbaac78b1809e66313a4"
-    sha256 cellar: :any, arm64_golden_gate: "10e6085eb0014cd0b100dd00e34cd70295d2b56ce6a8cb6e242632183df8805f"
-    sha256 cellar: :any, arm64_tahoe:       "abf3075e4efd657f7bdd3eea1a0100d8026ba64fe28ba2a8dacb8dc24e6c93ba"
-    sha256 cellar: :any, arm64_sequoia:     "daad2907205829155b17f3292ba7c67f64b57575d7ffb48346b7eead1d523ba6"
-    sha256 cellar: :any, arm64_linux:       "76f0a75037cbf0e5d8d05686f603a5a081bae92a0105c9ff4b86ea9da79af1ed"
-    sha256 cellar: :any, x86_64_linux:      "50ddcd61d0e18ae013d0ef7204a2ea207f00e23b4471d2d4582eca91af011f8c"
+    manifest_sha256 "78e72d08090fb55cb9aecd960ad9838f55d5e0736d714cc636c5ca6e4bf197d4"
+    sha256 cellar: :any, arm64_golden_gate: "6064e6d0800bf50be4cb60c8bbd2206f05858772e1a7006632347b832a7e044f"
+    sha256 cellar: :any, arm64_tahoe:       "8c870985ba63475c335e6550422ba26c175e45faf6e43eb21ec04542578e8967"
+    sha256 cellar: :any, arm64_sequoia:     "9425a1070671ff3c947eed81d6ad1d009182ff0f098537baf520fa4ee92dc6d6"
+    sha256 cellar: :any, arm64_linux:       "34c5a01ad3616bfdf29ca9826a1c626a951e8f7126f8f6600c7f5b71c1933a87"
+    sha256 cellar: :any, x86_64_linux:      "28e9281e0c9e5b704e5666561ecfb69c866af6d4108308d56419607719a11c0d"
   end
 
   depends_on "cmake" => [:build, :test]

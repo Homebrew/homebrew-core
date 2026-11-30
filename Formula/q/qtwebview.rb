@@ -1,15 +1,14 @@
 class Qtwebview < Formula
   desc "Displays web content in a QML application"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtwebview-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtwebview-everywhere-src-6.12.0.tar.xz"
-  sha256 "bee0642225614d7fc9486a2ca6db7d2c82a28c311404d1503185a360792c504e"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebview-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtwebview-everywhere-src-6.12.1.tar.xz"
+  sha256 "4b42a261247b0c6188216d026754c2c779f622a1e5cca5b863339e36c1332798"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtwebview.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtwebview < Formula
   end
 
   bottle do
-    manifest_sha256 "65d0d932b58f2ee04cf065645fd37d4cb8ed89236ef7748d6a7dd1cb69b88b22"
-    sha256 cellar: :any, arm64_golden_gate: "7306cdfd14f09e86ccd6a591ccc421de2fe571046f991c9aca2f61cc13164d53"
-    sha256 cellar: :any, arm64_tahoe:       "8cbc8b44707b0bf28e8869325b223718463651737491773af18b9426b84a2bbe"
-    sha256 cellar: :any, arm64_sequoia:     "db07ff8f985dd4faa817eb7782cbdc7e24fdb38130e7e4a860725ad5544069fb"
-    sha256 cellar: :any, arm64_linux:       "112da0c9ed24d8f3f480f07a6761eb1190e8818c12b3787011b3917b33867bac"
-    sha256 cellar: :any, x86_64_linux:      "17e445b09ad3ecf32a3af3200bce39a74979b80fc2e1900387c00644830ab2c4"
+    manifest_sha256 "7b5f8881fe85280ef5ebf11cdf849c96c8a635269a34935c2e4596dd429c7c3d"
+    sha256 cellar: :any, arm64_golden_gate: "abe3de94afe97a43327ff5f464b656438cfa83ce0469be3c8c036f1f029b0e58"
+    sha256 cellar: :any, arm64_tahoe:       "2e970d2e5a47ed3dfb5fb453ace980b83f0668abea31ec0f24740a4c329a2373"
+    sha256 cellar: :any, arm64_sequoia:     "23efc7d576d910fb1fd064f53f383b174039f9be850ea3bb26f1da1ac82542c9"
+    sha256 cellar: :any, arm64_linux:       "969b606b2e27009400018febd81b2c968f17f362bc40458f19439b8c743a9e8c"
+    sha256 cellar: :any, x86_64_linux:      "a0f8cbb43b00fd572163a3902908b4191feaf922594dde0c9ac23e33786fbe0a"
   end
 
   depends_on "cmake" => :build

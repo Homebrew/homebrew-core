@@ -1,9 +1,9 @@
 class Qtimageformats < Formula
   desc "Plugins for additional image formats: TIFF, MNG, TGA, WBMP"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtimageformats-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtimageformats-everywhere-src-6.12.0.tar.xz"
-  sha256 "0943132b5db8de6b6a7f1d162682173e8763c7ed94e80fd39113292845f67762"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz"
+  sha256 "20a40732228cf0734c5b2335d4a816c1cab97dcdcc6d13073c0b1065e1c6c608"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     "BSD-3-Clause", # *.cmake
@@ -16,12 +16,12 @@ class Qtimageformats < Formula
   end
 
   bottle do
-    manifest_sha256 "ebf549a29e294cb98b4cbd4ef3e7831319d373aea9d20155f40e4c7ce3876384"
-    sha256 cellar: :any, arm64_golden_gate: "c3bb1fbcb22b84c98229a39ba7e3db6d98bdb21a084a93a31c1d225ef49ffe3c"
-    sha256 cellar: :any, arm64_tahoe:       "bd485b9e112bbc4fde980efc51dac679db1c773ece989b3a881eb0d1c1b1360b"
-    sha256 cellar: :any, arm64_sequoia:     "6aa5b957ba3d1e64b4954774cd66178d620236244bc24727232c6f5fd61c66c0"
-    sha256 cellar: :any, arm64_linux:       "94883e48923a8aa726f3089788528457264d7732d3010bba9aa345ab2b33e3c2"
-    sha256 cellar: :any, x86_64_linux:      "7aecd067380bece0fecd3afcf062f571c63e05777b12c2971079fe6a1814a1d9"
+    manifest_sha256 "c6cab6f7ec44e1baaac2af629b5754390a5cf107b5b27aa71eaf04dd0c1b874f"
+    sha256 cellar: :any, arm64_golden_gate: "def18dd1ef267d8f93ec3fcf3b6b85947ce3518150ef5ac0041ff4390dc61f3f"
+    sha256 cellar: :any, arm64_tahoe:       "83078cd81d87e909c5ec06b79cc30cec45d688c47d0ec038b9af434c1768469a"
+    sha256 cellar: :any, arm64_sequoia:     "e360a485a0c9f56a72d26878cfa7b7c0a117ea59255b695c75402f716f5cdef5"
+    sha256 cellar: :any, arm64_linux:       "c4474809d06cf4cfa78d66a666cff61c5a98e2880750e881c58372e674a51f13"
+    sha256 cellar: :any, x86_64_linux:      "328d79b33ea1191da5b27230df1e95b6f18339c3a8bce505605b13fc78b8618a"
   end
 
   depends_on "cmake" => [:build, :test]

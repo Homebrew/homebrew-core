@@ -1,9 +1,9 @@
 class Qtmultimedia < Formula
   desc "Provides APIs for playing back and recording audiovisual content"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtmultimedia-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtmultimedia-everywhere-src-6.12.0.tar.xz"
-  sha256 "3143f53b64257ba2a0685c940f5dce476c75871ff86b516de45cfd54ea93a62d"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz"
+  sha256 "5a125bc2bede8c6512296e0f3204a9922741fd144fcae7d4a66b3c007bb125e3"
   license all_of: [
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
     { all_of: ["MPL-2.0", "BSD-3-Clause"] }, # bundled eigen
@@ -12,8 +12,7 @@ class Qtmultimedia < Formula
     "GPL-3.0-only", # Qt6MultimediaTestLib
     "MIT",          # bundled signalsmith-stretch (Linux)
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtmultimedia.git", branch: "dev"
 
   livecheck do
@@ -21,12 +20,12 @@ class Qtmultimedia < Formula
   end
 
   bottle do
-    manifest_sha256 "1c64e63bd0d9094ed7e876d48191d318b8d2458bbfafb2ba927fa6637f6edda7"
-    sha256 cellar: :any, arm64_golden_gate: "4faf4cbe2cf29955823b1ea917ed787040c38a4c0c03bccb5f1a0b31dbe21ecb"
-    sha256 cellar: :any, arm64_tahoe:       "5442c1ba479b6b589d98c3429db5b03c6358fb136cd063e355edfc845cb9a76c"
-    sha256 cellar: :any, arm64_sequoia:     "cbe62faafd224dcf14272c815da062d05c8d881740b4cd08f9ec9e6266eef347"
-    sha256 cellar: :any, arm64_linux:       "8c1d8b0a8a386451f3aa4e36fe58f42dfe604771141f7d5736c6f4a05769e1ce"
-    sha256 cellar: :any, x86_64_linux:      "03734555e3a78307d9ede6b2e6479b37018c476c6c5ce7aeb4afe9a4be820935"
+    manifest_sha256 "b4fae50ae60c6ceda7024f5be9848b63b3f2ce56f5f72de0e6eb2f7be68944e1"
+    sha256 cellar: :any, arm64_golden_gate: "240ed7ba11b0ef80f8498ceaf454d6903f8322bae11668572aa99019c1e692a9"
+    sha256 cellar: :any, arm64_tahoe:       "354e06210450fc51b9ad868bb2054df2d76ed2dfd74cfe31e7d2f2f174f9f629"
+    sha256 cellar: :any, arm64_sequoia:     "612a7c5165c986796fcd1d2699fc6636b15ffb641b59225a48c7dc2fdd99df3b"
+    sha256 cellar: :any, arm64_linux:       "b7e40b9eb7bfcdafa7e634fec96e5c32bbb8037bafe3ec4d930cf857aa7c3ab5"
+    sha256 cellar: :any, x86_64_linux:      "be80c06f6a34997e409b6df2e835e226d550886674a3a4c603521ec5541e3c42"
   end
 
   depends_on "cmake" => [:build, :test]

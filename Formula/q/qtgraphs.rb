@@ -1,15 +1,14 @@
 class Qtgraphs < Formula
   desc "Provides functionality for 2D and 3D graphs"
   homepage "https://www.qt.io/"
-  url "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtgraphs-everywhere-src-6.12.0.tar.xz"
-  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/submodules/qtgraphs-everywhere-src-6.12.0.tar.xz"
-  sha256 "18c4e968785447051d94b01f8e3c975e31ddc46065c0777443cecc50753a4d8c"
+  url "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtgraphs-everywhere-src-6.12.1.tar.xz"
+  mirror "https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/submodules/qtgraphs-everywhere-src-6.12.1.tar.xz"
+  sha256 "41bf52c13ab64e69037604187ba8d20463b9d1db292d8e2ad89e1be04a14298d"
   license all_of: [
     "GPL-3.0-only",
     "BSD-3-Clause", # *.cmake
   ]
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://code.qt.io/qt/qtgraphs.git", branch: "dev"
 
   livecheck do
@@ -17,12 +16,12 @@ class Qtgraphs < Formula
   end
 
   bottle do
-    manifest_sha256 "87d7a7c3e90493756a14cc8e05405e9bd9f0d61119ff9a4529055716d0591e5a"
-    sha256 cellar: :any, arm64_golden_gate: "3b9b72dc57fc0389c797526bde9201ed9999dfbf134dcf6227511304a7d621a8"
-    sha256 cellar: :any, arm64_tahoe:       "3a6694fc51a6b9de788bb4a1cea1057115a29473c02e110b3f9d1aed0c271cdf"
-    sha256 cellar: :any, arm64_sequoia:     "b4b744cdced50cbf055ff3b00f6e46bc55821e27a5f2e70108c4b8f357d265f2"
-    sha256 cellar: :any, arm64_linux:       "2a9933d40958ec4f929f6e599d3c5fb351ab3cce63e78f72da3566a7ee1811db"
-    sha256 cellar: :any, x86_64_linux:      "b86c04fe471e4b10788208a0bb5b404f2abec8716a0325b4023f2b9c509f52ae"
+    manifest_sha256 "5f6ba61ff662a7755ca682df7198dee5513b5a4925fd06fb725c283522680a1b"
+    sha256 cellar: :any, arm64_golden_gate: "cfae3cd4bdc49293734dc9d1b21d5863fe2cf13a24444557fc22d887e42a64ee"
+    sha256 cellar: :any, arm64_tahoe:       "c8551772ae58fb02325eb1f70cd4db60eb7e7000ae05968eeaf7a1d81ac03b09"
+    sha256 cellar: :any, arm64_sequoia:     "44f438fdae4f12bd5db0e519480816640d8eee2ce73b2f79ba57ffc0c90a3139"
+    sha256 cellar: :any, arm64_linux:       "9f949042ad521d54154f343a52af5ee01da433f837211e85cf22eea222d87dcb"
+    sha256 cellar: :any, x86_64_linux:      "b939b93ff0ad31d17f04ba5ba722f086314149a952025ba3f948c630ffe8678c"
   end
 
   depends_on "cmake" => [:build, :test]
