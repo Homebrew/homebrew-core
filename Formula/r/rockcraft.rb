@@ -16,12 +16,12 @@ class Rockcraft < Formula
   end
 
   bottle do
-    manifest_sha256 "3ab1c034a4645860cce0d7e817b03a3334682af8def99b8386183abec538e996"
-    sha256 cellar: :any, arm64_golden_gate: "0134b37695d9a57df37be4999bc62e3c19faf794f433a7994fd4cfd42971c349"
-    sha256 cellar: :any, arm64_tahoe:       "4137daf24726682019d0f4567f54bfd47630349e63421658e79f1e8e1cae6479"
-    sha256 cellar: :any, arm64_sequoia:     "03cd1dd10a468357214398aa01ecfdaed57003bcab44aef428bf2de8bbb8f7d0"
-    sha256 cellar: :any, arm64_linux:       "50e5be3ff0f58dcca04c3d7594ba4a5430a56602911fadc14bbcb209358d92e0"
-    sha256 cellar: :any, x86_64_linux:      "cb2474c262b6eb9e065d2ed675610d223e3f5b8981d137e0a81588c6ef118dc8"
+    manifest_sha256 "28cfc1e7cc8f77ea26ebb84ceee698481322c396f5b9eb8107a8812435c52cd3"
+    sha256 cellar: :any, arm64_golden_gate: "0a65b049cd70de0064055ad8130a8ce3120aefa33c15a5419cdbefeede292e29"
+    sha256 cellar: :any, arm64_tahoe:       "32931234ecdcc37d1051a8f4fab05bb0f4b5ebd753b85ef4a44e380f1e257980"
+    sha256 cellar: :any, arm64_sequoia:     "a907ad282f1371050a42041d9b9175414cf27976dcd62116f185afcb18b2f147"
+    sha256 cellar: :any, arm64_linux:       "aa7f0f9449468f2c33999219038c4f49e993cfdb43a839ab4ccb2a07d2a2c01d"
+    sha256 cellar: :any, x86_64_linux:      "add65c068633f73fef6a6f33bf394b03e77d8f4d103dc68a5b31bb1667cb9d26"
   end
 
   depends_on "certifi" => :no_linkage
