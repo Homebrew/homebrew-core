@@ -16,12 +16,12 @@ class Qtwebchannel < Formula
   end
 
   bottle do
-    manifest_sha256 "e0715fd5790e40ce1e70b5ca941021f6af6a7002984ef6f48d8eb5d8bf657ffe"
-    sha256 cellar: :any, arm64_golden_gate: "e7af1c2aaf09f7fc1b52e55b444a5aed7b8b4b1fd79e50c4c97e57a5d7fef7f0"
-    sha256 cellar: :any, arm64_tahoe:       "f75b51565c3eac0e9e0df5bc2a2d1102e81f621a3515390cef1ebf9523eccdac"
-    sha256 cellar: :any, arm64_sequoia:     "233df8c01d68225e0c2c7944a0a2440b9de83c85f7cb784a9d99b0c3ba75bb76"
-    sha256 cellar: :any, arm64_linux:       "11bf12246de376eb09ef55b81131adac19a01637a2b42ec918407f9bf390397d"
-    sha256 cellar: :any, x86_64_linux:      "082b90005a3645271585d2be1aeeb56c5c9760d6c2d4e69c11d0333b57604752"
+    manifest_sha256 "b294482a13d5f8ee8081c019d38f13e92979bb3023a878ae2b563662ef700635"
+    sha256 cellar: :any, arm64_golden_gate: "8707bb017b1550a2d52e506508e5dc1c72b61baade61e091f53002d82573f1c8"
+    sha256 cellar: :any, arm64_tahoe:       "daf20579f088dae1f960e49e0c0b92998cf8f153b6aedc8a682acdf449dee586"
+    sha256 cellar: :any, arm64_sequoia:     "e514feddbd2272a801696b064b4873efd6ca18749fd3f04dc7038567e30f0b9b"
+    sha256 cellar: :any, arm64_linux:       "54399fcbe29d7d5514636c083691df8a189d3fd0792676f4c6d3fdf3311781c7"
+    sha256 cellar: :any, x86_64_linux:      "cc3342bcdd8a7c434e7c0c3004f587e9fa6df811149a4b5110ac08b2f34f49e4"
   end
 
   depends_on "cmake" => [:build, :test]
