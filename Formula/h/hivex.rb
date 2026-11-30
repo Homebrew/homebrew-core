@@ -1,8 +1,8 @@
 class Hivex < Formula
   desc "Library and tools for extracting the contents of Windows Registry hive files"
   homepage "https://libguestfs.org"
-  url "https://download.libguestfs.org/hivex/hivex-1.3.25.tar.gz"
-  sha256 "10fe3b31c0c6ee8bd82749d3161321bfc2e2f3b986a77cdce1ef8987d1296605"
+  url "https://download.libguestfs.org/hivex/hivex-1.3.26.tar.gz"
+  sha256 "e9ddc6dac63146b8ad9aa19ad80bd5a2f72b2a3f1f95abcafffe6d97c620915f"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-only"]
 
   livecheck do
@@ -11,12 +11,12 @@ class Hivex < Formula
   end
 
   bottle do
-    manifest_sha256 "7fcca6b1ede2cf939c90f2bee62df42b9ca419fb000a8c5e1d82157b0a444ddf"
-    sha256 cellar: :any, arm64_golden_gate: "c5487e5f00f415838d08d5f85332e7050263ebd865661068a3b287c079a2558a"
-    sha256 cellar: :any, arm64_tahoe:       "388c7e0f254b34c93a7b4c06461cecdc74da595a13cdd8e5fc1f9f394341a117"
-    sha256 cellar: :any, arm64_sequoia:     "92f96d59734b9ff898f9f6dd03279ad085cce2a0c1a5f8c3385c4530590a09ed"
-    sha256               arm64_linux:       "cc78ca46f50b0e79a7a4d52b1836b24b13f3915aaf106093889292bd7ed17315"
-    sha256               x86_64_linux:      "f0b14ab9bd2b5be5bce7e53252ae80fdc4210e1ddc4cfa9a4a5200d281fce144"
+    manifest_sha256 "3df9236d2dc932c825ffe54808e960c118db7d4280dbf7bd3c47c76dc2d6a8d2"
+    sha256 cellar: :any, arm64_golden_gate: "ec313383f3abcfd9db18115aab2ec3c08bb9a32b5d53a8de5203cb309b5df0b3"
+    sha256 cellar: :any, arm64_tahoe:       "6ec959283aab6130e734d11baa35e53914136472ab4ae739647e58132b8b83ec"
+    sha256 cellar: :any, arm64_sequoia:     "b17a4231f2db752ddb3c1a746a31f3b32cb0491ee0c71a12bebfa24647f64c9a"
+    sha256               arm64_linux:       "911797b90560b9830fc0cb1dacd380d95f4eadfc9aa4200d8692a22197278d41"
+    sha256               x86_64_linux:      "c2db3c6b4d8a0221b11e1b1322a5e2b18262ad0c749f8e1ae234c40ca726b29b"
   end
 
   depends_on "pkgconf" => :build
