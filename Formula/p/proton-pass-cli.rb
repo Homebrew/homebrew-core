@@ -6,12 +6,12 @@ class ProtonPassCli < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "ed973a16dc05069a9f4b460124e61d8fb5e3a6766fca17013ccf8bc8a0e71dc2"
-    sha256 cellar: :any, arm64_golden_gate: "9722b3c2220a846359afd70eb10af4aef10c92175a2043050bbf0963d24cef4b"
-    sha256 cellar: :any, arm64_tahoe:       "c70c438d5ad8347833a08a3ffb43c79367a51dd5b7432475dd03f9d5fc7b5ad2"
-    sha256 cellar: :any, arm64_sequoia:     "1ed571b53bda14fb37e9444cdffcfd6bade098deaa523ddd3b004086ef2a464c"
-    sha256 cellar: :any, arm64_linux:       "a04eb7d2cc00aa7de2b207f6e1a2b37060cfd409f307c17043fa21db45761f15"
-    sha256 cellar: :any, x86_64_linux:      "d4e51ea915808145242d9c13580ba0dffd53d159f55fdd5d73b7625d9c10b433"
+    manifest_sha256 "9840996d8267bf852f5c53b3f6cf2ba7dc737f8dbeb0824289b236f15ea15203"
+    sha256 cellar: :any, arm64_golden_gate: "f440f9b15128280ec21726639ce837c3ab56484b5c9d9376717bc3f6db5b315a"
+    sha256 cellar: :any, arm64_tahoe:       "1c3a88d1e6fab7c1596ce822bc8e924e5cf22cd287fd492bb60bcd92ac58a5b0"
+    sha256 cellar: :any, arm64_sequoia:     "2f5a9f1b8676698453229543fc72822406c20f04413da1de3c17fd14dab0daaf"
+    sha256 cellar: :any, arm64_linux:       "00d3f5ea3e43da047dd887d8ca973ae39f9635e0b256cd86e437f67eb07ad37f"
+    sha256 cellar: :any, x86_64_linux:      "a7bd44d11b257beb4f248a320b759b66f4ed73b5177ecb8619a4ef54b10cdd29"
   end
 
   depends_on "pkgconf" => :build
