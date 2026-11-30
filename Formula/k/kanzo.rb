@@ -6,6 +6,15 @@ class Kanzo < Formula
   license "AGPL-3.0-only"
   head "https://github.com/emanuele-em/kanzo.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "3ca40df71f65e503d228bfc9db85e7317c225448261c0e2fdfded151c6795dc9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6be7b3bbf11b6cc636dc8b43c80b7d4d86f229010f4a3f41782f717f8aaf2c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a85dfac5ea51e9590df077b50acf4f7fa1d113644c7206311f52b21229fea60e"
+    sha256 cellar: :any,                 arm64_sequoia:     "2f53e48682211f550bec5763de6229fd295df022de9a4368951370815842bfc2"
+    sha256 cellar: :any,                 arm64_linux:       "fba227a891a6c4307419dfd030632bfbdc32b1e3b91f6b6bf173851e813b8a79"
+    sha256 cellar: :any,                 x86_64_linux:      "26da9ac088e53452b4964fd9ecfa187a478e8d3765a1223abdb8c7df43a03f12"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
