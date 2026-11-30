@@ -1,10 +1,15 @@
 class FonFlashCli < Formula
   desc "Flash La Fonera and Atheros chipset compatible devices"
   homepage "https://www.gargoyle-router.com/wiki/doku.php?id=fon_flash"
-  url "https://github.com/ericpaulbishop/gargoyle/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "6d1b64d1ce2876b89dd70d4dae992bda76a37664d228459c0525076039aa6a16"
+  url "https://github.com/ericpaulbishop/gargoyle/archive/refs/tags/v1.15.1.tar.gz"
+  sha256 "c9db3c4c6ca5fc40ac18140f6368a58c16d862f4d57550ec5aaa3a0d16807ca9"
   license "GPL-2.0-or-later"
   head "https://github.com/ericpaulbishop/gargoyle.git", branch: "master"
+
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
 
   bottle do
     manifest_sha256 "bf5af32f0d80f8e899d48945b3ec87a68cd38baf05eb3784e3267acbc55075db"
@@ -16,6 +21,8 @@ class FonFlashCli < Formula
   end
 
   uses_from_macos "libpcap"
+
+  deny_network_access!
 
   def install
     cd "fon-flash" do
