@@ -11,9 +11,8 @@ class Xdot < Formula
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b877f2af606683545f4a24fa259a7b99cac1bcf50f93c8021f9918d20994aa27"
-    sha256 cellar: :any_skip_relocation, all: "61a0a9fdd769202ed1407d6164637076b075c2a143f487d87b87e983cc153a84"
+    manifest_sha256 "01c2f37aaf8bd41ec7c3131861830ac69622d741662e6426c8f2233aa56e7dd8"
+    sha256 cellar: :any_skip_relocation, all: "82683783259cdc79cf52faa4408241c81fb7f5ade6c60d643e6f1a98fd152926"
   end
 
   depends_on "adwaita-icon-theme"
