@@ -6,12 +6,12 @@ class Miniflux < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "5bf6087457cbbb841a904d8feb298cda1839fe17369b2ed5e7d8b16053097999"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a44552fdb0f0b6b0c92865ea94cf5b297eab909218148e07b454ea8998624e4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c794922821c04733b17a800e6a6071e2f921dcc0f05b855e81eaccd86a3e0c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c3e1546f0bdb42d0d5f2ee8bab480399a313c1340509a47f4a0d2930acf4937"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "47113d5c39542115150b973a3f09e4112f1c0ef710269914e0e25b68308dc45a"
-    sha256 cellar: :any,                 x86_64_linux:      "be77c79aeb62b09d944d9c8bbea6aaafef8822636d6f9640c201d53aa674e15f"
+    manifest_sha256 "89d2bcb958077c0ef181cf854a5b0a66fa068b8321131db09526f5fa92a9a653"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5476334c90b99a73ec3f4d18dd840d6008b7284064b639d1a84457ac71ab0d7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88af44eaa3d17126554f307139e0a21de51923081ab22a1a4546ff66cac08af3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6d79916238c4822fc0142f8e64569b889d6b70ba8a840811909d00f38320659"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e525b1dce361e1ca9dc2c5e4d3886c0d80c91f6d899e147533a643a9f8dd4ca"
+    sha256 cellar: :any,                 x86_64_linux:      "d09cd9bc5a62b352cd97b6cfd9c7fc572bb5bdf8f4220d61fc19a3fa2254ac49"
   end
 
   depends_on "go" => :build
