@@ -10,12 +10,13 @@ class VsPreview < Formula
   head "https://github.com/Jaded-Encoding-Thaumaturgy/vs-preview.git", branch: "master"
 
   bottle do
-    manifest_sha256 "aa431e712940cd89763f973ad3995dfbb10f5f1a66b3f081c112a8e06e1d46bb"
-    sha256 cellar: :any, arm64_golden_gate: "d84268eb17182d8ff9393486259f3ac822daf6c237454aa87707030902469001"
-    sha256 cellar: :any, arm64_tahoe:       "a221dfba5dbaceb7eb3d3605af42c333b343d2e000eddd4c2f7de64f15f64d5b"
-    sha256 cellar: :any, arm64_sequoia:     "899d494e3ca16b03c97e6a9ea4d4ce328efae5695403c762e3922b658b48422c"
-    sha256 cellar: :any, arm64_linux:       "d8e02e5b8b35333791b78d65d3048233bd5c98944761a58c1254871e003f0ef2"
-    sha256 cellar: :any, x86_64_linux:      "e59eb100764c0bc98a35067d245078b10a68dd172b71dfc04d6690a44a668741"
+    rebuild 1
+    manifest_sha256 "a9b65fdb9cbd66606eb57fd837b880c8995bea3c87f9847371f6544ebb1ac511"
+    sha256 cellar: :any, arm64_golden_gate: "ef15fdd5971b7ee0d0cd4201c2b64edac49093307be4b34597e3de4ad6f18e81"
+    sha256 cellar: :any, arm64_tahoe:       "570f7bfc7a2cdd18512bc2787b40e8591915fd070c415d0d34f1e24c627e3e85"
+    sha256 cellar: :any, arm64_sequoia:     "eab7968ee133e1e2f3b9ed376cc2a14008c7e3fb767aa7535eee610c0a59aa0c"
+    sha256 cellar: :any, arm64_linux:       "f07b24f592d72b3c36c1a84f942f32eee35c41ebe83c6f9de491729d6065b654"
+    sha256 cellar: :any, x86_64_linux:      "d15a55a76b2522f1b681d4360b1243cdba9fc38b3a8364ea08cf27faae9a1e5b"
   end
 
   # "This repository was archived by the owner on May 13, 2026"
@@ -34,7 +35,7 @@ class VsPreview < Formula
   depends_on "pillow"
   depends_on "pyqt"
   depends_on "python-matplotlib"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "vapoursynth"
 
   pypi_packages exclude_packages: %w[certifi matplotlib numpy pillow pyqt6 vapoursynth]
@@ -133,6 +134,8 @@ class VsPreview < Formula
     url "https://files.pythonhosted.org/packages/9c/94/8d4006eb22839ad169077fd11c70776d4edc7dd3f2e7a192c2cd7608dd78/vsjetpack-1.3.0.tar.gz"
     sha256 "a13bd0b04ac5f89feb1f7a92a14736487d9cfd9b4332fa68126a35955e7a407f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
