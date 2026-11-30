@@ -1,8 +1,8 @@
 class PerconaServerAT84 < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/source/tarball/percona-server-8.4.11-12.tar.gz"
-  sha256 "9cd754cec8f2494622edf5458a31348680ba1d4868c38b2312c5f0f28c257be1"
+  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
+  sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
 
   livecheck do
@@ -212,7 +212,12 @@ class PerconaServerAT84 < Formula
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
     pid = spawn(bin/"mysqld", *mysqld_args)
     begin
-      sleep 5
+      # Startup can take longer than 5 seconds on CI macOS VMs
+      60.times do
+        break if socket.exist?
+
+        sleep 1
+      end
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
