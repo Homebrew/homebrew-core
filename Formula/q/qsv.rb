@@ -1,8 +1,8 @@
 class Qsv < Formula
   desc "Ultra-fast CSV data-wrangling toolkit"
   homepage "https://qsv.dathere.com/"
-  url "https://github.com/dathere/qsv/archive/refs/tags/29.0.0.tar.gz"
-  sha256 "0220154ed1ef58e0124f47cd96f9c6dfe00ab133f8a187c9eaec9e3258000693"
+  url "https://github.com/dathere/qsv/archive/refs/tags/30.0.0.tar.gz"
+  sha256 "d859605b6a9e270de8e5f9875577a5d798a65a09aa9fd802b85c927861aac48d"
   license any_of: ["MIT", "Unlicense"]
   head "https://github.com/dathere/qsv.git", branch: "master"
 
