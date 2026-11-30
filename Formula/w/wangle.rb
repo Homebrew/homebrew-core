@@ -1,8 +1,8 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
   homepage "https://github.com/meta/wangle"
-  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "0eeb85060bd8174b5cda2ad8cae6b3db95cba99a20e333eeb93e8e5afe438feb"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "ff5bbf55038a84c276a9784bf93885b405fe57eccf006cc4d9a0e2ca6216056d"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/wangle.git", branch: "main"
