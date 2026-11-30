@@ -75,12 +75,10 @@ class Monika < Formula
     YAML
 
     monika_stdout = (testpath/"monika.log")
-    fork do
-      $stdout.reopen(monika_stdout)
-      exec bin/"monika", "-r", "1", "-c", testpath/"config.yml"
-    end
-    sleep 15
+    with_test_process(bin/"monika", "-r", "1", "-c", testpath/"config.yml", out: monika_stdout.to_s) do
+      sleep 15
 
-    assert_match "Starting Monika. Probes: 1. Notifications: 1", monika_stdout.read
+      assert_match "Starting Monika. Probes: 1. Notifications: 1", monika_stdout.read
+    end
   end
 end
