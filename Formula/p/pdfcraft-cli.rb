@@ -1,8 +1,8 @@
 class PdfcraftCli < Formula
   desc "Headless PdfCraft CLI and MCP server to create, edit, inspect and fill PDFs"
   homepage "https://getartcraft.com/apps/pdfcraft"
-  url "https://github.com/storytold/pdfcraft/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "e9165e846d61fdd2fcc5f53c587178750b791f4b0fa6d57212b7e0adab20be7f"
+  url "https://github.com/storytold/pdfcraft/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "6dcdba0ca3772fb915d064d8614a32cb5a5a252c7b663b9596545f18e725f3a8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/pdfcraft.git", branch: "main"
 
