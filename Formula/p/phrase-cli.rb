@@ -1,8 +1,8 @@
 class PhraseCli < Formula
   desc "Tool to interact with the Phrase API"
   homepage "https://phrase.com/"
-  url "https://github.com/phrase/phrase-cli/archive/refs/tags/2.76.0.tar.gz"
-  sha256 "0f7a64580be405bec61c7f29ac85aebce463005dd53720edc72cfab9c58c71d8"
+  url "https://github.com/phrase/phrase-cli/archive/refs/tags/2.77.0.tar.gz"
+  sha256 "2fad4e8165bcff721afc473b63ec97ee2e68240b08fda6867cc2e39c122a5685"
   license "MIT"
 
   livecheck do
