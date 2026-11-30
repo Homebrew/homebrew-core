@@ -1,8 +1,8 @@
 class VespaCli < Formula
   desc "Command-line tool for Vespa.ai"
   homepage "https://vespa.ai"
-  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.788.13.tar.gz"
-  sha256 "25a7998badfd6f64d2ec403cac94bae5627b6605e603372134d297d243ced1fe"
+  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.796.11.tar.gz"
+  sha256 "719b6a7cb7a20c337fbad87ae732ce231c1584f004d5b3bb219c91304012481a"
   license "Apache-2.0"
 
   livecheck do
