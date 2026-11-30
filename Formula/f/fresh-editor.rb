@@ -1,8 +1,8 @@
 class FreshEditor < Formula
   desc "Text editor for your terminal: easy, powerful and fast"
   homepage "https://sinelaw.github.io/fresh/"
-  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.9.tar.gz"
-  sha256 "87cbbf4c0dd25ad1db7f59681319f324b3e1f6b472e41f6c04bab17ebe0ffda3"
+  url "https://github.com/sinelaw/fresh/archive/refs/tags/v0.5.10.tar.gz"
+  sha256 "00b3d9e9c46c90585c325d49e15251eb27d75cf21d435abb8b46c99882efb956"
   license "GPL-3.0-or-later"
 
   bottle do
