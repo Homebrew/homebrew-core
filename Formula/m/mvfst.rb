@@ -1,19 +1,19 @@
 class Mvfst < Formula
   desc "QUIC transport protocol implementation"
   homepage "https://github.com/meta/mvfst"
-  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "1990ea9839c72b15ec33aef42cf2cdb89ffb6d4a153cef1d85d020e3f6d48dd6"
+  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "e1aa972ad6486bf0c47331b0819df6ff04e7366c657e99e082d48936db0a16c5"
   license "MIT"
   compatibility_version 1
   head "https://github.com/meta/mvfst.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3c6c024b85acec853cf6a5aefdfaa5ff07c414242cf2dda2f2a8e3261745bbca"
-    sha256 cellar: :any, arm64_golden_gate: "ce8fc6b20fea01a7cb7a4ed66eba5e22b1ed292c8634c20f82d655edb132efc9"
-    sha256 cellar: :any, arm64_tahoe:       "6e97e7c626f2b50c5a37c4a51d0a4d9901e231197f6b6d6adbd83091fbd5e60b"
-    sha256 cellar: :any, arm64_sequoia:     "53e2851843d068ba44dcaf95a1dec292c8d3c7450bf60b2d75cc223e17294556"
-    sha256 cellar: :any, arm64_linux:       "6aa05ef58c131baab3981348418ecc7f3dc3570580d2ff69e9be980097b93f2e"
-    sha256 cellar: :any, x86_64_linux:      "c05b1a55151e0edccf40e80261de732e4b193d69ea332eb8a38ec9d86bee54c0"
+    manifest_sha256 "ede86095de06b8ec29f322b64a5321695001918b1b755c332642805c5910d746"
+    sha256 cellar: :any, arm64_golden_gate: "488b5fa67baae1d54522aaefbccbbaa470b02c460e5dab873e7e19958047a5fb"
+    sha256 cellar: :any, arm64_tahoe:       "98bad1bcac633f64d804595ffcd6b5777d0cc353d004c735a5c8104ca2f17a0b"
+    sha256 cellar: :any, arm64_sequoia:     "0cefd1dd525786b28ff0e4373f08183c9c256abd6bc6ccab526920f9c5baf68d"
+    sha256 cellar: :any, arm64_linux:       "9893262da35430d767febee89f04ee68deb858fa379e193d3471011752eb9804"
+    sha256 cellar: :any, x86_64_linux:      "5868de56ef9d2693e940d082e7fbefb6fd47aff4bafb2c3e3a2ceee3868d2666"
   end
 
   depends_on "cmake" => [:build, :test]

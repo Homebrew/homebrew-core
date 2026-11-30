@@ -1,19 +1,19 @@
 class Fizz < Formula
   desc "C++14 implementation of the TLS-1.3 standard"
   homepage "https://github.com/facebookincubator/fizz"
-  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "9f8c278d601acbc789b7a90dd0c869c04c7a408866e3d725ccb2b4e3e8da52d6"
+  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "b36429b5a8e7b6bc17b155c2b5edaf7fdebfb181199a670d7819a2aa214b6958"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5fe558ecddfeec70d00caa3f673f37cb48214c834adeaadf301a1adcaa5263a1"
-    sha256 cellar: :any, arm64_golden_gate: "1089bb3b5f4acc4d3a251d15881206d48982ba433afe33364f48f5a3327a19f0"
-    sha256 cellar: :any, arm64_tahoe:       "c1a2077bda6cd92968bce898b8903546729d8703cc6d3cd56604a83209bfdd4a"
-    sha256 cellar: :any, arm64_sequoia:     "ef6d47796c0ef41816ebc903d00498c21d61c74429002abca165e28d5bf518a6"
-    sha256 cellar: :any, arm64_linux:       "90d56b7a9a06dedce0a83c35fdd0393af54b9c27d147ce239b4b67af9e5be5ca"
-    sha256 cellar: :any, x86_64_linux:      "461dc2f86150c1f502e76b398592a6be5959df9baf910aeb2fd7178634abfb12"
+    manifest_sha256 "da0fafa7147c94997d82d541135ebb73532e8f66c09e0365d109fe3568132f87"
+    sha256 cellar: :any, arm64_golden_gate: "fef0465488fa09ef9cbb4765f340a3adf3bdabf8f8f92d66fb94566473e31188"
+    sha256 cellar: :any, arm64_tahoe:       "0c51376513a8bd502efd509fe634aa1cfe61453c3fd4bd493675f0655bdb6fa6"
+    sha256 cellar: :any, arm64_sequoia:     "35b2ad4f1088f3420dac5233a16eec5324b26dae438b1b7276edd3ce69ad879f"
+    sha256 cellar: :any, arm64_linux:       "6742f637205ead3a16041cb0f8386b551610ccd5e848ae93e30305f1140b6d6f"
+    sha256 cellar: :any, x86_64_linux:      "32b860883ad67018e6d65c21e427a2853ba2c8ab583e1f3187beed4075312a0c"
   end
 
   depends_on "cmake" => [:build, :test]

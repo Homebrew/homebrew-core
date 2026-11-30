@@ -1,19 +1,19 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
   homepage "https://github.com/meta/wangle"
-  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "0eeb85060bd8174b5cda2ad8cae6b3db95cba99a20e333eeb93e8e5afe438feb"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "ff5bbf55038a84c276a9784bf93885b405fe57eccf006cc4d9a0e2ca6216056d"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/wangle.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d0e23c17b20b70272646ed5714fd1e47e33df0d2579563b8b83ecd780f7b46f8"
-    sha256 cellar: :any, arm64_golden_gate: "74ca8d3dd47623f7bb1c29578b30cfeb8eeb21157cf0aa6d2f6988d6e2a731d0"
-    sha256 cellar: :any, arm64_tahoe:       "1ef9ca1f1fb18c5ecc1667e4bb332b0287aa584535eb896d29b622306fc0a2a5"
-    sha256 cellar: :any, arm64_sequoia:     "378410553fd5a13311de76cbc916f0c28ffb4232b38428896ac3eabbbe22a1ec"
-    sha256 cellar: :any, arm64_linux:       "3402ed753f404eace1aeb7ae5c820da4aada1af95f38fe23ecbedd0587af9f56"
-    sha256 cellar: :any, x86_64_linux:      "44f04a892cc8943b0abe6b5465c1733efc33c287a8540e1989cca6f08a15cada"
+    manifest_sha256 "f1e48251a3a8f97bcfa3612d70ea346c8ee15d24de33e8136be73138e484f437"
+    sha256 cellar: :any, arm64_golden_gate: "c47b08364c9cb5d57e65a5c3829b4d8e90739d34816a79a7fe130a771b3e4702"
+    sha256 cellar: :any, arm64_tahoe:       "238e7b3def4476efa14905aa1505824acd950fc70f8794b96cfaf21bf0e06dcf"
+    sha256 cellar: :any, arm64_sequoia:     "f6a6a0f81521c4e78dd4f751f28d32abd64df6869808ea1209638224fb2b593c"
+    sha256 cellar: :any, arm64_linux:       "89cfbf1539036822f9064514ca3b2bd243efc3c2db273906d5d4f060eeaad8a1"
+    sha256 cellar: :any, x86_64_linux:      "c1f5948def6cf90a3f90618b006daf5575327b76922dff29367033e0a76b7422"
   end
 
   depends_on "cmake" => [:build, :test]
