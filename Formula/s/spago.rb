@@ -1,8 +1,8 @@
 class Spago < Formula
   desc "PureScript package manager and build tool"
   homepage "https://github.com/purescript/spago"
-  url "https://registry.npmjs.org/spago/-/spago-1.0.5.tgz"
-  sha256 "8d91fafa73a6ed23b7ab0176f0b5a20416b1ce083848d65b85d2b2650922af36"
+  url "https://registry.npmjs.org/spago/-/spago-1.0.6.tgz"
+  sha256 "a570f026a1953419948e8c7b22b0c4de31069fd7e2a4a49e3840ccb641aaa305"
   license "BSD-3-Clause"
   head "https://github.com/purescript/spago.git", branch: "master"
 
