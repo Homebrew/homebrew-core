@@ -7,8 +7,8 @@ class Nuxi < Formula
   head "https://github.com/nuxt/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "244e0e9d9e3288b276a8514a2d4d524feec0110b9dda7eb40bb63508947de6e6"
-    sha256 cellar: :any_skip_relocation, all: "d1ebaa9f86a04d505a7f5e461bfac6aebb27ff0723a2df8921567b244dc58f67"
+    manifest_sha256 "b25a36d03a57538a8817e9274454f94681c43a025207b03cfdb1b972aaacf425"
+    sha256 cellar: :any_skip_relocation, all: "2b1c2883f6ce3edd5b05e1cb2dd3d5c974271673653e0fefeabf80c7f646a663"
   end
 
   depends_on "node"
