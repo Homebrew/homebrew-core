@@ -1,10 +1,9 @@
 class Sdl3Mixer < Formula
   desc "Sample multi-channel audio mixer library"
   homepage "https://github.com/libsdl-org/SDL_mixer"
-  url "https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.4/SDL3_mixer-3.2.4.tar.gz"
-  sha256 "182a07c745375e113dc740d43964ff21b0be29f29f59876c4dbc4db3d32f6901"
+  url "https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.6/SDL3_mixer-3.2.6.tar.gz"
+  sha256 "21ae2d101350e0aae075383c01a51aa5a66f18bf87181fd83df1707926b50569"
   license "Zlib"
-  revision 1
   compatibility_version 1
   head "https://github.com/libsdl-org/SDL_mixer.git", branch: "main"
 
@@ -14,13 +13,12 @@ class Sdl3Mixer < Formula
   end
 
   bottle do
-    manifest_sha256 "b586b63737cfc48956df91f89fea4d4bcc9628227c141af1f660c6dfeead343f"
-    sha256 cellar: :any, arm64_golden_gate: "3769c5f01c3c1833e075fb8718600bbb74d379028e4a7de294c3b6d4ccbce9d0"
-    sha256 cellar: :any, arm64_tahoe:       "d8bbaa3d8355b9e72f369795d4b7a6b3f695db320f7c94711be608b08ea5e38d"
-    sha256 cellar: :any, arm64_sequoia:     "56f0a34fbcc4589982050b06868a9687a40941e40ceb14d6cc80464f1c20d496"
-    sha256 cellar: :any, arm64_sonoma:      "0b009e0ddca72e010d8eafdc7d34e3e8dc4a655c1b789771883b5242a7f0f65d"
-    sha256 cellar: :any, arm64_linux:       "3d97780e90f45f53b9060a5d7368d19d87c129ba4c671be4a139348e243d2b4f"
-    sha256 cellar: :any, x86_64_linux:      "1ae54a07d87e9e8ec4c1dccb5333c86b5b8d6cf17dd0f823a9d9c830c4661b67"
+    manifest_sha256 "3cb3e75f678d3ffffd4431548b46bbd8ee8c91c53b75a779a5f17929e9ed72c5"
+    sha256 cellar: :any, arm64_golden_gate: "8b9cc5d120c6d2f915056459d6997917fc38b11f7072e0cff40666763fadf9a6"
+    sha256 cellar: :any, arm64_tahoe:       "55dad5acc344852a5c617c59f23bccb26b193edae7eeb7163765582038618471"
+    sha256 cellar: :any, arm64_sequoia:     "29ac161f6319ad1c78e4861e75529212e1ea3cf504d2263e28c1d0fc1a52ddfd"
+    sha256 cellar: :any, arm64_linux:       "5bc2f8aa1cfaacf1f7b287731c69f3164062e1af0843cbbc77b47e2bb4d4dd0d"
+    sha256 cellar: :any, x86_64_linux:      "3d0d0afd9c7e49b4bdfbb450a0f30db1db60706dbfa64152f0a3541e8f73ea3c"
   end
 
   depends_on "cmake" => :build
