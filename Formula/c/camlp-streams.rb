@@ -20,6 +20,8 @@ class CamlpStreams < Formula
   depends_on "ocaml-findlib" => :test
   depends_on "ocaml"
 
+  deny_network_access!
+
   def install
     # Use the release profile like opam so `Stream` matches copies bundled by other formulae
     system "dune", "build", "-p", name, "@install"
