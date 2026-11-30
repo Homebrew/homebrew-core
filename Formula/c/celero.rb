@@ -1,17 +1,17 @@
 class Celero < Formula
   desc "C++ Benchmark Authoring Library/Framework"
   homepage "https://github.com/DigitalInBlue/Celero"
-  url "https://github.com/DigitalInBlue/Celero/archive/refs/tags/v2.11.0.tar.gz"
-  sha256 "c01aca0d991331e5f96804ba8e5e1abf1c4209b012a1ebe8b98df76e0478f87b"
+  url "https://github.com/DigitalInBlue/Celero/archive/refs/tags/v2.11.1.tar.gz"
+  sha256 "e20ab544c34a99d01ad1d02dd598e7acb44f774f87af9ef5cc075fd105eeeca4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "7525c844bc4abb2fb19fa32e6659d4a7471a32c4725a299e2f6464796d6777cd"
-    sha256 cellar: :any, arm64_golden_gate: "be40d5e1407b125ab2c19be1955902b2ea5dc0caaf7fc553e22784c754368491"
-    sha256 cellar: :any, arm64_tahoe:       "21940873eda4962c4fb1557aba8eb735ab209152a2da91ea1659315baf9fb0a8"
-    sha256 cellar: :any, arm64_sequoia:     "9fbf5364ce367a1e306c563e502d69d4f3580f08c567ff2205eaff6e8e4d0f81"
-    sha256 cellar: :any, arm64_linux:       "f33325a371c3b3084ff1a51e6aff833599056a0f0208e7a89aeaf13a3e386e88"
-    sha256 cellar: :any, x86_64_linux:      "716af80343ef929d49f081f6d7f5eeab8526cebd262a3ce0b1d4971ececc6107"
+    manifest_sha256 "34e2e314adbe4eedbc519e3f12299c22de5cb59f4699860f26975192ea11c99e"
+    sha256 cellar: :any, arm64_golden_gate: "13234332507813ce6ca697c3e29cfbfae9bb0f968c55868088fabacda02c682c"
+    sha256 cellar: :any, arm64_tahoe:       "033c14ed7ae9951211dd6df5e954e8448df5a188500ac98c6730cb603956b146"
+    sha256 cellar: :any, arm64_sequoia:     "ad391694b44de357d82b137789054d342973477b394bdd014f6a1065cbbeb0a8"
+    sha256 cellar: :any, arm64_linux:       "6d8c5c8425196fea01f612d184bb581f3e943c47720e256f3704949027936ce1"
+    sha256 cellar: :any, x86_64_linux:      "276c7c5caa6488589ae6d0513fe9102b6dbf91abb03c7e78057be3793d4cc0f3"
   end
 
   depends_on "cmake" => :build
