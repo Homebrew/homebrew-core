@@ -1,8 +1,8 @@
 class Dnote < Formula
   desc "Simple command-line notebook"
   homepage "https://www.getdnote.com"
-  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.19.0.tar.gz"
-  sha256 "072b61dbd5820f7cd9c1648fed2a8591651f72da4196684a88a073ac6043bf1d"
+  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.20.0.tar.gz"
+  sha256 "7ef2d595e901bc3ccac31ec0ec0c1175fd5a87fc89fba4ead1107e84a0a20c24"
   license "Apache-2.0"
   head "https://github.com/dnote/dnote.git", branch: "master"
 
