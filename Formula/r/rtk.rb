@@ -1,19 +1,19 @@
 class Rtk < Formula
   desc "CLI proxy to minimize LLM token consumption"
   homepage "https://www.rtk-ai.app/"
-  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.2.1.tar.gz"
-  sha256 "c5068215a2f3d8df7e1f6c98cac1863b6fa69bd84f282669516fdba383440ed6"
+  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "7274c2ba24075b7271c35e959027af6cb9ed36aecaf1ef6adba7ffdae5fe2f91"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/rtk-ai/rtk.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "ac918edd0f69fd597c9b85ba3d3e9648bd70c29546b67702bdc8566b928d9012"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f8e2913824b76cf9136fe0a13218ae0cade1d3eea72ef379aa870a5270f37659"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89021f16223ffb64f07a994e3430300202df8182de9e154f9365ab3772ed3b8b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c1d275bc857e1cecbcca6dc7be09f10430a860841990c069508d15d441fc165"
-    sha256 cellar: :any,                 arm64_linux:       "74d82c2982406085de26470cbe4dbf64e0dd0a11d5c77359d340a5a56c9a4487"
-    sha256 cellar: :any,                 x86_64_linux:      "3de17502b704833ef110072892d73b0f5efc90d3e9df01624513e74e27e1a2c9"
+    manifest_sha256 "a25d06a8561a27fd034cba831686300c228a45859d1079f579a0cfc3cc373ea2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89560e59dc5e3ed11a833cca5c2dbe96d13bf8e18f21bd7d649ae908367ec3bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3addee1a08ebfbc30cb8e458262e38f79426144b2dc344cc9982538193da704"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aaeec490c7eb63b1d092bd13ecf65a37ba56ab95281b13a64a424d2bd0b46c06"
+    sha256 cellar: :any,                 arm64_linux:       "78cb38fbbf5b003313b5e36537d3d31f1a8dd7b1936649e080de3f7c6b081a32"
+    sha256 cellar: :any,                 x86_64_linux:      "ba739dc0e121811d425c42865797c65e44f8054b7a0718094f4dcc674700835c"
   end
 
   depends_on "rust" => :build
