@@ -1,14 +1,14 @@
 class Spago < Formula
   desc "PureScript package manager and build tool"
   homepage "https://github.com/purescript/spago"
-  url "https://registry.npmjs.org/spago/-/spago-1.0.5.tgz"
-  sha256 "8d91fafa73a6ed23b7ab0176f0b5a20416b1ce083848d65b85d2b2650922af36"
+  url "https://registry.npmjs.org/spago/-/spago-1.0.6.tgz"
+  sha256 "a570f026a1953419948e8c7b22b0c4de31069fd7e2a4a49e3840ccb641aaa305"
   license "BSD-3-Clause"
   head "https://github.com/purescript/spago.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e1b160cf9a39e3424b46b7efa3617c882c585f82530111b406c8532759dd063e"
-    sha256 cellar: :any_skip_relocation, all: "d61a801277873d41b6b3c797903feea5f86bcb0d8f97f38864343fe46dba84c1"
+    manifest_sha256 "22abd43ec69bbd6ac0881d2284d4f05a9775e84790ee1ed13fa6ffc26fd12bfe"
+    sha256 cellar: :any_skip_relocation, all: "7ac4e8b81a7731ec59286eddb740392773de0d61fccb9cc4a9e0bd1f3a3f53b3"
   end
 
   depends_on "node"
