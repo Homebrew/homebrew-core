@@ -2,8 +2,8 @@ class Mimirtool < Formula
   desc "CLI for interacting with Grafana Mimir"
   homepage "https://grafana.com/docs/mimir/latest/operators-guide/tools/mimirtool/"
   url "https://github.com/grafana/mimir.git",
-        tag:      "mimir-3.2.6",
-        revision: "634964f9567675883abf003393e9cd1cafcc584e"
+        tag:      "mimir-3.2.7",
+        revision: "8ee7c07863ad0692dea3cc149d2a0d2279e5a330"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/mimir.git", branch: "main"
 
@@ -17,12 +17,12 @@ class Mimirtool < Formula
   end
 
   bottle do
-    manifest_sha256 "662398925daaafc66f5153308aa67690f42a7006d88fcfd569dc7e8d1d56e8e1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8474b35f2b429d64764413383511b15610a285a4037f4513c1191e45e501c6cb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b5e8e50919379124d8160bb529701c5ce7e8e9bfc5b0b42ca039937223765a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9e1fd33a499c2afd439e00eacea7a401b0f38365e9767c599093aea0c2839e74"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6929cf5b3cd430ba6ae140acd057bd29ab49d461d2136fd34145a22042b564ef"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c5de01d1f3f7ef4d4c709db17b43e5897fe31fce34c37eb8a9b6eac65059b2f"
+    manifest_sha256 "2fe219e5f285b69458bcffc5af03dd022caff76425557c1474a9d4b8468b6ae4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "757b69a3251fb2876acbebaa90bf7948e748385c7d93191f44fbad43d12d377b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bc3be715f536e1eff7823e9e3819420f3fe032a5130b18309865712cdd937cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "badd6d02fc05e07df9a0c9dbf161bf98cccbf9ef506c3e47dfb0683ad2fda874"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "df952882aba7959405c23359d81bf8d8edb823eba7923b61b45c133988cd4608"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "10e7a17c362e0288345ed709764b7aa2c81d2dd8b6a0f86c1bdfc043259884a2"
   end
 
   depends_on "go" => :build
