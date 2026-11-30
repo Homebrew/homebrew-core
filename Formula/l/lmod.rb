@@ -1,8 +1,8 @@
 class Lmod < Formula
   desc "Lua-based environment modules system to modify PATH variable"
   homepage "https://lmod.readthedocs.io"
-  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.tar.gz"
-  sha256 "85472c15590a2f5d89fc5c15cf1446f68c5e1479e2b1c2bd0e46a68ad1c504ac"
+  url "https://github.com/TACC/Lmod/archive/refs/tags/9.5.1.tar.gz"
+  sha256 "cbbadec6ac27c2de37550297c7532027f22f6ebcf4692766b8a26239ecaa5a72"
   license "MIT"
 
   bottle do
@@ -37,12 +37,12 @@ class Lmod < Formula
   end
 
   resource "luaposix" do
-    url "https://github.com/luaposix/luaposix/archive/refs/tags/v37.0.tar.gz"
-    sha256 "3a0cf9fc9459ae0975afd1e24ea552decfcda2231651a0d3bd6e1f075e089e01"
+    url "https://github.com/luaposix/luaposix/archive/refs/tags/v39.tar.gz"
+    sha256 "4b7adce5bae6f02523bc6efb6e0c778a2f42cd555f48391f8c8c070f6f408709"
   end
 
   def install
-    lua = Formula["lua"]
+    lua = dep("lua").to_formula
     luaversion = lua.version.major_minor
     luapath = libexec/"vendor"
     ENV["LUA_PATH"] = "?.lua;" \
@@ -80,13 +80,13 @@ class Lmod < Formula
   end
 
   test do
-    sh_init = "#{prefix}/init/sh"
+    sh_init = prefix/"init/sh"
 
-    (testpath/"lmodtest.sh").write <<~SHELL
+    (testpath/"lmodtest.sh").write <<~SH
       #!/bin/sh
       . #{sh_init}
       module list
-    SHELL
+    SH
 
     assert_match "No modules loaded", shell_output("sh #{testpath}/lmodtest.sh 2>&1")
 
