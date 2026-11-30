@@ -16,29 +16,21 @@ class Emscripten < Formula
   end
 
   bottle do
-    manifest_sha256 "2afb61182c65ac76fd8ef42cde68aadaf0aed9e0f32303a79857790e86051a4a"
-    sha256 cellar: :any, arm64_golden_gate: "9e9bdc7e87c2a7bd582b08c686bad2a4d8dddd2be13832228912d85979d2086b"
-    sha256 cellar: :any, arm64_tahoe:       "222b729858af2fb3fbb09599bd3f23ebd4f734ba05fc32ffb1205a2b9a5e1cec"
-    sha256 cellar: :any, arm64_sequoia:     "53dceedbb516ef7d7a77ff9975c482185c114fedebac053d3684d912731ac6a3"
-    sha256 cellar: :any, arm64_linux:       "ad6d8bd48a43b41937140bf8df79cff46459dc39e4fda038a9f8be07d5efb948"
-    sha256 cellar: :any, x86_64_linux:      "5c7586cd77621711b83d656cd547981c8d16011eac9403a60d5818131678ac9b"
+    rebuild 1
+    manifest_sha256 "8c226858b9617a1871e5dac3bc77bcbd93ff2d3001f38f5b2088d9e1d8cee9be"
+    sha256 cellar: :any, arm64_golden_gate: "d95cf871272cd696abcc40ff1c4d1e0f8a6c6c2c5d86e5ce293e01b4ea742a4a"
+    sha256 cellar: :any, arm64_tahoe:       "1dc32601f36ec9e04d3c397cf111c83bd526c9a75f3952c729a63685111755c4"
+    sha256 cellar: :any, arm64_sequoia:     "21cbaeb8da35cdcdd8fa850efe94422033b330292166233caa4616a1f3d3bf13"
+    sha256 cellar: :any, arm64_linux:       "fe358f2dfa075e4312e17f8430fec5649c2cc19b72b08c770e739e6f045c4256"
+    sha256 cellar: :any, x86_64_linux:      "5a8911af85026127baaa97a21a97a23665a650779bea3c50f8fc5626b5ff9103"
   end
 
   depends_on "cmake" => :build
   depends_on "node"
+  depends_on "openjdk"
   depends_on "python@3.15"
-  depends_on "yuicompressor"
-
-  # OpenJDK is needed as a dependency on Linux and ARM64 for google-closure-compiler,
-  # an emscripten dependency, because the native GraalVM image will not work.
-  on_macos do
-    on_arm do
-      depends_on "openjdk"
-    end
-  end
 
   on_linux do
-    depends_on "openjdk"
     depends_on "zlib-ng-compat"
   end
 
@@ -97,23 +89,21 @@ class Emscripten < Formula
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    system "npm", "ci", *std_npm_args(prefix: false)
+  end
+
   def install
-    system "tools/maint/create_entry_points.py"
+    # Avoid trying to add git hooks or test/third_party submodules which are unneeded
+    ENV["CI"] = "1"
+    (buildpath/"out").mkpath
+    (buildpath/"out/git_submodules.stamp").write "Timestamp file created by Homebrew"
 
-    # Avoid hardcoding the executables we pass to `write_env_script` below.
-    # Prefer executables without `.py` extensions, but include those with `.py`
-    # extensions if there isn't a matching executable without the `.py` extension.
-    emscripts = buildpath.children.select do |pn|
-      pn.file? && pn.executable? && !(pn.extname == ".py" && pn.basename(".py").exist?)
-    end.map(&:basename)
-
-    # All files from the repository are required as emscripten is a collection
-    # of scripts which need to be installed in the same layout as in the Git
-    # repository.
-    libexec.install buildpath.children
-
-    # Remove unneeded files. See `tools/install.py`.
-    rm_r(libexec/"test/third_party")
+    # https://github.com/emscripten-core/emscripten/blob/main/docs/packaging.md
+    system "./bootstrap.py", "--verbose"
+    system "./tools/install.py", "--verbose", libexec
 
     # emscripten needs an llvm build with the following executables:
     # https://github.com/emscripten-core/emscripten/blob/#{version}/docs/packaging.md#dependencies
@@ -191,45 +181,25 @@ class Emscripten < Formula
       system "cmake", "--install", "build"
     end
 
-    cd libexec do
-      system "npm", "install", *std_npm_args(prefix: false)
-      system "npm", "run", "build"
-      # Delete native GraalVM image in incompatible platforms.
-      if OS.linux? && Hardware::CPU.intel?
-        rm_r("node_modules/google-closure-compiler-linux")
-      elsif OS.linux? && Hardware::CPU.arm?
-        rm_r("node_modules/google-closure-compiler-linux-arm64")
-      elsif OS.mac? && Hardware::CPU.arm?
-        rm_r("node_modules/google-closure-compiler-macos")
-      end
-
-      # Remove incompatible pre-built binaries
-      os = OS.kernel_name.downcase
-      arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
-      rollup = libexec/"node_modules/@rollup"
-      platform = OS.linux? ? "#{os}-#{arch}-gnu" : "#{os}-#{arch}"
-      permitted_dir = "rollup-#{platform}"
-      rollup.glob(rollup/"rollup-*").each do |dir|
-        next if Dir.glob("#{dir}/rollup.*.node").empty?
-
-        rm_r(dir) if permitted_dir != dir.basename.to_s
-      end
-
-      # Remove musl-libc native variants
-      rm_r libexec/"node_modules/lightningcss-#{os}-#{arch}-musl" if OS.linux?
+    # Delete prebuilt GraalVM image
+    if OS.linux? && Hardware::CPU.intel?
+      rm_r(libexec/"node_modules/google-closure-compiler-linux")
+    elsif OS.linux? && Hardware::CPU.arm64?
+      rm_r(libexec/"node_modules/google-closure-compiler-linux-arm64")
+    elsif OS.mac? && Hardware::CPU.arm?
+      rm_r(libexec/"node_modules/google-closure-compiler-macos")
     end
 
-    # Add JAVA_HOME to env_script on ARM64 macOS and Linux, so that google-closure-compiler
-    # can find OpenJDK
-    emscript_env = { EMSDK_PYTHON: python3 }
-    emscript_env.merge! Language::Java.overridable_java_home_env if OS.linux? || Hardware::CPU.arm?
-
-    emscripts.each do |emscript|
-      (bin/emscript).write_env_script libexec/emscript, emscript_env
+    # Avoid hardcoding the executables we pass to `env_script_all_files` below.
+    # Exclude executables with `.py` extensions as the only one without an
+    # entry point script is bootstrap.py which should not be exposed.
+    emscripts = libexec.children.select do |pn|
+      pn.file? && pn.executable? && pn.extname != ".py"
     end
 
-    # Replace universal binaries with their native slices
-    deuniversalize_machos libexec/"node_modules/fsevents/fsevents.node"
+    # Add JAVA_HOME to env_script so that google-closure-compiler can find OpenJDK
+    bin.install emscripts
+    bin.env_script_all_files libexec, Language::Java.overridable_java_home_env.merge(EMSDK_PYTHON: python3)
 
     (libexec/"post-install").write <<~SH
       #!/bin/sh
