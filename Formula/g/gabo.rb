@@ -1,8 +1,8 @@
 class Gabo < Formula
   desc "Generates GitHub Actions boilerplate"
   homepage "https://ashishb.net/tech/common-pitfalls-of-github-actions/"
-  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "97fc319a570b9ad3d20f644a14a481a69cf639d6429ca59849b650c489fb1724"
+  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "d647d683b7cc05df31811ae307cd5f47181139b2f7549b4e9b77c4a7ef7b639c"
   license "Apache-2.0"
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
