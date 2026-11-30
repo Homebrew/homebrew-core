@@ -1,8 +1,8 @@
 class Werf < Formula
   desc "Consistent delivery tool for Kubernetes"
   homepage "https://werf.io/"
-  url "https://github.com/werf/werf/archive/refs/tags/v3.12.2.tar.gz"
-  sha256 "2d8e034c39dba2a20285a2396d2d6c6f5cd12ca089a98df479268bbfb9bb5542"
+  url "https://github.com/werf/werf/archive/refs/tags/v3.14.0.tar.gz"
+  sha256 "b2b6027fe87047f483f5275ca94eb53c25fe2887fa3aea11aa21a12ef3507b89"
   license "Apache-2.0"
   head "https://github.com/werf/werf.git", branch: "main"
 
