@@ -1,9 +1,9 @@
 class Hashcat < Formula
   desc "World's fastest and most advanced password recovery utility"
   homepage "https://hashcat.net/hashcat/"
-  url "https://hashcat.net/files/hashcat-8.0.0.tar.gz"
-  mirror "https://github.com/hashcat/hashcat/archive/refs/tags/v8.0.0.tar.gz"
-  sha256 "d6a7533e1e250a236a8b99d0b725cdd76d8fdce744c7eeacb2bf42210fe4761b"
+  url "https://hashcat.net/files/hashcat-8.1.0.tar.gz"
+  mirror "https://github.com/hashcat/hashcat/archive/refs/tags/v8.1.0.tar.gz"
+  sha256 "df61912cf9d94dd336af9349a864716761fd9ecb3a807e2f0ac56c1b36a3309c"
   license all_of: [
     "MIT",
     "LZMA-SDK-9.22", # deps/LZMA-SDK/
