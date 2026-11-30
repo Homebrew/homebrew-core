@@ -1,8 +1,8 @@
 class RancherCli < Formula
   desc "Unified tool to manage your Rancher server"
   homepage "https://github.com/rancher/cli"
-  url "https://github.com/rancher/cli/archive/refs/tags/v2.15.3.tar.gz"
-  sha256 "c9ea33994de4c4600a403fd6c90545d3481b60fe4e5e96318dbc28c40faa7c68"
+  url "https://github.com/rancher/cli/archive/refs/tags/v2.16.0.tar.gz"
+  sha256 "e49dba69a763fbbf3c9e6fcca1062a7d1454908787f87112aab7880fb78faa92"
   license "Apache-2.0"
   head "https://github.com/rancher/cli.git", branch: "main"
 
@@ -15,12 +15,12 @@ class RancherCli < Formula
   end
 
   bottle do
-    manifest_sha256 "0b4b026ed87666e159c5f04054291854ef361a6391156d7589895e44a3eaba4b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "12682b135c7688704906dc2c8e40c518a7c5df498ebf9afe31cfdd2d390f3f42"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f08de710ecc0713fa98fc9086fa08ece8286b96f03fb439929560869e70e289"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21a686a8625d95c913be56a080eb34b3f5abba2cc578aff14479c23046f46385"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "71efa382996c6045d5681db82b9602f252df11ff068996d801705fe28ee482f1"
-    sha256 cellar: :any,                 x86_64_linux:      "b8875ebe746efc820f9e81eecc94414b56ed31d88e3f6da5da705073125de736"
+    manifest_sha256 "d70175efd5d07bb4f1994cdb66b15def56f7891497611686d5c8d93d1894fbd9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8695443bbc69ed2c845e543c012a9370007a1a74eafb830bce08163f9e8c05c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ede956e6e6acf0159831d6aa1ee9ecba36b3bdb0a922caaec55c4a3447f3b86c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80a298d2eb207c77aa794e6def2901bb79d97ebe6203b25dd4d8fc3cd2d4ed07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b0ed1222b91c24f92f3307255d117c71391e6e79107f7a91fd8e27ddc0847b93"
+    sha256 cellar: :any,                 x86_64_linux:      "76ea639b88d93e781f1b0b19dc2bedb7f1dbda044ee680c8a52dc17b6b5200bf"
   end
 
   depends_on "go" => :build
