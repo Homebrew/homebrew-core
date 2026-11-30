@@ -1,8 +1,8 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.13.tar.gz"
-  sha256 "56ab571d9c1213582fe73614c045f60b80024a06c88e7940d94aaeac77382a4c"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.14.tar.gz"
+  sha256 "9473f55f35b0f1cef05dbbbbba6f4e1f7db1194c99f4ea3f2cb6645aa4feb567"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
