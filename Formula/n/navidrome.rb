@@ -1,18 +1,18 @@
 class Navidrome < Formula
   desc "Modern Music Server and Streamer compatible with Subsonic/Airsonic"
   homepage "https://www.navidrome.org"
-  url "https://github.com/navidrome/navidrome/archive/refs/tags/v0.64.2.tar.gz"
-  sha256 "6d6de86c7509620dd445be9c22f2441225c9d86f009317c9b92923ad3a83ddb5"
+  url "https://github.com/navidrome/navidrome/archive/refs/tags/v0.65.0.tar.gz"
+  sha256 "38d2dbc43168f8e2952483a2d06555b48afd563b7d424ccea364b18bb0eab622"
   license "GPL-3.0-only"
   head "https://github.com/navidrome/navidrome.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8bf1f76bc8893328bd7b18d73f9aeaac1d22fcfc6fb381ba7312adecf50916e1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a9d62ee244f4df3a9b0cd71d76b6c58add98c95128cccbaf7a0896057209c041"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b165e1886d4ccbb903f7e0f6dd6fd8df900d0bac885631a51a5f362c7782b58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70a4927cca0d766152bc82042acaefc5a291579e26328ba7e74fbfb80becd1fe"
-    sha256 cellar: :any,                 arm64_linux:       "159c0870021ca45c17866b4da37e442c66b8d017f86305b9c9818455f5eb2f74"
-    sha256 cellar: :any,                 x86_64_linux:      "7423d70b09628d85e9fb798a9fed0341a602ec2b43c23aca92de0ee916e26880"
+    manifest_sha256 "c70db1e0e2df1fa8295023a0511ea1b7b7ceaf2df28e8cd72ac82eb576c93d47"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93c172bebc07ab6104d7a4ecee6ffa3adf80c4011ab870ff8828c34bee698ced"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3940711bd9e4c7e822b670e501d47ea294491f5cb79b5e43b2681014029dc2d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45a25069f4775b85dd3674c59e583d920cf61eda1f6dbfda6905d5011479b065"
+    sha256 cellar: :any,                 arm64_linux:       "9c792740d65e93188a25586388895fc03c6c55950edbb24cc989d584fe49e642"
+    sha256 cellar: :any,                 x86_64_linux:      "c8562ad24d3788f48106ad8a5b1a1f6951737174788055c64a387fcffd382659"
   end
 
   depends_on "go" => :build
