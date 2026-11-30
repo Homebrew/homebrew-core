@@ -1,8 +1,8 @@
 class Astyle < Formula
   desc "Source code beautifier for C, C++, C#, and Java"
   homepage "https://astyle.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.28.tar.bz2"
-  sha256 "816bbd1e3c41b0dc606ae10fdd5492253030fc5506903d61f3575bff9178b7d4"
+  url "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.29.tar.bz2"
+  sha256 "7330b1277aaf46cafe0df7d3bf06c2a5a93adcae9db4dc3f97c9c0c9751930ae"
   license "MIT"
   compatibility_version 1
   head "https://svn.code.sf.net/p/astyle/code/trunk/AStyle"
