@@ -3,18 +3,18 @@ class ErlangLanguagePlatform < Formula
   homepage "https://whatsapp.github.io/erlang-language-platform/"
   # We require the submodules, so we fetch via git
   url "https://github.com/WhatsApp/erlang-language-platform.git",
-      tag:      "2026-11-20",
-      revision: "f299499f3e7eeef7b91be3f96e846076083d590f"
+      tag:      "2026-11-30",
+      revision: "6399010a0a40c62962828bb5d2c683c09dafc985"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/WhatsApp/erlang-language-platform.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7efca6c3533f4f1c7e11de818309e1938a4d8df6efc491684ee75cd64020cdab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72ae3434c4b54e7f13684d03c0f3fb3500e7446d62865bb4c28c102f30efdf83"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e24f1a9982a84bffd91dba09d740ac53839dd57a7bddab5e3ac91d9d586263d7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2642938f4078f1ed05c55765290b42501c4e8469755cbd2442ec8ddd5c2c960"
-    sha256 cellar: :any,                 arm64_linux:       "1feb00c5219c6f40440974f449c7febe08cd988a161690165c59173dce3f3179"
-    sha256 cellar: :any,                 x86_64_linux:      "a62deb608eb31828f9c73c9f6b31490c0ad3a51841cbbb25d2946fc471753f6b"
+    manifest_sha256 "7517b078e637567bfcb3f02f7302ea7a41eec552511bca5241982b148e5efc9d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e13e28fab63a99c0fec4e98f5ea69ac1771a2d7dc8ea4f77d8de57dec88ceb73"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c991a0dc548e3f880f9c849434fde39866bab18d5bbb30c2f24077b77193f2e3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c98c1cc95d82898bb375c1998fec635f6f85075da5519c03ad7f30b85ac05417"
+    sha256 cellar: :any,                 arm64_linux:       "861dc1134480e9574b392436eddb4b19967b4e94f87bc8fce61d12454f8a85a8"
+    sha256 cellar: :any,                 x86_64_linux:      "ee66b99f472370acee992f6151ec12ab1e21c6c5db7906e418f584eca08920ba"
   end
 
   depends_on "rust" => :build
