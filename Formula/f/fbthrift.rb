@@ -1,8 +1,8 @@
 class Fbthrift < Formula
   desc "Facebook's branch of Apache Thrift, including a new C++ server"
   homepage "https://github.com/meta/fbthrift"
-  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.11.23.00.tar.gz"
-  sha256 "83255fcddbab9165590d272685695dd3c07a3cefcc3ac4bf69142eaa1e089063"
+  url "https://github.com/meta/fbthrift/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "62c4c275bcc7b1794c4bb1b8b6e4d0a8a227ce603b9b454cfaba94acb80ef7ce"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fbthrift.git", branch: "main"
