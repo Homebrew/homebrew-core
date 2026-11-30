@@ -2,8 +2,8 @@ class Mesheryctl < Formula
   desc "Command-line utility for Meshery, the cloud native management plane"
   homepage "https://meshery.io"
   url "https://github.com/meshery/meshery.git",
-      tag:      "v1.0.84",
-      revision: "e57f61628afbc00b551debcd0f70c64899f78deb"
+      tag:      "v1.0.85",
+      revision: "f866a828070c53bbfaa65877c1598dab946d6d39"
   license "Apache-2.0"
   head "https://github.com/meshery/meshery.git", branch: "master"
 
