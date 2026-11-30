@@ -32,10 +32,9 @@ class Memex < Formula
   end
 
   def install
-    ENV["ORT_LIB_PATH"] = formula_opt_lib("onnxruntime")
-    ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
+    ENV["MEMEX_ORT_DYLIB_PATH"] = formula_opt_lib("onnxruntime")/shared_library("libonnxruntime")
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
-    system "cargo", "install", *std_cargo_args, "--no-default-features"
+    system "cargo", "install", *std_cargo_args(features: "ort-load-dynamic"), "--no-default-features"
   end
 
   service do
