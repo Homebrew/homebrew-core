@@ -1,8 +1,8 @@
 class Dynamips < Formula
   desc "Cisco 7200/3600/3725/3745/2600/1700 Router Emulator"
   homepage "https://github.com/GNS3/dynamips"
-  url "https://github.com/GNS3/dynamips/archive/refs/tags/v0.2.25.tar.gz"
-  sha256 "af8e5c24906382b041e0f86f8e4290cff78e8ab4f3aa6097f9f7d666d53368bf"
+  url "https://github.com/GNS3/dynamips/archive/refs/tags/v0.2.26.tar.gz"
+  sha256 "82f91d88e576909e8240a5c45ec6e59c595f4d2fe908d4cd438c5ba75963c8e2"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,12 +11,12 @@ class Dynamips < Formula
   end
 
   bottle do
-    manifest_sha256 "eee15132ae6d5cdefcc441275bd53142f4d8f5de947332e594914e0d972497cd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc06802900d1ad0a059249764ca05d5031e76379007d64b5a62cd30bf1a927ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "162d5d7fd38e318d1298a6a5f19bd246aeef23c9107a8b6211a45285a8481c8c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c8519babac9fbc49fc9b55242c1943c89adc2d380b32dd46f655292f132b50e"
-    sha256 cellar: :any,                 arm64_linux:       "9133fad684a0052da2b89a87c12ac0148cd16d8c7a8a505c01bdbddaf3e9f832"
-    sha256 cellar: :any,                 x86_64_linux:      "2ac58a80ac5965ab0cc7b89beac0ab825c7453994428147a65c4a5f2dd0859c0"
+    manifest_sha256 "80ce7082406ce554385eef92d44f748459c86b1a4f31416ee73d05841ff3a812"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "585f23f528aaf8c31a72386bd6000e532ece3ca65a7bce463355c42b14b1fb0c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64b86745a50fb47e0b9e7a00eb3432e7ce236c8bd0e83a871d286ac7f1fd5197"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37cb6a5d3f6ff881c11d4088b5bc9e34186bf079aff0c90478975e9501089dda"
+    sha256 cellar: :any,                 arm64_linux:       "192db2ead4b9de85927be3e986f879c6c8a38cb71e37125833a69b8b3d2aa090"
+    sha256 cellar: :any,                 x86_64_linux:      "f19920fedf409e70cf7a65cf60e77c62296541c0e3c0a9cb6af632e9276c404b"
   end
 
   depends_on "cmake" => :build
