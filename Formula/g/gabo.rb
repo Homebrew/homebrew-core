@@ -1,18 +1,18 @@
 class Gabo < Formula
   desc "Generates GitHub Actions boilerplate"
   homepage "https://ashishb.net/tech/common-pitfalls-of-github-actions/"
-  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "97fc319a570b9ad3d20f644a14a481a69cf639d6429ca59849b650c489fb1724"
+  url "https://github.com/ashishb/gabo/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "d647d683b7cc05df31811ae307cd5f47181139b2f7549b4e9b77c4a7ef7b639c"
   license "Apache-2.0"
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
   bottle do
-    manifest_sha256 "910e880a0e45926ae69f76b9d48d0e587b501427d28483d977c49c62c95d224b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "830195b0e2a5fbd680ce06c51f3977e28cb2e55156b23bc35becaf29495ac06a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "830195b0e2a5fbd680ce06c51f3977e28cb2e55156b23bc35becaf29495ac06a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "830195b0e2a5fbd680ce06c51f3977e28cb2e55156b23bc35becaf29495ac06a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e9d1a989ee8166042b03b1e3b9d9d0cdbe42cf680ffb3a56dbef3d7e6cea5474"
-    sha256 cellar: :any,                 x86_64_linux:      "fb29cac395f165b856e2f5bbc3a7e50e6fac40aa2c0a62eb5654d51a8d5db4c1"
+    manifest_sha256 "55097e5007382affca6fad26dfd19d01e21d5278ae14c19e8528a208fdb6a1ea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6cd2eae55ccc8e3f855b60901c4961bd35d176ecdb8bd9821dcb9ee07200820"
+    sha256 cellar: :any,                 x86_64_linux:      "11e0abf2be1d7531fac943a802d43e47a9e7947db78373221a8c02076a7358eb"
   end
 
   depends_on "go" => :build
