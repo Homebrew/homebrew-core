@@ -2,8 +2,8 @@ class Seaweedfs < Formula
   desc "Fast distributed storage system"
   homepage "https://seaweedfs.com"
   url "https://github.com/seaweedfs/seaweedfs.git",
-      tag:      "4.55",
-      revision: "a98c9e27185cf1003eca095761a39973c60734db"
+      tag:      "4.56",
+      revision: "604d3910123912cf3e0e4208b0bd38f117373fa7"
   license "Apache-2.0"
   head "https://github.com/seaweedfs/seaweedfs.git", branch: "master"
 
