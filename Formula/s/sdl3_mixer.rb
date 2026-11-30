@@ -1,10 +1,9 @@
 class Sdl3Mixer < Formula
   desc "Sample multi-channel audio mixer library"
   homepage "https://github.com/libsdl-org/SDL_mixer"
-  url "https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.4/SDL3_mixer-3.2.4.tar.gz"
-  sha256 "182a07c745375e113dc740d43964ff21b0be29f29f59876c4dbc4db3d32f6901"
+  url "https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.6/SDL3_mixer-3.2.6.tar.gz"
+  sha256 "21ae2d101350e0aae075383c01a51aa5a66f18bf87181fd83df1707926b50569"
   license "Zlib"
-  revision 1
   compatibility_version 1
   head "https://github.com/libsdl-org/SDL_mixer.git", branch: "main"
 
