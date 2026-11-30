@@ -11,12 +11,12 @@ class PetscComplex < Formula
   end
 
   bottle do
-    manifest_sha256 "2c295d50c0e4029d96223d1ffb3f175673b449fbe05a68f0de0f5dd41b29fc35"
-    sha256 arm64_golden_gate: "d3c4e851cdafbbe9a8a2b12034cb395c12a4f8099af2cf9d4070ac9243f59700"
-    sha256 arm64_tahoe:       "880a136dc6d328efc87e449017898a1f641d313de9e6e00d8862203df6acafdf"
-    sha256 arm64_sequoia:     "637214648997610d0ef8d1c50196a02633b41cc3a289e7c58ff76adf6aff1b88"
-    sha256 arm64_linux:       "93ec67a69b7fca9285a88d311d793a420c1e49c17ba4bac5b1ee2f9c7610ab07"
-    sha256 x86_64_linux:      "17c2fb4a3ca65b063d3d88ee4680b9ab97030ace478dd98d96d0760357712c3e"
+    manifest_sha256 "9bdb670ed71bf554dac643ee1ddf26f5b80d122265070a123ab5d504b92b5adc"
+    sha256 arm64_golden_gate: "fc1fdc048eb831ecd355219e927e5cc956d97775f05b3c985646bba13a7a0315"
+    sha256 arm64_tahoe:       "6744890b06d4d75001200b7144b5d516cccc1e4496e5dbc1a96607bd28319d9c"
+    sha256 arm64_sequoia:     "b359a5ae4017261a4dffe9c4cdba50c791e3f782a81ae3a916b68066478d6300"
+    sha256 arm64_linux:       "a0029a5bdec676b29b5ec96837a2ec8c6f2b8397917f5e404bcb69d44a995a7e"
+    sha256 x86_64_linux:      "ed39520bc0ecae7dbdf3a42680e9d39b3b96bfd43240f2ac8f6ab98e5d2c47ef"
   end
 
   depends_on "fftw"
