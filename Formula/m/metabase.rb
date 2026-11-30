@@ -14,8 +14,8 @@ class Metabase < Formula
   end
 
   bottle do
-    manifest_sha256 "7a5c7cf9825facde1ade536cfce3a80122b45111371586f65542fdee77506705"
-    sha256 cellar: :any_skip_relocation, all: "a394bfbb1b8aa878426302d5bd2e21027cd61d18e3c5556ced432d2eb9c83de9"
+    manifest_sha256 "81e2a9d13b72728431f7ce8fb68c01d2b69f455d874b9fc14dbb9710349463c6"
+    sha256 cellar: :any_skip_relocation, all: "c1a331cc519a3633090e6cf45034566a46408eba6b4327fc698a652cdc5b768f"
   end
 
   depends_on "openjdk"
