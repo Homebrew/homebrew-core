@@ -1,8 +1,8 @@
 class Dynamips < Formula
   desc "Cisco 7200/3600/3725/3745/2600/1700 Router Emulator"
   homepage "https://github.com/GNS3/dynamips"
-  url "https://github.com/GNS3/dynamips/archive/refs/tags/v0.2.25.tar.gz"
-  sha256 "af8e5c24906382b041e0f86f8e4290cff78e8ab4f3aa6097f9f7d666d53368bf"
+  url "https://github.com/GNS3/dynamips/archive/refs/tags/v0.2.26.tar.gz"
+  sha256 "82f91d88e576909e8240a5c45ec6e59c595f4d2fe908d4cd438c5ba75963c8e2"
   license "GPL-2.0-only"
 
   livecheck do
