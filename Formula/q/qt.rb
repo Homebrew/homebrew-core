@@ -18,13 +18,12 @@ class Qt < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ef78569af2d08f165a4291a1a5e07f760d0d798d223bac2a70b2388a41e931df"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0ab95b3a2a95bdc8ff6f6a5ed125d9e40c02604475a51bacf9a991b00c106dee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ab95b3a2a95bdc8ff6f6a5ed125d9e40c02604475a51bacf9a991b00c106dee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ab95b3a2a95bdc8ff6f6a5ed125d9e40c02604475a51bacf9a991b00c106dee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2907b5ed7832d660c57e98cbca273430c13b698a812953537c8a19fb6fba9f63"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2907b5ed7832d660c57e98cbca273430c13b698a812953537c8a19fb6fba9f63"
+    manifest_sha256 "6454ed66097d900bd6463db79185cbf91d4f2cae91dc6f20d49809dd829890c6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08299eef289fb36ab8ac122c71601002920ca8f8a58223765eaaad51a80f6d16"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08299eef289fb36ab8ac122c71601002920ca8f8a58223765eaaad51a80f6d16"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08299eef289fb36ab8ac122c71601002920ca8f8a58223765eaaad51a80f6d16"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d8494611427f6599ffc203efa5c420ef57cbe0a8ffa46e01dfd7162c021beb23"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d8494611427f6599ffc203efa5c420ef57cbe0a8ffa46e01dfd7162c021beb23"
   end
 
   depends_on "cmake" => :test
