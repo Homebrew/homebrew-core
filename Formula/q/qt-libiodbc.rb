@@ -11,12 +11,12 @@ class QtLibiodbc < Formula
   end
 
   bottle do
-    manifest_sha256 "8e7927c388ad05ad50a2fd3b5649e7bc14ce580f0a0d669d314ddef72e067ced"
-    sha256 cellar: :any, arm64_golden_gate: "39c33f46e789fbe041609d6adc454167b4e750490b58b11506f3d1697fe9717d"
-    sha256 cellar: :any, arm64_tahoe:       "a78c34196a59cfe1fcbee624214c347305aa969ab25e8c913f2ba68e21de73d9"
-    sha256 cellar: :any, arm64_sequoia:     "d47c57072b1d88ea8bdbf187f62b306173758c368b7d2a00d8017e7d145d3cc9"
-    sha256 cellar: :any, arm64_linux:       "19b10c6160f6b10e7cec097e488e2dd6b41ae5bf0708b7c0c2ffe9e816f5a2dc"
-    sha256 cellar: :any, x86_64_linux:      "41b5ccdecf6be1870ddf2f90f2eb5f9a8650878dd37a979a2aa321fb30fff36f"
+    manifest_sha256 "9695a39f75a8a28e16a9968bb2693be0e1c7b3dd54c65a06aef8ade4daaf3a0f"
+    sha256 cellar: :any, arm64_golden_gate: "bcb23555f532622446b43a197f9ae36fee10bc94b01b4f23d0094937c171a879"
+    sha256 cellar: :any, arm64_tahoe:       "8e4b91446221e1445146e8ebf59497307deaa59fefd756a45b3a6f8077deaf2e"
+    sha256 cellar: :any, arm64_sequoia:     "26d814fde740391f5c73f3482937074d22609165c813f551a987fdb31d16e8c3"
+    sha256 cellar: :any, arm64_linux:       "6b212f80538395529176b60134b6592353e88413000de2d3e8118024e0375623"
+    sha256 cellar: :any, x86_64_linux:      "77e408897f2152f9205ab99f168629b9dd4e582003a801d0780fed1a2ee9ce22"
   end
 
   depends_on "cmake" => [:build, :test]
