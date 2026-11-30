@@ -43,6 +43,8 @@ class Cmix < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b9cf2a6c621b035fe17a770bc368b684240e193bc294f92e9d415bd88f1618d1"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CXX=#{ENV.cxx}"
     bin.install "cmix"

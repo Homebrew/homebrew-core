@@ -13,10 +13,14 @@ class Cfv < Formula
     sha256 cellar: :any_skip_relocation, all: "c01efc6fe29098ab67692bd739036cb8b02f948fe72a37503dd989dd10c2c8ae"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   test do
