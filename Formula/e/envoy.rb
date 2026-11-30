@@ -32,6 +32,10 @@ class Envoy < Formula
     depends_on xcode: :build
   end
 
+  # Bazel offline build fails from brew sandbox restricting localhost:
+  # "gRPC server failed to bind to IPv4 and IPv6 localhosts on port 0"
+  allow_network_access! [:build, :test]
+
   def install
     # Drop hickory DNS: its rust SDK pulls in mockall (incompatible with macOS)
     inreplace "source/extensions/extensions_build_config.bzl",
