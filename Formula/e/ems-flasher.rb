@@ -1,14 +1,10 @@
 class EmsFlasher < Formula
   desc "Software for flashing the EMS Gameboy USB cart"
-  homepage "https://lacklustre.net/projects/ems-flasher/"
-  url "https://lacklustre.net/projects/ems-flasher/ems-flasher-0.03.tgz"
+  homepage "http://lacklustre.net/projects/ems-flasher/"
+  url "https://pkg.freebsd.org/ports-distfiles/ems-flasher-0.03.tgz"
+  mirror "http://lacklustre.net/projects/ems-flasher/ems-flasher-0.03.tgz"
   sha256 "d77723a3956e00a9b8af9a3545ed2c55cd2653d65137e91b38523f7805316786"
   license "MIT"
-
-  livecheck do
-    url :homepage
-    regex(/href=.*?ems-flasher[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
 
   bottle do
     manifest_sha256 "b0a21d688d701b53bf0341fa1871c3611029aa24a2435a33e0cdb2559e0e5ea6"
@@ -27,8 +23,14 @@ class EmsFlasher < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "8081dea4fbc1c501388ffb3a38751d47a09ef38b0dacd3e09ad7995f66c9249a"
   end
 
+  # Last release on 2011-08-25, homepage certificate has expired
+  deprecate! date: "2026-11-29", because: :unmaintained
+  disable! date: "2027-05-29", because: :unmaintained
+
   depends_on "pkgconf" => :build
   depends_on "libusb"
+
+  deny_network_access!
 
   def install
     system "make"
