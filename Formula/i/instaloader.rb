@@ -3,13 +3,13 @@ class Instaloader < Formula
 
   desc "Download media from Instagram"
   homepage "https://instaloader.github.io/"
-  url "https://files.pythonhosted.org/packages/0b/8e/7e602450eb5460af3ba4c8bfc6e5dce57a085872889de6d2b35ee329f366/instaloader-4.16.tar.gz"
-  sha256 "85c2abedc0a3933cfa7c054661a2fba4bb8a03547e746f571fa503bea1aed331"
+  url "https://files.pythonhosted.org/packages/d0/61/c05ba30457c2c125980a8953cc32324087b49f7cc482731afa4e9acecca6/instaloader-4.16.1.tar.gz"
+  sha256 "5613cbe1bf1f24c19c955e3fd063ada9809ec442da76e9b4753bb1bf817d21ac"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5595284ee0f9a915baf7a8eb8e80e70afc016035eba98580e21189a552157a70"
-    sha256 cellar: :any_skip_relocation, all: "d99824a2a7ab99d4d923f426db4f7236e8acf5db5bacf6b39ef16c0b26ac4e4e"
+    manifest_sha256 "9b09877dc8307ee3da7801dadf7d21c4c9b347522a638b3485140bd683047fc6"
+    sha256 cellar: :any_skip_relocation, all: "263ab64552bad3e400149b07fe9726996c94bf32130ceb73c5bebc5cbae36818"
   end
 
   depends_on "certifi" => :no_linkage
@@ -18,8 +18,8 @@ class Instaloader < Formula
   pypi_packages exclude_packages: "certifi"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "idna" do
