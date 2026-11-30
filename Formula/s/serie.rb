@@ -1,8 +1,8 @@
 class Serie < Formula
   desc "Rich git commit graph in your terminal"
   homepage "https://lusingander.github.io/serie/"
-  url "https://github.com/lusingander/serie/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "ca6c8ae0799917ef19febc23f08f2495e05a69748536e51bfce67b0236644af9"
+  url "https://github.com/lusingander/serie/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "70f469e3c4264c88294a94516cadbc7dfe644de4eec76263965904da7d6b4b8e"
   license "MIT"
   head "https://github.com/lusingander/serie.git", branch: "master"
 
