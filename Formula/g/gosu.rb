@@ -1,18 +1,18 @@
 class Gosu < Formula
   desc "Pragmatic language for the JVM"
   homepage "https://gosu-lang.github.io/"
-  url "https://github.com/gosu-lang/gosu-lang/archive/refs/tags/v1.18.15.tar.gz"
-  sha256 "eba04c833a3e11d61381c633d12caaca56f6a9f913467a82c56b89e9177c30e8"
+  url "https://github.com/gosu-lang/gosu-lang/archive/refs/tags/v1.18.16.tar.gz"
+  sha256 "e09c4f519dfda9a2402474a61b9e7014f110480fbb19159e935ce65a49dda88f"
   license "Apache-2.0"
   head "https://github.com/gosu-lang/gosu-lang.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0eddd93834e0eb7a331bc92f663a45ebf4911466fffcbec2747bec66c2947e2d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe3905b642ca1a33ef529c6ee6fbba4db168787f8b975352d4fc52604aee1e05"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba7115bb23e4547ad04131f3f4568700a830a766be3bd9d8a4926207893812f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4fc537941ce2a0d853f0261546952c1080438f04dc09fe86b18f6be60183008"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7dc64125053b84d195abfdf368ff13519d5f64661171d8739790320599ae524c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "08e87ca6ca21f03d39602ae5298100182fb690014c85d2cad12d938c41b63d40"
+    manifest_sha256 "dcaee10cf423bb69e04ea01b0f138210762bacd58acaa5ed9ef785fdea278393"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad97cf7ae02d8c60c4c794ee75b30a50d34391da8c191790afcbe7b047881a2f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f9735feb800ee69f2287323d005e0806bcfd6da27bf80fbe268bd3ae471f5fb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef0f44aa68901b76c3eebadfb3d2df415b95312651acf884ecd6d8de3cee4c69"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9396fdb918388f546001afa68a9a70e61d224cd656d4c552a11bae93768ea959"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7933843370e8efb56e892df0af63e56079fce682e2d297bb384839d39b1abc0c"
   end
 
   depends_on "maven" => :build
