@@ -1,8 +1,8 @@
 class Keploy < Formula
   desc "Testing Toolkit creates test-cases and data mocks from API calls, DB queries"
   homepage "https://keploy.io"
-  url "https://github.com/keploy/keploy/archive/refs/tags/v3.7.33.tar.gz"
-  sha256 "d452e203ddf9be86fc6a3a5b9c0b171c4cbbc7ba4240ae2609ba0ab30f519193"
+  url "https://github.com/keploy/keploy/archive/refs/tags/v3.7.38.tar.gz"
+  sha256 "739396b90db0a887fd84cbf65f31319af6aa6a523e6fc0df230f8554f1535816"
   license "Apache-2.0"
   head "https://github.com/keploy/keploy.git", branch: "main"
 
