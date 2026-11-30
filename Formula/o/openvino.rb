@@ -3,8 +3,8 @@ class Openvino < Formula
 
   desc "Open Visual Inference And Optimization toolkit for AI inference"
   homepage "https://docs.openvino.ai"
-  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.4.1.tar.gz"
-  sha256 "1ee85264556025486a4745a2d452ea823c578b3d162768bfef590366d2e6c539"
+  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.0.tar.gz"
+  sha256 "d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da"
   license "Apache-2.0"
   compatibility_version 8
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
@@ -47,9 +47,9 @@ class Openvino < Formula
     depends_on "opencl-icd-loader"
 
     resource "onednn_gpu" do
-      url "https://github.com/uxlfoundation/oneDNN/archive/a3d459721b72c3a9d2685b46c03dafee7af0f25c.tar.gz"
-      version "a3d459721b72c3a9d2685b46c03dafee7af0f25c"
-      sha256 "cf6b29b5b41c8f2de1a05c3dd0013c4ee773724b0d20d6fa7dbb9b332e698180"
+      url "https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz"
+      version "6038ce6eadf35b5ffe268bd7017de4b149625147"
+      sha256 "090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_gpu/thirdparty/onednn_gpu?ref=#{LATEST_VERSION}"
@@ -64,9 +64,9 @@ class Openvino < Formula
     depends_on "scons" => :build
 
     resource "arm_compute" do
-      url "https://github.com/ARM-software/ComputeLibrary/archive/7f8a8ab512ad8d1c1c207003ac5f96c4445da36f.tar.gz"
-      version "7f8a8ab512ad8d1c1c207003ac5f96c4445da36f"
-      sha256 "040222d5e80191dc3c1f6c855b35638d9e0b547f6c1bf81b0618778c26d8307c"
+      url "https://github.com/ARM-software/ComputeLibrary/archive/ff4646a9683aa80f74527e8d7ee3b42061040505.tar.gz"
+      version "ff4646a9683aa80f74527e8d7ee3b42061040505"
+      sha256 "926a1c606049da583f4d8bd1d6762c55b731822330bad257b3b6345c90229845"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_cpu/thirdparty/ComputeLibrary?ref=#{LATEST_VERSION}"
@@ -127,9 +127,9 @@ class Openvino < Formula
   end
 
   resource "onednn_cpu" do
-    url "https://github.com/openvinotoolkit/oneDNN/archive/1289c3b65dd6a119a5ed12a816517d9c3a21d81b.tar.gz"
-    version "1289c3b65dd6a119a5ed12a816517d9c3a21d81b"
-    sha256 "726a93992e65152f338fa7bce536fa9ed6c9f395de80d1e55f01ecc3fece7f11"
+    url "https://github.com/openvinotoolkit/oneDNN/archive/12bc410b707814ea1e9082094cb2e930c9e6c319.tar.gz"
+    version "12bc410b707814ea1e9082094cb2e930c9e6c319"
+    sha256 "461bd8b66e4f2bc1e9863a602607825a6b73828acfbfb167906650f805e914ab"
 
     livecheck do
       url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_cpu/thirdparty/onednn?ref=#{LATEST_VERSION}"
@@ -140,8 +140,8 @@ class Openvino < Formula
   end
 
   resource "openvino-telemetry" do
-    url "https://files.pythonhosted.org/packages/71/8a/89d82f1a9d913fb266c2e6dc2f6030935db24b7152963a8db6c4f039787f/openvino_telemetry-2025.2.0.tar.gz"
-    sha256 "8bf8127218e51e99547bf38b8fb85a8b31c9bf96e6f3a82eb0b3b6a34155977c"
+    url "https://files.pythonhosted.org/packages/fd/c6/c7d5a4ada50c0420f6cca85c90bbadfb83a783d1ccddf4ecf780d6025f1b/openvino_telemetry-2026.5.0.tar.gz"
+    sha256 "e9bb1915bab32d824e8f0d28e62d03060d55ab16ca2f83b1c41c10988858da10"
 
     livecheck do
       url :url
@@ -149,9 +149,8 @@ class Openvino < Formula
   end
 
   def install
-    # Work around for Protobuf C++ 6.x until OpenVINO adds support
-    inreplace "thirdparty/dependencies.cmake", "find_package(Protobuf 5.26.0 ",
-                                               "find_package(Protobuf 7.34.0 "
+    # OpenVINO compares versions using minor version which doesn't work with Homebrew Protobuf
+    inreplace "thirdparty/dependencies.cmake", "Protobuf_VERSION_MINOR", "Protobuf_VERSION_MAJOR"
 
     # Remove git cloned 3rd party to make sure formula dependencies are used
     dependencies = %w[thirdparty/ocl
