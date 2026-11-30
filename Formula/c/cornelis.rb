@@ -1,9 +1,11 @@
 class Cornelis < Formula
   desc "Neovim support for Agda"
   homepage "https://github.com/agda/cornelis"
-  url "https://github.com/agda/cornelis/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "41787428319dbde15b51ce427451d4a48f14d54a7c42902d004458e232ca3022"
+  url "https://github.com/agda/cornelis/archive/refs/tags/nvim-0.12-compat.tar.gz"
+  version "2.8.0"
+  sha256 "c12bb4c33518bbb66ac86967f9647b7c127f53669e215ec51ecb9c6fd2a38354"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/agda/cornelis.git", branch: "master"
 
   bottle do
@@ -17,6 +19,8 @@ class Cornelis < Formula
     sha256 cellar: :any, arm64_linux:       "8c6c596bab2944981e4a97e71ea42feedb60fbca35276e20cad140bfc3f6ffcd"
     sha256 cellar: :any, x86_64_linux:      "9ddb0a476cd96d13c732d6e41464ca3308279ff2918aeb2dc88d2be38135447d"
   end
+
+  deprecate! date: "2026-11-29", because: :unmaintained
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
