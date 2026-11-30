@@ -1,8 +1,8 @@
 class Pyrefly < Formula
   desc "Fast type checker and IDE for Python"
   homepage "https://pyrefly.org/"
-  url "https://github.com/pyrefly-org/pyrefly/archive/refs/tags/1.5.0.tar.gz"
-  sha256 "87b240e0224a3050f03ff708efbd528ef52419078e2838eb41b63a897ea734e6"
+  url "https://github.com/pyrefly-org/pyrefly/archive/refs/tags/1.5.1.tar.gz"
+  sha256 "26e9d1c340d792437c41798d56a61b1e4426b3f3deed0393492fb06fb21bdeda"
   license "MIT"
   head "https://github.com/pyrefly-org/pyrefly.git", branch: "main"
 
