@@ -1,8 +1,8 @@
 class Sbomasm < Formula
   desc "Tool to assemble and edit SBOMs"
   homepage "https://github.com/interlynk-io/sbomasm"
-  url "https://github.com/interlynk-io/sbomasm/archive/refs/tags/v2.1.2.tar.gz"
-  sha256 "1d23e648621b6094bcdcbcb0a5443dca403a1fa78f402ae372406b2e9547d7b3"
+  url "https://github.com/interlynk-io/sbomasm/archive/refs/tags/v2.1.3.tar.gz"
+  sha256 "6df917962603e1de33ab83e56f9c22391cd519693bfa8b09040ffd7faa999e78"
   license "Apache-2.0"
   head "https://github.com/interlynk-io/sbomasm.git", branch: "main"
 
