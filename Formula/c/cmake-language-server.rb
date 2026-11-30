@@ -36,6 +36,8 @@ class CmakeLanguageServer < Formula
     sha256 "140edceefa0da0e9b3c533547c892a42a7d2fd9217ae848c330c53d266a55018"
   end
 
+  allow_network_access! :build
+
   def install
     # Unpin python for 3.14: https://github.com/regen100/cmake-language-server/pull/104
     inreplace "pyproject.toml", 'requires-python = ">=3.8.0,<3.14"', 'requires-python = ">=3.8.0"'
