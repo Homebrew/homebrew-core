@@ -1,10 +1,9 @@
 class ShibbolethSp < Formula
   desc "Shibboleth 2 Service Provider daemon"
   homepage "https://wiki.shibboleth.net/confluence/display/SHIB2"
-  url "https://shibboleth.net/downloads/service-provider/3.6.0/shibboleth-sp-3.6.0.tar.bz2"
-  sha256 "17e071191db795b21e89d7793fd4603e2d1375d7ee8ff002a54c5d2c8ce77a2f"
+  url "https://shibboleth.net/downloads/service-provider/3.6.1/shibboleth-sp-3.6.1.tar.bz2"
+  sha256 "e5d1095194e4059b4a941fb59f78a0f94624c9273639fd6a04854f0381dc2714"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url "https://shibboleth.net/downloads/service-provider/latest/"
