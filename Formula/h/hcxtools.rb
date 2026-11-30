@@ -1,8 +1,8 @@
 class Hcxtools < Formula
   desc "Utils for conversion of cap/pcap/pcapng WiFi dump files"
   homepage "https://github.com/ZerBea/hcxtools"
-  url "https://github.com/ZerBea/hcxtools/archive/refs/tags/8.0.0.tar.gz"
-  sha256 "4cc9dfe7ab2c7d5cc5f39f887741499b146ee14d0a50bda8113025a0041b3c1e"
+  url "https://github.com/ZerBea/hcxtools/archive/refs/tags/8.1.0.tar.gz"
+  sha256 "485ec335cbf51ff418590a94033aae7b8e8d10c73ff9c61243602a27bfd9f9f0"
   license "MIT"
   head "https://github.com/ZerBea/hcxtools.git", branch: "master"
 
@@ -16,13 +16,12 @@ class Hcxtools < Formula
   end
 
   depends_on "pkgconf" => :build
+  depends_on "curl"
+  depends_on :linux
   depends_on "openssl@4"
+  depends_on "zlib-ng-compat"
 
-  uses_from_macos "curl"
-
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
+  deny_network_access!
 
   def install
     bin.mkpath
