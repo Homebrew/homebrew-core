@@ -54,10 +54,9 @@ class Neonctl < Formula
     log = testpath/"dev.log"
     # Poll instead of using FSEvents, which the `brew test` sandbox denies
     ENV["CHOKIDAR_USEPOLLING"] = "1"
-    pid = spawn bin/"neonctl", "dev", "--source", testpath/"neon/index.ts", "--port", port.to_s,
-                "--config-dir", testpath/"config", "--analytics", "false",
-                out: log.to_s, err: log.to_s
-    begin
+    with_test_process(bin/"neonctl", "dev", "--source", testpath/"neon/index.ts", "--port", port.to_s,
+                      "--config-dir", testpath/"config", "--analytics", "false",
+                      out: log.to_s, err: log.to_s) do
       Timeout.timeout(60) do
         loop do
           contents = log.read if log.exist?
@@ -70,13 +69,6 @@ class Neonctl < Formula
       assert_match "Hello, Homebrew!",
                    shell_output("curl --silent --retry 5 --retry-connrefused --retry-all-errors " \
                                 "127.0.0.1:#{port}/")
-    ensure
-      begin
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      rescue Errno::ESRCH, Errno::ECHILD
-        nil
-      end
     end
   end
 end
