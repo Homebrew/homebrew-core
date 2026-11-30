@@ -16,12 +16,12 @@ class Qtquicktimeline < Formula
   end
 
   bottle do
-    manifest_sha256 "3454edb3e636219e6e0a8fbf11c41ada455c7a4eaf89ffa94cfdff9d3dc64280"
-    sha256 cellar: :any, arm64_golden_gate: "8e1c25ac92af0b667d7a65f85ede01a78ebb71026bb56efd161c6cd23d435f38"
-    sha256 cellar: :any, arm64_tahoe:       "df48d1792b7b60237609af44156cdf90c835a419643f341a5b103280a8bbbcc3"
-    sha256 cellar: :any, arm64_sequoia:     "c8287d3680eb2a02d3cb5245e4961b64de4924c5ba849e4a3c6ca9600e83ce4b"
-    sha256 cellar: :any, arm64_linux:       "81a9f5570175c47db4daa2b83bb761994e0d1c1a296a2954d38bd47be60046ad"
-    sha256 cellar: :any, x86_64_linux:      "fe3893f4aade36ed82423f8af512eb6de663bc7dc949221006ea13108cc6e903"
+    manifest_sha256 "9daca2e8c43f9b8980de8cf4cc263178504d24e66dfff273b2503178ac115ac2"
+    sha256 cellar: :any, arm64_golden_gate: "26288bf0781370529089b2fefdef83453b653bb7c0ec5e4fdfa53e6b71e213a3"
+    sha256 cellar: :any, arm64_tahoe:       "31cbd31ed6ebbacd2885d5ee54bae4f11f8638204914ddc19d2779072fb32f22"
+    sha256 cellar: :any, arm64_sequoia:     "72ab8fe47fe159fdb2b60e034a534e6b250d95171ea8c9d950cb5240a323c8b3"
+    sha256 cellar: :any, arm64_linux:       "75cbc7a10d04001e16ab31d1e3d965fd3886c44cc58d817b4bebce3116c232ab"
+    sha256 cellar: :any, x86_64_linux:      "57bb39a0283416015c1a9b597929287a26c665ecee1a7315c30a5ca88938856e"
   end
 
   depends_on "cmake" => :build
