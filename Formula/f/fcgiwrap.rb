@@ -1,8 +1,8 @@
 class Fcgiwrap < Formula
   desc "CGI support for Nginx"
   homepage "https://www.nginx.com/resources/wiki/start/topics/examples/fcgiwrap/"
-  url "https://github.com/gnosek/fcgiwrap/archive/refs/tags/1.1.0.tar.gz"
-  sha256 "4c7de0db2634c38297d5fcef61ab4a3e21856dd7247d49c33d9b19542bd1c61f"
+  url "https://github.com/gnosek/fcgiwrap/archive/refs/tags/1.1.1.tar.gz"
+  sha256 "b71f0dff6513f60ffaa8dd17f0f4f09beb815861df0a724eb03faf339c6bb387"
   license "MIT"
 
   bottle do
