@@ -45,8 +45,15 @@ class Vlang < Formula
     end
   end
 
+  resource "markdown" do
+    url "https://github.com/vlang/markdown/archive/55292d1aa5dc2ba79d53e3430306755a56d91b6b.tar.gz"
+    sha256 "47e429f3c66cc59898e0f3ae50045251fb52089e40b0a93c128c3775908cdfdd"
+  end
+
   # upstream discussion, https://github.com/vlang/v/issues/16776
   patch :DATA
+
+  deny_network_access!
 
   def install
     # V's bundled pkg-config reads PKG_CONFIG_PATH but not PKG_CONFIG_LIBDIR, where sqlite3.pc is.
@@ -77,6 +84,8 @@ class Vlang < Formula
     system "./v1", "-no-parallel", "-o", buildpath/"v2", "-prod", *bootvfflag, "cmd/v"
     system "./v2", "-nocache", "-o", buildpath/"v", "-prod", "-d", "dynamic_boehm", *bootvfflag, "cmd/v"
     rm ["./v1", "./v2"]
+
+    resource("markdown").stage("#{Dir.home}/.vmodules/markdown")
     # `v -prod build-tools` regressed in 0.5.2: building some tools with `-prod`
     # (LTO) exhausts memory and crashes the build. Build the tools without
     # `-prod`; the `v` binary itself is still built with `-prod` above.
