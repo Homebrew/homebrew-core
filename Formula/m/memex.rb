@@ -1,18 +1,18 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.35.0.tar.gz"
-  sha256 "b448eb8a41a658b0e0eea1c6297067ae3940f4851f48c68c01b834559d97767e"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.36.0.tar.gz"
+  sha256 "32b4e15fab4a8639163b2fa5cc5cdff576780d21ab632c807d2a65ff17245159"
   license "MIT"
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0befe6c84089475f7360767cf1b24eafc587525efe3639eb8e6691ce5f8211a4"
-    sha256 cellar: :any, arm64_golden_gate: "4c96fee9a05c81ec463279a4fc5315cd4ec3bb4c3c62dcbb778c0ec3c0730aa0"
-    sha256 cellar: :any, arm64_tahoe:       "172e975dd271c8269849396bcaa484d0765a45a958feec33155ad36d57e3d629"
-    sha256 cellar: :any, arm64_sequoia:     "9fc43191518481b4a8bd179c0003c2d1d92ba769e6c9c62f3200039a1a563aa9"
-    sha256 cellar: :any, arm64_linux:       "5e03ee614550569cbf47e82789b3e4ac9f316f1a6e507c8c61cc0204115f165b"
-    sha256 cellar: :any, x86_64_linux:      "5035f3743607cd0776e2238648a3c5e07081e5d6d4df7348d0537b08915d5cd6"
+    manifest_sha256 "3e8ada1fa12b991316f98d34c2fabcf24d7c84b1d28bcef804352c76cf9c4cc2"
+    sha256 cellar: :any, arm64_golden_gate: "f5e4ce65716846f18b6ad2eac6c1489f007af7eb10ca61fb935c9f69679dcf42"
+    sha256 cellar: :any, arm64_tahoe:       "18f7246b251e1fb0784b41d030847c4b2aad8218da0922917805fc7e0f060631"
+    sha256 cellar: :any, arm64_sequoia:     "aa7bcf19b79ed2e6dc356db49b051693d51fe0b067e5fa19b73d3a1162f71fad"
+    sha256 cellar: :any, arm64_linux:       "c46bfefdd48b916dcf5b5d425a6053d888556a5a0c2d0967c180909ba3ff6c55"
+    sha256 cellar: :any, x86_64_linux:      "e481838e6f543599174099ca9c29afbaca5c640f9fa98aea3a4ca7fe10fd27cc"
   end
 
   depends_on "pkgconf" => :build
