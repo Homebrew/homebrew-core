@@ -3,13 +3,13 @@ class Jc < Formula
 
   desc "Serializes the output of command-line tools to structured JSON output"
   homepage "https://github.com/kellyjonbrazil/jc"
-  url "https://files.pythonhosted.org/packages/d6/6b/001e082ba68c5ba0a604a6664afb66a1302539da0fdb7862f5d7a9ff0902/jc-1.26.2.tar.gz"
-  sha256 "6e57c302ce55d5862c1f7be1c2ba2baa630bea1ba690f6bb82a8c7e734b70fc1"
+  url "https://files.pythonhosted.org/packages/6a/df/91be8b7fd6b3aa4d178680b7863e6562d544f93c30395db4212901fd0472/jc-1.26.3.tar.gz"
+  sha256 "19fcfa9c3d7ad4261bf9dd4accb4a1038c82902efe2463723fd2a3f163ce1ae9"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5cbdb3fd1bc5bc87e0d611cceca3d77fab313153480e0e0074f622e4619a8026"
-    sha256 cellar: :any_skip_relocation, all: "77e9fc9841bb12d5289f4112308848f0bd88c3c7d360b8fd7729eeb56b264e8d"
+    manifest_sha256 "52461d529c94825f6f131dfba0a3984b3ac189f9c83581a4234cfe7497b3fda4"
+    sha256 cellar: :any_skip_relocation, all: "565dd88a98c0333036935935dfa83ac0ebd8bbea63cb0501ca6b80b7cf0982b2"
   end
 
   depends_on "libyaml"
