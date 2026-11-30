@@ -3,13 +3,17 @@ class Pylint < Formula
 
   desc "It's not just a linter that annoys you!"
   homepage "https://pylint.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/8f/d7/bfea980ba1ea5666c7f774627f3a7159b98a21426a081dd2f05db8eb93b3/pylint-4.1.4.tar.gz"
-  sha256 "4c9176dc6c9f1b98b742195f01899b290369d5a27b4b41d1014c17f2f96b26f1"
+  url "https://files.pythonhosted.org/packages/e5/68/c205f6074acbaac2390c4bcba30ae2604fb5434e834508225f4ce2503393/pylint-4.1.5.tar.gz"
+  sha256 "e6f1b42eefe7ac926ea0eb50f9528466610e6d77144a3e32357b992aa1adc6d5"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "87205312962dd3b231ee27ad69beee4c1c3aa6df93d7ed7b2b56b85972d55629"
-    sha256 cellar: :any_skip_relocation, all: "d5a9e5535f98f2135ecdfd347a4fca59ba7768cab7fe293223706a938782664e"
+    manifest_sha256 "fc94ce661ba74706a22720cf827a5650a23ef53cb06e1e64501e41b3e9335283"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bab08beac5e6cda6f2964f54395cb10f5e0dcd415f9731c106e1666533d9509"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bab08beac5e6cda6f2964f54395cb10f5e0dcd415f9731c106e1666533d9509"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bab08beac5e6cda6f2964f54395cb10f5e0dcd415f9731c106e1666533d9509"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "034e9459077d09d1ddc0cc3b53123c3509cf2ba94746aa9d24cbf408ad32af54"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "034e9459077d09d1ddc0cc3b53123c3509cf2ba94746aa9d24cbf408ad32af54"
   end
 
   depends_on "rust" => :build # for `isort`
@@ -41,13 +45,13 @@ class Pylint < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d7/9a/8475be631fb33ca1466915e70fd594c42a4e84b512db650eaa14f90fe75d/platformdirs-4.14.5.tar.gz"
-    sha256 "32e9921db7385aa8169bee4fe9501923e5715ba9fb7ea3b9c69b0d8e0639f7a1"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/08/72/fc01563df95c189a9f65850096bdc205bc2fe37da6c740cd64afaf18d07e/tomlkit-0.15.2.tar.gz"
-    sha256 "83e32755ba1d20d9340bd069ee97e9f6232ba2346b63ffcba425de01f7e327a6"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   def install
