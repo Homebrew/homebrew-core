@@ -2,8 +2,8 @@ class Mimirtool < Formula
   desc "CLI for interacting with Grafana Mimir"
   homepage "https://grafana.com/docs/mimir/latest/operators-guide/tools/mimirtool/"
   url "https://github.com/grafana/mimir.git",
-        tag:      "mimir-3.2.6",
-        revision: "634964f9567675883abf003393e9cd1cafcc584e"
+        tag:      "mimir-3.2.7",
+        revision: "8ee7c07863ad0692dea3cc149d2a0d2279e5a330"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/mimir.git", branch: "main"
 
