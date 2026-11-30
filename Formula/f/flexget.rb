@@ -3,8 +3,8 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/2e/1a/7e604a2997b549dad134ecc5df9db6acb33ab7ed74a8ebfc4b00ecd11479/flexget-3.22.14.tar.gz"
-  sha256 "006edc1600f38d9fb7b9721a98b76d098303b8e2f6d2355462814db685e68216"
+  url "https://files.pythonhosted.org/packages/39/e5/b8e1f55c02341005d7cfe5d8082d1bf34944fa24e381bef4a1778b5f1947/flexget-3.22.15.tar.gz"
+  sha256 "6abd9637819a1a4f96967a74cb2ede611a947c5ce0b15d7b9a5f15b1e323872f"
   license "MIT"
 
   bottle do
@@ -365,8 +365,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/bf/21/37383ece7d0a4995fb8ea97729207c4292b3ff94085002f37b2387063cfb/typer-0.29.2.tar.gz"
-    sha256 "b1998dc5f2c3dedafa1517a9521fa944cc4dc1fadcea085d81a3b10ebcaeb075"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "typer-slim" do
