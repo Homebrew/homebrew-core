@@ -7,12 +7,12 @@ class ArcaneCli < Formula
   head "https://github.com/getarcaneapp/arcane.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5e9ef8877f19f24a1543d7c7be4eca8e29372b8fdeff12bfa5d0b4521bdea4d8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b43d34cb2b382c0ae9308ac9c580ac7e80f747826cb0a6ef4859f85d3786daca"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b43d34cb2b382c0ae9308ac9c580ac7e80f747826cb0a6ef4859f85d3786daca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b43d34cb2b382c0ae9308ac9c580ac7e80f747826cb0a6ef4859f85d3786daca"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "acfe2c97b47739dbbfe4f7bae150f4d693e30561e73322c4a344f09be1795d8b"
-    sha256 cellar: :any,                 x86_64_linux:      "aa1a77de2246984fbcad63d3b1602839c61fbd165799dd61400d8e78cbd53c9f"
+    manifest_sha256 "253df96e6b08cf0fc16517d7e049995c1937ca5bce6a0b75d9d840c3a3de2790"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef4544f6b9703e73042e9cc249ba58de7cded7c0f0b4f71d0d467119ad7b7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef4544f6b9703e73042e9cc249ba58de7cded7c0f0b4f71d0d467119ad7b7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef4544f6b9703e73042e9cc249ba58de7cded7c0f0b4f71d0d467119ad7b7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3b60b2e3b42a7b8eb5d9bd0a764786ee8606ab1417597fa7033f0b4c071eabef"
+    sha256 cellar: :any,                 x86_64_linux:      "e0c92a1bb87c3d9679b1b29fe87771ed2d9dbe50231fac8bf66eaa82c646290f"
   end
 
   depends_on "go" => :build
