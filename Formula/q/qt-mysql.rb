@@ -11,12 +11,12 @@ class QtMysql < Formula
   end
 
   bottle do
-    manifest_sha256 "03e7e0f2110775f70734604b27a3068d431f96d07470e9407a819706ed885137"
-    sha256 cellar: :any, arm64_golden_gate: "503c55ed0a9665ddd3024dbe98fb9da9bbf91fc0ed5bd884be1e56cbc8f3b30a"
-    sha256 cellar: :any, arm64_tahoe:       "51327a7b9ba5cff2838129b1bbebb4066dd39e9e9e77d5816a1277113b87a94b"
-    sha256 cellar: :any, arm64_sequoia:     "ebc373ee76af6d947002c1a4e82384ffff395a80fefa623ae11fbd06c15e135c"
-    sha256 cellar: :any, arm64_linux:       "27e8b66e8a337f56aff987af364e0d8c55c98ca336d836068f09b3c0e1078339"
-    sha256 cellar: :any, x86_64_linux:      "b1e3698960e90c1eb3ed1ad0b10bce1cd2df364c2f996bf982c6b8a1c9637315"
+    manifest_sha256 "4f77a67f329e60f36a19594ffbdc14121a90c0ccbaa5eea1cece983148b82e80"
+    sha256 cellar: :any, arm64_golden_gate: "fb619adc6f784df4662641d5d97a2482c20f43feea036d11a3d9ca60803660b8"
+    sha256 cellar: :any, arm64_tahoe:       "f852e6f0d271afc75a588e8d460795321ca8035b4e59bd2f23b7565699b60dce"
+    sha256 cellar: :any, arm64_sequoia:     "c1ba026f5a807fd06df15bab50c63ffef9a2cefaf70c5dd2146b1d07f945d75e"
+    sha256 cellar: :any, arm64_linux:       "9ef0418a67e9e720a9663a1947dfcc4f9bf01da1d94c676d0e24c88636967f67"
+    sha256 cellar: :any, x86_64_linux:      "a7c32f9d11a9a392cca9a3c0694a006895186400e37bc4be6a8ba9aa690027e0"
   end
 
   depends_on "cmake" => [:build, :test]
