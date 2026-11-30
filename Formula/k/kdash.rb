@@ -1,8 +1,8 @@
 class Kdash < Formula
   desc "Simple and fast dashboard for Kubernetes"
   homepage "https://kdash-rs.github.io/"
-  url "https://github.com/kdash-rs/kdash/archive/refs/tags/v2.1.1.tar.gz"
-  sha256 "a1cd1f43eeb93623a7a66cced9952da8b92bade03804f21acbd3283ea8bd749e"
+  url "https://github.com/kdash-rs/kdash/archive/refs/tags/v2.1.2.tar.gz"
+  sha256 "b93175c2ad9dd3dfba475ef6299ee2bcd625bfb6f30205fdeb3ba7a669909307"
   license "MIT"
   head "https://github.com/kdash-rs/kdash.git", branch: "main"
 
