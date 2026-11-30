@@ -1,10 +1,9 @@
 class NodeAT24 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.xz"
-  sha256 "48ca3aa8a9b02133356922ef4fc80200e00598c80a4ef446f7c39a459222593d"
+  url "https://nodejs.org/dist/v24.23.0/node-v24.23.0.tar.xz"
+  sha256 "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e"
   license "MIT"
-  revision 2
   compatibility_version 1
 
   livecheck do
