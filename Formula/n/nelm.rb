@@ -16,12 +16,12 @@ class Nelm < Formula
   end
 
   bottle do
-    manifest_sha256 "0b45ed45f34ad90e008679102ec2e8577b0b2a0929796b4743b24b360a826464"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b60070aeb6511c1b770f9423ad1552b81fca17caeed0b1b9ce78b865f3cb986"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fd7b084b67f4c4301b281dfab184d8722c2cb2576ff7c675edc23a9f61c5e46"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24f04543f9acde2c83aab15192ca5e2c5aef65940cac856a8547809d9bdae32a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "74235cb36f44f5c8ad0a943fcfa98493f3d7bda6c252ff635bb865840d916cec"
-    sha256 cellar: :any,                 x86_64_linux:      "bac4ab1646fd95abd678f5d35592be8cb0e7846e8061ae37a0eb1357b845909d"
+    manifest_sha256 "a25d6f143bf5b01154c50d186ebc88aebe628964acd5b5ebb34e38f1ac326a52"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99f3be58191b7d5329a2da35c7efb5001ce782f05d5313222ca60d10fc7ef047"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db4cd613801a10c49eb5b162d5f0a11b854f76c062a3a0cce3d57174111090c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c69ff0115c9edca5248008e6d94eb0a2851254ddc0818375df0aa59a3d5e44f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "59725e68147979b342e4eddd2b57165af2c2aa11f29ccaeda8d45df41b36e062"
+    sha256 cellar: :any,                 x86_64_linux:      "518588b5a5a4425540ca893621efb6ad0303add9fa5babbf3af4d2e52c09125b"
   end
 
   depends_on "go" => :build
