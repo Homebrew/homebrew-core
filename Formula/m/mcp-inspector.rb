@@ -74,11 +74,10 @@ class McpInspector < Formula
     ENV["CLIENT_PORT"] = port.to_s
 
     read, write = IO.pipe
-    fork do
-      exec bin/"mcp-inspector", out: write
-    end
-    sleep 3
+    with_test_process(bin/"mcp-inspector", out: write) do
+      sleep 3
 
-    assert_match "Starting MCP inspector...", read.gets
+      assert_match "Starting MCP inspector...", read.gets
+    end
   end
 end
