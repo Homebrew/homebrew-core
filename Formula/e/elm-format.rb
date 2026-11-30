@@ -22,27 +22,34 @@ class ElmFormat < Formula
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
-  depends_on "hpack" => :build
   depends_on "gmp"
 
   uses_from_macos "libffi"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Remove requirement on specific patch GHC
     (buildpath/"cabal.project.freeze").truncate(0)
     inreplace "cabal.project", /^with-compiler: .*$/, ""
 
-    args = std_cabal_v2_args(installdir: false)
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args << "--allow-newer=base,containers,template-haskell"
+    # Manually generate Build_elm_format.hs to prefetch dependencies. Based on:
+    # https://github.com/avh4/elm-format/blob/0.8.8/Shakefile/src/Main.hs#L102-L105
+    # https://github.com/avh4/elm-format/blob/0.8.8/package/nix/generate_derivation.sh
+    (buildpath/"generated").mkpath
+    (buildpath/"generated/Build_elm_format.hs").write <<~HASKELL
+      module Build_elm_format where
+
+      gitDescribe :: String
+      gitDescribe = "#{version}"
+    HASKELL
 
     system "cabal", "v2-update"
-    system "cabal", "v2-configure", *args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
 
-    # Directly running `cabal v2-install` fails: Invalid file name in tar archive: "avh4-lib-0.0.0.1/../"
-    # Instead, we can use the upstream's build.sh script, which utilizes the Shake build system.
-    system "./dev/build.sh", "--", "_build/bin/elm-format/O2/elm-format"
-    bin.install "_build/bin/elm-format/O2/elm-format"
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
