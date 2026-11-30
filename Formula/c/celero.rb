@@ -1,8 +1,8 @@
 class Celero < Formula
   desc "C++ Benchmark Authoring Library/Framework"
   homepage "https://github.com/DigitalInBlue/Celero"
-  url "https://github.com/DigitalInBlue/Celero/archive/refs/tags/v2.11.0.tar.gz"
-  sha256 "c01aca0d991331e5f96804ba8e5e1abf1c4209b012a1ebe8b98df76e0478f87b"
+  url "https://github.com/DigitalInBlue/Celero/archive/refs/tags/v2.11.1.tar.gz"
+  sha256 "e20ab544c34a99d01ad1d02dd598e7acb44f774f87af9ef5cc075fd105eeeca4"
   license "Apache-2.0"
 
   bottle do
