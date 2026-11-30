@@ -1,10 +1,9 @@
 class Tunnelite < Formula
   desc "Secure tunneling to local applications"
   homepage "https://tunnelite.com"
-  url "https://github.com/cristipufu/tunnelite/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "384af1fbac09b5cda738127b55cd178deb5e43bd7dbb90e7f2e73f458212e726"
+  url "https://github.com/cristipufu/tunnelite/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "9aed032b15e9d72effeae5f14cb93738e02df0e02c4191327e1d43a79aaea77e"
   license "MIT"
-  revision 1
   head "https://github.com/cristipufu/tunnelite.git", branch: "master"
 
   bottle do
