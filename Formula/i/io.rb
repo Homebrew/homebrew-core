@@ -1,17 +1,17 @@
 class Io < Formula
   desc "Small prototype-based programming language"
   homepage "http://iolanguage.com/"
-  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.11.29.tar.gz"
-  sha256 "bf65a5fd81c91bbd0613680b20efdda089b9c8ea350db8b00bd173e310e33023"
+  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.11.30.tar.gz"
+  sha256 "1e436c1d5fdc409ba5d2591ef70fd4cb3d4ca53103e1ab14d2e3095e438dcf64"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "5ff0ac925afc91bcda624a1a4c20184a49e39b8374abbe681a89f01c36cf2874"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ea86a1d9b50e23698b1a1d185ffe18f01ce3b3f86725caaa32990a6c0ce8998"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ea86a1d9b50e23698b1a1d185ffe18f01ce3b3f86725caaa32990a6c0ce8998"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ea86a1d9b50e23698b1a1d185ffe18f01ce3b3f86725caaa32990a6c0ce8998"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2f13db39fd5638a45ea5c8033386fb15e7c43d4cc2f5f4ba738e87a0f9aa437f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2f13db39fd5638a45ea5c8033386fb15e7c43d4cc2f5f4ba738e87a0f9aa437f"
+    manifest_sha256 "ba2f6729699344c9aa26dad8b8289720f8805d00ca7d17f0a238ebb65a7de1f1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9812e90220fbaa8f73d16a7624b6ca22228c6217d9c4ea700a9e8c0c010da768"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9812e90220fbaa8f73d16a7624b6ca22228c6217d9c4ea700a9e8c0c010da768"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9812e90220fbaa8f73d16a7624b6ca22228c6217d9c4ea700a9e8c0c010da768"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a10964f93bb0c2e2d0ce22203e739beab3391d02563b5fd5aaf68d1fd2bca82"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9a10964f93bb0c2e2d0ce22203e739beab3391d02563b5fd5aaf68d1fd2bca82"
   end
 
   depends_on "lld" => :build
@@ -22,7 +22,15 @@ class Io < Formula
 
   resource "parson" do
     url "https://github.com/kgabis/parson/archive/ba29f4eda9ea7703a9f6a9cf2b0532a2605723c3.tar.gz"
+    version "ba29f4eda9ea7703a9f6a9cf2b0532a2605723c3"
     sha256 "d311cd3d051965485bff1c89a3980df7ad0ee3f9c0f33c18964d8c1cc32ef2cf"
+
+    livecheck do
+      url "https://api.github.com/repos/IoLanguage/io/contents/deps/parson?ref=#{LATEST_VERSION}"
+      strategy :json do |json|
+        json["sha"]
+      end
+    end
   end
 
   deny_network_access!
