@@ -1,10 +1,9 @@
 class Opensaml < Formula
   desc "Library for Security Assertion Markup Language"
   homepage "https://wiki.shibboleth.net/confluence/display/OpenSAML/Home"
-  url "https://shibboleth.net/downloads/c++-opensaml/3.3.1/opensaml-3.3.1.tar.bz2"
-  sha256 "d8e24e070fc6bb80682632ca32c8569a9f3ef170ba57e3b82818322e75b6a37e"
+  url "https://shibboleth.net/downloads/c++-opensaml/3.3.2/opensaml-3.3.2.tar.bz2"
+  sha256 "632a9cc9dea72479a3d8be539875457d12fb5ea2b63a3204272da3380eca5d1f"
   license "Apache-2.0"
-  revision 2
   compatibility_version 1
 
   livecheck do
