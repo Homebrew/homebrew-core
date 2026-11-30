@@ -1,8 +1,8 @@
 class Gosu < Formula
   desc "Pragmatic language for the JVM"
   homepage "https://gosu-lang.github.io/"
-  url "https://github.com/gosu-lang/gosu-lang/archive/refs/tags/v1.18.15.tar.gz"
-  sha256 "eba04c833a3e11d61381c633d12caaca56f6a9f913467a82c56b89e9177c30e8"
+  url "https://github.com/gosu-lang/gosu-lang/archive/refs/tags/v1.18.16.tar.gz"
+  sha256 "e09c4f519dfda9a2402474a61b9e7014f110480fbb19159e935ce65a49dda88f"
   license "Apache-2.0"
   head "https://github.com/gosu-lang/gosu-lang.git", branch: "main"
 
