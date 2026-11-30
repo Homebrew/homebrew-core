@@ -1,8 +1,8 @@
 class Simdutf < Formula
   desc "Unicode conversion routines, fast"
   homepage "https://simdutf.github.io/simdutf/"
-  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.5.0.tar.gz"
-  sha256 "833a71de6224a3370e7116af1a2c2e666a6a9efe63c41198e6197f7e047674b3"
+  url "https://github.com/simdutf/simdutf/archive/refs/tags/v9.5.1.tar.gz"
+  sha256 "c04207d091ad016f2b770f54b27987b9180e4dc303e758b990e7573d28eefa0d"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 9
   head "https://github.com/simdutf/simdutf.git", branch: "master"
