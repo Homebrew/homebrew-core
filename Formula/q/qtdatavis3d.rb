@@ -16,12 +16,12 @@ class Qtdatavis3d < Formula
   end
 
   bottle do
-    manifest_sha256 "caf8e134e5d201a0a7307f34f31d885de339c97e846022c98e752a446c477268"
-    sha256 cellar: :any, arm64_golden_gate: "6d50b8b0760fc06ce06343c3bbe008bb129a7300570f0949d953595da9d86851"
-    sha256 cellar: :any, arm64_tahoe:       "36cf8c70cd02348f5e579e775f03bcb3ce7e1f7a5f72a15641736645a07a015a"
-    sha256 cellar: :any, arm64_sequoia:     "987721425856d7ad2ea8f7a0a088beb9500cf34be59ff5b05dd26001319878b5"
-    sha256 cellar: :any, arm64_linux:       "8fe868062608859ddb3d7d82e99b9119c5ca288a691c4026e578b4208dc6d35e"
-    sha256 cellar: :any, x86_64_linux:      "5b6c7da05c84993682b8146ae72aba692bb518f9885372909f0687fa37000342"
+    manifest_sha256 "7d1dcc6b9b4e1befc22151c3885b580de600e29c3442e6636d5ee965f658bb2b"
+    sha256 cellar: :any, arm64_golden_gate: "17a04a49e10404112949ae1b068b288cb1fe643b2790fff691ff5f9a68762711"
+    sha256 cellar: :any, arm64_tahoe:       "5c8be4a268ac3798945c70232c0b643d30a628570428fad2f269b8b400130770"
+    sha256 cellar: :any, arm64_sequoia:     "7b1597de34418b077c410afeac95bf53da761a1f055bdb60032cf32a09df89a9"
+    sha256 cellar: :any, arm64_linux:       "e5b5e5f822c8205fde844f6f970abbde2da7205f86baca63f2c887d04daf7207"
+    sha256 cellar: :any, x86_64_linux:      "71bf7500920603a1c9d417d7117110af39e9eb6631cc411a9c9f04f8f454d866"
   end
 
   depends_on "cmake" => [:build, :test]
