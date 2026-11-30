@@ -40,6 +40,10 @@ class Fades < Formula
   end
 
   def install
+    # Avoid CustomInstall installing a duplicate manpage under site-packages/<python prefix>,
+    # which embeds OS-specific paths and prevents building an `:all` bottle.
+    inreplace "setup.py", "'install': CustomInstall,", ""
+
     ENV.append_path "PYTHONPATH", libexec/Language::Python.site_packages(python3)
 
     resources.each do |r|
