@@ -34,7 +34,7 @@ class VsPreview < Formula
   depends_on "pillow"
   depends_on "pyqt"
   depends_on "python-matplotlib"
-  depends_on "python@3.14"
+  depends_on "python@3.15"
   depends_on "vapoursynth"
 
   pypi_packages exclude_packages: %w[certifi matplotlib numpy pillow pyqt6 vapoursynth]
@@ -133,6 +133,8 @@ class VsPreview < Formula
     url "https://files.pythonhosted.org/packages/9c/94/8d4006eb22839ad169077fd11c70776d4edc7dd3f2e7a192c2cd7608dd78/vsjetpack-1.3.0.tar.gz"
     sha256 "a13bd0b04ac5f89feb1f7a92a14736487d9cfd9b4332fa68126a35955e7a407f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources
