@@ -21,9 +21,9 @@ class Qtwayland < Formula
   end
 
   bottle do
-    manifest_sha256 "26a8d7545b1741187d6268718cfe251b2cf32f8f9b7c9f934752da62cd774f1c"
-    sha256 cellar: :any, arm64_linux:  "5a1c628473ca1b660a8f843218fe86df83b6468a414878a68b57c753ae42145d"
-    sha256 cellar: :any, x86_64_linux: "42084fbeddf3b9d2c79462ac427b890498a7288db42819f305c28be862fac43a"
+    manifest_sha256 "353f634534b1adf00b1ff29f69a105997f58ed6acf5547fe23b75fed7dd9d1a1"
+    sha256 cellar: :any, arm64_linux:  "e025e86c70c0b2d4063084ae3f26b05b8fe0efb60d91af542aa44fc2c7186a36"
+    sha256 cellar: :any, x86_64_linux: "0e6d00a5cb7a9e788a480811f2406d803ccca8e7330bf1a3cea655601563895e"
   end
 
   depends_on "cmake" => :build
