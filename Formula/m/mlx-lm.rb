@@ -204,13 +204,9 @@ class MlxLm < Formula
     system libexec/"bin/python", "-m", "pip", "check"
 
     port = free_port
-    pid = spawn bin/"mlx_lm.server", "--port=#{port}"
-    begin
+    with_test_process(bin/"mlx_lm.server", "--port=#{port}") do
       output = JSON.parse(shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/health"))
       assert_equal "ok", output["status"]
-    ensure
-      Process.kill "SIGTERM", pid
-      Process.wait pid
     end
   end
 end
