@@ -1,8 +1,8 @@
 class Quill < Formula
   desc "C++17 Asynchronous Low Latency Logging Library"
   homepage "https://github.com/odygrd/quill"
-  url "https://github.com/odygrd/quill/archive/refs/tags/v13.1.0.tar.gz"
-  sha256 "a08b93bafc7e712b28eb47e4a1ed9b60fc01ac7fad3ce269f1f100560a506a85"
+  url "https://github.com/odygrd/quill/archive/refs/tags/v14.0.0.tar.gz"
+  sha256 "cc6b79c4e65328dbc36e7820a6f641e3121a447d6383863d2b4a2f6487837f04"
   license "MIT"
   head "https://github.com/odygrd/quill.git", branch: "master"
 
