@@ -1,8 +1,8 @@
 class Ktop < Formula
   desc "Top-like tool for your Kubernetes clusters"
   homepage "https://ktop.app/"
-  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.7.10.tar.gz"
-  sha256 "a2ee62fde8b20cdfa171ccb47be28017c9b2a623f4fbf68d4c3df3cd6803faa0"
+  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "c53b1c75a7436c328206cbad4328c883751bb69a7fa3ba497e359776a9770f68"
   license "Apache-2.0"
   head "https://github.com/vladimirvivien/ktop.git", branch: "main"
 
