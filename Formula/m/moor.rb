@@ -1,8 +1,8 @@
 class Moor < Formula
   desc "Nice to use pager for humans"
   homepage "https://github.com/walles/moor"
-  url "https://github.com/walles/moor/archive/refs/tags/v2.19.8.tar.gz"
-  sha256 "0f18f8a2a93b9188b64495c780458f6c34725432b59c56b478d31313b8420827"
+  url "https://github.com/walles/moor/archive/refs/tags/v2.19.9.tar.gz"
+  sha256 "cfbb70c2ef5663d756663d1d104af0b31f928778a2f0c0c3e4d2620cc9f33119"
   license "BSD-2-Clause"
   head "https://github.com/walles/moor.git", branch: "master"
 
