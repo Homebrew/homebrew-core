@@ -4,6 +4,7 @@ class Fracturedjson < Formula
   url "https://github.com/j-brooke/FracturedJson/archive/refs/tags/cli-v1.1.0.tar.gz"
   sha256 "0b6efec044f5c7d738f837124cdf5fc9d3b94864be8a9b07c2de8ffe22e2235a"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -20,11 +21,7 @@ class Fracturedjson < Formula
     sha256 cellar: :any,                 x86_64_linux:      "6af75e8c10d4b66d06b16bf5f2c04d8eb73b1f115802f50d8959b788a339014f"
   end
 
-  # Aligned to .NET dependency. Can remove if updated to latest .NET
-  deprecate! date: "2026-11-12", because: "needs end-of-life .NET 8"
-  disable! date: "2027-11-10", because: "needs end-of-life .NET 8"
-
-  depends_on "dotnet@8"
+  depends_on "dotnet@10"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -43,10 +40,8 @@ class Fracturedjson < Formula
     dotnet = dep("dotnet").to_formula
     args = %W[
       --configuration Release
-      --framework net#{dotnet.version.major_minor}
       --no-self-contained
       --output #{libexec}
-      --property InvariantGlobalization=true
       --use-current-runtime
     ]
     system "dotnet", "publish", "Cli/Cli.csproj", *args
