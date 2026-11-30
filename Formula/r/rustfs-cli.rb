@@ -7,12 +7,12 @@ class RustfsCli < Formula
   head "https://github.com/rustfs/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b9c34eebcec184f6b5024ba6d28eacb1fa898b7be5bd45f9b37154c6aeb6d6d4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c57d2e7ba70b248e5b3d0d55f657a5303fde69f85103426228796c4ea08e5b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9b2c650ae3669c01845c56c4f68a9e4568c5b4a0be910a6f97ab61a5a2046c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "665ab37ffb1658b4561f14d6404ad5cc232f479947d4cc8ea4496188deacfc57"
-    sha256 cellar: :any,                 arm64_linux:       "af08007ea22b8c5094e1d7ceb22ffa83fb8ede036636585f01e4a88ed2be409c"
-    sha256 cellar: :any,                 x86_64_linux:      "9b688d90c5b1d60d4b190147af642c0c4f307d5dc7ef5a17a77c205861e02797"
+    manifest_sha256 "735e6af7c7c1e5e7ef6e263399016e4441743aede9d0912fe0955bacb00e522e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06c5825dd2335275d430c3773048d114d50c4b5b6d064a868c3e8be1034622d8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27355f63078564b536c061646ed19ea44b77165ed604708ae70ba2fb0fa5da31"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea3c457f1a24e43ce6f47ab2e8141a166e2222cb4a43d6dfefa5d0286831debc"
+    sha256 cellar: :any,                 arm64_linux:       "f36eb01b89aefbd88b50c24168b95b014bd8e185d129e76079bccf9e00e382da"
+    sha256 cellar: :any,                 x86_64_linux:      "dd8ae6ffea8c3e99dda15714fd6b70f94874f4072a3b77fa0e4ce749742b2937"
   end
 
   depends_on "rust" => :build
