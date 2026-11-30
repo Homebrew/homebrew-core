@@ -59,11 +59,8 @@ class Nip4 < Formula
     assert_match version.major_minor_patch.to_s, shell_output("#{bin}/nip4 --version")
 
     # nip4 is a GUI application
-    spawn bin/"nip4" do |_r, _w, pid|
+    with_test_process(bin/"nip4") do
       sleep 5
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end
