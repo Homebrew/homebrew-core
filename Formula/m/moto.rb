@@ -287,15 +287,14 @@ class Moto < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"moto_server", "--port=#{port}"
 
     expected_output = <<~XML
       <?xml version="1.0" encoding="utf-8"?>
       <ListAllMyBucketsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Buckets/><Owner><DisplayName>webfile</DisplayName><ID>bcaf1ffd86f41161ca5fb16fd081034f</ID></Owner></ListAllMyBucketsResult>
     XML
-    assert_equal expected_output.strip, shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}/")
-  ensure
-    Process.kill "TERM", pid
-    Process.wait pid
+    with_test_process(bin/"moto_server", "--port=#{port}") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}/")
+      assert_equal expected_output.strip, output
+    end
   end
 end
