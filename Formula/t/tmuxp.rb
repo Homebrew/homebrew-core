@@ -8,12 +8,12 @@ class Tmuxp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "33fc2c56d9b116d52b701a03fb893a4d36f99b7532322ee989593523efa1f7ba"
-    sha256 cellar: :any, arm64_golden_gate: "d19a0bf0a1856cf4d37b707271b8f552c79861af3b673f64be2a9d9117bf8e14"
-    sha256 cellar: :any, arm64_tahoe:       "3b7f71752f7c62de2e2385da6bcdd06bfa9a616f6333166dd069d8660787dd56"
-    sha256 cellar: :any, arm64_sequoia:     "415ab3c6dcb04082a3d81e4b130ad52e8c57b976542c9de66601aa9d3fa2527a"
-    sha256 cellar: :any, arm64_linux:       "d60004970b63f2956ab6dfea0e27f66bfbbd60613002e6f4242cf155a735999b"
-    sha256 cellar: :any, x86_64_linux:      "1ff70f4bbc15dff66895b88dff3563735f94a6ba4206b452e9758434e19bfbf2"
+    manifest_sha256 "85ebcc08b89be301ecee66b0d413f93d66a96333e615b23a97c56165ddabf66e"
+    sha256 cellar: :any, arm64_golden_gate: "88c8ed4b68d0f4b32403baaf1dff8f24f13fcac77b8728f6f9303e579a1acb6e"
+    sha256 cellar: :any, arm64_tahoe:       "5fd37b9a7f232ee18951ed2d9cb5fac66c1bcdc3a841294ed9ab637adf690383"
+    sha256 cellar: :any, arm64_sequoia:     "20bd2618f174f417902fe1a1b86491aa2f0edb6c6db27d79b6b211aa3c11647c"
+    sha256 cellar: :any, arm64_linux:       "1b017821977620e1e083f2826469416776d48d66a3674547ab33519f22fa9f7b"
+    sha256 cellar: :any, x86_64_linux:      "ce48ef8347b3df22aba0d10a0f6759ff98fe3cba5b2d2cc796bfd7137379a901"
   end
 
   depends_on "libyaml"
