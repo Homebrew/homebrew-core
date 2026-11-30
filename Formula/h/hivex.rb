@@ -1,8 +1,8 @@
 class Hivex < Formula
   desc "Library and tools for extracting the contents of Windows Registry hive files"
   homepage "https://libguestfs.org"
-  url "https://download.libguestfs.org/hivex/hivex-1.3.25.tar.gz"
-  sha256 "10fe3b31c0c6ee8bd82749d3161321bfc2e2f3b986a77cdce1ef8987d1296605"
+  url "https://download.libguestfs.org/hivex/hivex-1.3.26.tar.gz"
+  sha256 "e9ddc6dac63146b8ad9aa19ad80bd5a2f72b2a3f1f95abcafffe6d97c620915f"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-only"]
 
   livecheck do
