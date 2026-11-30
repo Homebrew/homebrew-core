@@ -11,12 +11,12 @@ class QtMariadb < Formula
   end
 
   bottle do
-    manifest_sha256 "2381597c93210adab60bb25e7146235eeb2f8d341ef8879795f4085762911450"
-    sha256 cellar: :any, arm64_golden_gate: "4e1b0a436464732e79bce1b44cbb7bb31161094afcf326e2837c2522c49c2e24"
-    sha256 cellar: :any, arm64_tahoe:       "b021b88523275419d29d9cf7a301f651d786ea725d7a66c765269d1d2be17521"
-    sha256 cellar: :any, arm64_sequoia:     "a3f8f9c86584f28e0b9b2e534998388a5513cbe1dc09a908055235406ac671ff"
-    sha256 cellar: :any, arm64_linux:       "7a8d51be576c803fa69e1be8f47ed14f4053aa30ca28212016941de80ee4f9b2"
-    sha256 cellar: :any, x86_64_linux:      "1cbafbee15abcc351746d0e16cb433e78e8eef721dcbe40b4f2858b411c3d59e"
+    manifest_sha256 "0b3e080e10d55558ae84fc086438a4f68cefd8a8fef242d199e5d8345dd674cc"
+    sha256 cellar: :any, arm64_golden_gate: "071bc10d8ad1b3d4a26c163d3f1cf8c91cc7b9d32d70b42826938f73567cc1ea"
+    sha256 cellar: :any, arm64_tahoe:       "65c40ba73004e67f3db5c2af78559379aca39402c67d6414de7429f94ca9b6aa"
+    sha256 cellar: :any, arm64_sequoia:     "5c53afd34b36360f729929cbbe274fec1c859391a93878d894c384ea9f7c7b6e"
+    sha256 cellar: :any, arm64_linux:       "94b86be0d8fe286c97b74b61169a12b8750871ad67bbea78db9fda40ee3e5310"
+    sha256 cellar: :any, x86_64_linux:      "ac618a0a0bde488f607f1c6dc8b76bab73faea9319fd1bc4e9df707339a690e3"
   end
 
   depends_on "cmake" => [:build, :test]
