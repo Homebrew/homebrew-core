@@ -10,12 +10,9 @@ class Fades < Formula
   head "https://github.com/PyAr/fades.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e0846894f3713086d7da741c33a9f1721eff5df3245071c81f098cfd1b9f9749"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c0a1d259e0f9e789706a9da7efd2f16d56d66d615d88b3230ea182bbfb3cb73c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0a1d259e0f9e789706a9da7efd2f16d56d66d615d88b3230ea182bbfb3cb73c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0a1d259e0f9e789706a9da7efd2f16d56d66d615d88b3230ea182bbfb3cb73c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "be85b7547e05eba3b20431a0785804e633611d26a7c035f05b69124c54b44f3e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "be85b7547e05eba3b20431a0785804e633611d26a7c035f05b69124c54b44f3e"
+    rebuild 1
+    manifest_sha256 "3b09b5adc34b43cb0652f6839dc780df7adaf28a17733f58056ccd75d023e2c3"
+    sha256 cellar: :any_skip_relocation, all: "5683daad9bc9c4e4dd0765e514e6f4a3d7f644e6e99c7bd440eb7f1218a60685"
   end
 
   depends_on "python@3.15"
@@ -40,6 +37,10 @@ class Fades < Formula
   end
 
   def install
+    # Avoid CustomInstall installing a duplicate manpage under site-packages/<python prefix>,
+    # which embeds OS-specific paths and prevents building an `:all` bottle.
+    inreplace "setup.py", "'install': CustomInstall,", ""
+
     ENV.append_path "PYTHONPATH", libexec/Language::Python.site_packages(python3)
 
     resources.each do |r|
