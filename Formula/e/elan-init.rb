@@ -12,12 +12,12 @@ class ElanInit < Formula
   end
 
   bottle do
-    manifest_sha256 "f7ea437a39ec5eede12d0977de718d723a05aa77962b4e86139c7e9ee688b209"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56825e5f546d2aba77cf47b6fbb8fe59b2458abc42de950981c7d3d18002a6b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "124a5c156152816c3e3b4bb7b5215f1d9aa492d073124bba2ab5eb9da224de12"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4efdf0261a3ff73655fc5f63698638bce746403b67022293b0dd471c5576879e"
-    sha256 cellar: :any,                 arm64_linux:       "468d9e2fd3c72c64e664d282c78709a9e4829be1201db5d64ed8ec62b49be837"
-    sha256 cellar: :any,                 x86_64_linux:      "34356a635d412718a7f016f53dc4026c2a81078bfa7678bcafa51aa9e5341537"
+    manifest_sha256 "1d4ea8f66a8f535cf054a74afa43a9e13ef421e60344999c8881fbfecc6248fe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c81c23fd9cac77851d6db37e069ffa7da63a47f8e18daa0be8aeabd3f349f8d4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0bd450db0c092787371c229dc6169d58a2c04a34aefdde0f3ab4b7fefe7adcbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d548af7121d8cb94100440443987189f5fef4f766f3ec30611b2f7ecdfb9eae"
+    sha256 cellar: :any,                 arm64_linux:       "e2c51a17a100a53116b4b53326248e19accf08e0756c777edbe1bd5f2e7e8f94"
+    sha256 cellar: :any,                 x86_64_linux:      "f5a4aaadd7188aaed6511512c7e65ac15034009b726e6ac0479d905c73b5ebcf"
   end
 
   depends_on "pkgconf" => :build
