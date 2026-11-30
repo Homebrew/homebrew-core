@@ -1,10 +1,10 @@
 class Sbcl < Formula
   desc "Steel Bank Common Lisp system"
   homepage "https://www.sbcl.org/"
-  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.10/sbcl-2.6.10-source.tar.bz2"
-  sha256 "c23eac1d0aa9ae0add7eb741f3c91b816f5ce216147f37b99da1578e5261b17c"
+  url "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.11/sbcl-2.6.11-source.tar.bz2"
+  sha256 "198009fd584aa45e4a580d3f73957d50f549c4e9d98f51b08709d407ebbe634f"
   license all_of: [:public_domain, "MIT", "Xerox", "BSD-3-Clause"]
-  compatibility_version 9
+  compatibility_version 10
   head "https://git.code.sf.net/p/sbcl/sbcl.git", branch: "master"
 
   livecheck do
@@ -12,12 +12,12 @@ class Sbcl < Formula
   end
 
   bottle do
-    manifest_sha256 "9a6838371ca2f7c84e56de08b49cd440dd9e5370e06436fff199f94940f15cb4"
-    sha256 cellar: :any, arm64_golden_gate: "51472a993f01f7657ea20d0b73c86f333a544e77a7d905855f50035a3a27fcf3"
-    sha256 cellar: :any, arm64_tahoe:       "76b49e3ec6f6513ac15e4f94686d00bfa3e79d17ee437e8bdd0682071083a974"
-    sha256 cellar: :any, arm64_sequoia:     "ba4949e62ab71def6ef27f843cddcb376172a1bf012f646d3ab3e50f8deec57a"
-    sha256 cellar: :any, arm64_linux:       "9316d0beb7e1e0e05804d8ed5b26c490f8263adc2b94e928eba30498622f521a"
-    sha256 cellar: :any, x86_64_linux:      "29c906b341d4175c011ead65372c26dfb82d056dbcd61a7a849617c049297870"
+    manifest_sha256 "0c1ab5dab5795fc345d55109987eb62346ae4fdfe63f37232c6a7bfb1d12ae17"
+    sha256 cellar: :any, arm64_golden_gate: "13af7a02f322968c178fe0f7121c4e55464f5f68d0c9173cf4a9ce1c2565b14e"
+    sha256 cellar: :any, arm64_tahoe:       "6c30caa5845495ff504772c986a0b5181e3523cd7c0e2c3c6557501bd5d5fa3d"
+    sha256 cellar: :any, arm64_sequoia:     "5042c055b7aeac27ff16432482e703bb2851694fa388b2cbb413ed5ba0321e52"
+    sha256 cellar: :any, arm64_linux:       "439bbf8a65a5130f8f481da8d939652f362fda15e5d889329bc33a1f6e2d5edf"
+    sha256 cellar: :any, x86_64_linux:      "a8e53abc4328dbab833a05391453d7a5345c1d94d0f28c13dadbc9da493243b9"
   end
 
   depends_on "ecl" => :build
@@ -29,6 +29,8 @@ class Sbcl < Formula
     file "Patches/sbcl/revert-utf8-c-string-simd-regression.patch"
     type :unofficial
   end
+
+  deny_network_access!
 
   def install
     # Remove non-ASCII values from environment as they cause build failures

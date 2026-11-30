@@ -4,14 +4,15 @@ class Ocicl < Formula
   url "https://github.com/ocicl/ocicl/archive/refs/tags/v2.21.0.tar.gz"
   sha256 "4ed3f547768d412f7910e3ce2d1067f8fb426a4de65094ed748078b7e59375a5"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "60d58ea055ae1e0049a8f1e4caafafc62375ac47ed08f81ac35dfd1420502454"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6c29b386792da25e79ce166c8c78cc3c48919c6a19250927de7cb9615d61eab"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5468e8075a3fc51713d1a79187e5cb68f58b335ff5f981fe99092291b27240dd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "228cc5f62eb4a9dc8986224472cd56050b76f7e6f9805ba79ed19b50cdda569c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "08df89e228e752fea2e06056877249e9e53038990b350d6938b4851b38b65ee7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "30a1e510f8cf8b64b19f6fbddd0cec6ffc8d3f07c833ffe055fdd032d23b0ce5"
+    manifest_sha256 "ab3773ac019b5f390545fde92d453b0c18bbdb6ead55a7afbf2b7e6a815f172d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40e67e08ef7d3850cdc275bacdccb09cb0e8812ebe2f94cfc31febbe29a300d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77510cdcc3359ac86e423ac25953f4b21fc6742c9bfb9c3ada9c5da79c1956b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd97b03ec419ec603c59c9dd65a81e4ed92cacac4402b4582962f42b8e8ad133"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee795ab25a059a02893563bebd908239dccf02e4a68dd0f13b61162f1b163c83"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f904f3666873885a02b51df241325fd41da1f59631df5aba15fb14e362cea062"
   end
 
   depends_on "sbcl"

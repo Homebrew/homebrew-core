@@ -4,7 +4,7 @@ class Acl2 < Formula
   url "https://github.com/acl2/acl2/archive/refs/tags/8.7.tar.gz"
   sha256 "d6013c22e190cbd702870d296b5370a068c14625bf7f9d305d2d87292b594d52"
   license "BSD-3-Clause"
-  revision 8
+  revision 9
 
   livecheck do
     url :stable
@@ -12,11 +12,11 @@ class Acl2 < Formula
   end
 
   bottle do
-    manifest_sha256 "b09da2050e91e9b9afd62bf1c5c798834e4ebfa47bc73500fa9ccb2b61a0cca1"
-    sha256 arm64_golden_gate: "41c1ef280ad4c96320556635f25469d2dcffb8f82829a1e2755c8a7a0996d3cb"
-    sha256 arm64_tahoe:       "b6d1d6340a2f29b640ec1a882190d663c91edb4111502d84ffacdec485519a82"
-    sha256 arm64_sequoia:     "5cb97fed334c062ca4b2e837b09c70daf0979d167c394738ae14f6f6fe6f9d1c"
-    sha256 x86_64_linux:      "83e6c02eb5c741e28a8020e9a029704980b2056977d512f1c3559eb03f63c455"
+    manifest_sha256 "58379879cb0651ee1b6087bb8d5cddfaa28a7fc1b35b8a0c3e1cc7c6ca4d494d"
+    sha256 arm64_golden_gate: "38180a53ffe7e4be712db068f4a9461c3cc4a4b16edccafbbe589d55e624143e"
+    sha256 arm64_tahoe:       "81327a6bac010d64159b357a7607b30d045457c7322f8658dd9c8212beaf0d1c"
+    sha256 arm64_sequoia:     "fd403d0ee6ee908710e1d5f559ae6adae53124e30a16e58d554fb13cf9dedc4c"
+    sha256 x86_64_linux:      "c29286af59fd02784fdc8acf6ab28e618de3b712567fe7e8d8b827b66bb37841"
   end
 
   depends_on "sbcl"
