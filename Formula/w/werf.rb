@@ -15,12 +15,12 @@ class Werf < Formula
   end
 
   bottle do
-    manifest_sha256 "0a5c63053d985686d2ae5c94862f99f2ed0d930316f500b1c71b80e9c03b8eaa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db70cbb9d4294723869a7e86e5bbd1dd3194daea8ed7c2c574025f78305adc19"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "567a9846a0a2c331ad878bd6960bc4ba76b95f8e39c8b6751b918ba9efd950e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f11271284e628275117c9479cf7daa8423a2f9284323e2161ab083b7f30cfba"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4fea48d046819c5966e1bd8243bdfe26f0fcaee95f3670810a77438bf47648f9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e85edd48dd42d1a3c864bb4f4305bc721eaa02974b880b1ff47fd6d2b06bb779"
+    manifest_sha256 "84193d610b2a992c58ea8c85851355335136e6b2ced0a7768073ac17c9709ddb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c333cbe678f9ad42d35500c09c577ec2f33c7d3ac737813bd0014f1f357a75"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b45fbcb41bc1f757d75f1e603ba09a72d2800cd6c68cbf912e0c86afe6de65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69e6b3aab49810460446d23171a44f71c3a5a5772ed0f43787715981bd405a16"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2ff0bc1ceead94dae7207e370ce291b27345502b434b865524e9f13ec81e6ae8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a3286d3c3fd6e9edcbce568fd74822170b520fbd46a191d27cd497582bf8163f"
   end
 
   depends_on "go" => :build
