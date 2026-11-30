@@ -7,12 +7,12 @@ class Ty < Formula
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
   bottle do
-    manifest_sha256 "657ec31866c0a45d7c5c1a0afe665f04bd0b1c3ae1f0cb0f161f041110edabed"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e7a1e5a2cde7f00c8bf2067e780d34e3a68e06998adba19eb743dcd4dfd03801"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7945cb24059b405570a7db654f29f138e1e89f1e2330f460b173cae7d93a4328"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1952d6e67202673f5078537fd85497ba2514de74838f7e9c0e40ef542ab8bb6"
-    sha256 cellar: :any,                 arm64_linux:       "9874a7ce143de5b658778b182edaa95ea346c1d17799a856b20a33ed05f54441"
-    sha256 cellar: :any,                 x86_64_linux:      "03e7d89125bece446f727df20761d93081ee1100cf3a180634a933268b105539"
+    manifest_sha256 "46dcc093edd0d76a7ac876123f07e7f0f6210439dd396ef9b327472a8aab6ebb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45014043beca28400e78e55e14524051b57a64ca253b7661bfa01774a66f3bab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ccd8e7bdaa180cd1009aefa4818de8adb3bd83eb87843931b4a00cab4fd841cd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea15b92767e6f60256bac65ff8ea0222920622ef5d40ce25b7210e2d89229d65"
+    sha256 cellar: :any,                 arm64_linux:       "88ee0ed8e19b5053254b62d33176a408a4c33992591ad05927b4c70ad4a5362f"
+    sha256 cellar: :any,                 x86_64_linux:      "5fd56965479ba10c206be63ba8847b2d8f26efd0c5e17f6851ff6d1037768a59"
   end
 
   depends_on "rust" => :build
