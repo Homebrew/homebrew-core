@@ -1,8 +1,8 @@
 class RustfsCli < Formula
   desc "S3-compatible command-line client written in Rust"
   homepage "https://github.com/rustfs/cli"
-  url "https://github.com/rustfs/cli/archive/refs/tags/v0.1.38.tar.gz"
-  sha256 "4ea2da587f809e9ba5076c0a3c3683306dd4d4799072a4d693a184bfa29d3916"
+  url "https://github.com/rustfs/cli/archive/refs/tags/v0.1.39.tar.gz"
+  sha256 "668406d6bd7fd80e005e4cd09fca907ff1fb667ee74c209bd967a66080b97252"
   license "Apache-2.0"
   head "https://github.com/rustfs/cli.git", branch: "main"
 
