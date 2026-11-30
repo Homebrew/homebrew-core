@@ -1,18 +1,18 @@
 class Selene < Formula
   desc "Blazing-fast modern Lua linter"
   homepage "https://kampfkarren.github.io/selene"
-  url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.32.0.tar.gz"
-  sha256 "cd208a4b3bae38decc9c7bb797c19615caaecf67606b3e593ca60b64d3416cd5"
+  url "https://github.com/Kampfkarren/selene/archive/refs/tags/0.33.0.tar.gz"
+  sha256 "918ec607f0c11023139f67b4d96185233cfc23430841697db9f54c76ad8c9355"
   license "MPL-2.0"
   head "https://github.com/Kampfkarren/selene.git", branch: "main"
 
   bottle do
-    manifest_sha256 "16a15f64ce18dd7f9899ed41900e5f36b9a245b6d339aafebbd20384da03242a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92ba4aa49b97955e87d0b1da3e2c344bfbf25212e33154c5e1b95977cda4f56b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4422e5f144497e79230ad7eb438278caf9b34851c44dbdca7ad601f0b4e5e226"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "658ee21747f33a782fe47d6be6a00d8858ce1481fea0074e3249a33732d16191"
-    sha256 cellar: :any,                 arm64_linux:       "bdc685472eb4f1a4f16a5d77ec3879de4fb371f0ecfdda6a98c33788e9f2c82b"
-    sha256 cellar: :any,                 x86_64_linux:      "38cd2f9fa32f638319d37b742d441666996d3b3579920221f522115b2ead658e"
+    manifest_sha256 "f617154bc2fa609351347f596819d270ffe892a78e1a6e5ebdfd9dd2d138069b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69b3dd13650ec07466387370616409240df847f673545b5abf5754dbc3e05a84"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "860e5759a047458ff9c855be9a843531969f7724c5a5864994777d99e2a0391c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2d9d356e96d61444c6356bbdb1dc29b4bfbb41fedcf3243ccbaa7c2ce2b1f71"
+    sha256 cellar: :any,                 arm64_linux:       "c1460c7a7db61352d1ca1bc21e5538361d46c0ca7d861b8f3180ca46ecd230c3"
+    sha256 cellar: :any,                 x86_64_linux:      "73ec4e5726a798556d03b42d7f9b72a3858887ca56cfbfbe17f822e151b4048f"
   end
 
   depends_on "rust" => :build
