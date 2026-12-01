@@ -1,8 +1,8 @@
 class Dhcpdump < Formula
   desc "Monitor DHCP traffic for debugging purposes"
   homepage "https://github.com/dhcpdump-org/dhcpdump"
-  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.01/dhcpdump-2.01.tar.xz"
-  sha256 "57db400d0d691e24b880692570e908dee0deb60a10f7559b5c41088380c51f1e"
+  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.02/dhcpdump-2.02.tar.xz"
+  sha256 "1ebf9e83258a3d4b2d32f6a58957efd2c1044a8bde90baed88eb7d65975aa6d7"
   license "BSD-2-Clause"
 
   livecheck do
@@ -12,12 +12,12 @@ class Dhcpdump < Formula
   end
 
   bottle do
-    manifest_sha256 "85a7c01cb4989bb3315bee566f240c706215299b865ef43901afc21666e6ce17"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7d69a89c8a29c92997a089ad18aee50596e1745c7da3163bf3c8fa709e4f252"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc46556aa4779777ac76a7923ba5a6a968ea7be1d4080b97dbde0d43c48c9fe0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f483c6619af4d3c6a1ed701ecf07f814f0fc858057af17c6ccc3d513a78b210"
-    sha256 cellar: :any,                 arm64_linux:       "43158fa5aff516742336cf37b5a5516fabfc9dace79804a32bab06c46a9d5457"
-    sha256 cellar: :any,                 x86_64_linux:      "0f97376c1dc29de664ed427907371c7f17a0ee476fad0d86a4815294fe84d9f3"
+    manifest_sha256 "b76665fcbd1b30aec521aa03dd2f4c5f137d8ecb15cf38a5776b1800952de482"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eab688432be1d7d822edae74a607cbea3f9e62267bb8f1d1c08a94687d9effc5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9373de2ece1b517793e5069d3b1e2f0f806da67e8482c1456e9164686f078d4b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04ae7c8c07db75673776f0721b14472a1bf47204351f079b336aad5709889dd7"
+    sha256 cellar: :any,                 arm64_linux:       "35ad2c32c2979383bb676407ec85e0a6894ca5601489b9f2753a9644307553e0"
+    sha256 cellar: :any,                 x86_64_linux:      "251d0aa9c751182b50387dc07b1d8def16153885d730546326edd3130a4a6d8d"
   end
 
   uses_from_macos "libpcap"
