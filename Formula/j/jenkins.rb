@@ -1,8 +1,8 @@
 class Jenkins < Formula
   desc "Extendable open source continuous integration server"
   homepage "https://www.jenkins.io/"
-  url "https://get.jenkins.io/war/2.592/jenkins.war"
-  sha256 "26315aa6c9aee57eaa4bce6347bcbcf32b06ef2e53871ed21ff2a23eea524d11"
+  url "https://get.jenkins.io/war/2.593/jenkins.war"
+  sha256 "84bc7c1fd61345941065e0875493e5d6d05cabbe294220feeba153742946798a"
   license "MIT"
 
   livecheck do
