@@ -1,8 +1,8 @@
 class LibvirtPython < Formula
   desc "Libvirt virtualization API python binding"
   homepage "https://www.libvirt.org/"
-  url "https://download.libvirt.org/python/libvirt_python-12.9.0.tar.gz"
-  sha256 "598b85cd1f5e94b97684b725cd45a65f6ab734c6edaa61d4aec98721f30e9401"
+  url "https://download.libvirt.org/python/libvirt_python-12.10.0.tar.gz"
+  sha256 "a9ba640a820cc13ec76c6136375e15db624dbf9980acb45a823f05a7a9fb15f3"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
