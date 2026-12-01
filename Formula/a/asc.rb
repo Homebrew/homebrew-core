@@ -7,12 +7,12 @@ class Asc < Formula
   head "https://github.com/rorkai/App-Store-Connect-CLI.git", branch: "main"
 
   bottle do
-    manifest_sha256 "36ecb75c8a12e185a7e8c4aa1b7bb2734bac5b8c6884639d7d5c0ebceba2db13"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ecc3fefe5a777f430ca48a0d9e40e4d37e1a483fc159558968a50c362262f31f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "981aeaf322bfe084ac2edc9b5f27e60cd98677f6776bc377a890d03e5c26c5b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e12acd9a4f5f0bc21cc54df95b7e82f38b5a4eb5c5f67195e599431c1ec48bd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "99ee3b28008d1d659c0393a3c8b88c05046e218228922615db3d0e53d6aa6e79"
-    sha256 cellar: :any,                 x86_64_linux:      "01f0bd504dbe4a844432d1299ac65025d5d3c44a7dfb040307e239e6cc640dc5"
+    manifest_sha256 "04a721ca6592eab338cf3d08cc5aa4e2811e2a01e6a80c1d04f2756071bd5892"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab49f27ba6e39cc5cf7fb54b0d481935d85c9225e14b830a44556dedef49251f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2932686d604fcf4dd84b8552f6bc97b3496d947531014899d671089ad53feeae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "410a8f34e89c9572e525b643e9d3be2c1fc62ea9c3de240a5e3725a9de1490a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ad30c86fcd3b19ced946130260cafa09b902b3ed127cf26d0684bf0a44572e2"
+    sha256 cellar: :any,                 x86_64_linux:      "75fde06ace1218fb2eaa4efac767a6a1626dd7c0e4284c0a71a9b6a0760e57e7"
   end
 
   depends_on "go" => :build
