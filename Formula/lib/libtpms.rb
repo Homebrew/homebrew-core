@@ -1,10 +1,9 @@
 class Libtpms < Formula
   desc "Library for software emulation of a Trusted Platform Module"
   homepage "https://github.com/stefanberger/libtpms"
-  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127"
+  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "624b1bb12f0c491c1bcad7ea5255997a3b2620a05daae3d6ad0f803891cb4723"
   license "BSD-2-Clause"
-  revision 1
   compatibility_version 1
 
   bottle do
