@@ -1,18 +1,18 @@
 class FabricAi < Formula
   desc "Open-source framework for augmenting humans using AI"
   homepage "https://github.com/danielmiessler/fabric"
-  url "https://github.com/danielmiessler/fabric/archive/refs/tags/v1.4.585.tar.gz"
-  sha256 "98150cfe32679f2c9b09f4ac17de71e1e7bfa764a5c4647f36ed58edc1a8a05c"
+  url "https://github.com/danielmiessler/fabric/archive/refs/tags/v1.4.586.tar.gz"
+  sha256 "2cc406609acf6e789e29f4dfe0bd898b1785767b5a644fa90d784930f5ffaca8"
   license "MIT"
   head "https://github.com/danielmiessler/fabric.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f62cee4087f0042ac41412e23f2f474d04d81dd2845bf32cec628b780bb61fc0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "803e4558845d359ea0cacbd68667df5a797450a5a803fc5426bae4ecd6756681"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "803e4558845d359ea0cacbd68667df5a797450a5a803fc5426bae4ecd6756681"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "803e4558845d359ea0cacbd68667df5a797450a5a803fc5426bae4ecd6756681"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb813eedf8f71c68eec922bfbb530cf876a5d6f8a998e57ba13a030127496236"
-    sha256 cellar: :any,                 x86_64_linux:      "41e92696b73e68c4c28c418e8f2d40f96db01adb0cd0e5f422657583cce29bc7"
+    manifest_sha256 "98338bfc375519da5e2d03c5d4570dd4423de7034c49700058a68e9da17e376b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "925cd80463330f5fb5b1bb749bae29dc2b7767906ff3dd592c413ee61d8e1dd1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "925cd80463330f5fb5b1bb749bae29dc2b7767906ff3dd592c413ee61d8e1dd1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "925cd80463330f5fb5b1bb749bae29dc2b7767906ff3dd592c413ee61d8e1dd1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b7b89b96af406f982fa7d4d118a1f6b45e5511c48c32df30e685e279fc0fc32"
+    sha256 cellar: :any,                 x86_64_linux:      "a704258d7e0dae4d2bd3ba2b1cd8aa6735b0f4b099f82ade69c873ee4cb07a90"
   end
 
   depends_on "go" => :build
