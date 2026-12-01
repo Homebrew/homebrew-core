@@ -6,12 +6,12 @@ class Libtensorflow < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6e3d5c677d76d0bea4fbc2e669440eefd3f1e569cabff182c5baa68494bcb109"
-    sha256 cellar: :any, arm64_golden_gate: "120736ceb03358fc1f6ca553a337b83588172627bf649504832806e1d3f9ac2f"
-    sha256 cellar: :any, arm64_tahoe:       "34100fc36d361127dea8feffca407159ef40669d5b21f8e19825c505cdfafc0c"
-    sha256 cellar: :any, arm64_sequoia:     "4f66d7fb898069c20d778c24ab6d107bf4ad922374a6af7d92b5a9c8c5a36bc2"
-    sha256 cellar: :any, arm64_linux:       "5caaa8079fc81c3f06cfbf452fa33e01da15dac5eb3016b59b3ee7c5c9982cfa"
-    sha256 cellar: :any, x86_64_linux:      "fb113a6e5290eab1c62fe1b10fefb26608d42e1a0dcb388eba9d6ae75a6aa0cd"
+    manifest_sha256 "f14127bb9663e547dfdd0a63c7fa1668eee87ad3db6e5d9de5aa12a81a773196"
+    sha256 cellar: :any,                 arm64_golden_gate: "f20a55d9ad5fbb34e518a0bd0b55c91d54ca3a83a9313594374a4f81a4ba815a"
+    sha256 cellar: :any,                 arm64_tahoe:       "1b432633397faa24461ff841a3266383d41386cbd68f8ddb0e348ae62722cdff"
+    sha256 cellar: :any,                 arm64_sequoia:     "f158637cda7f3ecafe705cbf0e24c10678b2500c0ff7d0c6d14fc9c7d669f24e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "adb572d3795e1564e364585d49ff3ad91a5272d8e13e6fce625f5f11fd7d2717"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6b522d5763cd1f47cfb05ac0d498cc6b4fce1e88ed10d8fd5d91fa93353ae733"
   end
 
   depends_on "bazel@7" => :build # TODO: `bazel@8` in 2.23 - https://github.com/tensorflow/tensorflow/pull/129584
