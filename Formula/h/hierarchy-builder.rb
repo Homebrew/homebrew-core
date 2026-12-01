@@ -1,11 +1,10 @@
 class HierarchyBuilder < Formula
   desc "High level commands to declare a hierarchy based on packed classes"
   homepage "https://github.com/math-comp/hierarchy-builder"
-  url "https://github.com/math-comp/hierarchy-builder/releases/download/v1.10.3/hierarchy-builder-1.10.3.tar.gz"
-  sha256 "577597528f25d217baee91040cc5d7e5f621be7e7a629cccf295e337f73a6d45"
+  url "https://github.com/math-comp/hierarchy-builder/releases/download/v1.10.4/hierarchy-builder-1.10.4.tar.gz"
+  sha256 "3c2aef7e13c548190c4a36d2e155dcaa3bd82acb9fe8c99ca98210d76484bc3d"
   license "MIT"
-  revision 7
-  compatibility_version 2
+  compatibility_version 3
 
   livecheck do
     url :stable
@@ -13,12 +12,12 @@ class HierarchyBuilder < Formula
   end
 
   bottle do
-    manifest_sha256 "a4d16ebfd4c67f11ae4fcdb4266e6608a366ba90fb5a4d47dd1e3d2053c62489"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9e7dec7c7fe8aee017610f3d7b0f1b0450b57b8fa1324212f7d88d4f8cb58fe6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa07ca332fff4891992c040a962dc1c7b04718fe50bca0b041800b9a2b6bd589"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7b36f01e936928add68b8c217ca2680883827fd6f8b275aec6990730aae04fd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "244f078de9f5566fb1097f195cc71e3fbe63a9bb2f8f55dc669da982798dd6c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "088c56937f67fed88ad2fe71a986c637c43d0fffac6151252ebaacafd145a607"
+    manifest_sha256 "8257c5d5d63f06ac6cebbdb9cb2080d2f6827684566f9733ef89d84ecd028457"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69efdcc22c875f7f9234c7a79491c705018e83b6f3cf28e79af93ca119a768a3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4464bba3c6020b06f2eb340a2fa7cfc73c019f253dd5a1ecd1dbdf7e0502050c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "801af809d37c3ea190060f2375e07353808ba0beb14a73bd0c3bd40ada48bee4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f03497050d7aa6a2ca009c3605db5d5b7b369415a71acac44dc795f63e1f8790"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2111086f60aafe5a6cd6ed648f25874c3d9b51f69f603f1290eabf98bc78c3ff"
   end
 
   depends_on "rocq"
