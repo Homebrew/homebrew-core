@@ -1,10 +1,10 @@
 class Woff2 < Formula
   desc "Utilities to create and convert Web Open Font File (WOFF) files"
   homepage "https://github.com/google/woff2"
-  url "https://github.com/google/woff2/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "add272bb09e6384a4833ffca4896350fdb16e0ca22df68c0384773c67a175594"
+  url "https://github.com/google/woff2/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "d57762026a77a83f85f6fac7b73fbf431e3258305cdfd8497447bad5b36f36c3"
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     rebuild 1
