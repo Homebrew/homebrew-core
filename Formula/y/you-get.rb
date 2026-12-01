@@ -40,7 +40,7 @@ class YouGet < Formula
   end
 
   def caveats
-    "To use post-processing options, run `brew install ffmpeg` or `brew install libav`."
+    "To use post-processing options, run `brew install ffmpeg`."
   end
 
   test do
