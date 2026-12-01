@@ -1,8 +1,8 @@
 class QobineTui < Formula
   desc "Tui player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-11-19.tar.gz"
-  sha256 "27fb0556be885bc64f6384eca08ccb30b6b475116d45a54dffc570b83a8a20e0"
+  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-01.tar.gz"
+  sha256 "88d5dccef9d38b4b465a0bf0a9090a493834a73fc3ca77f4cca6fd8128366d17"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
 
@@ -13,12 +13,12 @@ class QobineTui < Formula
   end
 
   bottle do
-    manifest_sha256 "53845263ef250b95e5b1cdd59512cbc405d69d5131a877b580e1c1a929c42d2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc4087d728bc4d689b1ddd34e36e16297d1013705f1c20b56c44a3b903a178fd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8b1bef123fe6dd05f0431087e5de825b5ce3703546cf0f2b5727deb766d2723"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0dbe8a7ea36db802c255bdd03734e4806b404b773e4ff20ebdf6b7337426a836"
-    sha256 cellar: :any,                 arm64_linux:       "e332f383d0340a412bd4977253bbd821ec50824f52287b4f350a31c92f8243bd"
-    sha256 cellar: :any,                 x86_64_linux:      "bcb86709e77e36cd3a43b49bd8a0fa3242eb1e43f61b2c760fe8d328eec5bc7d"
+    manifest_sha256 "df983ec820ce7fa1a1b4d39398646660076f8ccd651037a5743a388c67e45956"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "237a5bb90c234cfac694e28668b19e4f775a186758665bb6640b28703c1f34da"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67bd8e656298d61eb3a86b6b35e4aa235de699f9b6c8167dd69001632c3fed61"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15ab176664b0367c98f311a3f2db09882a181d65878aa0e19deb0e721bed573d"
+    sha256 cellar: :any,                 arm64_linux:       "2f9fb0cc5646949fe46108b715efca1fc1fa54e6de8936a315cf260ce627fe1d"
+    sha256 cellar: :any,                 x86_64_linux:      "1c31a78308f26606bcee3633cbb1798242103f213b7d7641e9a12fe623449e58"
   end
 
   depends_on "pkgconf" => :build
