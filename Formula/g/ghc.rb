@@ -1,10 +1,10 @@
 class Ghc < Formula
   desc "Glorious Glasgow Haskell Compilation System"
   homepage "https://haskell.org/ghc/"
-  url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
-  sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
+  url "https://downloads.haskell.org/~ghc/9.14.2/ghc-9.14.2-src.tar.xz"
+  sha256 "1cefc8d44479043590e2a1d6d7693f71ba6a77fa99df0e0530717a0fe370c7b4"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
   head "https://gitlab.haskell.org/ghc/ghc.git", branch: "master"
 
   livecheck do
