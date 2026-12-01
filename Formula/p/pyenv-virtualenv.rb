@@ -13,12 +13,9 @@ class PyenvVirtualenv < Formula
   end
 
   bottle do
-    manifest_sha256 "a58f0e1566c129ee424e60af11ad6fda11c646bc09e3df624be55bddbfdede91"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f96328782e3a77ab7793580d119644e11c329106620d4c14a6ed81cba589285"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f96328782e3a77ab7793580d119644e11c329106620d4c14a6ed81cba589285"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f96328782e3a77ab7793580d119644e11c329106620d4c14a6ed81cba589285"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6976be94e436a8922a51e4816a003f38bf40b230164c90b8ed2fac0d9e7ac764"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6976be94e436a8922a51e4816a003f38bf40b230164c90b8ed2fac0d9e7ac764"
+    rebuild 1
+    manifest_sha256 "6caa7748fdfaafb8cbf509d5fcc530779163241f5e58ca288d1fe2a38d3bbb89"
+    sha256 cellar: :any_skip_relocation, all: "ee63ed267269fbf5d37a77a7823ec5c301d13f799907ec4d13ceaa1bdb74b6b9"
   end
 
   depends_on "pyenv"
