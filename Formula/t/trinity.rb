@@ -13,6 +13,15 @@ class Trinity < Formula
     strategy :github_latest
   end
 
+  bottle do
+    manifest_sha256 "f12e29af77870d5fef652d4a5ee6be110b411ec001f27725aedfef6c9731779e"
+    sha256 cellar: :any, arm64_golden_gate: "eac4fe3f132a5e975a38d3fc278c219b483215710d391e3474b43fe5e4780f6b"
+    sha256 cellar: :any, arm64_tahoe:       "1323f89aec5fe444cd9441066e40b3dd434353328a0deec072f2297d5f5eb72a"
+    sha256 cellar: :any, arm64_sequoia:     "57f69593c5b15147f7f149d1bb223c6a05c2c11fe3682726f46b356ead62c40c"
+    sha256 cellar: :any, arm64_linux:       "8c6fdc7b15389cc4f6857d34f5109e03404b1e64ebbc3daf86989a427334cd31"
+    sha256 cellar: :any, x86_64_linux:      "7e595df751588e46714ffed07b5cdd8fdf9546589fb5cf03d49c8a4e61cf5c9a"
+  end
+
   depends_on "cmake" => :build
   depends_on "bowtie2"
   depends_on "htslib"
