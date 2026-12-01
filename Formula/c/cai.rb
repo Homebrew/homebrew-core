@@ -1,8 +1,8 @@
 class Cai < Formula
   desc "CLI tool for prompting LLMs"
   homepage "https://github.com/ad-si/cai"
-  url "https://github.com/ad-si/cai/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "5a2cc76aae7ebbc691ac5705749c254c95fda1c423418da9dfc869503a4229a6"
+  url "https://github.com/ad-si/cai/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "671ccd2bf0c0c8726a36e30861da06a77fd727102ea1bec3faa7c8b14ce3cb4f"
   license "ISC"
   head "https://github.com/ad-si/cai.git", branch: "main"
 
