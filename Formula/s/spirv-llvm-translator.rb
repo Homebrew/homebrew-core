@@ -1,18 +1,18 @@
 class SpirvLlvmTranslator < Formula
   desc "Tool and a library for bi-directional translation between SPIR-V and LLVM IR"
   homepage "https://github.com/KhronosGroup/SPIRV-LLVM-Translator"
-  url "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.3.tar.gz"
-  sha256 "9ed57de3f31c575c836bef8f05ce5dfa98a8d80e64d948a02aac83c2e124f842"
+  url "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.4.tar.gz"
+  sha256 "8fdf6e9f1991b883af31e7592bb535f7191a1f24438ad8b833099a0989725e86"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "eb8101d7633281ecf07998e4c7d427d0acd48cb4a3bf51e3f4ce7d36a3ea9d53"
-    sha256 cellar: :any, arm64_golden_gate: "d3b90cbd19c5683973cfb07a885eb6b597da8f504814b016e9514175496a2678"
-    sha256 cellar: :any, arm64_tahoe:       "1aa572ac5ef17979ff283d00789276c76be93aab4f4a8f853522cec65462e372"
-    sha256 cellar: :any, arm64_sequoia:     "bd5cb529d44295fc0800fddf9ec00b6252d21f9b736dedfd155efafd649f88d5"
-    sha256 cellar: :any, arm64_linux:       "c4b099bd9e0576a4729646d14ce000897080b32c7588ce7944ee56ad16809f77"
-    sha256 cellar: :any, x86_64_linux:      "8ea50f4b07d1e7c881912fafb70c50a1d060fd36835e4219f08e0a522af32f23"
+    manifest_sha256 "5494778cd3b331385af12d7544795c9b400d0992632fa60cc3cb970471355cd8"
+    sha256 cellar: :any, arm64_golden_gate: "4f0336bbc9310cf2e946dea1c72394d3b8e4f199d9ed13803be394b1156cc719"
+    sha256 cellar: :any, arm64_tahoe:       "8f16f9f5d8151bdad0a0e90350e4baf18bfb1cbafb39625d15be72a4edc36926"
+    sha256 cellar: :any, arm64_sequoia:     "a53a4771b179f1ddec63266286959ac6eb48f314563fd9f327e54e38115ee9b1"
+    sha256 cellar: :any, arm64_linux:       "a0d863161b72ceeb95a7483a3167c814cf02ec3b56d71f473862d3a959a29d02"
+    sha256 cellar: :any, x86_64_linux:      "e391c370c6f60a18086e1023ef3f99528972bb6d6d0cdd06bd1747f9f52ff31f"
   end
 
   depends_on "cmake" => :build
@@ -21,9 +21,9 @@ class SpirvLlvmTranslator < Formula
 
   resource "spirv-headers" do
     # Match the upstream spirv-headers-tag.conf.
-    url "https://github.com/KhronosGroup/SPIRV-Headers/archive/cb42dec3830d3ac67fa449ecdc0c0f73d5e74498.tar.gz"
-    version "cb42dec3830d3ac67fa449ecdc0c0f73d5e74498"
-    sha256 "117010e525fe36b1ce006e0e58a6e0a3b415aabc9179d912b92737f41f3f994f"
+    url "https://github.com/KhronosGroup/SPIRV-Headers/archive/5c6004e758e0c80185ef2cee93ae5c10fa342a5b.tar.gz"
+    version "5c6004e758e0c80185ef2cee93ae5c10fa342a5b"
+    sha256 "cc1bdb9d3ecee75c00eab4e60387909d27152ec5f13ac928ee984ae952b6f70c"
 
     livecheck do
       url "https://raw.githubusercontent.com/KhronosGroup/SPIRV-LLVM-Translator/refs/tags/v#{LATEST_VERSION}/spirv-headers-tag.conf"
