@@ -1,8 +1,8 @@
 class AgePluginSe < Formula
   desc "Age plugin for Apple Secure Enclave"
   homepage "https://github.com/remko/age-plugin-se"
-  url "https://github.com/remko/age-plugin-se/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "a22ba4de99a6463b044894e0d7d26a2c9859be6577e2085b4082481e1ae6e6bc"
+  url "https://github.com/remko/age-plugin-se/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "41bc20cfd8017a16dffa9aa8c197b4aa332e8839ab989cdceb7e59c441b72738"
   license "MIT"
   head "https://github.com/remko/age-plugin-se.git", branch: "main"
 
