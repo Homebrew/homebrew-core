@@ -1,8 +1,8 @@
 class Doctl < Formula
   desc "Command-line tool for DigitalOcean"
   homepage "https://docs.digitalocean.com/reference/doctl/"
-  url "https://github.com/digitalocean/doctl/archive/refs/tags/v2.12.0.tar.gz"
-  sha256 "12138f784059ffba2012b9355f01778c1feb5dd43aa3c43047dc988423709502"
+  url "https://github.com/digitalocean/doctl/archive/refs/tags/v2.12.1.tar.gz"
+  sha256 "8b8b6cda6dea16cb9de25d6fd2a0e1b1e90b9ab46da7e5aa946e2081d2b0fad9"
   license "Apache-2.0"
   head "https://github.com/digitalocean/doctl.git", branch: "main"
 
