@@ -1,8 +1,8 @@
 class Gismo < Formula
   desc "C++ library for isogeometric analysis (IGA)"
   homepage "https://gismo.github.io"
-  url "https://github.com/gismo/gismo/archive/refs/tags/v26.09.0.tar.gz"
-  sha256 "1274f62cb448f098cb793a44feb9e0b7f053ef6ef96b4eedb2dd6b4c67c92085"
+  url "https://github.com/gismo/gismo/archive/refs/tags/v26.09.1.tar.gz"
+  sha256 "b7fe43911333594fa70a3d361c1a91185a7dd5bcdc4c777f2c3158d263bd06b3"
   license "MPL-2.0"
   head "https://github.com/gismo/gismo.git", branch: "dev"
 
@@ -15,12 +15,12 @@ class Gismo < Formula
   end
 
   bottle do
-    manifest_sha256 "e11615c703dd5d933eb20b374b0fc25ced6330715a8b46df194e159c51f27ff6"
-    sha256 cellar: :any, arm64_golden_gate: "2b8e5b1042e508704bfc9c14528698c0dbfa0b2f922560b6c7064433da80ca12"
-    sha256 cellar: :any, arm64_tahoe:       "e85fcd9adc1d0191fa065ee1c0fbb8e9d3d933e63650115bd652df46ddee97a6"
-    sha256 cellar: :any, arm64_sequoia:     "7a5f1e092c3a19a90b5ed994d47eb5ff4f7e71f17b9e6cd97c9b6decf7c7b9e0"
-    sha256 cellar: :any, arm64_linux:       "4664ad91ae588e7d450737e00f338912e96094ac98727206f5076561aa102f58"
-    sha256 cellar: :any, x86_64_linux:      "d269c6874b8652e1326cb82f0f69fbf6475da24055cbc2f9d14489fb3b5bc298"
+    manifest_sha256 "77254dc1bf6336e1f4169252c018e0f961c0c9fb018dbba320164c6215961bcd"
+    sha256 cellar: :any, arm64_golden_gate: "0fc9e2caaa67be684a5c604ca0eff778e3600fe430a45daf57b71dc5c003f6c6"
+    sha256 cellar: :any, arm64_tahoe:       "1723782762e310320c4e4c51eda4cdb5e74dface9a43c31ea507d87d8fc27d0a"
+    sha256 cellar: :any, arm64_sequoia:     "cab0008e05fb0a32c66cd3e6e6813962e3093c15358cc45b5f85481a3d27f919"
+    sha256 cellar: :any, arm64_linux:       "34589de63f17415a36c8abed1be8dda7f5234586ca23791ab901c52b29468b52"
+    sha256 cellar: :any, x86_64_linux:      "9cc994f12f279e08a3eda157d6e3e8fb73953ef4674051b162e6c843834fd562"
   end
 
   depends_on "cmake" => :build
