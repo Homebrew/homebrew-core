@@ -1,8 +1,8 @@
 class GitGraph < Formula
   desc "Command-line tool to show clear git graphs arranged for your branching model"
   homepage "https://github.com/git-bahn/git-graph"
-  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "8882680569e7a77d11a790fab934804a5c4762eb6513988638cee3f2de0d0c1b"
+  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "11a3e73f778e1553082937035f4ddcf8c354eaafdff34d59a7f17d65f681d266"
   license "MIT"
   head "https://github.com/git-bahn/git-graph.git", branch: "master"
 
