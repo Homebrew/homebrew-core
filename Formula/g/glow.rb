@@ -1,20 +1,18 @@
 class Glow < Formula
   desc "Render markdown on the CLI"
   homepage "https://github.com/charmbracelet/glow"
-  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "18df6f3c09157021366b8c702b5badba405d37dbb42f132353eb50c1b0d3f464"
+  url "https://github.com/charmbracelet/glow/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "84e681f919fdbc0d004d4b8bf04bf9ea270de849763f324220264f97ce98e4d6"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "15a26773165ab9cbaa4174d893033b3911f49346ef0fd826c9c7c47a8e71c5b6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a55f20d527f6bf83323afc12169689584a42f9be1f33382b8eeb6885c7d7547"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c98cc5916747344f2d89f9c0c0900398992e2c85866c600ee5543df4276728a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c98cc5916747344f2d89f9c0c0900398992e2c85866c600ee5543df4276728a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7c98cc5916747344f2d89f9c0c0900398992e2c85866c600ee5543df4276728a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "928a487495eb5f657b320be84189f8d5b61f3494e738189975fe559ea66a9a69"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fc9c51318c1e09e23649f5025d46302fd4b2b2f7cd09765515b2320834b76aaf"
-    sha256 cellar: :any,                 x86_64_linux:      "f3ac00f52053e69fc281dbdb52cd9339fa1a25cca1e139f4dfabdf6d298d2037"
+    manifest_sha256 "52a1e019ae7197d616132124c168eb29afbdf11701206af3c19a46c1e7d4f3b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5dc0c43012a12bf2366a806d43ae3e91b190fd9d9129e5b99535178d68f9429"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5dc0c43012a12bf2366a806d43ae3e91b190fd9d9129e5b99535178d68f9429"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5dc0c43012a12bf2366a806d43ae3e91b190fd9d9129e5b99535178d68f9429"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "712d721d40ccc458320d009f9bd38857f14f86205142911f03c1d34e94ad4f2e"
+    sha256 cellar: :any,                 x86_64_linux:      "a328afc5c20b862e0546c639f4250c228240a4ead5f6f5c5efd46dba5b81ade9"
   end
 
   depends_on "go" => :build
