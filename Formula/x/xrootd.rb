@@ -1,8 +1,8 @@
 class Xrootd < Formula
   desc "High performance, scalable, fault-tolerant access to data"
   homepage "https://xrootd.org/"
-  url "https://github.com/xrootd/xrootd/releases/download/v6.2.1/xrootd-6.2.1.tar.gz"
-  sha256 "43b974c4d2afb6a37687c2d81f0e61c1213fa46470c1da4b2b58e5d6319a6f26"
+  url "https://github.com/xrootd/xrootd/releases/download/v6.2.2/xrootd-6.2.2.tar.gz"
+  sha256 "8dfee49a75d7a30b7597c69d2f72c35c91be730a68b33e8a544e64d707aca207"
   license "LGPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/xrootd/xrootd.git", branch: "master"
@@ -57,6 +57,10 @@ class Xrootd < Formula
       -DXRDCL_LIB_ONLY=OFF
       -DXRDCL_ONLY=OFF
     ]
+    if OS.mac?
+      args << "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{MacOS.version}.0"
+      ENV["MACOSX_DEPLOYMENT_TARGET"] = "#{MacOS.version}.0"
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
