@@ -1,9 +1,9 @@
 class Exim < Formula
   desc "Complete replacement for sendmail"
   homepage "https://exim.org"
-  url "https://ftp.exim.org/pub/exim/exim4/exim-4.100.2.tar.xz"
-  mirror "https://ftp.exim.org/pub/exim/exim4/old/exim-4.100.2.tar.xz"
-  sha256 "04c9958bf15e7e3d518fb55f8b343cba4789447212bc699a9be2b1d11c1016f6"
+  url "https://ftp.exim.org/pub/exim/exim4/exim-4.100.3.tar.xz"
+  mirror "https://ftp.exim.org/pub/exim/exim4/old/exim-4.100.3.tar.xz"
+  sha256 "7eb66eb6b66bbf521e4bc3e30df6e4d8d7773447853916c0e0b4f290ad2a8086"
   license "GPL-2.0-or-later"
 
   # Maintenance releases are kept in a `fixes` subdirectory, so it's necessary
