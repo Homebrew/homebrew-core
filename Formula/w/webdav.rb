@@ -1,18 +1,18 @@
 class Webdav < Formula
   desc "Simple and standalone WebDAV server"
   homepage "https://github.com/hacdias/webdav"
-  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.17.3.tar.gz"
-  sha256 "326b3ceac4dfe8980b6afc6592076afc2a5b753c8586e615e5f5f13af3147e2c"
+  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.18.0.tar.gz"
+  sha256 "c8f8867e4e35c28624234d53d879b0aa0f1dddca0b70a43aecfdab1f8c9b25d8"
   license "MIT"
   head "https://github.com/hacdias/webdav.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5444fff4805070623af49979a041b197c334451e4fbbeee331d6bd4620467916"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43a469e15ae16f663ebb209d150cf31cc3c3cdfa640d9c03637a40fa566d9425"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43a469e15ae16f663ebb209d150cf31cc3c3cdfa640d9c03637a40fa566d9425"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43a469e15ae16f663ebb209d150cf31cc3c3cdfa640d9c03637a40fa566d9425"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a0b44b8ead257b23f259b1089548bfed641f3b32bd2ffbd278d6a8f41794f2bb"
-    sha256 cellar: :any,                 x86_64_linux:      "2fb72aa1a8425b7152bf8b62d871856af9e6f4a048ff9580b9be8026d7cac09d"
+    manifest_sha256 "d350a569857eef7c314203d6e53372aef6e294eb47bb5808d224ff37b5e8f4bc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fddb714ef26e5a8d0ea8a0b889671207bcbc217c8702a3bde92d0ebde57cd427"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fddb714ef26e5a8d0ea8a0b889671207bcbc217c8702a3bde92d0ebde57cd427"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fddb714ef26e5a8d0ea8a0b889671207bcbc217c8702a3bde92d0ebde57cd427"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "57d9be43a2e0dfc53b727b05f22d5906c553aaeb0e49838d69f40cfd8516421c"
+    sha256 cellar: :any,                 x86_64_linux:      "22af26ef7c74a4f492b7615a26ebc8f575f442f7fd730dec830d9e32c3c691b9"
   end
 
   depends_on "go" => :build
