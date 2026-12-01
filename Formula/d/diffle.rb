@@ -1,8 +1,8 @@
 class Diffle < Formula
   desc "Keyboard-first diff viewer with LSP support and GitHub integration"
   homepage "https://github.com/moritzwilksch/diffle"
-  url "https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "01dcf92b3dee3011ec926d8ff21389e8aea9d3f472f633cc2c0236c4ad595009"
+  url "https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.5.tar.gz"
+  sha256 "15dad0238fce83d23859553fc211014a7d55a9b800653f0f683e3443f1002f88"
   license "Apache-2.0"
 
   bottle do
