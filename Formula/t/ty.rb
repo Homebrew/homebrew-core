@@ -1,8 +1,8 @@
 class Ty < Formula
   desc "Extremely fast Python type checker, written in Rust"
   homepage "https://docs.astral.sh/ty/"
-  url "https://files.pythonhosted.org/packages/cc/05/9fbfdda77442ea08d5afafe71574d77405f75e559500748c786c65130896/ty-0.0.114.tar.gz"
-  sha256 "0d97342cbd1a569bcdc488d5c84712080000759a6d50c0a2dfe16ad6093aa82c"
+  url "https://files.pythonhosted.org/packages/50/5b/57709fc6791e4498e5882107c0d072d62f439ecbe7c6a17e709dca113760/ty-0.0.115.tar.gz"
+  sha256 "e05913fd5c226c127f624821f66ca594a2cde0ad5c559d680496e4a6db1bb564"
   license "MIT"
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
