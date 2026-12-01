@@ -1,18 +1,18 @@
 class Pitchfork < Formula
   desc "CLI for managing daemons with a focus on developer experience"
   homepage "https://pitchfork.jdx.dev"
-  url "https://github.com/jdx/pitchfork/archive/refs/tags/v2.36.0.tar.gz"
-  sha256 "417384ab9c521f9591fb45d6948c857a28dba4a75a07be59e1c38fa5bbf836a0"
+  url "https://github.com/jdx/pitchfork/archive/refs/tags/v2.37.0.tar.gz"
+  sha256 "5c6be8c3601ab2e5739d0e2f82d88b449976d08b4e3148e087e5c785c5e87eb3"
   license "MIT"
   head "https://github.com/jdx/pitchfork.git", branch: "main"
 
   bottle do
-    manifest_sha256 "73dce361f0048f1255d52b7dfa35aaa3f40d15790c7f32b697289941cf1cb88d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ddc8dd6618c83e8f961525d666f5ebc9762caac73f1f4d8d94d0d5698aa7a656"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5be923d1d3f34f9d0118216879317e24887959138400dd5dec267f92f8bcec4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "878dc832ed77a6a931ec00e648a12e2918e8ff4d92f80b461fc898c1f6eeff53"
-    sha256 cellar: :any,                 arm64_linux:       "1044d5c61b55b58120c7c3c9c9fe9285d96136ec5bb6f723cce7834e75f0ad78"
-    sha256 cellar: :any,                 x86_64_linux:      "c9e7092e11e5568f2b0ec2e4b843d282c3362fce5d80a9991202af90579dbabc"
+    manifest_sha256 "bb3d6f3a1c87cd88fed12d04dcab432f76504b9e81335ee258f4aaf5f6acf246"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ccef33083a3ae1efb32c5d82fbd2a2e4ce4fb6542763f0e8cda30b7f3554c2a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02011b4f8ad80bcf648679a8df91091a49d3cd06ccaa08b4118fbd1d75534213"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "757fcbad1ad59cac9fa76e84be6791200b6388ca2089d20c2fe6367a8e354f10"
+    sha256 cellar: :any,                 arm64_linux:       "46292ac9b5d0c3c78606e176448a7ca4b66ee145c406615bf98fc61d8e7bc849"
+    sha256 cellar: :any,                 x86_64_linux:      "d4ab12e84678fd237605cb4df30513635b3729547352eaf9706cdad12d85fbe7"
   end
 
   depends_on "node" => :build
