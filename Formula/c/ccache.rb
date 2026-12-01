@@ -8,12 +8,12 @@ class Ccache < Formula
   head "https://github.com/ccache/ccache.git", branch: "master"
 
   bottle do
-    manifest_sha256 "673a0d2cfdd54041387b786e755b657935c0030d886646e731a919d21e885bc8"
-    sha256 arm64_golden_gate: "1f177443af33bc7b4f6602d2d669b0f9dce9544105bdfb9b911943821080e7e1"
-    sha256 arm64_tahoe:       "82c64178bd8a3648b8dfd776ecfc39003e862ab7cd36c6034625491a2f3d40e0"
-    sha256 arm64_sequoia:     "26b277396e0bd94ef9c68228dc0bc361b2ebc604d6fbd369b9ddaf13889349f4"
-    sha256 arm64_linux:       "7b8777cf3afc2bd451ef76ec194a5e0b635b63b95b9efc6f76e994c87039db6b"
-    sha256 x86_64_linux:      "0986908291706866baabbc4a74f66c5477f284b026c450e906f96b2a2f1731e1"
+    manifest_sha256 "a897cab4591f2ab38030aab13cb5cfd97a27f41da818ec2cd9231b648140a2de"
+    sha256 arm64_golden_gate: "f87d11d3d6e12f817739950d64fbb366690cc0c72d8a30785c262738ec80863b"
+    sha256 arm64_tahoe:       "1e9b4a2b41881827e3a98e7144855e30c394c4ce69a2a8fdc7faf9b3799a79cf"
+    sha256 arm64_sequoia:     "2d3345d96b2730af19dd493a5dd5bf02900a4739c00cc1c8059e8a5331485c19"
+    sha256 arm64_linux:       "64c496e7730b44a5e13229b0c0198c9a695b6801b928bf1ed120839d7fe3e34e"
+    sha256 x86_64_linux:      "a0e362a7444b9aecacdbcbb65ffe3e76c2e87f2562e34a6fa1bf7aaeabcbe903"
   end
 
   depends_on "asciidoctor" => :build
