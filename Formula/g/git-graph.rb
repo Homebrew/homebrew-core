@@ -1,8 +1,8 @@
 class GitGraph < Formula
   desc "Command-line tool to show clear git graphs arranged for your branching model"
   homepage "https://github.com/git-bahn/git-graph"
-  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.8.3.tar.gz"
-  sha256 "9c9097b7dfe113e5ec50bbc623c85922f82d070d5f42e2116ed2d5ad80162a9c"
+  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "8882680569e7a77d11a790fab934804a5c4762eb6513988638cee3f2de0d0c1b"
   license "MIT"
   head "https://github.com/git-bahn/git-graph.git", branch: "master"
 
@@ -29,6 +29,8 @@ class GitGraph < Formula
   deny_network_access!
 
   def fetch
+    # Refresh the release's lockfile while retaining existing dependency versions.
+    system "cargo", "update", "--workspace"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
