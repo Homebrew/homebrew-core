@@ -6,12 +6,12 @@ class Classifier < Formula
   license "LGPL-2.1-or-later"
 
   bottle do
-    manifest_sha256 "72e7831f52d7b6c4543765c9293fb24e3ab4406f1c741532f14a16dfb6093441"
-    sha256 cellar: :any, arm64_golden_gate: "705ee125113eaed489be4b096e93c4f090da04020d255acf153d49979a899bc0"
-    sha256 cellar: :any, arm64_tahoe:       "9976ae524a3cd32f86011fee5cc1b4e3a53191711112ecf92116cccf6cf875fb"
-    sha256 cellar: :any, arm64_sequoia:     "4a97b62fcfdeab242e000d3c09271296281d99711e890af7b888ef6cc8542552"
-    sha256 cellar: :any, arm64_linux:       "c5376df47a60052595c2f26d39854955efa88a7b189b18cdbb2c6111964c63da"
-    sha256 cellar: :any, x86_64_linux:      "42f54c47f88cbc4b7be40fe9c89c382b61de6cbb399523f9b00dd710e5ffb21b"
+    manifest_sha256 "e1b264817ed2a2be35f5fdefd67ff82698c904664a7df19c0611db043d7d2fc5"
+    sha256 cellar: :any, arm64_golden_gate: "6029320ecdb03f4d2c6b83e3e512a485ac443e274b44054f84a3c6d70835821c"
+    sha256 cellar: :any, arm64_tahoe:       "67a53ab901158d1c9bb97ee2632ac764ca90e3e708139a4167b79c31d27622f6"
+    sha256 cellar: :any, arm64_sequoia:     "19420b0416fa22b4b26a8e7000a8d55dd4671aef11f06053f4d0711ecedd8062"
+    sha256 cellar: :any, arm64_linux:       "26051f8bd0e4fcc57b64a7d8651e8fbde07b1e38d76157431628ea61c43c8fb8"
+    sha256 cellar: :any, x86_64_linux:      "cbcd703e5f3586d63ae70da5e3832c939e458566ecb1bfd4ef0df7cf3c1f1b34"
   end
 
   depends_on "ruby"
