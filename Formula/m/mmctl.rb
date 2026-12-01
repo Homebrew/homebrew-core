@@ -1,8 +1,8 @@
 class Mmctl < Formula
   desc "Remote CLI tool for Mattermost server"
   homepage "https://mattermost.com"
-  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.1.0.tar.gz"
-  sha256 "40f95492b8032937a473ca449a460ce76fca575bbb959229def21d8fb81d7337"
+  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.1.1.tar.gz"
+  sha256 "d253ffe5379de13d64974360aa66c0dd302e71541985b7499a7352aff5a06638"
   license all_of: ["AGPL-3.0-only", "Apache-2.0"]
   head "https://github.com/mattermost/mattermost.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Mmctl < Formula
   end
 
   bottle do
-    manifest_sha256 "5f29d9e2d41bae33bc912039eebea8a830d0e9ded850bffb76cbb717a7e11342"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f6d64cf351018f08fe24e22b691ae46960018f041b86fe213a3ebc0813ce6df"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f6d64cf351018f08fe24e22b691ae46960018f041b86fe213a3ebc0813ce6df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f6d64cf351018f08fe24e22b691ae46960018f041b86fe213a3ebc0813ce6df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bff29827f93da33483a7df6647ca9a1cf278340eeed5a227375b7543c65b940a"
-    sha256 cellar: :any,                 x86_64_linux:      "6ced562eaa2e194809a1d9185bf9c712870f757f8947ac192c34d51297332deb"
+    manifest_sha256 "96c1b33da6da39e74b4fbdacc6f135d51097f3915268b57b9c413f5bf49fd961"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f72a90674fcb5cfaa1376c15ab52c7887af0b5bc987b320c2fb6af7caabbca0"
+    sha256 cellar: :any,                 x86_64_linux:      "0ac1947b0f59e086198cc7b379c613a151564ae335b78ca13bfd2bf04496b323"
   end
 
   depends_on "go" => :build
