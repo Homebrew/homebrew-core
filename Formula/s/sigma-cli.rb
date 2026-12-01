@@ -9,12 +9,12 @@ class SigmaCli < Formula
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "90bfbdd7398b376a97d2fea662e9623c97da0a21dd3af586df7de06dfa424f75"
-    sha256 cellar: :any, arm64_golden_gate: "5b920044d1adac95a0357c03aa79bce885929fc482226313ab3e66c249ead778"
-    sha256 cellar: :any, arm64_tahoe:       "113c07ef11920f17c10bfc9c8f4c537b8ecebf43432b7aa82f2b621b944c679f"
-    sha256 cellar: :any, arm64_sequoia:     "f2b4810f30756e9bfa99170442ceec7b3bbd51272af19862118a4400ac23eef8"
-    sha256 cellar: :any, arm64_linux:       "452809276aabde7c474250797540db1b9284ae836a23edb922807423924f513b"
-    sha256 cellar: :any, x86_64_linux:      "11c08b0f007d38a632299b0418938b6f4f6da1b9a9ace60ab946875d5363170d"
+    manifest_sha256 "634974bc3d3eec21e7de606674623f2282e5e9b2e1dcf6b03efe6323ae3e09f6"
+    sha256 cellar: :any, arm64_golden_gate: "14682cad25da5a4ffdf8a0bdada239dd5f7f7344de5a601980c6e1b7659a72b9"
+    sha256 cellar: :any, arm64_tahoe:       "555ef10eae274476d3a8d24f9aedf6d2f3dd995b85c9082d3d2c46755a7f10c2"
+    sha256 cellar: :any, arm64_sequoia:     "448a052d09df8eba64123371b72e99018c514667495927a9e304f97aba28caf4"
+    sha256 cellar: :any, arm64_linux:       "e86ea4478da6f5bf17d229f1d53a2d4a0772af1811b2ae89eaf6153c23ef1e52"
+    sha256 cellar: :any, x86_64_linux:      "0231b28572217361a0c6b8c45df82bcce65ba644559aeb43cbeeb5cf83a89e0c"
   end
 
   depends_on "pybind11" => :build # for `google-re2`
