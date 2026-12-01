@@ -1,11 +1,30 @@
 class Abseil < Formula
   desc "C++ Common Libraries"
   homepage "https://abseil.io"
-  url "https://github.com/abseil/abseil-cpp/archive/refs/tags/20260817.0.tar.gz"
-  sha256 "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
   license "Apache-2.0"
-  compatibility_version 3
+  revision 1
+  compatibility_version 4
   head "https://github.com/abseil/abseil-cpp.git", branch: "master"
+
+  stable do
+    url "https://github.com/abseil/abseil-cpp/archive/refs/tags/20260817.0.tar.gz"
+    sha256 "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
+
+    # Backport to cleanly apply subsequent patch. This adds Arm Neoverse V3 dispatch.
+    patch do
+      url "https://github.com/abseil/abseil-cpp/commit/952ed45019916bf8f4c25a1e491f54d9e8a1e384.patch?full_index=1"
+      sha256 "b2187a9e1528186c6c0274c4a7eecde4c9e68f848dbedc6ae0b95bae7c42011e"
+      type :backport
+    end
+
+    # Backport fix to remove unexpected static libraries in monolithic build
+    patch do
+      url "https://github.com/abseil/abseil-cpp/commit/35cb2992a9281e5c6261f9706384f1b5fa163898.patch?full_index=1"
+      sha256 "ba771be05185ed6f152b3c71736d798a3e6958bf1df83af417c3008756501ae6"
+      type :backport
+      resolves "https://github.com/abseil/abseil-cpp/pull/2259"
+    end
+  end
 
   bottle do
     rebuild 2
@@ -32,12 +51,11 @@ class Abseil < Formula
       -DABSL_FIND_GOOGLETEST=ON
       -DCMAKE_CXX_STANDARD=17
       -DBUILD_SHARED_LIBS=ON
+      -DABSL_BUILD_MONOLITHIC_SHARED_LIBS=ON
       -DABSL_PROPAGATE_CXX_STD=ON
       -DABSL_ENABLE_INSTALL=ON
     ]
-    # Reduce overlinking to improve load performance
-    # TODO: try monolithic libraries to improve further
-    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,#{rpath}" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
@@ -67,5 +85,9 @@ class Abseil < Formula
     system "cmake", testpath
     system "cmake", "--build", testpath, "--target", "hello_world"
     assert_equal "Joined string: foo-bar-baz\n", shell_output("#{testpath}/hello_world")
+
+    # There should be no static libraries so if this fails then likely an upstream issue
+    # See https://github.com/abseil/abseil-cpp/commit/35cb2992a9281e5c6261f9706384f1b5fa163898
+    assert_empty Dir["*.a", base: lib]
   end
 end
