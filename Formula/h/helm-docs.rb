@@ -1,8 +1,8 @@
 class HelmDocs < Formula
   desc "Tool for automatically generating markdown documentation for helm charts"
   homepage "https://github.com/norwoodj/helm-docs"
-  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "d216f2d69e24a761864149e55772f6aecfee4038aa8fa155c42aac19d9ce2ad1"
+  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.15.1.tar.gz"
+  sha256 "6d4c8ded5f0f51cbbbf0bc087731940204e1a0fae775730c35da33aca691f83c"
   license "GPL-3.0-or-later"
   head "https://github.com/norwoodj/helm-docs.git", branch: "master"
 
