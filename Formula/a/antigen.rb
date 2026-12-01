@@ -1,22 +1,15 @@
 class Antigen < Formula
   desc "Plugin manager for zsh, inspired by oh-my-zsh and vundle"
   homepage "https://github.com/zsh-users/antigen"
-  url "https://github.com/zsh-users/antigen/releases/download/v2.2.3/v2.2.3.tar.gz"
-  sha256 "bd3f1077050d52f459bc30fa3f025c44c528d625b4924a2f487fd2bacb89d61e"
+  url "https://github.com/zsh-users/antigen/releases/download/v2.3.0/v2.3.0.tar.gz"
+  sha256 "fc93d4d96fa0f017a1032ffc9b2d072ec53227ee6c4b6940c96b40ef7a766c78"
   license "MIT"
   head "https://github.com/zsh-users/antigen.git", branch: "develop"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "a1f8f6e0e13a869ae5af54dca9383598e00a59b963f602b0ea9da5898dc3aa3b"
-    sha256 cellar: :any_skip_relocation, all: "3256f387fafd0971b040e466f519ba6be88de0a5d98aec8310b173b8ebfed7a8"
+    manifest_sha256 "fb067145ca1362cea502351768099bc566281c1c5b0df0487ece611f08db3ad1"
+    sha256 cellar: :any_skip_relocation, all: "2d836ddb02f69b5e6d8701ae060c3f1ce0da53ac937d9998fe304a6f76d09920"
   end
-
-  # project has no commits and release since 2019
-  # and some crash reports, https://github.com/zsh-users/antigen/issues/712
-  # https://github.com/zsh-users/antigen/issues/753
-  deprecate! date: "2025-11-22", because: :unmaintained
-  disable! date: "2026-11-22", because: :unmaintained
 
   uses_from_macos "zsh"
 
