@@ -1,21 +1,19 @@
 class Cmocka < Formula
   desc "Unit testing framework for C"
   homepage "https://cmocka.org/"
-  url "https://cmocka.org/files/2.0/cmocka-2.0.2.tar.xz"
-  sha256 "39f92f366bdf3f1a02af4da75b4a5c52df6c9f7e736c7d65de13283f9f0ef416"
+  url "https://cmocka.org/files/2.0/cmocka-2.0.3.tar.xz"
+  sha256 "8523d5b48d86d1e92985bc8ce3687196865a6e3fe38be92dc8c96bde9c4e421a"
   license "Apache-2.0"
   compatibility_version 1
   head "https://git.cryptomilk.org/projects/cmocka.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b398b859db42812567e8b3aa801eecacf6c9a3dc845ebba63486d57dcbcada5c"
-    sha256 cellar: :any,                 arm64_golden_gate: "488edf3b99e91dba67abbf4d1d1d1e1cecb99a0be3bc036ca75f3262b4c87fb9"
-    sha256 cellar: :any,                 arm64_tahoe:       "1526e9b10b209071770801428c41d08bf7f8601f23dce9b93ee03260dd419529"
-    sha256 cellar: :any,                 arm64_sequoia:     "920260e22db9b96a6bfba2c54b48286b66b654680c37067099478abdce4a472d"
-    sha256 cellar: :any,                 arm64_sonoma:      "e2c2de2b3ade844e2b765b495c82e73e540fa0262fdaa5959f2104223310fd7b"
-    sha256 cellar: :any,                 sonoma:            "44075b56a67f29c890e88e9711337a48a4212b598998641c985f1d2a8e42e0be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b436e2a03af8a0666e671ab970a16da1c40981de1bfeeb27dbb344cf39ba533c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3509a180a3d4d2dba82c53c2ff8465c07196ddede5298f316cd8a9540f70037d"
+    manifest_sha256 "7c0dbee3b8bbecfcca13af375cc1e70084b55dfd498eaa68eea37af4f403a415"
+    sha256 cellar: :any, arm64_golden_gate: "848631447a65a82155e2e102167226d469d102448e1ae27556836bc969ff00f1"
+    sha256 cellar: :any, arm64_tahoe:       "73f7f3b320a5e9a995bad24e73fbc307121ccc646f5680f524532608b384e66c"
+    sha256 cellar: :any, arm64_sequoia:     "53bbd6ced4f24f808ea528b032bf7927b9d1df902e2bffc2ba5a02eff1fbb709"
+    sha256 cellar: :any, arm64_linux:       "e1168a19c4435b05747ce7e18563bd139bb6232bcc52004da5d8f26a26efd74e"
+    sha256 cellar: :any, x86_64_linux:      "1209ef73ad66222c50bdc8a749168ddd0d40503e148d23a0fe42a309b2a16686"
   end
 
   depends_on "cmake" => :build
