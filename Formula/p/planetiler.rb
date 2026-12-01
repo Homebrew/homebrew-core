@@ -1,8 +1,8 @@
 class Planetiler < Formula
   desc "Flexible tool to build planet-scale vector tilesets from OpenStreetMap data fast"
   homepage "https://github.com/onthegomap/planetiler"
-  url "https://github.com/onthegomap/planetiler/releases/download/v0.10.2/planetiler.jar"
-  sha256 "f310bd0413e2e4512b27f4046d418664e8e1d3bf31603c2a70e23de06c167e4d"
+  url "https://github.com/onthegomap/planetiler/releases/download/v0.11.0/planetiler.jar"
+  sha256 "42d76a2ce5c07eac2cde274990fac6068ccef46b51b2a1e62b6e6cbc5a66071c"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class Planetiler < Formula
   end
 
   bottle do
-    manifest_sha256 "a79147f8c32963cbb2673a8e5d14c857e60aae0a901957e254f177bc5847fb97"
-    sha256 cellar: :any_skip_relocation, all: "d1f58fea561d0c15ccc6068617745051f1742d5453deecbafbe858e643dcd0d7"
+    manifest_sha256 "079617ec10c6dfd54e289169fcf950f946092c81d951037136530ad391a15b91"
+    sha256 cellar: :any_skip_relocation, all: "84bb2aad61b33f83dd0b8d7627946af8391ee578c6bd28b702d8f79c02de4fa3"
   end
 
   depends_on "openjdk"
