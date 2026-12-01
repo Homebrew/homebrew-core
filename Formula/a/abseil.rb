@@ -4,7 +4,8 @@ class Abseil < Formula
   url "https://github.com/abseil/abseil-cpp/archive/refs/tags/20260817.0.tar.gz"
   sha256 "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
   license "Apache-2.0"
-  compatibility_version 3
+  revision 1
+  compatibility_version 4
   head "https://github.com/abseil/abseil-cpp.git", branch: "master"
 
   bottle do
@@ -34,9 +35,11 @@ class Abseil < Formula
       -DABSL_FIND_GOOGLETEST=ON
       -DCMAKE_CXX_STANDARD=17
       -DBUILD_SHARED_LIBS=ON
+      -DABSL_BUILD_MONOLITHIC_SHARED_LIBS=ON
       -DABSL_PROPAGATE_CXX_STD=ON
       -DABSL_ENABLE_INSTALL=ON
     ]
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,#{rpath}" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
