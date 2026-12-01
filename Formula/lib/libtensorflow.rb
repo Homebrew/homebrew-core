@@ -1,43 +1,25 @@
 class Libtensorflow < Formula
-  include Language::Python::Virtualenv
-
   desc "C interface for Google's OS library for Machine Intelligence"
   homepage "https://www.tensorflow.org/"
-  url "https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.21.0.tar.gz"
-  sha256 "ef3568bb4865d6c1b2564fb5689c19b6b9a5311572cd1f2ff9198636a8520921"
+  url "https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.0.tar.gz"
+  sha256 "9e46fa040ad7f960555679515b189ba2b342fd4c96517c952eee490b0eb52a91"
   license "Apache-2.0"
-  revision 1
 
   bottle do
-    manifest_sha256 "6e3d5c677d76d0bea4fbc2e669440eefd3f1e569cabff182c5baa68494bcb109"
-    sha256 cellar: :any, arm64_golden_gate: "120736ceb03358fc1f6ca553a337b83588172627bf649504832806e1d3f9ac2f"
-    sha256 cellar: :any, arm64_tahoe:       "34100fc36d361127dea8feffca407159ef40669d5b21f8e19825c505cdfafc0c"
-    sha256 cellar: :any, arm64_sequoia:     "4f66d7fb898069c20d778c24ab6d107bf4ad922374a6af7d92b5a9c8c5a36bc2"
-    sha256 cellar: :any, arm64_linux:       "5caaa8079fc81c3f06cfbf452fa33e01da15dac5eb3016b59b3ee7c5c9982cfa"
-    sha256 cellar: :any, x86_64_linux:      "fb113a6e5290eab1c62fe1b10fefb26608d42e1a0dcb388eba9d6ae75a6aa0cd"
+    manifest_sha256 "f14127bb9663e547dfdd0a63c7fa1668eee87ad3db6e5d9de5aa12a81a773196"
+    sha256 cellar: :any,                 arm64_golden_gate: "f20a55d9ad5fbb34e518a0bd0b55c91d54ca3a83a9313594374a4f81a4ba815a"
+    sha256 cellar: :any,                 arm64_tahoe:       "1b432633397faa24461ff841a3266383d41386cbd68f8ddb0e348ae62722cdff"
+    sha256 cellar: :any,                 arm64_sequoia:     "f158637cda7f3ecafe705cbf0e24c10678b2500c0ff7d0c6d14fc9c7d669f24e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "adb572d3795e1564e364585d49ff3ad91a5272d8e13e6fce625f5f11fd7d2717"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6b522d5763cd1f47cfb05ac0d498cc6b4fce1e88ed10d8fd5d91fa93353ae733"
   end
 
-  depends_on "bazel@7" => :build
-  depends_on "meson" => :build
-  depends_on "ninja" => :build
-  depends_on "python@3.13" => :build # Python 3.14 support: https://github.com/tensorflow/tensorflow/issues/102890
-  depends_on "openblas"
+  depends_on "bazel@7" => :build # TODO: `bazel@8` in 2.23 - https://github.com/tensorflow/tensorflow/pull/129584
+  depends_on "numpy" => :build
+  depends_on "python@3.14" => :build
 
   on_macos do
     depends_on "gnu-getopt" => :build
-  end
-
-  on_linux do
-    depends_on "patchelf" => :build
-    depends_on "vim" => :build # for xxd, TODO: try to remove in next release
-  end
-
-  pypi_packages package_name:   "",
-                extra_packages: "numpy"
-
-  resource "numpy" do
-    url "https://files.pythonhosted.org/packages/13/01/11703282db468b85f6f7b8c7f22d058de5970d5c7e60a3a8aaa313c3de36/numpy-2.5.3.tar.gz"
-    sha256 "df2d5874ff183595a4ba404edd04f6bd9b5505c1d7708573f6a6c17489a67563"
   end
 
   resource "homebrew-test-model", :test do
@@ -46,9 +28,6 @@ class Libtensorflow < Formula
   end
 
   def install
-    venv = virtualenv_create(libexec, python3)
-    venv.pip_install resources.reject(&:test?)
-
     optflag = ENV["HOMEBREW_OPTFLAGS"].presence
     optflag ||= if Hardware::CPU.arm? && OS.mac?
       "-mcpu=apple-m1"
@@ -56,7 +35,7 @@ class Libtensorflow < Formula
       "-march=native"
     end
     ENV["CC_OPT_FLAGS"] = optflag
-    ENV["PYTHON_BIN_PATH"] = venv.root/"bin/python"
+    ENV["PYTHON_BIN_PATH"] = python3
     ENV["USE_DEFAULT_PYTHON_LIB_PATH"] = "1"
     ENV["TF_NEED_CUDA"] = "0"
     ENV["TF_NEED_MPI"] = "0"
@@ -68,23 +47,6 @@ class Libtensorflow < Formula
 
     # Build with brew Bazel rather than Bazelisk downloading it
     rm ".bazelversion"
-
-    # `//xla/tsl/mkl:onednn` alias resolves to dummy on macOS; reference @onednn directly.
-    inreplace "third_party/xla/xla/tsl/framework/contraction/BUILD",
-              '"//conditions:default": ["//xla/tsl/mkl:onednn"],',
-              '"//conditions:default": ["@onednn//:mkl_dnn"],'
-
-    # Bump rules_ml_toolchain to bundle libxml2/libz/liblzma with LLVM 18 aarch64 toolchain.
-    # PR refs: https://github.com/google-ml-infra/rules_ml_toolchain/pull/209
-    #          https://github.com/google-ml-infra/rules_ml_toolchain/pull/220
-    inreplace "WORKSPACE" do |s|
-      s.gsub! "54c1a357f71f611efdb4891ebd4bcbe4aeb6dfa7e473f14fd7ecad5062096616",
-              "415ffc746fad15c3c847c993b4a1b898bdf85811c51bc2aeb5258ce4418c59fd"
-      s.gsub! "rules_ml_toolchain-d8cb9c2c168cd64000eaa6eda0781a9615a26ffe",
-              "rules_ml_toolchain-88c2e7a7ca80c164bddaeea8abdf802cafd7009b"
-      s.gsub! "d8cb9c2c168cd64000eaa6eda0781a9615a26ffe.tar.gz",
-              "88c2e7a7ca80c164bddaeea8abdf802cafd7009b.tar.gz"
-    end
 
     system "./configure"
 
