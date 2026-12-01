@@ -1,25 +1,19 @@
 class Gsl < Formula
   desc "Numerical library for C and C++"
   homepage "https://www.gnu.org/software/gsl/"
-  url "https://ftpmirror.gnu.org/gsl/gsl-2.8.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz"
-  sha256 "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190"
+  url "https://ftpmirror.gnu.org/gsl/gsl-2.9.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/gsl/gsl-2.9.tar.gz"
+  sha256 "9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "0e9be23929ee7c07a9845fe9a416b4a0169c047e927624086923d242b33f250b"
-    sha256 cellar: :any,                 arm64_golden_gate: "96ff4a426bfa5caa17c225bf0d46bd24d5c14db2541e24055aa17d6654e6d247"
-    sha256 cellar: :any,                 arm64_tahoe:       "6568c445eea85c3fb013ecaefe945edbc528d265c811dc6decc8341f3c0fcffc"
-    sha256 cellar: :any,                 arm64_sequoia:     "52e3fe781b19bd2d88986005309b2d81a2af60d17a8b3dbc3d5cad4ae2c78858"
-    sha256 cellar: :any,                 arm64_sonoma:      "b5cd011cc1f8ac606487224628d21247cbe290b4a035f844ab016088c82bbdf7"
-    sha256 cellar: :any,                 arm64_ventura:     "5a197c4ee1e19b629de8203c0e365c7df8293c0d83cdadb38282baa2cceb926b"
-    sha256 cellar: :any,                 arm64_monterey:    "3b13e8f79478d63845e9f2e0f4e6b09dee7b7c139f9a789a87a1250a6e989da0"
-    sha256 cellar: :any,                 sonoma:            "a955529c333b0d646bdc2ea92c821b5280d2451090e999e159e78e6d274a24a0"
-    sha256 cellar: :any,                 ventura:           "0b59031c0d9af903b2c1fc50e98022199a802ce5e44ad554a81bf763a2748806"
-    sha256 cellar: :any,                 monterey:          "0d90b773e23b6892e7c90a6a7a1cd9bc8b647f50abcf5e39adc520af9ee7d93b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c55a27d42637c2063546598efe69937d9b926b760598e326fb035938f64fe57"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f7fb92934fa28882ef82232f29289132270d1de558d75452644668a8fdcd630a"
+    manifest_sha256 "c8ee7da150ba7aaec66e89034ba015f06b32b0d6e52604af0b718462cf8f77cd"
+    sha256 cellar: :any, arm64_golden_gate: "c559bdb14df0cc156ced34423f8cb897d0f3510b843be6e6e9c9c68c5f9381f9"
+    sha256 cellar: :any, arm64_tahoe:       "23855a296d1bb1a786e1c832e3ceaa0b3d37f844b6235447b0b7247089fe9cb1"
+    sha256 cellar: :any, arm64_sequoia:     "2b8c837651052fe2e3c598234f41f3196174855e22cbf9b748f270204249bb9c"
+    sha256 cellar: :any, arm64_linux:       "1fe87b9704807f257b42d78a3116bc663252429c6b6766bbc7e87423599ef0d7"
+    sha256 cellar: :any, x86_64_linux:      "8ecaae14e7105cdf9606caf08bc89935c521114922056d4e80f9900b4df98b34"
   end
 
   deny_network_access!
