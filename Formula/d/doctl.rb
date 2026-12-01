@@ -1,18 +1,18 @@
 class Doctl < Formula
   desc "Command-line tool for DigitalOcean"
   homepage "https://docs.digitalocean.com/reference/doctl/"
-  url "https://github.com/digitalocean/doctl/archive/refs/tags/v2.11.0.tar.gz"
-  sha256 "4bb2de68b803d8cfd1343f64ed39d56788209947d37074f17d59d89ed31364fd"
+  url "https://github.com/digitalocean/doctl/archive/refs/tags/v2.12.0.tar.gz"
+  sha256 "12138f784059ffba2012b9355f01778c1feb5dd43aa3c43047dc988423709502"
   license "Apache-2.0"
   head "https://github.com/digitalocean/doctl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7884b1165282927de452a1d20c7c67c524dd44cf3ffcd39c788621b733894a33"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "80a49e43dd4588c4a86aa4d3b2a7cad3960b8c728a8630322a793b8ad271e742"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "80a49e43dd4588c4a86aa4d3b2a7cad3960b8c728a8630322a793b8ad271e742"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80a49e43dd4588c4a86aa4d3b2a7cad3960b8c728a8630322a793b8ad271e742"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b07a4c99980e0fa33f00d3d0f5e884a7434013e7737dcece951f0ad78b66cf43"
-    sha256 cellar: :any,                 x86_64_linux:      "672ffc6ea5026571ae872d820dbfa05759973a5d8fe1ff8f918062e661f8f9f6"
+    manifest_sha256 "7bd4d53ee1d8e9320002db047b771c1e5ccc6df7b29743ba56d99901a9f10604"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ecc9d3941c9d2a2fb4405a696f58bb87884198d3d9679e823574ec71b76b33c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ecc9d3941c9d2a2fb4405a696f58bb87884198d3d9679e823574ec71b76b33c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ecc9d3941c9d2a2fb4405a696f58bb87884198d3d9679e823574ec71b76b33c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bc62803971029729120c4e400e63b5fbd7e91ea2021b8390105846a002d07a32"
+    sha256 cellar: :any,                 x86_64_linux:      "7260fa90c17f0058b9531c34ca1d7645f9116cbbf87bc0db632bf764b95c6f13"
   end
 
   depends_on "go" => :build
