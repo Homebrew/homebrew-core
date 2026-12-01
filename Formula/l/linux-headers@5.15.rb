@@ -1,8 +1,8 @@
 class LinuxHeadersAT515 < Formula
   desc "Header files of the Linux kernel"
   homepage "https://kernel.org/"
-  url "https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.226.tar.gz"
-  sha256 "5f4e0c68d90472d31d57f97abab58cbaa8fbebaec6436c4d4c74bd089b3b66d7"
+  url "https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.227.tar.gz"
+  sha256 "57f3c4f643d5205da0dcc831807f91dc3fbe77366edf90bb397f54537b01e00f"
   license "GPL-2.0-only" => { with: "Linux-syscall-note" }
   compatibility_version 1
 
