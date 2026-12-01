@@ -1,8 +1,8 @@
 class SwiftSection < Formula
   desc "CLI tool for parsing mach-o files to obtain Swift information"
   homepage "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection"
-  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.25.0.tar.gz"
-  sha256 "49d959b5f36dfdb12f411a75ec53a2148f3ed7a4e0c518ba9b12e228635a5424"
+  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.28.0.tar.gz"
+  sha256 "6d1fdc03cf3a8885e064c5756df9d6516d57f6e8e14d8e9a6babc13ac2afe7a3"
   license "MIT"
   head "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection.git", branch: "main"
 
@@ -12,9 +12,9 @@ class SwiftSection < Formula
   end
 
   bottle do
-    manifest_sha256 "f33a7801b0a7f43c58b8e749b2d387ddaeaa80208d7d688d18eca3c412530085"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a27eb2b153feee43988b5e3a60950d530cd7f344b4f40f6d6509c160056ed24c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27cf48ae23eaf03ad08f271d8965c09cb9e4cb79260747cf05ab3f135cc420fa"
+    manifest_sha256 "4dcb070b72d0362c86c81b3c30ab22331807db637e7f9f566fc28be85c432c65"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68839ec62eff61c99e6e63117360ecc71d59cdc844e65c088329f0b028e70d51"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51745bcd535398ce4a5de749b10b690c0c06370dbca5815eec126176d5feceb5"
   end
 
   # The Package.swift file requires Swift 6.2 or later.
