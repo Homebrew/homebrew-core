@@ -1,10 +1,9 @@
 class Openimageio < Formula
   desc "Library for reading, processing and writing images"
   homepage "https://openimageio.readthedocs.io/en/stable/"
-  url "https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.2.0.tar.gz"
-  sha256 "fa94876cfbd4c817deaba81ced8bad4af2956689faf4085f277b20197cd70b4e"
+  url "https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.3.0.tar.gz"
+  sha256 "c6d1211d3869852032eaaffe9a22f964ff2fe0feeee6b93b115dfb57c50a816e"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/AcademySoftwareFoundation/OpenImageIO.git", branch: "main"
 
@@ -15,12 +14,12 @@ class Openimageio < Formula
   end
 
   bottle do
-    manifest_sha256 "c8986f5aa2565fb603824852e9deef96e9e1be92e3753d33b48a1247047458ea"
-    sha256 cellar: :any, arm64_golden_gate: "39a93aff673496178878499900c4b864e03764b56fc1c19b55b0a7250fe97bf6"
-    sha256 cellar: :any, arm64_tahoe:       "238db57652eb3b2d4d492d8ab8fc9372179af22a62e5c9e4197393952a645acb"
-    sha256 cellar: :any, arm64_sequoia:     "5763b5ab567eddd7e6264eefd0478ef0b43593b83657422b20fca731fa5c2414"
-    sha256 cellar: :any, arm64_linux:       "0697f7a17d188ba17119744938deb80e0293dc7bb1d137c0de153f7eb9f95798"
-    sha256 cellar: :any, x86_64_linux:      "799e9a45ae22b822fcacef3287711ccfc03fa275b122dad3789a6261562f32aa"
+    manifest_sha256 "cb6885c69405da4950810cb1d33e9c2462f5a9332e72584369289f5020d18654"
+    sha256 cellar: :any, arm64_golden_gate: "2dda99e3e0ed9a5830e5d7deff57cadad5cf2c7d6d85aa0a7172df00ca995cd5"
+    sha256 cellar: :any, arm64_tahoe:       "47532d60bdfdd913d7d58cc2d095efba50966da16bdb91b55756ea99acfa1623"
+    sha256 cellar: :any, arm64_sequoia:     "be5b75f3a463949a1ab091d6d63d12d4758fdde25a206dfec6d1dc716597c174"
+    sha256 cellar: :any, arm64_linux:       "0e9a3108b58b1a41f06ba9025b82d3e0ee13bd4bfb3fa219c2b1d57de77248ae"
+    sha256 cellar: :any, x86_64_linux:      "7c7b969786b99f0a503676d97795eab5c09a04e79623be4cf5e994309b3f518a"
   end
 
   depends_on "cmake" => :build
