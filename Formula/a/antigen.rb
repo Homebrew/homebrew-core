@@ -7,9 +7,8 @@ class Antigen < Formula
   head "https://github.com/zsh-users/antigen.git", branch: "develop"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "a1f8f6e0e13a869ae5af54dca9383598e00a59b963f602b0ea9da5898dc3aa3b"
-    sha256 cellar: :any_skip_relocation, all: "3256f387fafd0971b040e466f519ba6be88de0a5d98aec8310b173b8ebfed7a8"
+    manifest_sha256 "fb067145ca1362cea502351768099bc566281c1c5b0df0487ece611f08db3ad1"
+    sha256 cellar: :any_skip_relocation, all: "2d836ddb02f69b5e6d8701ae060c3f1ce0da53ac937d9998fe304a6f76d09920"
   end
 
   uses_from_macos "zsh"
