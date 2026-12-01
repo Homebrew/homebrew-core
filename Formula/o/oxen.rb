@@ -1,8 +1,8 @@
 class Oxen < Formula
   desc "Data VCS for structured and unstructured machine learning datasets"
   homepage "https://www.oxen.ai/", browsed: "2026-10-12"
-  url "https://github.com/Oxen-AI/Oxen/archive/refs/tags/v0.69.0.tar.gz"
-  sha256 "1fad231f6204683e517bd44cbc0c9b393ebe35802b4a27324e4460cc1e5fa41b"
+  url "https://github.com/Oxen-AI/Oxen/archive/refs/tags/v0.70.0.tar.gz"
+  sha256 "4ee3545c5b5999ff2129424c2b2c0e03544eadf530d4c29e412e9f1e64bc044f"
   license "Apache-2.0"
   head "https://github.com/Oxen-AI/Oxen.git", branch: "main"
 
