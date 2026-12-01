@@ -39,8 +39,8 @@ class Julia < Formula
   depends_on "openblas64" => :no_linkage
   depends_on "openlibm" => :no_linkage
   depends_on "openssl@4"
-  depends_on "p7zip"
   depends_on "pcre2"
+  depends_on "sevenzip"
   depends_on "suite-sparse"
   depends_on "utf8proc"
   depends_on "zstd"
