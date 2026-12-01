@@ -1,8 +1,8 @@
 class FfmpegAT8 < Formula
   desc "Play, record, convert, and stream select audio and video codecs"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz"
-  sha256 "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3"
+  url "https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz"
+  sha256 "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
