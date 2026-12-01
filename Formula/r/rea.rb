@@ -1,8 +1,8 @@
 class Rea < Formula
   desc "Reverse engineering CLI and MCP server for agents"
   homepage "https://github.com/morluto/rea"
-  url "https://registry.npmjs.org/rea-agents/-/rea-agents-6.10.1.tgz"
-  sha256 "e8cf08c9fa954e998fc8868c23fa8e5f518cdb9553488ec227b31a3bb6903150"
+  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz"
+  sha256 "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea"
   license "MIT"
 
   bottle do
@@ -35,6 +35,15 @@ class Rea < Formula
     end
 
     rm_r libexec/"lib/node_modules/rea-agents/native/windows"
+
+    gnu = "-gnu" if OS.linux?
+    mv node_modules/"@napi-rs/lzma/node_modules/@napi-rs/lzma-linux-x64-gnu", node_modules/"@napi-rs"
+    node_modules.glob("@napi-rs/*").each do |dir|
+      dirname = dir.basename.to_s
+      next if ["lzma", "lzma-#{os}-#{arch}#{gnu}"].include?(dirname)
+
+      rm_r dir
+    end
   end
 
   test do
