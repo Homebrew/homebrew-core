@@ -1,18 +1,18 @@
 class Neovide < Formula
   desc "No Nonsense Neovim Client in Rust"
   homepage "https://neovide.dev/"
-  url "https://github.com/neovide/neovide/archive/refs/tags/0.17.5.tar.gz"
-  sha256 "ea4449f4021edd7d6cdf814782ee971a615f8da51589302c989a17aac1bc5b9a"
+  url "https://github.com/neovide/neovide/archive/refs/tags/0.17.6.tar.gz"
+  sha256 "f6d5a58506444e292363a156369368345141bc1a0c1b2882e394ec1e72d2ed99"
   license "MIT"
   head "https://github.com/neovide/neovide.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4372ccaa741ad41d4904a7eb40d02c131f1f232802354113ffdaacb14a5fd607"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f8fb9172f2a59f333560c12e71682600ae70bcabb09373f237d022cd39b5da9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a30635bb51344ce5c2980f071a661903ba0142a52e81e002c6b709a6b961525"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "090f6ecdc9c725d429d786bd9a9d82b11a04b31873d2a0f65d0f53124f1bd841"
-    sha256 cellar: :any,                 arm64_linux:       "43258b099217779f0379d6ab50eb6ddf5ec609c81ed15e14932ec1057b76dbb2"
-    sha256 cellar: :any,                 x86_64_linux:      "7334936b2bbfab7cd652b52d1c8a4401bb0fb5476b1470e5b2d5df6012795f6c"
+    manifest_sha256 "0c0e4f45a0ca193b088e878a467a80d5e1d32dc7d429b275649e561b67f5f303"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f83c255242a1f6ce4e286598f18a2a2ba103c3a027e5a4a6dad0d4e3158f2e51"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db98a761f6458b8b8fcad8be85f19062f75beb359ab3fcf03d6e23812b62647a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9a211e8b964c3c0fafd93128086fcf8a0056ecc0e35fafa82114bad8a41d21c"
+    sha256 cellar: :any,                 arm64_linux:       "1e1316a6b485de1abe27dbef238038e2045a55e070af3494ad44bf76e022c2f3"
+    sha256 cellar: :any,                 x86_64_linux:      "cdd4b4445636750db78b6648c2feac6730e314e09c4b71835fe9960dffec91ad"
   end
 
   depends_on "ninja" => :build
