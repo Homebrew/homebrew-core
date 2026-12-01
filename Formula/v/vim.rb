@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated once a day
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1434.tar.gz"
-  sha256 "e7e9537ab33d2091c62a39eb990b4d6242d9064e0f63e7910777cd2ef0de97e3"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1439.tar.gz"
+  sha256 "1470d492751c80c5ee312135602410b59efda32fda3ccc32acd35f6fbc5383b3"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
@@ -21,12 +21,12 @@ class Vim < Formula
   end
 
   bottle do
-    manifest_sha256 "e4e02d60c4d1b474349d7ef25c4bdc99d9d33fa03f1f25586551ce18d53c08b7"
-    sha256 arm64_golden_gate: "9041fe4db0101bdf622340d68996a6171c47c0dc1e8e478a097be966fae04aec"
-    sha256 arm64_tahoe:       "707c4290d6b396aa7cc76576662b32edce6861d5cac19e58d4e3c16239f0cac0"
-    sha256 arm64_sequoia:     "acb62a48e156c68b32fe43b3d223a815a3de9f17b84793cd5164e33e8619fc30"
-    sha256 arm64_linux:       "79c7ead316f98d64fdbb3d13ed2598513cb9309699ab618e715dfacfdda24da6"
-    sha256 x86_64_linux:      "cf3206987da4c112fa89bb7169818c5ae8627fc97ee7386df5bfcdb56b7beb0f"
+    manifest_sha256 "4810bf1e3f809319df74151b7fd7e3070727838dffe9449087f4052ec40b77f4"
+    sha256 arm64_golden_gate: "050088c96cdbd32fbfbacc0e43cae425707d342672de3770cae452c8e5cbb73e"
+    sha256 arm64_tahoe:       "81db20a0ce649db45ce47b82a9cbac8359224d788973ec982bb94e5f0af5a66c"
+    sha256 arm64_sequoia:     "9f6eac2411821eebd423d45918ce15301c3431b2832c6392bc8705714b639694"
+    sha256 arm64_linux:       "324911e2b762bce1b5e70da3c763a331a5e247e272b58e301ec5152b8f98810e"
+    sha256 x86_64_linux:      "512650545215076b369a621c2c2f78554f816c737699985c8782f84de5427d11"
   end
 
   depends_on "gettext" => :build
