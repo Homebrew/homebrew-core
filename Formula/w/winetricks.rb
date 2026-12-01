@@ -12,12 +12,13 @@ class Winetricks < Formula
   end
 
   bottle do
-    manifest_sha256 "2ed1583bb2d8da5e584fecf39fffbba1a13ce25b1aee57b4470cc8ef92087b40"
-    sha256 cellar: :any_skip_relocation, all: "ae2359e4cc84f0b29407d3e4d8824c14ea950f107016b24bc2edf4c01b54485c"
+    rebuild 1
+    manifest_sha256 "9c8fee4bdd3c2ccb62d983f2d00d6cf3ec6a0c8eb1944e87856ed9710a9eaa56"
+    sha256 cellar: :any_skip_relocation, all: "f37e77b2f9a4e2c95bdc62ea63ac823e80a290b8720118b0369144f7a293b3d4"
   end
 
   depends_on "cabextract"
-  depends_on "p7zip"
+  depends_on "sevenzip"
 
   uses_from_macos "unzip"
 
