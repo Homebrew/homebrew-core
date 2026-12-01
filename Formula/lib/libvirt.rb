@@ -1,8 +1,8 @@
 class Libvirt < Formula
   desc "C virtualization API"
   homepage "https://libvirt.org/"
-  url "https://download.libvirt.org/libvirt-12.9.0.tar.xz"
-  sha256 "dcf579d8a949f4cbf56820529d48f200382a48ea12855ffded7c16a189353cd7"
+  url "https://download.libvirt.org/libvirt-12.10.0.tar.xz"
+  sha256 "1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://gitlab.com/libvirt/libvirt.git", branch: "master"
