@@ -12,12 +12,12 @@ class FonFlashCli < Formula
   end
 
   bottle do
-    manifest_sha256 "bf5af32f0d80f8e899d48945b3ec87a68cd38baf05eb3784e3267acbc55075db"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e30e6f873b0b5418ad06a74fe7f008f9bfedbc6e72f3a612db02029522c7fe47"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b5d39fe8115ce5355f39a4f901c9a715e1b0517afd1ffadc7930299bec5da89"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "299caba41698f5768bcf0a7a311f79834cee9374885e425e9aca322baa761864"
-    sha256 cellar: :any,                 arm64_linux:       "aaa992f0aafc7b27a031927d87a2b5711990291d3157cef7cd2e6eaed64ba092"
-    sha256 cellar: :any,                 x86_64_linux:      "f0aefc0cada2601c90e7bc530c3061e7c8f36a9199064b554d6f1ab45f42102f"
+    manifest_sha256 "4a2f6833a9e8809197c0f9e777bba83e7394ca367f4380ac40a9ab51e453161a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c941f7f08fa5b28410381ed04d81fb8e1b56d7288819e86060e2c6bf4075244e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "31021f43851a452e9520005485716a3618cbd53f22a98b9def5bc24defb343d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2cc545da382ed437909ca8756ec5da44b3e0b0e1ad697f077ede2f537e3e9623"
+    sha256 cellar: :any,                 arm64_linux:       "2b024b1a09cbb1a497ada7738517c91a33f31490b146cafa78ceaf55f83c193a"
+    sha256 cellar: :any,                 x86_64_linux:      "9affde920084da517235cff2c3d1bcc64444d3c6c858956d260fb16e6838f357"
   end
 
   uses_from_macos "libpcap"
