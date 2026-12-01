@@ -1,19 +1,18 @@
 class GetIplayer < Formula
   desc "Utility for downloading TV and radio programmes from BBC iPlayer"
   homepage "https://github.com/get-iplayer/get_iplayer"
-  url "https://github.com/get-iplayer/get_iplayer/archive/refs/tags/v3.36.tar.gz"
-  sha256 "9a70383143b6e3f43ee079f551b7f5719037ada86eb48d9defc66e00e619d996"
+  url "https://github.com/get-iplayer/get_iplayer/archive/refs/tags/v3.37.tar.gz"
+  sha256 "8986ddb5317847c8c00735e0f688ae48a355aaa541ab3eb72bed7096becc3ccc"
   license "GPL-3.0-or-later"
-  revision 4
   head "https://github.com/get-iplayer/get_iplayer.git", branch: "master"
 
   bottle do
-    manifest_sha256 "566f339ab444f1b5932f3e3242dae26f525a9a020c07694435c6a9ec50f07cac"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82ce824f54caf6a105dbcf29a9aa7b6effb5e4d5dd06a248a6e921ff483ca95f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82ce824f54caf6a105dbcf29a9aa7b6effb5e4d5dd06a248a6e921ff483ca95f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82ce824f54caf6a105dbcf29a9aa7b6effb5e4d5dd06a248a6e921ff483ca95f"
-    sha256 cellar: :any,                 arm64_linux:       "9154ceb31495bbfd0c304f0bf25c8fd5ea8772eaf4c176dc9a81adacde7f3511"
-    sha256 cellar: :any,                 x86_64_linux:      "a7db2af44941242c718fe795063c5ecc8b1cb79fea00918788b36664f6ba3b6b"
+    manifest_sha256 "8dff0c9704d4de35816fd5811497e8fe4d4e2497e9581b5f5eba53741dfa71d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
+    sha256 cellar: :any,                 arm64_linux:       "7bab9eec61ef456ec5ecbd1798728551fb7181071b2417dd4d2a8eec2e9309a3"
+    sha256 cellar: :any,                 x86_64_linux:      "dd52e35cdcf5846236cc27562cb818179cf3e885bfc06893ec71aaaeddd11b65"
   end
 
   depends_on "atomicparsley"
@@ -73,8 +72,8 @@ class GetIplayer < Formula
     end
 
     resource "CGI" do
-      url "https://cpan.metacpan.org/authors/id/L/LE/LEEJO/CGI-4.72.tar.gz"
-      sha256 "babc1ca72db188083a1c3812debe88c4473b943b1f7c662281cd57c580a8bdd9"
+      url "https://cpan.metacpan.org/authors/id/L/LE/LEEJO/CGI-5.02.tar.gz"
+      sha256 "47637ad0413c527e00e1249d14dba0c234073ad4bef09746fafd73dd85ded665"
     end
 
     resource "Clone" do
@@ -98,8 +97,8 @@ class GetIplayer < Formula
     end
 
     resource "HTML::Entities" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.86.tar.gz"
-      sha256 "5305e1d5faa70ee0aa282d85a5c9aa93911e8c7afa590ad1ced5703a544e20f6"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.87.tar.gz"
+      sha256 "04342b30b3b1675041b28cfecb693a3d3a0c051587cc40b746a7f9a72a7e3b8a"
     end
 
     resource "HTML::Tagset" do
@@ -207,15 +206,15 @@ class GetIplayer < Formula
   end
 
   resource "Mojolicious" do
-    url "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.51.tar.gz"
-    sha256 "56ddea0c74f65ed17d3d5eff2b79ff2f151a0ccb2b6aa63e3fe94bdd52e1de09"
+    url "https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.54.tar.gz"
+    sha256 "8568cdd99a2a7efd568920c504f00a2e5a86f063b7fd1c89552533b5309773bd"
   end
 
   # macOS perl's LWP::Protocol::https only finds CA certificates through Mozilla::CA
   resource "Mozilla::CA" do
     on_macos do
-      url "https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261020.tar.gz"
-      sha256 "1aeed97a463389e582e085e82de03ae0bffae74d46cf8ee4c511341e5508c21d"
+      url "https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261105.tar.gz"
+      sha256 "b29dfd05d0f0038091fab9d7a184e8e476bc24fb5de5963cd23d21d262e0be10"
     end
   end
 
@@ -244,7 +243,7 @@ class GetIplayer < Formula
   end
 
   test do
-    output = shell_output("\"#{bin}/get_iplayer\" -f --refresh-include=\"BBC None\" -q dontshowanymatches 2>&1")
+    output = shell_output("#{bin}/get_iplayer -f --refresh-include='BBC None' -q dontshowanymatches 2>&1")
     assert_match "get_iplayer #{pkg_version}-homebrew", output, "Unexpected version"
     assert_match "INFO: 0 matching programmes", output, "Unexpected output"
     assert_match "INFO: Indexing tv programme schedules", output,
