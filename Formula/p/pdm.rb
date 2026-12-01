@@ -9,12 +9,12 @@ class Pdm < Formula
   head "https://github.com/pdm-project/pdm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "85bbb8cc71ad39dca0416dd13998be7c110b931731b9566e43d3ecece1dc2f2e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04c845211ee1df4d0ca2b3e436215f2a13861318a4aa28b27d9283dabcf47b1a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3854b663965e2a154fdca17d1c7be8cd5329d8152e924094f3b72e67a2366ed5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2fadf7e0d1dad58c6071c967e91920d988f8d3f6e3d7efa87cae84f505cbddf"
-    sha256 cellar: :any,                 arm64_linux:       "ba835681c01f7f837bcd4cfc74b53e4d86885344314c40c8c41be6c922276257"
-    sha256 cellar: :any,                 x86_64_linux:      "1b7f6a6283c27be466fae01453ea2d7ae8293d3d00391e466b1ed0af00789c66"
+    manifest_sha256 "b6a27d16eae4a6b5243d8c2dff098c5876b629f454a28d6664aa1f39166a6995"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a51e86036209c412ed07af75770508ccfaa45c86585fd08389270c68f4b55d7c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f90f905a312af22f1b76f08354df94ca7558d180972ebce858c189d69bdeb7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae77b82470f93f443c579a6befcfb9a043cee6469a8f67e8f547ac48d6873fb5"
+    sha256 cellar: :any,                 arm64_linux:       "7d7d40675b4cb9114b92ade700bb0924ef9e94118b44af55f108b4b95bcffa79"
+    sha256 cellar: :any,                 x86_64_linux:      "a77191a92d0834c9066083a798d9dacc7498d75604301272727ccc50402fe388"
   end
 
   depends_on "certifi" => :no_linkage
