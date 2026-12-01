@@ -1,9 +1,9 @@
 class Guile < Formula
   desc "GNU Ubiquitous Intelligent Language for Extensions"
   homepage "https://www.gnu.org/software/guile/"
-  url "https://ftpmirror.gnu.org/guile/guile-3.0.11.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/guile/guile-3.0.11.tar.xz"
-  sha256 "818c79d236657a7fa96fb364137cc7b41b3bdee0d65c6174ca03769559579460"
+  url "https://ftpmirror.gnu.org/guile/guile-3.0.12.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/guile/guile-3.0.12.tar.xz"
+  sha256 "3054cf7d383eb94c3e197e0cfb1389c3da07d2259a918a4166eb257badba5359"
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
