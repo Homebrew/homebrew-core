@@ -2,11 +2,12 @@ class Coconut < Formula
   include Language::Python::Virtualenv
 
   desc "Simple, elegant, Pythonic functional programming"
-  homepage "https://coconut-lang.org/"
-  url "https://files.pythonhosted.org/packages/06/f4/38f315a1d8568257a74fe482e925368a2ef4bccc9b1d5751f003570bccc5/coconut-3.2.0.tar.gz"
-  sha256 "0c64554deef3a35b2688368315cc2087dd8244e1b13d6b869fe5c2e679d6a0ad"
+  # https://coconut-lang.org/ is not reachable
+  # TODO: report to the upstream
+  homepage "https://github.com/evhub/coconut"
+  url "https://files.pythonhosted.org/packages/18/46/1b5bc1296e9b0aa36d24137eceffac033031aa1b10177692f74113c7f595/coconut-3.3.0.tar.gz"
+  sha256 "7d25ca5f2a6b6fe79902b06e466e7bbbfe2a3a34935586d79bf349dca537bd38"
   license "Apache-2.0"
-  revision 4
 
   bottle do
     manifest_sha256 "a908729f8c9faeaa3ee5a7694cc1c4435556198861215e7c74238a19cd23bd5c"
@@ -20,8 +21,8 @@ class Coconut < Formula
   depends_on "python@3.15"
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
-    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "async-generator" do
@@ -30,8 +31,8 @@ class Coconut < Formula
   end
 
   resource "cpyparsing" do
-    url "https://files.pythonhosted.org/packages/a4/a4/b1519d785b1964ddde4bbb1a3675e5442c1af1dc4c6fe27d36adf54a97c4/cpyparsing-2.4.7.2.4.3.tar.gz"
-    sha256 "e69499f9f84c89421ed642c0be5cb27e670a5b1b4eda6d21f64418d8baf13a38"
+    url "https://files.pythonhosted.org/packages/15/15/4f0a5ddce57656b21fbd3b4423ee83df22cf07499623cdee97ce56f3ff9d/cpyparsing-2.4.7.2.4.4.tar.gz"
+    sha256 "3729ae7ad7e36338353638cd947580b25010f7646ca8b8e8d5f5c565771e4ac7"
   end
 
   resource "idna" do
@@ -70,8 +71,8 @@ class Coconut < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/69/4a/82d61476a1ccc20d43d0805724c5de4baa4971131a8db1816705ef53fe16/wcwidth-0.9.3.tar.gz"
-    sha256 "dfe7cfbd4cb59db9fe0931bd6091ab4a95b3acc5d56bfb50fa9fef0ccba5dc5c"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
 
   def install
