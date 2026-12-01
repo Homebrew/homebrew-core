@@ -4,6 +4,7 @@ class Trimmomatic < Formula
   url "https://github.com/usadellab/Trimmomatic/archive/refs/tags/v0.41.tar.gz"
   sha256 "ad4cd81f665a6b8b066fc9513cd4a13612fa98f06ada27988473248ee6110ad3"
   license "GPL-3.0-or-later"
+  compatibility_version 1
   head "https://github.com/usadellab/Trimmomatic.git", branch: "main"
 
   bottle do
