@@ -6,8 +6,8 @@ class Neovim < Formula
   head "https://github.com/neovim/neovim.git", branch: "master"
 
   stable do
-    url "https://github.com/neovim/neovim/archive/refs/tags/v0.12.6.tar.gz"
-    sha256 "8629fdc5eb951daf89a76f68cad12f2f1e03fab0d539150ba3fe6d177d254b7f"
+    url "https://github.com/neovim/neovim/archive/refs/tags/v0.12.7.tar.gz"
+    sha256 "9cf5b3019131c9394ac4dcf3599ff332872ad351c75e1eef3c6868dc521370e5"
 
     # Keep resources updated according to:
     # https://github.com/neovim/neovim/blob/v#{version}/cmake.deps/deps.txt
