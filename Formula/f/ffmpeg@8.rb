@@ -1,8 +1,8 @@
 class FfmpegAT8 < Formula
   desc "Play, record, convert, and stream select audio and video codecs"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz"
-  sha256 "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3"
+  url "https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz"
+  sha256 "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
@@ -14,13 +14,12 @@ class FfmpegAT8 < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "3fb80cad8e60682b03a97357ac5b204762b9e61b08c26a52225e24004929394c"
-    sha256 arm64_golden_gate: "0115511f55079c8c925623c5b0b8932f149812e719cd881fc38ed39ae4ec7582"
-    sha256 arm64_tahoe:       "1b72e42cf496800d851455be25a4d53a501053f4eb130671724a2a333f1c4176"
-    sha256 arm64_sequoia:     "571de74a9d5d4f2f3d794ce992a3eb1bd6a53c4f9c66f6f7f95348a25df341ea"
-    sha256 arm64_linux:       "4fbbce99b286be3131368afd48cee4f5870127d1009cdb68a7058c117b7198c7"
-    sha256 x86_64_linux:      "9c168352ad9e464bbb227355cb21ccd39a89bd874735e658b1a5de4b7ed74816"
+    manifest_sha256 "247b1f2ef1b4abc7a9c55385644e546d036cdcb29d1d5755f019f73dd01ce3ff"
+    sha256 arm64_golden_gate: "56fe8bc649bc2e74488e30024c194f282ab28beaa4ce5be8bd9064d222077621"
+    sha256 arm64_tahoe:       "c642acb7b9e1718c69d5094177a42f40511e8d441b931b3198b0971a1fcde51e"
+    sha256 arm64_sequoia:     "72478ce30da59f9b58c82c52f97f62b3a1664812c3b3696364bc42b0a72c3578"
+    sha256 arm64_linux:       "5a48b55a666351f6253dcc050ad369b17818e67d81105dbc886e2247e82c29ff"
+    sha256 x86_64_linux:      "8ba433dc0cf6b8e4a948488b17625e56319129e4d28148476b8e291ee6e5c942"
   end
 
   keg_only :versioned_formula
