@@ -17,7 +17,7 @@ class Winetricks < Formula
   end
 
   depends_on "cabextract"
-  depends_on "p7zip"
+  depends_on "sevenzip"
 
   uses_from_macos "unzip"
 
