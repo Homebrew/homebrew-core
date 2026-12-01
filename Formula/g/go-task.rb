@@ -1,8 +1,8 @@
 class GoTask < Formula
   desc "Task is a task runner/build tool that aims to be simpler and easier to use"
   homepage "https://taskfile.dev/"
-  url "https://github.com/go-task/task/archive/refs/tags/v3.54.0.tar.gz"
-  sha256 "d9e92770c2c18f135701431d04bb24fb77b5f13464699683892bdfc0b26f2eb8"
+  url "https://github.com/go-task/task/archive/refs/tags/v3.55.0.tar.gz"
+  sha256 "46dd88f70bfb2bb5592a535c3dc59a8f05c7422ef26ccc17b59bef758b16633b"
   license "MIT"
   head "https://github.com/go-task/task.git", branch: "main"
 
