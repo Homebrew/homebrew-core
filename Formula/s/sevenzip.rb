@@ -9,12 +9,12 @@ class Sevenzip < Formula
   head "https://github.com/ip7z/7zip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8607fe16b72bc663ca60ec4654929b649842030c2cdc863551edd25b0bada454"
-    sha256 cellar: :any, arm64_golden_gate: "28e834b5f6d943cf336273c6b8c6c72be8a52180ff75aa6750551a7cdd9a4311"
-    sha256 cellar: :any, arm64_tahoe:       "02b5ee9892c402efad773bdcfbc33bb34648870258ae090190b66f1bd2356a1a"
-    sha256 cellar: :any, arm64_sequoia:     "3a2a69f415e709b3f961f1ef9596537bc82d611359bfe6c494ad085281a17aa3"
-    sha256 cellar: :any, arm64_linux:       "10536f87eb1dd82571a7892b111398be2dde23c4eed328db358963db821cd7a4"
-    sha256 cellar: :any, x86_64_linux:      "984a1b4e195d3913dbf530389f5c8bf7815e51ecd890a4be70f7352e8a0a3804"
+    manifest_sha256 "5ca0e3b6281674705d0795be3db0e6e14cbf9e88c5bdde6a12fd75296c6e30b8"
+    sha256 cellar: :any, arm64_golden_gate: "320340a333293aa54d18ba5fc0d572e60cc271a57c49db2635aacc83481b1733"
+    sha256 cellar: :any, arm64_tahoe:       "634f2c2ddeb348c0ed2780aa584ac3ee8d95b587f8abcc47ec5adec4860b733a"
+    sha256 cellar: :any, arm64_sequoia:     "fa89c774500f79f27c4d50c5808f5c71b35343100781a0bceb8229c1f5097398"
+    sha256 cellar: :any, arm64_linux:       "34ed5a7eec4ba655e0940ccff6fa020237e2ab77b18876dc1d61d3dbef6d9383"
+    sha256 cellar: :any, x86_64_linux:      "b49a68c8dff486fd2f15b863c5cccfb3f1a28e38cc314defd6e0d2501c4b4ed3"
   end
 
   # TODO: remove after p7zip is replaced by sevenzip
