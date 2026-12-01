@@ -4,17 +4,17 @@ class Fontforge < Formula
   url "https://github.com/fontforge/fontforge/releases/download/20251009/fontforge-20251009.tar.xz"
   sha256 "69046500185a5581b58139dfad30c0b3d8128f00ebbfddc31f2fcf877e329e52"
   license "GPL-3.0-or-later"
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/fontforge/fontforge.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d58f7e3d3f1ee272e884e394a585655223198aba36dbb7ee0c67fc89ecd91745"
-    sha256 arm64_golden_gate: "a8ff8c423ea70084dc6a4aa283a02218a886c178651d279d6145561ce02b890e"
-    sha256 arm64_tahoe:       "948b9316231286de096b7eb1280d76f4acd95dc7b16022778779f033fa7f9e68"
-    sha256 arm64_sequoia:     "0aa8a1eefb610f88d69df38272c31586fc08cec9a417218cfc1bf062cb6fe569"
-    sha256 arm64_linux:       "5e9c304c85c9205f09d0898d7fd5d8fac554ae18f6fc3758f4ff349ef0e9c9a2"
-    sha256 x86_64_linux:      "4152ba5e970bc9a9aa2e4118dc379989c674d218b4d70be33ab21a36749833d6"
+    manifest_sha256 "a4a502403562afcaf0a403c415fcdbdb8c43cb43e5a9c366ffe2b3766b3d1ae5"
+    sha256 arm64_golden_gate: "6d8dec9d8ccbc6e91d5924b790efe2d6ef0d5dff55cf9a2becb1ae843f4ef862"
+    sha256 arm64_tahoe:       "ccaf8765b85d418468852c583863f847546889cf26f5d93a3b3120d6ab088a46"
+    sha256 arm64_sequoia:     "ca674b6333001b5df677f13d57b766d7ae6e3eb1b2ec2c6f146cc78a1e8aa58d"
+    sha256 arm64_linux:       "76c06ec6e78f5c80464f3128048cb5fce85e2a4ed7a6b53887abc9c0534f61e0"
+    sha256 x86_64_linux:      "417b4a9aae4b4f0be817d2f3206664a65df23dd8a884de78be81fd8149535b05"
   end
 
   depends_on "cmake" => :build

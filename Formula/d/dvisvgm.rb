@@ -4,17 +4,15 @@ class Dvisvgm < Formula
   url "https://github.com/mgieseki/dvisvgm/releases/download/3.6.1/dvisvgm-3.6.1.tar.gz"
   sha256 "d6aab13136de758e91530a009ace194c84d909dbdb8efa8fa5721de71ff298d8"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
-    manifest_sha256 "63d6b0c834e5865412a6148e9e3d4fdde4763181ce5f121b0762c9f6491b459a"
-    sha256 cellar: :any, arm64_golden_gate: "ef655c8dc053c689b399df4a8da5d55d4e19968019a2d70f877384189ffc50cf"
-    sha256 cellar: :any, arm64_tahoe:       "3d504c75913809888cf7a8a147d4702ce78f4c358a7345a122124cddb3d2feb3"
-    sha256 cellar: :any, arm64_sequoia:     "09d6ca853a0686c642b72786193f020364f9f5084f729eaac086e406506e6a1e"
-    sha256 cellar: :any, arm64_sonoma:      "2db4ad858a6a26f049e1cf72697e7db0c93d0a98258a7786afeef86091131c86"
-    sha256 cellar: :any, sonoma:            "21157de79def66e80a80b7384177640a45a35eb42f27c99715ab0239f3840284"
-    sha256 cellar: :any, arm64_linux:       "6ef5f92cec2ecd544e9f911777571880c1ff720b285f7cf85fdb1f2efa5236a7"
-    sha256 cellar: :any, x86_64_linux:      "38ac2045863a947fa12434694125f03b3c03971a50b3958f388f6ea20e367a53"
+    manifest_sha256 "8eaf97aee40c65cf5b113f99a89234a16dac3b9ce10270386d2d13dc9d6c89ec"
+    sha256 cellar: :any, arm64_golden_gate: "bee85873dda8022d96ac883696704b8b6f6058047ef5cfef95130162baa697b0"
+    sha256 cellar: :any, arm64_tahoe:       "ff178e800e2afe1283f9e07b0c20d1a5c3ab58ab9eadd4cc82c146d2aea5ebec"
+    sha256 cellar: :any, arm64_sequoia:     "f5281b7c90f19f6b25e0f024603ff0e03a2f0d7264d921923f385658381398b7"
+    sha256 cellar: :any, arm64_linux:       "ed93d364ad7916fdec71db994b71cdae5b9abf9a580f3f7f171c1d90f8113568"
+    sha256 cellar: :any, x86_64_linux:      "ba6832d54d37f01c3c22bb9407a3cebb5b5d9483539b5f2a3a5d8ecdf1b472c1"
   end
 
   depends_on "autoconf" => :build
