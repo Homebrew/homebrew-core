@@ -4,12 +4,12 @@ class WhodbCli < Formula
   license "Apache-2.0"
 
   stable do
-    url "https://github.com/clidey/whodb/archive/refs/tags/0.139.0.tar.gz"
-    sha256 "ae7dbf583abe552caf83b1e535f3a3b753d9fdc062a537c76fe69864b86cf186"
+    url "https://github.com/clidey/whodb/archive/refs/tags/0.141.0.tar.gz"
+    sha256 "10f6c962c2dd05df0294fea66a6ff6f261da49c1a80d713099450424af07e523"
 
     resource "baml" do
-      url "https://github.com/BoundaryML/baml/archive/refs/tags/0.226.2.tar.gz"
-      sha256 "09aa8182dd9bb674a6aa78733052b35720c2d9c763422e579fcd2b846f3e26b9"
+      url "https://github.com/BoundaryML/baml/archive/refs/tags/0.226.3.tar.gz"
+      sha256 "49e6863ba52eaacd8dbc08997e977923489940a97e23930c8802edb569476fcb"
 
       livecheck do
         url "https://raw.githubusercontent.com/clidey/whodb/#{LATEST_VERSION}/core/go.mod"
