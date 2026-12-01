@@ -1,8 +1,8 @@
 class LibvirtPython < Formula
   desc "Libvirt virtualization API python binding"
   homepage "https://www.libvirt.org/"
-  url "https://download.libvirt.org/python/libvirt_python-12.9.0.tar.gz"
-  sha256 "598b85cd1f5e94b97684b725cd45a65f6ab734c6edaa61d4aec98721f30e9401"
+  url "https://download.libvirt.org/python/libvirt_python-12.10.0.tar.gz"
+  sha256 "a9ba640a820cc13ec76c6136375e15db624dbf9980acb45a823f05a7a9fb15f3"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class LibvirtPython < Formula
   end
 
   bottle do
-    manifest_sha256 "c4d43844646cb1c4a2ab50880f49ad69fe88580e1a6887798d5f5b7f804867a2"
-    sha256 cellar: :any, arm64_golden_gate: "87ba5e625d38aa12810e6f0c3926104129e5e75c5d60c31de3a0efed959ce01d"
-    sha256 cellar: :any, arm64_tahoe:       "aa5358083a0d8b4b756d4ffa19eddb6f044c446c226d406632b91348243f30d1"
-    sha256 cellar: :any, arm64_sequoia:     "6de51deb46723dc43f314d0a404d197cadccf14b713e92713af3e94f04d98024"
-    sha256 cellar: :any, arm64_linux:       "01bb81197894d1be4d5ef1ce3f8f614528bdffb7c8c2de1aefe088a916b49a37"
-    sha256 cellar: :any, x86_64_linux:      "ccfbc32b3a62bd2b2684b08a0a75e02c7032e55264bddfa89ab21216ba95a34b"
+    manifest_sha256 "c382826f9c7ffedc21edffe8565920476a952ae469b16026b59716157abaf99f"
+    sha256 cellar: :any, arm64_golden_gate: "56283cd2e200d498a453d9057be96288329d086a226241689a6e7e87924042aa"
+    sha256 cellar: :any, arm64_tahoe:       "e30cd3c7040660855905b5e0ab45ee97625a32edb2d43a00105d5431c49dafa5"
+    sha256 cellar: :any, arm64_sequoia:     "40cd98d3c0177c0bee2edbed953ed97044d96f5a7661948ab9b465c1d8af6573"
+    sha256 cellar: :any, arm64_linux:       "98d3502edff39d7a854f6c35785fa4661c68fc49e439762c7f505aa8b59676aa"
+    sha256 cellar: :any, x86_64_linux:      "dacfdd30e3049872ccbb2b8089d907c9e52d5a8c55faa376d3ada71cc3ada01c"
   end
 
   depends_on "pkgconf" => :build
