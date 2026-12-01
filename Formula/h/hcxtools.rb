@@ -1,28 +1,24 @@
 class Hcxtools < Formula
   desc "Utils for conversion of cap/pcap/pcapng WiFi dump files"
   homepage "https://github.com/ZerBea/hcxtools"
-  url "https://github.com/ZerBea/hcxtools/archive/refs/tags/8.0.0.tar.gz"
-  sha256 "4cc9dfe7ab2c7d5cc5f39f887741499b146ee14d0a50bda8113025a0041b3c1e"
+  url "https://github.com/ZerBea/hcxtools/archive/refs/tags/8.1.0.tar.gz"
+  sha256 "485ec335cbf51ff418590a94033aae7b8e8d10c73ff9c61243602a27bfd9f9f0"
   license "MIT"
   head "https://github.com/ZerBea/hcxtools.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bef76f14967edd9513689a89a3d6cb00851f67c0001caee29a60ff627d3399af"
-    sha256 cellar: :any, arm64_golden_gate: "98183e96545a092ed009d64af62b20a816596237508f25db979d2da8af3bb86b"
-    sha256 cellar: :any, arm64_tahoe:       "e4c48db281a4b647b10e3caf618616a387b4c930b760004c0add9300b8412627"
-    sha256 cellar: :any, arm64_sequoia:     "a8089fea0f570e9a3e88c29d4b50f32dd47da0eb264b674e78a3b0a4b5eb6e9f"
-    sha256 cellar: :any, arm64_linux:       "16f91834b3818bb58d7997798e3ee50878b43f0bb8a7fc94ef07f09fbc08a62a"
-    sha256 cellar: :any, x86_64_linux:      "784ee30bcf3f39ebe59054c25a3719187391ecd3d734dfd8d64e7071038d32cc"
+    manifest_sha256 "c2aa0c626a7021deae8846558805c9a75d815a175661a8cec5918a046f96593f"
+    sha256 cellar: :any, arm64_linux:  "2961da3a9a108cdc9289af339a16c6f3b66e4fe521c943b0fb4c11a55021be2e"
+    sha256 cellar: :any, x86_64_linux: "f5341ec756543df027c59f82950e4f2666a586795c0d64ac25dc05b956f4cd84"
   end
 
   depends_on "pkgconf" => :build
+  depends_on "curl"
+  depends_on :linux
   depends_on "openssl@4"
+  depends_on "zlib-ng-compat"
 
-  uses_from_macos "curl"
-
-  on_linux do
-    depends_on "zlib-ng-compat"
-  end
+  deny_network_access!
 
   def install
     bin.mkpath
