@@ -1,8 +1,8 @@
 class Libvirt < Formula
   desc "C virtualization API"
   homepage "https://libvirt.org/"
-  url "https://download.libvirt.org/libvirt-12.9.0.tar.xz"
-  sha256 "dcf579d8a949f4cbf56820529d48f200382a48ea12855ffded7c16a189353cd7"
+  url "https://download.libvirt.org/libvirt-12.10.0.tar.xz"
+  sha256 "1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://gitlab.com/libvirt/libvirt.git", branch: "master"
@@ -13,12 +13,12 @@ class Libvirt < Formula
   end
 
   bottle do
-    manifest_sha256 "317df76dfbd5b129f803aac20ce7a31ce9f93b4277b40a886ce11b48a40d861e"
-    sha256 arm64_golden_gate: "87f2580b12b4572174a6c8f9f2e3bdf7202aa5b75c7349db6ef11321fa723af4"
-    sha256 arm64_tahoe:       "8e8aa7abfdaf2b30fc74525c460a5bada300369c9e0cbc456ad3cef1bfbfc7e8"
-    sha256 arm64_sequoia:     "f2cbea9a9e7360ebd9aa71634244892a002df0da6cc0aebe014e3a311b880be6"
-    sha256 arm64_linux:       "a83cbb81b3dd9fc92d2c7f2bb5afbf1645b8b40eaf9f9506cbf167198b40803f"
-    sha256 x86_64_linux:      "080b9c726f537e5d21cdadaf0358e421c394f0ebeb93a94ff1947d804813ca45"
+    manifest_sha256 "83f4d830c054092c12f90fe77516083e41ee6205d31adc3698e63ddf7a10bd83"
+    sha256 arm64_golden_gate: "3b3beb9d52e9c881e2c46fd8c926be742b9d1c8c18b9b3b181616c6ec52a691c"
+    sha256 arm64_tahoe:       "0c5daa608d6c878ef9806822a814483e456b0e99500d0594a45f568ea07ae8bb"
+    sha256 arm64_sequoia:     "3d8ec21506618e6d7006e95655b1205aed199a5c0116e2951ec8c741fd69b4e9"
+    sha256 arm64_linux:       "24b6a241d7b182742c17c5fbe76205d30be25c846effccfcf3e7e2101008ece8"
+    sha256 x86_64_linux:      "7f3349157bbbd2ac726072d54e61d1b73c6eeb41c5942948d1e9bba3eef97887"
   end
 
   depends_on "docutils" => :build
