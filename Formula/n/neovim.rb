@@ -6,8 +6,8 @@ class Neovim < Formula
   head "https://github.com/neovim/neovim.git", branch: "master"
 
   stable do
-    url "https://github.com/neovim/neovim/archive/refs/tags/v0.12.6.tar.gz"
-    sha256 "8629fdc5eb951daf89a76f68cad12f2f1e03fab0d539150ba3fe6d177d254b7f"
+    url "https://github.com/neovim/neovim/archive/refs/tags/v0.12.7.tar.gz"
+    sha256 "9cf5b3019131c9394ac4dcf3599ff332872ad351c75e1eef3c6868dc521370e5"
 
     # Keep resources updated according to:
     # https://github.com/neovim/neovim/blob/v#{version}/cmake.deps/deps.txt
@@ -83,12 +83,12 @@ class Neovim < Formula
   end
 
   bottle do
-    manifest_sha256 "f6afbcef77ebe406c9aa8dc387795898aa27773351d90474f4bc821182b064fa"
-    sha256 arm64_golden_gate: "cb3a81a4a98cd20e17968e1d8fde4b0b4f52277ab92e3163c6d05157504e33ce"
-    sha256 arm64_tahoe:       "0c4372daf046ead32eda05f3b2d98be59ae59942dcdd5040f97eab7e6c04dcec"
-    sha256 arm64_sequoia:     "5aec5f3fdaf78c6bd269d083b2e64e2dbc260bff96496c2f15f9ea07a78b6dd6"
-    sha256 arm64_linux:       "ed148c408252851a051c271275049b83661ee7b18ab5ef2ef328de5f4d16833b"
-    sha256 x86_64_linux:      "dcb0240a8ce7c20755201e4fde5e5340b7b2b90bd8d6728c6f9130c3c6019552"
+    manifest_sha256 "06a636e8658e024eece944d615f87e65b452b5ca690d75a04a0488b1bc238946"
+    sha256 arm64_golden_gate: "4c594724a4ba407d575a0c488d97fbb5b434f28595692e46f759d0d59d7f9557"
+    sha256 arm64_tahoe:       "10033b27ae5c6d181c1b0f9932e34f9ccfe97c278ffb18b7e20c5baacb9df937"
+    sha256 arm64_sequoia:     "16be1d7077a96addf03f5f83a2d62a87450c603b0b3b3946761305023da1fdb6"
+    sha256 arm64_linux:       "100f3fcea2cbabd4f8dbef797b592fbcdf16662a17c5b1ebda33acdf5f5834dc"
+    sha256 x86_64_linux:      "b59cc707eeed632c2ffac5f8e850fd8fc09b0da483a265dcbeff5133ebaf512f"
   end
 
   depends_on "cmake" => :build
