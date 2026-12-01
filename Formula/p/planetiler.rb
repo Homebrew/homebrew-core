@@ -6,8 +6,8 @@ class Planetiler < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a79147f8c32963cbb2673a8e5d14c857e60aae0a901957e254f177bc5847fb97"
-    sha256 cellar: :any_skip_relocation, all: "d1f58fea561d0c15ccc6068617745051f1742d5453deecbafbe858e643dcd0d7"
+    manifest_sha256 "079617ec10c6dfd54e289169fcf950f946092c81d951037136530ad391a15b91"
+    sha256 cellar: :any_skip_relocation, all: "84bb2aad61b33f83dd0b8d7627946af8391ee578c6bd28b702d8f79c02de4fa3"
   end
 
   depends_on "openjdk"
