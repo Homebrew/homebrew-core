@@ -1,8 +1,8 @@
 class Ngt < Formula
   desc "Neighborhood graph and tree for indexing high-dimensional data"
   homepage "https://github.com/NGT-labs/NGT"
-  url "https://github.com/NGT-labs/NGT/archive/refs/tags/v2.8.3.tar.gz"
-  sha256 "38e9783dfba62aee25be22dfca4c587c5da2e9281dda78a8c5f53a2b0fc1c8ca"
+  url "https://github.com/NGT-labs/NGT/archive/refs/tags/v2.9.1.tar.gz"
+  sha256 "495654743e56a33ac7fa4adb2708cfb732ad5ecbcb468ca66ccb675828d43f42"
   license "Apache-2.0"
 
   livecheck do
