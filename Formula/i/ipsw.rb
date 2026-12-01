@@ -12,12 +12,12 @@ class Ipsw < Formula
   end
 
   bottle do
-    manifest_sha256 "1e8a5adf1a8aeec7dd7f6d9a5292b554e68fab221d01506c5bd450361421e9a6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f7ab4ca7f977135623e5eb8d8638c21bbaf2f27a078deb0a6a37d51e1324ab6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "811ee19a31d543f1f1218e8d9ff9735ecce23c34a4d172afa010afeae437fa60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0631b005bf9daddf6d47b9aa7ce408712c6d93430283aa164b3d3b3b281a9972"
-    sha256 cellar: :any,                 arm64_linux:       "83d815dd41e6d06f94fd68f3d0e8dbf2799522523038d2b5de2e43c8f961b485"
-    sha256 cellar: :any,                 x86_64_linux:      "5a4af7b4b197e3fe493a4445a914523e342cb67884f7d6621fb1aba3dfc73e8f"
+    manifest_sha256 "1b4df3224d91f393cf2b95d40adfadef265f8423695c0850901bf95d664e8123"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4baffc677a42d731c7c0620e31ee3018cc0665152485627098d5c11b0052e63e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "477b19214843ea67d614374d0b0c7c31983aeededf62a37c1c6ffce2cec46c39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1ddef0bce3faa0cb171e45cbe9c6a4ea1aa8ef00cf06aa13450c10a4d00ff9c"
+    sha256 cellar: :any,                 arm64_linux:       "ac8d65f2389af9cd44b7ae5d285668078d89e29fb3449bcb4acdec96a5e136f5"
+    sha256 cellar: :any,                 x86_64_linux:      "a8166d81a908d2d46b8212e5479f16d6b625649d33071d2231b10c57ab9b0de2"
   end
 
   depends_on "go" => :build
