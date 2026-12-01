@@ -4,7 +4,7 @@ class Dvisvgm < Formula
   url "https://github.com/mgieseki/dvisvgm/releases/download/3.6.1/dvisvgm-3.6.1.tar.gz"
   sha256 "d6aab13136de758e91530a009ace194c84d909dbdb8efa8fa5721de71ff298d8"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "63d6b0c834e5865412a6148e9e3d4fdde4763181ce5f121b0762c9f6491b459a"
