@@ -1,8 +1,8 @@
 class Mockserver < Formula
   desc "Mock HTTP server and proxy"
   homepage "https://www.mock-server.com/"
-  url "https://search.maven.org/remotecontent?filepath=org/mock-server/mockserver-netty/9.4.0/mockserver-netty-9.4.0-brew-tar.tar"
-  sha256 "486ad7466b706c6aa67dd8c1bd82cda80d32c340955b797d96d571a0bba8b155"
+  url "https://search.maven.org/remotecontent?filepath=org/mock-server/mockserver-netty/9.4.1/mockserver-netty-9.4.1-brew-tar.tar"
+  sha256 "a9657b8f69ea8eee6fc1042dcf7883eeee7496ddea816284edd1f1da28f90174"
   license "Apache-2.0"
 
   livecheck do
