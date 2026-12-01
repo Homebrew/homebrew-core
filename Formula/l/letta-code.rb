@@ -6,12 +6,12 @@ class LettaCode < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "48b6ce6b7a02886ba973b1fd2f5121356c5610aff0086e8a3958c7960c571fb9"
-    sha256               arm64_golden_gate: "6ccba909aec9a204d335e24fe4740b4eb716e912299385b456b4924e1421a44d"
-    sha256               arm64_tahoe:       "3c1d00f0972158a0605599fd60e05a5b3c6fb8e57fec36af87aa95a4bc2b7a07"
-    sha256               arm64_sequoia:     "c1c47f7d795241510f3a6f44e4eeb02d5fbb6b576868ac0c35d3fa64d6be6515"
-    sha256 cellar: :any, arm64_linux:       "cda42f6f9dd29d203f1e875abc6773da8594d1fd52e257be5f7c1d6944f9580a"
-    sha256 cellar: :any, x86_64_linux:      "f3a81f56cd3ed1f02735b6c62c791d5b1dfeb796cea8ae517453abcfba740d05"
+    manifest_sha256 "62ea39752eb94dfbc934ca1f2b0b6f899d144fadc88eb07b9f2e9dfb714acc54"
+    sha256               arm64_golden_gate: "cdd754a8b3c44283a5efb4826e1fefb04a181b6efecc9ac44a07d39f67abaab1"
+    sha256               arm64_tahoe:       "d1cdb367cb46c1bb9b5a4b6fb60602dc4164d36754c2194a5b4ca650ed47cf2e"
+    sha256               arm64_sequoia:     "31f109936d33461bb460e9c24bcd8caa83eb569b9fbe67ff7565bf668e7481cc"
+    sha256 cellar: :any, arm64_linux:       "cda58e9db36ba5127ddff1b49d144f1faf4865246086b01dcb3691479dd22cb5"
+    sha256 cellar: :any, x86_64_linux:      "30da855116ab27f339029e141b19ec1f16f0b7e9664d0b78f738fc1832c7dd2d"
   end
 
   depends_on "pkgconf" => :build
