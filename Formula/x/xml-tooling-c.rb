@@ -1,10 +1,9 @@
 class XmlToolingC < Formula
   desc "Provides a higher level interface to XML processing"
   homepage "https://wiki.shibboleth.net/confluence/display/OpenSAML/XMLTooling-C"
-  url "https://shibboleth.net/downloads/c++-opensaml/3.3.0/xmltooling-3.3.0.tar.bz2"
-  sha256 "0a2c421be976f3a44b876d6b06ba1f6a2ffbc404f4622f8a65a66c3ba77cb047"
+  url "https://shibboleth.net/downloads/c++-opensaml/3.3.2/xmltooling-3.3.1.tar.bz2"
+  sha256 "e09925157321f2d3924500da27ccb3def11c521881ba5017a3efc271ee03c3d9"
   license "Apache-2.0"
-  revision 4
   compatibility_version 1
 
   livecheck do
