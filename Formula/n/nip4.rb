@@ -1,8 +1,8 @@
 class Nip4 < Formula
   desc "Image processing spreadsheet"
   homepage "https://github.com/libvips/nip4"
-  url "https://github.com/libvips/nip4/releases/download/v9.1.5/nip4-9.1.5.tar.xz"
-  sha256 "ceea7a00f9e8182195c3b4a62416145dbc303f44f62a09bfce0690fd6fbf1ecc"
+  url "https://github.com/libvips/nip4/releases/download/v9.2.3/nip4-9.2.3.tar.xz"
+  sha256 "31fab6ef584e8c273a5983e42c4902014f4d9fa45fb3f704e9d6839bbdad008a"
   license "GPL-2.0-or-later"
   head "https://github.com/libvips/nip4.git", branch: "main"
 
@@ -12,15 +12,12 @@ class Nip4 < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c732c93a979ad25399f85e2ba9e3c6041a141ea7194dbb1fc7bc912407d96044"
-    sha256 cellar: :any, arm64_golden_gate: "492e8f49db685b67f84642d926a1b808a4c0387570e5351a9f8512bec957e892"
-    sha256 cellar: :any, arm64_tahoe:       "48b2537486791b695b2db3dfc6f9a6d21d8d5e6e09e810e9a2b78e270b541de5"
-    sha256 cellar: :any, arm64_sequoia:     "bf86540a66ee54a7c3d9b23552c791d1e3269a70c6ca39be8f7815a7ef576e09"
-    sha256 cellar: :any, arm64_sonoma:      "f6ce13eb35019676e1265847c0384d02664d1ee56d0225699d50462353502a31"
-    sha256 cellar: :any, sonoma:            "5cd0d425c79b1415224d610af7a64bcd1885149b42dde2a5ddfebc8b6dec135e"
-    sha256               arm64_linux:       "c62672a777024439d177d1605d99894b8fe9198172bea4294138d008bd445ba5"
-    sha256               x86_64_linux:      "cc9704cd5f033d40423e1bd251ab6b232eb7437b3f54a2f7c085368a1833e8b1"
+    manifest_sha256 "51b203eceeb97869f043f9a590a827906cdb85f76cb06a530bab14dc7ce62119"
+    sha256 cellar: :any, arm64_golden_gate: "3930c9575d294ce5516f0f7059d6e3341e0bf524a1db3ebc00ccaf83ee3ba261"
+    sha256 cellar: :any, arm64_tahoe:       "f025cae2de742d2ecd0c58a782b31795e4f6b1c496afb0caf09d9cacd124fdb5"
+    sha256 cellar: :any, arm64_sequoia:     "9829a3c46b85a57c0ba0c21d7588c15ec115f73a71d4c6bb1bf7d36fe786b5a1"
+    sha256 cellar: :any, arm64_linux:       "b28155d0d8e77ccb5679bc9bee360b9caf8a23fe5d9d1453221437e4bf72202e"
+    sha256 cellar: :any, x86_64_linux:      "2fa26ae362a93da77b460500bc848a7ddb3949cc430d83ef6e5c2add2ff7e745"
   end
 
   depends_on "bison" => :build

@@ -1,8 +1,8 @@
 class Vipsdisp < Formula
   desc "Viewer for large images"
   homepage "https://github.com/libvips/vipsdisp"
-  url "https://github.com/libvips/vipsdisp/releases/download/v4.1.4/vipsdisp-4.1.4.tar.xz"
-  sha256 "c9d29b371782b550512e36abbe9191c105837ea34af5514958e55284a86a09f3"
+  url "https://github.com/libvips/vipsdisp/releases/download/v4.2.1/vipsdisp-4.2.1.tar.xz"
+  sha256 "885a12971eeb9f963cfcb3141c43b8f5e08836d8dcba2d97b7c5cce3b1b5ad70"
   license "MIT"
 
   livecheck do
@@ -11,15 +11,12 @@ class Vipsdisp < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7ecb6b980b3f454996ea5868ac3baf000ca30994b7ad3cf5390aab0fbe2baacd"
-    sha256 cellar: :any, arm64_golden_gate: "14865619d69cb5dbe2c2c31f98cb9d5e2864c490bff7261cfe7ffad462e7a3a9"
-    sha256 cellar: :any, arm64_tahoe:       "000ac72682a0ac53e15254b17c0cfba939758d7e9075341f0523ae9fc79ece99"
-    sha256 cellar: :any, arm64_sequoia:     "dbd0e4346f4add8e69ddfe174111ad6b8fd1f87696f656ccaf325ea3645effc2"
-    sha256 cellar: :any, arm64_sonoma:      "957ba726222950ff0b02816425e9933dd1a57932c11fbe5ff40d7539e5d9d2d9"
-    sha256 cellar: :any, sonoma:            "c358b78133a3f11a36847a490e295bc001658efb99847736f527f18dfde1b901"
-    sha256               arm64_linux:       "26da77028b3a3462c27990d45c2ae7441e9d62efea90a463358b80c0616f29ba"
-    sha256               x86_64_linux:      "f3fa6ae007208167234b4aae420b86c7b22aa9603ffd2f483aa6f8d970aabcde"
+    manifest_sha256 "0dca31d4e81789aadf8f277274bcc71e8f24a9c990d7659bcae36ff71f1af4bf"
+    sha256 cellar: :any, arm64_golden_gate: "c0672330977ae1bd8b35837d1ee43de83989cdf3fca3d0c50544a4f7186e733e"
+    sha256 cellar: :any, arm64_tahoe:       "eab72a3e8e688dbb0acd6a4fdf9e67c15f1bf95e68765fb19baa8d96ca380758"
+    sha256 cellar: :any, arm64_sequoia:     "654d44f946cb108a9348e60250aa2bb3bcdf316d153d2db5716251f8f112b963"
+    sha256 cellar: :any, arm64_linux:       "818bdcc3d07cbe577cb2029a8bde434061677ca1d9ca3f1cc2ae6c3c8babb217"
+    sha256 cellar: :any, x86_64_linux:      "47c9a0572289aceef40e12732991f0dc97052d3839f17f7436eb5e9ee94aa6be"
   end
 
   depends_on "meson" => :build
@@ -27,11 +24,10 @@ class Vipsdisp < Formula
   depends_on "pkgconf" => :build
 
   depends_on "cairo"
-  depends_on "gdk-pixbuf"
   depends_on "glib"
-  depends_on "graphene"
   depends_on "gtk4"
   depends_on "hicolor-icon-theme"
+  depends_on "pango"
   depends_on "vips"
 
   deny_network_access!
