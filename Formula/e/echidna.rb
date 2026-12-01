@@ -38,10 +38,10 @@ class Echidna < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    ENV.cxx11
+  deny_network_access!
 
-    args = %W[
+  def stack_args
+    %W[
       --extra-include-dirs=#{formula_opt_include("libff")}
       --extra-include-dirs=#{formula_opt_include("secp256k1")}
       --extra-lib-dirs=#{formula_opt_lib("libff")}
@@ -54,18 +54,27 @@ class Echidna < Formula
       --skip-ghc-check
       --system-ghc
     ]
-    if OS.linux?
-      args << "--ghc-options=-pie"
+  end
 
-      # Using global configuration to apply options to all dependencies
-      Pathname("#{Dir.home}/.stack/config.yaml").write <<~YAML
+  def fetch
+    # Old version doesn't support base >=4.20 which comes with GHC 9.10+
+    inreplace "stack.yaml", "allow-newer-deps:", "allow-newer-deps:\n- aeson-optics"
+
+    # Using global configuration to apply options to all dependencies
+    if OS.linux?
+      stack_root = Pathname("#{Dir.home}/.stack").mkpath
+      (stack_root/"config.yaml").write <<~YAML
         ghc-options:
           "$everything": -split-sections -fPIC -fexternal-dynamic-refs
       YAML
     end
 
-    # Old version doesn't support base >=4.20 which comes with GHC 9.10+
-    inreplace "stack.yaml", "allow-newer-deps:", "allow-newer-deps:\n- aeson-optics"
+    system "stack", "build", "--dry-run", "--prefetch", *stack_args
+  end
+
+  def install
+    args = stack_args.dup
+    args << "--ghc-options=-pie" if OS.linux?
 
     # Let `stack` handle its own parallelization
     ENV.deparallelize { system "stack", "install", *args }
