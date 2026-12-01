@@ -2,6 +2,7 @@ class Grpc < Formula
   desc "Next generation open source RPC library and framework"
   homepage "https://grpc.io/"
   license "Apache-2.0"
+  revision 1
   compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
 
@@ -61,6 +62,14 @@ class Grpc < Formula
     sha256 "bb69e2e95121e1c1fde93049b647ef4b0f1a1c813606deb10f615d425d5f0c45"
     type :unofficial
     resolves "https://github.com/grpc/grpc/issues/44051"
+  end
+
+  # Fix build with monolithic shared Abseil
+  patch do
+    url "https://github.com/grpc/grpc/commit/709b34d884b902da7dd81e4a250b6ef9adac8652.patch?full_index=1"
+    sha256 "9688d41b24326af424292db2ed9aa8e489027bede6ee68288a7e0abb33c460f0"
+    type :unofficial
+    resolves "https://github.com/grpc/grpc/pull/44069"
   end
 
   deny_network_access!
