@@ -1,18 +1,18 @@
 class Vedic < Formula
   desc "Simple Sanskrit programming language"
   homepage "https://vedic-lang.github.io/"
-  url "https://github.com/vedic-lang/vedic/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "4086cda18ed78fd6b42455062834ec7aefea1aceefed650370f2469e989e56e4"
+  url "https://github.com/vedic-lang/vedic/archive/refs/tags/v3.1.1.tar.gz"
+  sha256 "e38cafdd1961e626c853c074a17ad7ab1ca646128dbdc793bbac91b2436b4eb8"
   license "MIT"
   head "https://github.com/vedic-lang/vedic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f60ed99ed9afb3a345180790c4805873c4fb6a585df7ae709fc2c3a95596f016"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f427876bfb8aa9949f3825e90f9cdcb4f7932e8790dfdc204c8d4fbd8114e43"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92b55b7bcd037492749cfd01a0e370f11c65fa836f5160800feb8492fc2c5cef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a558892d0dc0b400eba6f8ad4b128585201516794c23b11caa1a975929082254"
-    sha256 cellar: :any,                 arm64_linux:       "121db67b9ae5bdfa5bf6fc1dcd05ec793c11edbb0afee339a6281731f5171e1c"
-    sha256 cellar: :any,                 x86_64_linux:      "853fb28f1be0c21e71a7371f319cb96a54c773e1114c0a7e1f47eb43e822c080"
+    manifest_sha256 "094c1f4d4867be7d975ef98f646cc31078210b75e812b5350932c56e98c79bb1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bd26a01a5729763ed4e564438f18ffafacb058af015e84485b36225f36bc692"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "81cae5cbaa949dea4064e7c0a0acf33ee33620bd7efae2395e2fb827ab05ddea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33053813c8fb31cbdd77096d72a85e33c05ca68c3558d5a842622cc0723b9f4d"
+    sha256 cellar: :any,                 arm64_linux:       "3ec12f5f211a4205e29fe8a11408a7903cd52cfc895480b7ca57a52456c6da33"
+    sha256 cellar: :any,                 x86_64_linux:      "cf52e9434741081b2dffc084f9cdec2fbeac49fb47cacf3066f5193a253e1086"
   end
 
   depends_on "rust" => :build
