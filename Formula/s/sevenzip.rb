@@ -3,8 +3,9 @@ class Sevenzip < Formula
   homepage "https://7-zip.org"
   url "https://github.com/ip7z/7zip/archive/refs/tags/26.06.tar.gz"
   sha256 "63bbf0ede83e4286ec8a2905ed732a12acc36dd4771984d870b054240ce761fa"
-  license all_of: ["LGPL-2.1-or-later", "BSD-3-Clause"]
-  compatibility_version 1
+  license all_of: ["LGPL-2.1-or-later", "BSD-3-Clause", "BSD-2-Clause", :public_domain]
+  revision 1
+  compatibility_version 2
   head "https://github.com/ip7z/7zip.git", branch: "main"
 
   bottle do
@@ -19,32 +20,52 @@ class Sevenzip < Formula
   deny_network_access!
 
   def install
-    mac_suffix = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch
-    mk_suffix, directory = if OS.mac?
-      ["mac_#{mac_suffix}", "m_#{mac_suffix}"]
-    else
-      ["gcc", "g"]
-    end
-    cd "CPP/7zip/Bundles/Alone2" do
-      system "make", "-f", "../../cmpl_#{mk_suffix}.mak", "DISABLE_RAR_COMPRESS=1"
+    # Remove non-free unRAR code
+    rm_r(Dir["CPP/7zip/Compress/Rar*"])
 
-      # Cherry pick the binary manually. This should be changed to something
-      # like `make install' if the upstream adds an install target.
-      # See: https://sourceforge.net/p/sevenzip/discussion/45797/thread/1d5b04f2f1/
-      bin.install "b/#{directory}/7zz"
+    arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch
+    compiler = ENV.compiler[/clang|gcc/]
+    makefile = if OS.mac?
+      "../../cmpl_mac_#{arch}.mak"
+    elsif Hardware::CPU.arm64?
+      "../../cmpl_#{compiler}_#{arch}.mak"
+    else
+      # ASM on Linux x86_64 needs UASM (non-free according to Debian) or Asmc (no tags)
+      "../../cmpl_#{compiler}.mak"
     end
-    cd "CPP/7zip/Bundles/Format7zF" do
-      system "make", "-f", "../../cmpl_#{mk_suffix}.mak", "DISABLE_RAR_COMPRESS=1"
-      lib.install "b/#{directory}/7z.so"
-      lib.install_symlink "7z.so" => shared_library("lib7z")
+
+    {
+      "CPP/7zip/Bundles/Alone"     => "7za",
+      "CPP/7zip/Bundles/Alone2"    => "7zz",
+      "CPP/7zip/Bundles/Alone7z"   => "7zr",
+      "CPP/7zip/Bundles/Format7zF" => "7z.so",
+      "CPP/7zip/Bundles/SFXCon"    => "7zCon",
+      "CPP/7zip/UI/Console"        => "7z",
+    }.each do |builddir, binary|
+      # No `make install`: https://sourceforge.net/p/sevenzip/discussion/45797/thread/1d5b04f2f1/
+      # Install into libexec and use exec scripts so that -sfx can find 7zCon.sfx
+      system "make", "-C", builddir, "-f", makefile, "DISABLE_RAR_COMPRESS=1", "O=_o"
+      libexec.install "#{builddir}/_o/#{binary}"
     end
+    libexec.install libexec/"7zCon" => "7zCon.sfx"
+    bin.write_exec_script libexec/"7z", libexec/"7za", libexec/"7zr", libexec/"7zz"
+    lib.install_symlink libexec/"7z.so"
+    lib.install_symlink libexec/"7z.so" => shared_library("lib7z")
+    prefix.install_metafiles buildpath/"DOC"
   end
 
   test do
     (testpath/"foo.txt").write("hello world!\n")
-    system bin/"7zz", "a", "-t7z", "foo.7z", "foo.txt"
-    system bin/"7zz", "e", "foo.7z", "-oout"
-    assert_equal "hello world!\n", (testpath/"out/foo.txt").read
+    %w[7z 7za 7zr 7zz].each do |exe|
+      mkdir exe do
+        system bin/exe, "a", "-t7z", "foo.7z", testpath/"foo.txt"
+        system bin/exe, "e", "foo.7z", "-oout"
+        assert_equal "hello world!\n", File.read("out/foo.txt")
+      end
+      output = shell_output("#{bin}/#{exe} i")
+      refute_match "Error", output
+      assert_match "lzma", output
+    end
 
     (testpath/"test7z.c").write <<~C
       #include <stdint.h>
