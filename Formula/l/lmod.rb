@@ -6,12 +6,12 @@ class Lmod < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "39b6ebf5fe550a0fad6da7a0155e8cfb0fcb6b7529cdfa8a28cd9ef8c441b90f"
-    sha256 cellar: :any, arm64_golden_gate: "f6d3f91b369d6164ae9790583a44f4689babefa76591e297404836b9ea628ec8"
-    sha256 cellar: :any, arm64_tahoe:       "8a9d866eb06823e9050d84a62a7c2de8dd08df3e552ef36a3e0b290c62d1b9e3"
-    sha256 cellar: :any, arm64_sequoia:     "bf2359552704c3c04337dfb85bf3dc8d8e3038251fae8a6cfdddf0ffd7fc5c22"
-    sha256 cellar: :any, arm64_linux:       "5bfcae205dfb51fbea9538c47642cc6371643f2b18160754b1c06b3b8c3c6fef"
-    sha256 cellar: :any, x86_64_linux:      "66f41f4f0069b5dd62bb220700a81f263edabaf2e9756778ab872019a7566b57"
+    manifest_sha256 "bfa7d99f6f311253787b9ededdf58a83a072488056aad497c0e12a52099312c5"
+    sha256 cellar: :any, arm64_golden_gate: "ab82ea8d0c59c7aac26d97459ce1036dd45f1d7c1b77f7cb856c4b7d98a5e112"
+    sha256 cellar: :any, arm64_tahoe:       "749c581a884b1d7ad9eda9e015d08d02910a44f54910d4643ddecad514ff253e"
+    sha256 cellar: :any, arm64_sequoia:     "2faddefd87907bde08d05975d65cca2ee198e6cc23f4dc478fe06bdd015b0978"
+    sha256 cellar: :any, arm64_linux:       "6f2d284694ade7e63f2d581b0785e285ec814db714eeec43ea89577c550e9d32"
+    sha256 cellar: :any, x86_64_linux:      "f7b2d4a4e81fa68c5716ffb7693fc5ca863c62893737605f74ccf1686a62f69b"
   end
 
   depends_on "luarocks" => :build
