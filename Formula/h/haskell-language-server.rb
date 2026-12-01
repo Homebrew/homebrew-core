@@ -4,7 +4,7 @@ class HaskellLanguageServer < Formula
   url "https://github.com/haskell/haskell-language-server/releases/download/2.15.0.0/haskell-language-server-2.15.0.0-src.tar.gz"
   sha256 "a6ecf9eeac802dfa358f151d4309803ca082671ed18195d1db0d60771a2159e2"
   license "Apache-2.0"
-  revision 2
+  revision 3
   head "https://github.com/haskell/haskell-language-server.git", branch: "master"
 
   # we need :github_latest here because otherwise
@@ -34,6 +34,13 @@ class HaskellLanguageServer < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Backport support for GHC 9.14.2, remove in the next release
+  patch do
+    file "Patches/haskell-language-server/ghc-9.14.2.patch"
+    type :backport
+    resolves "https://github.com/haskell/haskell-language-server/pull/5045"
   end
 
   deny_network_access!
