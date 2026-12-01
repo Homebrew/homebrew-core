@@ -1,8 +1,8 @@
 class Malcontent < Formula
   desc "Supply Chain Attack Detection, via context differential analysis and YARA"
   homepage "https://github.com/chainguard-dev/malcontent"
-  url "https://github.com/chainguard-dev/malcontent/archive/refs/tags/v1.28.2.tar.gz"
-  sha256 "752370f44512f05a1947b33d64048f96a895d82fd02db7aabf0116e103a03b60"
+  url "https://github.com/chainguard-dev/malcontent/archive/refs/tags/v1.28.3.tar.gz"
+  sha256 "25cef8ecfb77f2fa5cee0f481c0b5bbb29263c83db410d7eabddc0469e8a3e6e"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/malcontent.git", branch: "main"
 
