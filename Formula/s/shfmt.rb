@@ -1,8 +1,8 @@
 class Shfmt < Formula
   desc "Autoformat shell script source code"
   homepage "https://github.com/mvdan/sh"
-  url "https://github.com/mvdan/sh/archive/refs/tags/v3.14.1.tar.gz"
-  sha256 "ec4bdb88ab6c95686be3a4eeb4ad77d2b49d33d2ed7b0a65035cd52d2d87c443"
+  url "https://github.com/mvdan/sh/archive/refs/tags/v3.15.0.tar.gz"
+  sha256 "ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/mvdan/sh.git", branch: "master"
