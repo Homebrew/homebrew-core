@@ -1,19 +1,18 @@
 class Cai < Formula
   desc "CLI tool for prompting LLMs"
   homepage "https://github.com/ad-si/cai"
-  url "https://github.com/ad-si/cai/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "5a2cc76aae7ebbc691ac5705749c254c95fda1c423418da9dfc869503a4229a6"
+  url "https://github.com/ad-si/cai/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "671ccd2bf0c0c8726a36e30861da06a77fd727102ea1bec3faa7c8b14ce3cb4f"
   license "ISC"
   head "https://github.com/ad-si/cai.git", branch: "main"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "ca06599df82dd12d88e0262d6b388c268e8dbe2c9d6907b782e54fad1b73e097"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93b21fa8a93bdeceaeee5602aff6ec20a37531838301c7e206b654c783c9f2eb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "890bb719c57400c15194a29ae58030ff0336388867160fef52c274a66b2afd48"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6d80bb57c4680926f8c7bc6496374a0f5ba61901a5f9e651387700f7321b332"
-    sha256 cellar: :any,                 arm64_linux:       "c40f4f584503d48b06a192931bdc8a17b35ebb5acc7bd4e53d0240e26781805a"
-    sha256 cellar: :any,                 x86_64_linux:      "9b17f825dfa5d8c015e568e31d8a98fbd0f45659185efea88fb4d14d12893881"
+    manifest_sha256 "fa7a080e0ea1a5ddb03207f76432389f70119f579fefc6ff566140b6ff47068b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d10fb8b3b26260a29b78e1e528192373f7ae28e781126da74fda558f08baee0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae1f8884cf3b6a63b6613a39963e5011d7b467d88d9f2d0f4f473bfe2ac5e32e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b7de71aa45eb68cde34206734d91bf55e24caa0d6a426cd241cb23b85d6591c"
+    sha256 cellar: :any,                 arm64_linux:       "01108a12c6d3b14c93a384bb9b6745544b23f1afe9492798f4920e9bcb3c5146"
+    sha256 cellar: :any,                 x86_64_linux:      "c85a3e03127f6591174d1ecd393a6b9691bb7a3c7392c8cd928decb3ab2f4e9e"
   end
 
   depends_on "pkgconf" => :build
