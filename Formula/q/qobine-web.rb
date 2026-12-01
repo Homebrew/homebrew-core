@@ -1,8 +1,8 @@
 class QobineWeb < Formula
   desc "Server and web based player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-11-19.tar.gz"
-  sha256 "27fb0556be885bc64f6384eca08ccb30b6b475116d45a54dffc570b83a8a20e0"
+  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-01.tar.gz"
+  sha256 "88d5dccef9d38b4b465a0bf0a9090a493834a73fc3ca77f4cca6fd8128366d17"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
 
