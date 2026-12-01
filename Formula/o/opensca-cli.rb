@@ -1,20 +1,18 @@
 class OpenscaCli < Formula
   desc "OpenSCA is a supply-chain security tool for security researchers and developers"
   homepage "https://opensca.xmirror.cn"
-  url "https://github.com/XmirrorSecurity/OpenSCA-cli/archive/refs/tags/v3.0.11.tar.gz"
-  sha256 "91a4951baf951580ef8eeda6096521026193c177f2ed4082c08a9d74442fd7fa"
+  url "https://github.com/XmirrorSecurity/OpenSCA-cli/archive/refs/tags/v3.0.12.tar.gz"
+  sha256 "79335bd9c09a6723a9914b5e5ac529a92846bf9ec504f62c54d1dda652a798a6"
   license "Apache-2.0"
   head "https://github.com/XmirrorSecurity/OpenSCA-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b688c588b60e0b78edc497c33f34718d81e5757a39dc10f8384553dbd5e38073"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9a78eed0a02d43fe80c746ed1ee50c9ebe031277603580fd5868477a1d513d1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43fd59165cf9a27004a30db23a82d7286d76a682990ce8e6ed7d5acead05c392"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "555cd679751baf31a842e2e861963346a1ed000f40f6309725743151a3cbefe2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "831eb3aec87ca87963cb635b44a11fa3dab01812a95e10dfd15bd800e63728b9"
-    sha256 cellar: :any_skip_relocation, sonoma:            "cb58aaf885bce3f95038d88d9c5fc46a80382e5d832f37cbb11654a345839c95"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "253979991c7ceda8f70377422d2ff31238fbb932018d73ad9e5bc0392c97a85c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fdf4a47dc3bbda7c13b597afe0fec8f18f137d6130b7ff602fbf10c411453639"
+    manifest_sha256 "6beca14170f6f6fe382f8fe5504e73b40be9c5cd7b5fbdcc73196adfbaf43340"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08559246e0861dc9967e28a9e1e838260a76e57bc3c6d1d223e8e4cc6db74f87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ac96376b4820408af7f71ae4814f241bdb6f012143e720e8fd8cee4e7b9a310"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dea043bfa9b8bb7a3609deab5633dfc45cf56da1478032881cb4df4c3fc2c2da"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a07cbf6f7e6a608302375ba5c4741522923ac5d2f5d70bdee050468846ff0716"
+    sha256 cellar: :any,                 x86_64_linux:      "fcd1043c8cfd2914bca06cd1997df0b6cd709690703086290da207ff7ae20f1a"
   end
 
   depends_on "go" => :build
