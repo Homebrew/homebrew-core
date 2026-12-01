@@ -1,10 +1,10 @@
 class FastFloat < Formula
   desc "Fast and exact implementation of the C++ from_chars functions for number types"
   homepage "https://fastfloat.github.io/fast_float/"
-  url "https://github.com/fastfloat/fast_float/archive/refs/tags/v8.4.0.tar.gz"
-  sha256 "0bf4277827259720028bbef6c11d400f07482608bea5952b289baaef6af141a4"
+  url "https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.0.tar.gz"
+  sha256 "cfba46a91942ccf9261a442f3e07b7b3e08f59cf50cbcaeff2c442732f2441d7"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
 
   bottle do
@@ -37,7 +37,6 @@ class FastFloat < Formula
     CPP
 
     ENV.append_to_cflags "-I#{include}"
-    ENV.append "CXXFLAGS", "-std=c++11"
 
     system "make", "test-fast-float"
     output = shell_output("./test-fast-float")
