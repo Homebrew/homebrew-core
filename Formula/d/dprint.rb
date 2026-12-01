@@ -7,12 +7,12 @@ class Dprint < Formula
   head "https://github.com/dprint/dprint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "97cad55c725ecdb22c7a1155f36fe07c6d497e4a224a4d1824a5b8d9805d79af"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37980da6a5b349faae92a40dca82cd045a02cbdc81e3f89b18c2dbbe0186e3a1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d8addea5d0aa6a0c650ce5c4107f99068fb5a76a5f09e17ce9fc79b9f845882"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99070c69e77b336e00651f05a72e8588d38dd4971e7cab473792ff435b938adb"
-    sha256 cellar: :any,                 arm64_linux:       "6970c170b870a1f6c44f23b2efb160a5ae37eb95cb394d197735b6f91cbaf731"
-    sha256 cellar: :any,                 x86_64_linux:      "e3d7b5de23d0cc6f61042780869c6b1975b813fcc04c4daecd180ab4eaeb2ff5"
+    manifest_sha256 "7fa65239d8678f581e620ac3f934ce61c75e946744e93f7f968715c67061b162"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca08b4bf7a4f252e6d1a3982e2b7270311c95c4ebfe2f88e3e9170ff4a5afc55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "66e67052fa62325827971f4ba9b1b761fa8a1a6d57b2ceb04c1b8ef4bb4739c5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e340c27cc65f6b0aa4c3b01b4ec90fe55716e4ab295ad051bd964b3bb94e1c6"
+    sha256 cellar: :any,                 arm64_linux:       "42a1383e47bb72fc08b30580c23ba1374b732ee37fa606b101dfffa687f60898"
+    sha256 cellar: :any,                 x86_64_linux:      "6ed37f056a2cea00b68cda567f0257ac54392bb82c6fef1460ad056b403f815b"
   end
 
   depends_on "pkgconf" => :build
