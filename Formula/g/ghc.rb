@@ -136,10 +136,11 @@ class Ghc < Formula
     end
 
     system "./configure", "--prefix=#{prefix}", "--disable-numa", "--with-system-libffi", *args
+    # Skip profiled libraries: they are over half of the installed size and only used to profile Haskell programs
     hadrian_args = %W[
       -j#{ENV.make_jobs}
       --prefix=#{prefix}
-      --flavour=release
+      --flavour=release+no_profiled_libs
       --docs=no-haddocks
       --docs=no-sphinx-html
       --docs=no-sphinx-pdfs
