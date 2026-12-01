@@ -12,9 +12,8 @@ class Unp < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "99d41d958d42add3d51e98f468dc5b2db06c4aace02f3f7fbfa1761afa3291c3"
-    sha256 cellar: :any_skip_relocation, all: "fdcd81250f756b4075c45a1a4ca5282fab58f2b70008d85da4ad3fdd6b91738b"
+    manifest_sha256 "64278dd9d2ea20e6e503a51dcd660d11bd1df26a463eee65472846ae1807b582"
+    sha256 cellar: :any_skip_relocation, all: "72ef1d18606de30662bce5f9ed07661397e97ee9c5e6bd1505a8b38decb3c050"
   end
 
   depends_on "sevenzip"
