@@ -1,8 +1,8 @@
 class Atf < Formula
   desc "Automated testing framework"
   homepage "https://github.com/freebsd/atf"
-  url "https://github.com/freebsd/atf/releases/download/atf-0.26.1/atf-0.26.1.tar.gz"
-  sha256 "95b9755134842da125c58d93582e78d357c6bef11e856c7af2eb5bacbdf9edc7"
+  url "https://github.com/freebsd/atf/archive/refs/tags/atf-0.27.0.tar.gz"
+  sha256 "0aba628d822f5d87e7cad174a1c7b5cb719eaa65b9b31e6d0ce113028de67908"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/freebsd/atf.git", branch: "master"
@@ -13,12 +13,12 @@ class Atf < Formula
   end
 
   bottle do
-    manifest_sha256 "d3dc0d5cb8e34c5e3e65e20379c69ceae953ed0ec64d9a9a4e3c7270eb46fd78"
-    sha256 arm64_golden_gate: "f37ecdce4e45b82d1c8af1a9dbe7660962ec17df8bb7d9e575bf8ccf96daa44c"
-    sha256 arm64_tahoe:       "d8cca69d5ae0bc6b1a09613ab6616707293e75006791e4cb8950b8786d2bde04"
-    sha256 arm64_sequoia:     "ec148c31104f1ed1f0aa8cefc3bceb731c58e8bb5410b31608a8c3701779c244"
-    sha256 arm64_linux:       "6bcce4a219f276dd34a0e27888570ca404d6eff6dcd5965aae2532700d29d931"
-    sha256 x86_64_linux:      "9f586fe1a3a777f71a9f2deb048f8e7c24e3c4ca65d5340229c385090b573a3f"
+    manifest_sha256 "21950612d60558d2bc2e10cd711391585495e1aac3fc4ae8a0aa072ec48e667f"
+    sha256 arm64_golden_gate: "f46f2ce01493639a580362370da5133031b7cff4ad6c80c9f3db065f73b93b4a"
+    sha256 arm64_tahoe:       "9897f29bdf8cea1710c4f41751ba0203284659ea18b366f8e576406dfbc6a253"
+    sha256 arm64_sequoia:     "9900419c699f6ed5eb2638c8097609d4b6ce97e736d6c152e0fa06dbf12fc835"
+    sha256 arm64_linux:       "08c73f5be355bc83ae7bb9e090ce436a87b540633ff3ac5bd901595cd77009ea"
+    sha256 x86_64_linux:      "c56eb5ec3a6d6374ae26bfae165bc7ab17da7e9e4065fa0907e4f55b728436ef"
   end
 
   depends_on "autoconf" => :build
@@ -40,11 +40,11 @@ class Atf < Formula
   end
 
   test do
-    (testpath/"test.sh").write <<~SHELL
+    (testpath/"test.sh").write <<~SH
       #!/usr/bin/env atf-sh
       echo test
       exit 0
-    SHELL
+    SH
     system "bash", "test.sh"
   end
 end
