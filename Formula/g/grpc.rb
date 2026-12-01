@@ -5,6 +5,7 @@ class Grpc < Formula
       tag:      "v1.85.4",
       revision: "ee6c934222c4ad96bbec18845c4d8e8762983189"
   license "Apache-2.0"
+  revision 1
   compatibility_version 7
   head "https://github.com/grpc/grpc.git", branch: "master"
 
@@ -38,6 +39,14 @@ class Grpc < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Fix build with monolithic shared Abseil
+  patch do
+    url "https://github.com/grpc/grpc/commit/709b34d884b902da7dd81e4a250b6ef9adac8652.patch?full_index=1"
+    sha256 "9688d41b24326af424292db2ed9aa8e489027bede6ee68288a7e0abb33c460f0"
+    type :unofficial
+    resolves "https://github.com/grpc/grpc/pull/44069"
   end
 
   def install
