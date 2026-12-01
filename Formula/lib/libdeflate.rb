@@ -1,20 +1,18 @@
 class Libdeflate < Formula
   desc "Heavily optimized DEFLATE/zlib/gzip compression and decompression"
   homepage "https://github.com/ebiggers/libdeflate"
-  url "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.26.tar.gz"
-  sha256 "bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85"
+  url "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.27.tar.gz"
+  sha256 "ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "a142b8b2105d3221ce4a803a706bfeb2059c75042639aebbe8773bbe9891a5d1"
-    sha256 cellar: :any, arm64_golden_gate: "7ad79cc5ad2462380ffa1c0d0fae8f8649b3aa0d3ddba463a3a617238d405d00"
-    sha256 cellar: :any, arm64_tahoe:       "9a46f024adee90da4cd40a8d0e3386551044c3d815406e50bc7c6ec276cdb52d"
-    sha256 cellar: :any, arm64_sequoia:     "f1660f8edad35044cecaa50b957048b3f2933f238c0970531db6bb5fddb09cc6"
-    sha256 cellar: :any, arm64_sonoma:      "161de3d6fc46282347f8f58b17a8d57ea8fadbf920876cbe8b01d2d211244e39"
-    sha256 cellar: :any, sonoma:            "7aa37f70a57483b807e6ffbbbbc1125e7c0877aea33514d39af1078e87f5b83e"
-    sha256 cellar: :any, arm64_linux:       "9d83201a567ffeeaa6fd3efd16de6af17c83e5bd8c44b00ee213514622eaddbb"
-    sha256 cellar: :any, x86_64_linux:      "fa40c162955d0491c534f74f4a9dd1f1606e8fca0c0e01be54c890e9985ac8a0"
+    manifest_sha256 "7b8f966822b00958bfc42f0bc4658ab0ec9799ac2d3f2e617356c0de42c18208"
+    sha256 cellar: :any, arm64_golden_gate: "05fc6d89653b9901dbe7b3f062cd081b0d54e51d9be2fe02a97ac522ea1e15ea"
+    sha256 cellar: :any, arm64_tahoe:       "0cf0a482f5290ce9ed9cc8e0eb8c8185d5ea7851f7a1ac7dadb3d29897716b6e"
+    sha256 cellar: :any, arm64_sequoia:     "5f6f58850d6a03b085349cbe34287dff12a03fcf7e0b0f4658c93d604af87a90"
+    sha256 cellar: :any, arm64_linux:       "4924f6cfe6e6645e65c73a7806c9750cb43d100df71fb724955e9f1c65177400"
+    sha256 cellar: :any, x86_64_linux:      "71f086d971c4c361956c7d596625a5d5d14b22c83ef3dcba8140048b0912a52c"
   end
 
   depends_on "cmake" => :build
