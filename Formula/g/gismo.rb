@@ -1,8 +1,8 @@
 class Gismo < Formula
   desc "C++ library for isogeometric analysis (IGA)"
   homepage "https://gismo.github.io"
-  url "https://github.com/gismo/gismo/archive/refs/tags/v26.09.0.tar.gz"
-  sha256 "1274f62cb448f098cb793a44feb9e0b7f053ef6ef96b4eedb2dd6b4c67c92085"
+  url "https://github.com/gismo/gismo/archive/refs/tags/v26.09.1.tar.gz"
+  sha256 "b7fe43911333594fa70a3d361c1a91185a7dd5bcdc4c777f2c3158d263bd06b3"
   license "MPL-2.0"
   head "https://github.com/gismo/gismo.git", branch: "dev"
 
