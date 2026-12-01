@@ -1,8 +1,8 @@
 class Sqlcipher < Formula
   desc "SQLite extension providing 256-bit AES encryption"
   homepage "https://www.zetetic.net/sqlcipher/"
-  url "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.20.0.tar.gz"
-  sha256 "38705f51b61ac0636a5fd064f9a77fafabc7227b2aa2513f1b14c8bb1102affc"
+  url "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.21.0.tar.gz"
+  sha256 "d5dbdde14020dcfaf30467b76481d3ea69abfd587197ada3faa56da85749895e"
   license all_of: ["BSD-3-Clause", "blessing"]
   compatibility_version 1
   head "https://github.com/sqlcipher/sqlcipher.git", branch: "master"
