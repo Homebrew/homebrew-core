@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.01.tar.gz"
-  sha256 "46e2389dd364a4de12b81574716079e55f38810fe128e1ef8564eb78d5f06e1c"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.02.tar.gz"
+  sha256 "6f269d7ceb111adc962d31fcb7bbffbf8e17e4853faaae2520c9b90b7be436fd"
   license "Apache-2.0"
 
   livecheck do
@@ -34,11 +34,6 @@ class Gam < Formula
 
   pypi_packages exclude_packages: %w[certifi cryptography],
                 extra_packages:   %w[distro jeepney secretstorage yubikey-manager]
-
-  resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
-  end
 
   resource "arrow" do
     url "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
@@ -71,8 +66,8 @@ class Gam < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/a1/cf/05bcdacabdc0aec7dc8e19d76281bd82325df62dae3b6430e9ba57397689/filelock-4.2.10.tar.gz"
-    sha256 "fcc3c0cb8bfe7f4b3bb0e231c04b15dbad068cb3c2515f343d8fde4dce93bd5d"
+    url "https://files.pythonhosted.org/packages/bf/9d/7ec738e68764703d07eb4da4b43aabf0ae6f969f34cb3792a88af400abc5/filelock-4.2.11.tar.gz"
+    sha256 "0cb84119fb8dce17898e1f69c974d5019daa59c4d7656be390a5fa59ccced912"
   end
 
   resource "google-api-core" do
@@ -130,11 +125,6 @@ class Gam < Formula
     sha256 "37900eb8a74576bd99fc39ae1dc8409f95f965d45b56cbcb2194bb55f58a90e1"
   end
 
-  resource "httpx" do
-    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
-    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
-  end
-
   resource "hyperframe" do
     url "https://files.pythonhosted.org/packages/02/e7/94f8232d4a74cc99514c13a9f995811485a6903d48e5d952771ef6322e30/hyperframe-6.1.0.tar.gz"
     sha256 "f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08"
@@ -176,8 +166,8 @@ class Gam < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/da/22/fff7dbba7c01171da42ba745c229c8ceee87f7ba1bf20e862f9513688cd1/modern_httplib2-1.32.1.post1.tar.gz"
-    sha256 "228d9d0e24daa2ded85d6a776f801561314420584adc29d978dede90bdb39d66"
+    url "https://files.pythonhosted.org/packages/f1/1e/9f7118ed552c65153408f5db62112d46ddeab3896c542e65faa3c485fa7c/modern_httplib2-1.32.1.post2.tar.gz"
+    sha256 "5916dd6ff3a638ba9eecf8a3b8979f76b48af3178a6001c5217c2c57b8026455"
   end
 
   resource "more-itertools" do
