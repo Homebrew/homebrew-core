@@ -23,8 +23,8 @@ class PyenvVirtualenv < Formula
 
   depends_on "pyenv"
 
-  on_macos do
-    # `readlink` on macOS Big Sur and earlier doesn't support the `-f` option
+  # `readlink` on macOS Big Sur and earlier doesn't support the `-f` option
+  on_big_sur :or_older do
     depends_on "coreutils"
   end
 
@@ -33,9 +33,6 @@ class PyenvVirtualenv < Formula
   def install
     ENV["PREFIX"] = prefix
     system "./install.sh"
-
-    # macOS Big Sur and earlier do not support `readlink -f`
-    inreplace bin/"pyenv-virtualenv-prefix", "readlink", "#{formula_opt_bin("coreutils")}/greadlink" if OS.mac?
   end
 
   test do
