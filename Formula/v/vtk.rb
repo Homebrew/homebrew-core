@@ -4,7 +4,7 @@ class Vtk < Formula
   url "https://www.vtk.org/files/release/9.7/VTK-9.7.2.tar.gz"
   sha256 "fecef55df5caec6298ce190024060a90ce3bb515033c0f18968b9ab5c12bf796"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 
@@ -78,6 +78,9 @@ class Vtk < Formula
   def install
     vtkmodules_dir = prefix/Language::Python.site_packages(python3)/"vtkmodules"
     rpaths = [rpath, rpath(source: vtkmodules_dir)]
+
+    # TODO: remove when VTK accepts fast_float 9, which its `SameMajorVersion` config rejects for 8.0.0
+    inreplace "ThirdParty/fast_float/CMakeLists.txt", "\n    VERSION \"8.0.0\"\n", "\n"
 
     # Using bundled pegtl for 3.x API
     args = %W[
