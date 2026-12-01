@@ -1,8 +1,8 @@
 class B3sum < Formula
   desc "Command-line implementation of the BLAKE3 cryptographic hash function"
   homepage "https://github.com/BLAKE3-team/BLAKE3"
-  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.8.tar.gz"
-  sha256 "a5b927e875e16ebe76bacc1961107d2135637aab39ef227006fea27634e94cfe"
+  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz"
+  sha256 "e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748"
   license any_of: [
     "CC0-1.0",
     "Apache-2.0",
@@ -10,12 +10,12 @@ class B3sum < Formula
   ]
 
   bottle do
-    manifest_sha256 "02f7c224e8e0d23414fe68d828bf8380ca25f8aafffb5e7a1bc8b92500cda890"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6528f042a8498b792021146100601054e7b384804c1ef31ca3bee40f24326575"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad5445efc1666446998196f0a34e6e40e65a7c122f2e1dbf02074aaa3029bf36"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aad2fc3f3afa33c63594f1c9f1d9cca956ddf957d72a8f0cc5b40717e3dfec70"
-    sha256 cellar: :any,                 arm64_linux:       "0e33e19ed1cb35f382a706e22b3ffd934af117a523f821132f1503c231cc65d3"
-    sha256 cellar: :any,                 x86_64_linux:      "e55d02573c5dc38da5d86a06aadd3d93dc1307dd8fd4f5ec25e5f7aa1a106db4"
+    manifest_sha256 "c406d219a93939e3c7b3cbe9407e20726bd7c9ef882c59ee53c16d377cf74c29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8965575e479ac407820579eb3fbf76accabef30d8e0eb91cb32d345b24a8ca93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e376e9a1d2b6ccf6a74bcccacab5d3bac81a0bcae63f50fdb0d95cbfdf9e3a6f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5667c6e6cb5ca6fce3be422f6e007c75b4e4d0c2d35bae717adc5e1a97dc6573"
+    sha256 cellar: :any,                 arm64_linux:       "14103ddfe5790c0049bfa3fbe3ba36ef1a9b92883b7cd546672bc3ea85e6d5de"
+    sha256 cellar: :any,                 x86_64_linux:      "b6bc9b202fc2e167da7909e7706ce595c71244dd5c0b502798c9d3b999e71a8e"
   end
 
   depends_on "rust" => :build
