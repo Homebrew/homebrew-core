@@ -3,8 +3,8 @@ class Gamdl < Formula
 
   desc "Python CLI app for downloading Apple Music songs, music videos and post videos"
   homepage "https://github.com/glomatico/gamdl"
-  url "https://files.pythonhosted.org/packages/14/63/4c4345bb481b89fc1307d7c5c03f75b94ebc6f235835b3d32f0bc98c2906/gamdl-4.1.2.tar.gz"
-  sha256 "72fc8b7e8fe89572ae35f84607a9a76a0fb73fe9b653ed174cdf93b9d356f4e3"
+  url "https://files.pythonhosted.org/packages/a8/b5/61b275e65b177c2c7e23510f013f5c5025b4848c69be3b171d2ef776efc6/gamdl-4.1.3.tar.gz"
+  sha256 "3778f15f67f50513cc31d51af8532a0e4cfc8c7c84fbd8a43db4b0fbaacfcc9a"
   license "MIT"
 
   bottle do
@@ -131,8 +131,8 @@ class Gamdl < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "prompt-toolkit" do
