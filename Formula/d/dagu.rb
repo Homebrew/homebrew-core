@@ -38,6 +38,7 @@ class Dagu < Formula
   service do
     run [opt_bin/"dagu", "start-all"]
     keep_alive true
+    environment_variables PATH: std_service_path_env
     error_log_path var/"log/dagu.log"
     log_path var/"log/dagu.log"
     working_dir var
