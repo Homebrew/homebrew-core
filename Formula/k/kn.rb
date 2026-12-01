@@ -2,8 +2,8 @@ class Kn < Formula
   desc "Command-line interface for managing Knative Serving and Eventing resources"
   homepage "https://github.com/knative/client"
   url "https://github.com/knative/client.git",
-      tag:      "knative-v1.24.0",
-      revision: "f2bfc7f364743c60fefce78e392e5f547aa5ad71"
+      tag:      "knative-v1.24.1",
+      revision: "1730e403d2a3607050602e8ac08eab4320eb93cd"
   license "Apache-2.0"
   head "https://github.com/knative/client.git", branch: "main"
 
