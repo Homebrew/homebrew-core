@@ -1,8 +1,8 @@
 class Docuum < Formula
   desc "Perform least recently used (LRU) eviction of Docker images"
   homepage "https://github.com/stepchowfun/docuum"
-  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.3.tar.gz"
-  sha256 "678b5f949e8b4b84d72fbc82a04c203d42ddf8ce10e8201131b8c2b964cb224e"
+  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.4.tar.gz"
+  sha256 "3d91d8cc0947a802ba22b0196cf48f857a010daf7b434c376a81e2acb47db187"
   license "MIT"
 
   bottle do
