@@ -3,17 +3,17 @@ class Gamdl < Formula
 
   desc "Python CLI app for downloading Apple Music songs, music videos and post videos"
   homepage "https://github.com/glomatico/gamdl"
-  url "https://files.pythonhosted.org/packages/14/63/4c4345bb481b89fc1307d7c5c03f75b94ebc6f235835b3d32f0bc98c2906/gamdl-4.1.2.tar.gz"
-  sha256 "72fc8b7e8fe89572ae35f84607a9a76a0fb73fe9b653ed174cdf93b9d356f4e3"
+  url "https://files.pythonhosted.org/packages/a8/b5/61b275e65b177c2c7e23510f013f5c5025b4848c69be3b171d2ef776efc6/gamdl-4.1.3.tar.gz"
+  sha256 "3778f15f67f50513cc31d51af8532a0e4cfc8c7c84fbd8a43db4b0fbaacfcc9a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "8509c62c73b04817219310aa145e2b8027b4d8f40e40cf22bb4e2a966576a31e"
-    sha256 cellar: :any, arm64_golden_gate: "9c9168256337bd2275a8a7c000cdb7ef211aa61eb006d69d3bce67d6d7d2caa4"
-    sha256 cellar: :any, arm64_tahoe:       "5c10cfd7eee51adfb73099c63338ed2f69658b18d5d56554fbda0ab7c63b536f"
-    sha256 cellar: :any, arm64_sequoia:     "3c01ec98a90cca306a3b9e53f70a026df425d018f22e99fc7ec3082d2df669f3"
-    sha256 cellar: :any, arm64_linux:       "92000b0b53e8c6094c128735802a67234b3f4b3acb110800b1c8ff3d166c5ab3"
-    sha256 cellar: :any, x86_64_linux:      "91d02d51ea6a48b016865d1932c0da3a8d7ef2b87d2aadc0bb186f5cfc558764"
+    manifest_sha256 "4039d601cea25b03489d74fd24bd8e2129fa6fe8eab0539b71d43f48eeaec213"
+    sha256 cellar: :any, arm64_golden_gate: "df4faa05b333564e2f3d36f5c24244b511a2d3be6e3609a2a73fcc5313e256ba"
+    sha256 cellar: :any, arm64_tahoe:       "2d29e27216cf63196dd96c86be4c2d23cf3d25ff3d9a371e9304ff4a2e3274f4"
+    sha256 cellar: :any, arm64_sequoia:     "eb4bcded49673c9f8270b226b8d1415600eb8befa0227908cf6ac31d4e88eeb8"
+    sha256 cellar: :any, arm64_linux:       "e5afa4c86cd68b1074795b04b83dd6008eb243b06bc367c73c83efc881dd2123"
+    sha256 cellar: :any, x86_64_linux:      "a043fe75163534d676d5d1fe3c2097b4f04e872ac35032d933df624484892a4d"
   end
 
   depends_on "rust" => :build
@@ -131,8 +131,8 @@ class Gamdl < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "prompt-toolkit" do
