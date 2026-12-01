@@ -1,8 +1,8 @@
 class Doltlite < Formula
   desc "SQLite fork with Git-style version control via prolly trees"
   homepage "https://github.com/dolthub/doltlite"
-  url "https://github.com/dolthub/doltlite/releases/download/v0.51.16/doltlite-autoconf-0.51.16.tar.gz"
-  sha256 "3b2bfdb51df7c4bf519f8361c674d7f70290997102104b262ee0394aa30e0559"
+  url "https://github.com/dolthub/doltlite/releases/download/v0.51.17/doltlite-autoconf-0.51.17.tar.gz"
+  sha256 "2281926ff0387d4a1404032c9ad3e608dc39f6e2df7401f03a0a815583c736ec"
   license all_of: ["Apache-2.0", "blessing"]
   head "https://github.com/dolthub/doltlite.git", branch: "master"
 
