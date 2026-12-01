@@ -6,6 +6,15 @@ class Trimmomatic < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/usadellab/Trimmomatic.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "1fd2bf9c40193be2a064c1ddc1a97deb4c7ccb45361aa609089ca9e49966a4b9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b7b7cfbc54b90c51a3280b9c781327e5b8419e6f4a0a62549f81b2df6cb75ee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b7b7cfbc54b90c51a3280b9c781327e5b8419e6f4a0a62549f81b2df6cb75ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b7b7cfbc54b90c51a3280b9c781327e5b8419e6f4a0a62549f81b2df6cb75ee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a42c6cf665d4876d5f19389b53b296331956f1257fd5a55783c94d741a4036c2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a42c6cf665d4876d5f19389b53b296331956f1257fd5a55783c94d741a4036c2"
+  end
+
   depends_on "maven" => :build
   depends_on "openjdk"
 
