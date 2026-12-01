@@ -6,6 +6,7 @@ class Dtrx < Formula
   url "https://files.pythonhosted.org/packages/12/c2/e678320a0051cbbe5de91d1836998bac858086852a135441d7d0bfddc1c1/dtrx-8.7.1.tar.gz"
   sha256 "d3be625ce7860c82d5159a551bbd215eada8a11cf4f82557e4f77eabc0986e43"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
     rebuild 1
@@ -13,17 +14,21 @@ class Dtrx < Formula
     sha256 cellar: :any_skip_relocation, all: "ed75df18cd94ca8d2b06a67232d6408f94d774304a2a8ec6ed110ad677c9afc3"
   end
 
-  # Include a few common decompression handlers in addition to the python dep
-  depends_on "p7zip"
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
+  # Include a few common decompression handlers
+  depends_on "sevenzip"
   depends_on "xz"
 
   uses_from_macos "zip" => :test
   uses_from_macos "bzip2"
   uses_from_macos "unzip"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   # Test a simple unzip. Sample taken from unzip formula
