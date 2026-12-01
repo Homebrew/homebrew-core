@@ -1,17 +1,17 @@
 class Docuum < Formula
   desc "Perform least recently used (LRU) eviction of Docker images"
   homepage "https://github.com/stepchowfun/docuum"
-  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.3.tar.gz"
-  sha256 "678b5f949e8b4b84d72fbc82a04c203d42ddf8ce10e8201131b8c2b964cb224e"
+  url "https://github.com/stepchowfun/docuum/archive/refs/tags/v0.27.4.tar.gz"
+  sha256 "3d91d8cc0947a802ba22b0196cf48f857a010daf7b434c376a81e2acb47db187"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5b2283490374ac9cc728697a92d8add8b5b9950027e9de06b7e081b8ef1010a1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ea72985b2b2b2d6fd355a002b0d437893dc87fc7fa4990a87bcc2b8c003f21b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26599a4f791ac3ce4307629716cd3f997d0098d02b43358960c8f7c589d4b4a4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eaf5a7981382fa0076c830a90d425f44e4df825ebad90c974385b675cbe66150"
-    sha256 cellar: :any,                 arm64_linux:       "b0f442e3ee000009f3a5d942528890f54f6a1ae84ff3b5ee9a241278e732c55e"
-    sha256 cellar: :any,                 x86_64_linux:      "c3727eaea41def05bf1171aace456996f07d8c0a77f25ef11dc36eaeabf47686"
+    manifest_sha256 "46c1c9fb28186111eb264815f5ca1817112edd946fa617709a5cc998c994dd6b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5d5b9b207d95ae4bcc0b56f21b412a397f943d89ed3ce3134ca344b3ca5a7906"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a870043eeb6d51232d19f62dbed79f6d99d43b067f6a001475cd912029061f5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba3e6a153bd81bb0ac15041d119247eaa7b2a85670a85cc632374f58427ba799"
+    sha256 cellar: :any,                 arm64_linux:       "9f2978a407ad51029e7efdce9cfcc3c980391e895872610eab65ab14753373dc"
+    sha256 cellar: :any,                 x86_64_linux:      "af6f32a60e0661feff9cc0c0f47a816c32fd49295a5be938690c1321b824e1bd"
   end
 
   depends_on "rust" => :build
