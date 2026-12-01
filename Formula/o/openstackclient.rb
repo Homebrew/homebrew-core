@@ -8,12 +8,12 @@ class Openstackclient < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f90e08b30a5b1e83ce4e76d786ff94e467d63b49ca89a35141f04050fee078a6"
-    sha256 cellar: :any, arm64_golden_gate: "93c941a6aff5c3268bd27eec560c9b923618526c3ce7a7d13e164d50292a3914"
-    sha256 cellar: :any, arm64_tahoe:       "939449d39f1165d0676fca9779776f2efe87c1d97825f916f698f30b98f39b60"
-    sha256 cellar: :any, arm64_sequoia:     "aa127091a1ac833da56b7b93ec9393c6a360b75a84c8ec833be64541d8dd7c4f"
-    sha256 cellar: :any, arm64_linux:       "1df4129b2d7838475674ceeb9e1a3416ac745c475ad3b7adf889b9e90d002f70"
-    sha256 cellar: :any, x86_64_linux:      "705a74e2168f91c2108206e25e43374ea7e3e6b50aae904c84000bc31df38a80"
+    manifest_sha256 "3ead5051f0f167ccc9fd99632edd9aad2b398c65b386a55fafb764ae89188878"
+    sha256 cellar: :any, arm64_golden_gate: "a7c350a720dc919244571c046f24bb03f59206f3ac81b940859ee6faed725c97"
+    sha256 cellar: :any, arm64_tahoe:       "c8f2cccc2242bc5a087c342ac4711acd7a2e879f33feffed550615fcdbd1d01c"
+    sha256 cellar: :any, arm64_sequoia:     "3d8b17733ae01cd1453efe0ba77517bbb21c6d729c340ecb2b805df0477e3cd5"
+    sha256 cellar: :any, arm64_linux:       "ca18a3f55351d852cc4faf38a0fa5e78fb18f34c16e2ff1a74a9f23c70f7a1b7"
+    sha256 cellar: :any, x86_64_linux:      "b4b182bb1018c39cc3bba9f4802cbd8990795dc08570a7158871a41f9e36224c"
   end
 
   depends_on "certifi" => :no_linkage
