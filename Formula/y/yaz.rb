@@ -1,10 +1,9 @@
 class Yaz < Formula
   desc "Toolkit for Z39.50/SRW/SRU clients/servers"
   homepage "https://www.indexdata.com/resources/software/yaz/"
-  url "https://ftp.indexdata.com/pub/yaz/yaz-5.38.1.tar.gz"
-  sha256 "755835efe8385d88725cc46a3b34dae2f5e784950832cbbe7f09ca0398de344c"
+  url "https://ftp.indexdata.com/pub/yaz/yaz-5.39.0.tar.gz"
+  sha256 "d87cc0e44d1bdbecc7c21105cc566a8477655a5eeeff79cbf58302c2d8c9426f"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
 
   # The latest version text is currently omitted from the homepage for this
@@ -35,6 +34,7 @@ class Yaz < Formula
   end
 
   depends_on "pkgconf" => :build
+  depends_on "snowball" => :build
   depends_on "gnutls"
   depends_on "icu4c@79"
 
