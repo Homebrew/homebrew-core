@@ -6,6 +6,7 @@ class Datalad < Formula
   url "https://files.pythonhosted.org/packages/c9/03/210e6d39dd146f2aab09236f8030959f5cd0de716d368e5bfd34496b0596/datalad-1.8.0.tar.gz"
   sha256 "588a10c59b8a5a3af4bc13a2547db6778a1a5add618b60be038fba3757aa3e01"
   license "MIT"
+  revision 1
   head "https://github.com/datalad/datalad.git", branch: "maint"
 
   bottle do
@@ -20,8 +21,8 @@ class Datalad < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "git-annex"
-  depends_on "p7zip"
   depends_on "python@3.15"
+  depends_on "sevenzip"
 
   pypi_packages package_name:     "datalad[misc]",
                 exclude_packages: ["certifi", "cryptography"],
