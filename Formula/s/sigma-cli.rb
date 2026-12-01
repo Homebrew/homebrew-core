@@ -3,18 +3,18 @@ class SigmaCli < Formula
 
   desc "CLI based on pySigma"
   homepage "https://github.com/SigmaHQ/sigma-cli"
-  url "https://files.pythonhosted.org/packages/c5/98/8c1bf0c78f5ea2a3014f4192c5794fa5e9f1331646f4dea60c1a3bfbe169/sigma_cli-4.0.1.tar.gz"
-  sha256 "24eb7213fc2d8d9b0577cda7188f256382beba0e9adc7de8907bafd62fd475f9"
+  url "https://files.pythonhosted.org/packages/2b/0a/b4b76935f814b4fefa948e022a5c7e69f0c03db095889ae9de6e0633ffaf/sigma_cli-4.1.0.tar.gz"
+  sha256 "4b655003852f43dd6dcb48f0f3cb1a714a2edeb0470921891ae2c3d640700fb2"
   license "LGPL-2.1-or-later"
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "90bfbdd7398b376a97d2fea662e9623c97da0a21dd3af586df7de06dfa424f75"
-    sha256 cellar: :any, arm64_golden_gate: "5b920044d1adac95a0357c03aa79bce885929fc482226313ab3e66c249ead778"
-    sha256 cellar: :any, arm64_tahoe:       "113c07ef11920f17c10bfc9c8f4c537b8ecebf43432b7aa82f2b621b944c679f"
-    sha256 cellar: :any, arm64_sequoia:     "f2b4810f30756e9bfa99170442ceec7b3bbd51272af19862118a4400ac23eef8"
-    sha256 cellar: :any, arm64_linux:       "452809276aabde7c474250797540db1b9284ae836a23edb922807423924f513b"
-    sha256 cellar: :any, x86_64_linux:      "11c08b0f007d38a632299b0418938b6f4f6da1b9a9ace60ab946875d5363170d"
+    manifest_sha256 "634974bc3d3eec21e7de606674623f2282e5e9b2e1dcf6b03efe6323ae3e09f6"
+    sha256 cellar: :any, arm64_golden_gate: "14682cad25da5a4ffdf8a0bdada239dd5f7f7344de5a601980c6e1b7659a72b9"
+    sha256 cellar: :any, arm64_tahoe:       "555ef10eae274476d3a8d24f9aedf6d2f3dd995b85c9082d3d2c46755a7f10c2"
+    sha256 cellar: :any, arm64_sequoia:     "448a052d09df8eba64123371b72e99018c514667495927a9e304f97aba28caf4"
+    sha256 cellar: :any, arm64_linux:       "e86ea4478da6f5bf17d229f1d53a2d4a0772af1811b2ae89eaf6153c23ef1e52"
+    sha256 cellar: :any, x86_64_linux:      "0231b28572217361a0c6b8c45df82bcce65ba644559aeb43cbeeb5cf83a89e0c"
   end
 
   depends_on "pybind11" => :build # for `google-re2`
@@ -29,8 +29,8 @@ class SigmaCli < Formula
                 extra_packages:   "pysigma-backend-sqlite"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -74,13 +74,13 @@ class SigmaCli < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "prettytable" do
-    url "https://files.pythonhosted.org/packages/81/74/ba08d81e668ccfe8658d7520a307e63c19862c08eb4ccb26f356c5239a7a/prettytable-3.18.0.tar.gz"
-    sha256 "439217116152244369caf3d9f1caf2f9fe29b03bd79e88d2928c8e718c95d680"
+    url "https://files.pythonhosted.org/packages/a5/40/61fccab02f0021d99251c4a34d989a72a1b76da658f84d87541af709773e/prettytable-3.19.0.tar.gz"
+    sha256 "0ecedd6d9a560b330503bef15791b77954fa46b7123203d91e463330b61959ba"
   end
 
   resource "pyparsing" do
@@ -89,18 +89,18 @@ class SigmaCli < Formula
   end
 
   resource "pysigma" do
-    url "https://files.pythonhosted.org/packages/f9/1e/4d5d0bac0fba32895222f0d01217629b0057e983f3ebd2bd3b9eeb6a8ae9/pysigma-2.1.0.tar.gz"
-    sha256 "b800923786ace5bc90bd35f488d81b7a2b86e04856f213f5de52c05f876901d1"
+    url "https://files.pythonhosted.org/packages/d5/fb/e4a539136f87eeb4f103dff49a7eb55e83af75276c2d2d7d5a01020b31f9/pysigma-2.2.0.tar.gz"
+    sha256 "a17d88da6589473cca1d88009833935d078d2307545c14ab92747ee14ac67d60"
   end
 
   resource "pysigma-backend-sqlite" do
-    url "https://files.pythonhosted.org/packages/38/46/5bea3a7e1004c3d9b7d94ff131311687b79adc6beb0db39926729872ca84/pysigma_backend_sqlite-2.1.1.tar.gz"
-    sha256 "df500e04a1589b8604436bdb0106d4b89a7ab31159b59789be9435fdd255a35f"
+    url "https://files.pythonhosted.org/packages/e0/4e/bbca634a68b136e2009a6c1d1c7a2fae9f410d024fbd5b57926e70828c5c/pysigma_backend_sqlite-2.3.0.tar.gz"
+    sha256 "df035fe595ac509432851b687011a1a2bec4b6c553ccf3db1bbfbae6f0bd432e"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -109,8 +109,8 @@ class SigmaCli < Formula
   end
 
   resource "types-pyyaml" do
-    url "https://files.pythonhosted.org/packages/80/49/96041fdb54de08a5b47bcfcbb4881873b25bae367d1e4dec79d19dfeb84b/types_pyyaml-6.0.12.20261111.tar.gz"
-    sha256 "c511f563eaf820b948c4ff6f43fe0b9d48b227be442a69058d9f68f139cae1fb"
+    url "https://files.pythonhosted.org/packages/3d/fe/e4d32b089d06f3b5d2f3f1909b1cb450ce2e18ea6e2c1863d2b29ad0090e/types_pyyaml-6.0.12.20261122.tar.gz"
+    sha256 "7fa577c893a1db255cbb02320884ffcb97b7a219fe515bec6c5f15d5d3af41ed"
   end
 
   resource "urllib3" do
@@ -119,8 +119,8 @@ class SigmaCli < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
-    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
 
   def install
