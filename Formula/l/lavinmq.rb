@@ -1,8 +1,8 @@
 class Lavinmq < Formula
   desc "Message broker implementing the AMQP 0-9-1 and MQTT protocols"
   homepage "https://lavinmq.com"
-  url "https://github.com/cloudamqp/lavinmq/archive/refs/tags/v2.11.2.tar.gz"
-  sha256 "9e0ad4d09001acb7021aa2c550f1859574b543cb298771eac8e24a1e29eabe2a"
+  url "https://github.com/cloudamqp/lavinmq/archive/refs/tags/v2.12.0.tar.gz"
+  sha256 "2cf7a350d7acc0403cfe6775591ede641d62b238dc558554333990f6b4ebdb45"
   license "Apache-2.0"
   head "https://github.com/cloudamqp/lavinmq.git", branch: "main"
 
