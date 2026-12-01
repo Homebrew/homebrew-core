@@ -8,12 +8,12 @@ class Gamdl < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8509c62c73b04817219310aa145e2b8027b4d8f40e40cf22bb4e2a966576a31e"
-    sha256 cellar: :any, arm64_golden_gate: "9c9168256337bd2275a8a7c000cdb7ef211aa61eb006d69d3bce67d6d7d2caa4"
-    sha256 cellar: :any, arm64_tahoe:       "5c10cfd7eee51adfb73099c63338ed2f69658b18d5d56554fbda0ab7c63b536f"
-    sha256 cellar: :any, arm64_sequoia:     "3c01ec98a90cca306a3b9e53f70a026df425d018f22e99fc7ec3082d2df669f3"
-    sha256 cellar: :any, arm64_linux:       "92000b0b53e8c6094c128735802a67234b3f4b3acb110800b1c8ff3d166c5ab3"
-    sha256 cellar: :any, x86_64_linux:      "91d02d51ea6a48b016865d1932c0da3a8d7ef2b87d2aadc0bb186f5cfc558764"
+    manifest_sha256 "4039d601cea25b03489d74fd24bd8e2129fa6fe8eab0539b71d43f48eeaec213"
+    sha256 cellar: :any, arm64_golden_gate: "df4faa05b333564e2f3d36f5c24244b511a2d3be6e3609a2a73fcc5313e256ba"
+    sha256 cellar: :any, arm64_tahoe:       "2d29e27216cf63196dd96c86be4c2d23cf3d25ff3d9a371e9304ff4a2e3274f4"
+    sha256 cellar: :any, arm64_sequoia:     "eb4bcded49673c9f8270b226b8d1415600eb8befa0227908cf6ac31d4e88eeb8"
+    sha256 cellar: :any, arm64_linux:       "e5afa4c86cd68b1074795b04b83dd6008eb243b06bc367c73c83efc881dd2123"
+    sha256 cellar: :any, x86_64_linux:      "a043fe75163534d676d5d1fe3c2097b4f04e872ac35032d933df624484892a4d"
   end
 
   depends_on "rust" => :build
