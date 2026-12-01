@@ -32,7 +32,9 @@ class Foreman < Formula
       system "gem", "install", r.cached_download, "--ignore-dependencies", "--no-document", "--install-dir", libexec
     end
     system "gem", "build", "#{name}.gemspec"
-    system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
+    system "gem", "install", "--ignore-dependencies", "--no-document", "#{name}-#{version}.gem"
+    # Remove cached `.gem` archives whose gzip payloads differ across platform zlib implementations
+    rm_r libexec/"cache"
     bin.install libexec/"bin/#{name}"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
     man1.install "man/foreman.1"
