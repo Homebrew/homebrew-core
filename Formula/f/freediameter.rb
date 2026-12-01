@@ -1,8 +1,8 @@
 class Freediameter < Formula
   desc "Open source Diameter (Authentication) protocol implementation"
   homepage "https://github.com/freeDiameter/freeDiameter"
-  url "https://github.com/freeDiameter/freeDiameter/archive/refs/tags/1.6.0.tar.gz"
-  sha256 "0bb4ed33ada0b57ab681d86ae3fe0e3a9ce95892f492c401cbb68a87ec1d47bc"
+  url "https://github.com/freeDiameter/freeDiameter/archive/refs/tags/2.0.0.tar.gz"
+  sha256 "2aa4d757101d7ef0ffb6d07e890efd96897d5ce58873b2dbbe1e90542260c1ed"
   license "BSD-3-Clause"
   head "https://github.com/freeDiameter/freeDiameter.git", branch: "master"
 
@@ -23,13 +23,13 @@ class Freediameter < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "217a7b1ac6a2719401fc8978f58b46e68f4daabe4e0d6dd4f21f950903581e9b"
   end
 
+  depends_on "bison" => :build # needs bison 3.x
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "gnutls"
   depends_on "libgcrypt"
   depends_on "libidn2"
 
-  uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
 
   # cmake rpath patch
