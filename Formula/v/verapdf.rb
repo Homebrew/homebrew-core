@@ -1,10 +1,22 @@
 class Verapdf < Formula
   desc "Open-source industry-supported PDF/A validation"
   homepage "https://verapdf.org/home/"
-  url "https://github.com/veraPDF/veraPDF-apps/archive/refs/tags/v1.30.4.tar.gz"
-  sha256 "306343acfb2ec4686460f7fcf755e0c1d18883106f052dc64989317bd0480253"
   license any_of: ["GPL-3.0-or-later", "MPL-2.0"]
-  head "https://github.com/veraPDF/veraPDF-apps.git", branch: "integration"
+
+  stable do
+    url "https://github.com/veraPDF/veraPDF-apps/archive/refs/tags/v1.30.4.tar.gz"
+    sha256 "306343acfb2ec4686460f7fcf755e0c1d18883106f052dc64989317bd0480253"
+
+    # Only need RELEASENOTES.md but using archive to align with HEAD resource
+    resource "veraPDF-library" do
+      url "https://github.com/veraPDF/veraPDF-library/archive/refs/tags/v1.30.4.tar.gz"
+      sha256 "7e35a4c92249917e74485c3d7b0cd0fb782c3653b84bd4b679b2128d3453740a"
+
+      livecheck do
+        formula :parent
+      end
+    end
+  end
 
   livecheck do
     url :stable
@@ -20,12 +32,39 @@ class Verapdf < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "cef74906d8577f600271757cbd2c6383a2a3acd8431e65a766be30aa53be12a2"
   end
 
+  head do
+    url "https://github.com/veraPDF/veraPDF-apps.git", branch: "integration"
+
+    resource "veraPDF-library" do
+      url "https://github.com/veraPDF/veraPDF-library.git", branch: "integration"
+    end
+  end
+
   depends_on "maven" => :build
   depends_on "openjdk"
 
+  allow_network_access! :test
+
+  def fetch
+    ENV["JAVA_HOME"] = Language::Java.java_home
+
+    system "mvn", "dependency:go-offline"
+  end
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
-    system "mvn", "clean", "install", "-DskipTests"
+
+    # Create an empty zip for sample plugin pack since it is not installed (preselected=no):
+    # https://github.com/veraPDF/veraPDF-apps/blob/v1.30.4/installer/src/main/izpack/install.xml#L150-L158
+    pack_version = build.head? ? "dev" : "rel"
+    plugin_pack = buildpath/"installer/target/staging/plugins/veraPDF-sample-plugin-pack-#{pack_version}.zip"
+    plugin_pack.write "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==".unpack1("m")
+
+    resource("veraPDF-library").stage do
+      (buildpath/"installer/target/staging/documents").install "RELEASENOTES.md"
+    end
+
+    system "mvn", "package", "-DskipTests"
 
     installer_file = Pathname.glob("installer/target/verapdf-izpack-installer-*.jar").first
     system "java", "-DINSTALL_PATH=#{libexec}", "-jar", installer_file, "-options-system"
