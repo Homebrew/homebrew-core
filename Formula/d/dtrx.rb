@@ -13,17 +13,21 @@ class Dtrx < Formula
     sha256 cellar: :any_skip_relocation, all: "ed75df18cd94ca8d2b06a67232d6408f94d774304a2a8ec6ed110ad677c9afc3"
   end
 
-  # Include a few common decompression handlers in addition to the python dep
-  depends_on "p7zip"
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
+  # Include a few common decompression handlers
+  depends_on "sevenzip"
   depends_on "xz"
 
   uses_from_macos "zip" => :test
   uses_from_macos "bzip2"
   uses_from_macos "unzip"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   # Test a simple unzip. Sample taken from unzip formula
