@@ -1,10 +1,10 @@
 class ApacheFlinkAT1 < Formula
   desc "Scalable batch and stream data processing"
   homepage "https://flink.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-1.20.5/flink-1.20.5-bin-scala_2.12.tgz"
-  mirror "https://archive.apache.org/dist/flink/flink-1.20.5/flink-1.20.5-bin-scala_2.12.tgz"
-  version "1.20.5"
-  sha256 "83305e28ee83bbac95ee26f08c42bc2df8a67bdb0259850f9078cca157b9a4e1"
+  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-1.20.6/flink-1.20.6-bin-scala_2.12.tgz"
+  mirror "https://archive.apache.org/dist/flink/flink-1.20.6/flink-1.20.6-bin-scala_2.12.tgz"
+  version "1.20.6"
+  sha256 "93b76d9b60516096dd54cd7a8ddbe823af2428bb0f60ccb36df7f0e956c95f76"
   license "Apache-2.0"
 
   livecheck do
