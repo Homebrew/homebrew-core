@@ -1,8 +1,8 @@
 class Dhcpdump < Formula
   desc "Monitor DHCP traffic for debugging purposes"
   homepage "https://github.com/dhcpdump-org/dhcpdump"
-  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.01/dhcpdump-2.01.tar.xz"
-  sha256 "57db400d0d691e24b880692570e908dee0deb60a10f7559b5c41088380c51f1e"
+  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.02/dhcpdump-2.02.tar.xz"
+  sha256 "1ebf9e83258a3d4b2d32f6a58957efd2c1044a8bde90baed88eb7d65975aa6d7"
   license "BSD-2-Clause"
 
   livecheck do
