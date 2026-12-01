@@ -1,10 +1,9 @@
 class Cherrytree < Formula
   desc "Hierarchical note taking application featuring rich text and syntax highlighting"
   homepage "https://www.giuspen.com/cherrytree/"
-  url "https://github.com/giuspen/cherrytree/releases/download/v1.7.3/cherrytree_1.7.3.tar.xz"
-  sha256 "c7da94b3e249d6edf64a57bdf51a53749fd9b36a13b0fbaa34cc30270347c71f"
+  url "https://github.com/giuspen/cherrytree/releases/download/v1.7.4/cherrytree_1.7.4.tar.xz"
+  sha256 "4aa60e79cda47135c85402320d06d8102b94ee393d362bb04c571fcaff0457b4"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/giuspen/cherrytree.git", branch: "master"
 
   livecheck do
