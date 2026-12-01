@@ -1,8 +1,8 @@
 class Tt < Formula
   desc "Command-line utility to manage Tarantool applications"
   homepage "https://github.com/tarantool/tt"
-  url "https://github.com/tarantool/tt/releases/download/v2.15.2/tt-2.15.2-complete.tar.gz"
-  sha256 "8db35fb323fa84f3d83914ed2461e40604171c4793b496d6dfc804618e8d0fac"
+  url "https://github.com/tarantool/tt/releases/download/v2.16.0/tt-2.16.0-complete.tar.gz"
+  sha256 "3438d3c4d54ad960ca89b423a8aa18cd6db1248219f5b9d6d1113f4857e44f16"
   license "BSD-2-Clause"
 
   # There can be a notable gap between when a version is tagged and a
