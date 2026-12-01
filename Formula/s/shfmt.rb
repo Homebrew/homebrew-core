@@ -8,13 +8,12 @@ class Shfmt < Formula
   head "https://github.com/mvdan/sh.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2a8342b3395cc682c8efa8cb7b6bdfddd63d0ec6a2e6c72def958d0f69863952"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0fc52046a6269af6f1e1a110a491b43ac3d8098e6cdf5bf920984df729d33b1f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0fc52046a6269af6f1e1a110a491b43ac3d8098e6cdf5bf920984df729d33b1f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fc52046a6269af6f1e1a110a491b43ac3d8098e6cdf5bf920984df729d33b1f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0fc52046a6269af6f1e1a110a491b43ac3d8098e6cdf5bf920984df729d33b1f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "054e07cd5e52df175148ba192d3e14aeccf9cbb9347fc85f5f2138ce899b1a1d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a3c24265326c8e54873874c733db221fbe780f9e84b964f5f2f90768cc6c2490"
+    manifest_sha256 "e95acd3235515722a9e74235443515d354323c4bdd9ddcec5667b84621eb5d3b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1abfd7c3ef781c10c5f1bb787105ddfdd2ffd3643b285b2ed6cde6a210326924"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c66785c34670621e51edda28c5943c95fa441200adefcd048429597f82726843"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "52ad862164ace81ad756ba6cf326f2b691945e414135e694f1f1b33323eac8b0"
   end
 
   depends_on "go" => :build
