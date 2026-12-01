@@ -4,15 +4,17 @@ class Salmon < Formula
   url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.12.0.tar.gz"
   sha256 "af408eaeeb08274e65ada719c5e5a9ad79b15c5a51c7590f81ef2a66b2d3571c"
   license "BSD-3-Clause"
+  compatibility_version 1
   head "https://github.com/COMBINE-lab/salmon.git", branch: "master"
 
   bottle do
-    manifest_sha256 "042e8e473a921a07ef42d9c0c8fdb0914244c62d52580c22de0128d970f4c6ad"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bec10e4fd026be395a4ee180e01fd05dc65a717a62c8b68c642fa9887375fe99"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "87796ad5e4ed67338b7d218ce24507957936c2b21029f16985d9bad1dde8f861"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68b42450a3446b780301ecc63388fc1b6a02016e83f81bcb5ca3b9bd3c4ca716"
-    sha256 cellar: :any,                 arm64_linux:       "261c6b6fdd6dc8de8c45b12f1af7883ed5622acd879baf6add9e95661e74bc6a"
-    sha256 cellar: :any,                 x86_64_linux:      "ab158bf9990fa4e6f188aea1c67c0e28b7687a7fd4536b0e7d901d92532c882a"
+    rebuild 1
+    manifest_sha256 "27b0b475c3443730963e2768b21a0f694c632c9752beb5d7544cab0feff00818"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed91b6b895155217e2725ad61e1e798acb320bf4fcb27980397ab74e306e8787"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c563bb4d20062cde47897cebe30e023f1da4e83dc35988419f045460e46de5b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85d904baf9577a2cb31368851eab51514d01ad20ae75ffd9b8361230c404a2a2"
+    sha256 cellar: :any,                 arm64_linux:       "3552ac50bb4d9e81184ce94d2b14984b24963975ba3bb53fafedf3eefa9cbbe6"
+    sha256 cellar: :any,                 x86_64_linux:      "63223aaea7a1f747d5812574cc989ae2d779c86da3025615817ddc7136a22687"
   end
 
   depends_on "rust" => :build
