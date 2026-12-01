@@ -1,8 +1,8 @@
 class Marmite < Formula
   desc "Static Site Generator for Blogs using Markdown"
   homepage "https://rochacbruno.github.io/marmite/"
-  url "https://github.com/rochacbruno/marmite/archive/refs/tags/0.4.2.tar.gz"
-  sha256 "a32b5bc2e077a8e16eb92acc4408b1ebc7b68230ce5843aee6774298fe637cc2"
+  url "https://github.com/rochacbruno/marmite/archive/refs/tags/0.4.3.tar.gz"
+  sha256 "f40d46ac3cdaa1a563db5801bfc8f07ad987cb5a397084e4c43c881fcd409bd0"
   license "AGPL-3.0-or-later"
   head "https://github.com/rochacbruno/marmite.git", branch: "main"
 
