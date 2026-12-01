@@ -9,12 +9,12 @@ class SmbclientNg < Formula
   head "https://github.com/p0dalirius/smbclient-ng.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d64e70bc8e03fd57699557af66e81fa23dfe1afa6dfb6fff39ae3835885c4eb4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ff358a6faa8ae8265bbdd169a8b762c9e33442fe6f9938e9ab10a4b5c39f982"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20cd8699d33e9618b9bdf08145fbfb0bb49d8cb2e9ee0fe21ae427d68266a2b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10b1c2c6f6f5bb4ed25f57d27f75529ec0118dc90436079d8b75eb4eb56a8a97"
-    sha256 cellar: :any,                 arm64_linux:       "e3629e9306881f209f3acdf2bc7c2f5f6dea08e736dc7c504ec346fa0abae019"
-    sha256 cellar: :any,                 x86_64_linux:      "c72d7a88152079bf11ad33ee0e4f97f6b5c9aaf6e8b4e65da9db3bd6816b49e9"
+    manifest_sha256 "2d61441165c503e7b56429ae1fd3534eb1794660c3844cc52549a36a6a705cc7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf5ee880c3eae49f3cf6263d5a5bc0eea24b61e13223427d966d868bde6bd7e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f412080f751c9ee52ede04cfd32abcb77d3f2af9eac18ef41166d1f75ea448c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5ffec93b9621a29a58fd5356494c05e8ff4155a8fd1f55ec1aed76ff76680789"
+    sha256 cellar: :any,                 arm64_linux:       "fd52d950ce9016bd1780c502e204e0e7d36ae28a4807eb7f968b40ee556d9d6a"
+    sha256 cellar: :any,                 x86_64_linux:      "5cb2ade6f87959273135ffcf4743f0aa72ae73940d839a8eb280b7f646d78c6f"
   end
 
   depends_on "rust" => :build # for dnspython > uv_build > maturin
