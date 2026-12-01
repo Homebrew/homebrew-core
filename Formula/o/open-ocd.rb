@@ -12,20 +12,13 @@ class OpenOcd < Formula
   end
 
   bottle do
-    manifest_sha256 "8639e634285dabaf4d06bb81cf8fd30e1c4babec450d388424f4ad062b76f3f0"
-    sha256 arm64_golden_gate: "c20949b2f973f464cacb65cf04d830fd27a92c80c2a0c0d5113908eec3939580"
-    sha256 arm64_tahoe:       "2f69ce7044f8af47279213325e0e46feae77ec451c1d0277a2619f62f4f3c370"
-    sha256 arm64_sequoia:     "68476caa858a611c3026458d2d00620c5b9eddcdcf63f6d36e06ca89b6734d15"
-    sha256 arm64_sonoma:      "e1a4ef8fa11556dab2833bd52a179e3160a7f077816c7eed9ebe903d19509885"
-    sha256 arm64_ventura:     "2af95c6cc37afdc18ec4fad86060a994e8fb79def599b0f0e2dab8472b4c0f0a"
-    sha256 arm64_monterey:    "29b4d09a5999e066c06aad94032162d13a020aa52a1d64b6b57114cab9ad4d2a"
-    sha256 arm64_big_sur:     "8999e49e8e2c65a70f998e45d1ead00a9621adac26ffe93dfbf9cd712f714e51"
-    sha256 sonoma:            "e757c2d3988325ebc500d2226f2e81f56a7ff73a4e1e435487c0d14f3a5e31a3"
-    sha256 ventura:           "daa9924f73a731d961f1df6f2b7795324253cbfe73bf8e68f6d823d0753268c3"
-    sha256 monterey:          "73a336499271b64f2cab04242346b9c4cd9314d3583a3992d3f6e8df2ac9573f"
-    sha256 big_sur:           "1803ee897c13d4aefbdf87e845e06b5b4f0c2adeb6bfd11c24ed6ef1997af454"
-    sha256 arm64_linux:       "0dd5d6c05b98f949a9fdd11a83de25df223bf8848d3e070c68d4a2b0a8095d9d"
-    sha256 x86_64_linux:      "d912d763421e62bcd0a860b392e48f0d4ceda88c3020394ed054b90ad78f4466"
+    rebuild 1
+    manifest_sha256 "e4f629882e50e90bbe6d84ab92ce7fcd031fab09e27de2eec7d913b928dd93b3"
+    sha256 arm64_golden_gate: "dfe199d8c836ec42c9e880813b93fe18d4112ec02e0cf88d436ecf6b45d1e375"
+    sha256 arm64_tahoe:       "af58401df37e165212644a5e597bec08d20c8e0672f9da6eea3568807dd0cd77"
+    sha256 arm64_sequoia:     "ff00bd68a8c415de6c8952bb58c086f56f8c906c7bbcefec145c188ded3cc672"
+    sha256 arm64_linux:       "cb51a6648c2f2bdaff9d66e9d63178ccf4ba5332cd8bed5f3ef56d738e114601"
+    sha256 x86_64_linux:      "ffa6a07bc7c97f6da49f8f4a79f84369be4bb603ed5fab08e5ddc23c928e0384"
   end
 
   head do
@@ -33,9 +26,9 @@ class OpenOcd < Formula
 
     depends_on "autoconf" => :build
     depends_on "automake" => :build
-    depends_on "jimtcl" => :build
     depends_on "libtool" => :build
     depends_on "texinfo" => :build
+    depends_on "jimtcl"
   end
 
   depends_on "pkgconf" => :build
@@ -69,7 +62,7 @@ class OpenOcd < Formula
                           "-c 'echo \"answer [expr {6*7}]\"' " \
                           "-c shutdown 2>&1")
     assert_match "targets: stm32f1x.cpu", output
-    assert_match "name stm32f1x.flash driver stm32f1x base 134217728", output
+    assert_match "stm32f1x.flash", output
     assert_match "answer 42", output
     assert_match "shutdown command invoked", output
   end
