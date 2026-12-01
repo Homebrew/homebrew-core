@@ -13,12 +13,12 @@ class RocqElpi < Formula
   end
 
   bottle do
-    manifest_sha256 "c9765afef98f5db974caa8e362d256bd0b60ed693a2bfdb520451a9c9c0d65d6"
-    sha256 arm64_golden_gate: "c86c5816abeb8f1eb3d1f4a7ad6df035bb0eadd73ff90ed754c6c197c4cfde55"
-    sha256 arm64_tahoe:       "6217e66bf965c0e89d7508e5d7c18135134f9afd94280b3f2c41de517148c17f"
-    sha256 arm64_sequoia:     "3e65831a3751e43e1bd284339c545bc0c5ee897d100f8dff84d08c944669d8da"
-    sha256 arm64_linux:       "48440a70d3eae2ce4d1e5f3562974bc7b6ec4052aa61f178cc5f1e142f744ec6"
-    sha256 x86_64_linux:      "c30b92e3e9deb3cc0597456a6cc814374bd485731a21203804922246794df219"
+    manifest_sha256 "1afe32a79d1d7cd7432dcd1da00e071a047f05737de3b0c56b942c5e738a59f0"
+    sha256 arm64_golden_gate: "ffd404ffd4a781379d0d69c5bebdca461aec61e3320601cd38082f9dae751f57"
+    sha256 arm64_tahoe:       "83dea0546e214eb04530f1a86dc9d056764b74b60048649dcde3a9f6b2073012"
+    sha256 arm64_sequoia:     "51f2af5496c857f970e43e0c362908e9c9f5f95b42d6d5c94c38b5eaa2f4ed2e"
+    sha256 arm64_linux:       "2ec3c86ba90744e08b05480899a502e16224e9830a382b494d0dde908e24a279"
+    sha256 x86_64_linux:      "bbb7bdb498bfbbf10661a698bd6c19af65750538043d5092b43ac68ae19d210d"
   end
 
   depends_on "dune" => :build
