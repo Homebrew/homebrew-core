@@ -4,6 +4,7 @@ class Unp < Formula
   url "https://deb.debian.org/debian/pool/main/u/unp/unp_2.0.tar.xz"
   sha256 "651764eeed41331e699ead891334e3d9512048f6891d55db7761412323622970"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://deb.debian.org/debian/pool/main/u/unp/"
@@ -16,7 +17,7 @@ class Unp < Formula
     sha256 cellar: :any_skip_relocation, all: "fdcd81250f756b4075c45a1a4ca5282fab58f2b70008d85da4ad3fdd6b91738b"
   end
 
-  depends_on "p7zip"
+  depends_on "sevenzip"
 
   deny_network_access!
 
