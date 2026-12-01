@@ -20,8 +20,8 @@ class Datalad < Formula
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "git-annex"
-  depends_on "p7zip"
   depends_on "python@3.15"
+  depends_on "sevenzip"
 
   pypi_packages package_name:     "datalad[misc]",
                 exclude_packages: ["certifi", "cryptography"],
