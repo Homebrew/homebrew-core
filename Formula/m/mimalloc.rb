@@ -1,8 +1,8 @@
 class Mimalloc < Formula
   desc "Compact general purpose allocator"
   homepage "https://github.com/microsoft/mimalloc"
-  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.1.tar.gz"
-  sha256 "8bc9f820eaf3dad3509d7930d80c40512bc51e04989641f892ee64c46b7ab0d8"
+  url "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz"
+  sha256 "17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb"
   license "MIT"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Mimalloc < Formula
   end
 
   bottle do
-    manifest_sha256 "32c6fd2bbf810e1071862fe264dbb9f5a14a1a85f31589e1abe1cf3410019c0a"
-    sha256 cellar: :any, arm64_golden_gate: "c6e350521de4f9bc89dd3ecc196344662cfb5f9ed5bc64a8b5213f6afab32aa6"
-    sha256 cellar: :any, arm64_tahoe:       "21b0529461e9a56e36d3abae50a8ad55adbda9754bcaba5a480e62d179bdf003"
-    sha256 cellar: :any, arm64_sequoia:     "9ac011545b8c08fb7689df78cd892e772c9a35bd5a9ef381086bb9db852710f1"
-    sha256 cellar: :any, arm64_linux:       "6ea402ad91b78bf360c0ec61d8ed8e2e10e329d495b10627d194a0da81699f45"
-    sha256 cellar: :any, x86_64_linux:      "bf6c5d422dd2acba58a537bb1ae82f86d2184a95a6d9a104c1408eec84221e4b"
+    manifest_sha256 "fd959ab3a26cf46829d2078fddacc75796640255c5c35e2895c31854c2abaa0e"
+    sha256 cellar: :any, arm64_golden_gate: "c06417f33667b010903b28993791cf033c93c3e04990a7ff6bb4ed8d0c06e673"
+    sha256 cellar: :any, arm64_tahoe:       "43ee7f52cb820e10ebb5f343f7a9c1aeb303d69666aae2dc9fe7bc3af207e015"
+    sha256 cellar: :any, arm64_sequoia:     "74ca6e1191501bd34319769865bc67962ca393799f5d5f56037f216c72c310ee"
+    sha256 cellar: :any, arm64_linux:       "12dd664ea5e25f7c408036d54728c9029335dee7900b9847f8067f1e4a0e8f14"
+    sha256 cellar: :any, x86_64_linux:      "dd9df99a714cf5b980c5e9bb5c5c59a67eaa500ff7074783d653ec5573a903bc"
   end
 
   depends_on "cmake" => :build
