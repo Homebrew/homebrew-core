@@ -2,23 +2,16 @@ class Ghc < Formula
   desc "Glorious Glasgow Haskell Compilation System"
   homepage "https://haskell.org/ghc/"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
 
   stable do
-    url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
-    sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
-
-    on_linux do
-      on_arm do
-        # TODO: try removing in 9.14.2+, https://gitlab.haskell.org/ghc/ghc/-/work_items/26994
-        depends_on "binutils" => :build
-      end
-    end
+    url "https://downloads.haskell.org/~ghc/9.14.2/ghc-9.14.2-src.tar.xz"
+    sha256 "1cefc8d44479043590e2a1d6d7693f71ba6a77fa99df0e0530717a0fe370c7b4"
 
     resource "hadrian-bootstrap-sources" do
-      url "https://downloads.haskell.org/~ghc/9.14.1/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
-      version "9.14.1"
-      sha256 "dc17594bdbad3d1a2d9e88e0d8c9c07bbac2437ca879d7da6d76fd1529275f87"
+      url "https://downloads.haskell.org/~ghc/9.14.2/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.12.2.tar.gz", using: :nounzip
+      version "9.14.2"
+      sha256 "321ee70ec6b3af7b53abb027ce9781e00b9827f55f13305fdc3bbbfe74456d77"
 
       livecheck do
         formula :parent
@@ -35,7 +28,6 @@ class Ghc < Formula
   end
 
   bottle do
-    rebuild 2
     manifest_sha256 "9f1e51a388101053b6b4b4dcab87abce8419ed1717c1747e01ac1175a224cf7b"
     sha256 cellar: :any, arm64_golden_gate: "565e34ed6aaf94070fcf84defa03abf37620c607723ea3e0006c6cebe0ec0b9f"
     sha256 cellar: :any, arm64_tahoe:       "afad614e81870036199afea206de2a130b8893d06080a1bcd28195ec6133f0d9"
