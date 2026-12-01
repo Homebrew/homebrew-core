@@ -1,8 +1,8 @@
 class VectorcraftCli < Formula
   desc "Headless VectorCraft CLI and MCP server to convert, inspect and script artwork"
   homepage "https://getartcraft.com/apps/vectorcraft"
-  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.0.tar.gz"
-  sha256 "5fd6226991b259eaae72700d528099ea89ed6639415e23199dd773b23ac98427"
+  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "9aa0ad83a79c440d9baba103581d648e37c1ffeaf711515eff82794d851b80d8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/vectorcraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class VectorcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "2eb03edbb0cbc6e172c36e43437e750e9821ee61ef1b94982fb026c3bc5a63dd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd478953ebc789fb790131ed1e1827015de0a433a9863041dc7a38e017f484d8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f851b6fe30ab2e18c59148b5fdca0a455bdcc0801d0ae3c875e72142a58751b0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d65f48b0117f860e58401ee1a0f578d1e3dee6274881dab4a5abac23d80db561"
-    sha256 cellar: :any,                 arm64_linux:       "17b15eaab9eba3dcb41e054d37dc54f46fd9f21ca81f2183015e36f74203d10b"
-    sha256 cellar: :any,                 x86_64_linux:      "e270d4c790da289ccf3e6bcdbd629ce2c4df19a7ab26a26dfe19852f119918f1"
+    manifest_sha256 "5123f865211d3911f429f663f3a42ef26dea76506d8656cc8d885f1cd9c71fbd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb8550d0f2b2502d94fed2f507e4b5ce47063e8bfc6f2c8b6a9b69ec8d702158"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74017ad420076bed48a6de86f562b4e0f940eef8ac03fd6f2be6fa36457be4b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ff4e7e345d183f9046b37a4dda0a7bc2fb029127d0d42befbffc26910f20534"
+    sha256 cellar: :any,                 arm64_linux:       "862066d0ca2c547cd78839904a0228ca98b69118531be204a3242d4196c0d8d5"
+    sha256 cellar: :any,                 x86_64_linux:      "ddbe51cca0c1cb6c9bee96dcebf03ad2f84b7e0b54b804617b256a2e3d919ed8"
   end
 
   depends_on "rust" => :build
