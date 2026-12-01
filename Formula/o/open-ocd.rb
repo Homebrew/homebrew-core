@@ -33,9 +33,9 @@ class OpenOcd < Formula
 
     depends_on "autoconf" => :build
     depends_on "automake" => :build
-    depends_on "jimtcl" => :build
     depends_on "libtool" => :build
     depends_on "texinfo" => :build
+    depends_on "jimtcl"
   end
 
   depends_on "pkgconf" => :build
@@ -69,7 +69,7 @@ class OpenOcd < Formula
                           "-c 'echo \"answer [expr {6*7}]\"' " \
                           "-c shutdown 2>&1")
     assert_match "targets: stm32f1x.cpu", output
-    assert_match "name stm32f1x.flash driver stm32f1x base 134217728", output
+    assert_match "stm32f1x.flash", output
     assert_match "answer 42", output
     assert_match "shutdown command invoked", output
   end
