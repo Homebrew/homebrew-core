@@ -9,19 +9,20 @@ class Datalad < Formula
   head "https://github.com/datalad/datalad.git", branch: "maint"
 
   bottle do
-    manifest_sha256 "f0b42517d7dae5f5c6b0f2d7000422e76034dd508ffcffc837eded3664afa5a9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3437b06e2a20a988fc57d6c7a64cf310c6e6655719a3795c280d721e2e3522de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96bdf12a94262c53564c69ddb3b10717d40424f717c6a5d560f4b0c7b1c3ae9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07e791336a871d1992915a774679c1856d83603f40245392e685bc216859cb9b"
-    sha256 cellar: :any,                 arm64_linux:       "5acfbafa4a158105ea10978e693993d2e55104e63b66176a5c5af5d000f29e17"
-    sha256 cellar: :any,                 x86_64_linux:      "2590932a0aa9e74cfad174cca613976810c3c1ef03f97e4d23f723f000a1cfec"
+    rebuild 1
+    manifest_sha256 "bb9cf1753f46b428e29f0806ea5b75cbe66580b2465c26fb29d7c1dcff125b78"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02dae8c2f54c209a71046b7b22437907e0d311b3f371c64c91990ef33a9d7115"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f855a2c3a22b55602c2b6369f779cfe7ea2162f94deff546e413789025009e88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ac413832bf2d11a56f37104b2ea1a5a33529086f9147f2205f67d6bc3fd7ed1"
+    sha256 cellar: :any,                 arm64_linux:       "63149a6fa6f10f75b5756f5cb8cf10ef4021a08ee619828b50d5f342737b1149"
+    sha256 cellar: :any,                 x86_64_linux:      "892705ee2549096344d4e175ea722ee0b79e00c42f2382572ce21c663bb771f2"
   end
 
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "git-annex"
-  depends_on "p7zip"
   depends_on "python@3.15"
+  depends_on "sevenzip"
 
   pypi_packages package_name:     "datalad[misc]",
                 exclude_packages: ["certifi", "cryptography"],
