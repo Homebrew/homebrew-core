@@ -7,12 +7,13 @@ class Dagu < Formula
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dcd7d37ed8b279bd23d99b292929283d8fd99bdba9739c2a9733f6be173d352f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "941735cf5ba102be66b5090a5d819929b206842d819c5c6df2d5d2539e01fd4c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2af591263fbb9a49785e65e0e6d79226a9b0cf643290179c1440aaff4e143818"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "acdc1afac8fd38365f2a520217507f45123a2b2909a9d4c388ee4477d86afff9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "70a5e827c6126cec0e469ef3597713fc86266e3002597fec5f2097a81f2f7bda"
-    sha256 cellar: :any,                 x86_64_linux:      "3d74f62356c90852b615107ef54cc479d19565d00397bbcd553653d02dc7831a"
+    rebuild 1
+    manifest_sha256 "45a04045e89a3b3d9f3605ab67ead54c2c6ca4481daf1b51a7eb4807231f5b95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ce18467fdd9e778eb411f7432364511c165fdf44d66e702b1ae7018ee806514"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf26639488c390ff54632867356f8dd615133c3af0fd635648a8391b53f74036"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d78b4e4c3417b676baf443c17f93610480a5eab1d8ddd75d5e7808d0bdfd113b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aa317e8fc410f367b4a29a4bee8e3da3227c4cab548eb42d0c7e5a17aeb0352"
+    sha256 cellar: :any,                 x86_64_linux:      "c003f36f65748ad7ead855dd9fa3597ce5bfa8663096789cf26e4d838e2cb09a"
   end
 
   depends_on "go" => :build
@@ -38,6 +39,7 @@ class Dagu < Formula
   service do
     run [opt_bin/"dagu", "start-all"]
     keep_alive true
+    environment_variables PATH: std_service_path_env
     error_log_path var/"log/dagu.log"
     log_path var/"log/dagu.log"
     working_dir var
