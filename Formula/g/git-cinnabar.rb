@@ -41,7 +41,7 @@ class GitCinnabar < Formula
   end
 
   test do
-    system "git", "-c", "cinnabar.check=traceback", "clone", "hg::https://www.mercurial-scm.org/repo/hello"
-    assert_path_exists testpath/"hello/hello.c", "hello.c not found in cloned repo"
+    system "git", "-c", "cinnabar.check=traceback", "clone", "hg::https://repo.mercurial-scm.org/python-hglib/"
+    assert_path_exists testpath/"python-hglib/Makefile", "Makefile not found in cloned repo"
   end
 end
