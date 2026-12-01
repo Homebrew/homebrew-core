@@ -8,22 +8,26 @@ class Dtrx < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "02c7f921faf55804fa1cc6fca95cf5f780ebd6f07a4a83be28039e4a874aed09"
-    sha256 cellar: :any_skip_relocation, all: "ed75df18cd94ca8d2b06a67232d6408f94d774304a2a8ec6ed110ad677c9afc3"
+    rebuild 2
+    manifest_sha256 "f44d0752c047ddb7d4bc8cbf576e1b99d42930af2367101b125c1b974c2e9b47"
+    sha256 cellar: :any_skip_relocation, all: "9050efb57c6ea74b220018fd17370eb79b938a50ad99300846e9d150e83bd5b5"
   end
 
-  # Include a few common decompression handlers in addition to the python dep
-  depends_on "p7zip"
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
+  # Include a few common decompression handlers
+  depends_on "sevenzip"
   depends_on "xz"
 
   uses_from_macos "zip" => :test
   uses_from_macos "bzip2"
   uses_from_macos "unzip"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
   end
 
   # Test a simple unzip. Sample taken from unzip formula
