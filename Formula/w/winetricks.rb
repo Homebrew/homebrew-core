@@ -4,6 +4,7 @@ class Winetricks < Formula
   url "https://github.com/Winetricks/winetricks/archive/refs/tags/20260125.tar.gz"
   sha256 "2890bd9fbbade4638e58b4999a237273192df03b58516ae7b8771e09c22d2f56"
   license "LGPL-2.1-or-later"
+  revision 1
   head "https://github.com/Winetricks/winetricks.git", branch: "master"
 
   livecheck do
@@ -17,7 +18,7 @@ class Winetricks < Formula
   end
 
   depends_on "cabextract"
-  depends_on "p7zip"
+  depends_on "sevenzip"
 
   uses_from_macos "unzip"
 
