@@ -1,8 +1,8 @@
 class CargoPublicApi < Formula
   desc "List and diff the public API of Rust library crates"
   homepage "https://github.com/cargo-public-api/cargo-public-api"
-  url "https://github.com/cargo-public-api/cargo-public-api/archive/refs/tags/v0.52.0.tar.gz"
-  sha256 "0e0bd4bee8f3faae66bc2888d0e212f18239568210b6c92dc4c76d20ac1a68ac"
+  url "https://github.com/cargo-public-api/cargo-public-api/archive/refs/tags/v0.53.0.tar.gz"
+  sha256 "e536a7cd57b4dbe153185225f92a7280d30a40e130d212c7cb4041070bc0d346"
   license "MIT"
   head "https://github.com/cargo-public-api/cargo-public-api.git", branch: "main"
 
@@ -31,9 +31,6 @@ class CargoPublicApi < Formula
   on_linux do
     depends_on "openssl@4" => :build
   end
-
-  # Update to openssl-sys 0.9.114 for minimum needed to use OpenSSL 4
-  patch :DATA
 
   allow_network_access! :test
 
@@ -74,21 +71,3 @@ class CargoPublicApi < Formula
     assert_match version.to_s, shell_output("#{bin}/cargo-public-api --version")
   end
 end
-
-__END__
-diff --git a/Cargo.lock b/Cargo.lock
-index d0eab81..2a9a6e8 100644
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -818,9 +818,9 @@ checksum = "ff011a302c396a5197692431fc1948019154afc178baf7d8e37367442a4601cf"
- 
- [[package]]
- name = "openssl-sys"
--version = "0.9.88"
-+version = "0.9.114"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c2ce0f250f34a308dcfdbb351f511359857d4ed2134ba715a4eadd46e1ffd617"
-+checksum = "13ce1245cd07fcc4cfdb438f7507b0c7e4f3849a69fd84d52374c66d83741bb6"
- dependencies = [
-  "cc",
-  "libc",
