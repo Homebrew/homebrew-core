@@ -1,8 +1,8 @@
 class Neovide < Formula
   desc "No Nonsense Neovim Client in Rust"
   homepage "https://neovide.dev/"
-  url "https://github.com/neovide/neovide/archive/refs/tags/0.17.5.tar.gz"
-  sha256 "ea4449f4021edd7d6cdf814782ee971a615f8da51589302c989a17aac1bc5b9a"
+  url "https://github.com/neovide/neovide/archive/refs/tags/0.17.6.tar.gz"
+  sha256 "f6d5a58506444e292363a156369368345141bc1a0c1b2882e394ec1e72d2ed99"
   license "MIT"
   head "https://github.com/neovide/neovide.git", branch: "main"
 
