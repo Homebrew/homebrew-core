@@ -3,18 +3,18 @@ class ArxivLatexCleaner < Formula
 
   desc "Clean LaTeX code to submit to arXiv"
   homepage "https://github.com/google-research/arxiv-latex-cleaner"
-  url "https://files.pythonhosted.org/packages/d6/58/821d6ceb815eee35bbc45a4c46b28fc2154c03f599cb8cd7ca9cea7e53df/arxiv_latex_cleaner-1.4.2.tar.gz"
-  sha256 "fca5712358cfc499bdc1baf381d661ab9f502103edb43882f7ec90b63b61665d"
+  url "https://files.pythonhosted.org/packages/26/05/c76f29166e7c64ced4ecd0f878cc60802b28c84f3bf9449cf3e3e7255cc3/arxiv_latex_cleaner-1.4.3.tar.gz"
+  sha256 "bebac02282ece41bd527d9ef4fcd6218c7fa98f6f003e4c0a70908d0813e53bb"
   license "Apache-2.0"
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "936d4c65961aa83e7d82b536ea076a45f539af5c19c7e52955d5dd3b59ff72bd"
-    sha256 cellar: :any, arm64_golden_gate: "63f95742d3aae89832a7653b744bff68d3f36785eeead1e369c5fbd776bcac62"
-    sha256 cellar: :any, arm64_tahoe:       "b7c684dd540a390c70366b38f754b21a1a0f4eb65b1def385906b557c64040cf"
-    sha256 cellar: :any, arm64_sequoia:     "2e7fed4f3b2a96addca2dffd92613058c0bcca477d9bab8e82f1ad1a0aa4c7f0"
-    sha256 cellar: :any, arm64_linux:       "b858a16b8e181587ac08c5275acd9fe207dedf4d7a36f6966626a83bc2526caf"
-    sha256 cellar: :any, x86_64_linux:      "6b5b3c495a44e948de96e208889d48be2f42693536d9d57fde0dccad3f71b94d"
+    manifest_sha256 "8a3f4c68ff55a4e84ded36200ae22cd120f3e48e4bd41d8e9455e194bafb12b6"
+    sha256 cellar: :any, arm64_golden_gate: "48a15a515bdb35eb46a9d44316c68c9a29316e2d12ab66f701ab2d38a5a2062c"
+    sha256 cellar: :any, arm64_tahoe:       "c0c36f9446fb2ae691652fd73ca764418f008ee5884fd3e31aa8fe6df5a0c5af"
+    sha256 cellar: :any, arm64_sequoia:     "b05c424321f5bf0e11d122406a2bdd0eaf1094670d4267c1aefd6001dc915e69"
+    sha256 cellar: :any, arm64_linux:       "f5a87e40ef72d7a126ed9d66178f4f621fb77aefc7bc8e351fcabf90758054b3"
+    sha256 cellar: :any, x86_64_linux:      "eefc211a1714548e75ac28267f459248d18ec5368d40675992b3a2ba80420ad3"
   end
 
   depends_on "libyaml"
