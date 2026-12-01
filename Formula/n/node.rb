@@ -4,6 +4,7 @@ class Node < Formula
   url "https://nodejs.org/dist/v26.14.0/node-v26.14.0.tar.xz"
   sha256 "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622"
   license "MIT"
+  revision 1
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
 
