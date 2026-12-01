@@ -7,12 +7,12 @@ class GetIplayer < Formula
   head "https://github.com/get-iplayer/get_iplayer.git", branch: "master"
 
   bottle do
-    manifest_sha256 "566f339ab444f1b5932f3e3242dae26f525a9a020c07694435c6a9ec50f07cac"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82ce824f54caf6a105dbcf29a9aa7b6effb5e4d5dd06a248a6e921ff483ca95f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82ce824f54caf6a105dbcf29a9aa7b6effb5e4d5dd06a248a6e921ff483ca95f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82ce824f54caf6a105dbcf29a9aa7b6effb5e4d5dd06a248a6e921ff483ca95f"
-    sha256 cellar: :any,                 arm64_linux:       "9154ceb31495bbfd0c304f0bf25c8fd5ea8772eaf4c176dc9a81adacde7f3511"
-    sha256 cellar: :any,                 x86_64_linux:      "a7db2af44941242c718fe795063c5ecc8b1cb79fea00918788b36664f6ba3b6b"
+    manifest_sha256 "8dff0c9704d4de35816fd5811497e8fe4d4e2497e9581b5f5eba53741dfa71d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
+    sha256 cellar: :any,                 arm64_linux:       "7bab9eec61ef456ec5ecbd1798728551fb7181071b2417dd4d2a8eec2e9309a3"
+    sha256 cellar: :any,                 x86_64_linux:      "dd52e35cdcf5846236cc27562cb818179cf3e885bfc06893ec71aaaeddd11b65"
   end
 
   depends_on "atomicparsley"
