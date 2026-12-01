@@ -1,8 +1,8 @@
 class Kontext < Formula
   desc "Identity, credentials, and governance for AI agents"
   homepage "https://kontext.security"
-  url "https://github.com/kontext-security/kontext/archive/refs/tags/v1.25.0.tar.gz"
-  sha256 "7c149c7c549275df9e2ec524226099933c0fdaaf92ddfdbccd204862ccb2f117"
+  url "https://github.com/kontext-security/kontext/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "9ad7219bb0d569f05de352269a2d80ca62c9207e68731161cbea4883732b8273"
   license "MIT"
   head "https://github.com/kontext-security/kontext.git", branch: "main"
 
