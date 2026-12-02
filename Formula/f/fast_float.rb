@@ -8,8 +8,8 @@ class FastFloat < Formula
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c41dc134963082cea33c636671bb817ad2528222b8c44822069ec8ba67610017"
-    sha256 cellar: :any_skip_relocation, all: "1296d1443ca8a08240b162e8616b10410f5e053387dadf7e46b96007ab796c97"
+    manifest_sha256 "ecab30458bbd35002f6dd97ee2370fe155715678d7a24aa92da7977fd157d95c"
+    sha256 cellar: :any_skip_relocation, all: "79a3d84576d692d2c7ba4dfa4ca57e981e94cd35d7a15d604e54626373175ae2"
   end
 
   depends_on "cmake" => :build
