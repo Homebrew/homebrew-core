@@ -11,12 +11,12 @@ class KubectlRadar < Formula
   end
 
   bottle do
-    manifest_sha256 "4d56986b5168dd95a01b64c130fa5c547ca4ed31b4a6ca0fe923001dfdae2c3b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ba994cd683af713ca7fd66cdc471c8b523b9847d1b642726499401dfd6bde5f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6f5ef0f4273f15d2e5e80d6ac36bedf48027b09e7c8d4cd79a3db613bcfbb2f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72d84a647035216dd1eab264eafd4def5f0fe45a82052e42d9d5d93a7967ac2a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0bb90339b38e3a79eb1434862f9c60e0587ca6c1153f688c5bededaa1871635b"
-    sha256 cellar: :any,                 x86_64_linux:      "4454fd05cae0f33069db06a1ce43fa1119b7da3dfbcfbab95278e1b2fc332465"
+    manifest_sha256 "f36fa2cf666e11962b454419e5209ed65a962be2965f3ccffd7a2f5aebd86023"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b23d48ca38082a3255abda07fde87e211c840d167e9a2d2ff0038acdbe100336"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "80fec1e06a8a5c483a9284989759c77961ee215117f2953e625cd49da953ccc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "445d52e81a3d194d7ce4cfabfc0bd25e266f54790e61095d8fc9acf3b2a1f430"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "69ff64cade1c9b46d5a75f1e1547edc311c223fd43eaae09369fdaa2c2ad0ef4"
+    sha256 cellar: :any,                 x86_64_linux:      "4ae03e56f62d16eb7ce8a5a96db500bef32d8f63f473fd9f767824d340dabae6"
   end
 
   depends_on "go" => :build
