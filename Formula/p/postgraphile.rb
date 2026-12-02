@@ -6,8 +6,8 @@ class Postgraphile < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "985f1ebc3a9650f2aefaed515ce1c7ba1b1aee445ec29a460081947e54891daf"
-    sha256 cellar: :any_skip_relocation, all: "48679831f7c718e8ee98c68a562ec8451e95776806eb94eb6edfc8c4b6a6617d"
+    manifest_sha256 "d68fe8a8d377ead36735641fbb42cbba59829ce089b86193c3b9f165915e3834"
+    sha256 cellar: :any_skip_relocation, all: "474a2d761942bacd22c4bbdcfe9427b2c1990d5b0ee79f9fc42f53416bdff37d"
   end
 
   depends_on "postgresql@19" => :test
