@@ -1,8 +1,8 @@
 class Lazygit < Formula
   desc "Simple terminal UI for git commands"
   homepage "https://github.com/jesseduffield/lazygit/"
-  url "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.66.3.tar.gz"
-  sha256 "49e80d28e03e53048105f6ebb5afefbe5caacffa8549347d8a59eab3a00dafe1"
+  url "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.67.0.tar.gz"
+  sha256 "759a1dc5163db5ce86dbeff9eb5b9bd9c38304ba65e9e6733af533f1671f07fd"
   license "MIT"
   head "https://github.com/jesseduffield/lazygit.git", branch: "master"
 
