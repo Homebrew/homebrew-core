@@ -1,17 +1,18 @@
 class Dprint < Formula
   desc "Pluggable and configurable code formatting platform written in Rust"
   homepage "https://dprint.dev/"
-  url "https://github.com/dprint/dprint/archive/refs/tags/0.65.0.tar.gz"
-  sha256 "e38e5725b171e6b80e213e278e8e929c672a466f83ea20c68829ab4fdd0b8380"
+  url "https://github.com/dprint/dprint/archive/refs/tags/0.66.1.tar.gz"
+  sha256 "a8a8619fc9f99f3561d090b7e530c4ab6f1ce565ba51e2cd1b12083afb00bba2"
   license "MIT"
   head "https://github.com/dprint/dprint.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37980da6a5b349faae92a40dca82cd045a02cbdc81e3f89b18c2dbbe0186e3a1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d8addea5d0aa6a0c650ce5c4107f99068fb5a76a5f09e17ce9fc79b9f845882"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99070c69e77b336e00651f05a72e8588d38dd4971e7cab473792ff435b938adb"
-    sha256 cellar: :any,                 arm64_linux:       "6970c170b870a1f6c44f23b2efb160a5ae37eb95cb394d197735b6f91cbaf731"
-    sha256 cellar: :any,                 x86_64_linux:      "e3d7b5de23d0cc6f61042780869c6b1975b813fcc04c4daecd180ab4eaeb2ff5"
+    manifest_sha256 "692e66ed721fba7152b4dbc59a9dcf7da2f1e511f34deed7312a2a8f733834f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "519d7def727a012e897f038337255a1aa592d9b3c473806f27b120531e39d959"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b225185ebd8719031fbde363faed3577190c449c7b9fae83c8499aad2c84c6fc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3332eca018e4effb4423f11442ef19557681f4479a2aef36fdf2e61615c41584"
+    sha256 cellar: :any,                 arm64_linux:       "b784b2e8ee1ff8594a0406145bc11270c221b18d466563036e8840059cac34d1"
+    sha256 cellar: :any,                 x86_64_linux:      "7a057331d91df96f7d2aa7a0948387d622a667d7fa9a67518f5c77d2f659e0c7"
   end
 
   depends_on "pkgconf" => :build

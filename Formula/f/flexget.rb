@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/2e/1a/7e604a2997b549dad134ecc5df9db6acb33ab7ed74a8ebfc4b00ecd11479/flexget-3.22.14.tar.gz"
-  sha256 "006edc1600f38d9fb7b9721a98b76d098303b8e2f6d2355462814db685e68216"
+  url "https://files.pythonhosted.org/packages/45/c3/e7756024e64a8f62032a54bc15ba8d8a02c67d2b3c05d06f77b30fc2809b/flexget-3.22.16.tar.gz"
+  sha256 "8df50e6e05c0674cdf53f2211ff057e27dc07f9913e95b47648e7fdae1fdbd78"
   license "MIT"
 
   bottle do
-    manifest_sha256 "cdd2c888a7325c3cd31a7bf32155e7db73b5031e2adab32d0efe7d587f0682a6"
-    sha256 cellar: :any, arm64_golden_gate: "8cbf9c56e2f474c28d760c39f5f90deb732128d9c9ebb33fae71005f6224a6c6"
-    sha256 cellar: :any, arm64_tahoe:       "37c6d1b9fa19a543011d285f28a3bfbf786dd670fc9b0160f695a0cf2e156501"
-    sha256 cellar: :any, arm64_sequoia:     "352fc0efc6511b66849ec49fe9e6b676badd1feaad3e42a40f7a719cbba4f7ce"
-    sha256 cellar: :any, arm64_linux:       "07c8a7bfc5a41948102d5489e86984a56a8eb5d84fa56d9cc46c7ea83f350f6b"
-    sha256 cellar: :any, x86_64_linux:      "5788ae9e73ee841aeeb70d920c23d6d25195734201392f469409f01e3fdfcd56"
+    manifest_sha256 "4ca05fd7988bbf733a3012d9584b31037e2e8fc48a110e3627efbf99604e0c36"
+    sha256 cellar: :any, arm64_golden_gate: "e4439ad6af5d284258c73e6144e9a73b3d076fa2be5d2479a01ff7c5f4dd17e4"
+    sha256 cellar: :any, arm64_tahoe:       "2af78614cdc181cbac8e51f26c8e5986968295bae084fdd1fcb5555f5f1f2c6c"
+    sha256 cellar: :any, arm64_sequoia:     "2fbc3d4a2b6b3ee674d4fd0f7e1ae610031c308fad27703ac76508e80f591add"
+    sha256 cellar: :any, arm64_linux:       "6745c6394452a7f4991108099d477c3c6ede5774171ff7340e2e8b7b80daa5c2"
+    sha256 cellar: :any, x86_64_linux:      "1212ca7defa4d29ed00c20bb83e0b105978799f1e75686a6d6f588f786374062"
   end
 
   depends_on "rust" => :build
@@ -365,8 +365,8 @@ class Flexget < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/bf/21/37383ece7d0a4995fb8ea97729207c4292b3ff94085002f37b2387063cfb/typer-0.29.2.tar.gz"
-    sha256 "b1998dc5f2c3dedafa1517a9521fa944cc4dc1fadcea085d81a3b10ebcaeb075"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "typer-slim" do

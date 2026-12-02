@@ -3,18 +3,18 @@ class Yoke < Formula
   homepage "https://yokecd.github.io/docs/"
   # We use a git checkout since the build relies on tags for the version
   url "https://github.com/yokecd/yoke.git",
-      tag:      "v0.23.0",
-      revision: "e9f44ed04ebaf1c83383ec543508126b78c448bf"
+      tag:      "v0.23.1",
+      revision: "4b95f0cbf54ba6b36b530b5b6ee5ad6155407d8c"
   license "MIT"
   head "https://github.com/yokecd/yoke.git", branch: "main"
 
   bottle do
-    manifest_sha256 "95544ac5a2d537bded81bbb20c7126cbb1217c49e52baabdad52423c6d673112"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7583143b4342fad05e32dc3d3c999f5b0a61735fee0f90f3ad915057f850eb60"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "452a26b6df1ff28113b3cf685be12958198b1eb3b61eda43803c42e12d80a32c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8a1f2750f0d3e4e6eb33cc8b22170088eae60002818985c7431a9fb23ff48216"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "63b3453076e401a608db5d2254cfb693cc496788ba27b9c787bac8d189abeb25"
-    sha256 cellar: :any,                 x86_64_linux:      "9c28769e098fbfe0ce5d2206033d25a0c7046de7dae653c301d6761a7d85a37d"
+    manifest_sha256 "57fa574b313056181c070476db98cb8dbaa1aa1aeeb345c03ee144f11522592c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51160ae3592fad5a39c86afecbe121fc1aff11e84b8613b6bb0fedf09676ea1d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73f1162caf4a23b83d0de87acae51a9263220ff166caaf484875e413e68de109"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0d7e418fad467165307b36d12bc3e42700edaf8dc13b088eb40878ff6fb3150"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e8bb8524df0432c7aee71c20ab69f8b0cae2989ef6f60add816a857730f5e47"
+    sha256 cellar: :any,                 x86_64_linux:      "28184c0a37d6dfad3fb0c65348a78d0732a75c2053e2747990f344a3544f399e"
   end
 
   depends_on "go" => :build

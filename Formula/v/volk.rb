@@ -23,6 +23,7 @@ class Volk < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "1f7dce57f51ad0f82d7412b2b437eb34dcd94ce828b7a008f43237fb1e6f8145"
     sha256 cellar: :any, arm64_golden_gate: "4c7107f873563792a3331165478d81e21d3eb6959795abb02b1c2100f8e4235f"
     sha256 cellar: :any, arm64_tahoe:       "32f197fc9ed1e52973bc0dd90dc643e84480b7fee8b525d74e04478bf6d9d518"
     sha256 cellar: :any, arm64_sequoia:     "09cc4a97b1af64c4a804b4e40dc0a049d3d622402c925c85bf8f7752646daffb"
@@ -32,6 +33,7 @@ class Volk < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "cpu_features"
   depends_on "fmt"
   depends_on "orc"
@@ -52,9 +54,11 @@ class Volk < Formula
     sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
     ENV.prepend_path "PYTHONPATH", venv.site_packages
 
     # Avoid falling back to bundled cpu_features

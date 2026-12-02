@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-3.10.tar.bz2"
-  sha256 "70444c2c71dc246eee3a8a31cd9807b450a647364249d43882bd32ed4f2c5a0f"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.1.tar.bz2"
+  sha256 "3f4a2c6ac201dc03eaf4b2ca2591376f2d9531e0b6d1407a554c48a965cfdb39"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -13,12 +13,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    manifest_sha256 "1f88a481097d2bff9d9fbc4ea1267af3c16311026968f7e19764927fb48baadd"
-    sha256 arm64_golden_gate: "a246634bae203f4f746f06cc278224e27c609187f567a18c2d49d09f8f692916"
-    sha256 arm64_tahoe:       "6ae957399796e751cb356b55a8add83913af9265e5ad5cbb4a57d3057ea1ae60"
-    sha256 arm64_sequoia:     "171c58e404e4797d34f966c34cfe6ad1748926301b63aba688f38d2e62cb6d5d"
-    sha256 arm64_linux:       "0761b6be2a8f5fbc11fe011675a8ca246a954dd5170fdfaf3de40d352b99e284"
-    sha256 x86_64_linux:      "68cad65bfc7fa959c7df18462c774558b8dfe0d394ce2bce4fd1aecfb9247db2"
+    manifest_sha256 "223ecc32dfa935e84c3b3ba2bdc4897a282b97da9c892cac624d6ebd735b8ecd"
+    sha256 arm64_golden_gate: "bfbf785f1aea842f28998159208195f1c5ccf9060526a19c2e9d2cc009a0bfb1"
+    sha256 arm64_tahoe:       "f166306e3bbec43e5a5307f6557f9268fe1ec9c4b3c81607f67847e3b180d159"
+    sha256 arm64_sequoia:     "45213913eb4563f04615c548bbfe4ef477ba7fedc7b909138d28abfb3e500b09"
+    sha256 arm64_linux:       "ef662a70eec62c99dbd7bbcca504e6a8211675ee37241abc54c310d2fbbec58e"
+    sha256 x86_64_linux:      "d4d917b53b79d1b32d3e011075bddc5573b0e87e521d873d7477b3e7988b73fe"
   end
 
   depends_on "cgal" => :build
@@ -32,18 +32,19 @@ class GraphTool < Formula
 
   depends_on "boost"
   depends_on "boost-python3"
+  depends_on "cairo"
   depends_on "cairomm"
   depends_on "gmp"
   depends_on "numpy" => :no_linkage
   depends_on "python@3.15"
   depends_on "scipy" => :no_linkage
+  depends_on "xz"
   depends_on "zstd"
 
   uses_from_macos "expat", since: :sequoia
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 2100
-    depends_on "cairo"
     depends_on "libomp"
     depends_on "libsigc++"
   end

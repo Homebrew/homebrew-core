@@ -3,8 +3,8 @@ require File.expand_path("../../Abstract/portable-formula", __dir__)
 class PortableOpenssl < PortableFormula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.0.3/openssl-4.0.3.tar.gz"
-  sha256 "325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -77,6 +77,13 @@ class PortableOpenssl < PortableFormula
     # We therefore need to set the certificate path at runtime via an environment variable.
     # We however don't want to touch _other_ OpenSSL usages, so we change the variable name to differ.
     inreplace "include/internal/common.h", "\"SSL_CERT_FILE\"", "\"PORTABLE_RUBY_SSL_CERT_FILE\""
+
+    # Fix build with older glibc, where `strncmp` is a function-like macro
+    # and so cannot take two of its arguments from the `RESP` macro.
+    # Issue ref: https://github.com/openssl/openssl/issues/34131
+    inreplace "test/http_test.c",
+              "strncmp(sent + i, RESP(KEEP_ALIVE_HDR))",
+              "strncmp(sent + i, KEEP_ALIVE_HDR, sizeof(KEEP_ALIVE_HDR) - 1)"
 
     openssldir.mkpath
     system "perl", "./Configure", *(configure_args + arch_args)

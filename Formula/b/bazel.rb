@@ -13,6 +13,7 @@ class Bazel < Formula
   end
 
   bottle do
+    manifest_sha256 "a9466fbe270decc40c2ba844645981121de6c13edb02f920a318b95d37b1970b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32fc5d7886b874989c22fceb574b0e914c3f0c8bfd3275732afd1a3bffe6815e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd7d0c51ed33f30ff9f080b1bf62fbcdfc9ab05bc973564ed8a3778fdfee2e38"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "42cbf946a321e241dcc1235f1ef5513aa9f8d858bffbe0812c14a7745e6a1a10"
@@ -39,6 +40,8 @@ class Bazel < Formula
   end
 
   conflicts_with "bazelisk", because: "Bazelisk replaces the bazel binary"
+
+  allow_network_access! :test
 
   def bazel_real
     libexec/"bin/bazel-real"
@@ -82,20 +85,18 @@ class Bazel < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
+
+      generate_completions_from_executable("./output/bazel", "--batch", "help", "completion", shells: [:bash])
+      with_env(PYTHONPATH: "third_party/py/abseil") do
+        system "python3", "scripts/generate_fish_completion.py", "--bazel=output/bazel", "--output=bazel.fish"
+      end
+      fish_completion.install "bazel.fish"
+      zsh_completion.install "scripts/zsh_completion/_bazel"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
-
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
-      zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.

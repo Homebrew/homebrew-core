@@ -40,7 +40,7 @@ jobs:
       HOMEBREW_DEVELOPER: 1
     steps:
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           core: true
           cask: false
@@ -51,6 +51,7 @@ jobs:
         id: bump
         env:
           HOMEBREW_TEST_BOT_AUTOBUMP: 1
+        continue-on-error: true
         run: brew bump --prepare-prs=bumps.json
 
       - name: Upload bumps
@@ -67,6 +68,9 @@ jobs:
     needs: autobump
     if: ${{ !cancelled() && needs.autobump.outputs.artifact != '' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # for Homebrew/actions/git-try-push
+      pull-requests: read
     strategy:
       fail-fast: false
       matrix:
@@ -74,7 +78,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: setup
-        uses: Homebrew/actions/setup-homebrew@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           core: true
           cask: false
@@ -85,7 +89,7 @@ jobs:
           skip-decompress: true
 
       - name: Configure Git user
-        uses: Homebrew/actions/git-user-config@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/git-user-config@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           username: ${{ case(github.event_name == 'workflow_dispatch', github.actor, 'BrewTestBot') }}
 
@@ -97,7 +101,7 @@ jobs:
 
       - name: Set up commit signing
         if: steps.bump.outputs.branch
-        uses: Homebrew/actions/setup-commit-signing@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/setup-commit-signing@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
 
@@ -111,18 +115,19 @@ jobs:
 
       - name: Push branch
         if: steps.sign.outputs.push
-        uses: Homebrew/actions/git-try-push@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/git-try-push@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           branch: ${{ steps.bump.outputs.branch }}
           directory: ${{ steps.setup.outputs.repository-path }}
           tries: 1
           force: ${{ steps.sign.outputs.force }}
           no_lease: ${{ steps.sign.outputs.force }}
-          token: ${{ secrets.HOMEBREW_CORE_REPO_WORKFLOW_TOKEN }}
+          token: ${{ github.token }}
 
       - name: Open pull request
         if: steps.bump.outputs.branch
-        uses: Homebrew/actions/create-pull-request@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        # TODO: Pin a released Homebrew/actions commit and add its version tag.
+        uses: Homebrew/actions/get-or-create-pull-request@b4c226ae32acab42c7c2c0745ad224a1e9958022
         with:
           head: ${{ steps.bump.outputs.branch }}
           base: main

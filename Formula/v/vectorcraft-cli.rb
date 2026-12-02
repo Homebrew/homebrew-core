@@ -1,17 +1,23 @@
 class VectorcraftCli < Formula
   desc "Headless VectorCraft CLI and MCP server to convert, inspect and script artwork"
   homepage "https://getartcraft.com/apps/vectorcraft"
-  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.24.1.tar.gz"
-  sha256 "529bbf6a3ee7349fef75c4d04a5db2dca78b6116d2fa42cf1caa5d95677f1292"
+  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "9aa0ad83a79c440d9baba103581d648e37c1ffeaf711515eff82794d851b80d8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/vectorcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "892bdaba363ab198c9310511168a40191817c290c8aeac4c35c127949b1156c8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee39028594da829168c0da159a0073da0bbbefb35516dd9f6bc4dc1e20c98543"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d7aebd371866e9f15c3916776bfd52dde85495d9897a3ab727d44c750561509"
-    sha256 cellar: :any,                 arm64_linux:       "5e689eb20596b7571d48360066032abfbaa79280812193c28430f0ca7f839069"
-    sha256 cellar: :any,                 x86_64_linux:      "8ed9c0b2eee0b7eb7b6aeafb5b1452746498e759268468cc83d0c35cf8d733b0"
+    manifest_sha256 "5123f865211d3911f429f663f3a42ef26dea76506d8656cc8d885f1cd9c71fbd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb8550d0f2b2502d94fed2f507e4b5ce47063e8bfc6f2c8b6a9b69ec8d702158"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74017ad420076bed48a6de86f562b4e0f940eef8ac03fd6f2be6fa36457be4b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ff4e7e345d183f9046b37a4dda0a7bc2fb029127d0d42befbffc26910f20534"
+    sha256 cellar: :any,                 arm64_linux:       "862066d0ca2c547cd78839904a0228ca98b69118531be204a3242d4196c0d8d5"
+    sha256 cellar: :any,                 x86_64_linux:      "ddbe51cca0c1cb6c9bee96dcebf03ad2f84b7e0b54b804617b256a2e3d919ed8"
   end
 
   depends_on "rust" => :build

@@ -1,8 +1,8 @@
 class AwsCMqtt < Formula
   desc "C99 implementation of the MQTT 3.1.1 specification"
   homepage "https://github.com/awslabs/aws-c-mqtt"
-  url "https://github.com/awslabs/aws-c-mqtt/archive/refs/tags/v1.1.4.tar.gz"
-  sha256 "7180dc078c8e815856bcc21c88a57ec36e61893ffe4585b4ec855284c0d96674"
+  url "https://github.com/awslabs/aws-c-mqtt/archive/refs/tags/v1.1.5.tar.gz"
+  sha256 "b96c6bfb7a6b128f1863165d741b3540bc3fbabbfebd22cf228d93a6ca3c351b"
   license "Apache-2.0"
   compatibility_version 4
 
@@ -12,12 +12,12 @@ class AwsCMqtt < Formula
   end
 
   bottle do
-    manifest_sha256 "58663dc8cd1d79ad5570ce38ae8d37d60a22528248995c2c83ed0f70a9bfda76"
-    sha256 cellar: :any, arm64_golden_gate: "f41ecb8ee64a9fb17ba1e6cb1f9e6e173ec17f266d2043edba23563341faa723"
-    sha256 cellar: :any, arm64_tahoe:       "06e0c6fa28e620fbe938d12f084a2e3582e6c3eb5d9905ed7026c4509c5c5116"
-    sha256 cellar: :any, arm64_sequoia:     "874bd05f40f28b50119ff8719f7156094810975695bb772389f753716c8d7f26"
-    sha256 cellar: :any, arm64_linux:       "097478a069b4bab8395b8467c4babdb1c9e6d3ca50422e18ad64cfc05a2d2e05"
-    sha256 cellar: :any, x86_64_linux:      "802bc6fd7d4982cabaefb5ad43d7056172151b611ed8646340dd2f0efa6b1d08"
+    manifest_sha256 "ba9c24bb1d520802ea149a40e2bf5fda4eca3f8f94bc0db16a297423d558d648"
+    sha256 cellar: :any, arm64_golden_gate: "71613dc2725f7614c215ffd46ea3441e788f5a2ac72e3ebc816859ff4c64d738"
+    sha256 cellar: :any, arm64_tahoe:       "a5913fccaf7a7a2f654fd5791481c6ca60341b81ad026f253ca94ee8798f5d63"
+    sha256 cellar: :any, arm64_sequoia:     "0ae7dfd15bc6a42825da6643d8fa6b91979239ae7e466ec6774f50ef1ddf7af3"
+    sha256 cellar: :any, arm64_linux:       "a841f4df3c14b7d07979157eaf0f3172d6c1d1644c1c91c68a1ad419d7898eeb"
+    sha256 cellar: :any, x86_64_linux:      "c766fa6983c4beb604cd95b726a4aa67a9a87379295101a552bad24d25082627"
   end
 
   depends_on "cmake" => :build

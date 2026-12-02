@@ -1,17 +1,16 @@
 class Libpathrs < Formula
   desc "C-friendly API to make path resolution safer on Linux"
   homepage "https://github.com/cyphar/libpathrs"
-  url "https://github.com/cyphar/libpathrs/releases/download/v0.2.6/libpathrs-0.2.6.tar.xz"
-  sha256 "7b1e3a2c3cc0bd9f94187edbb6d1ba9737deb2bf7f724df1ee37653ea405b2b0"
+  url "https://github.com/cyphar/libpathrs/releases/download/v0.2.7/libpathrs-0.2.7.tar.xz"
+  sha256 "a9ea171854601347b9472394ee003313a6b765e304843b37e05ddfef9ae1a595"
   license any_of: ["MPL-2.0", "LGPL-3.0-or-later"]
   compatibility_version 1
   head "https://github.com/cyphar/libpathrs.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5be177dcf60635f53c5421cdc69fda26c4fd1a9c29d942f1176ba2cf93cbc4ad"
-    sha256 cellar: :any, arm64_linux:  "8b32c69a959a1e3508b4d81285c7d1c82f9c864f09c4097ea987565d387cfded"
-    sha256 cellar: :any, x86_64_linux: "e113b5ac71c073b35ef96498d7df94c01d5515c102165d7304c3b94cbfc1dcd1"
+    manifest_sha256 "4ad83e0dd8f03751b539510b176add546079e6d79bbda7a0df5c4ef5e7ee642a"
+    sha256 cellar: :any, arm64_linux:  "31a3a4ca4a066fbb3f3033e1dd6d9d08d1884b0cea80f0f415946af080ce85d4"
+    sha256 cellar: :any, x86_64_linux: "dd8d66a33882cd3e0914499495c94ee02a0a722e6ecdf152ce9d4088db4a2ace"
   end
 
   depends_on "lld" => :build

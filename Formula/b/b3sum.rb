@@ -1,8 +1,8 @@
 class B3sum < Formula
   desc "Command-line implementation of the BLAKE3 cryptographic hash function"
   homepage "https://github.com/BLAKE3-team/BLAKE3"
-  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.7.tar.gz"
-  sha256 "c6782a28842b1c0478524ac06a4f2ede784038ee298d6e2162c0b089c4306a3c"
+  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz"
+  sha256 "e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748"
   license any_of: [
     "CC0-1.0",
     "Apache-2.0",
@@ -10,13 +10,12 @@ class B3sum < Formula
   ]
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "379d3c77d966aa5afe590aa3026c558842de0b02500e53b84a713f237c9978ba"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47cbe5d3682aa908585ff94278921a65deaeeda9e756704a4c1edc769b5a287f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48ca239fc5c01bacec5a17b8e3e8e90c06535afd5295752f3c74ef0c89058057"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "be1d5162a65c3b5dd6a130a106cbb2e39e71171d4e4a6dc4669ab6178f37e952"
-    sha256 cellar: :any_skip_relocation, sonoma:            "48ea5fc1c0ae2eceb806c28b380b4f4481ea85d020b63125d3385207032c4620"
-    sha256 cellar: :any,                 arm64_linux:       "95fdb3c4514bc2f7d352f323a4d20c8befd7c3794c41accb148d0379afb834bd"
-    sha256 cellar: :any,                 x86_64_linux:      "f7b6cb77ad29adf5a7463fc83e5e984a362aba096095b237a72472740a165ed8"
+    manifest_sha256 "c406d219a93939e3c7b3cbe9407e20726bd7c9ef882c59ee53c16d377cf74c29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8965575e479ac407820579eb3fbf76accabef30d8e0eb91cb32d345b24a8ca93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e376e9a1d2b6ccf6a74bcccacab5d3bac81a0bcae63f50fdb0d95cbfdf9e3a6f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5667c6e6cb5ca6fce3be422f6e007c75b4e4d0c2d35bae717adc5e1a97dc6573"
+    sha256 cellar: :any,                 arm64_linux:       "14103ddfe5790c0049bfa3fbe3ba36ef1a9b92883b7cd546672bc3ea85e6d5de"
+    sha256 cellar: :any,                 x86_64_linux:      "b6bc9b202fc2e167da7909e7706ce595c71244dd5c0b502798c9d3b999e71a8e"
   end
 
   depends_on "rust" => :build

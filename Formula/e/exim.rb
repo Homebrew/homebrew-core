@@ -1,9 +1,9 @@
 class Exim < Formula
   desc "Complete replacement for sendmail"
   homepage "https://exim.org"
-  url "https://ftp.exim.org/pub/exim/exim4/exim-4.100.2.tar.xz"
-  mirror "https://ftp.exim.org/pub/exim/exim4/old/exim-4.100.2.tar.xz"
-  sha256 "04c9958bf15e7e3d518fb55f8b343cba4789447212bc699a9be2b1d11c1016f6"
+  url "https://ftp.exim.org/pub/exim/exim4/exim-4.100.3.tar.xz"
+  mirror "https://ftp.exim.org/pub/exim/exim4/old/exim-4.100.3.tar.xz"
+  sha256 "7eb66eb6b66bbf521e4bc3e30df6e4d8d7773447853916c0e0b4f290ad2a8086"
   license "GPL-2.0-or-later"
 
   # Maintenance releases are kept in a `fixes` subdirectory, so it's necessary
@@ -30,12 +30,12 @@ class Exim < Formula
   end
 
   bottle do
-    manifest_sha256 "7719de0d99926de257367a0ce45dc1af634bddc12a221760bf29829322355711"
-    sha256 arm64_golden_gate: "298881768679d568f73a261f6b418bdebfaa3197e49699348ed23b9eafc6685d"
-    sha256 arm64_tahoe:       "d76ef17e402c191c5f7dd1333387c96fb463a9a93335809df43df31e4361e7b9"
-    sha256 arm64_sequoia:     "2462ef71804bc305ee6fe0d459bd8b99c2353cc4732e2b3904a63522a25b2742"
-    sha256 arm64_linux:       "0b01ab253fb6a0e80b1eeafb5b2477f6f74443972eb16efd440cf7dfac5c9f14"
-    sha256 x86_64_linux:      "ee3eb85c9622da83942a676e07863674a654a5c7eec3482d35a6ab641863b7fa"
+    manifest_sha256 "ee5b0287a70f21279c0f1340cf01a17f40ab7d7ff0d8c7f745cd44117f2c27e5"
+    sha256 arm64_golden_gate: "ad1d1dbb06853005bcf9e7f0771f5e76c2e6a1b9808d95eb0c83b9c57ba9a785"
+    sha256 arm64_tahoe:       "5911727b595f059f3c2b73b03eb40fcd4ed5addb14f36208523fa200318d4d7e"
+    sha256 arm64_sequoia:     "17481c9563d90b3ebdd208b1bb89518a40c23212c7ec160cb09896919c0c0910"
+    sha256 arm64_linux:       "35f8552a5f9bed0b41ddaa307a31feff0ef3b86f3c376e2d483042b79acdc25e"
+    sha256 x86_64_linux:      "85ab00cd5a58813853d65bc6ebed0f19eeb120c9f23b042d5c3f8d5c6d018c07"
   end
 
   depends_on "openssl@4"

@@ -1,8 +1,8 @@
 class Limine < Formula
   desc "Modern, secure, portable, multiprotocol bootloader and boot manager"
   homepage "https://github.com/Limine-Bootloader/Limine"
-  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.11.1/limine-12.11.1.tar.gz"
-  sha256 "95b4b52fbafeebad14d5faf9e73bf974da58f68d41d1713bcc452712baddebbd"
+  url "https://github.com/Limine-Bootloader/Limine/releases/download/v12.11.3/limine-12.11.3.tar.gz"
+  sha256 "cd64a0987cb6ee91a9f66bc0d3ebd207d08e53e5cf1c6bf9e72bcfbb0033ab97"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Limine < Formula
   end
 
   bottle do
-    manifest_sha256 "1d4a418fa3cc9659b8be7460fbbe21140f402f5377c92be70f2d748453348519"
-    sha256 arm64_golden_gate: "143dd354297f97f004d8fea3920f561ef113f8b04f8f84ba1340ef5dd1303d8f"
-    sha256 arm64_tahoe:       "2880c2c37071d67fddfe255717a55e3696f88a24102594078346eb1b649a8e69"
-    sha256 arm64_sequoia:     "f821f21f18048925479db4fc89500da1ea4fc85f769e8e11a02d9760213b37ee"
-    sha256 arm64_linux:       "7930637490e28f6cfabaeb046e28fbc0f38542ec32c74d632c440b61e7d95980"
-    sha256 x86_64_linux:      "57039510e50b5f0dc94c59bda3a253897070f5fd1bf87d3f7868b6e2091df3f2"
+    manifest_sha256 "817616c8d3df927a091a74f848b7b388e1bdb65919b42d010e6a59580a26b592"
+    sha256 arm64_golden_gate: "f5f97f4d8b6b9f8790af427608ef53f43697154e95ec3963f87dcbcad7483ef7"
+    sha256 arm64_tahoe:       "7bad507dd69d2ab8a94c85ead9f45310f53c3166c8080fa548a222b248e64820"
+    sha256 arm64_sequoia:     "7afe78d66ce0ddced7ee5fedcf2ccb56c497fd186ded2d618868efe36028b8bb"
+    sha256 arm64_linux:       "2b69a0d59b66052d8ba7e3db2f3af9e77970eff402824ea1ce75d481a6a3a17e"
+    sha256 x86_64_linux:      "c5b5df0ad85af42e50c1066656b3254484f8f0bf0c127a1560bb5bdbcdbcbd26"
   end
 
   # The reason to have LLVM and LLD as dependencies here is because building the

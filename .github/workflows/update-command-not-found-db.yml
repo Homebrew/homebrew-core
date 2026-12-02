@@ -27,6 +27,7 @@ concurrency:
 
 env:
   PR: ${{ inputs.pull_request }}
+  EXECUTABLES_PACKAGE: ghcr.io/homebrew/core/command-not-found/executables:latest
   HOMEBREW_DEVELOPER: 1
   HOMEBREW_NO_AUTO_UPDATE: 1
   HOMEBREW_NO_INSTALL_FROM_API: 1
@@ -46,13 +47,13 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           core: true
           cask: false
 
       - name: Install oras for interacting with GitHub Packages
-        uses: Homebrew/actions/cache-homebrew-prefix@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        uses: Homebrew/actions/cache-homebrew-prefix@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
         with:
           install: oras
           workflow-key: command-not-found-db-entry
@@ -66,8 +67,14 @@ jobs:
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
 
+      - name: Log in to GitHub Packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
+
       - name: Pull executables.txt from GitHub Packages
-        run: oras pull ghcr.io/homebrew/command-not-found/executables:latest
+        run: oras pull "$EXECUTABLES_PACKAGE"
 
       # The pull request may already be merged and its branch deleted by the time this runs.
       # `brew which-update` only needs the bottle metadata and the pull request's file list.
@@ -84,21 +91,14 @@ jobs:
             --summary-file="$GITHUB_STEP_SUMMARY" \
             "$GITHUB_WORKSPACE/executables.txt"
 
-      - name: Log in to GitHub Packages
-        if: fromJson(steps.update-db.outputs.updated)
-        run: echo "${{secrets.HOMEBREW_CORE_GITHUB_PACKAGES_TOKEN}}" | oras login ghcr.io --username brewtestbot --password-stdin
-
-      - name: Push to GitHub Packages
+      - name: Publish and verify the homebrew-core index
         if: fromJson(steps.update-db.outputs.updated)
         run: |
           oras push --artifact-type application/vnd.homebrew.command-not-found.executables \
-            ghcr.io/homebrew/command-not-found/executables:latest \
-            executables.txt:text/plain
+            --annotation "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            "$EXECUTABLES_PACKAGE" executables.txt:text/plain
 
-      - name: Check upload
-        if: fromJson(steps.update-db.outputs.updated)
-        run: |
-          shasum --algorithm=256 executables.txt > executables.txt.sha256
-          rm -f executables.txt
-          oras pull ghcr.io/homebrew/command-not-found/executables:latest
-          shasum --algorithm=256 --check executables.txt.sha256
+          echo '{"auths":{}}' > "$RUNNER_TEMP/anonymous-registry.json"
+          oras pull --registry-config "$RUNNER_TEMP/anonymous-registry.json" \
+            --output "$RUNNER_TEMP/core-executables" "$EXECUTABLES_PACKAGE"
+          cmp executables.txt "$RUNNER_TEMP/core-executables/executables.txt"

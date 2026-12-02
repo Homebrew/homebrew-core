@@ -1,8 +1,8 @@
 class Zpaqfranz < Formula
   desc "Deduplicating command-line archiver and backup tool"
   homepage "https://github.com/fcorbelli/zpaqfranz"
-  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/65.23.tar.gz"
-  sha256 "f74e5b6a0612e91ae183756f31aa997125bf7d7113c71ec01fc50843f9c993da"
+  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/66.1.tar.gz"
+  sha256 "d6f36757c5ba488e94b0af50e45b118da5e2834216e23ed5c2a641863f3d62ae"
   license all_of: [:public_domain, "MIT", "Zlib", "Unlicense", "BSD-2-Clause", "Apache-2.0"]
   head "https://github.com/fcorbelli/zpaqfranz.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Zpaqfranz < Formula
   end
 
   bottle do
-    manifest_sha256 "3bda26c91e1760ce372b3b257f53f15cfed2582303b12ca5f82fef19331ac50b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f0a6d25b04c1ce7eb5f7e23b28a840a65ddcda15ea82ef7f23f348fd385f5fe6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd77444ce859295face5dc7949e6f3f547505d89b6517d96a3281e11ebf87f7e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1311f6d8ad8308d5691d4220d8bd60ed45aaef0e229766fb0c08e3ce084ada8e"
-    sha256 cellar: :any,                 arm64_linux:       "39ea818855373eff4e1a351c2e13c22a9262eecda9eec41383ff3b4ab7eb7fe7"
-    sha256 cellar: :any,                 x86_64_linux:      "60157647ea23c112156a0b822c709160f819c1269a2a136747ef6be25c761e39"
+    manifest_sha256 "88a7ed8038a0d308caab1d78f66be24baf7e0dc7fb78c262cfbcf17b874701d8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d3f76268fd26c81d62b55edb33ed511d99a0b3367aad676478b0d570ff533471"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f274c70a9e6dfd05ad4af8891e9697af44a4f4544589bda73fbd8e8c93fdece5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "817b89e53af9f32457a1950f852ef8db72b8e1c731b32eedf66b677ca355b6f3"
+    sha256 cellar: :any,                 arm64_linux:       "5d17a56df8180ced5c93827f21e1942358173d876f968f7487de50276f5b2a84"
+    sha256 cellar: :any,                 x86_64_linux:      "13a0478ba51bf77c45a87661a67d142143446ba74c4d625ec1c58c4e9470e08a"
   end
 
   deny_network_access!

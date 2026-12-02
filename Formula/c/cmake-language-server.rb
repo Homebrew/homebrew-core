@@ -10,6 +10,7 @@ class CmakeLanguageServer < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "1e4bd5877c4e782bd9e1bd6483d8f113bddfee6834c4405bf13a24398d20ffc5"
     sha256 cellar: :any_skip_relocation, all: "5bb30e7b6859ca0c6eb920ec341dfd102c4785e44ac1dab81bb3e3186df7ce36"
   end
 
@@ -34,6 +35,8 @@ class CmakeLanguageServer < Formula
     url "https://files.pythonhosted.org/packages/86/b9/41d173dad9eaa9db9c785a85671fc3d68961f08d67706dc2e79011e10b5c/pygls-1.3.1.tar.gz"
     sha256 "140edceefa0da0e9b3c533547c892a42a7d2fd9217ae848c330c53d266a55018"
   end
+
+  allow_network_access! :build
 
   def install
     # Unpin python for 3.14: https://github.com/regen100/cmake-language-server/pull/104

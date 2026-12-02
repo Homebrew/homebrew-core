@@ -1,18 +1,18 @@
 class Ktop < Formula
   desc "Top-like tool for your Kubernetes clusters"
   homepage "https://ktop.app/"
-  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.7.9.tar.gz"
-  sha256 "bd6671145897db1c0fb2016b16de49474b96f48cdf90385958beaf35b1a7f89f"
+  url "https://github.com/vladimirvivien/ktop/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "c53b1c75a7436c328206cbad4328c883751bb69a7fa3ba497e359776a9770f68"
   license "Apache-2.0"
   head "https://github.com/vladimirvivien/ktop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5c394e091dbf9252718f62d1d0943743e379cb31da371737bb4b9ce0f0ad32ec"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ae91415deefbb82ed09bfa3adff6094a60bbded11a4f1b52f49ffed5537fc9b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7ddd93c10c479ded78eabc1ebfcd8cc9cfb73a1ad8f04d02b87816f86efeefd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17544421a01f11fd8a84a5e28399951346ec06d801e452b7e50f75482d851f66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "954db1ed6973481b331cd6ac56c78138b2ec379a167e15792d31432154002831"
-    sha256 cellar: :any,                 x86_64_linux:      "cfa5f77cc351b0bedcb10fc0f5ef2fdc7d045aa54d692e533ee957b3a7ef8b92"
+    manifest_sha256 "fcff257928b409e69f7a71c6fc5e8c342f0a2bb284b6b9e11010f16d72a0f3d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86f455ed9a68d8dee17f59eac8450692148ba3b80b3d6c7a0d41b5f60a8a965c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39d8f3e3970aa74ad522c35da3a7d2270757f5a3d72d54cc5cc2adc0ff9fa438"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61275fa9a4f9bf7e271be5248b65a97cf3c70e7b2695e9845b0ec709379b3a38"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee3db3c4c1e10fbc03db6d8be90f3d161c3ced2a2e4a4ff48579a05f3264aef5"
+    sha256 cellar: :any,                 x86_64_linux:      "a65aaaba16b41287ba0ebb7127ae6ea9319149bf2e67f7a330b0f33230bd2006"
   end
 
   depends_on "go" => :build

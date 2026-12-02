@@ -18,6 +18,7 @@ class Encfs < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "865f4caf2b728273cdd8a2d23b4e6759bda464080174f93e5994d50d12fa77b8"
     sha256 arm64_linux:  "162403f3d7c9515050e6d0501ad49bbdaf78371a7cfe5c8d42f21a254531b114"
     sha256 x86_64_linux: "4a267698818351ffbddfb482e139d6bece4a37b266c0dca025fd12bbf9ab365d"
   end
@@ -25,6 +26,7 @@ class Encfs < Formula
   head do
     url "https://github.com/vgough/encfs.git", branch: "master"
 
+    depends_on "llvm" => :build
     depends_on "rust" => :build
     depends_on "libfuse"
   end
@@ -36,6 +38,12 @@ class Encfs < Formula
   depends_on "pkgconf" => :build
   depends_on :linux # on macOS, requires closed-source macFUSE
   depends_on "openssl@4"
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args if build.head?
+  end
 
   def install
     if build.head?

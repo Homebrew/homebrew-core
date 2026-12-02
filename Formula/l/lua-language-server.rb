@@ -9,6 +9,7 @@ class LuaLanguageServer < Formula
   head "https://github.com/LuaLS/lua-language-server.git", branch: "master"
 
   bottle do
+    manifest_sha256 "75fff82626fc6ad29a813e52b9eef169e66bbc905095bb9145dd46108b22acf1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e256addbc3a1385f5427c78691c2e1b4be4569c12adffa6b61ce0318c557f0c5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14abaff25ecdc3f0682369270bcde3709c9130ce43e048cd83edde0a19b52273"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51dc7f8ee13a0872712f5e1aaf78a6b9bc86396d933bd5f7e40c0c392406a8d5"
@@ -52,11 +53,10 @@ class LuaLanguageServer < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/lua-language-server --version")
-    pid = spawn bin/"lua-language-server", "--logpath=."
-    sleep 5
-    assert_path_exists testpath/"service.log"
-    refute_predicate testpath/"service.log", :empty?
-  ensure
-    Process.kill "TERM", pid
+    with_test_process(bin/"lua-language-server", "--logpath=.") do
+      sleep 5
+      assert_path_exists testpath/"service.log"
+      refute_predicate testpath/"service.log", :empty?
+    end
   end
 end

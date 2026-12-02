@@ -11,6 +11,7 @@ class Wtfis < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "346d537865c7401db5f09401aa9ababe0404a40b422a06ad8c919fe7e20d114b"
     sha256 cellar: :any_skip_relocation, all: "84096a3b01bd8c885915810a02b618a351bd635d1873a5c8feb58018332f0ca4"
   end
 
@@ -64,6 +65,8 @@ class Wtfis < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

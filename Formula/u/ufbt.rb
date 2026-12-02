@@ -9,6 +9,7 @@ class Ufbt < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "074eaca1f057ac7e40e556627eb32ff1b6df848093c80b11838a29608cf3f132"
     sha256 cellar: :any_skip_relocation, all: "00e922d31e19d1c9aad213ca15399df739f4d450130d1247444a8cb2c4807a74"
   end
 
@@ -23,6 +24,8 @@ class Ufbt < Formula
     url "https://files.pythonhosted.org/packages/24/19/b74ea9590378a35014acf72f221e84c5980aa7531d1852ef961764e7d3a6/oslex-2.0.0.tar.gz"
     sha256 "30d9f4a7201bdce3ab7d9cfc0f9ee9e18c423b2b1d1668141b0dd3594b368ffe"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -4,15 +4,16 @@ class Luvit < Formula
   url "https://github.com/luvit/luvit/archive/refs/tags/2.18.1.tar.gz"
   sha256 "b792781d77028edb7e5761e96618c96162bd68747b8fced9a6fc52f123837c2c"
   license "Apache-2.0"
-  revision 42
+  revision 44
   head "https://github.com/luvit/luvit.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "59b5032657078fcf6273ea3d1472d836379f4234291fe7bf05b9bf7fc7928327"
-    sha256 cellar: :any, arm64_tahoe:       "0acde22c5dd7a185d1f3680373709a855742092b525799333d2e33b3afceab5d"
-    sha256 cellar: :any, arm64_sequoia:     "5d7239fd6d1a9b1883055d18d7e435ccdab18a77cd4b744553a2e43f2831f054"
-    sha256 cellar: :any, arm64_linux:       "a22b42ca5137b59c2b021ce56ffaf6704712a7b7900823b54e06e6ed622f913b"
-    sha256 cellar: :any, x86_64_linux:      "36f454b748dfca14d1c35b534042d9ff8a965feb3fdf6b1d1d7da6e189e9762e"
+    manifest_sha256 "fe8d5362abd4bc3508813328e47bdc7d94bffd0a0db60fe04394dc770626e9be"
+    sha256 cellar: :any, arm64_golden_gate: "ce62fcfb0c6c330516ef3747780337c13671a615a04530c850a803f7042601bf"
+    sha256 cellar: :any, arm64_tahoe:       "97b1050e4968e9c45d6e8291b8f6c453f1d9f8ad6cc0366353ea9af92875b065"
+    sha256 cellar: :any, arm64_sequoia:     "95a0da3c112e5cda74e1361dfc0992c45d7d3b3349a7dcf44a952d2a92825bf9"
+    sha256 cellar: :any, arm64_linux:       "5b66cd543d8cd855650ed7388616b2505b433b80abdd4188034ebd7b9aa3ef43"
+    sha256 cellar: :any, x86_64_linux:      "17a11c7948694c76a5b3cda7f868f7ccda399944016f2e120dbc8347549e276f"
   end
 
   depends_on "cmake" => :build

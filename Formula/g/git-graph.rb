@@ -1,8 +1,8 @@
 class GitGraph < Formula
   desc "Command-line tool to show clear git graphs arranged for your branching model"
   homepage "https://github.com/git-bahn/git-graph"
-  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.8.3.tar.gz"
-  sha256 "9c9097b7dfe113e5ec50bbc623c85922f82d070d5f42e2116ed2d5ad80162a9c"
+  url "https://github.com/git-bahn/git-graph/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "11a3e73f778e1553082937035f4ddcf8c354eaafdff34d59a7f17d65f681d266"
   license "MIT"
   head "https://github.com/git-bahn/git-graph.git", branch: "master"
 
@@ -12,11 +12,12 @@ class GitGraph < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29794bac9844c0a4961e6da18018387b4c55c2f54a281224b57c7e654807940a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fadb365cd2b141445e372c3bebfb3524ea1e6a2fb93e5f13a78796a85afd1802"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b993f1de711d7ffc13c87c7e4b6ed503dcf57176dfdaf4c0ac824f7be43e6f6a"
-    sha256 cellar: :any,                 arm64_linux:       "8284865603884f2d9068fcafe36dda48d3e6d33546b3424b5742324c7a8f68ae"
-    sha256 cellar: :any,                 x86_64_linux:      "af504cb499a38b38021cb386a5033a5d3c3a6dacc8c3545dac96d8dcf0588572"
+    manifest_sha256 "f6b56d4234d12cf8fdbee7ea80c2f318e159317018f76345485019dc06aa0d3a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7310340300988ea1e941426ab9e71d8d5748e6c927df7cbb0dd6f95d91196bf7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8bb33755d58ff0e138198e5309ebfc20bd23a535b26e59973043fe0c7a01733"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "416c84dc0e8f0cf20c6eb242c885099db0d3fc8e469f58166899244a3d421f47"
+    sha256 cellar: :any,                 arm64_linux:       "ce0b850b7e0ed2d84bafd39396dba5235a2d6689a9b093e2d1288a435834d217"
+    sha256 cellar: :any,                 x86_64_linux:      "2931a698ff71b437f818bdd4ddfd7d00ef6756d16afc65d0598bbf54b4fa4566"
   end
 
   depends_on "rust" => :build
@@ -28,6 +29,8 @@ class GitGraph < Formula
   deny_network_access!
 
   def fetch
+    # Refresh the release's lockfile while retaining existing dependency versions.
+    system "cargo", "update", "--workspace"
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
@@ -41,14 +44,10 @@ class GitGraph < Formula
     system "git", "init"
     system "git", "commit", "--allow-empty", "-m", "Initial commit"
 
-    begin
-      output_log = testpath/"output.log"
-      pid = spawn bin/"git-graph", [:out, :err] => output_log.to_s
+    output_log = testpath/"output.log"
+    with_test_process(bin/"git-graph", [:out, :err] => output_log.to_s) do
       sleep 1
       assert_match "Initial commit", output_log.read
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

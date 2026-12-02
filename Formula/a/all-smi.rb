@@ -6,6 +6,14 @@ class AllSmi < Formula
   license "Apache-2.0"
   head "https://github.com/lablup/all-smi.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "a11e1413751b1bd3ef5aa8689fa86ba248d0e64dc0253b5948c9cf79ac820a94"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d669a5ce76d8749f28ef334a23e4a5033016f8824f34a7f7cbe03d9796babc1"

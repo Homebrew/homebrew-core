@@ -12,6 +12,7 @@ class Vlang < Formula
   end
 
   bottle do
+    manifest_sha256 "4189b67b1baa5beff08b42db4fc51cb92556d421524deccb26b39931c2437c51"
     sha256               arm64_golden_gate: "a783c8e4f719333b3c7f802612d12bcbda11cf7a7fbbe8e4c8416f30b769704f"
     sha256               arm64_tahoe:       "bfcca56799ff42156cbde905da0fb8ddfadd7613d0cd05e147cbb2201af13bc0"
     sha256               arm64_sequoia:     "bce1478d41c56d1977683a5155e1a1575b2b329c9cc8cc6827420f426209d1fd"
@@ -44,8 +45,15 @@ class Vlang < Formula
     end
   end
 
+  resource "markdown" do
+    url "https://github.com/vlang/markdown/archive/55292d1aa5dc2ba79d53e3430306755a56d91b6b.tar.gz"
+    sha256 "47e429f3c66cc59898e0f3ae50045251fb52089e40b0a93c128c3775908cdfdd"
+  end
+
   # upstream discussion, https://github.com/vlang/v/issues/16776
   patch :DATA
+
+  deny_network_access!
 
   def install
     # V's bundled pkg-config reads PKG_CONFIG_PATH but not PKG_CONFIG_LIBDIR, where sqlite3.pc is.
@@ -76,6 +84,8 @@ class Vlang < Formula
     system "./v1", "-no-parallel", "-o", buildpath/"v2", "-prod", *bootvfflag, "cmd/v"
     system "./v2", "-nocache", "-o", buildpath/"v", "-prod", "-d", "dynamic_boehm", *bootvfflag, "cmd/v"
     rm ["./v1", "./v2"]
+
+    resource("markdown").stage("#{Dir.home}/.vmodules/markdown")
     # `v -prod build-tools` regressed in 0.5.2: building some tools with `-prod`
     # (LTO) exhausts memory and crashes the build. Build the tools without
     # `-prod`; the `v` binary itself is still built with `-prod` above.

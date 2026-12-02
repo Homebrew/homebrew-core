@@ -6,6 +6,11 @@ class AgentManager < Formula
   license "Apache-2.0"
   head "https://github.com/YoanWai/agent-manager.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "552aae4c22e69879cc5f57e08f1f3819a631768f2a1d6100ca0969c0966aacbd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b03900d2c4e0ad4b79bd79c0078f41093b4e972ef103e08586fd15a2442dbe0f"

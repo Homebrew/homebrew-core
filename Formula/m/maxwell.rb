@@ -1,8 +1,8 @@
 class Maxwell < Formula
   desc "Reads MySQL binlogs and writes row updates as JSON to Kafka"
   homepage "https://maxwells-daemon.io/"
-  url "https://github.com/zendesk/maxwell/releases/download/v1.47.0/maxwell-1.47.0.tar.gz"
-  sha256 "3ab7d85a9dbc56fa41f37dfbb0a40c3248f6aa935b9eb9370b4da3ace97fc0d3"
+  url "https://github.com/zendesk/maxwell/releases/download/v1.48.0/maxwell-1.48.0.tar.gz"
+  sha256 "89904f60d1a2cb3d173c8a8957cf757fec9c18783efc9524a31a43168fc70162"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,8 @@ class Maxwell < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "ba3d29366acb4654c589d2d974389af9567c6097966d951502c095bdd5afcb1f"
+    manifest_sha256 "2e7517c6e14d01f92cbe019d9d7232ee4d479689f022d34b31451d93815eb6f4"
+    sha256 cellar: :any_skip_relocation, all: "dbb9fdd48e6e0e31ec2070771957aa18eca7f652593a6f542fda52ce4094bbe0"
   end
 
   depends_on "openjdk"
@@ -29,16 +30,13 @@ class Maxwell < Formula
   test do
     log = testpath/"maxwell.log"
 
-    fork do
-      $stdout.reopen(log)
-      $stderr.reopen(log)
-      # Tell Maxwell to connect to a bogus host name so we don't actually connect to a local instance
-      # The '.invalid' TLD is reserved as never to be installed as a valid TLD.
-      exec "#{bin}/maxwell --host not.real.invalid"
-    end
-    sleep 15
+    # Tell Maxwell to connect to a bogus host name so we don't actually connect to a local instance
+    # The '.invalid' TLD is reserved as never to be installed as a valid TLD.
+    with_test_process(bin/"maxwell", "--host", "not.real.invalid", [:out, :err] => log.to_s) do
+      sleep 15
 
-    # Validate that we actually got in to Maxwell far enough to attempt to connect.
-    assert_match "CommunicationsException: Communications link failure", log.read
+      # Validate that we actually got in to Maxwell far enough to attempt to connect.
+      assert_match "CommunicationsException: Communications link failure", log.read
+    end
   end
 end

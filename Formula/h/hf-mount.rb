@@ -1,17 +1,18 @@
 class HfMount < Formula
   desc "Mount Hugging Face Buckets and repos as local filesystems"
   homepage "https://github.com/huggingface/hf-mount"
-  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.14.0.tar.gz"
-  sha256 "65ff2e3d4b42d88e01a1189c5074296fb9322a4c1059b9b51ef5919b1df74d45"
+  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "2e1a09d4f060ad87512fcfb4f69417cb74f91deabdd5a3c90423266bd5eec2c1"
   license "Apache-2.0"
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f25110ab40048650b5caacce3510f058ee548f06fe69a2c789e47f26234aaff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23cd4425b3d73bf2232e8c7c3ba9917a37f073afb65c31e174767b525c29b9e1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5f18b311fe70404debe84963ce0066435a2d37e149b94f0f6ff64c42673937a"
-    sha256 cellar: :any,                 arm64_linux:       "27e89b8588295f1906a24291b4807f11c9e30a9059b6f83305c9391f0ebccbfe"
-    sha256 cellar: :any,                 x86_64_linux:      "86b6903274360ba1cb079582f8a8fac788ce6ab5470bf85c3fd6c14f32cf7c45"
+    manifest_sha256 "02551d74bc43f469f7648205d4ae2acfdd9f1a92e484def8d5a4c981ac084033"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d119403940977a3662f1e96b159cc6ec28b43246d0cdf02e266eff5806463152"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be76288a33497d61142b3495cd532535a3aa6dc707b9efcad2f61642c3c22e6a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8bedda2f3614f84cea8f84f5c993c8bb7576d9bef2f5ecd6e53901c866edbb31"
+    sha256 cellar: :any,                 arm64_linux:       "b207b965addc242acd7887214594b7214ab3a36bcee1bf7d32c9712cf5263e23"
+    sha256 cellar: :any,                 x86_64_linux:      "1cb2ab522743658f8e409ad71629e99e65491806d55deb6b5ad2f8249102e23d"
   end
 
   depends_on "pkgconf" => :build

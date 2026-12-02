@@ -25,6 +25,7 @@ class DhallLspServer < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "992b6b0f62d7dcdc87c412587307bccd92f78d0f6ca5a3f4f70072dbad268477"
     sha256 cellar: :any, arm64_golden_gate: "d4065c5d504c76de3ccd8b0cc70eec8ddf824c36d0d4d39a26a7f8fe4c179cc4"
     sha256 cellar: :any, arm64_tahoe:       "a6daaa49d5c98125647b3cde6f70c733acbf19d244a67d3a3b8b664ec17e57c3"
     sha256 cellar: :any, arm64_sequoia:     "aab22a2fee405b6ec9218b9d82c303fa382456fc4e40c057f7ae10568f246492"
@@ -45,12 +46,10 @@ class DhallLspServer < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    args = if build.head?
-      # Skip trying to resolve constraints for packages that are not compatible with GHC 9.10
-      # Remove after https://github.com/dhall-lang/dhall-haskell/pull/2637
-      inreplace "cabal.project", %r{^\s*\./dhall-nix.*\n}, "", audit_result: false
+  deny_network_access!
 
+  def args
+    res = if build.head?
       ["./#{name}"]
     else
       # Workaround until dhall-json has a new package release or metadata revision
@@ -60,9 +59,19 @@ class DhallLspServer < Formula
     end
 
     # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args << "--allow-newer=base,containers,template-haskell"
+    res << "--allow-newer=base,containers,template-haskell"
+
+    res
+  end
+
+  def fetch
+    inreplace "cabal.project", %r{^\s*\./dhall-nix.*\n}, "", audit_result: false if build.head?
 
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 

@@ -11,26 +11,28 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "f6d96ee184dc33baf1dd734fbaafd8d93c9832161ccffa57cef67d27ba2fd736"
-    sha256 cellar: :any, arm64_tahoe:       "11db1bc2083b4c66d7da8007e4e9cbd600fd618b03d53e86a8265b5844e8bba9"
-    sha256 cellar: :any, arm64_sequoia:     "0c8375676ec1acc2a877d8290a2396d00b274a43655d77bde17d52904d8d31e9"
-    sha256 cellar: :any, arm64_linux:       "60f8f529cc0a2aba04ffc8a525a034bad209ed96e1a9da60c66ba1f84ce7715e"
-    sha256 cellar: :any, x86_64_linux:      "ab53b6e3776157bb81e7a8a122cd519b7ec9a8bf3731c022f88ebc8a08357ab4"
+    rebuild 1
+    manifest_sha256 "cf3bc4d23923df1f49cfe24157e838516ab3e9867ff910247bb63cb61bd4b202"
+    sha256 cellar: :any, arm64_golden_gate: "24a01473333e43ac36fdb794f5c17c8fa5d5ed6f23d3df264f0e99e3969e0bb4"
+    sha256 cellar: :any, arm64_tahoe:       "f30f61ffcc95cee7cb6e865988afc1fae2939c1edf5caf683343ad84d33784d8"
+    sha256 cellar: :any, arm64_sequoia:     "e1aaf74a14a58ce6a5fca4ac99957255de16da2340eca7ee7c66a66be69f3854"
+    sha256 cellar: :any, arm64_linux:       "027c4022d048800b104b1620af814b278d5c1fa551bff88b0a27c1e413dcfd75"
+    sha256 cellar: :any, x86_64_linux:      "6403dd8e226f5db2dbb538929a20396d9643ce747529c5d8bf84dabf28ae2a3a"
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "openjdk" => :build
   depends_on "abseil"
-  depends_on "boost"
   depends_on "icu4c@79"
   depends_on "protobuf"
 
   deny_network_access!
 
   def install
-    ENV.append_to_cflags "-Wno-sign-compare" # Avoid build failure on Linux.
     system "cmake", "-S", "cpp", "-B", "build",
                     "-DCMAKE_CXX_STANDARD=17", # keep in sync with C++ standard in abseil.rb
+                    "-DREGENERATE_METADATA=OFF",
+                    "-DUSE_BOOST=OFF",
+                    "-DUSE_STDMUTEX=ON",
                      *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -61,10 +63,9 @@ class Libphonenumber < Formula
     CPP
 
     (testpath/"CMakeLists.txt").write <<~CMAKE
-      cmake_minimum_required(VERSION 3.14)
+      cmake_minimum_required(VERSION 4.0)
       set(CMAKE_CXX_STANDARD 17)
       project(test LANGUAGES CXX)
-      find_package(Boost COMPONENTS date_time system thread)
       find_package(libphonenumber CONFIG REQUIRED)
       add_executable(test test.cpp)
       target_link_libraries(test libphonenumber::phonenumber-shared)

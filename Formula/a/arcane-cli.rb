@@ -1,17 +1,18 @@
 class ArcaneCli < Formula
   desc "Command-line client for the Arcane Docker management platform"
   homepage "https://getarcane.app"
-  url "https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.1.1.tar.gz"
-  sha256 "437f66a6008a2a867d1f5fe077b6eed3e969d8ddc4e8ee15db91714258e058d6"
+  url "https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.2.1.tar.gz"
+  sha256 "12130e397a71512ab2ce5b1bd356106c621e00b755ddd5affadb9eb6f1398c41"
   license "BSD-3-Clause"
   head "https://github.com/getarcaneapp/arcane.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45b8fbe243096151e925e5a310d0fa7a85217344ece352b5146014a173ed8723"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45b8fbe243096151e925e5a310d0fa7a85217344ece352b5146014a173ed8723"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45b8fbe243096151e925e5a310d0fa7a85217344ece352b5146014a173ed8723"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8f87474acc1eb0f1898305bda906e420ed371052e6f2815720e4acf6c47c4d76"
-    sha256 cellar: :any,                 x86_64_linux:      "c491f8a186f89e2928995809d8d32f39d6e41af5e86a9c5b71d0570dd1c183f6"
+    manifest_sha256 "253df96e6b08cf0fc16517d7e049995c1937ca5bce6a0b75d9d840c3a3de2790"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef4544f6b9703e73042e9cc249ba58de7cded7c0f0b4f71d0d467119ad7b7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef4544f6b9703e73042e9cc249ba58de7cded7c0f0b4f71d0d467119ad7b7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef4544f6b9703e73042e9cc249ba58de7cded7c0f0b4f71d0d467119ad7b7f5e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3b60b2e3b42a7b8eb5d9bd0a764786ee8606ab1417597fa7033f0b4c071eabef"
+    sha256 cellar: :any,                 x86_64_linux:      "e0c92a1bb87c3d9679b1b29fe87771ed2d9dbe50231fac8bf66eaa82c646290f"
   end
 
   depends_on "go" => :build

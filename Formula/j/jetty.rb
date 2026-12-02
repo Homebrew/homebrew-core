@@ -11,6 +11,7 @@ class Jetty < Formula
   end
 
   bottle do
+    manifest_sha256 "ffc4915f7b9445a80ad29dfe66ec83b166f9bf7b5ff470b0c11d511b5c72abde"
     sha256 cellar: :any_skip_relocation, all: "cbb0ca28eee23273d4a49537d9a4f1f9342c2b0a1edaa682c18d6f7c638bd059"
   end
 
@@ -42,19 +43,10 @@ class Jetty < Formula
     system "#{bin}/jetty --add-module=demos > #{log} 2>&1"
     assert_match "Base directory was modified", log.read
 
-    pid = fork do
-      $stdout.reopen(log, "a")
-      $stderr.reopen(log, "a")
-      exec bin/"jetty", *ENV["JETTY_ARGS"].split
-    end
-
-    begin
+    with_test_process(bin/"jetty", *ENV["JETTY_ARGS"].split, [:out, :err] => [log.to_s, "a"], signal: "KILL") do
       sleep 20 # grace time for server start
       assert_match "webapp is deployed. DO NOT USE IN PRODUCTION!", log.read
       assert_match "Welcome to Jetty #{version.major}", shell_output("curl --silent localhost:#{http_port}")
-    ensure
-      Process.kill 9, pid
-      Process.wait pid
     end
   end
 end

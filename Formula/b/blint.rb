@@ -6,15 +6,16 @@ class Blint < Formula
   url "https://files.pythonhosted.org/packages/1e/dd/725045c70ee77dfff3952bce3dedbb960bd80e059d81c232a795b725189c/blint-4.1.1.tar.gz"
   sha256 "3d8d5648e47d017d52951362bd7efe17a185c61d66e51856f3e58c01121d00b0"
   license "MIT"
+  revision 1
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3f59196b3b5331d5dabbfeb880db7593adb73986b4cfb1c434e05766da70f5bb"
-    sha256 cellar: :any, arm64_golden_gate: "8d99b7dc2c917bed814d2a7fc9cd124d8a710cc0c6cdda6e193c4a6ec678e77e"
-    sha256 cellar: :any, arm64_tahoe:       "424f2684788b618efb34d8934925017b61e2d786ac6eb7843809fbd3dc8ec68b"
-    sha256 cellar: :any, arm64_sequoia:     "29ac924eac21e11875f09083761a5b09c0f61c06538d2da25bcffdd9e403f115"
-    sha256 cellar: :any, arm64_linux:       "4764cc69280bb805eef2f9cfa441a6441f019538f6e694e138d62e7282208c2d"
-    sha256 cellar: :any, x86_64_linux:      "39aaac9a96660fc30b6fc31766c83bd31a24d758dc30d3fc96a0fbaf0945e102"
+    manifest_sha256 "293a5b977eeeb31263d3486c84bb475358834f36f507abc161e40a0a49fcdb77"
+    sha256 cellar: :any, arm64_golden_gate: "34a284037838473aacea85cf6a364882b2c628bcf337d4042be489809fd82b59"
+    sha256 cellar: :any, arm64_tahoe:       "e013972a60d8c7abf13a6c1442c83c6c52a7258928fef1fff7f0e460739d7048"
+    sha256 cellar: :any, arm64_sequoia:     "a35e0f606fd1b80cbd95d58e889b30bbb9794e7ff5fa233c88ab570e43b2ed8e"
+    sha256 cellar: :any, arm64_linux:       "7336b8b4d07456c7ddd6e2c73f0f206244cea2db2ddce1553c6ff26a3caeed71"
+    sha256 cellar: :any, x86_64_linux:      "d53d2dc63e48c8316b8c820d5b5e6d8da722f829e7778ba467a5294172967faf"
   end
 
   depends_on "cmake" => :build # for lief
@@ -167,8 +168,8 @@ class Blint < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/ec/a0/3d3f51a1304c0e8c93e06a23308f566f2d52d62f92dac903b85ef79dea6f/semver-3.1.2.tar.gz"
-    sha256 "bea193552413194252d33ff26ce0962b76669bd1c6fb17e8e203ac37f072feaf"
+    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
+    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
   end
 
   resource "toml" do

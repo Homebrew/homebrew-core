@@ -1,8 +1,8 @@
 class Openshell < Formula
   desc "Safe, private runtime for autonomous AI agents"
   homepage "https://docs.nvidia.com/openshell/latest/"
-  url "https://github.com/NVIDIA/OpenShell/archive/refs/tags/v0.1.10.tar.gz"
-  sha256 "bd17cfc1ebf79892ba4a8ea806af098aad25b22ac13d643a06bd09fd0e0f2c3f"
+  url "https://github.com/NVIDIA/OpenShell/archive/refs/tags/v0.1.11.tar.gz"
+  sha256 "350edee6f3dcef4da264b3e71d95191264d9dc980d448a4e45d3fb4522983617"
   license "Apache-2.0"
   head "https://github.com/NVIDIA/OpenShell.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Openshell < Formula
   end
 
   bottle do
-    manifest_sha256 "a679de4c4a449b029d01d777d61a8381e352a8b441e783a1368f153740ce5163"
-    sha256 cellar: :any, arm64_golden_gate: "2a137f5337418d972e8965f02aa5e69b41a8d89e481ce4041f7fb6e2b7e926d0"
-    sha256 cellar: :any, arm64_tahoe:       "38f0ab0774dc69fe3b126e2e38fa8e03c9636b0bba5f6d117c71e350b010b968"
-    sha256 cellar: :any, arm64_sequoia:     "b9dd92ade944aee62e82edb211fd7272453e1e2e490f037e71701aa3cddd9bff"
-    sha256 cellar: :any, arm64_linux:       "b0a11758fa3398e5c16a45008c5b917cd18c27937d5fb42e299b2014dc474bad"
-    sha256 cellar: :any, x86_64_linux:      "d0de0c83b43af95c3cf9885605de5df1950094d1557b211b27b390dbfa29688a"
+    manifest_sha256 "d500d45c3f0445656dab79400a6933bb61b8584e6665a8c634b61f5d96524cee"
+    sha256 cellar: :any, arm64_golden_gate: "2d750a6039d4eb591cda4b9ccc4a8abb6353e69ce1022547230d5d518b30af48"
+    sha256 cellar: :any, arm64_tahoe:       "e22a1c2e175cf7db24d636e93736a661de56683b6f473c413ef407fac57551f5"
+    sha256 cellar: :any, arm64_sequoia:     "921eb2ae104320071e27424d1999a354d44d3199da13295d8f6b283f28346393"
+    sha256 cellar: :any, arm64_linux:       "10a0fa0ab1930aaab3c532ed295fdf1355586e0341b0c919f2268cc64e4cbcaf"
+    sha256 cellar: :any, x86_64_linux:      "39949bd3fce16c846e3db61015c0ac318d2ebc9f144f90c505e4a553e344224a"
   end
 
   depends_on "pkgconf" => :build

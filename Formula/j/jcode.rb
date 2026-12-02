@@ -1,8 +1,8 @@
 class Jcode < Formula
   desc "AI coding agent harness for the terminal"
   homepage "https://jcode.sh"
-  url "https://github.com/1jehuang/jcode/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "03f078f1f97468badac9c1672df19651b6f460bc93ddd9f49579b3a83f0a1a64"
+  url "https://github.com/1jehuang/jcode/archive/refs/tags/v1.3.2.tar.gz"
+  sha256 "e1413181429d2574bb0d12aa79b4cead7719a125fc2b5b327eef4690d4f1209a"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Jcode < Formula
   end
 
   bottle do
-    manifest_sha256 "ce07f95e9215a95f92eeef9f8d5165407fc547bcb6a1da771617cf014f336801"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60bccda2bf900c49fedeeb51c67b23dc54f826622ed7017727171a84e58f1ff1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a319eac8b501c4d989be40520b738113534ccb1ef2d70aa4b9425387edd6c90b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b41bc278c469312cec4ac6e2f5bd6d5528a7ebee2972a4dd1a9c315c71e7f450"
-    sha256 cellar: :any,                 arm64_linux:       "1a95e68d6c62505b74f2599685e8b8081514005fa0812447521e9daa116c5efe"
-    sha256 cellar: :any,                 x86_64_linux:      "6918ade83faa8e5ab340742846d067aae12faba9aaac83ce5a709d58ef33e22a"
+    manifest_sha256 "4d3ece35e1e7449672b114280e773400c2efa0b0219f99efea15a34306ab8950"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cad6653cefc6ebf5e343f9317063d148dd74c0fb725a7b111991a544215547aa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "197e02ff34138992376e969331f0884e4911b4244037395c161465ede36be405"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f09ac39ee42c65f33de7b23465761db5e016a005eb8b31044a39c0f8949a6970"
+    sha256 cellar: :any,                 arm64_linux:       "41c0d3272d9d2e3136dd27c44604c6af7bc8739846ae7c55704b29355040609b"
+    sha256 cellar: :any,                 x86_64_linux:      "3e9062e64455d93e2be04394d4fd7f13f33378d4415449c44b4ed9769f6a9427"
   end
 
   depends_on "cmake" => :build
@@ -34,6 +34,9 @@ class Jcode < Formula
   end
 
   def install
+    # Version comes from `Cargo.toml`, which is not bumped for every release tag
+    ENV["JCODE_BUILD_SEMVER"] = version.to_s
+
     # Disable background auto-update by default
     inreplace "src/cli/args.rs",
               '#[arg(long, global = true, default_value = "true")]',
@@ -41,7 +44,7 @@ class Jcode < Formula
 
     # Redirect `jcode update` to Homebrew
     inreplace "src/cli/dispatch.rs",
-              "hot_exec::run_update(channel.as_deref())?;",
+              "hot_exec::run_update(resolved_channel, set_channel_only)?;",
               'eprintln!("Please update jcode using: brew upgrade jcode");'
 
     system "cargo", "install", *std_cargo_args

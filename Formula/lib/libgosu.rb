@@ -7,6 +7,7 @@ class Libgosu < Formula
   head "https://github.com/gosu/gosu.git", branch: "master"
 
   bottle do
+    manifest_sha256 "938ec93b8890ad96188d2af69d45029d712b8d971340f7f6d98508806f2fef44"
     sha256 cellar: :any, arm64_golden_gate: "6be94b591a4797a872a3b0cd17f71834cebd7215150ec2090c0ccd432bbe316c"
     sha256 cellar: :any, arm64_tahoe:       "93b2d2379c12f6c24986876f0e78a5f8e39923f8717ad3d7e8bad6e0285f2d8f"
     sha256 cellar: :any, arm64_sequoia:     "c9f74f0df18daacb33488ab7771dc527332db18e0fef220fbe86c084f567f88d"
@@ -78,14 +79,11 @@ class Libgosu < Formula
       # SDL3 fails if no video driver is available and "dummy"
       # workaround doesn't work as libgosu needs OpenGL support in video driver
       IO.pipe do |read_io, write_io|
-        pid = spawn(formula_opt_bin("xorg-server")/"Xvfb", "-displayfd", write_io.fileno.to_s, write_io => write_io)
-        write_io.close
-        ENV["DISPLAY"] = ":#{read_io.read.strip}"
-        system "./test"
-      ensure
-        if pid
-          Process.kill "TERM", pid
-          Process.wait pid
+        with_test_process(formula_opt_bin("xorg-server")/"Xvfb", "-displayfd", write_io.fileno.to_s,
+                          write_io => write_io) do
+          write_io.close
+          ENV["DISPLAY"] = ":#{read_io.read.strip}"
+          system "./test"
         end
       end
     else

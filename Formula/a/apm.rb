@@ -3,18 +3,18 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/90/4f/d5b12765837bf43044610bcb7fc02f7617d316ab94937639d1b72addec08/apm_cli-0.39.0.tar.gz"
-  sha256 "c5b343d63a7294105e8e4735f58e87a3e04a89c358ed884abc7c84b65394869a"
+  url "https://files.pythonhosted.org/packages/11/da/1a5526a18149dfb704063cbec58739afb408abdf48b02401c4bb84d2dd44/apm_cli-0.39.2.tar.gz"
+  sha256 "377ae1add185684f5e9237e8f1413a90fb017d7d45b1d1fd269c4f58cdeecb9e"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e793b75926ce7e257d8428769926367ca0765cb7381904867424d767826b18a6"
-    sha256 cellar: :any, arm64_golden_gate: "fd81417c73c59b0258d72d787306f055e2c14c54a3909e1b20baa6016b0c929b"
-    sha256 cellar: :any, arm64_tahoe:       "cc983c0a4aa774e115a04f3e61c371774b446519e37c52976a4d8f0b5724654e"
-    sha256 cellar: :any, arm64_sequoia:     "a6a5f62d7703b892ef96830bf1a7b23cdf16a7a5fc4c59447a129ff33a46006a"
-    sha256 cellar: :any, arm64_linux:       "30390d1dfc5b93978bb7293ff45e1efcec9a29a2fc76189323972d78e9938637"
-    sha256 cellar: :any, x86_64_linux:      "0b0a0266a13136606ed6398987569d47e340d5846793508a27041a0c60ad62c5"
+    manifest_sha256 "0174c92c55eceb35eab7b36434cae6f14e7aa5158ddcb888e7a949c80d672405"
+    sha256 cellar: :any, arm64_golden_gate: "934f4ead737130341fe07fd68ea7ba9ce1462936a46e03ab0d58513bdbd26eed"
+    sha256 cellar: :any, arm64_tahoe:       "02c95ab6596ee3a0cdd004d30b67a18de13714936b6fe59f84e9a09d9d4b9a63"
+    sha256 cellar: :any, arm64_sequoia:     "63f8af5b37b5ca0c635e42de0224a38afa7c4aede3ea1da1eb9103f5b36538bf"
+    sha256 cellar: :any, arm64_linux:       "2d858a4e99f54c03739f8e6d40a092a41c72e1025864c1964fb3a46bbaf8aab2"
+    sha256 cellar: :any, x86_64_linux:      "98212da245da7e1b0cf6cca429ecc877b4547feb65b67445c14381b3128670ac"
   end
 
   depends_on "rust" => :build # for jiter
@@ -86,8 +86,8 @@ class Apm < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
-    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
+    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
+    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
   end
 
   resource "frozenlist" do
@@ -161,8 +161,8 @@ class Apm < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/7d/ca/d9d1549c71723eb8fd2af7173b1c22ed065d10107b1b6438453a1b3f2ae2/openai-3.59.0.tar.gz"
-    sha256 "e4e57d5c28bed6efe6483c9f61ba59be13fa16edde4b771cdaf5c7ca70bc9ff1"
+    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
+    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
   end
 
   resource "pluggy" do
@@ -246,8 +246,8 @@ class Apm < Formula
   end
 
   resource "sqlite-utils" do
-    url "https://files.pythonhosted.org/packages/7e/6b/4a7b3d20c92e6c7acedc96ef620df8e1ea8f94a26a41ab788c1c08055815/sqlite_utils-4.2.1.tar.gz"
-    sha256 "76114b6a5414714e6c70e5fa5c4781b301b590f6951b5da39c8cc60c21382ba1"
+    url "https://files.pythonhosted.org/packages/ca/02/e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427/sqlite_utils-4.2.2.tar.gz"
+    sha256 "5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13"
   end
 
   resource "tabulate" do

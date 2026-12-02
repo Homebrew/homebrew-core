@@ -3,17 +3,17 @@ class Tmuxp < Formula
 
   desc "Tmux session manager. Built on libtmux"
   homepage "https://tmuxp.git-pull.com/"
-  url "https://files.pythonhosted.org/packages/98/de/27a37af2541bc544beaa03cc04ff99d572b768a7d25e08b9cbbe443bf2d3/tmuxp-1.82.0.tar.gz"
-  sha256 "c8b1d88942b27ccab222ed169e494cf2fd4001b4a6b35028e1ba30aa80a9c27a"
+  url "https://files.pythonhosted.org/packages/fd/ab/f1738d5e2cb4731692071b77403375b8c692bb050c3b69bfdc103b86669f/tmuxp-1.84.0.tar.gz"
+  sha256 "eae5eb933e109d829f9f07a6eba10dba3a17e6387da3fe5dce329b5a5b021e83"
   license "MIT"
 
   bottle do
-    manifest_sha256 "32053ce07e9043ba8b55955070af77919a78d75328165902762e7bcb0d279608"
-    sha256 cellar: :any, arm64_golden_gate: "5b9960737d9ac92992f0b8a56f78bb7d54709f400f659a5e8ae15ffa5565eefd"
-    sha256 cellar: :any, arm64_tahoe:       "eb6a29ee467d63d182ec6ab4da1cc345744c4131f8f78947fe14c5fc759b8bfd"
-    sha256 cellar: :any, arm64_sequoia:     "5b19471bad00245d3c6c8407503ba7c19ab9a113835ef7e285e9801401d551f0"
-    sha256 cellar: :any, arm64_linux:       "4424cf8a7c1dc88f6c14a38ae4e9400d7a2bbc7f448d50296a1ace3f9e365fc4"
-    sha256 cellar: :any, x86_64_linux:      "36b0f8d0d0dc1ee4c487eff88bf32c2c99b24cb63c12cd05c76376c165b05da0"
+    manifest_sha256 "85ebcc08b89be301ecee66b0d413f93d66a96333e615b23a97c56165ddabf66e"
+    sha256 cellar: :any, arm64_golden_gate: "88c8ed4b68d0f4b32403baaf1dff8f24f13fcac77b8728f6f9303e579a1acb6e"
+    sha256 cellar: :any, arm64_tahoe:       "5fd37b9a7f232ee18951ed2d9cb5fac66c1bcdc3a841294ed9ab637adf690383"
+    sha256 cellar: :any, arm64_sequoia:     "20bd2618f174f417902fe1a1b86491aa2f0edb6c6db27d79b6b211aa3c11647c"
+    sha256 cellar: :any, arm64_linux:       "1b017821977620e1e083f2826469416776d48d66a3674547ab33519f22fa9f7b"
+    sha256 cellar: :any, x86_64_linux:      "ce48ef8347b3df22aba0d10a0f6759ff98fe3cba5b2d2cc796bfd7137379a901"
   end
 
   depends_on "libyaml"
@@ -21,8 +21,8 @@ class Tmuxp < Formula
   depends_on "tmux"
 
   resource "libtmux" do
-    url "https://files.pythonhosted.org/packages/d9/87/2f05a4cd7f89d4951db975be2c627ccc8ac2d0fe1a4b0ac819c49450fe66/libtmux-0.68.0.tar.gz"
-    sha256 "730bff45c4dcfb4d2094a863d28d88aca81d6d8de6c1f47a79f0ed6a2a18be4a"
+    url "https://files.pythonhosted.org/packages/51/f1/a44043193fd4c212858cdca04b8e628ce557726bf81f04fdc9765d4c2ac7/libtmux-0.70.0.tar.gz"
+    sha256 "1496d6253aea98321a99b5e414f378154967a570ffd1f5dc9f1effaa01f782c3"
   end
 
   resource "pyyaml" do

@@ -6,6 +6,7 @@ class Cljfmt < Formula
   license "EPL-1.0"
 
   bottle do
+    manifest_sha256 "a1a81e80ce73e671bbb0c18cf6e4a11ca92dd59b95a5a274f4fd322ff632ef26"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21ebf43190a4e4b09056fa2cdb074df9982bb265b3e0b3bc2ef4412dbb9ababa"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d249a95ce20042eb921b8c9bbb92ad03a972fe4088bbe971736c755c970001eb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81ffc6b9fc567661b82f095467c2aed4467f02a36817aba9470ed0e3fcb7d067"
@@ -20,8 +21,24 @@ class Cljfmt < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    cd "cljfmt" do
+      system "lein", "deps"
+    end
+  end
+
   def install
-    native_image_env = ENV.keys.grep(/^HOMEBREW_/).map { |key| "-E#{key}" }
+    required_keys = %w[
+      HOMEBREW_RUBY_PATH
+      HOMEBREW_CC
+      HOMEBREW_CELLAR
+      HOMEBREW_OPT
+      HOMEBREW_LIBRARY_PATHS
+      HOMEBREW_RPATH_PATHS
+    ]
+    native_image_env = required_keys.map { |key| "-E#{key}" }
     ENV.prepend "NATIVE_IMAGE_OPTIONS", native_image_env.join(" ")
 
     cd "cljfmt" do

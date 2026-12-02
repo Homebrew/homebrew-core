@@ -1,18 +1,23 @@
 class PdfcraftCli < Formula
   desc "Headless PdfCraft CLI and MCP server to create, edit, inspect and fill PDFs"
   homepage "https://getartcraft.com/apps/pdfcraft"
-  url "https://github.com/storytold/pdfcraft/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "e9165e846d61fdd2fcc5f53c587178750b791f4b0fa6d57212b7e0adab20be7f"
+  url "https://github.com/storytold/pdfcraft/archive/refs/tags/v0.23.1.tar.gz"
+  sha256 "34e3c696760da5945b96a1397bf3b920546deff10880ee33e09efd465620017a"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/pdfcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    manifest_sha256 "2e113773c6abb7f3e9d6d98e0c2677496bb1338b99f45f245f5e92fae92cd364"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10611a63e50aaf96cf09fb70de3e96c30e5f69610f38cb0c8951b44bdfa6251c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "463152abf834fc15c8dd3bb072174dbedc0d56c0c4eedd442a3ae13d1eaffed4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5eac735c309fd625322a03d48a858e7eb7fbd17c12699fb0146fd83ba604374"
-    sha256 cellar: :any,                 arm64_linux:       "7ac0ab52ee3857a680435c34bf42afbb2ec9d89b56410d8895400da868f9c4b8"
-    sha256 cellar: :any,                 x86_64_linux:      "a6225b3adaa4a022a3c34733e7c9233afc04e650c20d3fa35d8aed7f75299eb0"
+    manifest_sha256 "145ab7d1f5433ef3e1022ed1d0503b2e07a9aa9bfb7cf8ba00c896d4950b56e7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0655fd54e75a833dd5d33f30b96edb5a54950abe9139ec556ae53016af4a24be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24234e35f922e6200e232a58f95a6491e2867820f067608a6086d22bafc189ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07239a2b2f85471d62515c7de92b962ecc034d96a2df549b34357a9d4a85a1cf"
+    sha256 cellar: :any,                 arm64_linux:       "b3f82c27fc44290503f459e0f9d18e7ca11b765d07a634c0dc3f80beb6f9eed5"
+    sha256 cellar: :any,                 x86_64_linux:      "ecddfff4ad6daad72fa7462c605a6c77adac5ae7876b0a6bf9a611e32fedafcb"
   end
 
   depends_on "rust" => :build

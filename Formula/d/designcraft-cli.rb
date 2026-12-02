@@ -1,18 +1,23 @@
 class DesigncraftCli < Formula
   desc "Headless DesignCraft CLI and MCP server to script, export and validate layouts"
   homepage "https://getartcraft.com/apps/designcraft"
-  url "https://github.com/storytold/designcraft/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "e106fde2015783c69ad420ea9a3e5a1e33fa10d7261430a3515ed3a4021ccdac"
+  url "https://github.com/storytold/designcraft/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "3898b5d7c6dfcedbf49a314514992aa04f294f5ad6fd8eeead8f66b0ca7e7db8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/designcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    manifest_sha256 "b16279de77677a8c29143fccf3d6a8b514b078cf1914f2ea113fc5c3246b8532"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a3fd70ae5369d08b3d22df5cbef5d4746f13e2c2c829d3d42dbf28022dd02f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "196198eec15b39defbea68ca03477c68e3dae12d03d7d11acaea1e0bd5224dfc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c73bd7c02a553d2d9207f5b959914e961781a75577bd2747288be27d30faddfe"
-    sha256 cellar: :any,                 arm64_linux:       "b991447f4c2a21eb86a7c69531ddb6f8ec47bade4ed1d89ad47327c4cb4b34c6"
-    sha256 cellar: :any,                 x86_64_linux:      "acbd95882e3201e1534a496f174286c5e217821f5574a01159db6559508da0eb"
+    manifest_sha256 "423d8f6409e6407fcee413fe59b5f06dc0a0dc21b3e20b73b2641923b53e9070"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd2dddcecd31cef740f5971e4b250405799942f4e96a9d5a15dba62af9cc75a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a1247af15f7e613918267a3cf4395eb9418990c7a580709e0ab5ea39090cb5a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d7a330743234ccd727033839bed75c9abc00fb6863b7650bac1e80aff808466"
+    sha256 cellar: :any,                 arm64_linux:       "deeabec6d76c0f21ee165a5b15ba11c52e8ef4814a4377b81441e4db10e4879a"
+    sha256 cellar: :any,                 x86_64_linux:      "fd011880ced1f5fc52a2e98788c630c146768d09d1c1beb729a0fcefe2383056"
   end
 
   depends_on "rust" => :build

@@ -1,8 +1,8 @@
 class Massdriver < Formula
   desc "Manage applications and infrastructure on Massdriver Cloud"
   homepage "https://www.massdriver.cloud/"
-  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.6.0.tar.gz"
-  sha256 "6d3566c185a969a10aa776099c07103726d5b186cf789a7e48dd0709e73d6e0f"
+  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.7.3.tar.gz"
+  sha256 "6702e7ddd4b5c706184b4eadce84f6d331fbdaeb88971b18c9b7d248a0a97b3e"
   license "Apache-2.0"
   head "https://github.com/massdriver-cloud/mass.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Massdriver < Formula
   end
 
   bottle do
-    manifest_sha256 "fd9a9f8b67750ef9bc2c06258ac5b5fbbc892a027ac9f83c175bc9adf3d4ebc4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af7d3f264998de988b3ed350841e505f4e0073ee6b20e27c09e89fcdf5e3a517"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af7d3f264998de988b3ed350841e505f4e0073ee6b20e27c09e89fcdf5e3a517"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af7d3f264998de988b3ed350841e505f4e0073ee6b20e27c09e89fcdf5e3a517"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "aeab0b9cc777ca6985e45242f4aa48e45601a99df891250968bfdc0bcc0cb357"
-    sha256 cellar: :any,                 x86_64_linux:      "d337d906590f791647845555779da371bee005e9a28e681055235c2f06e44008"
+    manifest_sha256 "29486c607e6f78e7f06aadc4bb3ba75cdb7bcba23b930add1b451b2309ed5855"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3166f6f37f7b0778ec6140336c3549d83b8a03b2cb1128e106721d5989649b0"
+    sha256 cellar: :any,                 x86_64_linux:      "25b2ba53e1696295398d6ddf7fd5c383bf960c3b484a2e4500e8acb825c2fed6"
   end
 
   depends_on "go" => :build

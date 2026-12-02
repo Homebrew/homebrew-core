@@ -1,8 +1,8 @@
 class QobineWeb < Formula
   desc "Server and web based player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-11-19.tar.gz"
-  sha256 "27fb0556be885bc64f6384eca08ccb30b6b475116d45a54dffc570b83a8a20e0"
+  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-01.tar.gz"
+  sha256 "88d5dccef9d38b4b465a0bf0a9090a493834a73fc3ca77f4cca6fd8128366d17"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
 
@@ -13,11 +13,12 @@ class QobineWeb < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9e6d01f3126e7d0675a9772402d3e4ae362512a443b310f1f93e198dc0bb093"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bda8f2f543d658b33a6a1ea45ce8591ab37316f29b824285173a1b758aacaa0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c9c56e8f7cbb17f62e78f6ff980f4c7224a5f524b6ed57b00e1da100661abd05"
-    sha256 cellar: :any,                 arm64_linux:       "e562c5f955155adb170f71d415ea6e3fca5e02a93fdc0ab34fad2322d1663fd5"
-    sha256 cellar: :any,                 x86_64_linux:      "6ec555343cc7845cd4424d13330c59bc07f6968548f3bff712f28cd394a97d62"
+    manifest_sha256 "1bd221c4cd4b77b76af49b6ad533bfc817d4ec9d6a2e5c1bb8787a85678ca44b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe63842aa982f630e89e5894075dcf582fd91f0c62d4441fa78b9df7c492c778"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c875a4cb91126917357bdf607863b5669b898405fe0a3d0e86be7cebe748c3f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "992bb1854c57297fc1362aedd20e6f410d4f92bb40424f8b0310e2e24dc0e178"
+    sha256 cellar: :any,                 arm64_linux:       "bcd12e863ae6dbe2458255f312c2ad84c7ab664c4c6c482d981c5d5405bc53e0"
+    sha256 cellar: :any,                 x86_64_linux:      "f83a35729a6783a6f33a381e318dba010c790664f8a4a1c23c8daae1f3063ece"
   end
 
   depends_on "pkgconf" => :build

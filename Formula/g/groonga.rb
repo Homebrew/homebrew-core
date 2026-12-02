@@ -1,10 +1,9 @@
 class Groonga < Formula
   desc "Fulltext search engine and column store"
   homepage "https://groonga.org/"
-  url "https://github.com/groonga/groonga/releases/download/v16.1.5/groonga-16.1.5.tar.gz"
-  sha256 "f7ae843e80aec4a8b83743b570c0f82ffe44939405db0843f06ecd6190801476"
+  url "https://github.com/groonga/groonga/releases/download/v16.1.8/groonga-16.1.8.tar.gz"
+  sha256 "1aa4266e548fbafd65d5e481b6e536755c9ef48c8f6b6ed7240192edd015a0cb"
   license "LGPL-2.1-or-later"
-  revision 4
   compatibility_version 1
   head "https://github.com/groonga/groonga.git", branch: "main"
 
@@ -14,12 +13,12 @@ class Groonga < Formula
   end
 
   bottle do
-    manifest_sha256 "54279c369e9ca00fe8701c8a3b6d30bf830ad101987b6468dafa78d906a86e22"
-    sha256 arm64_golden_gate: "2b200f46ef6dd170af1822c607733a56e79174dd7ea847fe3b1f78510fcc79dc"
-    sha256 arm64_tahoe:       "cf426d2e26cdf23c68201fcc861b7896144d31787c32d3b60715efaaef7420de"
-    sha256 arm64_sequoia:     "8bfe9a861ad6b065a3a694b5118a38ff9724dc12c2a17448cde576ecc1e667eb"
-    sha256 arm64_linux:       "990892c10849ad74147cc591d77438e06c4c5a69c0cd39c6bd7157d293809fc0"
-    sha256 x86_64_linux:      "aace0a72a96355785eb170866f14d0118493120c8f1d3f88bcbdd05ec4f00a1b"
+    manifest_sha256 "1ad7e81a24eee6cf0191705ea7a95b5029c7e7c428fd1a74d0dfb4f7f492e590"
+    sha256 arm64_golden_gate: "9d56221c4dd8a2e11951054beffad3d20c23272904e9a194bd54bb00d663a381"
+    sha256 arm64_tahoe:       "24b27d3ec4bc48b5631d256a11ce0b5523d1faa95f2ebf3434793c23f7db95bd"
+    sha256 arm64_sequoia:     "19c9aea9f73999c5c4fcfec1e3fd2981226bb9e2526b3c000bb8b6cc1bdd6e31"
+    sha256 arm64_linux:       "4ae2e7157470f98d9a0c1a51f8a32621bd7c3577e1cb7e0b636c08869a317782"
+    sha256 x86_64_linux:      "ef7dcd8f82331a9abe9953f6297f03a2de315c34796b359548e8fa9fa83ff070"
   end
 
   depends_on "cmake" => :build
@@ -43,8 +42,8 @@ class Groonga < Formula
   link_overwrite "lib/pkgconfig/groonga-normalizer-mysql.pc"
 
   resource "groonga-normalizer-mysql" do
-    url "https://github.com/groonga/groonga-normalizer-mysql/releases/download/v1.3.0/groonga-normalizer-mysql-1.3.0.tar.gz"
-    sha256 "693c24eff9ba95cd498ba28f8d5826843caec347b5aa6976e565e69535b44147"
+    url "https://github.com/groonga/groonga-normalizer-mysql/releases/download/v1.3.1/groonga-normalizer-mysql-1.3.1.tar.gz"
+    sha256 "b882436872068b68045e5081bc8ef849ae054a6e0c0973c43709561b087b8c72"
 
     livecheck do
       url :url

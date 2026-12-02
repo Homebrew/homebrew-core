@@ -7,6 +7,7 @@ class Fabio < Formula
   head "https://github.com/fabiolb/fabio.git", branch: "master"
 
   bottle do
+    manifest_sha256 "b89c2a26114f98d3619a95e6c977c6f483d4b734b94e63de4cd6b71f0b37506a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75a5f708981a966b190d40f1ab801ec9323d23b3a768396294644d2b04636036"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "305f60df381058cb7b8290a6568a5f626e6c6859a183c0246c1f2b69c8a6ac11"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c7c202047c451df468c9fae9232447d54e15ed786cd5ab286b4456b4952b712"
@@ -35,31 +36,28 @@ class Fabio < Formula
     fabio_default_port = 9999
     localhost_ip = "127.0.0.1".freeze
 
-    pid_etcd = spawn "etcd", "--advertise-client-urls", "http://127.0.0.1:2379",
-                             "--listen-client-urls", "http://127.0.0.1:2379"
-    sleep 10
+    with_test_process("etcd", "--advertise-client-urls", "http://127.0.0.1:2379",
+                      "--listen-client-urls", "http://127.0.0.1:2379") do
+      sleep 10
 
-    system "etcdctl", "--endpoints=http://127.0.0.1:2379", "put", "/fabio/config", ""
+      system "etcdctl", "--endpoints=http://127.0.0.1:2379", "put", "/fabio/config", ""
 
-    (testpath/"fabio.properties").write <<~EOS
-      registry.backend=custom
-      registry.custom.host=127.0.0.1:2379
-      registry.custom.scheme=http
-      registry.custom.path=/fabio/config
-      registry.custom.timeout=5s
-      registry.custom.pollinterval=10s
-    EOS
+      (testpath/"fabio.properties").write <<~EOS
+        registry.backend=custom
+        registry.custom.host=127.0.0.1:2379
+        registry.custom.scheme=http
+        registry.custom.path=/fabio/config
+        registry.custom.timeout=5s
+        registry.custom.pollinterval=10s
+      EOS
 
-    pid_fabio = spawn bin/"fabio", "-cfg", testpath/"fabio.properties"
-    sleep 10
+      with_test_process(bin/"fabio", "-cfg", testpath/"fabio.properties") do
+        sleep 10
 
-    Timeout.timeout(1) do
-      TCPSocket.new(localhost_ip, fabio_default_port).close
+        Timeout.timeout(1) do
+          TCPSocket.new(localhost_ip, fabio_default_port).close
+        end
+      end
     end
-  ensure
-    Process.kill("TERM", pid_etcd)
-    Process.kill("TERM", pid_fabio)
-    Process.wait(pid_etcd)
-    Process.wait(pid_fabio)
   end
 end

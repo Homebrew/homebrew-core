@@ -12,6 +12,7 @@ class InfluxdbCli < Formula
   end
 
   bottle do
+    manifest_sha256 "d65eb7830556c344b459d7b73b51141076b4f7e105e1d44ba6775be8ff0f8504"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2025db0610e7d193082a57d859a96fb901f30125d25210882fc8a76e7069235"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2025db0610e7d193082a57d859a96fb901f30125d25210882fc8a76e7069235"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2025db0610e7d193082a57d859a96fb901f30125d25210882fc8a76e7069235"
@@ -44,27 +45,25 @@ class InfluxdbCli < Formula
       --http-bind-address=:#{influxd_port}
       --log-level=error
     ]
-    influxd = spawn dep("influxdb").opt_bin/"influxd", *influxd_args
-    sleep 30
+    with_test_process(dep("influxdb").opt_bin/"influxd", *influxd_args) do
+      sleep 30
 
-    # Configure the CLI for the test env.
-    influx_host = "http://localhost:#{influxd_port}"
-    cli_configs_path = "#{testpath}/influx-configs"
-    ENV["INFLUX_HOST"] = influx_host
-    ENV["INFLUX_CONFIGS_PATH"] = cli_configs_path
+      # Configure the CLI for the test env.
+      influx_host = "http://localhost:#{influxd_port}"
+      cli_configs_path = "#{testpath}/influx-configs"
+      ENV["INFLUX_HOST"] = influx_host
+      ENV["INFLUX_CONFIGS_PATH"] = cli_configs_path
 
-    # Check that the CLI can connect to the server.
-    assert_match "OK", shell_output("#{bin}/influx ping")
+      # Check that the CLI can connect to the server.
+      assert_match "OK", shell_output("#{bin}/influx ping")
 
-    # Perform initial DB setup.
-    system bin/"influx", "setup", "-u", "usr", "-p", "fakepassword", "-b", "bkt", "-o", "org", "-f"
+      # Perform initial DB setup.
+      system bin/"influx", "setup", "-u", "usr", "-p", "fakepassword", "-b", "bkt", "-o", "org", "-f"
 
-    # Assert that initial resources show in CLI output.
-    assert_match "usr", shell_output("#{bin}/influx user list")
-    assert_match "bkt", shell_output("#{bin}/influx bucket list")
-    assert_match "org", shell_output("#{bin}/influx org list")
-  ensure
-    Process.kill("TERM", influxd)
-    Process.wait influxd
+      # Assert that initial resources show in CLI output.
+      assert_match "usr", shell_output("#{bin}/influx user list")
+      assert_match "bkt", shell_output("#{bin}/influx bucket list")
+      assert_match "org", shell_output("#{bin}/influx org list")
+    end
   end
 end
