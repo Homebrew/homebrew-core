@@ -1,20 +1,18 @@
 class Evernote2md < Formula
   desc "Convert Evernote .enex file to Markdown"
   homepage "https://github.com/wormi4ok/evernote2md"
-  url "https://github.com/wormi4ok/evernote2md/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "14615324b12362e6ee15bf5354cf2db8ea6ce37016fb409126cf334062ab36ee"
+  url "https://github.com/wormi4ok/evernote2md/archive/refs/tags/v0.23.1.tar.gz"
+  sha256 "803313cf37aaec8adcbd714128ffb9242796173b849de7a51ded3e6220ff895c"
   license "MIT"
   head "https://github.com/wormi4ok/evernote2md.git", branch: "master"
 
   bottle do
-    manifest_sha256 "94b5e83906352e8b6ed5a9b87f05763f28c9330d531122b63b080c25738ed5e3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46886262cfd61830bee1800181955a916c0fa5edc14c8f5580cc0e224da5c9da"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41b6f23858526f56b54c0504266bf3d95b1b428e60a52a3793645136a63fbe86"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41b6f23858526f56b54c0504266bf3d95b1b428e60a52a3793645136a63fbe86"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "41b6f23858526f56b54c0504266bf3d95b1b428e60a52a3793645136a63fbe86"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e25d78dc8786889fd660da270298f18da738c5301d95851e688bd1069a2c9ed8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "edc36cd6c05566fab8f84060221cb8b62dea6c94630d25a14c0f57476934c6fc"
-    sha256 cellar: :any,                 x86_64_linux:      "d066314c91b289b86e398a10c440779e780139cc07f7f64d12185805a1209c6f"
+    manifest_sha256 "91489f13eff2e6118179bdd8ec3282d0e20bdf68cc109052fba3a84df93114a0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac7a19982998fc35c9786876e02fbf5fa8493e09c0ce9661854aade52341140f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac7a19982998fc35c9786876e02fbf5fa8493e09c0ce9661854aade52341140f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac7a19982998fc35c9786876e02fbf5fa8493e09c0ce9661854aade52341140f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c04db2f2b782291d43491400c283fa86782a96be2b9ba9ee8c45d46e1bfd939d"
+    sha256 cellar: :any,                 x86_64_linux:      "1a566dad61d569c9a3cd5b1af11eae1058d6af3ab02d656571a54d00d08cce8e"
   end
 
   depends_on "go" => :build
