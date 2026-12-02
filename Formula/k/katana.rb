@@ -1,18 +1,18 @@
 class Katana < Formula
   desc "Crawling and spidering framework"
   homepage "https://github.com/projectdiscovery/katana"
-  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "490f23c25daeea0ccf93268a81b4a89ba84ec43ac2bf6dc988392ec3a65d9329"
+  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "d5b3d4f6facb1f6c0e888f031d46ac0d383d42906e1bcdbeb3305fca1695a405"
   license "MIT"
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "76a80f19abe5d6dadc8de2295a963df9f05206f395c326642ee1eeea985a92e9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dec77e1c8dfff87af921ad817adaa35430a6906935c51ced600cdace4fa6fe25"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dec77e1c8dfff87af921ad817adaa35430a6906935c51ced600cdace4fa6fe25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dec77e1c8dfff87af921ad817adaa35430a6906935c51ced600cdace4fa6fe25"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "699c15d47970d5462dd593ba30cfb61e5f1151295a6d2abe8ec5477a2e84670c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0d1b834047bfaf57c4f6335e53b8f882cc5d1f59832d7452a2e2276a47b67c35"
+    manifest_sha256 "d75f519582687691a1ca2cdafafad1a176adea054e763d57d7a57596f9b4745c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "95e821f806a55f478e9b01521235be08ef9d1cde799fd52d16eaa511ab55ccfb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "afdb9f0b997bf83b1135c8f449d6639549d4e413cd3d29e2541fe8f1c3643f0c"
   end
 
   depends_on "go" => :build
