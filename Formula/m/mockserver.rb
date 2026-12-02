@@ -1,8 +1,8 @@
 class Mockserver < Formula
   desc "Mock HTTP server and proxy"
   homepage "https://www.mock-server.com/"
-  url "https://search.maven.org/remotecontent?filepath=org/mock-server/mockserver-netty/9.4.0/mockserver-netty-9.4.0-brew-tar.tar"
-  sha256 "486ad7466b706c6aa67dd8c1bd82cda80d32c340955b797d96d571a0bba8b155"
+  url "https://search.maven.org/remotecontent?filepath=org/mock-server/mockserver-netty/9.4.1/mockserver-netty-9.4.1-brew-tar.tar"
+  sha256 "a9657b8f69ea8eee6fc1042dcf7883eeee7496ddea816284edd1f1da28f90174"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class Mockserver < Formula
   end
 
   bottle do
-    manifest_sha256 "5f235541a9f1ae044487d4eb2a6cd68dd126b7bcda9a1ce7e0cb6bbed5fc477a"
-    sha256 cellar: :any_skip_relocation, all: "d845bea868d120b7495a7be3c013940c777f141f936cf529b1fa4f3e5e9a9e05"
+    manifest_sha256 "fb86130bfdf3892e76b957f15b387c1292d298b637e010389b512aa53fe4f80b"
+    sha256 cellar: :any_skip_relocation, all: "24844ba03111ed3675a89b6c700382a3d0d1af7bc12de64e887286d7ddcc60d9"
   end
 
   depends_on "openjdk"
