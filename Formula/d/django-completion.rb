@@ -12,8 +12,8 @@ class DjangoCompletion < Formula
   end
 
   bottle do
-    manifest_sha256 "22ee7b6e483d9fe883faa74414dddeeb7976502716a6fa4dbdaab842fb5fc12c"
-    sha256 cellar: :any_skip_relocation, all: "950ae5ef80f0a4143d8926cd9b6b8a911d33d0ae4fbea4715953f7c5deaeb2ea"
+    manifest_sha256 "5cbd354d88eb3500c0aa024b6339aa017f9823c182acc73260b61e6ce342fc8b"
+    sha256 cellar: :any_skip_relocation, all: "a83483c003690d7a8f338162d130df80e92e2013f0b80486cebf863022e6f5a4"
   end
 
   deny_network_access!
