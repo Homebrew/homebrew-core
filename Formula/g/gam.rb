@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.02.tar.gz"
-  sha256 "6f269d7ceb111adc962d31fcb7bbffbf8e17e4853faaae2520c9b90b7be436fd"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.03.tar.gz"
+  sha256 "d4ef7fb9fb83150931f4fd16de515ae6d0b74fd9679f6fd28473ece7f2691269"
   license "Apache-2.0"
 
   livecheck do
@@ -14,12 +14,12 @@ class Gam < Formula
   end
 
   bottle do
-    manifest_sha256 "37c5a1c20aeda4c34a8d7c025586faa86ddef58a9540ac5560f5314f57bd206a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ad6883149760b518f65272f5ed57702313ba6dced8cb365a18e874acc9b08fa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e5624faef48b047a74969e390de30895116c165288a99bed7042c0ae65a3aa0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2fb49c7a29f2e64703dad1f23c0d7cb50f371865c0a8dae848b8923f6ed3e751"
-    sha256 cellar: :any,                 arm64_linux:       "400f2a5a59d32346b66939dbb253f796709318920507afca18bc100453293f1f"
-    sha256 cellar: :any,                 x86_64_linux:      "090043b5f861c6aab9f310aed225dbe151c26d148ef14460f6fd507d2a1bde44"
+    manifest_sha256 "59bccc531021d208f06b918876ffb68d795aec6b92f243bf715300fb64db58b0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ce7e9b374b2e8c6efb7b60e70c4bc0ec90014b805e512d00b7fcf959e4050a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4107140be02861112c7d416f110c3f48dcd58e06e3aaaa50ec6f0c576cba1a41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8ad30e11c5a7f290d41cd5736dc2df13c2463978718a2554f7112b35084fe70"
+    sha256 cellar: :any,                 arm64_linux:       "f90d92301e08f4dec127b98c36f967ea3da2739286e5633c6ace4940481e2716"
+    sha256 cellar: :any,                 x86_64_linux:      "c0e896bb1b8b8da83c09a50fd34122bdcc84b9b00b9bedf75bccf40c659cf576"
   end
 
   depends_on "cmake" => :build # for pyscard
