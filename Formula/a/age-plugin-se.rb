@@ -1,17 +1,17 @@
 class AgePluginSe < Formula
   desc "Age plugin for Apple Secure Enclave"
   homepage "https://github.com/remko/age-plugin-se"
-  url "https://github.com/remko/age-plugin-se/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "a22ba4de99a6463b044894e0d7d26a2c9859be6577e2085b4082481e1ae6e6bc"
+  url "https://github.com/remko/age-plugin-se/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "41bc20cfd8017a16dffa9aa8c197b4aa332e8839ab989cdceb7e59c441b72738"
   license "MIT"
   head "https://github.com/remko/age-plugin-se.git", branch: "main"
 
   bottle do
-    manifest_sha256 "02b72da6091545271d34dd430057df7869843a34cce2d1228d4e358bbfb61260"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d812ffd1b26be7a4e602f37c6023c22680070aaad133eccdc081aa02c8810ba0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0f6ab0e7b132e6ab579e0267efc666edbb8fe6aff0621d64c4bc5db2dd386cc"
-    sha256 cellar: :any,                 arm64_linux:       "9afcc177c0f73d09c3adc17a424be38da65a843311293b241e8915b6e4689dc6"
-    sha256 cellar: :any,                 x86_64_linux:      "4d94ac4f95bf5f104863734bf3149d43ac3bacf116f851f083762e8a6cca143f"
+    manifest_sha256 "c796b570c7270c180511ea5e57310853309128f7f3d5eb908042a23bd7bb602b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98e824c524f8031275e683db5769f05c694e499b16d686867b9f41a46c08d042"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "527f6175e0924134004065b9028238b684ccbf23752e483170d0f5290e03c5e2"
+    sha256 cellar: :any,                 arm64_linux:       "63f13144e3ccd59f6bbefaebaee62239ef27864edf12e8f964aac6ba559ab1b5"
+    sha256 cellar: :any,                 x86_64_linux:      "6dc329a8135147c15ae098094e333b4eed46f867947213cbc75defc2e8123d6c"
   end
 
   depends_on "scdoc" => :build
