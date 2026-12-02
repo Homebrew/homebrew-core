@@ -6,12 +6,12 @@ class Tele < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "eed4351984f9f8fd90e1d531fe80354d07429c4a26dcfb3900858984ffceda74"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe7f04fee674f3c9f422879c18891e871a3c1dc9a6c11528fa4b0b32056a1efd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "711d28d51575f4ecee5823b2538ecf71638fa01acb7f848b7b725b9cdfd573c7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba99f2fa35144414c58d052c750419af3ec2713bc08083011abdebc1aabf953d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "349d29c59e345e3a350d748718e44f70732505866604c66c58ed87a8069f7ecf"
-    sha256 cellar: :any,                 x86_64_linux:      "040b1bf3c4f0ebf148909dedecf2a7ca91f62e4b0c0000bfc1f3a50b7f18a2a2"
+    manifest_sha256 "f0ba5938309cb2ff2a4f8c14a51a40a05b6a5ce967f362ad7111d9c18c930ea6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a305c14d75e257c033e704891e46b1408101044e2cb068d639d10bb21b4c330"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "90c284d45df74a4ab06dcb8171f2b1440159327d6ec61784651faf6d7cd474f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "332f3cd5f5578d39d2642905a91b326a7a734eac8a18d4e7aa19fc1248c10151"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd1a4629407c9fb9e1599360d77ab2cab8bb1c12d1b3ba8b86d30c097eb60ef2"
+    sha256 cellar: :any,                 x86_64_linux:      "766065af71da0c88d06ef9920db431a1a479856dfdc99db8e763d252f4cf5f70"
   end
 
   depends_on "go" => :build
