@@ -3,18 +3,18 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/11/da/1a5526a18149dfb704063cbec58739afb408abdf48b02401c4bb84d2dd44/apm_cli-0.39.2.tar.gz"
-  sha256 "377ae1add185684f5e9237e8f1413a90fb017d7d45b1d1fd269c4f58cdeecb9e"
+  url "https://files.pythonhosted.org/packages/e4/9c/ca7fe55579894fc164a20100fddf6a30b8c8fb481b808025697305fc63c7/apm_cli-0.39.3.tar.gz"
+  sha256 "6ca73b1877d95e891173c83cde077ade82de381bc8406805eff14bbe9177bcd0"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0174c92c55eceb35eab7b36434cae6f14e7aa5158ddcb888e7a949c80d672405"
-    sha256 cellar: :any, arm64_golden_gate: "934f4ead737130341fe07fd68ea7ba9ce1462936a46e03ab0d58513bdbd26eed"
-    sha256 cellar: :any, arm64_tahoe:       "02c95ab6596ee3a0cdd004d30b67a18de13714936b6fe59f84e9a09d9d4b9a63"
-    sha256 cellar: :any, arm64_sequoia:     "63f8af5b37b5ca0c635e42de0224a38afa7c4aede3ea1da1eb9103f5b36538bf"
-    sha256 cellar: :any, arm64_linux:       "2d858a4e99f54c03739f8e6d40a092a41c72e1025864c1964fb3a46bbaf8aab2"
-    sha256 cellar: :any, x86_64_linux:      "98212da245da7e1b0cf6cca429ecc877b4547feb65b67445c14381b3128670ac"
+    manifest_sha256 "ead672f1e26f1c63184828d4a6f3681c8f034bec4122e570cb90ff3ecb7dfc43"
+    sha256 cellar: :any, arm64_golden_gate: "bd5ac6133c52f19e36322c55504508c657e77e5416ce7b5816c0999dcd5edf30"
+    sha256 cellar: :any, arm64_tahoe:       "b93f3b87e0a8dcdf5f6bfe3558492f4089e6a9c639f5cf738ffe0c6a1cf2eb3f"
+    sha256 cellar: :any, arm64_sequoia:     "6e62b8738fb447b89a0554d6b2ce644524c5c8fbb6d54ffd32123690679d3566"
+    sha256 cellar: :any, arm64_linux:       "6a131b3f494bc0ccec341a17dbd559a24afb7775dffb4e03e74b6c9a92c6d036"
+    sha256 cellar: :any, x86_64_linux:      "ae174d4c414028b0ce3453f2196fa2fa64eb21d2838808864a0f5f2939e1f76d"
   end
 
   depends_on "rust" => :build # for jiter
@@ -111,13 +111,13 @@ class Apm < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
+    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
+    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
   end
 
   resource "idna" do
@@ -161,8 +161,8 @@ class Apm < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
-    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
+    url "https://files.pythonhosted.org/packages/a2/f9/782171a4e15424c02df5de4bd1beb57363887065c3bc5b58b2086b8ae10f/openai-3.61.0.tar.gz"
+    sha256 "8a43220fd5c0325a2d1bd1dcfc5dd30898313cf6e889dfb57d5467fb000421d0"
   end
 
   resource "pluggy" do
