@@ -8,12 +8,12 @@ class Modal < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b2c18180d111f1b14ee7fedc284f8304d9b62ee51cc6d8c685a9592efd01a0a7"
-    sha256 cellar: :any, arm64_golden_gate: "200aec17bd44cc357d82f4a7f21aa2675500b2ec1ac3300c7db716a08707b2fd"
-    sha256 cellar: :any, arm64_tahoe:       "b0659f9b1ae976a40f41cca6f68e1d04576f1a5c4e89320c5a10229d83630494"
-    sha256 cellar: :any, arm64_sequoia:     "abf4ab3036f58701cebe224565c65564599040ce10f6776357ac06cf7c6c29ec"
-    sha256 cellar: :any, arm64_linux:       "0c6e917b980991e7a8c0525120ec07d5f6e4c704023d774159f152cbe7578028"
-    sha256 cellar: :any, x86_64_linux:      "96e1641407b8124ee1a31a4bf3d70d3d4032340f0353d8e7e29d9955aa937e32"
+    manifest_sha256 "29dde5ecce77bc21c61a0ee8805b12fdc23eccc2da85db8000db7b66bc4ceb29"
+    sha256 cellar: :any, arm64_golden_gate: "708e207969eea7cc1f2c308e9c7f9f02424581e1071577e908dd221268f0546d"
+    sha256 cellar: :any, arm64_tahoe:       "6ff55dea4c489c9e9e7de12cdce5f685e8654de995af1f8de12b782f020c70b9"
+    sha256 cellar: :any, arm64_sequoia:     "9053dcb36a74fea8db44b0923ad256ff0634498b3c927b685c6ae4b8fd5356c4"
+    sha256 cellar: :any, arm64_linux:       "d560b376fedc082f6fef9063ad6ef2dd686f2bd30d42fa9cd0f0503656b91f4d"
+    sha256 cellar: :any, x86_64_linux:      "a1246d9ef844e3d439c46bbb3cdc5813547009df07f6cecbcdc15f67c460d5c1"
   end
 
   depends_on "rust" => :build # for `cbor2`
