@@ -3,18 +3,18 @@ class CyclonedxPython < Formula
 
   desc "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects"
   homepage "https://cyclonedx.org/"
-  url "https://files.pythonhosted.org/packages/4a/ff/af369af6c01772418a975052ed7f91ad4ef35d9c78e19a0e5b6747628b44/cyclonedx_bom-9.0.1.tar.gz"
-  sha256 "1647265d0d8471b561ed86d61eb8a99ae873b25736fbda754c5702daeac5ecb8"
+  url "https://files.pythonhosted.org/packages/04/10/1bb3a27c78e7508e30a6d444cdb7f059abf6a2579f164884c67fa3a5dd90/cyclonedx_bom-9.0.2.tar.gz"
+  sha256 "0a5ef63f9e22fd68058fa775666cfd5c77b5764911e56f2094f6d0ffad81973d"
   license "Apache-2.0"
   head "https://github.com/CycloneDX/cyclonedx-python.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ebd64131db337feb48c4e04b0e5010c6cda7d7ccf644102d22bfdc772a31dd72"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46d44e8877a8c2eb0c699ef458b6da44e0f94981ab4038885a5a73d8fd0b3271"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae0d788eca723e88f9bfca92385da2be258deead19a3de4bdef30225ef1af4bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0d08ec99ae5c2d1621f20c3cb1ae1788266b4e41b9bbe22c8bbc75f6cb15fae"
-    sha256 cellar: :any,                 arm64_linux:       "63b887e4bcfc2da038e7c9f54fa0a8983c24876502f6ac1dfa1c788fbbe11388"
-    sha256 cellar: :any,                 x86_64_linux:      "be18a0db9e83cb6a5585fa98900e45f28033512a09c79b4d9742c194481c0ed0"
+    manifest_sha256 "3d1cf9efcd2a20b0ab992d797135b2adb938a9751e18171a7084f799aa9fe0f6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eda242dd04f43a6cd174ddf6df93b1f7d9c139eaefcb20b095874321f26432f3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6da249184fbd15ab46f995650aaea3777ca087bbf570d8d575177e6d7bdaf9f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9f0f5e30fb3ed6b7e0db4b6ea96542bfe9d09176bee236f42bfbba740d6a68f"
+    sha256 cellar: :any,                 arm64_linux:       "5e0fb7148817bebd29a9e4aa454aee9c8ef8b9fe41540a719d4f7f67ec2d82e4"
+    sha256 cellar: :any,                 x86_64_linux:      "d9bd422eadaab6316c2a7eab413d3af5ca1a39621257f164c70538f61ff3b391"
   end
 
   depends_on "python@3.15"
