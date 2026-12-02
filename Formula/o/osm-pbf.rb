@@ -16,6 +16,7 @@ class OsmPbf < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :test
   depends_on "protobuf"
 
   deny_network_access!
@@ -41,20 +42,8 @@ class OsmPbf < Formula
       }
     CPP
 
-    system ENV.cxx, testpath/"test.cpp",
-           "-std=c++17",
-           "-I#{include}",
-           "-I#{formula_opt_include("protobuf")}",
-           "-I#{formula_opt_include("abseil")}",
-           "-L#{lib}",
-           "-L#{formula_opt_lib("protobuf")}",
-           "-L#{formula_opt_lib("abseil")}",
-           "-losmpbf",
-           "-lprotobuf",
-           "-labsl_log_internal_check_op",
-           "-labsl_log_internal_message",
-           "-o", testpath/"test"
-
+    protobuf_flags = shell_output("pkgconf --cflags --libs protobuf").chomp.split
+    system ENV.cxx, "-std=c++17", "test.cpp", "-o", "test", "-L#{lib}", "-losmpbf", *protobuf_flags
     assert_equal "OSMHeader", shell_output(testpath/"test").chomp
   end
 end
