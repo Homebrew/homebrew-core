@@ -3,13 +3,13 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/c4/eb/e41852d6af7d98c690c06313d89b56d220528b9ac17f7d3bc8a2f45e2bc6/fobis_py-3.19.2.tar.gz"
-  sha256 "92b4cfae1ac413a907722d85069f6a30a9253d4311cf6cd320194d2a12e7a00f"
+  url "https://files.pythonhosted.org/packages/e0/25/b2c0c19212e82b49b217f2cb33e3448d29916995df1608f9c158d9c1d24e/fobis_py-3.19.3.tar.gz"
+  sha256 "93e12603c8ac2f3720f71ffe66ad90895bc45ebb866c2757ef202a14fffea45d"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "a1e602c8b97f3ea2d16c3075eb2dea7a927a8b30ebabaf0f15a1769dc78d3d44"
-    sha256 cellar: :any_skip_relocation, all: "80812c317e32847df246dc767e6e13f0a06f2703233c21de3ec2e2da77315cc6"
+    manifest_sha256 "e1f43a85e27e51499565da1fc8cd47d64a0bddf7c2ea0a449cbca8be8d85da0d"
+    sha256 cellar: :any_skip_relocation, all: "661786ee3e33094f43226e2b378b06f762fadd98ac7f684ba37d1b9cdb6677ce"
   end
 
   depends_on "gcc" # for gfortran
@@ -50,8 +50,8 @@ class Fobis < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/bf/21/37383ece7d0a4995fb8ea97729207c4292b3ff94085002f37b2387063cfb/typer-0.29.2.tar.gz"
-    sha256 "b1998dc5f2c3dedafa1517a9521fa944cc4dc1fadcea085d81a3b10ebcaeb075"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   def install
