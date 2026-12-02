@@ -1,10 +1,9 @@
 class Cherrytree < Formula
   desc "Hierarchical note taking application featuring rich text and syntax highlighting"
   homepage "https://www.giuspen.com/cherrytree/"
-  url "https://github.com/giuspen/cherrytree/releases/download/v1.7.3/cherrytree_1.7.3.tar.xz"
-  sha256 "c7da94b3e249d6edf64a57bdf51a53749fd9b36a13b0fbaa34cc30270347c71f"
+  url "https://github.com/giuspen/cherrytree/releases/download/v1.7.4/cherrytree_1.7.4.tar.xz"
+  sha256 "4aa60e79cda47135c85402320d06d8102b94ee393d362bb04c571fcaff0457b4"
   license "GPL-3.0-or-later"
-  revision 1
   head "https://github.com/giuspen/cherrytree.git", branch: "master"
 
   livecheck do
@@ -13,12 +12,12 @@ class Cherrytree < Formula
   end
 
   bottle do
-    manifest_sha256 "47c0cf0aaeedbfee72176c7e8b56cd256a56a877774e588311e57bf5dbaa659f"
-    sha256 arm64_golden_gate: "3a6d7b0af1a7a5e748492be1f1daee743aa5da9279ade0309e292090bca66583"
-    sha256 arm64_tahoe:       "9da34eb4568a17158361f80744ed79fb0d82f14ecf1694771ff04e0812bfdb64"
-    sha256 arm64_sequoia:     "cddde2c071dc5d1e7f856e841d15ae50a22860af49b184cd6b122f04bf69d694"
-    sha256 arm64_linux:       "aea53e960c33356a616e459836ac35fa55f39ecd9ad2a781c264d6a56b9c54a8"
-    sha256 x86_64_linux:      "755fbc5bc04783fa58d0931cd038602be94e91a5886b7e9a466734c601b74dc4"
+    manifest_sha256 "9ffd3ee086f757fb71e177d2f6b48835a1e69d778b601c5f5306437bbefd9d37"
+    sha256 arm64_golden_gate: "fc92df88414257a042297dc6c8a9c51f3bdb4c47f64e053f9e69d0c71e0618b0"
+    sha256 arm64_tahoe:       "fb3949d8b254fe061abe484d7ff3c5527581afefec73356df496d25dceed134d"
+    sha256 arm64_sequoia:     "96fbeb8250714b1e6c78bc5592e35910cf371833fd012fe4472e41d0d1e18152"
+    sha256 arm64_linux:       "1bec2ed7fa705c2cfd5903290772268475f63d7a6e89bcb350b2285280f7436d"
+    sha256 x86_64_linux:      "a356214ff8212534a920f76da641a5ba2d2ac3dbf553f70cabc89f856d279a28"
   end
 
   depends_on "cmake" => :build
