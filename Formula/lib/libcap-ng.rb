@@ -8,9 +8,9 @@ class LibcapNg < Formula
   head "https://github.com/stevegrubb/libcap-ng.git", branch: "master"
 
   bottle do
-    manifest_sha256 "792ea5c17d68c75f67cc0268201aabc345354580839a3b5fdef9b2eff740a154"
-    sha256 cellar: :any, arm64_linux:  "2046c58d9207c9007021a76c4f5f494bad73d7178eb7e3ea8fa7659848645157"
-    sha256 cellar: :any, x86_64_linux: "b390648b787ce65412ab3529aca321ba19da67d75fd727f79790a6b029976dc0"
+    manifest_sha256 "3a6d6888db2aac719c30a7f365b325bac27b7c3840604869fdb421eef02b591c"
+    sha256 cellar: :any, arm64_linux:  "e10514d8471feb669ae11f6d386917bece09484aa97bd80b48cb7def1be7d3c3"
+    sha256 cellar: :any, x86_64_linux: "c827e43cc68a962766f87c56fe5891ad9ad7acf82cdaa06e0b2240ce0d36a8cf"
   end
 
   depends_on "autoconf" => :build
