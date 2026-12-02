@@ -12,12 +12,12 @@ class GitGraph < Formula
   end
 
   bottle do
-    manifest_sha256 "b296222b48d495333accf208279f73f98554ebbcc434b6707d853e78a1a8a320"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4db6bb1ba51ef9ccd5c431da4cc316b1f081dd48baec687e52f012fa24b7eef7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe27c30deca413158c48f5cd2f90d6b81b7b25042dcd4571706ad8ee039dc41b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1268376d3ae88204df9026dafd38f6d36e35c86de5e33704359bfd0d023338ac"
-    sha256 cellar: :any,                 arm64_linux:       "519edd5a0f007f0254d12dfb49cf6faf6682ef357567eacfe68765069f75621d"
-    sha256 cellar: :any,                 x86_64_linux:      "f7e2362fc513c5072236b65dd106e2e6bb3ac7a06932eee32dbe45a9af70b6ef"
+    manifest_sha256 "f6b56d4234d12cf8fdbee7ea80c2f318e159317018f76345485019dc06aa0d3a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7310340300988ea1e941426ab9e71d8d5748e6c927df7cbb0dd6f95d91196bf7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8bb33755d58ff0e138198e5309ebfc20bd23a535b26e59973043fe0c7a01733"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "416c84dc0e8f0cf20c6eb242c885099db0d3fc8e469f58166899244a3d421f47"
+    sha256 cellar: :any,                 arm64_linux:       "ce0b850b7e0ed2d84bafd39396dba5235a2d6689a9b093e2d1288a435834d217"
+    sha256 cellar: :any,                 x86_64_linux:      "2931a698ff71b437f818bdd4ddfd7d00ef6756d16afc65d0598bbf54b4fa4566"
   end
 
   depends_on "rust" => :build
