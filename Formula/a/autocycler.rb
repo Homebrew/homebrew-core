@@ -1,18 +1,18 @@
 class Autocycler < Formula
   desc "Tool for generating consensus long-read assemblies for bacterial genomes"
   homepage "https://github.com/rrwick/Autocycler"
-  url "https://github.com/rrwick/Autocycler/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "086e307fa45978ceac16c4916e36455d8796a930acc4d6ec911ca3e034a81c23"
+  url "https://github.com/rrwick/Autocycler/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "2c79222c5d6144e5029e8f8619cb4df8c3fced7faa82b455376867080ec0969f"
   license "GPL-3.0-or-later"
   head "https://github.com/rrwick/Autocycler.git", branch: "main"
 
   bottle do
-    manifest_sha256 "244e2ec49d6c4f8304a9c2bb6cde692165bf638d0862ce635388bb4b77f7f5f8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97b3c91f4fe5d4368d2e43152e74eef0712dbe918156db03b0cede19594796ae"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dbfd910f9d141af573222e4e54ca5b7df9b965a23f86405565c975ff4ee002da"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9517eaf0df3c86c836c80f337a57b016fcccd1c5bdb632fa3c310d1ef84a57e5"
-    sha256 cellar: :any,                 arm64_linux:       "858fc9dd777b61a8872b9baf78ec8b33fa682cdad2f370803e7092eaaa50d3e9"
-    sha256 cellar: :any,                 x86_64_linux:      "cd33b5123a9e3e4347544904c32cdcceeb4729af6f200e8bb7cf7800f13a89d1"
+    manifest_sha256 "49260691a6ae0e6d4fd3c8e5b97b20cbc98328d142adf2251eb27a79fbd269df"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ebab08f0e10df08923e12088090eea7adf9f9e28b74e008d9d6fcfdcf0ea6cd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f1ca27a3453cbb9d4596fc0bf00e0aee3bc1fb84d2df61ae6ce0c6d617ccc46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6b1f3a081c78b07b400639c08a3c65d69e96b7db574456f935cc61788600b4a"
+    sha256 cellar: :any,                 arm64_linux:       "3fe4041e06789040e9f6ae64f560491739df1113673b73db32a45b52c5bbe23e"
+    sha256 cellar: :any,                 x86_64_linux:      "7f5dbd8714e406dc5d376b6ffbf2d19ebf2982a57a439000329ce6e0afd39070"
   end
 
   depends_on "rust" => :build
