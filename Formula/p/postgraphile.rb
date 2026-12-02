@@ -1,13 +1,13 @@
 class Postgraphile < Formula
   desc "GraphQL schema created by reflection over a PostgreSQL schema"
   homepage "https://www.graphile.org/postgraphile/"
-  url "https://registry.npmjs.org/postgraphile/-/postgraphile-5.2.1.tgz"
-  sha256 "a25fde87ae5e7b3ed1cfd70e3f757be04c009c9f188febc497b948513d39bba0"
+  url "https://registry.npmjs.org/postgraphile/-/postgraphile-5.2.2.tgz"
+  sha256 "db5f2d8cbee8bf4bd4b303c1911f1617d366c6adf16a386cc345522e92a1bdbe"
   license "MIT"
 
   bottle do
-    manifest_sha256 "985f1ebc3a9650f2aefaed515ce1c7ba1b1aee445ec29a460081947e54891daf"
-    sha256 cellar: :any_skip_relocation, all: "48679831f7c718e8ee98c68a562ec8451e95776806eb94eb6edfc8c4b6a6617d"
+    manifest_sha256 "d68fe8a8d377ead36735641fbb42cbba59829ce089b86193c3b9f165915e3834"
+    sha256 cellar: :any_skip_relocation, all: "474a2d761942bacd22c4bbdcfe9427b2c1990d5b0ee79f9fc42f53416bdff37d"
   end
 
   depends_on "postgresql@19" => :test
