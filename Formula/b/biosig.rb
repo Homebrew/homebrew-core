@@ -1,8 +1,8 @@
 class Biosig < Formula
   desc "Tools for biomedical signal processing and data conversion"
   homepage "https://biosig.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.3.src.tar.xz"
-  sha256 "e936c477b3aeda9586924e51f06d08c36e104b39f5f3dcc1726986dd99629864"
+  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.4.src.tar.xz"
+  sha256 "9551f85ad8fd25d2e55e3c988f3dd7d025fde80e4e10e2e2f123123dd71e9e46"
   license "GPL-3.0-or-later"
 
   livecheck do
