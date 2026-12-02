@@ -1,18 +1,17 @@
 class Sq < Formula
   desc "Data wrangler with jq-like query language"
   homepage "https://sq.io"
-  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.55.0.tar.gz"
-  sha256 "ab9f0595423269eacf43a531f1d101e296f100aabec95781dc8af6ab1c155739"
+  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "1833d415ba4c347c0c99fea6608c9fdc0c688e55017f3d70219e332f0fd8990b"
   license "MIT"
 
   bottle do
-    manifest_sha256 "78c17f80755eb282d25fa0d2e65b34583a3409279595bd90c9f315a72ee21252"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfbd14bfd35e88adec5bbf7456046f0d84623686014673f7ab8640cefe2fa1a9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3df4964678516d135b293441521b560a9c967204d7ac5d3bd7bf97f6c1cb6727"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f1cb3a1a2a7971f7a8ac7eb5c5c4d51a0359639f461cf49357cfc621e76bea5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "421da3798ec93c5c315fc1df3489a90d4cec2e1cb45e635c43e13891e0ffd062"
-    sha256 cellar: :any,                 arm64_linux:       "bbcf1955ec20d64c0ae2bddec4ec74b35cc27f45e12127ebbf21421b4acda1f9"
-    sha256 cellar: :any,                 x86_64_linux:      "d6f3ddd1ffe2770ff97ed8f40e93b9bdca602a485cdcc6e5430437a208ea67eb"
+    manifest_sha256 "5bac10ca72f2bb3e8d279e715cfc7a04d305c2e0262c9e1d135551636d3a81a3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0e1fc2b55588740a16ee9cd6a490a8045a12e2672c258ed00a4d2796c4f52c0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ef7a17e72b5a7c700b828797362cbbcd531e50b685ec8242478fe19380aff0a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2cca4191d4afbd7a983bb6fee8234ca058084548a3cccb769699088a8cd89f73"
+    sha256 cellar: :any,                 arm64_linux:       "59586af6d0f5aa5c603ef7395a170aa6bef7439c296074286150290bc06c6e95"
+    sha256 cellar: :any,                 x86_64_linux:      "8414f95b726583cc0828b72b024efa2b7f8bb1020811d0c622154bc5151761fc"
   end
 
   depends_on "go" => :build
