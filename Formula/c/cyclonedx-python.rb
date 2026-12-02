@@ -3,8 +3,8 @@ class CyclonedxPython < Formula
 
   desc "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects"
   homepage "https://cyclonedx.org/"
-  url "https://files.pythonhosted.org/packages/4a/ff/af369af6c01772418a975052ed7f91ad4ef35d9c78e19a0e5b6747628b44/cyclonedx_bom-9.0.1.tar.gz"
-  sha256 "1647265d0d8471b561ed86d61eb8a99ae873b25736fbda754c5702daeac5ecb8"
+  url "https://files.pythonhosted.org/packages/04/10/1bb3a27c78e7508e30a6d444cdb7f059abf6a2579f164884c67fa3a5dd90/cyclonedx_bom-9.0.2.tar.gz"
+  sha256 "0a5ef63f9e22fd68058fa775666cfd5c77b5764911e56f2094f6d0ffad81973d"
   license "Apache-2.0"
   head "https://github.com/CycloneDX/cyclonedx-python.git", branch: "main"
 
