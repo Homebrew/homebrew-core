@@ -3,17 +3,17 @@ class Modal < Formula
 
   desc "Client library and CLI for Modal"
   homepage "https://modal.com/"
-  url "https://files.pythonhosted.org/packages/9d/e3/d2204428fcbce9e017cb9a3daac5eb55f3bed9253adadd802ffe27f4d45c/modal-1.6.4.tar.gz"
-  sha256 "3c94bbe27444dbb1ce3631f7be5b16ef6e21a7b126a485a6feb3fcd62343abe6"
+  url "https://files.pythonhosted.org/packages/fe/73/093f135f29c9e217c4abaefca8330d08302e4e26936d8e3f864f623b6ddb/modal-1.7.0.tar.gz"
+  sha256 "32f9ebb3b55ff10fca694dc10c5ebebbc83c2cac85248f6042f3987997762e66"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b2c18180d111f1b14ee7fedc284f8304d9b62ee51cc6d8c685a9592efd01a0a7"
-    sha256 cellar: :any, arm64_golden_gate: "200aec17bd44cc357d82f4a7f21aa2675500b2ec1ac3300c7db716a08707b2fd"
-    sha256 cellar: :any, arm64_tahoe:       "b0659f9b1ae976a40f41cca6f68e1d04576f1a5c4e89320c5a10229d83630494"
-    sha256 cellar: :any, arm64_sequoia:     "abf4ab3036f58701cebe224565c65564599040ce10f6776357ac06cf7c6c29ec"
-    sha256 cellar: :any, arm64_linux:       "0c6e917b980991e7a8c0525120ec07d5f6e4c704023d774159f152cbe7578028"
-    sha256 cellar: :any, x86_64_linux:      "96e1641407b8124ee1a31a4bf3d70d3d4032340f0353d8e7e29d9955aa937e32"
+    manifest_sha256 "29dde5ecce77bc21c61a0ee8805b12fdc23eccc2da85db8000db7b66bc4ceb29"
+    sha256 cellar: :any, arm64_golden_gate: "708e207969eea7cc1f2c308e9c7f9f02424581e1071577e908dd221268f0546d"
+    sha256 cellar: :any, arm64_tahoe:       "6ff55dea4c489c9e9e7de12cdce5f685e8654de995af1f8de12b782f020c70b9"
+    sha256 cellar: :any, arm64_sequoia:     "9053dcb36a74fea8db44b0923ad256ff0634498b3c927b685c6ae4b8fd5356c4"
+    sha256 cellar: :any, arm64_linux:       "d560b376fedc082f6fef9063ad6ef2dd686f2bd30d42fa9cd0f0503656b91f4d"
+    sha256 cellar: :any, x86_64_linux:      "a1246d9ef844e3d439c46bbb3cdc5813547009df07f6cecbcdc15f67c460d5c1"
   end
 
   depends_on "rust" => :build # for `cbor2`
@@ -48,8 +48,8 @@ class Modal < Formula
   end
 
   resource "cbor2" do
-    url "https://files.pythonhosted.org/packages/1b/2f/bf52daccd1027ffdfad3f04ae1730383e5b406abb8a9a98963584dd39563/cbor2-6.2.1.tar.gz"
-    sha256 "086c1588bd407a46739da704b5ee7d15225dc998d9582a0519fc6c9a114b25f7"
+    url "https://files.pythonhosted.org/packages/df/61/be007e3421969a4a318b486e4eaf4205872bbc1baf063ea7e679f74015cf/cbor2-6.3.0.tar.gz"
+    sha256 "fd4d6b3533e966eec3fb33ce0f17e925fc09b512500ab7770867ebec7d7d5dc1"
   end
 
   resource "click" do
