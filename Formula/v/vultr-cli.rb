@@ -1,20 +1,18 @@
 class VultrCli < Formula
   desc "Command-line tool for Vultr services"
   homepage "https://github.com/vultr/vultr-cli"
-  url "https://github.com/vultr/vultr-cli/archive/refs/tags/v3.11.0.tar.gz"
-  sha256 "e29be650393530c424ea301b6d39092d2daceaa8059a4096bcfa3bbd54828fe2"
+  url "https://github.com/vultr/vultr-cli/archive/refs/tags/v3.12.0.tar.gz"
+  sha256 "de56ebe5d5b33a43e3199449e48d2f86910d183e1c61fb77bb924280552fb9a1"
   license "Apache-2.0"
   head "https://github.com/vultr/vultr-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fca1b1cc53e2e9d551c94f2ff64529fd0cb4572bc3af9755023961a2b1f7fc87"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f03dad419569a5fe3736941cbc92beb6f1901bb175c07db74a9c602d598f7a9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b3ca4acd19f2d797ec6a2133a3465c8fb214d2fc15e2510171affb6463c23916"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3ca4acd19f2d797ec6a2133a3465c8fb214d2fc15e2510171affb6463c23916"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b3ca4acd19f2d797ec6a2133a3465c8fb214d2fc15e2510171affb6463c23916"
-    sha256 cellar: :any_skip_relocation, sonoma:            "efddbb66525c893ec92f14b7d7d4d450838bc1b552cb0cd3b162575c56831b6a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f427f82cf22daa0545849080fb82955b3a893911cba9bae8d965982d20aa5d48"
-    sha256 cellar: :any,                 x86_64_linux:      "31435d83d3d4d71f45fa29b00d4cabfb213718a2e2471597836dde275e3b6677"
+    manifest_sha256 "29b1035b5884690f5d72143e1e7c8d46cdea7c24de979e030505af03192e5cfc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a0d98b78a22a720a873689422f40479e70113d10f8bbc9e959d30fa4176a9d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a0d98b78a22a720a873689422f40479e70113d10f8bbc9e959d30fa4176a9d5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a0d98b78a22a720a873689422f40479e70113d10f8bbc9e959d30fa4176a9d5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "64704b02b943ab57fdbc1c5b484d0011b8e603d334341bc1424d236e5e20690f"
+    sha256 cellar: :any,                 x86_64_linux:      "2b7c2c2800be366756f30d445e4f25d9f9b7d8a0c946af1b9d80bc97a846d396"
   end
 
   depends_on "go" => :build
