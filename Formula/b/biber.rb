@@ -6,12 +6,12 @@ class Biber < Formula
   license "Artistic-2.0"
 
   bottle do
-    manifest_sha256 "d379a5eeb33fa5dc1dba02ff6b40546baf137fb212ef9c44bbb977be1510fe55"
-    sha256 cellar: :any, arm64_golden_gate: "d4792c591e6bece651be9fde3001fe8d2e9d3930a5db54c073bf430205c9148d"
-    sha256 cellar: :any, arm64_tahoe:       "ddeb34c14e28ca6919e5e289b59f34fcbf7e51d8052e5d9cb61ffc8509edf3d7"
-    sha256 cellar: :any, arm64_sequoia:     "b3025ef375d030cb1e006d5ea3793887ab41d47be527fa35c9a6e0a0cd862273"
-    sha256 cellar: :any, arm64_linux:       "6c132b979555023ab2850830c00eb3b79c91ab1577990026ab4d74ec796705c6"
-    sha256 cellar: :any, x86_64_linux:      "2496c71496462288ac36be90bb5c376d04292c324c97415ef479ccd0abfda3e8"
+    manifest_sha256 "8609c8e90c30e8899c9b391487a76c49e709fd6e0a6537a722a9b6de581c2d5a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d9a3cba9db29ad95cae461d4e8fe02b732e648ea7e01251eda1c3a9596abbcf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75c133405e7e717fa4dee77575a1a3c4fe4ceccfef3997c158ad9da16d1de6a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78ccad946b1fb529635334c3c0471f7edd65ab4864d2b43ed6eec66ad65ba57b"
+    sha256 cellar: :any,                 arm64_linux:       "ceaa259a87bad94244d1f5530b6196f5beeb7022f9628b33dfb3c08e2c9666a1"
+    sha256 cellar: :any,                 x86_64_linux:      "205304691068555ba12e8b358961cb3c815b5e1e40850c0f80ea5d3b69f26642"
   end
 
   depends_on "pkgconf" => :build
