@@ -1,8 +1,8 @@
 class Mill < Formula
   desc "Fast, scalable JVM build tool"
   homepage "https://mill-build.org/"
-  url "https://search.maven.org/remotecontent?filepath=com/lihaoyi/mill-dist/1.4.0/mill-dist-1.4.0.exe"
-  sha256 "ac428f34571e509203e2991f6d61b6de61a93dcaf484af5458a626aeb4043d81"
+  url "https://search.maven.org/remotecontent?filepath=com/lihaoyi/mill-dist/1.4.1/mill-dist-1.4.1.exe"
+  sha256 "8f35933b3734c5591504bbb239feec5830904fc1f5a397cdeac972fe377a0855"
   license "MIT"
   compatibility_version 1
 
@@ -12,8 +12,8 @@ class Mill < Formula
   end
 
   bottle do
-    manifest_sha256 "182dc49a29367152698457163a7524c74a38ffb7fdde38f969b98f36f3120ad7"
-    sha256 cellar: :any_skip_relocation, all: "49ee60f4014e88fb432166da28b61616e49aa129ee7a488b35d205ebe748189c"
+    manifest_sha256 "d6196ea1cae46d0fe94e3ceb2f46fd3eb8787664c9828d632f4bd27b527137bd"
+    sha256 cellar: :any_skip_relocation, all: "b90dad2391f8a7bf0be52e1d8898e05fd9c28ba3c94a178ccd097c33e36b54a9"
   end
 
   depends_on "openjdk"
