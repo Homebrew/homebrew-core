@@ -6,6 +6,7 @@ class Blint < Formula
   url "https://files.pythonhosted.org/packages/1e/dd/725045c70ee77dfff3952bce3dedbb960bd80e059d81c232a795b725189c/blint-4.1.1.tar.gz"
   sha256 "3d8d5648e47d017d52951362bd7efe17a185c61d66e51856f3e58c01121d00b0"
   license "MIT"
+  revision 1
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
   bottle do
@@ -167,8 +168,8 @@ class Blint < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/ec/a0/3d3f51a1304c0e8c93e06a23308f566f2d52d62f92dac903b85ef79dea6f/semver-3.1.2.tar.gz"
-    sha256 "bea193552413194252d33ff26ce0962b76669bd1c6fb17e8e203ac37f072feaf"
+    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
+    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
   end
 
   resource "toml" do
