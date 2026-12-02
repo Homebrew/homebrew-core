@@ -3,20 +3,20 @@ class Vsview < Formula
 
   desc "Next-generation VapourSynth previewer"
   homepage "https://jaded-encoding-thaumaturgy.github.io/vs-view/"
-  url "https://files.pythonhosted.org/packages/7c/60/8849db0ad094b8cc1ef731189d0798ce3e330aa07edd371be5986962dedb/vsview-0.16.0.tar.gz"
-  sha256 "55b16077b0d7808a02156a62e070e1f1f3095f888b5b5a4cdd5be0f8c33ea4aa"
+  url "https://files.pythonhosted.org/packages/09/0a/2f02fc86ae7a154155ef50ead3e720f6d756f15268be8df5e8af2b83d600/vsview-0.16.1.tar.gz"
+  sha256 "37baea5989755d1eff009f7b768b93da96c0bed41f6839104b657b7692a25196"
   license all_of: [
     "EUPL-1.2",
     all_of: ["MIT", "Apache-2.0", "ISC", "OFL-1.1"], # src/vsview/assets/
   ]
 
   bottle do
-    manifest_sha256 "f3d2f28178d3bf8f67381c648f9eb88a6e2260fce02c7776cfd9d6c474057a15"
-    sha256 cellar: :any, arm64_golden_gate: "dbe9bdfb0e3bd7f672233b171eed6567700cd78741a30fddc97e6e93ffbdcf6d"
-    sha256 cellar: :any, arm64_tahoe:       "3eb67151cdf071538f9e806c03e01b9817eff4aa0828caa0a25f3ae44f7a6b2d"
-    sha256 cellar: :any, arm64_sequoia:     "5f1e2b150fddf991595d713e2736eecd4f2345e1ee61cf757f02c5a7564c84d4"
-    sha256 cellar: :any, arm64_linux:       "c4981876dc1eec34463cf16c605bdf4d860309b3159f33aafb2f1a751a7d8e41"
-    sha256 cellar: :any, x86_64_linux:      "8779d67311534842eeb8ac84e057933303a024e4a5e01c711432963d5e7b858c"
+    manifest_sha256 "2c4ea940d01939e61c645b60e302e3573f5377afa850bc1b7356201b4abd5796"
+    sha256 cellar: :any, arm64_golden_gate: "4bbfafc726497a81075e42808cf89a4bfd728409c147384beab838dde6c996b4"
+    sha256 cellar: :any, arm64_tahoe:       "d95591c60315494a9dce717edb0d403994a7288db40b0d25d0b7a1be32f0647b"
+    sha256 cellar: :any, arm64_sequoia:     "e35af2c151ae4caef0200a2cd79662a304de3e42a8cd041a497d5695ab265b52"
+    sha256 cellar: :any, arm64_linux:       "d368b412f28dc35d74799a276f9a7b600549bb7d37b36155e02adcb511eefa90"
+    sha256 cellar: :any, x86_64_linux:      "ba815b4c6d57a5a0675cc3adaad75a6917d7f20b7eadf3e0dd61af01e7e074e7"
   end
 
   depends_on "cmake" => :build
@@ -53,8 +53,8 @@ class Vsview < Formula
   end
 
   resource "cyclopts" do
-    url "https://files.pythonhosted.org/packages/ca/08/3cac2b682eb7cf561fe886d8322b3b65025193ed8753877ad3d9616aca45/cyclopts-5.5.3.tar.gz"
-    sha256 "784ddcc8847f69f96e6ff1b4222c8939ba8f47cea516b8eafb8f56c4a4fa5900"
+    url "https://files.pythonhosted.org/packages/a8/9b/3eb75d526ad34f6abf14cad84cf463e9e2f08616157ba9987976e676cb73/cyclopts-5.6.0.tar.gz"
+    sha256 "9d1ce85d1f7d6e16e2090a23915e0b3a8a0172a86a08f805de3c14af50802a62"
   end
 
   resource "docstring-parser" do
