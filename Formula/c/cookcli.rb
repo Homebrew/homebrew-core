@@ -7,12 +7,12 @@ class Cookcli < Formula
   head "https://github.com/cooklang/cookcli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "543ef7d073536ede0c2ed75ab06fde64c3a2bbac10959ca4d8ebffa41d33bdca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fde96a3776323273d59b0353ebd3eb2282b4e472841dc69e4abd042d05af2a99"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71188a033c9295c5e65f60ec149785b633d3780cd793e5dbb1a7b3971aa52eb4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7db9bfe3eb7b6465ee0ac101c0aeccae98e65ba3b9a3ddee1a8bf4fa4d8c12e1"
-    sha256 cellar: :any,                 arm64_linux:       "6a22f33b8a4d22ffda29483c29f4796419d474882d0723fdc0849464afe03b1e"
-    sha256 cellar: :any,                 x86_64_linux:      "1ee02fee814745c24fecaa92cfe9bff253c2956ec3c130365070172675dc956d"
+    manifest_sha256 "e7cfe501600b78c5160cda4ac74b3048cf153a096c2e3909774f5d2f0bc18aa4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9c76cb9b14bdbc702fbff03bba537647fc71380481a12eb0f07bdec8dab8ef5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10e56071d331f5ccbaaae1a67157f419191cc35f6729b3ad661a3c0c88887541"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "572a99b5e8e33b32a9a2197a1bb244cd58b81e02614e48be4b2e0a7062b3b32e"
+    sha256 cellar: :any,                 arm64_linux:       "55c6396c39e4713c01a83aadc37550be5b776148149afbd8b233fc0eea81faa8"
+    sha256 cellar: :any,                 x86_64_linux:      "60556909d92f7a03dbadc7bc0823c13a00714465d619c9aa0809eedc6e25c65a"
   end
 
   depends_on "node" => :build
