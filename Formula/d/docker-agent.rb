@@ -7,12 +7,12 @@ class DockerAgent < Formula
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1f83949395eb571b0d10cfbb38421c6959ef68c316f264a2dd92c20a6e1d7def"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb19a56e621a00866a969ed0a4cf58087dce46f981a7c7f38ea28dd1e4b0e2f0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "532e8baa53fa2c2179a3e80adbf480a6cd604a1f8bd97f6e74c57c6ead6ed018"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4809d21b9f979658d2490465925a49976fdc461d8d6d2db6c191c14a951f2648"
-    sha256 cellar: :any,                 arm64_linux:       "b251b3137301c32481c5c13a06f45ab986108691d3f046d2fd6221a94ecf7169"
-    sha256 cellar: :any,                 x86_64_linux:      "99102340576295e475ca693a3c08f506901a6745fabf15387724000fd4684680"
+    manifest_sha256 "a77ecefe5f9bc1e6d782b2ee80999e839e20c5d69e99f99d08322f30d5ed2302"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64720d822a603a7fccc5efaeb3ca4cba12fc74a06d21658d017b56c0a75a6d60"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2beb3770811b01449076d2004f6179f64d864dd20b5a6d81f969a1b5567944d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad3fb9b9a94571d05d0de0e50b8830fcd70b9d8c6a54916500908b1495a31ecd"
+    sha256 cellar: :any,                 arm64_linux:       "31a79c297dc23df6992c849589ba4e62af9282fbc22025fe880f82dc442c5f97"
+    sha256 cellar: :any,                 x86_64_linux:      "c29b152b0758e2eadb241146d7ecba97a341c47a9e92db8e7ac52a0ff895c4e9"
   end
 
   depends_on "go" => :build
