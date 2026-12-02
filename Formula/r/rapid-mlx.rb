@@ -3,17 +3,17 @@ class RapidMlx < Formula
 
   desc "Fast local AI engine for Apple Silicon with an OpenAI-compatible API"
   homepage "https://github.com/raullenchai/Rapid-MLX"
-  url "https://files.pythonhosted.org/packages/69/8a/103003e27e2839ff49b3bafd39feb0e2bb7b3c58195d179c5e9ca76d0919/rapid_mlx-1.1.2.tar.gz"
-  sha256 "569cdda88c2a84d48c731aa5992af32e89dd3053ed94f451400471d34900036b"
+  url "https://files.pythonhosted.org/packages/f0/10/026b36af8b017993fa4ce4cf864389dbf53aef71b58f742fa7c261a5ec1a/rapid_mlx-1.1.3.tar.gz"
+  sha256 "bae0f10991b246403ed87bcef57d83368580b4b74dad78c919535dcad9306497"
   license "Apache-2.0"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "35c1e67f4b0164e8590161371df91187fa3fc1d8477f8420c2af38adf41f76ce"
-    sha256 cellar: :any, arm64_golden_gate: "918fd898a286f19563ac1aa1de922593e7e8ac640b832a0cdd3eeff09b4e75b1"
-    sha256 cellar: :any, arm64_tahoe:       "a80b7cbe0a3deccbf280b6ccea96079ed76b9ead30967193a4a03985f25e0cb6"
-    sha256 cellar: :any, arm64_sequoia:     "616d58d5b50c6a33335c94b70293bd64932799fee7793147b6eafdee00882882"
+    manifest_sha256 "9351d80eb757baddb38a2cb37a0247aa0b08ac64d1773e16a63eaf42fa8130bc"
+    sha256 cellar: :any, arm64_golden_gate: "af73ec66881787ff99ec86a92fc211f7b67de9f3fd43cb385a66252d6a459282"
+    sha256 cellar: :any, arm64_tahoe:       "4802d2e4bb21c7bf948df2eeb7e388385fd70ab6500fe002458b6ebdda192c2e"
+    sha256 cellar: :any, arm64_sequoia:     "40f959277553ab2550b714e4c6860d3300f9360d8a23f87a7fdc966560226fd9"
   end
 
   depends_on "cmake" => :build
@@ -141,8 +141,8 @@ class RapidMlx < Formula
   end
 
   resource "imageio-ffmpeg" do
-    url "https://files.pythonhosted.org/packages/58/b9/f5887f8fed3f2c145a01a91580f83671ae6753be28fc55ba753bb8a794fc/imageio_ffmpeg-0.8.1.tar.gz"
-    sha256 "9e5162fa482c3c45a6703b2223947d15c37730e63b048d64937fa80243aa5a0c"
+    url "https://files.pythonhosted.org/packages/ee/2c/33984d8484293367e34c810e8c871559c48ca8bdb2e1ad153326ad0efcb9/imageio_ffmpeg-0.8.2.tar.gz"
+    sha256 "f818b96bcc4af49ac5fd91c69c9b3b4dbb1ed7a7f2209c27f623ccecf38f2be3"
   end
 
   resource "jiter" do
@@ -221,8 +221,8 @@ class RapidMlx < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/7d/ca/d9d1549c71723eb8fd2af7173b1c22ed065d10107b1b6438453a1b3f2ae2/openai-3.59.0.tar.gz"
-    sha256 "e4e57d5c28bed6efe6483c9f61ba59be13fa16edde4b771cdaf5c7ca70bc9ff1"
+    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
+    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
   end
 
   resource "openai-harmony" do
@@ -241,8 +241,8 @@ class RapidMlx < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "prompt-toolkit" do
@@ -311,8 +311,8 @@ class RapidMlx < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/e7/32/7c768de6489417ef32a49480af8a2dfba3adc5b1784d6e7142f32972018a/regex-2026.11.24.tar.gz"
-    sha256 "07f222de81cdcfd39eef8671e92d14f50f61f1666f756659b0e649cf700b1b10"
+    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
+    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
   end
 
   resource "requests" do
@@ -401,8 +401,8 @@ class RapidMlx < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/bf/21/37383ece7d0a4995fb8ea97729207c4292b3ff94085002f37b2387063cfb/typer-0.29.2.tar.gz"
-    sha256 "b1998dc5f2c3dedafa1517a9521fa944cc4dc1fadcea085d81a3b10ebcaeb075"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "urllib3" do
