@@ -1,8 +1,8 @@
 class Alpscore < Formula
   desc "Applications and libraries for physics simulations"
   homepage "https://alpscore.org"
-  url "https://github.com/ALPSCore/ALPSCore/archive/refs/tags/v2.3.3.tar.gz"
-  sha256 "2ed251001fbf1889aef8cf01ee80f87e95e25edb3d6b561d053ec4ddbd27d6b2"
+  url "https://github.com/ALPSCore/ALPSCore/archive/refs/tags/v2.3.4.tar.gz"
+  sha256 "f58942a6352fa421a30365cfda13c3761119891fdf7f7fdfae8fa37853322656"
   license "MIT"
 
   bottle do
