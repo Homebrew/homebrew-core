@@ -1,8 +1,8 @@
 class Berglas < Formula
   desc "Tool for managing secrets on Google Cloud"
   homepage "https://github.com/GoogleCloudPlatform/berglas"
-  url "https://github.com/GoogleCloudPlatform/berglas/archive/refs/tags/v2.0.20.tar.gz"
-  sha256 "2d4ea8079d642b68f2bbf4ea5f8df768fa680d29e68b449f4269206d87f685b7"
+  url "https://github.com/GoogleCloudPlatform/berglas/archive/refs/tags/v2.0.21.tar.gz"
+  sha256 "0c5405b23949d99e7620eff94b943cf5fae7d2c6025367cf8ed3fdb006647a3f"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/berglas.git", branch: "main"
 
