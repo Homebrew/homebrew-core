@@ -22,7 +22,6 @@ class Libphonenumber < Formula
   depends_on "cmake" => [:build, :test]
   depends_on "openjdk" => :build
   depends_on "abseil"
-  depends_on "boost"
   depends_on "icu4c@79"
   depends_on "protobuf"
 
@@ -32,6 +31,8 @@ class Libphonenumber < Formula
     ENV.append_to_cflags "-Wno-sign-compare" # Avoid build failure on Linux.
     system "cmake", "-S", "cpp", "-B", "build",
                     "-DCMAKE_CXX_STANDARD=17", # keep in sync with C++ standard in abseil.rb
+                    "-DUSE_BOOST=OFF",
+                    "-DUSE_STDMUTEX=ON",
                      *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
