@@ -1,8 +1,8 @@
 class Katana < Formula
   desc "Crawling and spidering framework"
   homepage "https://github.com/projectdiscovery/katana"
-  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "490f23c25daeea0ccf93268a81b4a89ba84ec43ac2bf6dc988392ec3a65d9329"
+  url "https://github.com/projectdiscovery/katana/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "d5b3d4f6facb1f6c0e888f031d46ac0d383d42906e1bcdbeb3305fca1695a405"
   license "MIT"
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
