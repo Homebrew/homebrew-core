@@ -1,8 +1,8 @@
 class Lazygit < Formula
   desc "Simple terminal UI for git commands"
   homepage "https://github.com/jesseduffield/lazygit/"
-  url "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.66.3.tar.gz"
-  sha256 "49e80d28e03e53048105f6ebb5afefbe5caacffa8549347d8a59eab3a00dafe1"
+  url "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.67.0.tar.gz"
+  sha256 "759a1dc5163db5ce86dbeff9eb5b9bd9c38304ba65e9e6733af533f1671f07fd"
   license "MIT"
   head "https://github.com/jesseduffield/lazygit.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Lazygit < Formula
   end
 
   bottle do
-    manifest_sha256 "76baa60c6ff5ad743912cd5ab28dc4477bff289510995a2314187d682bb1d4a9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51a23984f012e2aa2f668cb04f83006e1c366a2b67859cfe1f00b8d96075cb66"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51a23984f012e2aa2f668cb04f83006e1c366a2b67859cfe1f00b8d96075cb66"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51a23984f012e2aa2f668cb04f83006e1c366a2b67859cfe1f00b8d96075cb66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "691b1c2efe66617462ac456147d548c6556c83b05a185ffd1165b48f543fe029"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a5bb764d157993e7e3be455106414162c5a1b1c45047150a3fb27f6440f50642"
+    manifest_sha256 "995149c0cf5dcce0d5d80f152277b37a47fac3c6f1bbcb96a9bdbdc8e8a8255b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e1967ed69f7ddaed756e480a762e520287031445b77068a411a15d7f2ebf570"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5f833fa6c246c84d58f160ffbb7db27f3118b19eb84210a04d1413f19666b19f"
   end
 
   depends_on "go" => :build
