@@ -1,8 +1,8 @@
 class Tele < Formula
   desc "Telegram client for the terminal: a keyboard-first TUI and a CLI"
   homepage "https://github.com/sorokin-vladimir/tele"
-  url "https://github.com/sorokin-vladimir/tele/archive/refs/tags/v2.1.5.tar.gz"
-  sha256 "4ea3f12967c95e85b4884840e0b05ac064811d1f51e31b2bbb635bafa84cf88c"
+  url "https://github.com/sorokin-vladimir/tele/archive/refs/tags/v2.1.6.tar.gz"
+  sha256 "17046f33991b2226ecad8e55713996cb9d5ab08585cc502868b48282b7d29a29"
   license "GPL-3.0-only"
 
   bottle do
