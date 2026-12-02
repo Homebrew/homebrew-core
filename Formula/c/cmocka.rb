@@ -1,8 +1,8 @@
 class Cmocka < Formula
   desc "Unit testing framework for C"
   homepage "https://cmocka.org/"
-  url "https://cmocka.org/files/2.0/cmocka-2.0.3.tar.xz"
-  sha256 "8523d5b48d86d1e92985bc8ce3687196865a6e3fe38be92dc8c96bde9c4e421a"
+  url "https://cmocka.org/files/2.0/cmocka-2.0.4.tar.xz"
+  sha256 "3791c0dbdb3f685a6f199c1f80b75a02b3eb5f43c807163eb7e684f2342a6565"
   license "Apache-2.0"
   compatibility_version 1
   head "https://git.cryptomilk.org/projects/cmocka.git", branch: "master"
