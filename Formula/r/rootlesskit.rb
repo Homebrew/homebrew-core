@@ -1,8 +1,8 @@
 class Rootlesskit < Formula
   desc "Linux-native \"fake root\" for implementing rootless containers"
   homepage "https://github.com/rootless-containers/rootlesskit"
-  url "https://github.com/rootless-containers/rootlesskit/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "cd2045db33fe8900ac100eb85eaea3c24d3afcf950a82d76c3db7ab3f47dc441"
+  url "https://github.com/rootless-containers/rootlesskit/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "e6b4c1254b9c7f22fbf81a2ee824b67ba06bd0fef5f1b238f684d6532ba0ee45"
   license "Apache-2.0"
 
   bottle do
