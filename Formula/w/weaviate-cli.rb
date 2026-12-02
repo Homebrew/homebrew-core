@@ -9,12 +9,12 @@ class WeaviateCli < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "2c58e9d2af46439ab599194f0123fb34e60e03281d6644b1a2d45052c5f89c0b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b080069fd121700e5aaf1c5830e8219bda1da970a18d6a8967a1157ac5b75800"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "899002d7154134dab14571072469940bfe4096d66c045c362123dbe15bf33d76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03ec96e255f1d6d602279ae39bda08cba378c28ab753783aaa23c540f42d02ff"
-    sha256 cellar: :any,                 arm64_linux:       "1300141c7bf56be78fd170f1b8d29c46a52c5266f242e29306982cd1c72b6e46"
-    sha256 cellar: :any,                 x86_64_linux:      "adf6a9041e4c9c60dff318cb9ce0f1a046ea9ed3d9a7da8cebf94ae301468c68"
+    manifest_sha256 "76c857a8584df41a2e96c0db1f76763c50c1f0a95c44e82ad60e5c650cadc481"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11eeee40c50a0965357b602e7c0161987fec500eedf0c43f4ed3eca01b0b3b50"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "199a6248ac4f2d317a79e752c7958168d79ae2b0868100da5938968c02d54459"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d056f1f80e579d1532b0ff111ab24b0e60b24d6bd63833399cc4d30bc40eec3e"
+    sha256 cellar: :any,                 arm64_linux:       "71e69dbdb9f683147eca27870bfec8008c52c0641fe72a7a91b6e280decc00b9"
+    sha256 cellar: :any,                 x86_64_linux:      "173d7cb72738969919f1a4eff1e4bfebe81a870dc7dd26f3256ecc3207348f3d"
   end
 
   depends_on "cmake" => :build # contourpy
