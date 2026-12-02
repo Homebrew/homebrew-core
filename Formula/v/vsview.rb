@@ -3,20 +3,20 @@ class Vsview < Formula
 
   desc "Next-generation VapourSynth previewer"
   homepage "https://jaded-encoding-thaumaturgy.github.io/vs-view/"
-  url "https://files.pythonhosted.org/packages/b3/82/561a8edebb658d4f0fc6dc5d820f7f19be6cc8995618ada669afd9de8c83/vsview-0.15.1.tar.gz"
-  sha256 "d46e614171bbab6f0b962883f39fd38498a4301784bd33dbb008cfcd0642a949"
+  url "https://files.pythonhosted.org/packages/7c/60/8849db0ad094b8cc1ef731189d0798ce3e330aa07edd371be5986962dedb/vsview-0.16.0.tar.gz"
+  sha256 "55b16077b0d7808a02156a62e070e1f1f3095f888b5b5a4cdd5be0f8c33ea4aa"
   license all_of: [
     "EUPL-1.2",
     all_of: ["MIT", "Apache-2.0", "ISC", "OFL-1.1"], # src/vsview/assets/
   ]
 
   bottle do
-    manifest_sha256 "41c64b2cd26aa8eaa26dc298f4ee6bb484d31715a705486fc8f68348f4238dcf"
-    sha256 cellar: :any, arm64_golden_gate: "627e72e050e381e004b5ae3f5020d7a6f02a4d3dd296217b6ee70aad53bef1e6"
-    sha256 cellar: :any, arm64_tahoe:       "68bc29c8a466c767247ef7cf4cbda286ab81537708222988b8dcf8d80047c928"
-    sha256 cellar: :any, arm64_sequoia:     "c23d18c70235344ad15012318d6e2c83a0dbf4786c3c1308dc743025aff7e37d"
-    sha256 cellar: :any, arm64_linux:       "fbf9380caa90a8581e43f540861384717a188302cf9a317041105290ec5ca7cd"
-    sha256 cellar: :any, x86_64_linux:      "cd713736fbd6a3d6f47b0eebef4bcdddb17e02e998b427c920413d889c7eebca"
+    manifest_sha256 "f3d2f28178d3bf8f67381c648f9eb88a6e2260fce02c7776cfd9d6c474057a15"
+    sha256 cellar: :any, arm64_golden_gate: "dbe9bdfb0e3bd7f672233b171eed6567700cd78741a30fddc97e6e93ffbdcf6d"
+    sha256 cellar: :any, arm64_tahoe:       "3eb67151cdf071538f9e806c03e01b9817eff4aa0828caa0a25f3ae44f7a6b2d"
+    sha256 cellar: :any, arm64_sequoia:     "5f1e2b150fddf991595d713e2736eecd4f2345e1ee61cf757f02c5a7564c84d4"
+    sha256 cellar: :any, arm64_linux:       "c4981876dc1eec34463cf16c605bdf4d860309b3159f33aafb2f1a751a7d8e41"
+    sha256 cellar: :any, x86_64_linux:      "8779d67311534842eeb8ac84e057933303a024e4a5e01c711432963d5e7b858c"
   end
 
   depends_on "cmake" => :build
@@ -48,13 +48,13 @@ class Vsview < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "cyclopts" do
-    url "https://files.pythonhosted.org/packages/49/5d/cee0096dd8c5ad13ce516599c4823637d0107643666a03ddc43a9580391f/cyclopts-5.5.2.tar.gz"
-    sha256 "c0339b7ddd7b1c886f13bb8b68a6a65aa7144d3027f1d0e290be514b8fe1589b"
+    url "https://files.pythonhosted.org/packages/ca/08/3cac2b682eb7cf561fe886d8322b3b65025193ed8753877ad3d9616aca45/cyclopts-5.5.3.tar.gz"
+    sha256 "784ddcc8847f69f96e6ff1b4222c8939ba8f47cea516b8eafb8f56c4a4fa5900"
   end
 
   resource "docstring-parser" do
@@ -138,8 +138,8 @@ class Vsview < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a6/2c/ec57eede0db493e61443c76ac7b4d24e94a24050afb3d598bf3678487f75/platformdirs-4.14.7.tar.gz"
-    sha256 "5472257c1cf97a14658af52997011c7e59e4aebf3a24950b973c11b579e1b074"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pluggy" do
@@ -178,8 +178,8 @@ class Vsview < Formula
   end
 
   resource "urllib3-future" do
-    url "https://files.pythonhosted.org/packages/40/ba/65b899cde6b07d23f8a59fc97fbd2dd479eebcc396671c854a13acd41247/urllib3_future-2.25.906.tar.gz"
-    sha256 "cc8d4e1151c8cf71d184696e358acd339d6a6092b1d23bcd73d3b8e3a6cc26e4"
+    url "https://files.pythonhosted.org/packages/02/f9/cce9b7be11add67df6ac6d3e7fd011614499fa961018f6c0a8ef0d9d2ad6/urllib3_future-2.25.908.tar.gz"
+    sha256 "e481e17447ba4fdebf165eb068593f6391b0ec93fd842e5d43f9835ea83b8417"
   end
 
   resource "vapoursynth-fftspectrum-rs" do
@@ -188,8 +188,8 @@ class Vsview < Formula
   end
 
   resource "vsjetengine" do
-    url "https://files.pythonhosted.org/packages/08/f4/d6652409bd7762cb949f0c83b506c5cf2dceb9ff0824f8c5ccca5c437bb1/vsjetengine-2.0.0.tar.gz"
-    sha256 "3441273712c893b537643f3021be32de6c0111f6c6637640df3d6a7a43d10733"
+    url "https://files.pythonhosted.org/packages/7b/d9/3964dea25d983dc9fdcf34cc6e4a73d8ab68e6ef4a5e33c62efd13ce5b81/vsjetengine-2.2.0.tar.gz"
+    sha256 "1ef30f73af79e9e3551929f9709f1305fe067740ccb4aa61de59045bec78bdad"
   end
 
   resource "vsjetpack" do
@@ -203,13 +203,13 @@ class Vsview < Formula
   end
 
   resource "vsview-comp" do
-    url "https://files.pythonhosted.org/packages/b3/8a/7a0731201b70037eb0dcd40a7d5d32760f5db8ddcaac383a809cb85cd61f/vsview_comp-0.17.0.tar.gz"
-    sha256 "4a72822d0640edf6fc2e5523970b74cd447fd9936e9f2348bdd34b3d34e384d1"
+    url "https://files.pythonhosted.org/packages/36/29/f598dfbf0322fef2342528fbe27d54976e5f2c0a4fdceb414fe084e3b1be/vsview_comp-0.17.1.tar.gz"
+    sha256 "0bba10ae5c2df4d97e97b403ce620c2e90ad5c534046cf403dceb31699ca1ed1"
   end
 
   resource "vsview-fftspectrum" do
-    url "https://files.pythonhosted.org/packages/a9/05/219842e0ebbf675d2f60efeb89685de7bb863982f98c4228553a54c5e1c5/vsview_fftspectrum-0.4.0.tar.gz"
-    sha256 "b7667dcf34969fd7c2d29edd2632f5d1a37bc0603764e7e7ce71bb7187c05d71"
+    url "https://files.pythonhosted.org/packages/f8/fe/5e53cf8388f4d44a3cb0b0a79de96ea1a69df0a6b9995773526baa7920ad/vsview_fftspectrum-0.4.1.tar.gz"
+    sha256 "aa25b3494ca505a4372b7db2a943bcfcbbfa3da3ca5579f4927d0f84355573a3"
   end
 
   resource "vsview-frameprops-extended" do
@@ -218,8 +218,8 @@ class Vsview < Formula
   end
 
   resource "vsview-split-planes" do
-    url "https://files.pythonhosted.org/packages/2e/04/4218ebe9c04d011e9deca42cc9be59d3e6ac98a91c3f7435cdc4f516b52d/vsview_split_planes-0.4.0.tar.gz"
-    sha256 "741d9ab3eda97a26f9ecb4a9cdb86942842c60d283a8d9994978af2be635fdb5"
+    url "https://files.pythonhosted.org/packages/c5/04/2cc6e1ff3fd7bb37fdac06900fbce27e3f52b9289aa4d7fb5e3c9201a35b/vsview_split_planes-0.4.1.tar.gz"
+    sha256 "6e7e360539459c25a4e21b96a535a6be93845469a7e3831f3e333e22f4c38ea2"
   end
 
   resource "wassima" do
