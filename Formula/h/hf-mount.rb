@@ -1,8 +1,8 @@
 class HfMount < Formula
   desc "Mount Hugging Face Buckets and repos as local filesystems"
   homepage "https://github.com/huggingface/hf-mount"
-  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.14.1.tar.gz"
-  sha256 "5f3a81d4f2b837061476649b3b103577bd1e550a9da374dde9a44cee0e28287b"
+  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "2e1a09d4f060ad87512fcfb4f69417cb74f91deabdd5a3c90423266bd5eec2c1"
   license "Apache-2.0"
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
