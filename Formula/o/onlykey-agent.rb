@@ -6,14 +6,15 @@ class OnlykeyAgent < Formula
   url "https://files.pythonhosted.org/packages/d1/54/eb310a54f8ab2fedef0447b80e3492fa8bc760fc48ad1a9e9c9591b300e0/onlykey_agent-1.1.17.tar.gz"
   sha256 "6aa688af259d7dde7a211d54cfcbcb795d9050adc280d5e31aa3cc0299f7f874"
   license "LGPL-3.0-only"
+  revision 1
 
   bottle do
-    manifest_sha256 "62d699241bb7bb6383e47431ec98cbc26e309f390248281bb174180e4e7fcdd3"
-    sha256 cellar: :any, arm64_golden_gate: "b1f24c8931ad9e436cd66f8c33be2587f6ac7f8e94eed56bd27b80ca374e1e59"
-    sha256 cellar: :any, arm64_tahoe:       "7155b850b04e4f382b0e04bb79d5108dfbef7a7cf39390f611b8fbf8e3031481"
-    sha256 cellar: :any, arm64_sequoia:     "94a20501310e0f650df896c035c2a59d53e826687f3acdb07f605edf9c6a42d0"
-    sha256 cellar: :any, arm64_linux:       "3e51cda20ecc5efd9abaac2c758a0088af2b5c0a24a5ce5fc6b09d0d268a46d7"
-    sha256 cellar: :any, x86_64_linux:      "dc31e145eb2f0d9eb70d8e46aa5bedae802c95a2d0269629e3453337729ce5f5"
+    manifest_sha256 "207d2b067e3c19c4781024e921df1b87822b31967659b2c7c4481762fd607f5e"
+    sha256 cellar: :any, arm64_golden_gate: "8c20f89df4fb43e4d97df5d4511c4bd4b6e34cab549c0b81ef359115c82582dd"
+    sha256 cellar: :any, arm64_tahoe:       "c72d5c94726241b5a9d0c0b13ce403ec7bd090d48c32b6cbc30220d869913988"
+    sha256 cellar: :any, arm64_sequoia:     "8f5859c4b025e9e2ad8702aef5aeac49e802c5c51e195200aa4a7610b5aa2d97"
+    sha256 cellar: :any, arm64_linux:       "1ec624e5f941b1510f2d67437a1fbe062b68fd60e7d8be174b9874325bd502ad"
+    sha256 cellar: :any, x86_64_linux:      "8e1f01fa88f907e880b67fb3de2782c47f690fc1c0032d8c7efc6d88c26c16d2"
   end
 
   depends_on "pkgconf" => :build
@@ -118,8 +119,8 @@ class OnlykeyAgent < Formula
   end
 
   resource "pycryptodome" do
-    url "https://files.pythonhosted.org/packages/e2/13/0ad2965295054c711bfed90f2b983480fe9d1eb71d1e999d6fbbfcf097f7/pycryptodome-4.6.0.tar.gz"
-    sha256 "b1c813476d8977edc91a57f5e9ef7611367d5c5361054fe2de152e3e47dd423d"
+    url "https://files.pythonhosted.org/packages/70/b4/824650b6e99ea44e9f5c10f72e39f50f7d5c146cc0cc6378865d132e9666/pycryptodome-4.7.0.tar.gz"
+    sha256 "64bca4827d2cd3aa068645da98195797283b0ff5a1a4171576539bb537ccda55"
   end
 
   resource "pymsgbox" do
@@ -153,8 +154,8 @@ class OnlykeyAgent < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/ec/a0/3d3f51a1304c0e8c93e06a23308f566f2d52d62f92dac903b85ef79dea6f/semver-3.1.2.tar.gz"
-    sha256 "bea193552413194252d33ff26ce0962b76669bd1c6fb17e8e203ac37f072feaf"
+    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
+    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
   end
 
   resource "six" do
