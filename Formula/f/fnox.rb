@@ -51,7 +51,10 @@ class Fnox < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/fnox --version")
 
-    test_key = shell_output("age-keygen")
+    # `age` 1.4.0 has switched to generating post-quantum keys by default,
+    # but as of version 1.51.0, `fnox` does not support them yet.
+    # https://github.com/jdx/fnox/discussions/248
+    test_key = shell_output("age-keygen --pq=false")
     test_key_line = test_key.lines.grep(/^# public key:/).first.sub(/^# public key: /, "").strip
     secret_key_line = test_key.lines.grep(/^AGE-SECRET-KEY-/).first.strip
 
