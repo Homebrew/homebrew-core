@@ -3,13 +3,13 @@ class McpProxy < Formula
 
   desc "Bridge between Streamable HTTP and stdio MCP transports"
   homepage "https://github.com/sparfenyuk/mcp-proxy"
-  url "https://files.pythonhosted.org/packages/04/bc/92cb7fddce12e863a277d85e11f74bb4edb1d34afcdbf810f661c110b0bf/mcp_proxy-0.15.1.tar.gz"
-  sha256 "c55a8cfc700f92b1357b2b4c290ba6ccec07a00196ee818a2aefb1ec9b34e24f"
+  url "https://files.pythonhosted.org/packages/52/5e/45cf23b07fc892cd6c799c9fa00db79695144d044534a2e4451df7b1c75a/mcp_proxy-0.15.2.tar.gz"
+  sha256 "badd373b150de5ac7aeb910bd15fdf3af523b69e1f2961be1c0d20a2ccf38c16"
   license "MIT"
 
   bottle do
-    manifest_sha256 "ca4079d3b201c04d190f36c09cff9f6f0f4eec457280e1ca0f771ec31e7a842d"
-    sha256 cellar: :any_skip_relocation, all: "d46770464ba7260441cc6f2f4875fe0059158ceecc4ee3a9edfdc9b95681beeb"
+    manifest_sha256 "1e44669d17351ca40026e3c8f554d02566d423f3d2033e6d65dcbb3446d6db06"
+    sha256 cellar: :any_skip_relocation, all: "effe44193cbbcac227e98d2e67dd10383cfef5ba7b7c0b55eaea58f0dce94f50"
   end
 
   depends_on "certifi" => :no_linkage
