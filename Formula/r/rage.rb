@@ -1,8 +1,8 @@
 class Rage < Formula
   desc "Simple, modern, secure file encryption"
   homepage "https://str4d.xyz/rage"
-  url "https://github.com/str4d/rage/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "3684e7e269a677180db116cb8115b008ea462dbb6f223f6983dd6750a863afaa"
+  url "https://github.com/str4d/rage/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "de27faca0514d83d89ab42cd52657e263b0e0b4434accb621cf571df6a803ff8"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/str4d/rage.git", branch: "main"
 
@@ -12,14 +12,12 @@ class Rage < Formula
   end
 
   bottle do
-    manifest_sha256 "047ecd07016f061503b3884049e16bb4ccac616a88e60549a95e564e4ef13cbb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5980b0b808d5fe6be1dc98294e04502d1a7bc51a6b1a8b73a81be4eecf4e1c36"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9250e8f6fe6570b0114a6fd5c126321bcdd61a3992d37b091ca54057cc755e6c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3247d880b679a63e3e43a0e88e6eb7d572fbfe7b1f3d2c5f763e516b0703444"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "88af4e5a9cb1f6580db2db623b1abf26045e496f8c210eaa81c5232b0452460f"
-    sha256 cellar: :any_skip_relocation, sonoma:            "84d38fea1dd68d5f96f16706ba99ffe1b91ac0c2a064f7f8b9f747eed0af9d95"
-    sha256 cellar: :any,                 arm64_linux:       "536881fd992d02a6a3727f45ef1e19a5278a55f5ec3197e7f82a8e3000fac133"
-    sha256 cellar: :any,                 x86_64_linux:      "210452cad18966c26e2a3d986101f0cabd95364c4bae08c933a46d62552d60f1"
+    manifest_sha256 "6281135794f396ce7e23b4332161ffaeeccb1184d5a2cd6cbbaeb30c54a7387f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2380dce7855fe83cb03040995a13b3b6533f5b720d4a3637154c6cabd951a6ad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a5dc411723d60f323518d0ab277b462cf579cdf3858de540ac081fb643decdf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35f7d41107d4afdac179f8716a9d97250152d831f9cf6e711bd25e51578632cf"
+    sha256 cellar: :any,                 arm64_linux:       "b21b48e290cf145dabf4b6b2dd109d4bfcd635079706f318d81a6beab9079a98"
+    sha256 cellar: :any,                 x86_64_linux:      "bb636d8b0392c2fc9a5b6d0064613bbb50fd2da9e310549b2d4379c72ff787aa"
   end
 
   depends_on "rust" => :build
@@ -31,17 +29,7 @@ class Rage < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "./rage")
-
-    src_dir = "target/release/completions"
-    bash_completion.install "#{src_dir}/rage.bash" => "rage"
-    fish_completion.install "#{src_dir}/rage.fish"
-    zsh_completion.install "#{src_dir}/_rage"
-    bash_completion.install "#{src_dir}/rage-keygen.bash" => "rage-keygen"
-    fish_completion.install "#{src_dir}/rage-keygen.fish"
-    zsh_completion.install "#{src_dir}/_rage-keygen"
-
-    man.install Dir["target/release/manpages/*"]
+    system "cargo", "install", *std_cargo_args(path: "rage")
   end
 
   test do
