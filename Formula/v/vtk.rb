@@ -4,7 +4,7 @@ class Vtk < Formula
   url "https://www.vtk.org/files/release/9.7/VTK-9.7.2.tar.gz"
   sha256 "fecef55df5caec6298ce190024060a90ce3bb515033c0f18968b9ab5c12bf796"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
   compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 
@@ -14,12 +14,12 @@ class Vtk < Formula
   end
 
   bottle do
-    manifest_sha256 "5c23a81895bbcdd589e9dab568098218e8da7ec00c4e1672b9b16c29aa2f7c02"
-    sha256 cellar: :any, arm64_golden_gate: "48b2beae63b5b8692e2ab672e6e040d5bc216cf6f43de6f550e9e7e93a21e260"
-    sha256 cellar: :any, arm64_tahoe:       "a209d2c98d4ff5beeda6d3f91cfffa29605ef24b7a6bc31e3930f533fed87422"
-    sha256 cellar: :any, arm64_sequoia:     "073733d04cb1eaad593495832b51855ea17c1b236e3ee2006e3fd2cf2be28d90"
-    sha256 cellar: :any, arm64_linux:       "4164a7d767931c68a9ac93d8d8a7bdb9bf9b650a61ea0a4d8175ac33fa07bd20"
-    sha256 cellar: :any, x86_64_linux:      "2d4ea1260297923703f3705cc097381c222d21d4b4ccf5238e3b901cf3b3a3c3"
+    manifest_sha256 "925a794e13dfc4318df0fc64287e218982d1f853ed706cac79dfaa396a7d64e9"
+    sha256 cellar: :any, arm64_golden_gate: "249c00093ba8eadb2010fa9019385ef932d531ead7975b78b0606f054fe0bc47"
+    sha256 cellar: :any, arm64_tahoe:       "ba221363512e2702f22f248d685a891b1566ea314f375f36548405720cefb524"
+    sha256 cellar: :any, arm64_sequoia:     "4a50042400e92e315c9a09993f975c7cfd99c54e89810721135c3838e3650204"
+    sha256 cellar: :any, arm64_linux:       "32434d4145c7e491726db3d0aa1294e94c1512c564177c76472aa7e27a7f8c6e"
+    sha256 cellar: :any, x86_64_linux:      "078c676f439e6e9f3d07df5b295fa52726d522e2c0a598474496591ed5abba9c"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -78,6 +78,9 @@ class Vtk < Formula
   def install
     vtkmodules_dir = prefix/Language::Python.site_packages(python3)/"vtkmodules"
     rpaths = [rpath, rpath(source: vtkmodules_dir)]
+
+    # TODO: remove when VTK accepts fast_float 9, which its `SameMajorVersion` config rejects for 8.0.0
+    inreplace "ThirdParty/fast_float/CMakeLists.txt", "\n    VERSION \"8.0.0\"\n", "\n"
 
     # Using bundled pegtl for 3.x API
     args = %W[
