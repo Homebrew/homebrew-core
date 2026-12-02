@@ -9,12 +9,12 @@ class OnlykeyAgent < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "62d699241bb7bb6383e47431ec98cbc26e309f390248281bb174180e4e7fcdd3"
-    sha256 cellar: :any, arm64_golden_gate: "b1f24c8931ad9e436cd66f8c33be2587f6ac7f8e94eed56bd27b80ca374e1e59"
-    sha256 cellar: :any, arm64_tahoe:       "7155b850b04e4f382b0e04bb79d5108dfbef7a7cf39390f611b8fbf8e3031481"
-    sha256 cellar: :any, arm64_sequoia:     "94a20501310e0f650df896c035c2a59d53e826687f3acdb07f605edf9c6a42d0"
-    sha256 cellar: :any, arm64_linux:       "3e51cda20ecc5efd9abaac2c758a0088af2b5c0a24a5ce5fc6b09d0d268a46d7"
-    sha256 cellar: :any, x86_64_linux:      "dc31e145eb2f0d9eb70d8e46aa5bedae802c95a2d0269629e3453337729ce5f5"
+    manifest_sha256 "207d2b067e3c19c4781024e921df1b87822b31967659b2c7c4481762fd607f5e"
+    sha256 cellar: :any, arm64_golden_gate: "8c20f89df4fb43e4d97df5d4511c4bd4b6e34cab549c0b81ef359115c82582dd"
+    sha256 cellar: :any, arm64_tahoe:       "c72d5c94726241b5a9d0c0b13ce403ec7bd090d48c32b6cbc30220d869913988"
+    sha256 cellar: :any, arm64_sequoia:     "8f5859c4b025e9e2ad8702aef5aeac49e802c5c51e195200aa4a7610b5aa2d97"
+    sha256 cellar: :any, arm64_linux:       "1ec624e5f941b1510f2d67437a1fbe062b68fd60e7d8be174b9874325bd502ad"
+    sha256 cellar: :any, x86_64_linux:      "8e1f01fa88f907e880b67fb3de2782c47f690fc1c0032d8c7efc6d88c26c16d2"
   end
 
   depends_on "pkgconf" => :build
