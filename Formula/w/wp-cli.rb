@@ -1,8 +1,8 @@
 class WpCli < Formula
   desc "Command-line interface for WordPress"
   homepage "https://wp-cli.org/"
-  url "https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar"
-  sha256 "ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c"
+  url "https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar"
+  sha256 "9fa301a5a49818abc77f5a0c70656978487cefc53150c1abc3ac2562d733a161"
   license "MIT"
 
   livecheck do
@@ -11,16 +11,8 @@ class WpCli < Formula
   end
 
   bottle do
-    manifest_sha256 "cdfd37d5f5cbc30dd5bf38a1990fc5b3aa3cc778be31e3f7b82c36c55e76c4c6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b934329bbdd89b69cceec59255b9cffcd9dd2d3a75b810ed9dc547fe47e9078"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "55c3a86b500e2a5c96b7ab4a7c67c6099c379a4b3e8c8ac4ca908cb33a65cf45"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "087f15d5afa17ba4483aec086b2945d0dcd477a55987775862fcabe5902ce8ab"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "087f15d5afa17ba4483aec086b2945d0dcd477a55987775862fcabe5902ce8ab"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "087f15d5afa17ba4483aec086b2945d0dcd477a55987775862fcabe5902ce8ab"
-    sha256 cellar: :any_skip_relocation, sonoma:            "fe158bfc51b92aeac10cb0d009dd3c44a1e8c1cb0ae60ea9cf9a1b67869e7fa8"
-    sha256 cellar: :any_skip_relocation, ventura:           "fe158bfc51b92aeac10cb0d009dd3c44a1e8c1cb0ae60ea9cf9a1b67869e7fa8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e1e3cfab199c3600caad543c0f2ea97c676536b37aa0eba544ab34434755f7d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0e1e3cfab199c3600caad543c0f2ea97c676536b37aa0eba544ab34434755f7d"
+    manifest_sha256 "de31589294df99ebe1cb7c11a2cc4b9f700a93e89c65963f1e741d1d35d202d6"
+    sha256 cellar: :any_skip_relocation, all: "37acd778f7b188c1b33fa4db5c0595697277205a6abfda5b12215d27b37d96e6"
   end
 
   depends_on "php"
