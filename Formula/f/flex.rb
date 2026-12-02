@@ -1,8 +1,8 @@
 class Flex < Formula
   desc "Fast Lexical Analyzer, generates Scanners (tokenizers)"
   homepage "https://github.com/westes/flex"
-  url "https://github.com/westes/flex/releases/download/v2.7.14/flex-2.7.14.tar.gz"
-  sha256 "54dac3d7ae3852a0eb863e28beb14d7e9125b53c830dd4d60b1e5b42c62d9acc"
+  url "https://github.com/westes/flex/releases/download/v2.7.15/flex-2.7.15.tar.gz"
+  sha256 "662a46fe197e40ce32b88ee562f06e407237b6c45c3b8650008c3d0326be3aa3"
   license "BSD-2-Clause"
   compatibility_version 2
 
@@ -47,10 +47,6 @@ class Flex < Formula
 
       system "./autogen.sh"
     end
-
-    # Fix segmentation fault during install on Ubuntu 18.04 (caused by glibc 2.26+),
-    # remove with the next release
-    ENV.append "CPPFLAGS", "-D_GNU_SOURCE" if OS.linux?
 
     system "./configure", *std_configure_args,
                           "--disable-silent-rules",
