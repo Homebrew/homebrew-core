@@ -9,12 +9,12 @@ class Skillspector < Formula
   head "https://github.com/NVIDIA/SkillSpector.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e1e56ece1143b2d977e4773438633abbf573d7172ce9b4c1c36d082431a8592e"
-    sha256 cellar: :any, arm64_golden_gate: "36e3b48a0b26a0d836b29f93d990ea70f163dadae2ad9128809e62a6cff052c8"
-    sha256 cellar: :any, arm64_tahoe:       "e3b098f2fad7efa49271c0fe18160b73a4bf29ade0628fa701955202f5c4ed1b"
-    sha256 cellar: :any, arm64_sequoia:     "24d81b4497273bb8e3b7b2b596407a9b6f9cb1acc2391ab2ecee031cf1789936"
-    sha256 cellar: :any, arm64_linux:       "7b1927413bc92df30f14ecac8f073eff085ea7c5bd4539b8c75276b91a907902"
-    sha256 cellar: :any, x86_64_linux:      "dc859f9d1db70e11da0de4cf288c518ad319922f8147d42547279f131754a135"
+    manifest_sha256 "6978e3e39128830d916e25b0db2616b8db2eb1a01dc3a5f84ca0c4bf4e3e8417"
+    sha256 cellar: :any, arm64_golden_gate: "86f1c14eca529455dc5533298f1915fbd96e3a7e9c386cd3b3a1a0446f93d97c"
+    sha256 cellar: :any, arm64_tahoe:       "381db81d71dd815b79ac6565115f168e954da4b292580b11c2e7deb74b727500"
+    sha256 cellar: :any, arm64_sequoia:     "e5cebbe655c9af3ded7bf5f4e030817e5f9f8f9d102c510e0f6c573085705d27"
+    sha256 cellar: :any, arm64_linux:       "e5b3a875c52f81b982719247caad8f94c16d636b6eb73df28e5017bfefff8917"
+    sha256 cellar: :any, x86_64_linux:      "c24326b2ffc40baaef8cae856c0dd2cbffd043beec76a2e937f2794d8c085364"
   end
 
   depends_on "pkgconf" => :build
