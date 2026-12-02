@@ -1,26 +1,15 @@
 class Apptainer < Formula
   desc "Application container and unprivileged sandbox platform for Linux"
   homepage "https://apptainer.org/"
+  url "https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-1.6.0.tar.gz"
+  sha256 "1d3d1206179fbb2b84b9c0a473a51ffd6fd7826fcfaa76a11a97ef2a209fee98"
   license "BSD-3-Clause"
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
-  stable do
-    url "https://github.com/apptainer/apptainer/releases/download/v1.5.5/apptainer-1.5.5.tar.gz"
-    sha256 "d61347c9e554954ae662f40077a163d2af6422e65bbd254797606a8a36cf31c6"
-
-    # Fix build compatibility with Go 1.27.
-    patch do
-      file "Patches/apptainer/go-1.27.diff"
-      type :backport
-      resolves "https://github.com/apptainer/apptainer/pull/3563"
-    end
-  end
-
   bottle do
-    rebuild 1
-    manifest_sha256 "8a47d7285c198b1ae70d051cc3e9bf13428f0203c0481460abcbb840322c72f2"
-    sha256 cellar: :any, arm64_linux:  "6f2b5c7119ab40712dec2149d33646a79f9f51b7709b83951c0af2f5068fc43c"
-    sha256 cellar: :any, x86_64_linux: "b689135e50e3ddae1ef82575396728b723aab9b13a17516d0a8a2cad5380ac4f"
+    manifest_sha256 "40955ff11be8b3ec1adbbf802c7d8be8afe70829fa121d38f663ddfdd25d20d1"
+    sha256 cellar: :any, arm64_linux:  "11ae2daa63daadd73641693f4894c2097b7fddb1e05cf7168cde0e72e244d6c6"
+    sha256 cellar: :any, x86_64_linux: "b1842b89f169bb39a4da81869e3f6ac3ead1e89030b8ca7f5d433080a407925c"
   end
 
   # No relocation, the localstatedir to find configs etc is compiled into the program
