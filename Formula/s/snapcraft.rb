@@ -5,10 +5,9 @@ class Snapcraft < Formula
   homepage "https://snapcraft.io/"
   # Use git checkout so setuptools-scm and update-python-resources works
   url "https://github.com/canonical/snapcraft.git",
-      tag:      "9.2.1",
-      revision: "004b54d8e5b231e9d74491cd0d92e7d9218f1dbe"
+      tag:      "9.2.2",
+      revision: "80d88ae7e43a4e8d244504fd2960c65d8fe0fa80"
   license "GPL-3.0-only"
-  revision 2
   head "https://github.com/canonical/snapcraft.git", branch: "main"
 
   livecheck do
@@ -17,12 +16,12 @@ class Snapcraft < Formula
   end
 
   bottle do
-    manifest_sha256 "0f8eec06933b22c782afb225be8c9f859bcabdcad61e0ac995fbfa2fb6858851"
-    sha256 cellar: :any, arm64_golden_gate: "a05d9293568f6de191f66099a8a17b2816d2c6bc3241614985cfdc875cec3f73"
-    sha256 cellar: :any, arm64_tahoe:       "b5e0240ca7bec9309edeb29cc04b63c45ee4195007ea1b9ffd2b378f2125da2f"
-    sha256 cellar: :any, arm64_sequoia:     "f30a45a0d123ddfa5d8656340955f712b6b288586c58845bcca3bd22365db62a"
-    sha256 cellar: :any, arm64_linux:       "33774d1e01b7e703dfd01266d9c4e34ffaa658d53135a866cf9993106971cdab"
-    sha256 cellar: :any, x86_64_linux:      "02a06785fc7a82916bb419b2e54e59f49ab5cc6783171c7dfaa26a805d211c90"
+    manifest_sha256 "106d38b346e0506e1e77d35293491c852e79b2bc4bf89147547882b3da4f7b9e"
+    sha256 cellar: :any, arm64_golden_gate: "ae69cb3474ec5a34e769237901114a5b93fb2c3cd659c2265b0d3f5301e45d7a"
+    sha256 cellar: :any, arm64_tahoe:       "3ef9ea086138c2b9ff37dcab920b2eaed79094a76b1fd5e6c7d4fe0d3d33c007"
+    sha256 cellar: :any, arm64_sequoia:     "dab5f79d90b4459893d57c5392fb44fbb37da6852d75c9d0e1adcabc0d170a94"
+    sha256 cellar: :any, arm64_linux:       "999b3f17f5000f54c98722f8b06cee7aedf40a335573d4d288ad96f5de4fbf1c"
+    sha256 cellar: :any, x86_64_linux:      "c61cb9a098f4e4b95f9aca34b53eed12c505474a2c55d9865286e96caa40d693"
   end
 
   depends_on "certifi" => :no_linkage
@@ -60,8 +59,8 @@ class Snapcraft < Formula
   end
 
   resource "catkin-pkg" do
-    url "https://files.pythonhosted.org/packages/2e/d1/627732925ea73bbb2b00cfff2602026b4cad127d31522560a479f1a51ac1/catkin_pkg-1.1.1.tar.gz"
-    sha256 "475ddad4fd5c50f6b20a07af57e3376cf7ac9667ab3a0e170134cb8e2071aab9"
+    url "https://files.pythonhosted.org/packages/1c/7a/dcd7ba56dc82d88b3059a6770828388fc2e136ca4c5d79003f9febf33087/catkin_pkg-1.1.0.tar.gz"
+    sha256 "df1cb6879a3a772e770a100a6613ce8fc508b4855e5b2790106ddad4a8beb43c"
   end
 
   resource "charset-normalizer" do
@@ -125,8 +124,8 @@ class Snapcraft < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+    url "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz"
+    sha256 "8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
   end
 
   resource "h11" do
@@ -340,8 +339,8 @@ class Snapcraft < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz"
-    sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
+    url "https://files.pythonhosted.org/packages/73/eb/7e5f628ee2eb168fecbf8026de7856b2543d6d609cc85f086b9a91ac93d6/setuptools-84.1.0.tar.gz"
+    sha256 "23657205b63d4d31395ab917815247f694aafad28cd21316bf5fd45a51048ea0"
   end
 
   resource "six" do
