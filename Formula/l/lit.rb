@@ -6,8 +6,8 @@ class Lit < Formula
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
-    manifest_sha256 "f7e8f4db5d8959b8c8b3a3966d5bc84e7800184d5c9e01d58d9244f4ca8e2ccc"
-    sha256 cellar: :any_skip_relocation, all: "82fd9f80f80561dcce78b0b3a2856390f9b97d5ac7ad60fdcd8d1c034b7bc119"
+    manifest_sha256 "cb4a79d49d4d7b15af29e9f3d0a4c29f51706cbcb4015795476d54da13e6444d"
+    sha256 cellar: :any_skip_relocation, all: "dccb6b6283ce83afa2ea2ff25ef0b6dccf1449e5b1a41235ebfab15fc9a4d5fb"
   end
 
   depends_on "llvm" => :test
