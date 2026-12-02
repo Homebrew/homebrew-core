@@ -17,12 +17,12 @@ class Snapcraft < Formula
   end
 
   bottle do
-    manifest_sha256 "4b00e346e3547e484eee75383482eb2f367a1e9f8bd8ca556260af84d5d1fc74"
-    sha256 cellar: :any, arm64_golden_gate: "a12a8f06dcfecb4f6a89f7b996463435336ffc40bbd7f560d6e6b3e6483be1a0"
-    sha256 cellar: :any, arm64_tahoe:       "fdb3fe716a59b2e30ed4bede70fdc36c1d6e0b96b0dd21fcf8e99a932a793d93"
-    sha256 cellar: :any, arm64_sequoia:     "2cd4256846147023e601633ee749c5189fd37bece1404976191f6b1b1e17e15e"
-    sha256 cellar: :any, arm64_linux:       "ef7953213e269660fe521bdc3ecc9cd34ecc751a907c466331274e30f2a4f44e"
-    sha256 cellar: :any, x86_64_linux:      "26fda649fcd350bb6f62e67809de2f33465a756d06421acf0701003a0e7648c6"
+    manifest_sha256 "0f8eec06933b22c782afb225be8c9f859bcabdcad61e0ac995fbfa2fb6858851"
+    sha256 cellar: :any, arm64_golden_gate: "a05d9293568f6de191f66099a8a17b2816d2c6bc3241614985cfdc875cec3f73"
+    sha256 cellar: :any, arm64_tahoe:       "b5e0240ca7bec9309edeb29cc04b63c45ee4195007ea1b9ffd2b378f2125da2f"
+    sha256 cellar: :any, arm64_sequoia:     "f30a45a0d123ddfa5d8656340955f712b6b288586c58845bcca3bd22365db62a"
+    sha256 cellar: :any, arm64_linux:       "33774d1e01b7e703dfd01266d9c4e34ffaa658d53135a866cf9993106971cdab"
+    sha256 cellar: :any, x86_64_linux:      "02a06785fc7a82916bb419b2e54e59f49ab5cc6783171c7dfaa26a805d211c90"
   end
 
   depends_on "certifi" => :no_linkage
