@@ -1,8 +1,8 @@
 class Martin < Formula
   desc "Blazing fast tile server, tile generation, and mbtiles tooling"
   homepage "https://martin.maplibre.org"
-  url "https://github.com/maplibre/martin/archive/refs/tags/martin-v1.16.1.tar.gz"
-  sha256 "e64c4c43af3eb5940c825c70619f6c670e7af4a5853498c39237b6b7e57e42a2"
+  url "https://github.com/maplibre/martin/archive/refs/tags/martin-v2.0.0.tar.gz"
+  sha256 "f1db204f2428bf035368ae5f48635b482b3c809e6c6b522e19e0fa8d9d620845"
   license any_of: ["Apache-2.0", "MIT"]
 
   # There can be a notable gap between when a version is tagged and a
@@ -29,11 +29,23 @@ class Martin < Formula
 
   uses_from_macos "sqlite" => :test
 
+  deny_network_access! :build
+
+  def fetch
+    cd "crates/martin-ui" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    # Disable `rendering` feature to avoid building maplibre-native from source.
-    features = %w[fonts lambda mbtiles metrics pmtiles postgres sprites styles webui mlt]
-    system "cargo", "install", "--no-default-features", *std_cargo_args(path: "martin", features:)
-    system "cargo", "install", *std_cargo_args(path: "mbtiles")
+    # Embed the web UI instead of the placeholder page
+    cd "crates/martin-ui" do
+      system "npm", "run", "build"
+    end
+
+    system "cargo", "install", *std_cargo_args(path: "crates/martin")
+    system "cargo", "install", *std_cargo_args(path: "crates/mbtiles")
     pkgshare.install "tests/fixtures/mbtiles"
   end
 
@@ -45,8 +57,8 @@ class Martin < Formula
     port = free_port
     with_test_process(bin/"martin", mbtiles, "-l", "127.0.0.1:#{port}") do
       sleep 3
-      output = shell_output("curl -s 127.0.0.1:#{port}")
-      assert_match "Martin server is running.", output
+      assert_match "Martin Tileserver Dashboard", shell_output("curl -s 127.0.0.1:#{port}")
+      assert_match "world_cities", shell_output("curl -s 127.0.0.1:#{port}/catalog")
     end
 
     system bin/"mbtiles", "summary", mbtiles
