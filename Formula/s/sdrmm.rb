@@ -6,12 +6,12 @@ class Sdrmm < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "8064c1315d2592f8d6f3a8a5e6f2dd547019a05a83523aaba41a5c0d492cd65a"
-    sha256 cellar: :any, arm64_golden_gate: "ff5d23bd7e7c9bfccaa30ed9ad4f02cd295f05e2f3b6678560c649cc69345898"
-    sha256 cellar: :any, arm64_tahoe:       "e9cc5c3c48fac3bfbf7bc0a63220a65209dbb8478814eecc138ac4a5cbaee1cd"
-    sha256 cellar: :any, arm64_sequoia:     "0888b6b027fb442bd22d38fabaa3c341942e767e475f1f2546b97e430b08e83d"
-    sha256 cellar: :any, arm64_linux:       "490b46fde66c861100ab7930cef781e6ea8fdb15789c3a986ff8a30941798c40"
-    sha256 cellar: :any, x86_64_linux:      "a9d71fc44bac4194ecb9c830a4e015b94e75eaacb5b84d3f431364b42728ccf9"
+    manifest_sha256 "1da88be814bb4d5e1951fc670b993f974cff093184c113194d6cf86d9ddbb6f0"
+    sha256 cellar: :any, arm64_golden_gate: "bcf8b097f2cc428fe9d1306c8fa2da8a22007a55ba41ffeba469542014201154"
+    sha256 cellar: :any, arm64_tahoe:       "e1b7338285fd3ae759cb3d9b96e0038cfdf5a37b208629adde4ebefd015fbb48"
+    sha256 cellar: :any, arm64_sequoia:     "c04082ddae0f6fa43f3135d425cc54b871af06a91c0cb497c3c92c060d7d8105"
+    sha256 cellar: :any, arm64_linux:       "c08ea9be79ad214feb2afd8cada1a68e5ca30d229e7e32cdd308a366b3d8dfdc"
+    sha256 cellar: :any, x86_64_linux:      "1e31ed8825c401a0b9012f75f35eb0640da2e35b3b63569834c04e70cbec999b"
   end
 
   depends_on "cmake" => :build
