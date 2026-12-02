@@ -1,17 +1,17 @@
 class Biber < Formula
   desc "Backend processor for BibLaTeX"
   homepage "https://sourceforge.net/projects/biblatex-biber/"
-  url "https://github.com/plk/biber/archive/refs/tags/v2.23.tar.gz"
-  sha256 "eeef5c5da9b921fdd3d339fda0c365276acf132b8f84930dfaa555944b5305ec"
+  url "https://github.com/plk/biber/archive/refs/tags/v2.24.tar.gz"
+  sha256 "c6c9f8e5341b95b6ab288f856fced24688a72cd8c176c73ea5cd68557eeb9982"
   license "Artistic-2.0"
 
   bottle do
-    manifest_sha256 "d379a5eeb33fa5dc1dba02ff6b40546baf137fb212ef9c44bbb977be1510fe55"
-    sha256 cellar: :any, arm64_golden_gate: "d4792c591e6bece651be9fde3001fe8d2e9d3930a5db54c073bf430205c9148d"
-    sha256 cellar: :any, arm64_tahoe:       "ddeb34c14e28ca6919e5e289b59f34fcbf7e51d8052e5d9cb61ffc8509edf3d7"
-    sha256 cellar: :any, arm64_sequoia:     "b3025ef375d030cb1e006d5ea3793887ab41d47be527fa35c9a6e0a0cd862273"
-    sha256 cellar: :any, arm64_linux:       "6c132b979555023ab2850830c00eb3b79c91ab1577990026ab4d74ec796705c6"
-    sha256 cellar: :any, x86_64_linux:      "2496c71496462288ac36be90bb5c376d04292c324c97415ef479ccd0abfda3e8"
+    manifest_sha256 "8609c8e90c30e8899c9b391487a76c49e709fd6e0a6537a722a9b6de581c2d5a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d9a3cba9db29ad95cae461d4e8fe02b732e648ea7e01251eda1c3a9596abbcf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75c133405e7e717fa4dee77575a1a3c4fe4ceccfef3997c158ad9da16d1de6a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78ccad946b1fb529635334c3c0471f7edd65ab4864d2b43ed6eec66ad65ba57b"
+    sha256 cellar: :any,                 arm64_linux:       "ceaa259a87bad94244d1f5530b6196f5beeb7022f9628b33dfb3c08e2c9666a1"
+    sha256 cellar: :any,                 x86_64_linux:      "205304691068555ba12e8b358961cb3c815b5e1e40850c0f80ea5d3b69f26642"
   end
 
   depends_on "pkgconf" => :build
@@ -30,8 +30,8 @@ class Biber < Formula
     end
 
     resource "Alien::Build" do
-      url "https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Alien-Build-2.84.tar.gz"
-      sha256 "8e891fd3acbac39dd8fdc01376b9abff931e625be41e0910ca30ad59363b4477"
+      url "https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Alien-Build-2.88.tar.gz"
+      sha256 "c14346bace2b50cae62f1ee70a907f4c7383fabf90b034272ee52a5b1345fbba"
     end
 
     resource "Alien::Build::Plugin::Download::GitLab" do
@@ -75,13 +75,13 @@ class Biber < Formula
     end
 
     resource "Clone" do
-      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.48.tar.gz"
-      sha256 "321d4cd1078e19519600abd7bda2991b468603c58455479e3d2e25a5acb1911f"
+      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.51.tar.gz"
+      sha256 "f17f66fec97dacca67ac9585701d2d079cfc80539fe6e8160c201c4e55f67507"
     end
 
     resource "Clone::PP" do
-      url "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Clone-PP-1.08.tar.gz"
-      sha256 "57203094a5d8574b6a00951e8f2399b666f4e74f9511d9c9fb5b453d5d11f578"
+      url "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Clone-PP-1.09.tar.gz"
+      sha256 "4bb44697ef82105bd8d6204e550796a1eea89ce7108a98e0b7bf3ae4700d1c34"
     end
 
     resource "Data::Compare" do
@@ -90,18 +90,18 @@ class Biber < Formula
     end
 
     resource "Data::Dump" do
-      url "https://cpan.metacpan.org/authors/id/G/GA/GARU/Data-Dump-1.25.tar.gz"
-      sha256 "a4aa6e0ddbf39d5ad49bddfe0f89d9da864e3bc00f627125d1bc580472f53fbd"
+      url "https://cpan.metacpan.org/authors/id/G/GA/GARU/Data-Dump-1.28.tar.gz"
+      sha256 "2ce73373892b9b70170678530dac192ec3dfe9148bb06fec7becba536fc040df"
     end
 
     resource "DateTime" do
-      url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.66.tar.gz"
-      sha256 "afabd686fb83d3ebf49ee453974f9122f3eec9b25ff8d2ddf4f12de92af1e5e2"
+      url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.68.tar.gz"
+      sha256 "dddaf4a0def18dce6b301079881a17b4a8c91184ae3fa3dc58723a3005eab9d3"
     end
 
     resource "DateTime::TimeZone" do
-      url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.67.tar.gz"
-      sha256 "15df7c1decf2779fded1dda8ad9c3541fe858a7b276b362afb269579fc3d6b84"
+      url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-TimeZone-2.72.tar.gz"
+      sha256 "23b4b5d7e49905d2dc9c3f8a78ce668311d1e4411038695158e99c8c0f375492"
     end
 
     resource "Devel::StackTrace" do
@@ -125,8 +125,8 @@ class Biber < Formula
     end
 
     resource "Exception::Class" do
-      url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/Exception-Class-1.45.tar.gz"
-      sha256 "5482a77ef027ca1f9f39e1f48c558356e954936fc8fbbdee6c811c512701b249"
+      url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/Exception-Class-1.46.tar.gz"
+      sha256 "e2f8c0708ff8de8b1bb7be1faa3cdb240fdd9774bc741627350577ea7e0e76a1"
     end
 
     resource "Exporter::Tiny" do
@@ -175,8 +175,8 @@ class Biber < Formula
     end
 
     resource "HTML::Parser" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.83.tar.gz"
-      sha256 "7278ce9791256132b26a71a5719451844704bb9674b58302c3486df43584f8c0"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTML-Parser-3.87.tar.gz"
+      sha256 "04342b30b3b1675041b28cfecb693a3d3a0c051587cc40b746a7f9a72a7e3b8a"
     end
 
     resource "HTML::Tagset" do
@@ -185,18 +185,18 @@ class Biber < Formula
     end
 
     resource "HTTP::Cookies" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Cookies-6.11.tar.gz"
-      sha256 "8c9a541a4a39f6c0c7e3d0b700b05dfdb830bd490a1b1942a7dedd1b50d9a8c8"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Cookies-6.12.tar.gz"
+      sha256 "4e460c4bae76285bfc726f641349402fc9038fcd9ca0f33346bec036d73876b8"
     end
 
     resource "HTTP::Date" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Date-6.06.tar.gz"
-      sha256 "7b685191c6acc3e773d1fc02c95ee1f9fae94f77783175f5e78c181cc92d2b52"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Date-6.08.tar.gz"
+      sha256 "b57d80ca6d821c6949ca48b27467d45aba7a9c77346562306facca781a003e44"
     end
 
     resource "HTTP::Message" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Message-7.01.tar.gz"
-      sha256 "82b79ce680251045c244ee059626fecbf98270bed1467f0175ff5ea91071437e"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Message-7.04.tar.gz"
+      sha256 "699f3350dbb7bd8fdc9f3b013b0c91b7c059783708443e39bc395fa33352f006"
     end
 
     resource "HTTP::Negotiate" do
@@ -210,8 +210,8 @@ class Biber < Formula
     end
 
     resource "IO::Socket::SSL" do
-      url "https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.098.tar.gz"
-      sha256 "b38473be20256b1a06447dd6769ad162bfad6a258234ed2c7e2e1819c16c4df7"
+      url "https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz"
+      sha256 "a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832"
     end
 
     resource "IO::String" do
@@ -235,18 +235,18 @@ class Biber < Formula
     end
 
     resource "LWP" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.81.tar.gz"
-      sha256 "ab30552f194e8b5ae3ac0885132fd1d4ea04c4c7fe6555765b98f01af70c1736"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-6.83.tar.gz"
+      sha256 "e75f0fa9d3c6f0daf5a5a72fa9f8b1c9c0d23e3a84a8522ccb4f835232b95505"
     end
 
     resource "LWP::MediaTypes" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-MediaTypes-6.04.tar.gz"
-      sha256 "8f1bca12dab16a1c2a7c03a49c5e58cce41a6fec9519f0aadfba8dad997919d9"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-MediaTypes-6.05.tar.gz"
+      sha256 "abb2dcfbf069317fe65b098e3b2ad58c5eb33e9a839b9190cce6d371f8966cc1"
     end
 
     resource "LWP::Protocol::https" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-Protocol-https-6.15.tar.gz"
-      sha256 "44eec2da147ba0511090871b0ca82f69794376bc31e8c76d1040961ba57f59b8"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-Protocol-https-6.17.tar.gz"
+      sha256 "361c7c1eee8cf66812958f975f26ef2e2272a0c6221d2043477cb9c22b8d1c23"
     end
 
     resource "MIME::Base32" do
@@ -323,8 +323,8 @@ class Biber < Formula
     end
 
     resource "Package::Stash::XS" do
-      url "https://cpan.metacpan.org/authors/id/E/ET/ETHER/Package-Stash-XS-0.30.tar.gz"
-      sha256 "26bad65c1959c57379b3e139dc776fbec5f702906617ef27cdc293ddf1239231"
+      url "https://cpan.metacpan.org/authors/id/E/ET/ETHER/Package-Stash-XS-0.32.tar.gz"
+      sha256 "9f961e798c01370f3834eda5f010c9d60c68a96d15c48598d8a5a25ca32f5f11"
     end
 
     resource "Params::Validate" do
@@ -353,8 +353,8 @@ class Biber < Formula
     end
 
     resource "Role::Tiny" do
-      url "https://cpan.metacpan.org/authors/id/H/HA/HAARG/Role-Tiny-2.002004.tar.gz"
-      sha256 "d7bdee9e138a4f83aa52d0a981625644bda87ff16642dfa845dcb44d9a242b45"
+      url "https://cpan.metacpan.org/authors/id/H/HA/HAARG/Role-Tiny-2.002005.tar.gz"
+      sha256 "4618ec524618c104dc28a8cc86af129a00cad282aea7f4c75060ba05d4c8f4d7"
     end
 
     resource "Specio" do
@@ -373,18 +373,18 @@ class Biber < Formula
     end
 
     resource "Test::Differences" do
-      url "https://cpan.metacpan.org/authors/id/D/DC/DCANTRELL/Test-Differences-0.72.tar.gz"
-      sha256 "648844b9dcb7dae6f9b5a15c9359d0f09de247a624b65c4620ebff249558f913"
+      url "https://cpan.metacpan.org/authors/id/D/DC/DCANTRELL/Test-Differences-0.73.tar.gz"
+      sha256 "3c113f4e25c38323a3fe5992d30c337264d00ef872aecfd2d9431ca8ea0083e2"
     end
 
     resource "Test::Fatal" do
-      url "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Test-Fatal-0.018.tar.gz"
-      sha256 "b8d2cccf9ee467271bc478f9cf7eba49545452be9302ae359bc538b8bf687cd6"
+      url "https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Test-Fatal-0.019.tar.gz"
+      sha256 "d8f6b6c87bb399a7d60c295a94a4b741a85b23889cfd6b72f1ff62f0c55cf70b"
     end
 
     resource "Text::Diff" do
-      url "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Diff-1.45.tar.gz"
-      sha256 "e8baa07b1b3f53e00af3636898bbf73aec9a0ff38f94536ede1dbe96ef086f04"
+      url "https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Diff-1.46.tar.gz"
+      sha256 "3fc983e3140fa2580250bbcf2b52e2acbdbc5abda4374c3be78235905d8ca8eb"
     end
 
     resource "Text::Glob" do
@@ -393,8 +393,8 @@ class Biber < Formula
     end
 
     resource "Time::Date" do
-      url "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.34.tar.gz"
-      sha256 "4571da8fad4393e7051be0098bd3ad028b3c60c2d75adf88b1f81b912154d6d2"
+      url "https://cpan.metacpan.org/authors/id/J/JA/JACOBG/Time-Date-0.05.tar.gz"
+      sha256 "be3d91971289d922ccffe05a6fd53fea5aff0820d8ea265f65e6c387296ea971"
     end
 
     resource "Try::Tiny" do
@@ -403,23 +403,23 @@ class Biber < Formula
     end
 
     resource "URI" do
-      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.34.tar.gz"
-      sha256 "de64c779a212ff1821896c5ca2bb69e74767d2674cee411e777deea7a22604a8"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-5.40.tar.gz"
+      sha256 "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63"
     end
 
     resource "Variable::Magic" do
-      url "https://cpan.metacpan.org/authors/id/V/VP/VPIT/Variable-Magic-0.64.tar.gz"
-      sha256 "9f7853249c9ea3b4df92fb6b790c03a60680fc029f44c8bf9894dccf019516bd"
+      url "https://cpan.metacpan.org/authors/id/V/VP/VPIT/Variable-Magic-0.65.tar.gz"
+      sha256 "457bfb1b2369e44c0e2ef3e7b61580831107cbeebf0f5d8c4b9b02368550b91e"
     end
 
     resource "WWW::RobotRules" do
-      url "https://cpan.metacpan.org/authors/id/G/GA/GAAS/WWW-RobotRules-6.02.tar.gz"
-      sha256 "46b502e7a288d559429891eeb5d979461dd3ecc6a5c491ead85d165b6e03a51e"
+      url "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/WWW-RobotRules-6.03.tar.gz"
+      sha256 "8522b532935a11bfa688c2e113bac66729df4851be50c2c26d4b06f45fade472"
     end
 
     resource "XML::LibXML" do
-      url "https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/XML-LibXML-2.0210.tar.gz"
-      sha256 "a29bf3f00ab9c9ee04218154e0afc8f799bf23674eb99c1a9ed4de1f4059a48d"
+      url "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-LibXML-2.0213.tar.gz"
+      sha256 "2af21c5d61ac34ea26a5fabf15ba5a5841e648f7189db3e33b6f28b5489802ab"
     end
 
     resource "XML::LibXSLT" do
@@ -469,8 +469,8 @@ class Biber < Formula
   end
 
   resource "Business::ISBN::Data" do
-    url "https://cpan.metacpan.org/authors/id/B/BR/BRIANDFOY/Business-ISBN-Data-20260812.001.tar.gz"
-    sha256 "b612b851278cad0cb9b20cef7d90ddf10b6aeb4593145eab2e858306a63000fb"
+    url "https://cpan.metacpan.org/authors/id/B/BR/BRIANDFOY/Business-ISBN-Data-20261128.001.tar.gz"
+    sha256 "ab22df2fd21220bd8c819f305683bc21203fffae77443e2530a11be514f93646"
   end
 
   resource "Business::ISMN" do
@@ -509,8 +509,8 @@ class Biber < Formula
   end
 
   resource "DateTime::Locale" do
-    url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-Locale-1.45.tar.gz"
-    sha256 "1bc56dc2ff4b3152612e1d474ca65071ae2c00912e3fa4bc6f5a99e5e7a1da68"
+    url "https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-Locale-1.47.tar.gz"
+    sha256 "c0b25e1cdb2825d4469b96c7bbd1d7f20c5fc5fc5ae7f5e2bf6e69e08bfb9ecd"
   end
 
   resource "Encode::EUCJPASCII" do
@@ -569,8 +569,8 @@ class Biber < Formula
   end
 
   resource "Log::Log4perl" do
-    url "https://cpan.metacpan.org/authors/id/E/ET/ETJ/Log-Log4perl-1.57.tar.gz"
-    sha256 "0f8fcb7638a8f3db4c797df94fdbc56013749142f2f94cbc95b43c9fca096a13"
+    url "https://cpan.metacpan.org/authors/id/M/MS/MSCHILLI/Log-Log4perl-1.58.tar.gz"
+    sha256 "48765ea8efb096fec1418e6b1ef8379845c607506fe7e63561cd1b41dd3efef6"
   end
 
   resource "MIME::Charset" do
@@ -579,8 +579,8 @@ class Biber < Formula
   end
 
   resource "Mozilla::CA" do
-    url "https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261020.tar.gz"
-    sha256 "1aeed97a463389e582e085e82de03ae0bffae74d46cf8ee4c511341e5508c21d"
+    url "https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261105.tar.gz"
+    sha256 "b29dfd05d0f0038091fab9d7a184e8e476bc24fb5de5963cd23d21d262e0be10"
   end
 
   resource "PerlIO::utf8_strict" do
@@ -594,8 +594,8 @@ class Biber < Formula
   end
 
   resource "Text::BibTeX" do
-    url "https://cpan.metacpan.org/authors/id/A/AM/AMBS/Text-BibTeX-0.91.tar.gz"
-    sha256 "3f0113cf8fe71dc7484636dc8e2a581637ecbcc82d0be29bbd46d0bf3f8cdb37"
+    url "https://cpan.metacpan.org/authors/id/A/AM/AMBS/Text-BibTeX-1.00.tar.gz"
+    sha256 "8c67d5c85bb11720eeb01776cdddece4dc7d1480b73b9676799f95b6ea97021c"
   end
 
   resource "Text::CSV" do
@@ -604,8 +604,8 @@ class Biber < Formula
   end
 
   resource "Text::CSV_XS" do
-    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/Text-CSV_XS-1.64.tgz"
-    sha256 "65c5662d4fe8ef3039a1b32f641634d0aae6ab10eabbb24f740c75332f2caf30"
+    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/Text-CSV_XS-1.65.tgz"
+    sha256 "4f0c16457c87def295a994e9c4ba397a8baafad96cefaf2d61483125f90ff974"
   end
 
   resource "Text::Roman" do
@@ -659,11 +659,6 @@ class Biber < Formula
     all_resources = (start_with_resources & all_resources) | all_resources
     all_resources.each do |r_name|
       resource(r_name).stage do
-        # fix libbtparse.so linkage failure on Linux
-        if r_name == "Text::BibTeX" && OS.linux?
-          inreplace "inc/MyBuilder.pm", "-lbtparse", "-Wl,-rpath,#{libexec}/lib -lbtparse"
-        end
-
         if File.exist? "Makefile.PL"
           system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}"
           system "make"
