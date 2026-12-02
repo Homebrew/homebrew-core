@@ -6,6 +6,7 @@ class Openvino < Formula
   url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.0.tar.gz"
   sha256 "d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da"
   license "Apache-2.0"
+  revision 1
   compatibility_version 9
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
 
