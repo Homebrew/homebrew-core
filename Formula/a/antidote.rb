@@ -6,8 +6,8 @@ class Antidote < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7a429d104170b1469e3d1374cb4c38dd2d5c530584512972632933d80487a718"
-    sha256 cellar: :any_skip_relocation, all: "6b13194def1ceea882359e1d9783839a23bbae4f024f8f776d8b972c6ff6ec96"
+    manifest_sha256 "dbd2059f5b8f835d44d90e3f09d4a996cf1fb7f2140219b60014264977d6da90"
+    sha256 cellar: :any_skip_relocation, all: "7174d91d2f54fd0a4529f09e60ea53f740c411f64ed5b306746a9fb4b3b73dce"
   end
 
   uses_from_macos "zsh"
