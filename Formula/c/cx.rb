@@ -1,8 +1,8 @@
 class Cx < Formula
   desc "CLI for querying and managing Coralogix observability data"
   homepage "https://github.com/coralogix/cx-cli"
-  url "https://github.com/coralogix/cx-cli/archive/refs/tags/v0.1.37.tar.gz"
-  sha256 "759d1d7bd971bb850053dd13e59e9076b8f193ded2569c72338a378dd89bc29b"
+  url "https://github.com/coralogix/cx-cli/archive/refs/tags/v0.1.38.tar.gz"
+  sha256 "e5b47b0ad24cef698154ae0cfa01c47677670503fb0285eba0328cfa5e67a33f"
   license "Apache-2.0"
 
   bottle do
