@@ -1,8 +1,8 @@
 class Xmake < Formula
   desc "Cross-platform build utility based on Lua"
   homepage "https://xmake.io/"
-  url "https://github.com/xmake-io/xmake/releases/download/v3.1.2/xmake-v3.1.2.tar.gz"
-  sha256 "0e068e76c66dddd87573a31b77f37c8c4ebe7d50b0fb48d507dcb902c77e6cc4"
+  url "https://github.com/xmake-io/xmake/releases/download/v3.1.3/xmake-v3.1.3.tar.gz"
+  sha256 "b995cc16378bc826661537e1caed2d5b9c25d10581370e80086670b85d6b71ed"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/xmake-io/xmake.git", branch: "dev"
