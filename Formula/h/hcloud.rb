@@ -7,12 +7,12 @@ class Hcloud < Formula
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "19657c9dde47d33cfe6915a76576f60fa29f62f82c37f9bdbf5b981b61214744"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb11155326609b2eb85c32b5457bbaaebf6dfc17e59dcd10e8976e4eed5f9389"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d64f6c47bb1f61a6437c44bcc3d18e6148a3d12b64bf95b7a7562fc210b476c1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "581693ca986a15005c432155ed91137c7d76dbeb857157382fb68c15edfab02d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fd5eea54f2f143dd3124cf05fefd99ea18ed5ae3bf96499649847934faffbc36"
-    sha256 cellar: :any,                 x86_64_linux:      "9ace960a8cf4afd1a3f87aeecb98e424cf1db1dda083101e3264aa21764d07a0"
+    manifest_sha256 "b5488acde9bab48b9ff8903b73e4c5e6ef9dab217b73bcc20224518c985d830a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe3f646a306d22f1f276309d525576d97ea540bc51e2ab889643c7aca5a2569e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e744599197288ccb0fad08467b94006359e30a69c0f3cb807855d638f53739ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b6df6931cf1fb852c6b5cb95356dc8a0fa5fb8046601069e8bc8ac5996612a3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e8ca8ce4b9038b17fb4bca512cd77fcdebc179c8a755b1d51081b5c0c1b26efa"
+    sha256 cellar: :any,                 x86_64_linux:      "c1cf9a955170566865c8cd73987b8072c942b2e8584cd4382056dce959bdeb40"
   end
 
   depends_on "go" => :build
