@@ -1,8 +1,8 @@
 class Postgraphile < Formula
   desc "GraphQL schema created by reflection over a PostgreSQL schema"
   homepage "https://www.graphile.org/postgraphile/"
-  url "https://registry.npmjs.org/postgraphile/-/postgraphile-5.2.1.tgz"
-  sha256 "a25fde87ae5e7b3ed1cfd70e3f757be04c009c9f188febc497b948513d39bba0"
+  url "https://registry.npmjs.org/postgraphile/-/postgraphile-5.2.2.tgz"
+  sha256 "db5f2d8cbee8bf4bd4b303c1911f1617d366c6adf16a386cc345522e92a1bdbe"
   license "MIT"
 
   bottle do
