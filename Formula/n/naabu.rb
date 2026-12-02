@@ -1,18 +1,18 @@
 class Naabu < Formula
   desc "Fast port scanner"
   homepage "https://docs.projectdiscovery.io/tools/naabu/overview"
-  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "6eee1b4b4c9b4b5eb19f175c2ac67e04babc6290f937b9c72fca0b1183e3fe47"
+  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "8cb095524a70f4d53ec9446aa240725e203b5a295f378952a4ab52a86adf5a4f"
   license "MIT"
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "24df1c20992198eb6d91ec31ef05c097978dd82fd4908e54062c822f8523584e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43eaf2ff0a6310150d63af7f0cdff1ca2827347707391956b42d69ab674a3cff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e12d1745a05845af476aba7e0d9c7c49fe57872c81564cce1c312976722b8e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2443dc47eea700044e9c0a02eb09c2bad20388bf8d5dcbe17abf83265cc31600"
-    sha256 cellar: :any,                 arm64_linux:       "9234f71b59a2a79453b47dd23549236f6f81ad715466bfcc4353fa506e6cd5f9"
-    sha256 cellar: :any,                 x86_64_linux:      "ae2a47bdb85536670cd643a5aa1eae5bb9a8daaa198a37e6c8a4c78ec4daa5cf"
+    manifest_sha256 "349bffcbc6e038b4500c49d77abde3a9ebdf3deaaddb6d6c80e533b68349d050"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531915f166350f04cb16ee16350a1954556c05c25d6ef1e7e764a647a4ba59bf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e72af13df4ab310f80c7ba20bcf84236dd3c5d10c3b8823a644b23d66e1846b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39401cb43789d8b20eb3285c54eec4230a84cda90909586dbd28039e816672b6"
+    sha256 cellar: :any,                 arm64_linux:       "8fe349a0a499967465e49e043f54ec074e130113f0a6c232977a279321b44195"
+    sha256 cellar: :any,                 x86_64_linux:      "3b2b09eeecc945d2cb9ba95548897a0aaf9667ec86e043fe2d4257387cbf2e7a"
   end
 
   depends_on "go" => :build
