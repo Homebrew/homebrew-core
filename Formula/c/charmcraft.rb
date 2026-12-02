@@ -10,12 +10,12 @@ class Charmcraft < Formula
   head "https://github.com/canonical/charmcraft.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8e6b0aaf4eb6a6013e3baa594ecdd2b821708994dfc7dae5cb0ffee8fff69417"
-    sha256 cellar: :any, arm64_golden_gate: "c990f8611999114b86792885610f26a8dd25c7a8efd3fe62e9157a1e2d59495c"
-    sha256 cellar: :any, arm64_tahoe:       "8864057d0605e3f875bd21586964a73b9f81f6c817c0c384acc83bd56f5a0f09"
-    sha256 cellar: :any, arm64_sequoia:     "31f5570c5620c782ae8416399b8fe6d2e46df6d0098273ff473905493c540d00"
-    sha256 cellar: :any, arm64_linux:       "effd94b80ab3aa5f460f816431270d6f08cfc2004bce56d172492e4b9f62dce1"
-    sha256 cellar: :any, x86_64_linux:      "1ca9294ef547c7386cba4859932e06ca0c89c45fb056de4a79f19ea06563f7b7"
+    manifest_sha256 "b13f71c3c2c38caa1bd262dd906c0b45ce215c1985a4051d065670210a83fa83"
+    sha256 cellar: :any, arm64_golden_gate: "cf9775bacc33f5dcc80934bb6fe18649d8753d508e0fc34365a9e401b88cdbb5"
+    sha256 cellar: :any, arm64_tahoe:       "39c9e4cc722a05aff88574656fc052c65d6da784ea6df2587495944c0f99fe28"
+    sha256 cellar: :any, arm64_sequoia:     "c32c8c1b70f9aa1fcd711f5e60e319fbb638f228cc3bd2bbb52cf2bb7127dc07"
+    sha256 cellar: :any, arm64_linux:       "6696ec5e8db4e35aaf773f76317c159052f94c73f18b95ea3adbde25b03fb480"
+    sha256 cellar: :any, x86_64_linux:      "408ac58d44835aafa0f438896d154f7bf487e3e8bd231f4b4d876bcecd2a78bb"
   end
 
   depends_on "certifi" => :no_linkage
