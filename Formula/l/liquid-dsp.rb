@@ -1,8 +1,8 @@
 class LiquidDsp < Formula
   desc "Digital signal processing library for software-defined radios"
   homepage "https://liquidsdr.org/"
-  url "https://github.com/jgaeddert/liquid-dsp/archive/refs/tags/v1.8.3.tar.gz"
-  sha256 "18fa83b73db8bb6fe6ea0376e4b5aecf8645970f4604d10d9dadbf609f3f95e2"
+  url "https://github.com/jgaeddert/liquid-dsp/archive/refs/tags/v1.8.4.tar.gz"
+  sha256 "c1c790b410df539464d99786b1e7af5fcab1376da0bd8d4763a971528ebcd35c"
   license "MIT"
   compatibility_version 1
 
