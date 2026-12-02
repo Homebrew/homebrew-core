@@ -1,8 +1,8 @@
 class Morphe < Formula
   desc "Desktop app and CLI for patching Android apps with Morphe"
   homepage "https://github.com/MorpheApp/morphe-desktop"
-  url "https://github.com/MorpheApp/morphe-desktop/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "25809adecdd7e8fb7d3aaac9f6c53d7d482c05d8a1c0fac42050d1d56c35f3a1"
+  url "https://github.com/MorpheApp/morphe-desktop/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "fc90e40e428d30358c55f7458236ab9d6c55581adb929bc5b9357435cc6fa8f8"
   license "GPL-3.0-only"
 
   bottle do
@@ -18,8 +18,8 @@ class Morphe < Formula
   depends_on "openjdk"
 
   resource "morphe-patcher" do
-    url "https://github.com/MorpheApp/morphe-patcher/archive/refs/tags/v2.7.0.tar.gz"
-    sha256 "b72d1645ccab87b40ca2a6c22b7d6cbf569ca02db5692848fa09f7d3c43a8335"
+    url "https://github.com/MorpheApp/morphe-patcher/archive/refs/tags/v2.8.0.tar.gz"
+    sha256 "83d109e1354cf94ae423ce09fd5ff0616f2dbd8b825d0aa9a64a84d03be2d707"
 
     livecheck do
       url "https://raw.githubusercontent.com/MorpheApp/morphe-desktop/refs/tags/v#{LATEST_VERSION}/gradle/libs.versions.toml"
