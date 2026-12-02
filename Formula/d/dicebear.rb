@@ -1,8 +1,8 @@
 class Dicebear < Formula
   desc "CLI for DiceBear - An avatar library for designers and developers"
   homepage "https://www.dicebear.com"
-  url "https://registry.npmjs.org/dicebear/-/dicebear-11.0.0.tgz"
-  sha256 "642da1c89ca4826989581456d22c295e8e8337efaab3b3e16dce40ffedff9d47"
+  url "https://registry.npmjs.org/dicebear/-/dicebear-11.1.0.tgz"
+  sha256 "dfe49d9fc6a2d628f39910343ed16eaed9d468b3cb2d2525889d6900aad3b707"
   license "MIT"
 
   bottle do
@@ -28,11 +28,19 @@ class Dicebear < Formula
   resource "node-addon-api" do
     url "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz"
     sha256 "4cd65698541b19a33f798f1dc25c02c6ed1c9d7749b8824b1a1ccecdd197c8ea"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.0.2.tgz"
-    sha256 "1b1524d914331bd01312729e31a828192d53af84e113dacb6e36afabb6c21a6d"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
+    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+
+    livecheck do
+      url :url
+    end
   end
 
   def install
