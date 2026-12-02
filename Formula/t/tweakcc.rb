@@ -1,17 +1,17 @@
 class Tweakcc < Formula
   desc "Customize your Claude Code themes, thinking verbs, and more"
   homepage "https://github.com/Piebald-AI/tweakcc"
-  url "https://registry.npmjs.org/tweakcc/-/tweakcc-4.4.0.tgz"
-  sha256 "125b94a0c97743f3374071c78a3fc22829c5ee9497a7740a5f652ba7629d8d9d"
+  url "https://registry.npmjs.org/tweakcc/-/tweakcc-4.5.0.tgz"
+  sha256 "145d7f646f1309852bb9d606191db40a30e198470d41fec0681200dc5435ba94"
   license "MIT"
 
   bottle do
-    manifest_sha256 "50747e35dd00ee432c374406f564cd18ce20cf96af1cf3dc04b2c7ad40954c45"
-    sha256 cellar: :any,                 arm64_golden_gate: "73a0512717497d37f9e4047377bb103cbd10bbf7874961549b3625677708cc66"
-    sha256 cellar: :any,                 arm64_tahoe:       "73a0512717497d37f9e4047377bb103cbd10bbf7874961549b3625677708cc66"
-    sha256 cellar: :any,                 arm64_sequoia:     "73a0512717497d37f9e4047377bb103cbd10bbf7874961549b3625677708cc66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "394d75d35dacac8c6dc3d0a52220ef61af9f3922dd517764de9cb48a03afca68"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2d003892c057de3fe596abd3a3320098ab7571332a2ce36aefecb64c987ac0e9"
+    manifest_sha256 "e4b90634c9726564c691d8b1ec573f37deb6935e81e1cdba08e2ba9398e4ab44"
+    sha256 cellar: :any,                 arm64_golden_gate: "efb8c7c223b49c4c3562f92908219f28653c51ef7dbc88d75c0f204630b8c249"
+    sha256 cellar: :any,                 arm64_tahoe:       "efb8c7c223b49c4c3562f92908219f28653c51ef7dbc88d75c0f204630b8c249"
+    sha256 cellar: :any,                 arm64_sequoia:     "efb8c7c223b49c4c3562f92908219f28653c51ef7dbc88d75c0f204630b8c249"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "248ea1c8c78e850ac81a6c170dc21fbc373b1f6e1beb8771ed1f0554a346a52c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "571a663b5f9ac8be2eee8a8c2dc5b06b602014421dbe188a2caa557c3390b339"
   end
 
   depends_on "node"
