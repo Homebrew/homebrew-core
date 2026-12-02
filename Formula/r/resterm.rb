@@ -7,12 +7,12 @@ class Resterm < Formula
   head "https://github.com/unkn0wn-root/resterm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ec4ae20887bb665a7099a8961fb172ad1ce48b00f2fdf4c0d864162ee3f8d0a8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39a0b3f59727c96e2c98ba1fe91903bbe57838732db95674ca23c25e638105ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39a0b3f59727c96e2c98ba1fe91903bbe57838732db95674ca23c25e638105ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39a0b3f59727c96e2c98ba1fe91903bbe57838732db95674ca23c25e638105ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "17831f30247b369cec25ade978048927f0f79800f05cbd4e866ea7c21d10ae85"
-    sha256 cellar: :any,                 x86_64_linux:      "a538010d6ea7effed1f810a327acc958990bfc677cb30aed93fc8f3084555e6a"
+    manifest_sha256 "61d04b5b30be6af1664ce490fefe193798e1f146e6ef732b5d39d2af5815ed54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5685da11c48b428395398248559a3522c9d146759d95e078f993945d7c10b719"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5685da11c48b428395398248559a3522c9d146759d95e078f993945d7c10b719"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5685da11c48b428395398248559a3522c9d146759d95e078f993945d7c10b719"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c90c3a1e272ce46cb477a1ac0e6e8d7d47f9520bc4fe1a1550b331fd5679c841"
+    sha256 cellar: :any,                 x86_64_linux:      "9d59d0efc31bee991f981fbf93ec1843a6f758a631fc3414ef7d92403292151f"
   end
 
   depends_on "go" => :build
