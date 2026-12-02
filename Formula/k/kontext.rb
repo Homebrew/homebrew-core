@@ -1,14 +1,14 @@
 class Kontext < Formula
   desc "Identity, credentials, and governance for AI agents"
   homepage "https://kontext.security"
-  url "https://github.com/kontext-security/kontext/archive/refs/tags/v1.25.0.tar.gz"
-  sha256 "7c149c7c549275df9e2ec524226099933c0fdaaf92ddfdbccd204862ccb2f117"
+  url "https://github.com/kontext-security/kontext/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "9ad7219bb0d569f05de352269a2d80ca62c9207e68731161cbea4883732b8273"
   license "MIT"
   head "https://github.com/kontext-security/kontext.git", branch: "main"
 
   bottle do
-    manifest_sha256 "eceb46a76bd8f745d6d79e28f8d6e318e69a9d0eb60c2ad555ebf316f1bf2939"
-    sha256 cellar: :any_skip_relocation, all: "8d30f75a504db5aed861d2a27de5d3a677ce10eecf38127b9c29350f434f9ec3"
+    manifest_sha256 "6877185c9deddb4630eb9059972e55e4525814fd266b9ebc13e54e674a8a9990"
+    sha256 cellar: :any_skip_relocation, all: "d13d5bca16e6445363c80025d52a1fe685d42e43cca4b9f20956a89e6131e186"
   end
 
   depends_on "go" => :build
