@@ -9,12 +9,12 @@ class Planoai < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "877aa6a29e802e4a3defe6cd5cc4da8b1c69a60647466d250f211f0c7c6e2aa9"
-    sha256 cellar: :any, arm64_golden_gate: "afe9d0676ad7fa6b79d9f4206bf29339b502984ac22a274ecccad0a6969bcc40"
-    sha256 cellar: :any, arm64_tahoe:       "9e07db65ec422b202e4a456aaba9210ea8503b4b559a8a7ba4b2a62d64decbba"
-    sha256 cellar: :any, arm64_sequoia:     "c54131672031feb05517fbbf7101f32738a097e78fc3347cedfe9ba9e73bf8db"
-    sha256 cellar: :any, arm64_linux:       "70de557982bc019e1ec276bd883bf2241bac47eb6fc662e2d8afa96c71e5f1b2"
-    sha256 cellar: :any, x86_64_linux:      "8dfc9149dcef2278f8b6cec3331a10375a70367115700a4cb6799d613037977c"
+    manifest_sha256 "9c570dff5f25dee324f3b92d69b20e20363db556474c0b90e749014e5cde334d"
+    sha256 cellar: :any, arm64_golden_gate: "7017a108d40ed68ee8a878a354b793789f4867a7d3bb3fa836e13c66855bfae8"
+    sha256 cellar: :any, arm64_tahoe:       "46a92e7c5bcc2ccc3f8ec7146a1f49bee63051319968072fec2aa9280d5c4547"
+    sha256 cellar: :any, arm64_sequoia:     "175e79a0c4fd3b9396953aceaa9c3e2490d57eaff8c8440e2ae131c68a7c2000"
+    sha256 cellar: :any, arm64_linux:       "df13cbf49d9a3f37d0abcfe47b2cdf5d4581d6301f7bf796f582430c1da668e7"
+    sha256 cellar: :any, x86_64_linux:      "97c4b021d41cc0c5864607e5a531a39b4b224568d46083db16d9d740c3971c22"
   end
 
   depends_on "certifi" => :no_linkage
