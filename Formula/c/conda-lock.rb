@@ -9,12 +9,12 @@ class CondaLock < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "c92216235c00b4db54054e37d99631566123342abd5ac9df77b3e7fc54d31ea6"
-    sha256 cellar: :any, arm64_golden_gate: "a324090142c5320d36c6a1c98a0ab1b9156dac4f721d9cf062e031e76867ae6a"
-    sha256 cellar: :any, arm64_tahoe:       "d4e32614581df22e1f5256fb351405e2c987a5af95741068b488c36e10ce5e52"
-    sha256 cellar: :any, arm64_sequoia:     "dc23ab5aa8adc84a666ed2ef048a924041cf2cef57d923a9d67f7dc5ee14781e"
-    sha256 cellar: :any, arm64_linux:       "9c5db258a1b05e017f63aa207e01d9953b2c1a7478b922b2be5230ce213bdb38"
-    sha256 cellar: :any, x86_64_linux:      "c742e50714d0512d04ace25ceb0c64663a70b8485fe244e3ab905471a9c9627a"
+    manifest_sha256 "a71ec79b570559e3e9ac2670da6505dc131650feb567dfdb622379424ac37ea4"
+    sha256 cellar: :any, arm64_golden_gate: "aa34263cc8e3157249ae65abe7c9a8bc3e21dc16f2823433636b92eca3eb8439"
+    sha256 cellar: :any, arm64_tahoe:       "b52eee18898f870340863558c5de2464dd9b39120021c5ed61689d01de626656"
+    sha256 cellar: :any, arm64_sequoia:     "16d303df7f94d8a063c5b07d5cc1e196ab42f779b5ea6ba250f2a7c2d9ed5463"
+    sha256 cellar: :any, arm64_linux:       "76148cafd8ffd6353b20cac9f118ba1dbeed0a5a61b01faf459d9a9bec1b004d"
+    sha256 cellar: :any, x86_64_linux:      "5f1a5d570eb964bbc2429e5bf40c40f849d861c65fea01f1a6234e831928ea5d"
   end
 
   depends_on "rust" => :build # for cachecontrol, uv-backend
