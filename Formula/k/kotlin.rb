@@ -1,8 +1,8 @@
 class Kotlin < Formula
   desc "Statically typed programming language for the JVM"
   homepage "https://kotlinlang.org/"
-  url "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-  sha256 "7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+  url "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+  sha256 "eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -15,8 +15,8 @@ class Kotlin < Formula
   end
 
   bottle do
-    manifest_sha256 "adf90f4e3aaa51d8d3a0ef4e9943659a8d7727a98162c1c8606356dc688ec560"
-    sha256 cellar: :any_skip_relocation, all: "45a2d7b02d60962892ad23b601ea2e225a69fc420bbb1a6bd60e447b485e8b1b"
+    manifest_sha256 "0f9d6ea0f3ef0f201a3be2ae7e06bcd6245c8ee80fe74cc2323007403854a305"
+    sha256 cellar: :any_skip_relocation, all: "33abb03f1d993d6a5584f2f0b83a7ccac7189adcb07707b7d5e499a2f083b329"
   end
 
   depends_on "openjdk"
