@@ -7,12 +7,12 @@ class Berglas < Formula
   head "https://github.com/GoogleCloudPlatform/berglas.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ab5bf45cceb77d77335410520bcb3ae11d5ee77d6cffb42fee0ca1e30cc3906f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8ed3fd4a67b45464d4dd6327e778b2cb1d0fd4a8a135319530e85bd640c523f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8ed3fd4a67b45464d4dd6327e778b2cb1d0fd4a8a135319530e85bd640c523f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8ed3fd4a67b45464d4dd6327e778b2cb1d0fd4a8a135319530e85bd640c523f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ab57f5e65ab0418a1b74fc05270bc7567ecf70baa8adc944f0a4dbcc8cf8c672"
-    sha256 cellar: :any,                 x86_64_linux:      "eda56f9d06147328427f682f944efb96ae621daf77084194c633f87c3add9900"
+    manifest_sha256 "a1ff60bc164b44dccf3444c9aac2f18c5c6577fa758f9792672a88dd7b61a131"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "376253482aa1ee139666b0098a8e70b12f5102442a295e730b76ac1566978978"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "376253482aa1ee139666b0098a8e70b12f5102442a295e730b76ac1566978978"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "376253482aa1ee139666b0098a8e70b12f5102442a295e730b76ac1566978978"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "430126697547fb12d4813e9f075e0c4305337e54f2bcb80737c43c6d0bdee476"
+    sha256 cellar: :any,                 x86_64_linux:      "d2023e77d214bb26a8903c42728a709b9e9d75e02a6b4946a4254b6e6bbcc725"
   end
 
   depends_on "go" => :build
