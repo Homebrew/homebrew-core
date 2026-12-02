@@ -1,19 +1,19 @@
 class Rocksdb < Formula
   desc "Embeddable, persistent key-value store for fast storage"
   homepage "https://rocksdb.org/"
-  url "https://github.com/meta/rocksdb/archive/refs/tags/v11.13.2.tar.gz"
-  sha256 "6f12f408c4876175b1de73cfefcdd1baf0001ad8d799c1a09320d96e4fd213b5"
+  url "https://github.com/meta/rocksdb/archive/refs/tags/v11.14.0.tar.gz"
+  sha256 "a3a87c445afaa04f4ba3b3d748c2034f1d63a70ae21bcd02c072f7b30e79f5ae"
   license any_of: ["GPL-2.0-only", "Apache-2.0"]
   compatibility_version 1
   head "https://github.com/meta/rocksdb.git", branch: "main"
 
   bottle do
-    manifest_sha256 "87a4c381f0181f4eda42919baaa30485c1d5a87a70114b81117c6d5bbc7f2c61"
-    sha256 cellar: :any, arm64_golden_gate: "75c6e65f6696628acab9f30c102a41252bc4bc55a5500facc57aef34898a49bc"
-    sha256 cellar: :any, arm64_tahoe:       "fa3a8a1145f322367a7147218762e953720044d5b0e12a8026024f11daa9bcfa"
-    sha256 cellar: :any, arm64_sequoia:     "9756134dfd66fe4216b5ae363ebcff27e2f521be6284afb26a62a6a9ab581e71"
-    sha256 cellar: :any, arm64_linux:       "014e1fc4f74967493cd40231a2bd4a2cea53eaecc750a67376a9b88257728a41"
-    sha256 cellar: :any, x86_64_linux:      "d25dda6c5e9ed465b87f3dd3f8acb81daa1b8cc62a2939428f32da75db67d30c"
+    manifest_sha256 "43679f73c9981c4714ecf0381977ef7756ef9ead177725d6fc0bad3d73534750"
+    sha256 cellar: :any, arm64_golden_gate: "68a4e1cc4542ff4f9c33f470b76c89fd5060b1fdcf7ff469f59b8e21ad4f5af4"
+    sha256 cellar: :any, arm64_tahoe:       "d1cf08a2b651bd4480d87f75742101975ff3d1c4985a35ab75c5f22fb1fb4f9f"
+    sha256 cellar: :any, arm64_sequoia:     "6c53838d5748decd884868eb876cbb7448ff7abff1d42213b3ba205e1b3a2833"
+    sha256 cellar: :any, arm64_linux:       "df2c3193a7799e912a354dca0c29cc382b1dfd5f75b3f12c84754ebaaf6c9ad9"
+    sha256 cellar: :any, x86_64_linux:      "fd3c8cf976f281657c4cd562f94e14386c1f36f98cf3831319cdb747ddd5b875"
   end
 
   depends_on "cmake" => :build
