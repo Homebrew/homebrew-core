@@ -1,17 +1,17 @@
 class Wrangler < Formula
   desc "CLI tool for Cloudflare Workers"
   homepage "https://developers.cloudflare.com/workers/"
-  url "https://registry.npmjs.org/wrangler/-/wrangler-4.169.1.tgz"
-  sha256 "93107daf49419d6522698b929bb114f4ed167c34d4ce456b91d2aec10532e6bb"
+  url "https://registry.npmjs.org/wrangler/-/wrangler-4.170.0.tgz"
+  sha256 "9b2b6c2db57390b1793d0a70512601a1a24746ca44069283e3c85641c9cd23b1"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "f762752cb43b777a8a70dd9b6271f33ffe1883f883ae27900715ceb4a2ac7245"
-    sha256 cellar: :any, arm64_golden_gate: "a6876a2a1c8a3394a0494d8c4fe6708d3e4b80760a74c5724c8b332c72a1ce81"
-    sha256 cellar: :any, arm64_tahoe:       "a6876a2a1c8a3394a0494d8c4fe6708d3e4b80760a74c5724c8b332c72a1ce81"
-    sha256 cellar: :any, arm64_sequoia:     "a6876a2a1c8a3394a0494d8c4fe6708d3e4b80760a74c5724c8b332c72a1ce81"
-    sha256 cellar: :any, arm64_linux:       "da7e33cc56aa4b5bab7438ca427ae4ac00429922558d8a875c7914e2f7fd1418"
-    sha256 cellar: :any, x86_64_linux:      "b534196798dd3e9e8c47e6b13668c7a2778889ec84c58863437f93e200528767"
+    manifest_sha256 "511a6bab91593bd170e57d0ace6edb09ca5a9959be77a6a8acd4ecb95fac07af"
+    sha256 cellar: :any, arm64_golden_gate: "3f3e590e818b6caded8c3d80ed963d87f679ab0a27113f5ba19cf4f3a7b95cae"
+    sha256 cellar: :any, arm64_tahoe:       "3f3e590e818b6caded8c3d80ed963d87f679ab0a27113f5ba19cf4f3a7b95cae"
+    sha256 cellar: :any, arm64_sequoia:     "3f3e590e818b6caded8c3d80ed963d87f679ab0a27113f5ba19cf4f3a7b95cae"
+    sha256 cellar: :any, arm64_linux:       "52202c86c41a6ee0f62b618d2ad4eb7a61194c1b1619909198c3c07448815bd0"
+    sha256 cellar: :any, x86_64_linux:      "3435b1fee314bf2c2a4db10f5859f24ef64504fd4c088c03f585dff826cb2a6d"
   end
 
   depends_on "node"
