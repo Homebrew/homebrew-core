@@ -17,12 +17,13 @@ class Julia < Formula
   end
 
   bottle do
-    manifest_sha256 "622c6c4102d6d0f2fefdf106578809e66059f6d140a2feb2de203b96f8617ca0"
-    sha256 cellar: :any, arm64_golden_gate: "d63fd3799057df4562e21076754305e56657eee7bbe9517ee1e746e24c3b15ff"
-    sha256 cellar: :any, arm64_tahoe:       "6c7a4619906848bdce915f9ded0e71bf8135aca96aa47c8dbe008146463cc5f9"
-    sha256 cellar: :any, arm64_sequoia:     "6a1264fb7d448748ffb37a7969f0b0f800637502b96ba51025f354a656c60b71"
-    sha256 cellar: :any, arm64_linux:       "89fec2b2ff88d41cd9f11845e803601440e04c1ea0fd1d3e194cd22833fec9f4"
-    sha256 cellar: :any, x86_64_linux:      "59ebbbac1b045fce652b4dfb63dc9e33501bfd74e4f05fb63605da329d584a90"
+    rebuild 1
+    manifest_sha256 "79413fb53d2bf76d7d33dfea09db633b662797976623a2659e861833294277ad"
+    sha256 cellar: :any, arm64_golden_gate: "a42109fc93eae5528c6d43177bbb452d0c0bb6d58c60521cfbe81bbd37192c84"
+    sha256 cellar: :any, arm64_tahoe:       "7e2b9925ba19c5aa80c7c698c19f613adf2e697cb7fc1d6c5d7c04acfe8e2dc2"
+    sha256 cellar: :any, arm64_sequoia:     "5d2b265e53d298c6ed6e0748cec21d73fe105b334d1854da25a7fbbadf8cebc3"
+    sha256 cellar: :any, arm64_linux:       "29f6c5af85601e1807bc1c8f3a7a85a9f97f0cca636b4a192bcdfb41b61f11cf"
+    sha256 cellar: :any, x86_64_linux:      "85ae6d9383dc2e8c972bf2b45211d52066122a53b276e1c8f84f53d8a48e43fc"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM
@@ -39,8 +40,8 @@ class Julia < Formula
   depends_on "openblas64" => :no_linkage
   depends_on "openlibm" => :no_linkage
   depends_on "openssl@4"
-  depends_on "p7zip"
   depends_on "pcre2"
+  depends_on "sevenzip"
   depends_on "suite-sparse"
   depends_on "utf8proc"
   depends_on "zstd"
