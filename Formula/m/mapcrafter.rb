@@ -17,6 +17,10 @@ class Mapcrafter < Formula
     sha256 cellar: :any, x86_64_linux:      "70f5bad7f52160393cf446487d7afd8046b7d6eaa0854c707c22bb6ce08b1100"
   end
 
+  # Last release on 2017-06-21, last commit 2020-06-09, needs unmerged patches
+  deprecate! date: "2026-12-01", because: :unmaintained
+  disable! date: "2027-06-01", because: :unmaintained
+
   depends_on "cmake" => :build
   depends_on "boost"
   depends_on "jpeg-turbo"
