@@ -6,14 +6,15 @@ class CondaLock < Formula
   url "https://files.pythonhosted.org/packages/45/6a/193399aabc7fb8266efa13f58aee26d60fe2a29e7d2a332e0e8b7c6139b9/conda_lock-4.1.0.tar.gz"
   sha256 "1556b78f2051bc82409f68c6408c67ae15400f129206752f196d00f1d011b6de"
   license "MIT"
+  revision 1
 
   bottle do
-    manifest_sha256 "c92216235c00b4db54054e37d99631566123342abd5ac9df77b3e7fc54d31ea6"
-    sha256 cellar: :any, arm64_golden_gate: "a324090142c5320d36c6a1c98a0ab1b9156dac4f721d9cf062e031e76867ae6a"
-    sha256 cellar: :any, arm64_tahoe:       "d4e32614581df22e1f5256fb351405e2c987a5af95741068b488c36e10ce5e52"
-    sha256 cellar: :any, arm64_sequoia:     "dc23ab5aa8adc84a666ed2ef048a924041cf2cef57d923a9d67f7dc5ee14781e"
-    sha256 cellar: :any, arm64_linux:       "9c5db258a1b05e017f63aa207e01d9953b2c1a7478b922b2be5230ce213bdb38"
-    sha256 cellar: :any, x86_64_linux:      "c742e50714d0512d04ace25ceb0c64663a70b8485fe244e3ab905471a9c9627a"
+    manifest_sha256 "a71ec79b570559e3e9ac2670da6505dc131650feb567dfdb622379424ac37ea4"
+    sha256 cellar: :any, arm64_golden_gate: "aa34263cc8e3157249ae65abe7c9a8bc3e21dc16f2823433636b92eca3eb8439"
+    sha256 cellar: :any, arm64_tahoe:       "b52eee18898f870340863558c5de2464dd9b39120021c5ed61689d01de626656"
+    sha256 cellar: :any, arm64_sequoia:     "16d303df7f94d8a063c5b07d5cc1e196ab42f779b5ea6ba250f2a7c2d9ed5463"
+    sha256 cellar: :any, arm64_linux:       "76148cafd8ffd6353b20cac9f118ba1dbeed0a5a61b01faf459d9a9bec1b004d"
+    sha256 cellar: :any, x86_64_linux:      "5f1a5d570eb964bbc2429e5bf40c40f849d861c65fea01f1a6234e831928ea5d"
   end
 
   depends_on "rust" => :build # for cachecontrol, uv-backend
@@ -52,8 +53,8 @@ class CondaLock < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -82,13 +83,13 @@ class CondaLock < Formula
   end
 
   resource "dulwich" do
-    url "https://files.pythonhosted.org/packages/01/d1/01adf1db003374db4c2a70f7bae757ddfc39a33d9fb5ab765522b4d339e6/dulwich-1.2.21.tar.gz"
-    sha256 "5d3939f64883e6799614cab708ef4ee9ef415dd6dcad47527cdbb0eea43bf3a2"
+    url "https://files.pythonhosted.org/packages/cd/2f/4ca7c65c6f2f91df18982945a98216421bea467732d8ac8dffb150ec5e5f/dulwich-1.2.22.tar.gz"
+    sha256 "be6ec253943069b5393f7f8c21dcb3f2aea784329829c74fbcc39d98a99f3bb0"
   end
 
   resource "ensureconda" do
-    url "https://files.pythonhosted.org/packages/ad/09/a6c41ba2e9ab10c9652758be3b0130278500084d280bb9bf703b97356191/ensureconda-1.7.0.tar.gz"
-    sha256 "03cf27ffc3c976f4770263ce4fd2740d32de636da30252195b0a8cd9b7e26558"
+    url "https://files.pythonhosted.org/packages/12/73/636b6169547a710ba12bc01df98644a9ab201bf1e371ce3af99774ab04b1/ensureconda-1.8.0.tar.gz"
+    sha256 "9ccb510f65d3618a9e5a8143b34306f687d73e86383e130b6fc1ba243bce6438"
   end
 
   resource "fastjsonschema" do
@@ -97,8 +98,8 @@ class CondaLock < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/a1/cf/05bcdacabdc0aec7dc8e19d76281bd82325df62dae3b6430e9ba57397689/filelock-4.2.10.tar.gz"
-    sha256 "fcc3c0cb8bfe7f4b3bb0e231c04b15dbad068cb3c2515f343d8fde4dce93bd5d"
+    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
+    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
   end
 
   resource "gitdb" do
@@ -167,8 +168,8 @@ class CondaLock < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pkginfo" do
@@ -177,8 +178,8 @@ class CondaLock < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d7/9a/8475be631fb33ca1466915e70fd594c42a4e84b512db650eaa14f90fe75d/platformdirs-4.14.5.tar.gz"
-    sha256 "32e9921db7385aa8169bee4fe9501923e5715ba9fb7ea3b9c69b0d8e0639f7a1"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pyproject-hooks" do
@@ -187,13 +188,13 @@ class CondaLock < Formula
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/68/55/70b46fae646bc6f5cb5e82569949d925cff1c7b5ce20ec4a11e0d977f8c6/python_discovery-1.9.5.tar.gz"
-    sha256 "86279f5d2728bc067de28b7ddc571be2eacc2ae0e7048f8629d2481a0f8848a2"
+    url "https://files.pythonhosted.org/packages/a7/8b/8ba2210506a25f82481d554833e475218d9d36e8bf1bb91649ba7d5ace32/python_discovery-1.9.9.tar.gz"
+    sha256 "6dfa5a9d3bb478eaf4f4e6afe55dc8367ec4bcca61715c7f5542d3c5b2df51e8"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -217,8 +218,8 @@ class CondaLock < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/0e/50/2932d6434608c7d954d0d4f4b71b697260e3b40c802425fc84c1eed12440/semver-3.1.1.tar.gz"
-    sha256 "149b26cabada6f63212f97e94505d21578cb1d280cf714827f328d5e70765fea"
+    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
+    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
   end
 
   resource "setuptools" do
@@ -237,8 +238,8 @@ class CondaLock < Formula
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/08/72/fc01563df95c189a9f65850096bdc205bc2fe37da6c740cd64afaf18d07e/tomlkit-0.15.2.tar.gz"
-    sha256 "83e32755ba1d20d9340bd069ee97e9f6232ba2346b63ffcba425de01f7e327a6"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
   resource "trove-classifiers" do
@@ -252,13 +253,13 @@ class CondaLock < Formula
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/b3/bd/e40ad2df6a9efc1f859ea23d63fd7371cff68252833f182ca9af819bb4d3/virtualenv-21.15.6.tar.gz"
-    sha256 "c8b65c7d206ca6ef18de9352c160b3f04f66fff9f6b0ec8fd31f14688eba52c4"
+    url "https://files.pythonhosted.org/packages/20/e2/3f823c1394acf9e22d1f0e700d0edf3398209e99c04f69bcd50c279913ea/virtualenv-21.15.14.tar.gz"
+    sha256 "6c6e7aaf88064767c75c32a9df92eaa425cee5db4cc21caf031a78d89375d57f"
   end
 
   resource "xattr" do
-    url "https://files.pythonhosted.org/packages/08/d5/25f7b19af3a2cb4000cac4f9e5525a40bec79f4f5d0ac9b517c0544586a0/xattr-1.3.0.tar.gz"
-    sha256 "30439fabd7de0787b27e9a6e1d569c5959854cb322f64ce7380fedbfa5035036"
+    url "https://files.pythonhosted.org/packages/7d/52/0f200beac11d7b6bb6fca01601154369420bcac5551f903894cbc17c8b3e/xattr-1.3.1.tar.gz"
+    sha256 "55003624ea1d4a0e769d803892dd66697fb485f1aab7269dfcfab68ea5bd72f4"
   end
 
   resource "zstandard" do
