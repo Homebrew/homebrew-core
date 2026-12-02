@@ -10,12 +10,12 @@ class Coconut < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8564d29c0b3ffc80e5eddd4bc538757f1e0dd43400c451914f4c4b390d95d63e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b5711df1a372ea118596497d42773cf1b66dc1efa8fbbc8a24cfa7e3aa11dd5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83b74029935d6883589d8c332e52fa345f16c1a4f0c295a387c934f467f6865f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3182ea1727c882e26705415585826a4cbb19003ab2184cbbd3a22aecf99b5c5a"
-    sha256 cellar: :any,                 arm64_linux:       "25925631002573b13265e6859eeb9fde981d48362a66a41666fd2b6f74add494"
-    sha256 cellar: :any,                 x86_64_linux:      "a84ff9b08b9ec076853342af4c39f28ea30590e671a75f1eb8171aae9c046f22"
+    manifest_sha256 "453a5d7ad5deffe347af3831d488db96abe563968acf9a7177670d1b9d7994c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85cf6500c318bedf445d561bd63231295fe457163b52b72bb7cd6a6e5f302a4f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0156bda94af78dc1d3dd4da72867bd06b040c25661366141e5b8bbc1cc34a2b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93852f619e794a8e08b4ca6c66b6d736302356a2c6dfdcd5bd50fe8d81c1b908"
+    sha256 cellar: :any,                 arm64_linux:       "124e787c9db37fea5e93eb57d7742c40f5cd0e00b68235b0b8ba88daa697710b"
+    sha256 cellar: :any,                 x86_64_linux:      "c9bedace3dcd4e8831724b1c25a297d29d6b05af9b85f20db2d34fa35393107e"
   end
 
   depends_on "python@3.15"
