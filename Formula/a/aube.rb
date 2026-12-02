@@ -11,12 +11,12 @@ class Aube < Formula
   end
 
   bottle do
-    manifest_sha256 "31063f7206f262ee0db3209fe07373c33708bb9f1f1d60fdffe5bc2da0fcccfb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79faddb3262b40fc1aa27a7988cf00af5c2ae58670856be450324e0ec3163504"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c48c85876021a9fe2705a9619d6f96cc53dc514d685e0d165e857833250cb7ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a904dd441a7680238fdafb92f48534c366afffa3c0e8ee7f2c51fa2bdc3e5737"
-    sha256 cellar: :any,                 arm64_linux:       "d065eee60cf17816abb54b8e581c110e83356b658e6b57962213760a46d4c8c2"
-    sha256 cellar: :any,                 x86_64_linux:      "a01db8aafc5dded9b66f16379815fe6ebe1a9b3b3e78abecf62dfeda579a04a8"
+    manifest_sha256 "f1f1a781a15eaa8247ba41bd7d14a74aa28d1f663828d11f34305aec05360dc9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "987cffd494c0730283a25b56f3fbfbec141b00edd2876e354a8c1d3e19c2b8ba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "659c1c0be4659034cb82f4940925157a903cab3a8cd313a2e3fcac3b59e85a39"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5336747dcd341d8cc9739df5f0f5c6383fb10aedff9fc624675283ac961ffb46"
+    sha256 cellar: :any,                 arm64_linux:       "5ae530a42160cf1275984a437fa81bdee354c2d1b0293d2ae40d24572909dee0"
+    sha256 cellar: :any,                 x86_64_linux:      "f641b3408e2c06d80b51b705d1b3e61f3c049bb14c35eec640b9d00c6087acd3"
   end
 
   depends_on "cmake" => :build
