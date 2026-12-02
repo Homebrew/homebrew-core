@@ -1,8 +1,8 @@
 class Kafkactl < Formula
   desc "CLI for managing Apache Kafka"
   homepage "https://deviceinsight.github.io/kafkactl/"
-  url "https://github.com/deviceinsight/kafkactl/archive/refs/tags/v5.21.0.tar.gz"
-  sha256 "31baacbaab41a9b3f945a894440b11647b99e1dd49744ccfa750aa082fb4632e"
+  url "https://github.com/deviceinsight/kafkactl/archive/refs/tags/v5.22.0.tar.gz"
+  sha256 "3937e7ca40e42435238ae5ec7fb3eb7b7a3e7a2ec8be79305d26b0593962ce25"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/deviceinsight/kafkactl.git", branch: "main"
