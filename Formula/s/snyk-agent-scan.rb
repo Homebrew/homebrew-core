@@ -3,17 +3,17 @@ class SnykAgentScan < Formula
 
   desc "Constrain, log and scan your MCP connections for security vulnerabilities"
   homepage "https://github.com/snyk/agent-scan"
-  url "https://files.pythonhosted.org/packages/1b/a9/9a1784fce03a37354831002916a2f34731a353f99e2e32af856a913ad78c/snyk_agent_scan-0.7.1.tar.gz"
-  sha256 "1a83cc994e6ed142dede9b11f05adb79926f09ff26ad7350743d6bee8dc8b6d1"
+  url "https://files.pythonhosted.org/packages/73/bb/b892023becb3f91f12da36310823aef23ebde7919e8098639590e5362610/snyk_agent_scan-0.7.2.tar.gz"
+  sha256 "665633dd9de89f2482e52150b908f9798bdf2f77b4b907b84472305a271d5527"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "9f36a8c51739fa98601e351457efab6708617b658cf204269c6ce43813f3dfa1"
-    sha256 cellar: :any, arm64_golden_gate: "7abc9f31c0451dc595f41c37a593f19669df6c1806e44d5796803b898d75220b"
-    sha256 cellar: :any, arm64_tahoe:       "564fcfa240e2ec0bcfc3686ab887dbdd95ff6a459381380016c4c8dce66962d1"
-    sha256 cellar: :any, arm64_sequoia:     "db0dedb5c5cc5bef6067884c9642d9b06effe2d6aaeacd8bc6473cdafe9ffa84"
-    sha256 cellar: :any, arm64_linux:       "a14c1f7f7878450f72e40b2bcbf8d466ba4ae06d340f587c18eb25ac9770f05a"
-    sha256 cellar: :any, x86_64_linux:      "fb61fb7e2fd562ce5192b59da3c6c5912bc4a9972d4a2c8aef87eddb75aea9e1"
+    manifest_sha256 "fece9abe3afbc9eeb4d9a9eb4b3318b52093fe30952cf8221e488902c405b455"
+    sha256 cellar: :any, arm64_golden_gate: "1c3cc4a4dfa217fc39abdeabfe4c71675e27e85aae0cdd54f5852a7ec2f20ec4"
+    sha256 cellar: :any, arm64_tahoe:       "a9a0f35a7a14dab8261f91c0584298b5b7d8fa015c991d1753e3e7d9d877488f"
+    sha256 cellar: :any, arm64_sequoia:     "41568cfb6c9adb08bb56a3bbeab5d1d3cdf8b0ccc59a915c63ab3efdcbfdd403"
+    sha256 cellar: :any, arm64_linux:       "f8ddf8daa1fc0c6a58a7c0369e260ba91c20b38bf250aeba19f15c6a980a547e"
+    sha256 cellar: :any, x86_64_linux:      "d912d55eea50d84a0705e5ed119701f1214f0c52b9ceb724d48d22d5e3f104d6"
   end
 
   depends_on "certifi" => :no_linkage
@@ -86,8 +86,8 @@ class SnykAgentScan < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx-sse" do
@@ -191,8 +191,8 @@ class SnykAgentScan < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/33/ad/49412041262da587f74bdd0025ccf951efed14b5857ef1d6385298923a83/regex-2026.11.23.tar.gz"
-    sha256 "f933202c64dca184b783e1c97922170bb167146faa120476a310e90d0701a915"
+    url "https://files.pythonhosted.org/packages/a2/60/19b5ec2ec57aeebbbe885ef4ee4722e135397b682380ecaf5e17fcbad068/regex-2026.11.30.tar.gz"
+    sha256 "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
   end
 
   resource "requests" do
@@ -226,8 +226,8 @@ class SnykAgentScan < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/bf/21/37383ece7d0a4995fb8ea97729207c4292b3ff94085002f37b2387063cfb/typer-0.29.2.tar.gz"
-    sha256 "b1998dc5f2c3dedafa1517a9521fa944cc4dc1fadcea085d81a3b10ebcaeb075"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "urllib3" do
@@ -236,8 +236,8 @@ class SnykAgentScan < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
   resource "yarl" do
