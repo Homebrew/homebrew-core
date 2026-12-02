@@ -1,19 +1,19 @@
 class Kafkactl < Formula
   desc "CLI for managing Apache Kafka"
   homepage "https://deviceinsight.github.io/kafkactl/"
-  url "https://github.com/deviceinsight/kafkactl/archive/refs/tags/v5.21.0.tar.gz"
-  sha256 "31baacbaab41a9b3f945a894440b11647b99e1dd49744ccfa750aa082fb4632e"
+  url "https://github.com/deviceinsight/kafkactl/archive/refs/tags/v5.22.0.tar.gz"
+  sha256 "3937e7ca40e42435238ae5ec7fb3eb7b7a3e7a2ec8be79305d26b0593962ce25"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/deviceinsight/kafkactl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "71e38277228c8c802e679640e051229b3d04073e81bb6967a69127423db56419"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7d06f2fa80e91143c41a1ae9777f48ca9205769f6552fe505f1b96519bd6554"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7d06f2fa80e91143c41a1ae9777f48ca9205769f6552fe505f1b96519bd6554"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7d06f2fa80e91143c41a1ae9777f48ca9205769f6552fe505f1b96519bd6554"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2fcb9d9743fda85f10df4bb6590b3942bef045d1bcdd29524e0d6eaf73c56396"
-    sha256 cellar: :any,                 x86_64_linux:      "1d17274a6b484aa0132382398c92f30b4a154d9314617353d7a308a32dcc3f6c"
+    manifest_sha256 "01da50684f661a17327a1a70ac6f67ea40390a8bc1d377d0aec88ce9e4d77835"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "61711851afebe757bdf9bc3df4e1bdd2c4120de4909c89e8388e47caac569ef2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61711851afebe757bdf9bc3df4e1bdd2c4120de4909c89e8388e47caac569ef2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61711851afebe757bdf9bc3df4e1bdd2c4120de4909c89e8388e47caac569ef2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a289fb140ac04c1a0157d1eda326684223efa288c4edd388e428b981a2de909"
+    sha256 cellar: :any,                 x86_64_linux:      "38327f65be336d907fb12d5ba67474c9efdb99aa58428633f53ac9078b79926b"
   end
 
   depends_on "go" => :build
