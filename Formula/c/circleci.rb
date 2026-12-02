@@ -3,8 +3,8 @@ class Circleci < Formula
   homepage "https://cli.circleci.com"
   # Updates should be pushed no more frequently than once per week.
   url "https://github.com/CircleCI-Public/circleci-cli.git",
-      tag:      "v1.20.0",
-      revision: "e596bf276e034ee7b1ea7ee8c5ec07763381e45e"
+      tag:      "v1.21.0",
+      revision: "bec7a4261a5a8bf5805c57182c6823c47f263540"
   license "MIT"
   head "https://github.com/CircleCI-Public/circleci-cli.git", branch: "main"
 
