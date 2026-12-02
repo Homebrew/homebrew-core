@@ -1,13 +1,12 @@
 class FfmpegAT4 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-4.4.8.tar.xz"
-  sha256 "c73848c4ae283d9eaee7be3b276affbc3543380483555500d0dd2c9b7e1c39c3"
+  url "https://ffmpeg.org/releases/ffmpeg-4.4.9.tar.xz"
+  sha256 "c85dc1f9f35c34bcd1bbba3fdbb44ece296e13769f822534b28b7b1c7be302a1"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -16,14 +15,12 @@ class FfmpegAT4 < Formula
   end
 
   bottle do
-    manifest_sha256 "a27ba5c1fbd30ebdec62d59fdd6b486d41df54894cf757ebf5c749019bd8ee14"
-    sha256 arm64_golden_gate: "ebcdd503f8c7ed31c67b6ec1a15b76eaa7998f58485b2bf558570c21fd4e85e4"
-    sha256 arm64_tahoe:       "1dc704f1f0afcbc58eb7de210f3d93ba91555e6372f4d04391f5defdc73a43d8"
-    sha256 arm64_sequoia:     "8ac5df0df1c550a37563aaae53a25a1278a0f09684de47057801a01e1427eb68"
-    sha256 arm64_sonoma:      "227185fb2caf48864186b9cc8b4a0ed89a6c439cd1f35bbc9a547e7922338e12"
-    sha256 sonoma:            "74dfca5a2aafed4d8c2ce3eb2f714f1454d792a19a289fa53ef1e6a6affc3f3f"
-    sha256 arm64_linux:       "70fbfe8921b129e23672163719c5f53d7922b3d5958abbf0e3ac843633c12118"
-    sha256 x86_64_linux:      "08697a5ab01ddfec41ad7d4a66285e0424327b5fcbaf4f925a044bf52baed129"
+    manifest_sha256 "c767bb2b2daf00cdc628746b215492f10b4c29d0bb5adb74b343a6acb0a1ddc7"
+    sha256 arm64_golden_gate: "8ba3b1fbcc9f1b8fd94c075722f1cc4eba050eca9078b582321836c1f10a905f"
+    sha256 arm64_tahoe:       "9d56bdb0bb6cc376c27d54beb47ab1c6fce69c9d293ed9de61f8589d109edb74"
+    sha256 arm64_sequoia:     "5e0e67fc0367178cfff0e4ab65dde42ac88c5a12daa8c3556a49b7d32de5b48d"
+    sha256 arm64_linux:       "330ad49c247bf7400b561d2894eac0991aea46799b4d0f17029823ebc1b71959"
+    sha256 x86_64_linux:      "e24bb6c9d76f16ddf87312e2c008f683eb965fab97e68df05bf6ad891cbe4fdb"
   end
 
   keg_only :versioned_formula
