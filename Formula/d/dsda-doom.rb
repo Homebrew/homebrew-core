@@ -1,8 +1,8 @@
 class DsdaDoom < Formula
   desc "Fork of prboom+ with a focus on speedrunning"
   homepage "https://github.com/kraflab/dsda-doom"
-  url "https://github.com/kraflab/dsda-doom/archive/refs/tags/v0.30.1.tar.gz"
-  sha256 "c8b14d5e6f5aba66745cb682297fe3aa97f3ef158d7f876798dd213a82e1de40"
+  url "https://github.com/kraflab/dsda-doom/archive/refs/tags/v0.30.2.tar.gz"
+  sha256 "702fa19d03bc386f02b0126f7042888c320baa6a293ce2b5793877efc34c8076"
   license "GPL-2.0-only"
   head "https://github.com/kraflab/dsda-doom.git", branch: "master"
 
