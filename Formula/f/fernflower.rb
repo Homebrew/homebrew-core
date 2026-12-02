@@ -18,6 +18,8 @@ class Fernflower < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "java-decompiler-engine-#{version}.jar"
     bin.write_jar_script libexec/"java-decompiler-engine-#{version}.jar", "fernflower"
