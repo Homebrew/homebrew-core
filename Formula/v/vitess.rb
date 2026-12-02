@@ -7,12 +7,12 @@ class Vitess < Formula
   head "https://github.com/vitessio/vitess.git", branch: "main"
 
   bottle do
-    manifest_sha256 "52a973a8a9500b1222754da61f4a19fe1eeadf11680154bfba45638a4607ecbc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2268434c2e51838c54bd81784cb9892710bf172f87b931e943e2038663973c4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2268434c2e51838c54bd81784cb9892710bf172f87b931e943e2038663973c4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2268434c2e51838c54bd81784cb9892710bf172f87b931e943e2038663973c4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1bc0acbc770a4553387c0e957ecb01f68eddc151ef6f379b9a1e72fc65fe522"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5f4b4aa4d82fd7a5054c966fe8292fa7c35c28ffb0dde089216457337bab57ce"
+    manifest_sha256 "74003548176bfd22a773b6c0fd695e8c4434feabbb157cd7dd610e000149864a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d21b2536f12dfae3c65e7e02eb97f7dc3019b08c8d1aa00c6e8f80277033d84b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d21b2536f12dfae3c65e7e02eb97f7dc3019b08c8d1aa00c6e8f80277033d84b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d21b2536f12dfae3c65e7e02eb97f7dc3019b08c8d1aa00c6e8f80277033d84b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "40bfc8f0c2d678cda8a9a6d91d930b1cafb77bc691177ace4740aa3294e27be7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81d81b2da0a72ad85e4b86cb0644fe4e17daa79ae90aac3081fd32624f7cba44"
   end
 
   depends_on "go" => :build
