@@ -12,12 +12,12 @@ class Zeek < Formula
   end
 
   bottle do
-    manifest_sha256 "c96bc073e80019b8fb1aceb408cb9ac053eba44e1c3cce0184b9889cb56522f5"
-    sha256 arm64_golden_gate: "cc662bcfc658d14a0dd9675f10f597ad97f29803af0454031629d83aebdbc355"
-    sha256 arm64_tahoe:       "cdd1fc59cc98264b8ec62d7522b0f3d83d76e06c097f1a51074a9077d3696566"
-    sha256 arm64_sequoia:     "78c0c98cf7f0c3fd35b0070a99f433f8b1a402a773361153a2167947f6372dc6"
-    sha256 arm64_linux:       "c44f00d76f9dfec1a0971dad34bbbd27a5bb4bc69adc5d40850a32b31580c7b9"
-    sha256 x86_64_linux:      "a8d5be633746e3b7951b2bfa1021b7304179afe5087febf60cb877b136228f4e"
+    manifest_sha256 "2ff77fd0a7f7afa2cdbadefb0058814776e0c24dc2b40d8006b6688a670902a0"
+    sha256 arm64_golden_gate: "4a7eece6ffe2a9546e1552f41f33b14ae8c09b89e53de9a0272a53f906130257"
+    sha256 arm64_tahoe:       "d18b0b58484e4bc61862f454dac01a0b9201866d6ba90d4a64b2f1511a6d5223"
+    sha256 arm64_sequoia:     "f229e369275f6948c220e9bad134672dbee8d7d7307dacc066d557da4d7e702d"
+    sha256 arm64_linux:       "88db8d6c20aa491fc4b04502fd44cc3a9c262e04893f5287c80802e0ac9fbc7a"
+    sha256 x86_64_linux:      "f8dd882db3e3a2fa3cf1f4887c7a56cbb2fe6428a02892f4a7fefdfedd29b567"
   end
 
   depends_on "bison" => :build
