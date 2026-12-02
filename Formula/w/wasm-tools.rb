@@ -1,8 +1,8 @@
 class WasmTools < Formula
   desc "Low level tooling for WebAssembly in Rust"
   homepage "https://github.com/bytecodealliance/wasm-tools"
-  url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.263.0.tar.gz"
-  sha256 "2c5eaf1006b7302c154c9aefb19bb30bad480ccc4e45cf3c6395ae9dc8073058"
+  url "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.264.0.tar.gz"
+  sha256 "7e5377e651a477f7353030fba84b05d1c03673cb7d3c20cba799cc6009b653f9"
   license any_of: [
     { "Apache-2.0" => { with: "LLVM-exception" } },
     "Apache-2.0",
@@ -17,12 +17,12 @@ class WasmTools < Formula
   end
 
   bottle do
-    manifest_sha256 "16942def8624fd6a59b340b417139a4522723fb6e2c4d64c330d161198b6d871"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69daaae6cb407f63dcf9c843939e0e6093b7ace4e5e00315bf0b41f1e7502250"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "285abece21e8bcb49110a3fdda7addd8bd2b5c4ca3b87f765c663ae427557ee0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec8a9b9552012e7c08754d660df2788d645e752914bb7b7f583f13525efdcdf4"
-    sha256 cellar: :any,                 arm64_linux:       "074bb35ca4390392a7d7ac246b1ae3496c3e3ad893e0e4cfe90888b1cbaf6fcb"
-    sha256 cellar: :any,                 x86_64_linux:      "bd3d76f71a969ddc1993f1ab2aba7ad3c0d1b76f50c83721794b7a71a07aeda9"
+    manifest_sha256 "fd65eb261b185c5b99fae093e1d67f92c487e1da8e2f3c71517b14725f5aed54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d8f5f08823d9fdda178989dbddd7fb5bd7d24d7a001b75d0fe5e85e9b68511c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb94d9b6922ec224ca710753e5bc65342e8f41cff4226a44a186a35c2feb9d44"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5ec651344d8a6bdf2ef1a7cf3a2cd654a633eba409e3c14d3e8ff0a36bc268e"
+    sha256 cellar: :any,                 arm64_linux:       "f54cf9c07d2be5d7ed18b6ad1a0c3bfec213ce8b77a9dc63a189f211facb9fc3"
+    sha256 cellar: :any,                 x86_64_linux:      "c210764f7d6ed06088f2e4210877491b5825eda60884a122b0f5c4582e9ec0be"
   end
 
   depends_on "rust" => :build
