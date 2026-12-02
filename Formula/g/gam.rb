@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.01.tar.gz"
-  sha256 "46e2389dd364a4de12b81574716079e55f38810fe128e1ef8564eb78d5f06e1c"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.02.tar.gz"
+  sha256 "6f269d7ceb111adc962d31fcb7bbffbf8e17e4853faaae2520c9b90b7be436fd"
   license "Apache-2.0"
 
   livecheck do
@@ -14,12 +14,12 @@ class Gam < Formula
   end
 
   bottle do
-    manifest_sha256 "f79eb149705c7c28e9205a5a5f8a2caf2012a47648c5ccddef839a430aa24c3a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93bce5911aac87ddd343adeec9e496eb799eefabfbcbb1f664eb14a50402e897"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91277aa67f30456e9873173b68ce3fa4b854d17388db44f02d6c0cae4a0162ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36f6a25089cbe467d7612754e9829fbc4b075b3e3124b8920fdd19a4c442fdca"
-    sha256 cellar: :any,                 arm64_linux:       "62bf49883068a30cdecd39d12f2a611da1b085dd11cd4de155427f30f86fb2f3"
-    sha256 cellar: :any,                 x86_64_linux:      "0dd765eacfb334f32affa6846043a45c9560c8de6cf37b29fe0ee2541e725e59"
+    manifest_sha256 "37c5a1c20aeda4c34a8d7c025586faa86ddef58a9540ac5560f5314f57bd206a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ad6883149760b518f65272f5ed57702313ba6dced8cb365a18e874acc9b08fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e5624faef48b047a74969e390de30895116c165288a99bed7042c0ae65a3aa0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2fb49c7a29f2e64703dad1f23c0d7cb50f371865c0a8dae848b8923f6ed3e751"
+    sha256 cellar: :any,                 arm64_linux:       "400f2a5a59d32346b66939dbb253f796709318920507afca18bc100453293f1f"
+    sha256 cellar: :any,                 x86_64_linux:      "090043b5f861c6aab9f310aed225dbe151c26d148ef14460f6fd507d2a1bde44"
   end
 
   depends_on "cmake" => :build # for pyscard
@@ -34,11 +34,6 @@ class Gam < Formula
 
   pypi_packages exclude_packages: %w[certifi cryptography],
                 extra_packages:   %w[distro jeepney secretstorage yubikey-manager]
-
-  resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
-  end
 
   resource "arrow" do
     url "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
@@ -71,8 +66,8 @@ class Gam < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/a1/cf/05bcdacabdc0aec7dc8e19d76281bd82325df62dae3b6430e9ba57397689/filelock-4.2.10.tar.gz"
-    sha256 "fcc3c0cb8bfe7f4b3bb0e231c04b15dbad068cb3c2515f343d8fde4dce93bd5d"
+    url "https://files.pythonhosted.org/packages/bf/9d/7ec738e68764703d07eb4da4b43aabf0ae6f969f34cb3792a88af400abc5/filelock-4.2.11.tar.gz"
+    sha256 "0cb84119fb8dce17898e1f69c974d5019daa59c4d7656be390a5fa59ccced912"
   end
 
   resource "google-api-core" do
@@ -130,11 +125,6 @@ class Gam < Formula
     sha256 "37900eb8a74576bd99fc39ae1dc8409f95f965d45b56cbcb2194bb55f58a90e1"
   end
 
-  resource "httpx" do
-    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
-    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
-  end
-
   resource "hyperframe" do
     url "https://files.pythonhosted.org/packages/02/e7/94f8232d4a74cc99514c13a9f995811485a6903d48e5d952771ef6322e30/hyperframe-6.1.0.tar.gz"
     sha256 "f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08"
@@ -176,8 +166,8 @@ class Gam < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/da/22/fff7dbba7c01171da42ba745c229c8ceee87f7ba1bf20e862f9513688cd1/modern_httplib2-1.32.1.post1.tar.gz"
-    sha256 "228d9d0e24daa2ded85d6a776f801561314420584adc29d978dede90bdb39d66"
+    url "https://files.pythonhosted.org/packages/f1/1e/9f7118ed552c65153408f5db62112d46ddeab3896c542e65faa3c485fa7c/modern_httplib2-1.32.1.post2.tar.gz"
+    sha256 "5916dd6ff3a638ba9eecf8a3b8979f76b48af3178a6001c5217c2c57b8026455"
   end
 
   resource "more-itertools" do
