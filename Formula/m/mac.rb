@@ -1,9 +1,9 @@
 class Mac < Formula
   desc "Monkey's Audio lossless codec"
   homepage "https://www.monkeysaudio.com"
-  url "https://monkeysaudio.com/files/MAC_1350_SDK.zip"
-  version "13.50"
-  sha256 "64a347668211efbc564a8543b28be612895caddf0a5f317b9404255fcffc0be1"
+  url "https://monkeysaudio.com/files/MAC_1351_SDK.zip"
+  version "13.51"
+  sha256 "0b00d993181bf75be0c279e9532c038680ad70b737f8ca19c5825762ef1b1705"
   license "BSD-3-Clause"
 
   livecheck do
