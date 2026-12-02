@@ -3,8 +3,8 @@ class Dxpy < Formula
 
   desc "DNAnexus toolkit utilities and platform API bindings for Python"
   homepage "https://github.com/dnanexus/dx-toolkit"
-  url "https://files.pythonhosted.org/packages/fc/e9/81301d5635d1b4e54d3ad140dba5ed56609615ee8f709a59d8ba0123b5de/dxpy-0.420.0.tar.gz"
-  sha256 "59472289a6a114b021c1354285fe56620f1dc4ab657ba436b343482fdebab748"
+  url "https://files.pythonhosted.org/packages/f0/a6/8e5fa310cab69f67a776f44a5020dbbf4cc4c35ce3dc857e81c5aa9905df/dxpy-0.421.1.tar.gz"
+  sha256 "fe112ae9249386b90a02925537879c7901152edec5e13666f4dacc87bd28b36c"
   license "Apache-2.0"
 
   bottle do
