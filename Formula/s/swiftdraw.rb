@@ -1,18 +1,18 @@
 class Swiftdraw < Formula
   desc "Convert SVG into PDF, PNG, JPEG or SF Symbol"
   homepage "https://github.com/swhitty/SwiftDraw"
-  url "https://github.com/swhitty/SwiftDraw/archive/refs/tags/0.30.0.tar.gz"
-  sha256 "a4684015c0dcb7cf220c7d8aa16cd86a4143c23521f51496e7eae7f3e04e3d16"
+  url "https://github.com/swhitty/SwiftDraw/archive/refs/tags/0.31.0.tar.gz"
+  sha256 "e65abde54599ee1f2f82d358b37e7c9424527573c4ba324b1ec52d00e623cb6c"
   license "Zlib"
   head "https://github.com/swhitty/SwiftDraw.git", branch: "main"
 
   bottle do
-    manifest_sha256 "025d165205ef8503feaf6a329f0095f222ca77a7387043353bda615562491ba6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a52e0549049f9fee1018b9090b30022335d69debb9dd7d863afbf68d11c91b94"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40f4ebfaa9e7907381c4fe4902b41b2499f5a9adea48cdb841c941e748465126"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e81ce9b9959db714a63b024e2b96e05097e3f16e5b79ccfde85f9ed3d8dd604"
-    sha256 cellar: :any,                 arm64_linux:       "29482ccda4ff35d39ed969a4c657b4a7c266516d36c9b747a199f88fb1f74b4e"
-    sha256 cellar: :any,                 x86_64_linux:      "5c2ef1629259b50216c5e334c6db6ff286870d2dc5f0bce1e42ccb78126d81a2"
+    manifest_sha256 "595c42b9cc1420e35a00c67e81a9a4573567dcfd77a18477ae42ce066a061339"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dd3fea325a7db10ba1386992c116a58babf932b74f78c1ef5b4446531d699b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "215f5b37cdb1e68c4657a19cef780a522fddc7b9a0a38754fc4694412e03d382"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34afadfce33c540d3bde09516a5b6a1aeca986c6f1c75120e61393937e0871a5"
+    sha256 cellar: :any,                 arm64_linux:       "019b749cd7315b55bf7365986eb072ac679caed38cfc9af431004b9d50f53db5"
+    sha256 cellar: :any,                 x86_64_linux:      "3ae5d67fcae519213fdeb50c06e2cdbf4de3c48a0bd56592bf2f9b6c036c326f"
   end
 
   uses_from_macos "swift" => :build
