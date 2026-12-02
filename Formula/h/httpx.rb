@@ -1,19 +1,18 @@
 class Httpx < Formula
   desc "Fast and multi-purpose HTTP toolkit"
   homepage "https://github.com/projectdiscovery/httpx"
-  url "https://github.com/projectdiscovery/httpx/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "b29319c085537047bff8acf72c6cd4ecf17585ede97f4afdde2304431c74e64e"
+  url "https://github.com/projectdiscovery/httpx/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "725fb9a9b3ca38ba160bd6dc2f644a7357abef7466d2ef102f83c10ad2521ba5"
   license "MIT"
   head "https://github.com/projectdiscovery/httpx.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "9432289284e3c013a4d7aa827cd3f98bfdfde15eec6c58e10a5d3f6057b47bcf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5773193f7ccc8e16c627067b10a831461e61627ce6ad3b9ce82f387f8c86eca2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b39dabe34bac875476fb8d557b39f2fa6f8411e045159068296a7b541626ac5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "deb0167e0b09cc17ee1fc2a443fd30b2b980157a2e7c52538826f74e1b6ad54f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5fd8224c5033a1290e4eba34b0ca98ff6ad02c6dd80908a18579ba70c30efb64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "14e5f188dad360ce8ec3335fe9a545edac0257181496d43793b79894f4b72414"
-    sha256 cellar: :any,                 x86_64_linux:      "646bb27ab03ed619244d8430e9fdc8587d4f419b65486becccf18151ac7a6471"
+    manifest_sha256 "9a04d54179c6a74f0d8170fa40e32fe0a90f783365638dc3cd436378750edb63"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d98f29000e3d97d2179e295b18d6208dfb0a3551afa9b7e0c745d0c2e7360917"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23686b46ee77a7fcc2af3c514dbecb16a34f68b6c51ee9e3c97215fdafc2f985"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb44ecb5a4e3cbbcfbf8fe332c557a282245775cc3ad35cec35dabc70b503289"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8bc149a10dea6fece893eae8247e9f2f656f528bf36d5729c8c3557dbf95c058"
+    sha256 cellar: :any,                 x86_64_linux:      "a8b24b3240afddc350e5247a8712521faa52a870ab9b6557379680eaf9553697"
   end
 
   depends_on "go" => :build
