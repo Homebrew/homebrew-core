@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.52.4.tar.gz"
-  sha256 "42806ef717db4dfecba6a2bfa326d97036ea946e4810dd0b7421ed4980f1d4aa"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.tar.gz"
+  sha256 "577fd10ed72edc9bef94b4f4beb4ea636fd7c8a8f002b2d655d542b7ce662d78"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Hledger < Formula
   end
 
   bottle do
-    manifest_sha256 "8e7a7ef4716584bf85aab2706ba6358dd83d06ffceebd2d3e0cb56138db497d9"
-    sha256 cellar: :any, arm64_golden_gate: "a531f8ac867cfcb0d6337172cab9703774508420f92790c8ef40445dfbf8b444"
-    sha256 cellar: :any, arm64_tahoe:       "bd735db8e2f23985efb55cf5431df98fa8737a5f0a08943d13d99718187e0d46"
-    sha256 cellar: :any, arm64_sequoia:     "40b0a873327d54a350e099b49df1c0550e27ed4e8c17a110e1615bdb3be3ae56"
-    sha256 cellar: :any, arm64_linux:       "f6b72822df1830dda4416c5448eb91b8919feed0b899fbe6a832608270f5f679"
-    sha256 cellar: :any, x86_64_linux:      "f43e7b90d90bb98791f5156a5cb03b2de030a365564b3008f70b86571c695bc0"
+    manifest_sha256 "be22e4f488b604cf9003359ca5d21261487a83b6f5f49981114fe3c3b97ba26e"
+    sha256 cellar: :any, arm64_golden_gate: "f634fe3302226778a81a93978a05c11f7db13013bd309b0f211c326bd0e8e1f5"
+    sha256 cellar: :any, arm64_tahoe:       "53f6f194fa805b44555b79c157f4fd2d9b6873589d512a1fc95368f9b2cd80cf"
+    sha256 cellar: :any, arm64_sequoia:     "07cfa78e58272b07664bb6997c2eba05a14ccb0dd993b488df45ea18835401d2"
+    sha256 cellar: :any, arm64_linux:       "e5a160d05aa710fdf9674f66ff79f68a1339246c7e717cf66af821ce027f7de2"
+    sha256 cellar: :any, x86_64_linux:      "75709d9573919735f14b35583ef3b9f0f5796c245ba2f06fc5cdfded8307f9df"
   end
 
   depends_on "ghc" => :build
@@ -69,7 +69,7 @@ class Hledger < Formula
   end
 
   test do
-    system bin/"hledger", "test"
+    system bin/"hledger", "--test"
     system bin/"hledger-ui", "--version"
     system bin/"hledger-web", "--test"
   end
