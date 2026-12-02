@@ -1,8 +1,8 @@
 class Sq < Formula
   desc "Data wrangler with jq-like query language"
   homepage "https://sq.io"
-  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.55.0.tar.gz"
-  sha256 "ab9f0595423269eacf43a531f1d101e296f100aabec95781dc8af6ab1c155739"
+  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "1833d415ba4c347c0c99fea6608c9fdc0c688e55017f3d70219e332f0fd8990b"
   license "MIT"
 
   bottle do
