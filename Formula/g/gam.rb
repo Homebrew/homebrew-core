@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.02.tar.gz"
-  sha256 "6f269d7ceb111adc962d31fcb7bbffbf8e17e4853faaae2520c9b90b7be436fd"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.03.tar.gz"
+  sha256 "d4ef7fb9fb83150931f4fd16de515ae6d0b74fd9679f6fd28473ece7f2691269"
   license "Apache-2.0"
 
   livecheck do
