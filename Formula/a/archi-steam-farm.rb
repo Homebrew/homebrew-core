@@ -2,8 +2,8 @@ class ArchiSteamFarm < Formula
   desc "Application for idling Steam cards from multiple accounts simultaneously"
   homepage "https://github.com/JustArchiNET/ArchiSteamFarm"
   url "https://github.com/JustArchiNET/ArchiSteamFarm.git",
-      tag:      "6.3.11.7",
-      revision: "6dca024487b9cfe47fc8cc86a38d9dcaa17f5cc8"
+      tag:      "7.0.0.11",
+      revision: "87e558562a422055327176f425d29ac44a828783"
   license "Apache-2.0"
   head "https://github.com/JustArchiNET/ArchiSteamFarm.git", branch: "main"
 
@@ -59,7 +59,6 @@ class ArchiSteamFarm < Formula
     asf_args = %W[
       --output #{libexec}
       -p:AppHostRelativeDotNet=#{dotnet.opt_libexec.relative_path_from(libexec)}
-      -p:PublishSingleFile=true
     ]
 
     system "npm", "run-script", "deploy", "--prefix", "ASF-ui"
