@@ -8,8 +8,8 @@ class Faker < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8a925f979313691a2d25553c46b658f837f7b3c2a08c4f850fb45b6934373773"
-    sha256 cellar: :any_skip_relocation, all: "82f30cbfd22c5ae6dc3ee26f22f951ec4129fd12c43e2512ef04b4226b843923"
+    manifest_sha256 "18370d0af369318850ac840261f02134ff0f3627e8fc5164e3b20e5670c7b9e4"
+    sha256 cellar: :any_skip_relocation, all: "5c946f161b906e3f2b7180256b874718bd8b34b3a1a1dc525e065188359f7077"
   end
 
   depends_on "python@3.15"
