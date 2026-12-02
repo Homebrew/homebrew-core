@@ -1,8 +1,8 @@
 class Bitwuzla < Formula
   desc "SMT solver for bit-vectors, floating-points, arrays and uninterpreted functions"
   homepage "https://bitwuzla.github.io"
-  url "https://github.com/bitwuzla/bitwuzla/archive/refs/tags/0.11.0.tar.gz"
-  sha256 "97d916f5d5fbc79a39ad3d3f95b4871de0fb20d001045289a414826873821d41"
+  url "https://github.com/bitwuzla/bitwuzla/archive/refs/tags/0.11.1.tar.gz"
+  sha256 "592d0b33ac73f817df6a394b00d3483a2d3424f86527dc0caed5b7f5c23578fb"
   license "MIT"
   compatibility_version 2
 
