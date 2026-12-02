@@ -9,12 +9,12 @@ class CyclonedxPython < Formula
   head "https://github.com/CycloneDX/cyclonedx-python.git", branch: "main"
 
   bottle do
-    manifest_sha256 "310d228e9d5357cca63a994265b3d7e5e0ea38183728f6bf7c1f8c4e73f5d223"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "843e8b699a880ea9e05f68c01f709209a42193fece0e34d734597ce525fef4b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c2e434787fcd4f4721338761bb13fc95997d707d072c106d01aa00433765296"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc35b01a25bff5573d05ad0024780fa938929d7ed4f26c1c08e442005917ef93"
-    sha256 cellar: :any,                 arm64_linux:       "fa5bf44319b681d817b3005f36a7b8f57d08009177fd9b05402694cad9eef78d"
-    sha256 cellar: :any,                 x86_64_linux:      "42931aafb802788e01df44b91a29f70679f67fdd0d946cf5299590cda5b104d9"
+    manifest_sha256 "ebd64131db337feb48c4e04b0e5010c6cda7d7ccf644102d22bfdc772a31dd72"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46d44e8877a8c2eb0c699ef458b6da44e0f94981ab4038885a5a73d8fd0b3271"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae0d788eca723e88f9bfca92385da2be258deead19a3de4bdef30225ef1af4bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0d08ec99ae5c2d1621f20c3cb1ae1788266b4e41b9bbe22c8bbc75f6cb15fae"
+    sha256 cellar: :any,                 arm64_linux:       "63b887e4bcfc2da038e7c9f54fa0a8983c24876502f6ac1dfa1c788fbbe11388"
+    sha256 cellar: :any,                 x86_64_linux:      "be18a0db9e83cb6a5585fa98900e45f28033512a09c79b4d9742c194481c0ed0"
   end
 
   depends_on "python@3.15"
