@@ -6,12 +6,12 @@ class HelixDb < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b2fafcc591cb3e113231ff2045a5cd71caa5be6c2f491979fb06b80e6070115f"
-    sha256 arm64_golden_gate: "d1a36a1c299d39c1a03cf524da1933938f80968b59a4f4efddf8f08ea94b28c3"
-    sha256 arm64_tahoe:       "c1b6e4ba5115a1e99e05d14423c1b7281b99c1b11b7688d425884e0a5af4d87f"
-    sha256 arm64_sequoia:     "168b3d5ef02bf6122dcf913b2137e1e7b3fdb53c64cd53f7ce290461dce128f9"
-    sha256 arm64_linux:       "52d05b2cb514b887e8c0e0a8a37af160c58c1311ca65067f808cacb2bdfd0df5"
-    sha256 x86_64_linux:      "cdcca2f543c678fa661ee5f04c94b3abb530e9a8a222f4db8809e04525520d14"
+    manifest_sha256 "389ed7d89cc8663566525f3f240da9d95e551db69288c7ecc3f2ffe8bc427535"
+    sha256 arm64_golden_gate: "b26ef5960e0c45e5be45e757b143e9dfc5b141cac1f41856dfaa80742ce6b493"
+    sha256 arm64_tahoe:       "55a513da3d40ca78749f1a20ac93e771f334ae0d2d48e19a3662eef026e06de6"
+    sha256 arm64_sequoia:     "6ccabcf9e5ed8f7ca5b79acf2e09bc4ff574af6b97282a5b113bd005ed7fbc5e"
+    sha256 arm64_linux:       "5ddc5f799920e120ae94e0778ab69efee8e4e24e8b16f74c4d5056d5e413da9c"
+    sha256 x86_64_linux:      "01a507069b38ab8ad37abb19f2cbb26e37f674a9e7d94447184d25b6dc009988"
   end
 
   depends_on "rust"
