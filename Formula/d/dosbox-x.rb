@@ -19,12 +19,12 @@ class DosboxX < Formula
   end
 
   bottle do
-    manifest_sha256 "0427c93aa256748378c6f829f8ea66cebdc9b5226ab3ec0672ca4feeb76d736e"
-    sha256 arm64_golden_gate: "828ac729952d469ff3b14ceb62f6796a787a12f05d566ce7f236cfa674dc5b7e"
-    sha256 arm64_tahoe:       "277c70e19dee2ea0603bb504331b35b46bf6d7027ec8a5d2f88fa06b6d12753a"
-    sha256 arm64_sequoia:     "1a17b3e7dd0b7147b3c889e24a23ea03809d6e250cec08b424aacb2e408b5e50"
-    sha256 arm64_linux:       "9debfd55ad10217e1348c312517442c63fe8db42e39e3cb54774da3d21382b4c"
-    sha256 x86_64_linux:      "4d6e824cb4bf26af9891b2424cc157ab45dcc582d4d440b6e87703d13a48b826"
+    manifest_sha256 "8f5fc6b5b2fddbcae4bc62aee71845e7d629cde272e111e941a1d3843fce3cce"
+    sha256 arm64_golden_gate: "4595157f27990d7bb07ebe572446d0d4e5a3647e52e319aa832164f040174022"
+    sha256 arm64_tahoe:       "524d22a845bd9d192f78d28ebf61b8b662d9ad7f3e2b05f4e545b5c3a11532db"
+    sha256 arm64_sequoia:     "51a680aa1b62b9ad820c5578eb33a16cb73783f7c9a5ffc743a8eaff280ee60b"
+    sha256 arm64_linux:       "c414c0c4e0adac34a1a580bfd3d01fa483294a9fb776a00ea4dfc0abe1acd5c9"
+    sha256 x86_64_linux:      "70f2bca0b6e238779fbca26f69cce11b93b9e78d9647363d86620e2e4419c9fb"
   end
 
   depends_on "autoconf" => :build
