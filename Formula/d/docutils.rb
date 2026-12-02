@@ -9,9 +9,8 @@ class Docutils < Formula
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9bbfe7303d082e04bb3fc8ce0d9de69c0b32532bcc18eafa2038cd352453b2f0"
-    sha256 cellar: :any_skip_relocation, all: "04a8f23f994e085aee08118828278b940568c710cab5c09afd04cf4d34413e73"
+    manifest_sha256 "a8fe4cf0c9c98961e80b38d9edf2bab8b6cb2c28fe71eab2964dbd502c59be32"
+    sha256 cellar: :any_skip_relocation, all: "84eeb08b5364b9f80f7aa53b4b0f65d1ebaf72600d47a8c0a6662269d5861bb9"
   end
 
   depends_on "python@3.15"
