@@ -8,12 +8,12 @@ class SnykAgentScan < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "9f36a8c51739fa98601e351457efab6708617b658cf204269c6ce43813f3dfa1"
-    sha256 cellar: :any, arm64_golden_gate: "7abc9f31c0451dc595f41c37a593f19669df6c1806e44d5796803b898d75220b"
-    sha256 cellar: :any, arm64_tahoe:       "564fcfa240e2ec0bcfc3686ab887dbdd95ff6a459381380016c4c8dce66962d1"
-    sha256 cellar: :any, arm64_sequoia:     "db0dedb5c5cc5bef6067884c9642d9b06effe2d6aaeacd8bc6473cdafe9ffa84"
-    sha256 cellar: :any, arm64_linux:       "a14c1f7f7878450f72e40b2bcbf8d466ba4ae06d340f587c18eb25ac9770f05a"
-    sha256 cellar: :any, x86_64_linux:      "fb61fb7e2fd562ce5192b59da3c6c5912bc4a9972d4a2c8aef87eddb75aea9e1"
+    manifest_sha256 "fece9abe3afbc9eeb4d9a9eb4b3318b52093fe30952cf8221e488902c405b455"
+    sha256 cellar: :any, arm64_golden_gate: "1c3cc4a4dfa217fc39abdeabfe4c71675e27e85aae0cdd54f5852a7ec2f20ec4"
+    sha256 cellar: :any, arm64_tahoe:       "a9a0f35a7a14dab8261f91c0584298b5b7d8fa015c991d1753e3e7d9d877488f"
+    sha256 cellar: :any, arm64_sequoia:     "41568cfb6c9adb08bb56a3bbeab5d1d3cdf8b0ccc59a915c63ab3efdcbfdd403"
+    sha256 cellar: :any, arm64_linux:       "f8ddf8daa1fc0c6a58a7c0369e260ba91c20b38bf250aeba19f15c6a980a547e"
+    sha256 cellar: :any, x86_64_linux:      "d912d55eea50d84a0705e5ed119701f1214f0c52b9ceb724d48d22d5e3f104d6"
   end
 
   depends_on "certifi" => :no_linkage
