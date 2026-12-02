@@ -3,8 +3,8 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "bcf7ba12face42f81e449d7b46d5143524edb0b80bb76f1c0fa2f1584e07fe78"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.7.tar.gz"
+  sha256 "3b2ee7f2ffed8074fd7dd984ef87c100f57d785f12cc219b0f75f2a26255541b"
   license "MIT"
 
   bottle do
@@ -106,8 +106,8 @@ class Specify < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
+    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
   end
 
   resource "packaging" do
