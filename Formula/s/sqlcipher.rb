@@ -1,19 +1,19 @@
 class Sqlcipher < Formula
   desc "SQLite extension providing 256-bit AES encryption"
   homepage "https://www.zetetic.net/sqlcipher/"
-  url "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.20.0.tar.gz"
-  sha256 "38705f51b61ac0636a5fd064f9a77fafabc7227b2aa2513f1b14c8bb1102affc"
+  url "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.21.0.tar.gz"
+  sha256 "d5dbdde14020dcfaf30467b76481d3ea69abfd587197ada3faa56da85749895e"
   license all_of: ["BSD-3-Clause", "blessing"]
   compatibility_version 1
   head "https://github.com/sqlcipher/sqlcipher.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3e0287a976c93f9840c3dec64d31cfe5ed7f93a56c49c1e3c0ed23dadf8cc82c"
-    sha256 cellar: :any, arm64_golden_gate: "3dfcba2386d9c18d2e143dd4b0dac1d797fe5db5741a8bb5035651eeb5e9dea4"
-    sha256 cellar: :any, arm64_tahoe:       "2c02731856d55c9ca87704239fcfaa6a4d894d26ca045a4109af58907db8faec"
-    sha256 cellar: :any, arm64_sequoia:     "4e3dcb761e6f51081248b5c6d062014294208862f7186ba0465d699956705e9f"
-    sha256 cellar: :any, arm64_linux:       "94a037ed932d04c692f1a67aab6c6990f0fa1d0be6c1957a4293e8112dbe9cee"
-    sha256 cellar: :any, x86_64_linux:      "acfacedec0da5b23ab88de0dec65dcafb9f8f1e5047fc49c7b0dc30742deaa53"
+    manifest_sha256 "1f365aa9bd6b9155ea22e94aa2e51e70f2db76bf9398aed74e06725ebd7b57bd"
+    sha256 cellar: :any, arm64_golden_gate: "cfba7d367502ba620aec152904a7101c4a685fbc9bf39948ca1517e6bcb02c1c"
+    sha256 cellar: :any, arm64_tahoe:       "fbbcb00d7a1f773ed373d0a0d28f7a05fe77020f8258275945e497f6319f03e0"
+    sha256 cellar: :any, arm64_sequoia:     "33156bdaa45834f8a34dcfc2808987f743c101ef3dcf8997e13fdceebfd4c9dd"
+    sha256 cellar: :any, arm64_linux:       "0d431258417dfe5b68d502e2df851c57a81b53d8b4ba54b7a702f3624cebc969"
+    sha256 cellar: :any, x86_64_linux:      "d32ef1c51cabba15d77040e8ec6ed5c6fb5e252daf6e4fe430688509918a6b8a"
   end
 
   depends_on "openssl@4"
