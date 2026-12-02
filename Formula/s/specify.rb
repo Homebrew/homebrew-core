@@ -3,17 +3,17 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "bcf7ba12face42f81e449d7b46d5143524edb0b80bb76f1c0fa2f1584e07fe78"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.7.tar.gz"
+  sha256 "3b2ee7f2ffed8074fd7dd984ef87c100f57d785f12cc219b0f75f2a26255541b"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5ff9f38c582ead74bda7063878413d67f5c6f2b840ac58716ca9e69a008ab3c1"
-    sha256 cellar: :any, arm64_golden_gate: "bf5bf954dd868a3b99f986a8782398bc13645324bca21d8762fa72f6ab86fa98"
-    sha256 cellar: :any, arm64_tahoe:       "48c6b06975ae0457e0f846b7762b5c841bef0064c00e43f5fe9c9aec6c901abb"
-    sha256 cellar: :any, arm64_sequoia:     "de2345f74fb1b6e2f43d224c57330411af4b5434e4acf8dc3736a30f2834e5fb"
-    sha256 cellar: :any, arm64_linux:       "366887d1168cffeef5c186638a81c940399e03807ac154d52e6e79cdd5905de3"
-    sha256 cellar: :any, x86_64_linux:      "080f9e85c8fda2514147d4ccf2c455cf539656ae6fcb886f28a36b7051c0efe3"
+    manifest_sha256 "ef8bd8858cf727555dbe86d50c7091c83272ce863d95cca1f45a2d82ae9ba3e6"
+    sha256 cellar: :any, arm64_golden_gate: "08f41c485930bcc6006c6cae57b65c9c74a141f24dd59bf586bb8a2bf730f330"
+    sha256 cellar: :any, arm64_tahoe:       "061d4c0c94ac498527816d2aada3a7d380e28129d560ba0c6f6c9d12502d00c3"
+    sha256 cellar: :any, arm64_sequoia:     "acf34ccca9fcfd9c821a7c84b0f7d943969350196036ac1f63bbb8d071b15f86"
+    sha256 cellar: :any, arm64_linux:       "d9c8ebe24861379722f84ae9360edf78de763faad2d6b4127f14575a11cff442"
+    sha256 cellar: :any, x86_64_linux:      "5a8bc9083df74508232eaf10dd4c42525537300dec7a9f1b907515d2daa66563"
   end
 
   depends_on "certifi" => :no_linkage
@@ -106,8 +106,8 @@ class Specify < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
+    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
   end
 
   resource "packaging" do
