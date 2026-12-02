@@ -1,18 +1,18 @@
 class Vals < Formula
   desc "Helm-like configuration values loader with support for various sources"
   homepage "https://github.com/helmfile/vals"
-  url "https://github.com/helmfile/vals/archive/refs/tags/v0.51.1.tar.gz"
-  sha256 "d132c1e739d837f3e2321ca1d215915dfd6d78a6c853ed8fd0bb1d6495dc7069"
+  url "https://github.com/helmfile/vals/archive/refs/tags/v0.52.0.tar.gz"
+  sha256 "815e5582f37c45de3750f57636416fe61fc1ab795804043b19249e5f4af2369d"
   license "Apache-2.0"
   head "https://github.com/helmfile/vals.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dc9868229ae7f2f23e92053f5675caaac4f7af072316781d82f372520b233810"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f81aae07a0d27d004909d3cc6744b4ef81c2d59e3a01e8b89c2b9bfa8e274971"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "668079b59ef43cf66db2c089f4364b65f1e65ed6c15b85e0b512dd7f8e5727d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d29c7c93728cc35ec037c53e0b177e1961d53bc56147ce63e2cb5dc9068b120"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f22fe7369b89d95cb1fa250c4e1d907c798ec90ac52a8655938785820339c08"
-    sha256 cellar: :any,                 x86_64_linux:      "cf8293e467479ebb326de5cce47ae9b774fcf4e079964a4b4e2137c5aca76ec5"
+    manifest_sha256 "ea22745bea3d0077c10f18501020827a762a1a53cda3e706df63dfd4df2a0628"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e7c855c595e089dc70fdb76ae99e42422972709bc38fa5971e5e14da3de69af9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53989dfdcb7fe5ddab57facadb848c4f3caf40303701eb253965d2c5e90a43ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c2878a179e437ce0082aca9d3a8fa615aae17bb952e83eac2d3ea8877af09c0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aa8c06f68d41e6c7ad6fd4a569accad5cfbdf1503317ef71f56a0d94e49f16c0"
+    sha256 cellar: :any,                 x86_64_linux:      "1811ba96983904ba3b218fd920ea2531e413bca1b02477e82c8c001ba99b2393"
   end
 
   depends_on "go" => :build
