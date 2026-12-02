@@ -7,17 +7,17 @@ class Lavinmq < Formula
   head "https://github.com/cloudamqp/lavinmq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2db0239a47dacd464f911f87bdd03c510c69db4bb85e1ed8427c3f7741ee993e"
-    sha256 cellar: :any, arm64_golden_gate: "492f67537be949df651ad5090e6a6eb4ef2ac43f5c97a54211db16dd9e7cbc5a"
-    sha256 cellar: :any, arm64_tahoe:       "0ea7005ebf5ae31cd5f916a508036e7aaf7ef6bca1905eeab21979c96da85f10"
-    sha256 cellar: :any, arm64_sequoia:     "a169be25c6a1e0e30896d3193a769c03c433bdfeb02e38f59f278ebdb69b93ea"
-    sha256 cellar: :any, arm64_linux:       "571050c5f937b725951b52db5894ce1d52ec778c7044d7941553a67704d78366"
-    sha256 cellar: :any, x86_64_linux:      "69e2bb14633c499d0014b25fc34f634eeae95a03f26cfc7fda6c886ad10366da"
+    rebuild 1
+    manifest_sha256 "e6fa1e63e663e985a70d69df1de9a9713d3a4836a39b0f839cc7e94d8cf8921c"
+    sha256 cellar: :any, arm64_golden_gate: "d45c59a1786cb90b4054157c2955579499305474d4e78a634055418994c1a4b8"
+    sha256 cellar: :any, arm64_tahoe:       "1a9b728af6a0ca704cded846fa4be575e1992d55ce33457c771a28fa9de9a015"
+    sha256 cellar: :any, arm64_sequoia:     "5ed6bb37d4cf6ca12395f90a995745be2df64029e485648f073ddf6cec7101c9"
+    sha256 cellar: :any, arm64_linux:       "93b429a02dce70f1325f931b6bc5b373887f96652f382f64b959060657daa029"
+    sha256 cellar: :any, x86_64_linux:      "e5b76c32d5003bdfd953652395f98a2ae5aa08cc5dc0b9fb05baff0ad8de1f48"
   end
 
   depends_on "crystal" => :build
   depends_on "help2man" => :build
-  depends_on "bdw-gc"
   depends_on "lz4"
   depends_on "openssl@4"
   depends_on "pcre2"
