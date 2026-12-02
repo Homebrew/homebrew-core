@@ -1,8 +1,8 @@
 class ForgejoRunner < Formula
   desc "Official Actions runner for Forgejo instances"
   homepage "https://code.forgejo.org/forgejo/runner"
-  url "https://code.forgejo.org/forgejo/runner/archive/v13.2.2.tar.gz"
-  sha256 "81af58eeba53154c7d69f1ecf4501d7d04cf61b3d4fe31373f5e74fd7ea2a927"
+  url "https://code.forgejo.org/forgejo/runner/archive/v13.3.0.tar.gz"
+  sha256 "d3ffdb586c8ea16cf2c18e68cdee9cf66dbc31a2a08e651987ab64df17b48170"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -13,12 +13,12 @@ class ForgejoRunner < Formula
   end
 
   bottle do
-    manifest_sha256 "3490412cb2e2fb0d194292d95f3b007ce57654bf374b7cbdf11684f457e81bcb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1860fe99270ae4e65eb11b24ca4c92f4796080a007feb396b6dd9f502249fc64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1860fe99270ae4e65eb11b24ca4c92f4796080a007feb396b6dd9f502249fc64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1860fe99270ae4e65eb11b24ca4c92f4796080a007feb396b6dd9f502249fc64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bc3e81d62cb68390acd3800abe3aaf1b8bf570cd69264c837da3d81a3d492f87"
-    sha256 cellar: :any,                 x86_64_linux:      "aba078b4c743d6869dffd37b11cd0492daeb50b9c3fa8758a858711cb5a13307"
+    manifest_sha256 "807dca10011d2caef5a3f7ca4b009b620612edbe0f0f716d469ae7c25d1909c8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e77f5eab395c049935ea94d1928772eaa8c792581262ea375f347a94689217bc"
+    sha256 cellar: :any,                 x86_64_linux:      "9f132a5e075b9e2133db544a13eb7dc74f58af6ac73232fdd36127525f8a5598"
   end
 
   depends_on "go" => :build
