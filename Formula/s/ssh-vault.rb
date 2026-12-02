@@ -1,8 +1,8 @@
 class SshVault < Formula
   desc "Encrypt/decrypt using SSH keys"
   homepage "https://ssh-vault.com/"
-  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.3.12.tar.gz"
-  sha256 "5f7f216d7eff7c1407edda086c7198451c1b4fbcc46ebdb885e6091a21c6e3b3"
+  url "https://github.com/ssh-vault/ssh-vault/archive/refs/tags/1.4.0.tar.gz"
+  sha256 "7ed259405a660ba9cd60f3edb537459aec4fb3457ac79ba429238711614fbdcf"
   license "BSD-3-Clause"
   head "https://github.com/ssh-vault/ssh-vault.git", branch: "main"
 
