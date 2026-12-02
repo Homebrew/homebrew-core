@@ -3,8 +3,8 @@ class MailDeduplicate < Formula
 
   desc "CLI to deduplicate mails from mail boxes"
   homepage "https://kdeldycke.github.io/mail-deduplicate/"
-  url "https://files.pythonhosted.org/packages/0a/30/7221997bf2d4dae663c1492b9d346d931de01ab6710b24eb21fbd6bc0f16/mail_deduplicate-9.7.1.tar.gz"
-  sha256 "e99120e3c505a06bbc2f963a515399b34515ae2eaa48f187c968067ed89ca45d"
+  url "https://files.pythonhosted.org/packages/05/ed/d275eff89e5b62a5297c069f7aaba0aaa213a08f1412d67bc6032f413423/mail_deduplicate-9.7.2.tar.gz"
+  sha256 "048fccdfc1ca999a091ac27e2697ea58f8ce86d2741d26eb56ccd6cbbc4eadaa"
   license "GPL-2.0-or-later"
   head "https://github.com/kdeldycke/mail-deduplicate.git", branch: "main"
 
@@ -25,8 +25,8 @@ class MailDeduplicate < Formula
   pypi_packages exclude_packages: "certifi"
 
   resource "bracex" do
-    url "https://files.pythonhosted.org/packages/42/39/9ae971118d77b86cc3f03ab5a467ddb58de352d8ef29830c81531d22010c/bracex-3.2.3.tar.gz"
-    sha256 "8fbf92b4db3c31de999145e22a47d4ffdbefb983a98583c3272bd7d570f9a343"
+    url "https://files.pythonhosted.org/packages/66/6f/95a6fcb1c430007cda4122c77aace4541fba297f08e2be791ab235a4c548/bracex-3.2.4.tar.gz"
+    sha256 "c1e67eb59f81445dee15b2c588b7c81352b697cfbd6c4931a2943ea6b71eb5ea"
   end
 
   resource "click" do
@@ -35,8 +35,8 @@ class MailDeduplicate < Formula
   end
 
   resource "click-extra" do
-    url "https://files.pythonhosted.org/packages/de/5e/db9986517ce10c38bb224b24f18f64bf6061effc295a2c28fc1569843bcd/click_extra-10.2.0.tar.gz"
-    sha256 "499b8ad73f9fa9182f799fbb14ebbc7e61a6dde9c2977954173fdcef4b32994e"
+    url "https://files.pythonhosted.org/packages/f8/e3/59ccec0ba318598efc66827a9c90b83b313c3b51843c2e273a1f036eda52/click_extra-10.4.0.tar.gz"
+    sha256 "592c101ba95e964f026316ce686005e5839d091bba393f04e5613719e6b0fd0c"
   end
 
   resource "cloup" do
@@ -55,18 +55,18 @@ class MailDeduplicate < Formula
   end
 
   resource "tomlrt" do
-    url "https://files.pythonhosted.org/packages/72/76/d79f58d95f40b0a2fe66a34b770f9dbbba808457627d03b21af3a98f3e67/tomlrt-2.3.3.tar.gz"
-    sha256 "36782cf6821cd1962f34a548c2023984e4a60e32f286c36d7dc1430b77ac59ba"
+    url "https://files.pythonhosted.org/packages/91/b7/008d6ccd7a4b4987616ab9ab4dcfb2a8b44e52e0b75ca9fcec616a901388/tomlrt-2.3.4.tar.gz"
+    sha256 "00526a86d491c7945061f706be6773f750fe37fe2fed07e5cae57d76e657baff"
   end
 
   resource "wcmatch" do
-    url "https://files.pythonhosted.org/packages/db/c5/fb0e01e995d104af32ce83a4ada70476d647c116dc8897887949c9886204/wcmatch-12.0.3.tar.gz"
-    sha256 "ccf83affafadc4286ffb335bc827ca2bffb0547fa5d5587600b585151bce4359"
+    url "https://files.pythonhosted.org/packages/96/3a/fd5e95b2c1c04e3874682f9796d06f7389e2a95ab581177800ca17e785fa/wcmatch-12.0.4.tar.gz"
+    sha256 "23fe77fbfa3fff9e46f0f4a3d1891065270596774bd6131bd2f973fb822242a1"
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
-    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
 
   def install
