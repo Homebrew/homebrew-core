@@ -1,8 +1,8 @@
 class Lld < Formula
   desc "LLVM Project Linker"
   homepage "https://lld.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
@@ -12,12 +12,12 @@ class Lld < Formula
   end
 
   bottle do
-    manifest_sha256 "17117a5645bb398c37d19599c75acd92222b5ebf4440fee2edf4345a5af98d2e"
-    sha256 cellar: :any, arm64_golden_gate: "80a763bfb710e2e6ec13e220204d4c80fb3ee77f4b545399bd3a101f37cb6307"
-    sha256 cellar: :any, arm64_tahoe:       "1c2e0a1ad4edbd0082a6f90f434cc40ce8494ae65ab584bed45611ea325b4780"
-    sha256 cellar: :any, arm64_sequoia:     "13124f426568b2b1d209f446faea63b2425dc1f1a2540b2b9853706b03fc8a8c"
-    sha256 cellar: :any, arm64_linux:       "756dccaa2241c173adf822815ad80ab1063a0761e1ad45df25313e75273e1ba9"
-    sha256 cellar: :any, x86_64_linux:      "9b748eb35714344126199afb6533201c83913056ced21f5ded54373ac29555b4"
+    manifest_sha256 "1cfc628dc5dc71a72672170624329244acea86b1416b2db4be8be719d6df74b0"
+    sha256 cellar: :any, arm64_golden_gate: "c94ec247585904a896acf825fcc12bf58a22f0f628a8af0680c01a9fd1dfeeec"
+    sha256 cellar: :any, arm64_tahoe:       "e4ea9414f5016fa815661cdedc81f248c53718342842f41f32ae64cf47fcce9d"
+    sha256 cellar: :any, arm64_sequoia:     "e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91"
+    sha256 cellar: :any, arm64_linux:       "fccf24023fc79fb7272311e7456235b43aa11d3447b9d64cdbe41707cfe48b9c"
+    sha256 cellar: :any, x86_64_linux:      "76e12aaeb885aa4c3640a07826cfa62084c09ad48d3315dcd5963f443014e9f6"
   end
 
   depends_on "cmake" => :build

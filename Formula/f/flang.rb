@@ -5,12 +5,12 @@ class Flang < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-    sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+    sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
 
     resource "llvm_man_pages" do
-      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm_man_pages-23.1.6.tar.xz"
-      sha256 "daf2953e0fa1b4fc56920d963d5362a9bcea0ec1680d58faff49389d934f5d22"
+      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm_man_pages-23.1.7.tar.xz"
+      sha256 "76d15b0fa0a4031bec845ba13798c11375263abd7c933327c4114a9be79867fb"
 
       livecheck do
         formula :parent
@@ -23,12 +23,12 @@ class Flang < Formula
   end
 
   bottle do
-    manifest_sha256 "a0358de4ade93ea43111b363688738a1c04e36010413407eb097e996ad2e47fb"
-    sha256 cellar: :any, arm64_golden_gate: "24425e0f396e5ff192725c279c4854e699c59a1968750f6b3d7749de8fda8cd0"
-    sha256 cellar: :any, arm64_tahoe:       "6f99350984ea6036bc0a343c3edfc88a9d0a70004888b797e4cc9413e8e5132e"
-    sha256 cellar: :any, arm64_sequoia:     "0f542713a73cad4a035c4d108595332c738d34926e47047940f34ac91a9558e7"
-    sha256 cellar: :any, arm64_linux:       "d8d82e84e468ebecc9bab408f87d72b97e616a257c9020a4f39f914ef58077f1"
-    sha256 cellar: :any, x86_64_linux:      "ebeb22b662f328d63547f06bf9ffafb9747688e527f317e4c742c34d9d08e840"
+    manifest_sha256 "cc269298df82d3df15906b1300eee309b9b19d36f40fc151e2652ae4e1e24688"
+    sha256 cellar: :any, arm64_golden_gate: "c7c6fac5f499b943920a3791223c36de904c81f4ed3826448019be4b9d8a7284"
+    sha256 cellar: :any, arm64_tahoe:       "59917493087c25017f97c5bd87120e03d9b42161d4f527401605217acffbbf95"
+    sha256 cellar: :any, arm64_sequoia:     "ba71f48f9084809bb25549e0adc4c15fd1fd7c265d3279992cb058d977e45692"
+    sha256 cellar: :any, arm64_linux:       "272f4d22ac83785814f159c777e0d7b47a8a09d4143dc8c03ed6a45b1192b8c7"
+    sha256 cellar: :any, x86_64_linux:      "33dccdb072c03f5e8a25196532df6292dc3915502426718f132ea00f39da1970"
   end
 
   depends_on "cmake" => :build

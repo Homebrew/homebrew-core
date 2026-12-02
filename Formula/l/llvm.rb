@@ -6,8 +6,8 @@ class Llvm < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-    sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+    sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
 
     # Fix triple config loading for clang-cl
     patch do
@@ -23,12 +23,12 @@ class Llvm < Formula
   end
 
   bottle do
-    manifest_sha256 "047ad0827dfae7478a4df5ae7dbf0cfa83fabbcff489fb0aedf2b88d545fbc0c"
-    sha256               arm64_golden_gate: "a649443f745f103eeb1b3c59255bf9dcefd7287ec91ce45afcadc2976ca8541e"
-    sha256               arm64_tahoe:       "e8479b14cf92f2c1092ef31531a89b8c9b88e97207e3b80e330f2037e594963b"
-    sha256               arm64_sequoia:     "8a7215262526c9d76c252136eeb4b972ffd93fa6aa1820a5cd16d21cf1362ad8"
-    sha256 cellar: :any, arm64_linux:       "d13a82f06252670a45de41805399465a21491ed2707a8433968cc4d344d2a0f0"
-    sha256 cellar: :any, x86_64_linux:      "27fe7d5572c25de115a8c90c54a5664a8d59fc58db8412b30c5ccabcf15999b7"
+    manifest_sha256 "5900b912d8cc33dbb6a24cc76e04f818d69ad10bad2bce80cdc76f28287d20e8"
+    sha256               arm64_golden_gate: "aa16e6a3814b23d2edb45227e4e351a1543e3f7181e4dd7f91224710865bc295"
+    sha256               arm64_tahoe:       "18db9b8efac1f1b49a88753718257f9652c0423c8c89025c1beb545359555a40"
+    sha256               arm64_sequoia:     "47fb0cac14656908de024d58ea254894aef0415a15b2c3f70c6475764a029e8a"
+    sha256 cellar: :any, arm64_linux:       "642f427f5d5a23a161bcf8459ce8bdaa70ae7907da4a090d691b3b012603af8b"
+    sha256 cellar: :any, x86_64_linux:      "46f6fd415849ce7e72ef77efd707b2f0d7b4c909b7b8eaf49b0114078afb24b6"
   end
 
   keg_only :provided_by_macos
