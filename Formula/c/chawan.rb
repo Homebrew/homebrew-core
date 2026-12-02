@@ -7,12 +7,12 @@ class Chawan < Formula
   head "https://git.sr.ht/~bptato/chawan", branch: "master"
 
   bottle do
-    manifest_sha256 "d70f6fdd06225edfe64fb674966482976ee71eea3bf3f007cc20824bd6e202a3"
-    sha256 cellar: :any, arm64_golden_gate: "bb3f748401df1fa3805bfee6f2bedc9c356ff58c38790ec77b667d9b58504061"
-    sha256 cellar: :any, arm64_tahoe:       "664de7e0fd3876ecb7d09eb56b60c6aa39f2c3927aa149af2a78285dec5244ec"
-    sha256 cellar: :any, arm64_sequoia:     "a11c90959dba18a039c91c487beed90ef66082056aefdf02dde304e753d8ac2e"
-    sha256 cellar: :any, arm64_linux:       "eae515e051a4835faa871273472e4d31597b4fbbcc5910fdfc9f2b822adc363f"
-    sha256 cellar: :any, x86_64_linux:      "803334e1e57a7908cf99f47ec4b2a54601bb275acaa70f9ff3aff59d5e9e2c0a"
+    manifest_sha256 "88c8e5d7c4c6a19702ac104405d0264764057145b77e3962c0ee177db9231e44"
+    sha256 cellar: :any, arm64_golden_gate: "351bbd422250cf400bb738661f063ab5a84698e512a7b7d0eb05a666949f77b6"
+    sha256 cellar: :any, arm64_tahoe:       "ad5c97abdea697bffbe7c1aeb15d2d680492282a55869b12c7a22e5fc46b33d1"
+    sha256 cellar: :any, arm64_sequoia:     "dee69498a13c662481a1bcc58b091fe587faf1a0e198a03a374e0de27e8cc378"
+    sha256 cellar: :any, arm64_linux:       "d7f92dd16a1fa6eafbd5f8f3baea0645b6c0d8b8e5c9deccce0fc8ad4db30076"
+    sha256 cellar: :any, x86_64_linux:      "efa0cea56be7f616ddc15b7d72d2073d7e9e288988b021b5cfbb7866128a4f29"
   end
 
   depends_on "nim" => :build
