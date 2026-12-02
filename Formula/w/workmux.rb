@@ -1,17 +1,17 @@
 class Workmux < Formula
   desc "Git worktrees + tmux windows for zero-friction parallel dev"
   homepage "https://workmux.raine.dev"
-  url "https://github.com/raine/workmux/archive/refs/tags/v0.1.285.tar.gz"
-  sha256 "661a404c6484bc451f364e7f853f714fab44fc564fb4a2d65f2d6c24ddd3e08e"
+  url "https://github.com/raine/workmux/archive/refs/tags/v0.1.286.tar.gz"
+  sha256 "96537132556f67143da6d4ed33d6120011061326510a224c2b7ff9358ead07d5"
   license "MIT"
 
   bottle do
-    manifest_sha256 "cb337248b637bf9d4926b36317da40a155628b223c712edd39e02b604ce624ee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2de7fd7ff8c2501830078ee57354d19b79a941139c916561a47d4c4dac0e95c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c6ec50496fbfa1956bea7df0daa4bd4bd5ba5f0a892541cd81eafcbc3b2a052"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "477bd939ab8bc5c3dd620046b991095f7d937accc9a65a234b76e308e7301fd0"
-    sha256 cellar: :any,                 arm64_linux:       "ecc31894c658342a53aaae482db671a0f819d0babe81ca816fb8c9e43017974d"
-    sha256 cellar: :any,                 x86_64_linux:      "5f714aaf51389587dc8226b107ff98e15135337054df40380e9392cf28046bc2"
+    manifest_sha256 "c0e6f691faf4bdd34dae85e8b526def98e3d0a6d984cf8702ee33d978d44f831"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e668b815ba6dd7beb58db4b803d9d2ea921449ef166279835459eaf2c9614f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "646f12745d0d26d863f5a5d89fe40cc90dd486dc7959edfc83e0303870545a0f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58bdd224eaf4263aa044f138996864747794712f759ea1e63f5efe8ed219b8ff"
+    sha256 cellar: :any,                 arm64_linux:       "00fa00be183d8780180f0833128bb5ddc45f95ad95777001103ad771b0895125"
+    sha256 cellar: :any,                 x86_64_linux:      "07ef0fef852eaa980d224a170022142782a8245410463bea1b509ebda1608d89"
   end
 
   depends_on "rust" => :build
