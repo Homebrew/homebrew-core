@@ -1,10 +1,9 @@
 class Graphicsmagick < Formula
   desc "Image processing tools collection"
   homepage "https://graphicsmagick.sourceforge.io/"
-  url "https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.49/GraphicsMagick-1.3.49.tar.xz"
-  sha256 "7efa070dc31116b4315061b39f84bc7181e8b060bf61214ec9af851131af9c81"
+  url "https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.50/GraphicsMagick-1.3.50.tar.xz"
+  sha256 "86d0e17c428ca8fbd7a313879831a2d3cd8f62ff436ab906fdec0b9b83a13d8f"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "http://hg.code.sf.net/p/graphicsmagick/code", using: :hg
 
@@ -13,12 +12,12 @@ class Graphicsmagick < Formula
   end
 
   bottle do
-    manifest_sha256 "c744d17725505ffce726f2e6d0ca904a879d5dd000a8613caa41ed306bc7fca8"
-    sha256 arm64_golden_gate: "859a8ab109c74c1bfafec8bb195b8982219e6a1c3f6b4e5938b4698f59520ba4"
-    sha256 arm64_tahoe:       "99811e2ae94bdbf091a63ca5b24ede0126d09d3ff4a866c577e3d070265f065f"
-    sha256 arm64_sequoia:     "12761c952da81986d3aaa5b8f89b2d1f7eaf74ac0521591153287792fbbbb5cd"
-    sha256 arm64_linux:       "d9bec9f2a442df7064bf6a38dc62018e3d71d2eb9142053b07ebcc31735dbd39"
-    sha256 x86_64_linux:      "e749159231d7d85f3ecf076988f71081eeecb9a9150a9440971ca109bddf6a08"
+    manifest_sha256 "5e085c7809bacbbc92ffa3e8fc1dd14057ec8e8127dff5f63ab3fd39b93435ef"
+    sha256 arm64_golden_gate: "00b35dcf827091f86ab84f6bfd4e001a9695ae07fdf2395dda0d88732d6cd69f"
+    sha256 arm64_tahoe:       "7b9503b994e8402599e6a9e7445959245f88b5d7566e94fedf370ece5b8d21cd"
+    sha256 arm64_sequoia:     "e12467a075fa3a64f38e9d633fe8deb7f1cf7f4618ee85da67c66dd54d2bdc7b"
+    sha256 arm64_linux:       "ac9ec13a847e6ae78fd213a743e3e3bdd96b917ea144b5d8af5ef813dd2384d9"
+    sha256 x86_64_linux:      "d3d5d66710137b06979afee487430477b2ec40f225f7cacd4cb1934d3caa36fb"
   end
 
   depends_on "pkgconf" => :build
