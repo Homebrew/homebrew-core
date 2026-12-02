@@ -12,12 +12,13 @@ class Esbmc < Formula
   end
 
   bottle do
-    manifest_sha256 "f0e558d25fa93737ec9058cbca7365d0b6dade374395f10fec40bc088f6f24c2"
-    sha256 cellar: :any, arm64_golden_gate: "6aa7e58196362b78af5acc1c86d0ff0829fbfb48c48a437ad0b8782ffd206a96"
-    sha256 cellar: :any, arm64_tahoe:       "da79455d4a2c7d06bea19a903caa14bf8f2519307e0e5bb68faa834c340ce44f"
-    sha256 cellar: :any, arm64_sequoia:     "fbbbb2923beb978d4761e013387c14169815fbf1021150fe317099d526937405"
-    sha256 cellar: :any, arm64_linux:       "3e5aea12e892dede22718456c2e251d62b31a0d4e9e28fd776410ea6d3694a7b"
-    sha256 cellar: :any, x86_64_linux:      "29c997dc70c50f886412c63ab7a43236eb4b3cbb067ba76bf69dd613b7da16af"
+    rebuild 1
+    manifest_sha256 "d85a27044d5a6b704a67f111da130465c9e216a459ac6b249e60ef96dd3f72cd"
+    sha256 cellar: :any, arm64_golden_gate: "a148f83267aab2ddf3c2a46efce82fc0c6a68ceb3eb37af811e08a0619065a9b"
+    sha256 cellar: :any, arm64_tahoe:       "22766a8471e637c48b29737b019769343d6e9ecf43d04f8d153d47e009ff3fc1"
+    sha256 cellar: :any, arm64_sequoia:     "4a07f477a6b51c8f3157d339dc909a52ac4577326e931d32e95f289a48d4b678"
+    sha256 cellar: :any, arm64_linux:       "d9197c25b6edaa4b065b013c569e79c91379734d9243661749167a23c43f21cc"
+    sha256 cellar: :any, x86_64_linux:      "bebbfa9605932b0a70446a5e6b7b87ef70803527aa027f9a015ddca80af0123e"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1
@@ -36,8 +37,14 @@ class Esbmc < Formula
 
   uses_from_macos "flex" => :build
 
-  # Avoid std::atomic<double> arithmetic, which needs libc++ 18 or newer.
-  patch :DATA
+  on_macos do
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1699
+  end
+
+  fails_with :clang do
+    build 1699
+    cause "need C++20 floating point atomic (P0020r6)"
+  end
 
   deny_network_access!
 
@@ -59,6 +66,7 @@ class Esbmc < Formula
     ]
     args << "-DC2GOTO_SYSROOT=#{MacOS.sdk_path}" if OS.mac?
     args << "-DENABLE_BUNDLE_LIBC_32BIT=OFF" if OS.linux?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -86,22 +94,3 @@ class Esbmc < Formula
     assert_match "VERIFICATION FAILED", output
   end
 end
-
-__END__
-diff --git a/src/esbmc/bmc.cpp b/src/esbmc/bmc.cpp
---- a/src/esbmc/bmc.cpp
-+++ b/src/esbmc/bmc.cpp
-@@ -3037,7 +3037,12 @@
-       note_cov_suppressed_violation(claim.claim_cstr);
-     }
- 
--    solver_stats.total_time_ms.fetch_add(solve_stop - solve_start);
-+    // libc++ before 18 has no std::atomic<double> arithmetic (P0020R6),
-+    // so accumulate with a compare-exchange loop instead.
-+    double prev = solver_stats.total_time_ms.load(std::memory_order_relaxed);
-+    while (!solver_stats.total_time_ms.compare_exchange_weak(
-+      prev, prev + (solve_stop - solve_start), std::memory_order_relaxed))
-+      ;
- 
-     // A claim that reached no verdict — a backend failure (P_ERROR) or an
-     // SMTLIB-only emission (P_SMTLIB) — would otherwise leave final_result at
