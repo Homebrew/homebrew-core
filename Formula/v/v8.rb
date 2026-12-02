@@ -3,8 +3,8 @@ class V8 < Formula
   homepage "https://v8.dev/docs"
   # Track V8 version from Chrome stable: https://chromiumdash.appspot.com/releases?platform=Mac
   # Check `brew livecheck --resources v8` for any resource updates
-  url "https://github.com/v8/v8/archive/refs/tags/15.9.128.11.tar.gz"
-  sha256 "b905c8aee902d904d3e02bb1f0e110f27343c729fe9f730fdb61c09fc60da678"
+  url "https://github.com/v8/v8/archive/refs/tags/15.9.128.52.tar.gz"
+  sha256 "17183c0a0c9a013bdd4218441a870864d14a2b609468d91c82e0a8be5d13e65f"
   license "BSD-3-Clause"
 
   livecheck do
