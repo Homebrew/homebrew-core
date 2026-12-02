@@ -3,8 +3,8 @@ class Checkov < Formula
 
   desc "Prevent cloud misconfigurations during build-time for IaC tools"
   homepage "https://www.checkov.io/"
-  url "https://files.pythonhosted.org/packages/cb/93/919055143c942c39df2f14e50aa4127d2be109052b0eed0d80404af1fcbb/checkov-3.4.11.tar.gz"
-  sha256 "c0ffd36a53b3c9fa9e75db5d6a6ee0d7b0c23be2a1ea2cb10ea07f71732930e1"
+  url "https://files.pythonhosted.org/packages/81/dd/fb68b3e7ffad4839724a64a068270aec8ccf79caf75900d0ad57c9de451d/checkov-3.4.12.tar.gz"
+  sha256 "7b1b18ff2acbbee19728477ddd14d051fdc617f27e4200cfc2e526f0264ceb70"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Checkov < Formula
   end
 
   bottle do
-    manifest_sha256 "790347dfd086636deccdeedf6103f53c521f3f2222991115e450376030c75424"
-    sha256 cellar: :any, arm64_golden_gate: "ee4cfbde31b4c7e94e574cd533844feb4ebf8d7d4f9439a7b86c560532557ec4"
-    sha256 cellar: :any, arm64_tahoe:       "38cbadc6dac4a2b1dac906e9c1ee1ab31ecaf38ea90577d3cc9d05c73f786a2a"
-    sha256 cellar: :any, arm64_sequoia:     "15c0a9a415775534ac178ee77f634e0197180b994d4b86d0a610389e3d74ecc8"
-    sha256 cellar: :any, arm64_linux:       "e4e270ddc4fd9a64d52dd3029fad4b147bff269db7710ffbfe945bf6d2bb1c07"
-    sha256 cellar: :any, x86_64_linux:      "604de2a36d06534f2446f65e9760dd5e471c044bab3036741d952430106167fa"
+    manifest_sha256 "83379693175a0ddbd0b49571ddc0dda46ea60dfac9c21f708e351ee74a12cd9f"
+    sha256 cellar: :any, arm64_golden_gate: "a7f3c1e37739a1dcd6b36235673e0a4e06df3f714a38b5f19ff53d87c5071f16"
+    sha256 cellar: :any, arm64_tahoe:       "25a20300babbfeee7440552234d992633ea45c4076bd2cd0886f163fc1e51ece"
+    sha256 cellar: :any, arm64_sequoia:     "bc612d7cfb4a00a63b331e6ecab4f5e4075cce0cbf2428121adda1a751a2abbd"
+    sha256 cellar: :any, arm64_linux:       "c88d4cf0860ff618ec73f4376bd87d18556a323f01d2aa580a32ce3e9a1d3644"
+    sha256 cellar: :any, x86_64_linux:      "821330250cdfa1850253c02660b4aac8f674ba3f3dcbce426abbcce48ffae944"
   end
 
   depends_on "cmake" => :build # for igraph
@@ -160,8 +160,8 @@ class Checkov < Formula
   end
 
   resource "cyclonedx-python-lib" do
-    url "https://files.pythonhosted.org/packages/17/40/6509e6cfd7f2f3255501690f46375fdd224949e21fd1e96f4f4c8a9041b1/cyclonedx_python_lib-11.12.0.tar.gz"
-    sha256 "16767c4039de90c04e9f03348f8f0ed4b8ff842eaa7eefcad3a95685f970dacf"
+    url "https://files.pythonhosted.org/packages/db/01/8f498378c712632b3f4d022c464412831ebf3485516f3cbf0e8e1cf08062/cyclonedx_python_lib-11.14.0.tar.gz"
+    sha256 "c8b4bf9c27c560e501b2070bb3f2513b653d65351e8516ae88fe3788efda30b9"
   end
 
   resource "decorator" do
@@ -290,8 +290,8 @@ class Checkov < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "ply" do
@@ -355,8 +355,8 @@ class Checkov < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/a2/60/19b5ec2ec57aeebbbe885ef4ee4722e135397b682380ecaf5e17fcbad068/regex-2026.11.30.tar.gz"
+    sha256 "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
   end
 
   resource "requests" do
