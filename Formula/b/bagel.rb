@@ -1,8 +1,8 @@
 class Bagel < Formula
   desc "CLI to audit posture and evaluate compromise blast radius"
   homepage "https://boostsecurityio.github.io/bagel/"
-  url "https://github.com/boostsecurityio/bagel/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "2707877746844c2c769e817eb64f5d3b3c696f723fec927284e93451236882af"
+  url "https://github.com/boostsecurityio/bagel/archive/refs/tags/v0.7.2.tar.gz"
+  sha256 "4e1c2629c9a5fc503322c90e54bfd760049b95eac9766ed6d3e2c0deb726fd14"
   license "GPL-3.0-or-later"
   head "https://github.com/boostsecurityio/bagel.git", branch: "main"
 
