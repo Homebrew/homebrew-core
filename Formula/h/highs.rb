@@ -1,10 +1,10 @@
 class Highs < Formula
   desc "Linear optimization software"
   homepage "https://www.maths.ed.ac.uk/hall/HiGHS/"
-  url "https://github.com/ERGO-Code/HiGHS/releases/download/v1.16.0/source-archive.tar.gz"
-  sha256 "05ba0a408e31fe933e4ee4ec9d0e244a0e3c5bd2613e7b138701f62708eceed9"
+  url "https://github.com/ERGO-Code/HiGHS/releases/download/v1.16.1/source-archive.tar.gz"
+  sha256 "af0596e5f0839b3bb183fa55c7bf21c7cee5bcc2ae054d17a593c3ee2c838609"
   license "MIT"
-  compatibility_version 5
+  compatibility_version 6
 
   # Upstream appears to use GitHub releases to indicate that a version is
   # released (and some tagged versions don't end up as a release), so it's
