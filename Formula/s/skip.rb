@@ -1,8 +1,8 @@
 class Skip < Formula
   desc "Tool for building Swift apps for Android"
   homepage "https://skip.dev"
-  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.23.tar.gz"
-  sha256 "b416b4e639ca45e636823d2342344dc5b43d016c00005cdc9324ac5ab7131da5"
+  url "https://github.com/skiptools/skip/archive/refs/tags/1.9.24.tar.gz"
+  sha256 "39f014a6e70a198f1a664e029bf09264757fa8dafdd321f182b52f7f3b8cf612"
   license "Apache-2.0" => { with: "Swift-exception" }
   head "https://github.com/skiptools/skip.git", branch: "main"
 
@@ -30,6 +30,14 @@ class Skip < Formula
   on_linux do
     depends_on "libarchive"
     depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "--package-path", "skipstone", "resolve", "--disable-sandbox"
   end
 
   def install
