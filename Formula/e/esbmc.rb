@@ -36,8 +36,14 @@ class Esbmc < Formula
 
   uses_from_macos "flex" => :build
 
-  # Avoid std::atomic<double> arithmetic, which needs libc++ 18 or newer.
-  patch :DATA
+  on_macos do
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1699
+  end
+
+  fails_with :clang do
+    build 1699
+    cause "need C++20 floating point atomic (P0020r6)"
+  end
 
   deny_network_access!
 
@@ -59,6 +65,7 @@ class Esbmc < Formula
     ]
     args << "-DC2GOTO_SYSROOT=#{MacOS.sdk_path}" if OS.mac?
     args << "-DENABLE_BUNDLE_LIBC_32BIT=OFF" if OS.linux?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -86,22 +93,3 @@ class Esbmc < Formula
     assert_match "VERIFICATION FAILED", output
   end
 end
-
-__END__
-diff --git a/src/esbmc/bmc.cpp b/src/esbmc/bmc.cpp
---- a/src/esbmc/bmc.cpp
-+++ b/src/esbmc/bmc.cpp
-@@ -3037,7 +3037,12 @@
-       note_cov_suppressed_violation(claim.claim_cstr);
-     }
- 
--    solver_stats.total_time_ms.fetch_add(solve_stop - solve_start);
-+    // libc++ before 18 has no std::atomic<double> arithmetic (P0020R6),
-+    // so accumulate with a compare-exchange loop instead.
-+    double prev = solver_stats.total_time_ms.load(std::memory_order_relaxed);
-+    while (!solver_stats.total_time_ms.compare_exchange_weak(
-+      prev, prev + (solve_stop - solve_start), std::memory_order_relaxed))
-+      ;
- 
-     // A claim that reached no verdict — a backend failure (P_ERROR) or an
-     // SMTLIB-only emission (P_SMTLIB) — would otherwise leave final_result at
