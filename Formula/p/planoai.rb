@@ -4,17 +4,17 @@ class Planoai < Formula
   desc "CLI for Plano"
   homepage "https://github.com/katanemo/plano"
   # PyPI lacks source distribution
-  url "https://github.com/katanemo/plano/archive/refs/tags/0.4.39.tar.gz"
-  sha256 "7f8965b84f509b154ee0404f9cabce2d24ec6451b25c5cbd290aa8b1f7681186"
+  url "https://github.com/katanemo/plano/archive/refs/tags/0.4.40.tar.gz"
+  sha256 "7793797acd439989f286a96566da0f32655add7d1c79d20e7df8922b31878bc3"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "877aa6a29e802e4a3defe6cd5cc4da8b1c69a60647466d250f211f0c7c6e2aa9"
-    sha256 cellar: :any, arm64_golden_gate: "afe9d0676ad7fa6b79d9f4206bf29339b502984ac22a274ecccad0a6969bcc40"
-    sha256 cellar: :any, arm64_tahoe:       "9e07db65ec422b202e4a456aaba9210ea8503b4b559a8a7ba4b2a62d64decbba"
-    sha256 cellar: :any, arm64_sequoia:     "c54131672031feb05517fbbf7101f32738a097e78fc3347cedfe9ba9e73bf8db"
-    sha256 cellar: :any, arm64_linux:       "70de557982bc019e1ec276bd883bf2241bac47eb6fc662e2d8afa96c71e5f1b2"
-    sha256 cellar: :any, x86_64_linux:      "8dfc9149dcef2278f8b6cec3331a10375a70367115700a4cb6799d613037977c"
+    manifest_sha256 "9c570dff5f25dee324f3b92d69b20e20363db556474c0b90e749014e5cde334d"
+    sha256 cellar: :any, arm64_golden_gate: "7017a108d40ed68ee8a878a354b793789f4867a7d3bb3fa836e13c66855bfae8"
+    sha256 cellar: :any, arm64_tahoe:       "46a92e7c5bcc2ccc3f8ec7146a1f49bee63051319968072fec2aa9280d5c4547"
+    sha256 cellar: :any, arm64_sequoia:     "175e79a0c4fd3b9396953aceaa9c3e2490d57eaff8c8440e2ae131c68a7c2000"
+    sha256 cellar: :any, arm64_linux:       "df13cbf49d9a3f37d0abcfe47b2cdf5d4581d6301f7bf796f582430c1da668e7"
+    sha256 cellar: :any, x86_64_linux:      "97c4b021d41cc0c5864607e5a531a39b4b224568d46083db16d9d740c3971c22"
   end
 
   depends_on "certifi" => :no_linkage
@@ -31,8 +31,8 @@ class Planoai < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -41,8 +41,8 @@ class Planoai < Formula
   end
 
   resource "grpcio" do
-    url "https://files.pythonhosted.org/packages/1e/48/8e14d92cca434b448c7018654da80f574aea3663f7d1f87ed044455c45c6/grpcio-1.85.3.tar.gz"
-    sha256 "8e18f15d1b09b8771edbf59d634b26cbe4903bc2577cb667264934a6655eb8b4"
+    url "https://files.pythonhosted.org/packages/77/64/2214f0af4d25a57e73a65cc98d6a0148a784aef0c6697030a7ac9f609ac6/grpcio-1.86.0.tar.gz"
+    sha256 "2abff0d9fc4ddf18b9cc5ad9c6464065eadd8166dbf752ca8321f69932173975"
   end
 
   resource "idna" do
@@ -141,8 +141,8 @@ class Planoai < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
-    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
 
   allow_network_access! :build
