@@ -7,12 +7,12 @@ class Infisical < Formula
   head "https://github.com/Infisical/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4f00c942ca084f14acbbdc6feaa873de21bb76e1ea7629f20054b0d599cf962d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0bd3b0276998a28bd7633781fd48d348dc56b9870e3b85754d34a79e01362892"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0bd3b0276998a28bd7633781fd48d348dc56b9870e3b85754d34a79e01362892"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0bd3b0276998a28bd7633781fd48d348dc56b9870e3b85754d34a79e01362892"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "664369b5956e0f9ead1b1a89d94ba5dc30da9bfdc85bd7799aaf2d328dacfb5c"
-    sha256 cellar: :any,                 x86_64_linux:      "71530d96dfd9e7c2824083b76d26c4a364678b80d7a27aceb63b3c29a05722a0"
+    manifest_sha256 "7fa5fc7c08914a34af09f6651e9574ea936dbf9c048493e8b73e8d77765d6707"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cff83a6f30fa3cd7f61723c4135022a3bafccb362a4d60814d6321455de8634d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cff83a6f30fa3cd7f61723c4135022a3bafccb362a4d60814d6321455de8634d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cff83a6f30fa3cd7f61723c4135022a3bafccb362a4d60814d6321455de8634d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54512c3bf13e63eba7fcf0ef1c1f629c4dc7ab0ce76e8a2508395c44b747d445"
+    sha256 cellar: :any,                 x86_64_linux:      "9ffd2c3e8a7375982695baecab16c94b4577263679dcc783c027ef4dd6d67943"
   end
 
   depends_on "go" => :build
