@@ -2,8 +2,8 @@ class GitlabRunner < Formula
   desc "Official GitLab CI runner"
   homepage "https://gitlab.com/gitlab-org/gitlab-runner"
   url "https://gitlab.com/gitlab-org/gitlab-runner.git",
-      tag:      "v19.6.1",
-      revision: "9afb29f820608764d0f424eaaf388151d78c5355"
+      tag:      "v19.6.2",
+      revision: "ea3e7b9e312160a50e1df27eb9449575d738b63d"
   license "MIT"
   head "https://gitlab.com/gitlab-org/gitlab-runner.git", branch: "main"
 
