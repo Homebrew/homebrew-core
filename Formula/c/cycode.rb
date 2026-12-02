@@ -3,18 +3,18 @@ class Cycode < Formula
 
   desc "Boost security in your dev lifecycle via SAST, SCA, Secrets & IaC scanning"
   homepage "https://github.com/cycodehq/cycode-cli"
-  url "https://files.pythonhosted.org/packages/4e/ae/cae176abc701adc36591e80f278f7155c60d6e3cd1e2bdd0f8ce9c081560/cycode-3.28.2.tar.gz"
-  sha256 "9057466dd779e6c7a43bbc297d2a2d7191d444e7c93b0d12c573da8ddcd9895b"
+  url "https://files.pythonhosted.org/packages/92/6c/bc7bc5201755c110bf9d5724c91bceb41fef8c7d85cc1badd4b8206698c4/cycode-3.28.3.tar.gz"
+  sha256 "6c7b1eb4236c5e2747edca24dd2e6b4464958053f7a2aea9ec2058d0688dd654"
   license "MIT"
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ea29bebba59f1d618d1340a93e4779502237429009968368e354ae3a78df71fb"
-    sha256 cellar: :any, arm64_golden_gate: "7d2901842dccb0f99e4633da91888ef5a3fd2f05daf6a9f940100bf6e9c0c733"
-    sha256 cellar: :any, arm64_tahoe:       "20b668afe77b0448f368b2a94841a1b0cb7990a49c2a8a565c4e46b6886eeac8"
-    sha256 cellar: :any, arm64_sequoia:     "b19d4e4fadbdad80f1d9e848aa770c822992e500a09974ec2c82e6b5bdaf7463"
-    sha256 cellar: :any, arm64_linux:       "70401b8aa25782665bfd28e7a55c392cdb335751323e9e159c131bd48e3af934"
-    sha256 cellar: :any, x86_64_linux:      "7997921100a8d4bd35466d4b46be7c22135d906d54da5d752ff4ac0aa72e593f"
+    manifest_sha256 "ceb983cf84d3d447a40d94104c7522278e5b51409b54c5068e7867f879983696"
+    sha256 cellar: :any, arm64_golden_gate: "5c1a537308d7fc08fa3fa57b353feb1fbdfcc5f7a4d3e86a8bb627ca2cd5d2d2"
+    sha256 cellar: :any, arm64_tahoe:       "465b08374f640c1b71c7e90766f820ddc1b1c59956d084e352d827e06bbe144d"
+    sha256 cellar: :any, arm64_sequoia:     "47cd076687acdbefc3eea2a81a95c3b27409a0b3d13ffd3aad3597293ac21661"
+    sha256 cellar: :any, arm64_linux:       "857bc54c23d30a012c663076bc8bc0b881e47c1e6b98a284c6de547541bcafa3"
+    sha256 cellar: :any, x86_64_linux:      "a8fcaf6c2f1fcf40bb6f3a1d160002d137474b6e99cbb3f602cdb0ba08988358"
   end
 
   depends_on "certifi" => :no_linkage
@@ -82,8 +82,8 @@ class Cycode < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx-sse" do
@@ -237,8 +237,8 @@ class Cycode < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
   allow_network_access! :build
