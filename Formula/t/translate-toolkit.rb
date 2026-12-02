@@ -3,18 +3,18 @@ class TranslateToolkit < Formula
 
   desc "Toolkit for localization engineers"
   homepage "https://toolkit.translatehouse.org/"
-  url "https://files.pythonhosted.org/packages/ee/4b/ef63ccdcd80657889b2402aca38e1be854e16c02e847faa0b6c7e9c5d2ef/translate_toolkit-3.21.0.tar.gz"
-  sha256 "55c3a87bc59260c2043e6c2e9f1a87a16bfe374a0d6ac7f8bdc6afa8d3d155ba"
+  url "https://files.pythonhosted.org/packages/b0/98/896f1931d2e8c04996f319024385633ffde2e0b7c72a10dfb1eb06a9ee2a/translate_toolkit-3.21.1.tar.gz"
+  sha256 "71295f511d13ae00554c2594d5cffb329c3a32b108919d817e32231fe60a671d"
   license "GPL-3.0-or-later"
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8fd8a524b238a191a08afcee48608f0326db704fc40d8eb26de7c9eefd8f3107"
-    sha256 cellar: :any, arm64_golden_gate: "50813a168d055098d5814847dff23385d0dd6188d17682c7ec68cfdbfa1db7bc"
-    sha256 cellar: :any, arm64_tahoe:       "7c9590676eb918c7ee16562f133e2407aa6a2e37fe3ff38f6d5a14efe2a24b27"
-    sha256 cellar: :any, arm64_sequoia:     "1aaeae72759af0ee2a1e41bb6ead2fe0766e515ce35cbfad4b1de652b743653d"
-    sha256 cellar: :any, arm64_linux:       "e0401a287a65430b6c8b06780cd269c32681ab5696a386e57ea24425f820f5af"
-    sha256 cellar: :any, x86_64_linux:      "c8f2c9cf14310d182aa71fc5bc65f10145f65d6ad4b42613bd893aaa447c2c60"
+    manifest_sha256 "6c2e661d6c406b3099c4dd530aa23fcbb9786b4354d918cf79ea0ba9ec9da2e4"
+    sha256 cellar: :any, arm64_golden_gate: "e1b79b0e563102f835f4e978aa670662a452e01748a87d308a402cf41c69c249"
+    sha256 cellar: :any, arm64_tahoe:       "0a91e0212cb9900b2bc564176ebf3a9265302a80cc134fde85c5f550234e19e6"
+    sha256 cellar: :any, arm64_sequoia:     "af28670fe7551ca1f90db02cc3e41cd9aac549ba3a6d61bd93638caa6134e0d3"
+    sha256 cellar: :any, arm64_linux:       "ec1b87428e94082e14054c4a580463dfb62ab53029db1c9ea947080c9625cc2e"
+    sha256 cellar: :any, x86_64_linux:      "603527fea61ee98e29a167cd9247b4b68e596b820d4dcb439d2dc0838d8c5b3b"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
@@ -24,8 +24,8 @@ class TranslateToolkit < Formula
   uses_from_macos "libxslt"
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "unicode-segmentation-rs" do
