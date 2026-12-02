@@ -1,8 +1,8 @@
 class Zeek < Formula
   desc "Network security monitor"
   homepage "https://zeek.org/"
-  url "https://github.com/zeek/zeek/releases/download/v9.0.1/zeek-9.0.1.tar.gz"
-  sha256 "fbee2eb5ee6ebd64ef0db830fbb9fa1d702d58807643c719e8338a59329197f2"
+  url "https://github.com/zeek/zeek/releases/download/v9.0.2/zeek-9.0.2.tar.gz"
+  sha256 "6436585307912d539ebc57b6bc78e579bc8c5bbed189b56c87ad8f24010a316a"
   license "BSD-3-Clause"
   head "https://github.com/zeek/zeek.git", branch: "master"
 
