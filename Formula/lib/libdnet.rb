@@ -1,8 +1,8 @@
 class Libdnet < Formula
   desc "Portable low-level networking library"
   homepage "https://github.com/ofalk/libdnet"
-  url "https://github.com/ofalk/libdnet/archive/refs/tags/libdnet-1.18.2.tar.gz"
-  sha256 "95611c6d2703f1772fc01ce74acf4ebcc4bcd4315cede35b343bb90dc43bfd8f"
+  url "https://github.com/ofalk/libdnet/archive/refs/tags/libdnet-1.18.3.tar.gz"
+  sha256 "b5c730b607ffd304e14bf73b5472e7bc317d55d7c2a5c89e704ee141b4b645c6"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class Libdnet < Formula
   end
 
   bottle do
-    manifest_sha256 "e458e08b90ce94a8b5095b2f0770527f2030584a5a84057c6939ddb7f0a8cb0a"
-    sha256 cellar: :any,                 arm64_golden_gate: "b2175026507009797aa76a29bd7cdecaf776f7f209e6dd093a35ee34a538323c"
-    sha256 cellar: :any,                 arm64_tahoe:       "c5adbc4b8990d50dab5b5f67507a931b799f34dcc0bb3a8406548211916c8f99"
-    sha256 cellar: :any,                 arm64_sequoia:     "efd268147fe09068e5168f915767f33fafc8b396fb8db601bc336f991fce6eb1"
-    sha256 cellar: :any,                 arm64_sonoma:      "4ff8a092a123cfb092a73b682fea57c92758834ba0fa99c2b5148c0926f9b80d"
-    sha256 cellar: :any,                 sonoma:            "97e04e6e85014852cc63d8dfe736b0fe14e049e3d878fbc58922325129edf504"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "239d77702647d67a3b413714db129ba8e94d624fb48d819099ed4a78d910c1b4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b272ad6743af2c89e44ecfa3514d0295f3dc3f1a97ce87796983a27de30411a7"
+    manifest_sha256 "c1715f67de49adb47a049aed97c1693d4a3242d2af9b5dec05da410fc5938309"
+    sha256 cellar: :any, arm64_golden_gate: "43ac2909aae1080437e7ea013c8bc22b12322e599f3133307471caefde26da44"
+    sha256 cellar: :any, arm64_tahoe:       "e247b6fc65d68977f63c1c66584e69f7ff806b618b5c12bc2cf8abcec217d6cd"
+    sha256 cellar: :any, arm64_sequoia:     "8708ecbda332153cbacd57027d805dc8583cea1764ef0be0e0414c16ca6ebf61"
+    sha256 cellar: :any, arm64_linux:       "2a56ef07c45025216e3ea3f57f7185b7f96fbafa65047744110d8c45186e2698"
+    sha256 cellar: :any, x86_64_linux:      "1c39687f1f94a76c01c692b3e803de10f2622cd9d528e915b2b52edd03f9c4df"
   end
 
   depends_on "pkgconf" => :build
