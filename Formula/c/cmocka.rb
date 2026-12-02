@@ -8,12 +8,12 @@ class Cmocka < Formula
   head "https://git.cryptomilk.org/projects/cmocka.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7c0dbee3b8bbecfcca13af375cc1e70084b55dfd498eaa68eea37af4f403a415"
-    sha256 cellar: :any, arm64_golden_gate: "848631447a65a82155e2e102167226d469d102448e1ae27556836bc969ff00f1"
-    sha256 cellar: :any, arm64_tahoe:       "73f7f3b320a5e9a995bad24e73fbc307121ccc646f5680f524532608b384e66c"
-    sha256 cellar: :any, arm64_sequoia:     "53bbd6ced4f24f808ea528b032bf7927b9d1df902e2bffc2ba5a02eff1fbb709"
-    sha256 cellar: :any, arm64_linux:       "e1168a19c4435b05747ce7e18563bd139bb6232bcc52004da5d8f26a26efd74e"
-    sha256 cellar: :any, x86_64_linux:      "1209ef73ad66222c50bdc8a749168ddd0d40503e148d23a0fe42a309b2a16686"
+    manifest_sha256 "95feabcd66c0fa9cb7343dc565954e7b2f33ddd51903cb32c0d7758e1931f79a"
+    sha256 cellar: :any, arm64_golden_gate: "bd26eda2485d0611d376d705b9d0e3f13098b5699be5a3278df3f0c871dbb4f7"
+    sha256 cellar: :any, arm64_tahoe:       "21b5ebbe72c3f9fc0790b6887bcb3724b38cc777d9466411112ba358cf71897c"
+    sha256 cellar: :any, arm64_sequoia:     "43568ffb0d4c391a17310ee6b0178103d7a4876be6ce96945cc2b22a15ef6a74"
+    sha256 cellar: :any, arm64_linux:       "6d820aac7adccc7cfbcdd695901fd9b5792a77b6adde9f5871e76cfa0d284859"
+    sha256 cellar: :any, x86_64_linux:      "477e52b565dc2b6ce2e786d83360cd709284600b486610d4985197d8bec9729c"
   end
 
   depends_on "cmake" => :build
