@@ -13,8 +13,8 @@ class ApacheFlinkAT1 < Formula
   end
 
   bottle do
-    manifest_sha256 "60e9144401f83374596f2bca1576025f235debbf124d4969a01f819b9a554230"
-    sha256 cellar: :any_skip_relocation, all: "fd12cd7ee56c5ad2e91726ae5cb9e3d99cdbee37771085ed378e5d6839b7735e"
+    manifest_sha256 "909bc4b911e93febfa06392a2dd87e95a1d177c9746676783e8156187812f07e"
+    sha256 cellar: :any_skip_relocation, all: "8d805557af8df46daf50929372a596cc5ad6ecb54b347e29488edc3c3f28eef0"
   end
 
   keg_only :versioned_formula
