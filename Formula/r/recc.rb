@@ -7,12 +7,12 @@ class Recc < Formula
   head "https://gitlab.com/BuildGrid/buildbox/buildbox.git", branch: "master"
 
   bottle do
-    manifest_sha256 "83061bb8ec80180879accd33d9565af6019ef168e906c3c13cea56d75a9b1d73"
-    sha256 arm64_golden_gate: "e2998eb3461b5cac475fc0677c1ca942ab28543d1a3d51feee48d0aa520d9029"
-    sha256 arm64_tahoe:       "a0023ab7632b4b584d194ee2f26a6ff596d53b5f191e67f2629851e6b3e3e473"
-    sha256 arm64_sequoia:     "71617e490020e5eaa7f8df537ca919eb972657731a10a5778a905cf19f22962e"
-    sha256 arm64_linux:       "4977010fa0bf5a50fe3d49074f4d3dc943e2374dd357f05a192f0bf42f260e8a"
-    sha256 x86_64_linux:      "c1001d03c178decb635d1135302245eba0a62a242a11b26605b1c1675971b439"
+    manifest_sha256 "e1f16963f9f1bf759c629edb3d9350bfd61b6f5fe8621efa018dd1b513a179da"
+    sha256 arm64_golden_gate: "5848671575ff3037d147af33e8d5a8cb9003fb7dc593514373c6d029fd2839ec"
+    sha256 arm64_tahoe:       "fae0da19d3ce818d182707dd553ac03aba8c2b87b4885cfbacb4251bc9e7f77c"
+    sha256 arm64_sequoia:     "8fc0dd1bef7b0bfda594d28d4d6063d66c5ba2efba601a5453418517191dc444"
+    sha256 arm64_linux:       "eefb0c06507f73ecef37d745efeca4c7f0f78edee3877bc7222bbbad65c872c2"
+    sha256 x86_64_linux:      "d92f31edf4295753f65954b356057c5c6c796e606072b0f6ca8abef3b6de1d6a"
   end
 
   depends_on "cmake" => :build
