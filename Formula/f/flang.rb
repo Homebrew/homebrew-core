@@ -5,12 +5,12 @@ class Flang < Formula
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   stable do
-    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-    sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+    url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+    sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
 
     resource "llvm_man_pages" do
-      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm_man_pages-23.1.6.tar.xz"
-      sha256 "daf2953e0fa1b4fc56920d963d5362a9bcea0ec1680d58faff49389d934f5d22"
+      url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm_man_pages-23.1.7.tar.xz"
+      sha256 "76d15b0fa0a4031bec845ba13798c11375263abd7c933327c4114a9be79867fb"
 
       livecheck do
         formula :parent
