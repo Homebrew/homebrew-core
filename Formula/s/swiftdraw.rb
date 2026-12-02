@@ -1,8 +1,8 @@
 class Swiftdraw < Formula
   desc "Convert SVG into PDF, PNG, JPEG or SF Symbol"
   homepage "https://github.com/swhitty/SwiftDraw"
-  url "https://github.com/swhitty/SwiftDraw/archive/refs/tags/0.30.0.tar.gz"
-  sha256 "a4684015c0dcb7cf220c7d8aa16cd86a4143c23521f51496e7eae7f3e04e3d16"
+  url "https://github.com/swhitty/SwiftDraw/archive/refs/tags/0.31.0.tar.gz"
+  sha256 "e65abde54599ee1f2f82d358b37e7c9424527573c4ba324b1ec52d00e623cb6c"
   license "Zlib"
   head "https://github.com/swhitty/SwiftDraw.git", branch: "main"
 
