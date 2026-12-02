@@ -5,8 +5,8 @@ class Coconut < Formula
   # https://coconut-lang.org/ is not reachable
   # TODO: report to the upstream
   homepage "https://github.com/evhub/coconut"
-  url "https://files.pythonhosted.org/packages/18/46/1b5bc1296e9b0aa36d24137eceffac033031aa1b10177692f74113c7f595/coconut-3.3.0.tar.gz"
-  sha256 "7d25ca5f2a6b6fe79902b06e466e7bbbfe2a3a34935586d79bf349dca537bd38"
+  url "https://files.pythonhosted.org/packages/6b/57/2177267c8d1831b110b513bf0309dd0904e452ef4bcb867c12d21004078c/coconut-3.3.1.tar.gz"
+  sha256 "13957977ca66dc669fa852a588aa7a28e68fa64470f47d59e456f512939e57dd"
   license "Apache-2.0"
 
   bottle do
