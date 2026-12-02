@@ -1,8 +1,8 @@
 class Aerc < Formula
   desc "Email client that runs in your terminal"
   homepage "https://aerc-mail.org/"
-  url "https://git.sr.ht/~rjarry/aerc/archive/0.22.0.tar.gz"
-  sha256 "f1cd5e358fd836051d4d88c189ecaa025a108b729281985525b45b13bc49e70f"
+  url "https://git.sr.ht/~rjarry/aerc/archive/0.22.1.tar.gz"
+  sha256 "d6123b6c54ab07140abb10b9f2a607c1c5d63ac1254879d03a9d401847ea4cb9"
   license "MIT"
   head "https://git.sr.ht/~rjarry/aerc", branch: "master"
 
