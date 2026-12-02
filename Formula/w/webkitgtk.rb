@@ -1,8 +1,8 @@
 class Webkitgtk < Formula
   desc "GTK interface to WebKit"
   homepage "https://webkitgtk.org"
-  url "https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz"
-  sha256 "2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862"
+  url "https://webkitgtk.org/releases/webkitgtk-2.54.4.tar.xz"
+  sha256 "de57254e61b024d60f2a17455c7bcee50722a118f2b623afa0ad42ad1d2c0b6d"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
