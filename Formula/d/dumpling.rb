@@ -1,8 +1,8 @@
 class Dumpling < Formula
   desc "Creating SQL dump from a MySQL-compatible database"
   homepage "https://github.com/pingcap/tidb"
-  url "https://github.com/pingcap/tidb/archive/refs/tags/v26.3.27.tar.gz"
-  sha256 "11153383bc78f050705d6a8300e03ab47139a0e5de82b4c79ea6637855356cf1"
+  url "https://github.com/pingcap/tidb/archive/refs/tags/v26.9.0.tar.gz"
+  sha256 "6af4b5023aad1f1f19c2219eb0b3980b75871e2213761b23d100af34f111e7b1"
   license "Apache-2.0"
   head "https://github.com/pingcap/tidb.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Dumpling < Formula
   end
 
   bottle do
-    manifest_sha256 "a916ec6a71d9bceb00f0270b13598546aa623e4e265722a2468cc68e674395e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1192341f57991527038da41e002231f4456d45760b0a7ceaa8242927f50928e4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8db08bf7f77ccb766d9134d3ce786f7e7422f39f4fb5edbb49f0eaa8fe5e3dfd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98737a757099191ac00396ee70db9e9aa73e41f2ae050d4951f8b6ace8b7f105"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "681a1df6935868ceb89a60bc0317295e5202d3a481fc5bb60a8ceb1ba348651d"
-    sha256 cellar: :any,                 x86_64_linux:      "2972b38e0d11139eeef1fb71bf38cde26e24ba2b90bfa9e748f528485d9aaaa3"
+    manifest_sha256 "a362d4e563ca71f9df49ac0fb3f787ce6ceec9b1862540d968bc02a7f37d19eb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f41e1c0527e5eb71a6df118eb9c4298e41d75842a92be2aac663356588f4a433"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96f40c8d5dd0f2db93bc5180c1c4638ffec23129667adf3a28624f77cd4fa6cb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3429ccaca5d62c63c0814bd3f4e139b901d457b9cc09dc15373289d29262d39c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "377a22fc9c6fc909551daaa77d4209ffba47946a84bf25a95767a9e950fb52b9"
+    sha256 cellar: :any,                 x86_64_linux:      "9355d99d8bd9683da4dc91e4024fb08a70950f8ea81e7e341ac47329cf55f7c1"
   end
 
   # TODO: unpin go@1.26 when dumpling supports go 1.27
