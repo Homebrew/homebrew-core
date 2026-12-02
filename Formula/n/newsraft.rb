@@ -6,11 +6,13 @@ class Newsraft < Formula
   license "ISC"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "771e56d73f43ab07b8fcb90cfa36eb1653711085b0e68ef45dd316dbf72da1b5"
-    sha256 cellar: :any, arm64_tahoe:       "447bd4cd76b0489da0f0f59e82b56b8edaac09bbf4ca9a833296ef78da8b734f"
-    sha256 cellar: :any, arm64_sequoia:     "e458f48acd960f29a3c215fe11a685519f4de5b0cd12f19c6c4cd50c3358a355"
-    sha256 cellar: :any, arm64_linux:       "26c054c51276d9634a304bfc0d22f21f3192f9c647d6e5ccf6d2fc28ec36ad30"
-    sha256 cellar: :any, x86_64_linux:      "5352ed608aaac177ef060b26b45ab06bca89a3eda3a7395c7de357bd7550a06d"
+    rebuild 1
+    manifest_sha256 "409877e6d38e797ef43383b5109f92efe712b2945e1a0738febf0878015e3b04"
+    sha256 cellar: :any, arm64_golden_gate: "439f6a32b802e819a793c6527b696a8b6acea958f375d6965a28f2ff3f9b81b9"
+    sha256 cellar: :any, arm64_tahoe:       "50a1d1e0a9b550eacc3217e18b09ce3bbadd8f79b287dd4bd3a1a6b6662e71a2"
+    sha256 cellar: :any, arm64_sequoia:     "e6ea6e3ff50c294750d26c43eeec6f53249f69ef66923c27dcf38fc83e7cfa90"
+    sha256 cellar: :any, arm64_linux:       "acac3d159d460d70e9e0fdf7f221641caecf70fb54f31a44033a8eff38d94c9f"
+    sha256 cellar: :any, x86_64_linux:      "6d9a9449e232052f208023ace8c7830f6bf60b3330bd3f121fce0b24d2b25700"
   end
 
   depends_on "gumbo-parser"
