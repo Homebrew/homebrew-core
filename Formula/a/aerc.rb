@@ -1,20 +1,18 @@
 class Aerc < Formula
   desc "Email client that runs in your terminal"
   homepage "https://aerc-mail.org/"
-  url "https://git.sr.ht/~rjarry/aerc/archive/0.22.0.tar.gz"
-  sha256 "f1cd5e358fd836051d4d88c189ecaa025a108b729281985525b45b13bc49e70f"
+  url "https://git.sr.ht/~rjarry/aerc/archive/0.22.1.tar.gz"
+  sha256 "d6123b6c54ab07140abb10b9f2a607c1c5d63ac1254879d03a9d401847ea4cb9"
   license "MIT"
   head "https://git.sr.ht/~rjarry/aerc", branch: "master"
 
   bottle do
-    manifest_sha256 "60f4de2d4967029b0623a83e9a0590b91bfc49c532988a5cac7b068134f9d03d"
-    sha256 arm64_golden_gate: "14bf732705b560051ece48346d243764597203ad1c143870e605a5a542c44fa0"
-    sha256 arm64_tahoe:       "3f921ff034dee5fc44c1d74e9917e26c12e1059d39dd8f960aa2507236126174"
-    sha256 arm64_sequoia:     "c5ea3ee16396f88f9ae4b3e8329004fcece61ade3b7f05b2acbfd19fa4cb2eec"
-    sha256 arm64_sonoma:      "f7580e08063ddbe38615b13b791a08a88bcc43c40b0ead8a195f2fa853e64828"
-    sha256 sonoma:            "0b40acf275466e94b9269185b969d5a4d165c3358f12f2f8fb6b0b2235cabc2e"
-    sha256 arm64_linux:       "7561a5e920b8956729f1ae4923351dc44d7837c5029f93e3cd168041ff9b7640"
-    sha256 x86_64_linux:      "e01cd254230d1a37e95c8ed6bf12500d69901f787d248a47e1e197b51a10bfb8"
+    manifest_sha256 "3b73825ac6a78200b5929d5e7b70fda99738688270a459a50d2f009f4af23fa8"
+    sha256 arm64_golden_gate: "2cf415d0082b553a66f6d8ce374f0187255a2685fb7aaa20d0304b99f2bc79fd"
+    sha256 arm64_tahoe:       "99cf4432f2931d44ae031f100a8e54ffd6b6d0b16f7a8afe464ef69438e61f6a"
+    sha256 arm64_sequoia:     "5ecd557bf90d19e839979b2a6ebcc6146d6a5f7aed92b375b17f059d9bb9ea82"
+    sha256 arm64_linux:       "5b30d63dc144baaf01ef0caf60624c3593e34cdcaef5079810f447420ba54765"
+    sha256 x86_64_linux:      "d0dc482513c9b2bdba8f5f62167f0f53477f140fe2a7b44e15f8613f8159a791"
   end
 
   depends_on "go" => :build
