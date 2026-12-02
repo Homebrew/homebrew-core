@@ -5,6 +5,14 @@ class TextEmbeddingsInference < Formula
   sha256 "bc1d4708e0bcbb84e03f011ff54ad9aeed8fb353bc655638eaec8df7abccd4cb"
   license "Apache-2.0"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "3c4eed60f9e7c42d47b4facf16fa2fa6a590e97739aa9a207f1dd1c0d78def95"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7af6cd6f2d0e760beaebe9de1043c28d1c0a6d4011f64a63d734b169711e303a"
