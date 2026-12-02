@@ -18,12 +18,12 @@ class Flyctl < Formula
   end
 
   bottle do
-    manifest_sha256 "04e4234c10a19334eb33e3de55e6a8f2600bf8ec374efb9a53b8ca85f3fef1ff"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "419072cde04b357b1693450aa416d735fce2aac46cdcac10d33ebf176af6df64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "419072cde04b357b1693450aa416d735fce2aac46cdcac10d33ebf176af6df64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "419072cde04b357b1693450aa416d735fce2aac46cdcac10d33ebf176af6df64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ec9b50e816eca1da2c4f33c3aac088353dec3e19c7f9a3c8454a1a35c12bd9a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c4cfc5e7cf437d65ecf2468aeacd0a098f70370c782ca13462ee4c17e0a43e94"
+    manifest_sha256 "8461b930aedeceebef16ffee9f7ebc6065ebcff06177e662f561cdb21d5daeab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1762e18863b868e7dfd296d836458ff16ae506e6a9310aa655567ff2104cd3c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1762e18863b868e7dfd296d836458ff16ae506e6a9310aa655567ff2104cd3c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1762e18863b868e7dfd296d836458ff16ae506e6a9310aa655567ff2104cd3c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f85ce9ecc3bf9e641bbf24bbbe9207246c0fc8b75f5b086b5672310e70724676"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "237569f3f2b544a399a25c99a91aa21d2f9cc208c378022d02ce8e6f8eaf04f9"
   end
 
   depends_on "go" => :build
