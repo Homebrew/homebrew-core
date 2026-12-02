@@ -8,12 +8,12 @@ class RobotFrameworkRobocop < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a1d2c6fb63d466cd27a21e0cdbf6f9cbc5a9060fa7b1eaef0324d78d01f943c9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c75148dc292ec3671839067ffd45e36fc11a7f908cfb68f615e8c758968a124"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d2261eb349c92028d59b69cd23ec99d8cf961c34ac1599a67d2941dcd7eb91a3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c411ec9e64adc65feba5cadc379664d175dd964900b82bbc11eee0426938db1c"
-    sha256 cellar: :any,                 arm64_linux:       "8be098a2be7c66f5e570e9138023ac2978e626f66a70e81b2a4481300e23df4c"
-    sha256 cellar: :any,                 x86_64_linux:      "cdd2b36c91089a76943482715309ffb30040ff706d7634dc13b3c57a6c600599"
+    manifest_sha256 "553f2ed361cf027c9d843bc241475b047eab1eed65ba0de4198420ad099cb424"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac9662e120e09129327ead7122a4347599462f5bb3a50b9d9b50406578caabfb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bed158e19e6640ef8cb12566a8928372feeabb4409829a19044a148124f729ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c778f71138ebaa5603e2ec3892973dc628c881aed05223fa7288dedd0621a3e"
+    sha256 cellar: :any,                 arm64_linux:       "3a40ea9b4b468ecd47efc6b104a546f126c252a47abbf8f17c81db11a4a6e930"
+    sha256 cellar: :any,                 x86_64_linux:      "214e7a3fdf0f338a0af92eb5dace657e91bf60b3e6e59c4833a9e83997ca1508"
   end
 
   depends_on "pydantic" => :no_linkage
