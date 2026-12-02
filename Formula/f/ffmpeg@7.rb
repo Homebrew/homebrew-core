@@ -1,13 +1,12 @@
 class FfmpegAT7 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-7.1.5.tar.xz"
-  sha256 "de668509caf9e35e3cd162473441fdb29538c6d96ed080292b3cf9e6fc5d558f"
+  url "https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz"
+  sha256 "d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 4
 
   livecheck do
     url "https://ffmpeg.org/download.html"
