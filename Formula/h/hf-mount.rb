@@ -1,18 +1,18 @@
 class HfMount < Formula
   desc "Mount Hugging Face Buckets and repos as local filesystems"
   homepage "https://github.com/huggingface/hf-mount"
-  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.14.1.tar.gz"
-  sha256 "5f3a81d4f2b837061476649b3b103577bd1e550a9da374dde9a44cee0e28287b"
+  url "https://github.com/huggingface/hf-mount/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "2e1a09d4f060ad87512fcfb4f69417cb74f91deabdd5a3c90423266bd5eec2c1"
   license "Apache-2.0"
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
   bottle do
-    manifest_sha256 "25f901933399c7e9d068a27190dca98f4320df77d598fc480f936a663af0bac6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaaa1b0baf18d114020f9cebb74368301f63c1ede15fc857440196ac528b3cc8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "891790bafd21ffc57fb3eea61693f8efc05e2c1cebc59a080eb6566d6a351928"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8881636261e05a8dacf4bd81ca4223c14b49868526c80d401fb820de3aa0febf"
-    sha256 cellar: :any,                 arm64_linux:       "f3235602358cf723dc63ae41b51479085c627fe4737a0e5ce8c35c7dd8d24b7f"
-    sha256 cellar: :any,                 x86_64_linux:      "2b61d68eeabab5642e81207f763e514726802ee520ebdc08a3131aa0c466953c"
+    manifest_sha256 "02551d74bc43f469f7648205d4ae2acfdd9f1a92e484def8d5a4c981ac084033"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d119403940977a3662f1e96b159cc6ec28b43246d0cdf02e266eff5806463152"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be76288a33497d61142b3495cd532535a3aa6dc707b9efcad2f61642c3c22e6a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8bedda2f3614f84cea8f84f5c993c8bb7576d9bef2f5ecd6e53901c866edbb31"
+    sha256 cellar: :any,                 arm64_linux:       "b207b965addc242acd7887214594b7214ab3a36bcee1bf7d32c9712cf5263e23"
+    sha256 cellar: :any,                 x86_64_linux:      "1cb2ab522743658f8e409ad71629e99e65491806d55deb6b5ad2f8249102e23d"
   end
 
   depends_on "pkgconf" => :build
