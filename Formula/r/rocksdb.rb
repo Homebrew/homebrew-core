@@ -1,8 +1,8 @@
 class Rocksdb < Formula
   desc "Embeddable, persistent key-value store for fast storage"
   homepage "https://rocksdb.org/"
-  url "https://github.com/meta/rocksdb/archive/refs/tags/v11.13.2.tar.gz"
-  sha256 "6f12f408c4876175b1de73cfefcdd1baf0001ad8d799c1a09320d96e4fd213b5"
+  url "https://github.com/meta/rocksdb/archive/refs/tags/v11.14.0.tar.gz"
+  sha256 "a3a87c445afaa04f4ba3b3d748c2034f1d63a70ae21bcd02c072f7b30e79f5ae"
   license any_of: ["GPL-2.0-only", "Apache-2.0"]
   compatibility_version 1
   head "https://github.com/meta/rocksdb.git", branch: "main"
