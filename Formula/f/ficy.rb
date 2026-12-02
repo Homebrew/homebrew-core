@@ -29,6 +29,8 @@ class Ficy < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "0b055098e6bef712df9dbcf449f550b5e9b47d9b5ddbda657815f224dd2326bb"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "fIcy", "fPls", "fResync"

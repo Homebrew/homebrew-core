@@ -14,6 +14,8 @@ class Fennel < Formula
   depends_on "luajit" => [:build, :test]
   depends_on "lua"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
     system "make", "LUA=luajit", "PREFIX=#{prefix}", "install"

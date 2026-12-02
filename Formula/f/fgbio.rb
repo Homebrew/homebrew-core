@@ -12,6 +12,8 @@ class Fgbio < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "fgbio-#{version}.jar"
     bin.write_jar_script libexec/"fgbio-#{version}.jar", "fgbio"
@@ -23,7 +25,7 @@ class Fgbio < Formula
       AGCTTTTCATTCTGACTGCAACGGGCAATATGTCT
       ctgtgtggattaaaaaaagagtgtctgatagcagc
     EOS
-    cmd = "#{bin}/fgbio HardMaskFasta -i test.fasta -o /dev/stdout"
-    assert_match "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN", shell_output(cmd)
+    assert_match "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+                 shell_output("#{bin}/fgbio HardMaskFasta -i test.fasta -o /dev/stdout")
   end
 end

@@ -22,6 +22,8 @@ class Fex < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "c8ec5c054bfa085ae8e70f521aa235ddae7a2a481f4b9512751490c8a5166c09"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

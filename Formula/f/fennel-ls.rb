@@ -19,6 +19,8 @@ class FennelLs < Formula
   depends_on "pandoc" => :build
   depends_on "lua"
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "PREFIX=#{prefix}", "install"

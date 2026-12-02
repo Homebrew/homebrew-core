@@ -12,6 +12,8 @@ class Fileicon < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.install "bin/fileicon"
     man1.install "man/fileicon.1"

@@ -15,8 +15,9 @@ class Ffind < Formula
 
   uses_from_macos "python"
 
-  conflicts_with "sleuthkit",
-    because: "both install a `ffind` executable"
+  conflicts_with "sleuthkit", because: "both install a `ffind` executable"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "ffind"
