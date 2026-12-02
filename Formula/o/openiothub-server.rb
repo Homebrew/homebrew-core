@@ -2,20 +2,18 @@ class OpeniothubServer < Formula
   desc "Server for OpenIoTHub"
   homepage "https://github.com/OpenIoTHub/server-go"
   url "https://github.com/OpenIoTHub/server-go.git",
-      tag:      "v1.2.25",
-      revision: "fdb2c316abb5b128cc1862032d3a724ba4378d59"
+      tag:      "v1.2.26",
+      revision: "0bd215fbb7df3c4eede33db1463323651fb096d1"
   license "MIT"
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bf2dbcc667b6b60d3fd5f5e664196ae0b055b81e4d459c5d7492f68d493268f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3c046b858bcff9b08aa39e236f55b7a7326d744e1708d7308fcc4e6f87cfae10"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5757632fdd6d54d98a0ec8d16d6515c79e93c4ad801b79e4730fccf02e386290"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5757632fdd6d54d98a0ec8d16d6515c79e93c4ad801b79e4730fccf02e386290"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5757632fdd6d54d98a0ec8d16d6515c79e93c4ad801b79e4730fccf02e386290"
-    sha256 cellar: :any_skip_relocation, sonoma:            "b3ecd0d5cd2faa7bb3c00af571e89dd06fd31c96eb87b72d2bf431d33e24fc50"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb01133397e06f82b40a6ea102b59aa3afca37afb8eb51d70d292a7147f4fc99"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5bb63c2b8d87b6aaf9c0f88840fcda0cf9d176754386e191c3ffeedc1a3ef18d"
+    manifest_sha256 "defc64bfbba1bd21743fa9e1ee8b3c2ce6b5fe510bb7669f9a3b2aac37e96867"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8377f62153f5de17a7721c9dcbebb54711bcc3e9517273c62e213a9365c21dc"
+    sha256 cellar: :any,                 x86_64_linux:      "d4f42c83557f2272c715ba0e19d97378d5c53efa882b551f116c7d5d77845573"
   end
 
   depends_on "go" => :build
