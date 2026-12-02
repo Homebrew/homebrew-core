@@ -1,8 +1,8 @@
 class Goenv < Formula
   desc "Go version management"
   homepage "https://github.com/go-nv/goenv"
-  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.2.tar.gz"
-  sha256 "b5b39ce5b711a64e75a2d7df27a867645338002a2184beb49cb7984755ed6975"
+  url "https://github.com/go-nv/goenv/archive/refs/tags/3.2.3.tar.gz"
+  sha256 "8d389babcbe2f24d84996b3f2ec613c3cf0cf06654db59b7066705c3441f5056"
   license "MIT"
   version_scheme 1
   # TODO: Uncomment when default branch is changed from 'master' to 'main'
@@ -14,12 +14,12 @@ class Goenv < Formula
   end
 
   bottle do
-    manifest_sha256 "7d39e864f080dee4eec76170accdde80b66bc83b7439a2b4b0b21f76e61ebf92"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d45841c2a4104bfb19abcdb421451040da43be685b53d10147eacd1369dd195"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d45841c2a4104bfb19abcdb421451040da43be685b53d10147eacd1369dd195"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d45841c2a4104bfb19abcdb421451040da43be685b53d10147eacd1369dd195"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b1cabfd4d0e2e97d8a96ed661fd2aec16c220dec58c6e7a3e931fdeee4ebe66"
-    sha256 cellar: :any,                 x86_64_linux:      "1b1b6c1841ec6e61978ff36e4f47406cc6106d9449b9a32b07ae356098e712e1"
+    manifest_sha256 "aefa4b0c98b4264fb2c42e36b3ed648caff1c2342899033bb18c1e91631e0083"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb52a47a75ca2872c2958b0fda6174977292033e90477fcf72792f718485f4d5"
+    sha256 cellar: :any,                 x86_64_linux:      "271ad5dc89bd2aa9018e853aefc47164c203f580625efc576ede6aca08da600f"
   end
 
   depends_on "go" => :build
