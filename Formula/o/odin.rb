@@ -2,20 +2,20 @@ class Odin < Formula
   desc "Programming language with focus on simplicity, performance and modern systems"
   homepage "https://odin-lang.org/"
   url "https://github.com/odin-lang/Odin.git",
-      tag:      "dev-2026-11a",
-      revision: "9a6991685ddf663956d9836602eb421e141fc443"
-  version "2026-11a"
+      tag:      "dev-2026-12",
+      revision: "709b1cf510c95f4890976aae2f57e06e2efde230"
+  version "2026-12"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/odin-lang/Odin.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f539cd67b1a880fd041b9803f6cee3ac626b5d2227f9358223204f7abc7b2d02"
-    sha256               arm64_golden_gate: "e6a2baf4427bfb5faeadc560bd2a087874f2dd6d1693fa502ff74bcfe871bca1"
-    sha256               arm64_tahoe:       "0463e3a3fee6de64e6aaef9111513a67b7e6368ab42f69ff1336790daaa43a13"
-    sha256               arm64_sequoia:     "4f58ae245018abd88abdadaddc7db4c09b86194301e91a5c54876b9e9a85707b"
-    sha256 cellar: :any, arm64_linux:       "2a9c856d6fdc49fae438d3d9b704b39ba0e054ed19eaf63f62efd77eeac3d369"
-    sha256 cellar: :any, x86_64_linux:      "356978ce5bb9373813d735a2c978653c34cc8a40229d943006fc94898ec82879"
+    manifest_sha256 "1a9c4e7bd23bfac756c3ece14122c96e36400f43c8b0a74c587b208e9cd28b56"
+    sha256               arm64_golden_gate: "d6e09efd72fec2dd26f6dbb2626a2f7e6d1fd974c9d5aa948d87a51496ba9317"
+    sha256               arm64_tahoe:       "eab16ec0b3e453648f84fd34299696995b238274275a16d82dab350f67b1ec62"
+    sha256               arm64_sequoia:     "990a1d0353bba4d46dc0b52166564bc51e45df18ae6ba18dcc9d21c3a739309e"
+    sha256 cellar: :any, arm64_linux:       "cb096e246dd1cd8815f27885bdd2e9aeba6cb888ed679ca7af0f7414323a265c"
+    sha256 cellar: :any, x86_64_linux:      "aff9f5b117fdcd9c5032af43a048f391717ed9b89a6587fbf9a1d2d853b45789"
   end
 
   depends_on "glfw" => :no_linkage
