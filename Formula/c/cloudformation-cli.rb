@@ -10,13 +10,12 @@ class CloudformationCli < Formula
   head "https://github.com/aws-cloudformation/cloudformation-cli.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f658037ebdf6e58b7955d4781760e97ed90fd57f2e6105f457e576179be4e449"
-    sha256 cellar: :any, arm64_golden_gate: "bbcdff7d4155d4535ac1d543d4e82e487fba0ddee981dc2760e4898e8fd3675c"
-    sha256 cellar: :any, arm64_tahoe:       "8a6e8981eff9af3332b6c7350e41e1042a193fd5cd50de79608bb0a653f02c3e"
-    sha256 cellar: :any, arm64_sequoia:     "c0610c82d9712ab7868c8edbe3acc854c80e085a644ccf6582163a87cd27aebb"
-    sha256 cellar: :any, arm64_linux:       "791431bec5ed5f0fbd20b6f2d7f316addf2aaea1ceef4d45de4d3e94410178e8"
-    sha256 cellar: :any, x86_64_linux:      "8093655c06afd43280438e5507c07165682c465737fe17fd4ae1dbb457f3bb3e"
+    manifest_sha256 "5796680aa50f916f8ecc7c8ec9ba0b9a56692685d6266ff18bfc836f2e690d74"
+    sha256 cellar: :any, arm64_golden_gate: "64cb422ad7112d00bfbd6cd2b13f6d44dad71a3edf311bdcafe20be5859cb122"
+    sha256 cellar: :any, arm64_tahoe:       "82d484ea8e0cebeff1b31d3fa6b27f935eecc07d991e49e90aa092405405b6f2"
+    sha256 cellar: :any, arm64_sequoia:     "4f5172de3556b53f16da6972f738dc2800622bd8980ac60011fefef85734b80f"
+    sha256 cellar: :any, arm64_linux:       "2a805de1d88261d7a5a032c2b1a65d86df3724d2af1caa755f1152a0da75e98c"
+    sha256 cellar: :any, x86_64_linux:      "3cd3dd37061e97598e78059e564612ffe29d98d9c9606f26a6172d4d8e622438"
   end
 
   depends_on "rust" => :build # for hypothesis
