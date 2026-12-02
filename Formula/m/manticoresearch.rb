@@ -78,12 +78,7 @@ class Manticoresearch < Formula
     end
   end
 
-  # Workarounds for building with Boost 1.89+ and GCC, until fixed upstream:
-  # - searchdbuddy: include Boost.Process v1 environment header
-  #   (`<boost/process.hpp>` now pulls Process v2 where `environment` is a namespace)
-  #   TODO: Remove in the next release.
-  # - sortergroup: drop redundant `using` that GCC rejects as private
-  # - searchdssl: support OpenSSL 4
+  # Workaround to support OpenSSL 4 until fixed upstream
   patch :DATA
 
   allow_network_access! :test
@@ -180,30 +175,6 @@ class Manticoresearch < Formula
 end
 
 __END__
-diff --git a/src/searchdbuddy.cpp b/src/searchdbuddy.cpp
-index 39985f6..9c83062 100644
---- a/src/searchdbuddy.cpp
-+++ b/src/searchdbuddy.cpp
-@@ -24,6 +24,7 @@
- #include <boost/process/v1/error.hpp>
- #include <boost/process/v1/handles.hpp>
- #include <boost/process/v1/io.hpp>
-+#include <boost/process/v1/env.hpp>
- #else
- #include <boost/process.hpp>
- #endif
-diff --git a/src/sortergroup.cpp b/src/sortergroup.cpp
-index 13c4feb..d1f91ad 100644
---- a/src/sortergroup.cpp
-+++ b/src/sortergroup.cpp
-@@ -347,7 +347,6 @@ protected:
- 	using BaseGroupSorter_c::AggrSetup;
- 	using BaseGroupSorter_c::AggrUpdate;
- 	using BaseGroupSorter_c::AggrUngroup;
--	using BaseGroupSorter_c::AggrDiscard;
- 
- 	using CSphMatchQueueTraits::m_iSize;
- 	using CSphMatchQueueTraits::m_dData;
 diff --git a/src/searchdssl.cpp b/src/searchdssl.cpp
 index 5d947f949..7a270d97d 100644
 --- a/src/searchdssl.cpp
