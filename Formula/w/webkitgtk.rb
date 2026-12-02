@@ -1,8 +1,8 @@
 class Webkitgtk < Formula
   desc "GTK interface to WebKit"
   homepage "https://webkitgtk.org"
-  url "https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz"
-  sha256 "2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862"
+  url "https://webkitgtk.org/releases/webkitgtk-2.54.4.tar.xz"
+  sha256 "de57254e61b024d60f2a17455c7bcee50722a118f2b623afa0ad42ad1d2c0b6d"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
@@ -12,9 +12,9 @@ class Webkitgtk < Formula
   end
 
   bottle do
-    manifest_sha256 "295c1d994c79ef4ef4a5b34694590eadcd46785bf474a7daf63f6563810749ed"
-    sha256 arm64_linux:  "de59005ac3a476a64213bd60fe16053c4c57853350a80b721469ab639916a401"
-    sha256 x86_64_linux: "e20302225e3256396f2ffe74d98a5625fadf8829e90cb2e350efc3776565e556"
+    manifest_sha256 "f23fddc597b9c2a7f30218ad77a99c333b61b58fa4742170862d8424312dcab7"
+    sha256 arm64_linux:  "c070cb47f251ffd18211bccd859be8e55600f97b4ec97945a83e01bf7a5e4a24"
+    sha256 x86_64_linux: "2e46a447d9f7d7f248999f497480d425570b6de86c2da9a53c5f69d4646ae73c"
   end
 
   depends_on "cmake" => :build
