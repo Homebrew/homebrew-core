@@ -1,8 +1,8 @@
 class Hledger < Formula
   desc "Easy plain text accounting with command-line, terminal and web UIs"
   homepage "https://hledger.org/"
-  url "https://github.com/simonmichael/hledger/archive/refs/tags/1.52.4.tar.gz"
-  sha256 "42806ef717db4dfecba6a2bfa326d97036ea946e4810dd0b7421ed4980f1d4aa"
+  url "https://github.com/simonmichael/hledger/archive/refs/tags/2.0.tar.gz"
+  sha256 "577fd10ed72edc9bef94b4f4beb4ea636fd7c8a8f002b2d655d542b7ce662d78"
   license "GPL-3.0-or-later"
   head "https://github.com/simonmichael/hledger.git", branch: "main"
 
@@ -69,7 +69,7 @@ class Hledger < Formula
   end
 
   test do
-    system bin/"hledger", "test"
+    system bin/"hledger", "--test"
     system bin/"hledger-ui", "--version"
     system bin/"hledger-web", "--test"
   end
