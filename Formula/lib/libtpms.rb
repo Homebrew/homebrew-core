@@ -1,19 +1,18 @@
 class Libtpms < Formula
   desc "Library for software emulation of a Trusted Platform Module"
   homepage "https://github.com/stefanberger/libtpms"
-  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.2.tar.gz"
-  sha256 "edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127"
+  url "https://github.com/stefanberger/libtpms/archive/refs/tags/v0.10.3.tar.gz"
+  sha256 "624b1bb12f0c491c1bcad7ea5255997a3b2620a05daae3d6ad0f803891cb4723"
   license "BSD-2-Clause"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "94d7cfc51761344239090fe4b9cf177b5a3ac1dd63eb87c202cdfcc2bca9e02e"
-    sha256 cellar: :any, arm64_golden_gate: "8335ea28c832407e001886232c1fdd6e45da78a314a6dc812efc96da4504946f"
-    sha256 cellar: :any, arm64_tahoe:       "8407b49b8507d71716c2d7c63624448922c5b30284924811e815233318e6eb1c"
-    sha256 cellar: :any, arm64_sequoia:     "d3fc62db2d34cd269b402be7e1a4f2a9742b638be26ea4f3b1a640813271e10a"
-    sha256 cellar: :any, arm64_linux:       "a772f0538372e126fe0bbe248975a1a1d0fb52c90e8eb1a8424eb82c3af7da3b"
-    sha256 cellar: :any, x86_64_linux:      "8db8a3c599ca72a621c67ca109d2e39a1ca8db238cd9ed9e78f6f77bdbbefd2c"
+    manifest_sha256 "3f58a78c5d0365d9d91b34a318b1647c4c9bc100f2fc8c035c086587f45bde8d"
+    sha256 cellar: :any, arm64_golden_gate: "465248067399a5adb4f948f31f35acf10da912b3c3b1ef93dd95bd9e97f0af20"
+    sha256 cellar: :any, arm64_tahoe:       "7d749e1ec06ad8e31c8f567f1aa2b5535924f22fd2c182dec0884defa0240e1e"
+    sha256 cellar: :any, arm64_sequoia:     "051409983598aa28efd5f9ca4e7341c5e164c02456b88b82727952831cbda191"
+    sha256 cellar: :any, arm64_linux:       "f32eebdcc2736a854e8b9cb8d7c18227bd43b42c4e6d7071463014d72a81bea7"
+    sha256 cellar: :any, x86_64_linux:      "48c3216b5255c27441957dbf92ec029813777cef5e9ecaafa0f7d213696caab1"
   end
 
   depends_on "autoconf" => :build
