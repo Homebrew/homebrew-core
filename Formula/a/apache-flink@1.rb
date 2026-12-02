@@ -1,10 +1,10 @@
 class ApacheFlinkAT1 < Formula
   desc "Scalable batch and stream data processing"
   homepage "https://flink.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-1.20.5/flink-1.20.5-bin-scala_2.12.tgz"
-  mirror "https://archive.apache.org/dist/flink/flink-1.20.5/flink-1.20.5-bin-scala_2.12.tgz"
-  version "1.20.5"
-  sha256 "83305e28ee83bbac95ee26f08c42bc2df8a67bdb0259850f9078cca157b9a4e1"
+  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-1.20.6/flink-1.20.6-bin-scala_2.12.tgz"
+  mirror "https://archive.apache.org/dist/flink/flink-1.20.6/flink-1.20.6-bin-scala_2.12.tgz"
+  version "1.20.6"
+  sha256 "93b76d9b60516096dd54cd7a8ddbe823af2428bb0f60ccb36df7f0e956c95f76"
   license "Apache-2.0"
 
   livecheck do
@@ -13,8 +13,8 @@ class ApacheFlinkAT1 < Formula
   end
 
   bottle do
-    manifest_sha256 "60e9144401f83374596f2bca1576025f235debbf124d4969a01f819b9a554230"
-    sha256 cellar: :any_skip_relocation, all: "fd12cd7ee56c5ad2e91726ae5cb9e3d99cdbee37771085ed378e5d6839b7735e"
+    manifest_sha256 "909bc4b911e93febfa06392a2dd87e95a1d177c9746676783e8156187812f07e"
+    sha256 cellar: :any_skip_relocation, all: "8d805557af8df46daf50929372a596cc5ad6ecb54b347e29488edc3c3f28eef0"
   end
 
   keg_only :versioned_formula
