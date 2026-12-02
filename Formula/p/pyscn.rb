@@ -1,8 +1,8 @@
 class Pyscn < Formula
   desc "Intelligent Python Code Quality Analyzer"
   homepage "https://ludo-technologies.github.io/pyscn/"
-  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.33.2.tar.gz"
-  sha256 "8d30b2d41e0f7506a0758cc688b6f92bbe0bd01fb854edba8ff73459184aee5c"
+  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.33.4.tar.gz"
+  sha256 "b569349a89f5e120e3608b6dbe05e24b335367aa383e191d3a73f01e33aabd8e"
   license "MIT"
   head "https://github.com/ludo-technologies/pyscn.git", branch: "main"
 
