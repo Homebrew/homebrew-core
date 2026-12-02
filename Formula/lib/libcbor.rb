@@ -1,18 +1,18 @@
 class Libcbor < Formula
   desc "CBOR protocol implementation for C and others"
   homepage "https://github.com/PJK/libcbor"
-  url "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "c94145d3c22e67cff9a3325dc036b4545a49a42231553995be4947d52cf2ef57"
+  url "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.1.tar.gz"
+  sha256 "c91d9ecbb5c85a019a0529350e5fc6c9b93375f39ae16b337059ca4fa520bc53"
   license "MIT"
   compatibility_version 3
 
   bottle do
-    manifest_sha256 "3439a5648e71219b2fc3d2ffb42660d1972325f5f20138c7a5327e7e11d27d67"
-    sha256 cellar: :any, arm64_golden_gate: "3f8eec24c56884c2cf6b5ca3749cef68d71e94277a97be05b24fd942b3d63fe3"
-    sha256 cellar: :any, arm64_tahoe:       "4a39325b18be5ce01f57a27618141a70b2887cd9cd0e824e857ca0439aa95f91"
-    sha256 cellar: :any, arm64_sequoia:     "2f4c156c3a23ef829ce56b6a696bd0fec01fb081f56a461ec22170ec5b17fe7e"
-    sha256 cellar: :any, arm64_linux:       "8f41e4a7ca665dbe2238d3dfb66dd18914013c16ba8fe2ef0210e9923854f0f1"
-    sha256 cellar: :any, x86_64_linux:      "01eee0ee578f2e9df1b056125c79ccd24477826c193438d81eeeba8442fccdf9"
+    manifest_sha256 "22ab9a646e843a0eb4470366c341979dde4c4f6c487fbbfcd23cbceddb663c2f"
+    sha256 cellar: :any, arm64_golden_gate: "c33676bdb94b36db66c14ec4bdc3e7256c7bebc3a1f8ae0759ae13ceb075f78c"
+    sha256 cellar: :any, arm64_tahoe:       "505d0cbe465fd0b1ca7771477061ab984cefe943bb798a73b4d205546aaac947"
+    sha256 cellar: :any, arm64_sequoia:     "756f13000e889e809db55d603e533796e971eff2a0065eec144aaa5373eac163"
+    sha256 cellar: :any, arm64_linux:       "340aebf61e96d7bd1a62d72ea18792f668549f0dbe14959d1ef17c9c6cfaba0b"
+    sha256 cellar: :any, x86_64_linux:      "1109fe4ee9e59e97ec27aa8a3bb69cb06bdfcaffbe79768c21a868720a6c5e81"
   end
 
   depends_on "cmake" => :build
