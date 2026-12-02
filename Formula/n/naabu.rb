@@ -1,8 +1,8 @@
 class Naabu < Formula
   desc "Fast port scanner"
   homepage "https://docs.projectdiscovery.io/tools/naabu/overview"
-  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "6eee1b4b4c9b4b5eb19f175c2ac67e04babc6290f937b9c72fca0b1183e3fe47"
+  url "https://github.com/projectdiscovery/naabu/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "8cb095524a70f4d53ec9446aa240725e203b5a295f378952a4ab52a86adf5a4f"
   license "MIT"
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
