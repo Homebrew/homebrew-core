@@ -7,8 +7,8 @@ class WpCliCompletion < Formula
   head "https://github.com/wp-cli/wp-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f592e52187ab11fa5429056417a74f16cb9b6fc6eb56b879860afb2dfdb00437"
-    sha256 cellar: :any_skip_relocation, all: "157dc6d8f92431bf3084c0ce8b8f78149299ad308b17ca23df5235622213565c"
+    manifest_sha256 "e04f6f374de22708c42caf9c271fd127d105009d1cc8f8be895145736dea1b47"
+    sha256 cellar: :any_skip_relocation, all: "6a5dcd92dc448240751c975adae11b9a9d2ca97f5c6fd3a706deb0312132e82a"
   end
 
   deny_network_access!
