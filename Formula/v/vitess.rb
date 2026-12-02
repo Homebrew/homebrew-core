@@ -1,8 +1,8 @@
 class Vitess < Formula
   desc "Database clustering system for horizontal scaling of MySQL"
   homepage "https://vitess.io"
-  url "https://github.com/vitessio/vitess/archive/refs/tags/v24.0.5.tar.gz"
-  sha256 "1979489971e3422437ead3906e9c25af553f5c211d5e53b2a34ae89299b9612d"
+  url "https://github.com/vitessio/vitess/archive/refs/tags/v24.0.6.tar.gz"
+  sha256 "8f56ef4b9985256b19fae34a2533a11353971fc571eb446acec9f0af806fbcca"
   license "Apache-2.0"
   head "https://github.com/vitessio/vitess.git", branch: "main"
 
