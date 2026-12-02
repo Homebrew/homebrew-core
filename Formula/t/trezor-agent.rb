@@ -9,12 +9,12 @@ class TrezorAgent < Formula
   revision 5
 
   bottle do
-    manifest_sha256 "b11e8272a299e6fc701726064ce70361922a0792ee38bd5a4ab628418e4b84cb"
-    sha256 cellar: :any, arm64_golden_gate: "066756a0e16caa09cb541ef49af4fb3e0048c38895ff70ccf784b0a98aab48b3"
-    sha256 cellar: :any, arm64_tahoe:       "4bec687a5769f9bccf58be325540fdac695a7cfa05996730b89492e23a82fc88"
-    sha256 cellar: :any, arm64_sequoia:     "79d450620d9439f3fe16bf1e32767c03270a8d365aa18a56734bdef3ab14dd58"
-    sha256 cellar: :any, arm64_linux:       "207fcdade8ceb1ba8f37ee10f831f59d734ec595ba740584f84317af1809c5a2"
-    sha256 cellar: :any, x86_64_linux:      "4d71c2a318239ae3c8656905c7330c8a7f91e7a748e6005d1501e74459941e80"
+    manifest_sha256 "9be7753b37b70ee2ae317068e9d93099ee29bc8d8607c522819a38800ac1904e"
+    sha256 cellar: :any, arm64_golden_gate: "7166da3a3bc622a3a3e9065bbb0780983b9b246e4faaa2fa98b251ee4dd25a3e"
+    sha256 cellar: :any, arm64_tahoe:       "32b8a773f3da33c82c4c6ec1b7df0745ffa349cc87c4be6fd944f8dbe01344c6"
+    sha256 cellar: :any, arm64_sequoia:     "c12d55b3002e18babe47c5c7507c77ba5c3156a4dd6dd33e1ed85a86ffaff77e"
+    sha256 cellar: :any, arm64_linux:       "b434faa705c1c505c4ae667ce8850cd3717fd6252b04a82e4370c963aa0634fa"
+    sha256 cellar: :any, x86_64_linux:      "8d68be4bb5a7ddca651e23d41f9f2deaf224081a9c2b6b00685b0e30af4d0fc9"
   end
 
   depends_on "pkgconf" => :build # for hidapi resource
