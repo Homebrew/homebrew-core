@@ -2,8 +2,8 @@ class Argocd < Formula
   desc "GitOps Continuous Delivery for Kubernetes"
   homepage "https://argoproj.github.io/cd/"
   url "https://github.com/argoproj/argo-cd.git",
-      tag:      "v3.6.3",
-      revision: "b4accc482028fd529b3e4508ef9f28977b552b50"
+      tag:      "v3.6.4",
+      revision: "79451a971995f2e3d61cb6dd222755f78c172afd"
   license "Apache-2.0"
 
   # There can be a notable gap between when a version is tagged and a
