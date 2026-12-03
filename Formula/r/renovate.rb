@@ -1,8 +1,8 @@
 class Renovate < Formula
   desc "Automated dependency updates. Flexible so you don't need to be"
   homepage "https://github.com/renovatebot/renovate"
-  url "https://registry.npmjs.org/renovate/-/renovate-45.6.6.tgz"
-  sha256 "ee08c0795d90954774e252ebfaaebe115c5b8eab3d7d863480d9c6f8c8afec5f"
+  url "https://registry.npmjs.org/renovate/-/renovate-45.12.1.tgz"
+  sha256 "455779badcd94e8f1ae473ffb44c066b9f497cdf64b85287292e133f9f239432"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -10,12 +10,12 @@ class Renovate < Formula
   end
 
   bottle do
-    manifest_sha256 "16b18ec65d8747af1a1260959452b94b73ead72bd03f6bae4cc1987c5f742269"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f4a5976e43a47258e3a671c452c18d27e2608b4b8ca85bf711e3ff724165675"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f4a5976e43a47258e3a671c452c18d27e2608b4b8ca85bf711e3ff724165675"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f4a5976e43a47258e3a671c452c18d27e2608b4b8ca85bf711e3ff724165675"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "00559a190d7d04f82e3c96d0345b282e49cb3462acab8cfbbb87baac1d231843"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "00559a190d7d04f82e3c96d0345b282e49cb3462acab8cfbbb87baac1d231843"
+    manifest_sha256 "9ccb222a521588ded2aab90039a4dbf4d8c7c1a8f4e9d721b83e54b36f355939"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b33898672b990608681639befb29ee186b40c3a94e7ae0fd6dc8572342dd74f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b33898672b990608681639befb29ee186b40c3a94e7ae0fd6dc8572342dd74f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b33898672b990608681639befb29ee186b40c3a94e7ae0fd6dc8572342dd74f8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd4d93b76b767c0fb15fa57bbd1dc0660c67cfb981444142cb43bb3947386c3f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bd4d93b76b767c0fb15fa57bbd1dc0660c67cfb981444142cb43bb3947386c3f"
   end
 
   depends_on "node"
