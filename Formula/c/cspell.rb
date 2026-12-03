@@ -6,8 +6,8 @@ class Cspell < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "288a0da078d356c18bfca2a7049a136d37c27cf321a213854fb46d66ec6cf70f"
-    sha256 cellar: :any_skip_relocation, all: "b98877dc3cc07c4a12e3cd3575876ab946477da2a98f9897ecf51a080b924111"
+    manifest_sha256 "1b3732f19628f3a94c10add01978cf7b0983dbe621afa9dcaa4ccb470bbf171a"
+    sha256 cellar: :any_skip_relocation, all: "f7bfbbb4819869071e1347b13a1e6f52dc30a233e8587c59c132169896807146"
   end
 
   depends_on "node"
