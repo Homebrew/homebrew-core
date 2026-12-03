@@ -1,8 +1,8 @@
 class Dicebear < Formula
   desc "CLI for DiceBear - An avatar library for designers and developers"
   homepage "https://www.dicebear.com"
-  url "https://registry.npmjs.org/dicebear/-/dicebear-11.1.0.tgz"
-  sha256 "dfe49d9fc6a2d628f39910343ed16eaed9d468b3cb2d2525889d6900aad3b707"
+  url "https://registry.npmjs.org/dicebear/-/dicebear-11.2.0.tgz"
+  sha256 "4fc85afa9c0b25783e4a6e236ffb7c15abf72b1d03f893a81d9ebea432bf1ee7"
   license "MIT"
 
   bottle do
