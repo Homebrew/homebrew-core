@@ -1,10 +1,10 @@
 class Clipper2 < Formula
   desc "Polygon clipping and offsetting library"
   homepage "https://github.com/PolyClipping/Clipper2"
-  url "https://github.com/PolyClipping/Clipper2/releases/download/Clipper2_2.0.1/Clipper2_2.0.1.zip"
-  sha256 "63e893fc40c3453c9d14cbe98bc7647f16a9d5846ae25b513d8a1ed5b8421144"
+  url "https://github.com/PolyClipping/Clipper2/archive/refs/tags/Clipper2_3.0.0.tar.gz"
+  sha256 "034896ab4df4d89d925ef7c2a0acf17647f31987b7d3924df9d2dfe5f0a834ad"
   license "BSL-1.0"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/PolyClipping/Clipper2.git", branch: "main"
 
   livecheck do
