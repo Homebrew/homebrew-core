@@ -7,12 +7,12 @@ class Doctl < Formula
   head "https://github.com/digitalocean/doctl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "146064546da4d958e0764d1ca54802d2d8d005ac9acfb157f0fdc73c5f190b5c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "350826380fcd464fd4796a5febd9bc74c1d929ae3a4044b5035476e39119aca1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "350826380fcd464fd4796a5febd9bc74c1d929ae3a4044b5035476e39119aca1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "350826380fcd464fd4796a5febd9bc74c1d929ae3a4044b5035476e39119aca1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb643b906a6935ca30f913c78dd3619702d48ec0e45b8595ed8bf6979dd1a961"
-    sha256 cellar: :any,                 x86_64_linux:      "8c40f9cdf5149a1f1a2c43e40778d3bd4dbb5e259a6509df5a4e2e5011eeef18"
+    manifest_sha256 "a2a3a2901dcf9cceaa3d7e66f8c994efd5409f0126ed7d20d0bc0e5677e18a70"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa2ca622407ea5ca8e2ec7b18a9805ca087563b470017e6e684d10f048d955ae"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aa2ca622407ea5ca8e2ec7b18a9805ca087563b470017e6e684d10f048d955ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aa2ca622407ea5ca8e2ec7b18a9805ca087563b470017e6e684d10f048d955ae"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "363507bb8de816ae6f2d46dc467662530d4ff29cd5b1def5df4422b832d3ea6d"
+    sha256 cellar: :any,                 x86_64_linux:      "5d761a6f74f3a72864bf1ef59c36b345ddde62490ef05e30b6c3e32334e63d17"
   end
 
   depends_on "go" => :build
