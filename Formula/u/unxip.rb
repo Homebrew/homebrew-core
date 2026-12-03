@@ -35,9 +35,19 @@ class Unxip < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
-    # Swift doesn't run our compiler shim so manually pass in include paths to find correct headers
-    args = %W[-Xswiftc -I#{HOMEBREW_PREFIX}/include] unless OS.mac?
+    if OS.linux?
+      # Swift 6.4+ doesn't run our compiler/linker shims so manually pass in paths
+      args = ENV["HOMEBREW_ISYSTEM_PATHS"].to_s.split(":").flat_map { ["-Xswiftc", "-I#{it}"] } +
+             ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
 
     system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/unxip"
