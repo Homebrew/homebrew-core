@@ -1,22 +1,21 @@
 class CloudSqlProxy < Formula
   desc "Utility for connecting securely to your Cloud SQL instances"
   homepage "https://github.com/GoogleCloudPlatform/cloud-sql-proxy"
-  url "https://github.com/GoogleCloudPlatform/cloud-sql-proxy/archive/refs/tags/v2.28.0.tar.gz"
-  sha256 "dbbc06dafca12d3d080efb4eb60e13c8405d1282260d235364c78cae705a3cf4"
+  url "https://github.com/GoogleCloudPlatform/cloud-sql-proxy/archive/refs/tags/v2.28.2.tar.gz"
+  sha256 "d524434b5e8f820681d263f865779fcff29e80754fd22de7e20cffb6d182acab"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/cloud-sql-proxy.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "099f16643d83ed0f07e962549d2b297fff2323737481c8e48fa71bd3351445a1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9017cbb29dcd8378b8202a7b16c4326a31be6ca1368fe7c2aceae85cfe320421"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e919a099a87554420ad4f3391dbd6b10c5a1f334e0d1fe4245d8cc4c95a20eed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb3bc483e9b0c2cf7cc8385e870705d4b1571d7b13f1945a927efe8d4f37a60a"
-    sha256 cellar: :any,                 x86_64_linux:      "a368d2391db504faa012f99c48c4218ed1633d26c26698810a70699c0b97b3a0"
+    manifest_sha256 "6b8b31121b2fc2e2ece1f086d2d88c0f72996b120b4f6dcf9dfa3e924786d047"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3fd8f8fdf7767ddbcd6e1869db6c1161748ab2906636008984be37d443452e2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8883fdf79ec212c42eab6a585ed6089806787c56251a9b1276f3cf7bda9b3e01"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09f7fcf9ecbf6d28e554d7b0b4c62db7d0ecc42d385fabf6c844f166122b947c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "634fec7414c52a3a5fb0e8e53f6ba54cc457fc0f517930b2ebcb69e3fc40c63a"
+    sha256 cellar: :any,                 x86_64_linux:      "5fcc973d33a430989e87f90b28576091628b915085d5642302f24995196db0a7"
   end
 
-  # TODO: unpin go@1.26 when Go 1.27's ML-DSA ClientHello no longer gets reset by TLS middleboxes
-  # ref: https://github.com/golang/go/issues/81199
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
 
   deny_network_access!
 

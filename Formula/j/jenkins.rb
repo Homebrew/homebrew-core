@@ -1,8 +1,8 @@
 class Jenkins < Formula
   desc "Extendable open source continuous integration server"
   homepage "https://www.jenkins.io/"
-  url "https://get.jenkins.io/war/2.591/jenkins.war"
-  sha256 "1dd13b81ab341e4c38722f9d9cde2cc3dacf20ec78a4e3300870cf26a42028bd"
+  url "https://get.jenkins.io/war/2.593/jenkins.war"
+  sha256 "84bc7c1fd61345941065e0875493e5d6d05cabbe294220feeba153742946798a"
   license "MIT"
 
   livecheck do
@@ -11,7 +11,8 @@ class Jenkins < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "8f692bf6add0e59d439e06898e3a3ecd6bdd31731c31338d197316693403d530"
+    manifest_sha256 "20bc5af91a400aeaca619fdba79e40b9a81b237e05db6783c5dc81265668aec2"
+    sha256 cellar: :any_skip_relocation, all: "53c3b2befca7490007b3870bb31c53c3b1d25de3f740abd5ea377ed765f02521"
   end
 
   head do
@@ -25,7 +26,7 @@ class Jenkins < Formula
     if build.head?
       system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
     else
-      system "#{formula_opt_bin("openjdk@21")}/jar", "xvf", "jenkins.war"
+      system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war"
     end
     libexec.install Dir["**/jenkins.war", "**/cli-#{version}.jar"]
     bin.write_jar_script libexec/"jenkins.war", "jenkins", java_version: "21"
@@ -52,9 +53,9 @@ class Jenkins < Formula
     ENV.prepend "_JAVA_OPTIONS", "-Djava.io.tmpdir=#{testpath}"
 
     port = free_port
-    spawn bin/"jenkins", "--httpPort=#{port}"
-
-    output = shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/")
-    assert_match(/Welcome to Jenkins!|Unlock Jenkins|Authentication required/, output)
+    with_test_process(bin/"jenkins", "--httpPort=#{port}") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}/")
+      assert_match(/Welcome to Jenkins!|Unlock Jenkins|Authentication required/, output)
+    end
   end
 end

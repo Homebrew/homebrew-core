@@ -6,6 +6,7 @@ class VimClassic < Formula
   license "Vim"
 
   bottle do
+    manifest_sha256 "1f0a2706a838ef433f7832677ae42c16b034915366d6ec39749be527bd59d650"
     sha256 arm64_golden_gate: "8c4f557bd6f096c1d0bf29dfb0c898654227def6f2a9d5e330cc71319b3f70c5"
     sha256 arm64_tahoe:       "3121c85d28de68639b7c4788a359dda9c8a4e15aead23e16331e2d256ab5ae99"
     sha256 arm64_sequoia:     "2ec28ae6e1bfa81d91f54b1e3057cb7c129595cda8a45fa01421bb3205f177c9"
@@ -34,14 +35,16 @@ class VimClassic < Formula
   conflicts_with "macvim", because: "vim and macvim both install vi* binaries"
   conflicts_with "vim", because: "vim and vim-classic both install vi* binaries"
 
-  def extra_deps = deps.select { |dep| dep.build? && dep.test? }
+  deny_network_access!
+
+  def extra_deps = deps.build.select(&:test?)
 
   def install
     ENV.prepend_path "PATH", python3.dirname
 
     # Allow dynamically loading formulae libraries when not linked
     extra_deps.each do |dep|
-      extra_rpath = dep.to_formula.opt_lib
+      extra_rpath = dep.opt_lib
       extra_rpath = rpath(target: extra_rpath) if OS.mac? # cannot use $ORIGIN
       ENV.append "LDFLAGS", "-Wl,-rpath,#{extra_rpath}"
     end
@@ -50,6 +53,7 @@ class VimClassic < Formula
     # the right place (HOMEBREW_PREFIX/share/vim/{vimrc,vimfiles}) for
     # system vimscript files. We specify the normal installation prefix
     # when calling "make install".
+    perl_linkage = "=dynamic" unless OS.mac?
     system "./configure", "--prefix=#{HOMEBREW_PREFIX}",
            "--mandir=#{man}",
            "--enable-multibyte",
@@ -57,7 +61,7 @@ class VimClassic < Formula
            "--with-compiledby=Homebrew",
            "--enable-cscope",
            "--enable-terminal",
-           "--enable-perlinterp#{"=dynamic" unless OS.mac?}",
+           "--enable-perlinterp#{perl_linkage}",
            "--enable-python3interp=dynamic",
            # Homebrew Ruby installs (4.x) currently cause a linker error with vim-classic,
            # so don't try building in Ruby interpreter support.
@@ -75,7 +79,8 @@ class VimClassic < Formula
   end
 
   def caveats
-    "Additional features can be enabled by installing: #{extra_deps.map(&:name).join(", ")}"
+    dependency_names = extra_deps.map(&:name).join(", ")
+    "Additional features can be enabled by installing: #{dependency_names}"
   end
 
   test do

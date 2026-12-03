@@ -3,12 +3,13 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/f9/d2/3d2d36da013437958f5bb74093904585e93804db95d70ff9764017580a8e/fobis_py-3.19.0.tar.gz"
-  sha256 "a3dbc7956a0eaa07933e62a4e5bfdddda47589733a28a4651a0e3b750bf2589b"
+  url "https://files.pythonhosted.org/packages/e0/25/b2c0c19212e82b49b217f2cb33e3448d29916995df1608f9c158d9c1d24e/fobis_py-3.19.3.tar.gz"
+  sha256 "93e12603c8ac2f3720f71ffe66ad90895bc45ebb866c2757ef202a14fffea45d"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d319a551e398b5f1db69244f7399255d278ac3eccb4a0ea468da4a338a6f863b"
+    manifest_sha256 "e1f43a85e27e51499565da1fc8cd47d64a0bddf7c2ea0a449cbca8be8d85da0d"
+    sha256 cellar: :any_skip_relocation, all: "661786ee3e33094f43226e2b378b06f762fadd98ac7f684ba37d1b9cdb6677ce"
   end
 
   depends_on "gcc" # for gfortran
@@ -19,8 +20,8 @@ class Fobis < Formula
   pypi_packages exclude_packages: "pydantic"
 
   resource "annotated-doc" do
-    url "https://files.pythonhosted.org/packages/0f/6e/a61e86e43bb6039b31a33a8f5fba76fe1cdacf3661e7b9756d4ff1b28cdc/annotated_doc-0.0.6.tar.gz"
-    sha256 "7969bb69912085b2285849c0dcac0b4b374fd180c13cf10a87f284ffcf347bbf"
+    url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
+    sha256 "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
   end
 
   resource "markdown-it-py" do
@@ -49,8 +50,8 @@ class Fobis < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/6c/aa/0de7986aa1fa856adb961c67345189b97d13f6e250b34ba68884df865f07/typer-0.29.1.tar.gz"
-    sha256 "ab6eb3880bf67ce96147734717f9ec333c06f66e361f3ea947d0be43da39f242"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   def install

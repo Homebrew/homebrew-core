@@ -1,31 +1,40 @@
 class LivebookCli < Formula
   desc "Code notebooks for Elixir developers"
   homepage "https://livebook.dev"
-  url "https://github.com/livebook-dev/livebook/archive/refs/tags/v0.19.10.tar.gz"
-  sha256 "a4ddd8a73e1c663bdd1ec7b33aaaca5390912c0541a50301c7a8cf652b095538"
+  url "https://github.com/livebook-dev/livebook/archive/refs/tags/v0.19.11.tar.gz"
+  sha256 "924d9ff52260d8fc44fddd0629594c7f6e2e94b3265643dabbe0c039eaaf1c28"
   license "Apache-2.0"
   head "https://github.com/livebook-dev/livebook.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a13fff8b5dde469b9b8d10dbdb242807a4fc5b4911c05b99de9470a5a16322c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4dbcc26b243423dd80f505b23a783f7528b361d7f404ba3ac7b13033f3e927a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67fc352c30e977326071b2d45e813bd4b5aca625766a1232a10b6978d35b8da6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "97a38b960b65a5c21005ab4676f17d3ce1f93cf22e3b40601586dc6a84593787"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b1306b5af117cede744913ae2bfde5397a6aa304eb62bc949f3e4eafd0f70787"
+    manifest_sha256 "18fc6156dea6ba0afa72d9863ce00eea8f2a527109f45dbcd97edc8a0786e71b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8852cf1a56244cb057ca78213408aa7a286908d5561644f2e447b0fa432532c2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "855ebf2ca7ee1f07a5fad8de2ea35f2c7b07d0db53d1ed2f168349cb8e0db313"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "13786c4b2b14b83f7541c9a14ac36096acf17d07c21576076229478939249ee7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5e5e3aff9a353c4041971736f2ea4fb7a794b648a46e17323e77a9dbd7858fb5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "befd34fdb21f7417dec6f1d04c43b36ea39c12c5f6af5f1fc06bb4d242e5a52b"
   end
 
+  depends_on "bun" => :build
   depends_on "elixir" => :build
-  depends_on "node" => :build
   depends_on "erlang"
+
+  allow_network_access! :test
+
+  def fetch
+    system "mix", "local.hex", "--force"
+    system "mix", "local.rebar", "--force"
+    system "mix", "deps.get", "--only", "prod"
+    system "bun", "--cwd=assets", "install", "--frozen-lockfile", "--ignore-scripts"
+  end
 
   def install
     ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
     # aws_credentials and its plugins use callbacks and catch syntax deprecated by OTP 29.
     ENV["ERL_COMPILER_OPTIONS"] = "[nowarn_deprecated_callback, nowarn_deprecated_catch]"
 
-    system "mix", "local.hex", "--force"
-    system "mix", "local.rebar", "--force"
-    system "mix", "setup.prod"
+    system "bun", "--cwd=assets", "run", "build"
     system "mix", "escript.build"
 
     bin.install "livebook"
@@ -35,19 +44,12 @@ class LivebookCli < Formula
   test do
     ENV["LIVEBOOK_TOKEN_ENABLED"] = "false"
 
-    require "open3"
-
+    output_log = testpath/"out.log"
     port = free_port
-    Open3.popen3(bin/"livebook", "server", "--port=#{port}") do |_stdin, stdout, _stderr, wait_thr|
-      # Ensure that the server starts
-      expected = %r{^\[Livebook\] Application running at http://localhost:#{port}/$}i
-      assert_match expected, stdout.readline
-
-      # Ensure that there is a page to visit
-      output = shell_output("curl -fsSm5 --retry 5 http://localhost:#{port}")
+    with_test_process(bin/"livebook", "server", "--port=#{port}", out: output_log.to_s) do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused http://localhost:#{port}")
       assert_match %r{<title>\s*Livebook\s*</title>}i, output
-    ensure
-      Process.kill "TERM", wait_thr.pid
     end
+    assert_match "[Livebook] Application running at http://localhost:#{port}/", output_log.read
   end
 end

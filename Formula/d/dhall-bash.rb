@@ -17,6 +17,7 @@ class DhallBash < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "e84d501e4081a987e093e1c1cdc5cf24a8ceee460c9e241da6ed610b582ceb4f"
     sha256 cellar: :any, arm64_golden_gate: "5b74f196c6befcb93361147b3a98e0f155a3031e5a3509dd6d075867e45a2396"
     sha256 cellar: :any, arm64_tahoe:       "4fb3081bad01cadd586a5c854d846a416a527baaa8a05989c7af7d5d0e5fd6fe"
     sha256 cellar: :any, arm64_sequoia:     "ea4efb44aee5cf5e0d170be78be628b64eec5313cf87411a8ce157e346b0866b"
@@ -37,7 +38,12 @@ class DhallBash < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+  def args = ["--allow-newer=base,containers,template-haskell"]
+
+  def fetch
     if build.stable?
       # Backport support for GHC 9.10
       odie "Remove resource and workaround!" if version > "1.0.41"
@@ -46,12 +52,13 @@ class DhallBash < Formula
       inreplace "#{name}.cabal", "text                      >= 0.2      && < 2.1",
                                  "text                      >= 0.2      && < 2.2"
     end
-
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
-
     cd "dhall-bash" if build.head?
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
+    cd "dhall-bash" if build.head?
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 

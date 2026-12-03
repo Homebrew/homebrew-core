@@ -1,16 +1,17 @@
 class Proxelar < Formula
   desc "Man-in-the-Middle proxy for HTTP/HTTPS traffic"
   homepage "https://proxelar.micheletti.io"
-  url "https://github.com/emanuele-em/proxelar/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "6570666545c10cdd954c2b39961087c825ffc54c8bbbe794cad1b012f4629c36"
+  url "https://github.com/emanuele-em/proxelar/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "d3ef73e58b51390d451cff33145af25d579a685d29900c3e77c4a0e4584f16e3"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "db81050f106a659d15ae5e4ff8f2fbf21b102c41481218af32661a29914950ce"
-    sha256 cellar: :any, arm64_tahoe:       "c2b9c45f3e0b465aa2018234ddd61b11e48a7939fc13ec026a5df350b8f801c0"
-    sha256 cellar: :any, arm64_sequoia:     "cf9e1f182059f281bbe3c3dd482c642e5dd982c561a85a1d3f6dc66641f5ea6b"
-    sha256 cellar: :any, arm64_linux:       "b241d95701ebe92333a154b6f7af0bd3ccd23cf1cce442727820a1d23a3632ae"
-    sha256 cellar: :any, x86_64_linux:      "cc40876bdd56b3aed7f6dde5a7caa6b1e82ea6980ede3b4ca8aa4aadf2c66a90"
+    manifest_sha256 "08e2d68e5447e98200da14b5dd2fb3214ccc2650b0bd93244f171d8138374cb9"
+    sha256 cellar: :any, arm64_golden_gate: "bc4349720b66d74b1608c675c133c44bed80df5172525f12a23c39a725309cd5"
+    sha256 cellar: :any, arm64_tahoe:       "d483db04d4cc04e96f4ad3348499ffc7ee7184c191facfd9430dc6df3b45c7a6"
+    sha256 cellar: :any, arm64_sequoia:     "1118d1a6696623ee3ba27a10327efa3e0eaf492e85a7b039074c851c6ab52b84"
+    sha256 cellar: :any, arm64_linux:       "413e3a11c266d2e0402be8d084bd4a5fd8886630298b2868c7f0f4172f9a815d"
+    sha256 cellar: :any, x86_64_linux:      "cdbcb6903d9f50030efe28f34edb19a84c35fe5c01757b9e6dad57367c384488"
   end
 
   depends_on "cmake" => :build
@@ -26,7 +27,7 @@ class Proxelar < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4")
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     features = ["scripting"]
     inreplace "proxyapi/Cargo.toml", "lua54", "lua55" # Allow bindings for the latest Lua version
     system "cargo", "install", "--no-default-features", *std_cargo_args(path: "proxelar-cli", features:)
@@ -36,14 +37,10 @@ class Proxelar < Formula
     assert_match version.to_s, shell_output("#{bin}/proxelar --version")
 
     port = free_port
-    pid = spawn bin/"proxelar", "--interface", "terminal", "--port", port.to_s, "--ca-dir", testpath
-    sleep 2
-    begin
+    with_test_process(bin/"proxelar", "--interface", "terminal", "--port", port.to_s, "--ca-dir", testpath) do
+      sleep 2
       output = shell_output("curl --silent --max-time 5 --proxy http://127.0.0.1:#{port} http://example.com/")
       assert_match "Example Domain", output
-    ensure
-      Process.kill("SIGTERM", pid)
-      Process.wait(pid)
     end
   end
 end

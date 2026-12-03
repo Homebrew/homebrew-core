@@ -1,16 +1,17 @@
 class HelixDb < Formula
   desc "Open-source graph-vector database built from scratch in Rust"
   homepage "https://helix-db.com"
-  url "https://github.com/HelixDB/helix-db/archive/refs/tags/v3.7.0.tar.gz"
-  sha256 "1417b224a5db2ff61e9aecf7d970077ca436aa6ea68c2fe3f6e2340eaa597f53"
+  url "https://github.com/HelixDB/helix-db/archive/refs/tags/v3.9.0.tar.gz"
+  sha256 "deda936f64300ffa1f2d8c3b2fb5a713ca46704e37ea42c2fda092a7f918e66a"
   license "Apache-2.0"
 
   bottle do
-    sha256 arm64_golden_gate: "d0d98847a1c2589225ce7fedb218ae2389e72dfd1e6b08e196ec58416b4e42e7"
-    sha256 arm64_tahoe:       "39301d39f9553d0707e89ac4e3855e69c9505fcb599be2e18924a6c0157e0e90"
-    sha256 arm64_sequoia:     "4943c8cc938142651ed133fedce60a0ffd77255c3619fcb360a39a1a1b4ff392"
-    sha256 arm64_linux:       "a661a31050a3e9263df582e9f550bac089dd6792a180dcc66176a9a3640df92f"
-    sha256 x86_64_linux:      "708b938cdfc2cf769f0db1e46326c2aa7115906d2534679857e95732b43be21d"
+    manifest_sha256 "389ed7d89cc8663566525f3f240da9d95e551db69288c7ecc3f2ffe8bc427535"
+    sha256 arm64_golden_gate: "b26ef5960e0c45e5be45e757b143e9dfc5b141cac1f41856dfaa80742ce6b493"
+    sha256 arm64_tahoe:       "55a513da3d40ca78749f1a20ac93e771f334ae0d2d48e19a3662eef026e06de6"
+    sha256 arm64_sequoia:     "6ccabcf9e5ed8f7ca5b79acf2e09bc4ff574af6b97282a5b113bd005ed7fbc5e"
+    sha256 arm64_linux:       "5ddc5f799920e120ae94e0778ab69efee8e4e24e8b16f74c4d5056d5e413da9c"
+    sha256 x86_64_linux:      "01a507069b38ab8ad37abb19f2cbb26e37f674a9e7d94447184d25b6dc009988"
   end
 
   depends_on "rust"

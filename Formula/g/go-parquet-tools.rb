@@ -1,17 +1,18 @@
 class GoParquetTools < Formula
   desc "Utility to deal with Parquet data"
   homepage "https://github.com/hangxie/parquet-tools"
-  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.58.1.tar.gz"
-  sha256 "466510bc0040fdac5c29f5fc4edbf72fe3da014669974e249e5b852eaae13e9d"
+  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.58.3.tar.gz"
+  sha256 "a75b01479207a6db3260ea1c975f635311f8d5a90c0fa7710fb34859d8f8837a"
   license "BSD-3-Clause"
   head "https://github.com/hangxie/parquet-tools.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3dd6d80eaba2b1004b53e606d7f29a3dc2e46cbee9418e223e7cbaf8a10f77ed"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3dd6d80eaba2b1004b53e606d7f29a3dc2e46cbee9418e223e7cbaf8a10f77ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3dd6d80eaba2b1004b53e606d7f29a3dc2e46cbee9418e223e7cbaf8a10f77ed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e72fb75438bb4ea31607734f603d833a2141a533cccd0c26558876b2e492d77"
-    sha256 cellar: :any,                 x86_64_linux:      "a4f510966541c7fb7a90e39de6194cd6689dad442e79332334e21c2451c4808a"
+    manifest_sha256 "7582d3061dd680e659684d063c49fb175a4f7bda53d48c1eb6bb7ca649b800cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4cb5820fbb4cfbfcd10d6205404b48ea038118a16caa499c8be207e3d5d7366d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cb5820fbb4cfbfcd10d6205404b48ea038118a16caa499c8be207e3d5d7366d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4cb5820fbb4cfbfcd10d6205404b48ea038118a16caa499c8be207e3d5d7366d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7695cabda9828e4cd945f13ac8c4d1784233738abd739dfaccd6795ce74eccb6"
+    sha256 cellar: :any,                 x86_64_linux:      "59680991e685923b88ba557ae04549d1bf0418030f487d88b13fb57c421b0a67"
   end
 
   depends_on "go" => :build

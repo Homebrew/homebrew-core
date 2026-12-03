@@ -1,9 +1,10 @@
 class WasiRuntimes < Formula
   desc "Compiler-RT and libc++ runtimes for WASI"
   homepage "https://wasi.dev"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  compatibility_version 1
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
   livecheck do
@@ -11,11 +12,12 @@ class WasiRuntimes < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53baf45d3e63da209e97a8376d9d4cea63a639a28df24023d3fcf2af47abf750"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53baf45d3e63da209e97a8376d9d4cea63a639a28df24023d3fcf2af47abf750"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53baf45d3e63da209e97a8376d9d4cea63a639a28df24023d3fcf2af47abf750"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1b32cb31e5b86aa2fa1998b18a4c074ed6e52e76ad46efe940e0374aa2423e5c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9ccaac132a536ee9d55872dddb437830ceb2ce755d11605e89457ebc6b96b2aa"
+    manifest_sha256 "8fff4add184a34ebebeff7592f9d636db52c66f5a632b47ef1d821de490838e4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "66c3b3c7bdd3e44c02f17553e0082e2af1b8b2abf3e82cec4995e60666ff74b8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cfbbd408c2e6f70aafd902c1901e8349b0f0a6ec834a49235fd8e820ad5aa856"
   end
 
   depends_on "cmake" => :build

@@ -3,17 +3,17 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/87/23/9353a5b2fba1fc8587802ea642dc8ca5b815e7555d4bf57e109d97d0669b/mycli-2.31.1.tar.gz"
-  sha256 "75770d450e6fa80e89f4d6a8de5f12096206cadcd0f2760528507fecfc8992c4"
+  url "https://files.pythonhosted.org/packages/d9/51/9f5440986de3bfdb87e7d49f1eca8cc18444d98bd08e08a21d2d8c39738d/mycli-2.32.2.tar.gz"
+  sha256 "99aa8401846a75445141c319b563cfeb51180106370a0fd04a4db1ee8bc7d63b"
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "e66f30e5dc1d60e5d4edbf6eb18dd203161a04ace05200c10c6286dec0d9887a"
-    sha256 cellar: :any, arm64_tahoe:       "e5bcbb0d0c16947ca1bc81de7600cafd77ca33ee11b546be1379b3d74fa26448"
-    sha256 cellar: :any, arm64_sequoia:     "f8e78414843cf00727c90b77191591c18b856954ee5295285bce762b55d8518a"
-    sha256 cellar: :any, arm64_linux:       "db916f47b28a4c4a5e98020cf7965008aeb6d7a8867aa2c8a166d57d39ea2fcc"
-    sha256 cellar: :any, x86_64_linux:      "e7288a35de05958fc569b9c8bc0b76800c95a4cc7511d30b530d62b536ec0cfe"
+    manifest_sha256 "996de870efec0765062205c2043e5b202f2beb2331057bd0e9c2c00c1ec1a158"
+    sha256 cellar: :any, arm64_golden_gate: "e134f41082e6627903e971918644002bfe2e607ad885d7ba44bd78eeac3a1ea2"
+    sha256 cellar: :any, arm64_tahoe:       "6506fa1e02f15a0537008eaa0a0bf608f8f9db1a3b8d607fdef76e8d28831e98"
+    sha256 cellar: :any, arm64_sequoia:     "89997f3edbd11985bc83e7de94643d7ea01c4f24a1e19a21f38d74aea388da2d"
+    sha256 cellar: :any, arm64_linux:       "8be422dad526a4b1d2a494697c2b1ee776b90e1b9059297a0f6f7338042cbe80"
+    sha256 cellar: :any, x86_64_linux:      "3cfaf6ce64dfe895eb92118dca6bd6160266c790ab522f9df82be5c036408fc9"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -52,8 +52,8 @@ class Mycli < Formula
   end
 
   resource "cli-helpers" do
-    url "https://files.pythonhosted.org/packages/0e/9c/b52e0c1d6d15b16a98d5ddbeda318943f2c3638a9566f740aab251f1c3ad/cli_helpers-2.15.3.tar.gz"
-    sha256 "fde47d1495e49897acd3e084d93600dba5885a79073b89ead14c40d28c610c19"
+    url "https://files.pythonhosted.org/packages/2c/7b/e273eecff02bc336e51398ec4dbdeb1ba03c4b716d979f9ad8133bf0d2ea/cli_helpers-2.15.5.tar.gz"
+    sha256 "f5b1ec6c49b44c35a581f7660b20f09fd4d2332b5f934f6f58e3e0fd691df8f3"
   end
 
   resource "click" do
@@ -167,13 +167,13 @@ class Mycli < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/0c/9d/bbc069c02b07420e590e240673e40efbf423e6d7eb6c52493b7ab78f5d7d/openai-3.55.1.tar.gz"
-    sha256 "db5a9ae65d21e5a51ef7fa395e5418942b04120cc73f2ab25bd2fc22db101ecd"
+    url "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz"
+    sha256 "077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pluggy" do
@@ -232,8 +232,8 @@ class Mycli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "rapidfuzz" do
@@ -312,8 +312,8 @@ class Mycli < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
-    sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
+    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
+    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
 
   resource "yaspin" do
@@ -331,7 +331,8 @@ class Mycli < Formula
 
     # sqlglotc must compile against our sqlglot, but `PIP_CONSTRAINT` does not reach its build env.
     resource("sqlglotc").stage do
-      inreplace "pyproject.toml", "\n    \"sqlglot\",", "\n    \"sqlglot==#{resource("sqlglot").version}\","
+      sqlglot_version = resource("sqlglot").version
+      inreplace "pyproject.toml", "\n    \"sqlglot\",", "\n    \"sqlglot==#{sqlglot_version}\","
       venv.pip_install Pathname.pwd
     end
 

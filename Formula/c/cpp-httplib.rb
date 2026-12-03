@@ -1,13 +1,14 @@
 class CppHttplib < Formula
   desc "C++ header-only HTTP/HTTPS server and client library"
   homepage "https://yhirose.github.io/cpp-httplib/"
-  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.67.0.tar.gz"
-  sha256 "be711ddaf7a3655d8f23aa5655709250b24d247aedd4b2629989d18b6164e5be"
+  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.69.0.tar.gz"
+  sha256 "b3c60c5bc4c86dfa5b84281229d31c5ac975bc1b99707104fa912f9982e342f1"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "8a9372a5885141f6d22b6aa6b2664f3458c58c6c79bfc5be89017389c6abd08c"
+    manifest_sha256 "741e9794df6ebc3200bba7da803661a38edff26320a68ed5c217e8f29d2c7037"
+    sha256 cellar: :any_skip_relocation, all: "3681d1a67716b30981eaf34ead634c69857df2f543cdaac882cff1580dca4c6c"
   end
 
   depends_on "cmake" => :build
@@ -77,8 +78,9 @@ class CppHttplib < Formula
     system ENV.cxx, "server.cpp", "-I#{include}", "-lpthread", "-std=c++11", "-o", "server"
     system ENV.cxx, "client.cpp", "-I#{include}", "-lpthread", "-std=c++11", "-o", "client"
 
-    spawn "./server"
-    sleep 3
-    assert_match "Hello World!", shell_output("./client")
+    with_test_process("./server") do
+      sleep 3
+      assert_match "Hello World!", shell_output("./client")
+    end
   end
 end

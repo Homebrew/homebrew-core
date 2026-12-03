@@ -11,11 +11,11 @@ AllCops:
   - Homebrew/sorbet/rbi/parser*.rbi
   - Homebrew/bin/*
   - Homebrew/vendor/**/*
+  - Taps/*/*/Aliases/*
   - Taps/*/*/vendor/**/*
   - "**/.github/copilot-instructions.md"
   - "**/vendor/**/*"
-  SuggestExtensions:
-    rubocop-minitest: false
+  SuggestExtensions: false
 Layout/ArgumentAlignment:
   Exclude:
   - Taps/*/*/*.rb

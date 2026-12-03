@@ -6,6 +6,7 @@ class Teslamate < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
+    manifest_sha256 "3c56745c211de1bea42126b08f381dcfd4bb448234ccc7fca48a4efdf67d8040"
     sha256 cellar: :any, arm64_golden_gate: "0899d0dc63b15f12c67cad629b1a69bba04809fe47faa0e7c4aa935508899b64"
     sha256 cellar: :any, arm64_tahoe:       "4e90bff20f1097562212b80f121deb2f4affbc3cd5ffa97388d22fee145a7258"
     sha256 cellar: :any, arm64_sequoia:     "dcb6cd9cda8498b5137daa705c6887d1d3bf511c789346370e47f7430240b8d2"
@@ -16,7 +17,7 @@ class Teslamate < Formula
   depends_on "elixir" => :build
   depends_on "erlang" => :build
   depends_on "node" => :build
-  depends_on "postgresql@18" => :test
+  depends_on "postgresql@19" => :test
   depends_on "openssl@4"
 
   uses_from_macos "ncurses"
@@ -25,23 +26,31 @@ class Teslamate < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # See https://docs.teslamate.org/docs/installation/unsupported/debian
-    cd "elixir"
-    system "mix", "local.hex", "--force"
-    system "mix", "local.rebar", "--force"
-    system "mix", "deps.get", "--only", "prod"
-    system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
-    system "npm", "run", "deploy", "--prefix", "./assets"
+  allow_network_access! :test
 
-    with_env("MIX_ENV" => "prod") do
+  def fetch
+    cd "elixir" do
+      system "mix", "local.hex", "--force"
+      system "mix", "local.rebar", "--force"
+      system "mix", "deps.get", "--only", "prod"
+      system "npm", "install", "--prefix", "./assets", *std_npm_args(prefix: false)
+    end
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+
+    # See https://docs.teslamate.org/docs/installation/unsupported/debian
+    cd "elixir" do
+      system "npm", "run", "deploy", "--prefix", "./assets"
       system "mix", "do", "phx.digest,", "release", "--overwrite"
+      libexec.install Dir["_build/prod/rel/teslamate/*"]
     end
 
     touch "teslamate.env"
     etc.install "teslamate.env"
-    libexec.install Dir["_build/prod/rel/teslamate/*"]
-    bin.install_symlink Dir["#{libexec}/bin/teslamate"]
+    bin.install_symlink libexec/"bin/teslamate"
 
     # Corresponds to https://github.com/teslamate-org/teslamate/blob/main/entrypoint.sh
     (bin/"teslamate_brew_services").write <<~BASH
@@ -70,7 +79,7 @@ class Teslamate < Formula
     ENV["LC_ALL"] = "C"
 
     pg_port = free_port
-    pg_bin = formula_opt_bin("postgresql@18")
+    pg_bin = dep("postgresql").opt_bin
     pg_ctl = pg_bin/"pg_ctl"
     datadir = testpath/"postgres"
     system pg_ctl, "init", "-D", datadir

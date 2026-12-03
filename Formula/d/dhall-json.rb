@@ -8,6 +8,7 @@ class DhallJson < Formula
 
   bottle do
     rebuild 3
+    manifest_sha256 "616b3965818f885d02f961fc9ce12d252017cc9030376ec62d339459ea4225f4"
     sha256 cellar: :any, arm64_golden_gate: "a50758621409961774d1869d3cb2f49337f519c0675195141b1a5e5f8298e9fb"
     sha256 cellar: :any, arm64_tahoe:       "797620da8d3432df1523f9c08f2fddb86f9131789e9f9b136647773797ac0061"
     sha256 cellar: :any, arm64_sequoia:     "b6a6d0a71613903f299ab837b1a9f832f0feeac31c022730153efcab91c9fbff"
@@ -28,7 +29,12 @@ class DhallJson < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+  def args = ["--allow-newer=base,containers,template-haskell"]
+
+  def fetch
     if build.stable?
       # Backport support for GHC 9.10
       inreplace "#{name}.cabal" do |s|
@@ -40,12 +46,13 @@ class DhallJson < Formula
                 "text                      >= 0.11.1.0  && < 2.2 ,"
       end
     end
-
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
-
     cd "dhall-json" if build.head?
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
+    cd "dhall-json" if build.head?
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 

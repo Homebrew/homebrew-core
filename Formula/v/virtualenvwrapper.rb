@@ -9,6 +9,7 @@ class Virtualenvwrapper < Formula
   revision 5
 
   bottle do
+    manifest_sha256 "9f8110cc59d0749d945f90fdd398356f11d072861dddcd54fdf74c32311c143a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d76065757e7c0321d0a397663da7590d74e2617d499e7fa6e97640315c7778c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d76065757e7c0321d0a397663da7590d74e2617d499e7fa6e97640315c7778c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d76065757e7c0321d0a397663da7590d74e2617d499e7fa6e97640315c7778c"
@@ -57,6 +58,8 @@ class Virtualenvwrapper < Formula
     url "https://files.pythonhosted.org/packages/85/76/49120db3bb8de4073ac199a08dc7f11255af8968e1e14038aee95043fafa/virtualenv-clone-0.5.7.tar.gz"
     sha256 "418ee935c36152f8f153c79824bb93eaf6f0f7984bae31d3f48f350b9183501a"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

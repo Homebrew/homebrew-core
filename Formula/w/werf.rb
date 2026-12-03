@@ -1,8 +1,8 @@
 class Werf < Formula
   desc "Consistent delivery tool for Kubernetes"
   homepage "https://werf.io/"
-  url "https://github.com/werf/werf/archive/refs/tags/v2.84.1.tar.gz"
-  sha256 "e717da648c16275d9416ff6ffc10e370ab65d7c792983b7d18b43aa91e25560d"
+  url "https://github.com/werf/werf/archive/refs/tags/v3.14.0.tar.gz"
+  sha256 "b2b6027fe87047f483f5275ca94eb53c25fe2887fa3aea11aa21a12ef3507b89"
   license "Apache-2.0"
   head "https://github.com/werf/werf.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Werf < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "070d417be7f770314dd58e2e603029edb10872d22883beae68d22e9f554cfd00"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b5a068bf6553931236010aee6ac36fc732bbaf6ced6fba94d20f2e2825e061b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "263fa111efe9660fd2fb8924c8c8d88740de1067c2f142c6aff8d9d54e0ed3c0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d33ed015fdaa77cc224c4c39bb19c7fbc19c86c7a4ab193ec7c533886abea61e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "de97cc0547c4f75b00a5b2415d0a60a26ebe05ae8171111a96c96160cb84ef58"
+    manifest_sha256 "84193d610b2a992c58ea8c85851355335136e6b2ced0a7768073ac17c9709ddb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c333cbe678f9ad42d35500c09c577ec2f33c7d3ac737813bd0014f1f357a75"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b45fbcb41bc1f757d75f1e603ba09a72d2800cd6c68cbf912e0c86afe6de65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69e6b3aab49810460446d23171a44f71c3a5a5772ed0f43787715981bd405a16"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2ff0bc1ceead94dae7207e370ce291b27345502b434b865524e9f13ec81e6ae8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a3286d3c3fd6e9edcbce568fd74822170b520fbd46a191d27cd497582bf8163f"
   end
 
   depends_on "go" => :build
@@ -37,7 +38,7 @@ class Werf < Formula
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    ldflags = %W[-X github.com/werf/werf/v2/pkg/werf.Version=#{version}]
+    ldflags = %W[-X github.com/werf/werf/v3/pkg/werf.Version=#{version}]
     tags = %w[dfrunsecurity dfrunnetwork dfrunmount dfssh containers_image_openpgp]
     if OS.linux?
       ldflags += %w[-linkmode external -extldflags=-static]

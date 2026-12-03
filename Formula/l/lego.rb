@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.6.0.tar.gz"
-  sha256 "3ea1e82a23e001ed90ff48e7ad1f19d14ce7a50d211ad5c37610f54a918e26d1"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.8.2.tar.gz"
+  sha256 "ba36f64a4165241b8e07c496e2ad83d71c9e9d32a60766fc14ba17844036e5fd"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Lego < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dcbc2993edf1c6efad9b5d7b525598316f1824e74aa2ead2873a67475e526d69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dcbc2993edf1c6efad9b5d7b525598316f1824e74aa2ead2873a67475e526d69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcbc2993edf1c6efad9b5d7b525598316f1824e74aa2ead2873a67475e526d69"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "04ff052238b8d18a9f7ee7cfe0c2baf20ddd84579733273ccd0c2de23e43669e"
-    sha256 cellar: :any,                 x86_64_linux:      "7fa677668dfe339a37daf373ef3d4c341fa52b5c966cd9c111e51f2ba043e1c3"
+    manifest_sha256 "8dc1ca6c9f95190a005ed1ed5ecf01d25480e4379cee7bcb56d45df457bf4bf7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "803ece081fe9325426fb328566984c32b5717d698dd903a21e059695642bc3b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "803ece081fe9325426fb328566984c32b5717d698dd903a21e059695642bc3b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "803ece081fe9325426fb328566984c32b5717d698dd903a21e059695642bc3b7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "31cab4ce5196f74803ba5a188303ee54d08c033f98c67ed20b65e56b9a087c5f"
+    sha256 cellar: :any,                 x86_64_linux:      "9c9c6a90a992424861ad8cc9f2c8c9eff09ad1eb2be5bef9635946d2a439a124"
   end
 
   depends_on "go" => :build

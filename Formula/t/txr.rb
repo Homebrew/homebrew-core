@@ -1,8 +1,8 @@
 class Txr < Formula
   desc "Lisp-like programming language for convenient data munging"
   homepage "https://www.nongnu.org/txr/"
-  url "https://www.kylheku.com/cgit/txr/snapshot/txr-302.tar.bz2"
-  sha256 "f0de012ed62218e049d09a39ae6a9387598d8eac12a7c2d7d9d906c27c36ef54"
+  url "https://www.kylheku.com/cgit/txr/snapshot/txr-304.tar.bz2"
+  sha256 "39fadc770505e83147004f877e2494d1082cbb2cabc2f66debf80379e4fd839a"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,14 +11,12 @@ class Txr < Formula
   end
 
   bottle do
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "773bc545ece9faefd2b81503a159bc67ee80c05ab9caa3fe2f076a468e04ccfc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a3e2696544766b198f2d6be38cee732e7757bc465a85951d3cc69c589a74490"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "080e9b53e0bf6f5fdf978e4498dce5138f32750ceaeeda57a4343a9fc3d9ca79"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b7c6793df7533f54d70fb81522f014fa532c20ddb4386557d40554146b0aa53b"
-    sha256 cellar: :any_skip_relocation, sonoma:            "0db191f5177f88c2347a3374bd99847bc65034f200bd83ed891de7cb69d56823"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ef7c5786a174ca30e31d3d87afa2aeb796cab3c72a837f01397af9011cfe9885"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "28c0d4e14ed8bf41888293d49df188ed82b731ef0dd5fe30fe279c69f4a17b1f"
+    manifest_sha256 "aa6f09452666aa50002085210dcba560de3be167e94033c8c16e480c817e398a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8fa8287bbdfa2702c02f2d5c01a0d48d480a59d326049c2891f522b8159406f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "616694a5a0bb393283cd2ecde44ac12e0a2fc42321f46a3b6bf33a59cfbfb88f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d18565136ccc7503aa07bf53d6699335afb1014061daba9441f25ecde03adee0"
+    sha256 cellar: :any,                 arm64_linux:       "a1e6323e35a968b9b51799ec48893609f7d40416541338264a85830d3dca0b34"
+    sha256 cellar: :any,                 x86_64_linux:      "39b146fc97caf37e1c8506f158e4940a2ef996ab339169a237fe5051d82c8be9"
   end
 
   depends_on "pkgconf" => :build

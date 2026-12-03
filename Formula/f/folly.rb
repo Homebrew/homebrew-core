@@ -1,25 +1,25 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
-  homepage "https://github.com/facebook/folly"
-  url "https://github.com/facebook/folly/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "b47fe04b804adfb51c65cda6b171505e67b9d1d69621106e54697821d1bf7ebc"
+  homepage "https://github.com/meta/folly"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "38b3f75741595be23eb136e88bd888ada29efa860c94927e1b3d43514b9706f3"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/folly.git", branch: "main"
+  head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "50a8093a63f295161d17bb70379ab1e26a3100fd200499f61cd13f5fc4d29fda"
-    sha256 cellar: :any, arm64_tahoe:       "f3ad9a1b7bf85f1caa59f3272d916e62e89a5887b84179bb667c029f53fa3a06"
-    sha256 cellar: :any, arm64_sequoia:     "544e259254279aa5260749f2e7d8242e79b86cb89405a3d76ab406545731e648"
-    sha256 cellar: :any, arm64_linux:       "0dc49073b933e704f532022d0fc7eb5410b10d90be3c4d6765994328227cf266"
-    sha256 cellar: :any, x86_64_linux:      "f94f57af252acbf7ec4a2195f26d64f2179e131efd61a23c4f6495572e62defa"
+    manifest_sha256 "714e66b50e6baf093eae254ec84ed29b372c06bedc1e68c74aa27bbe005ace1f"
+    sha256 cellar: :any, arm64_golden_gate: "9820b710d578d9781f40bc0130132c941d7094bcfa28ae9063ccf7e7d9a2df3f"
+    sha256 cellar: :any, arm64_tahoe:       "e9c6b55d1088958b2dc9b1ad2ed1c55f464caf4486b7df7abb95d880eb327485"
+    sha256 cellar: :any, arm64_sequoia:     "35c5c667d18314e0f6548d19a17066e7860ed11a39807b3f0e5e1428c5887d6c"
+    sha256 cellar: :any, arm64_linux:       "d1821ba1cce384707698d5d0334971e93f9c8ff9dc3d808281274830045ca534"
+    sha256 cellar: :any, x86_64_linux:      "6ca2b8dfbe68691216eefa63a2b13ccfd97b18da2e44ccf6df36ec4a28f7062a"
   end
 
   depends_on "cmake" => :build
   depends_on "fast_float" => :build
   depends_on "pkgconf" => :build
   depends_on "boost"
-  depends_on "double-conversion"
   depends_on "fmt"
   depends_on "gflags"
   depends_on "glog"
@@ -36,6 +36,8 @@ class Folly < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

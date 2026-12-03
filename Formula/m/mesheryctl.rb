@@ -2,19 +2,20 @@ class Mesheryctl < Formula
   desc "Command-line utility for Meshery, the cloud native management plane"
   homepage "https://meshery.io"
   url "https://github.com/meshery/meshery.git",
-      tag:      "v1.0.82",
-      revision: "3a3c535fd9d2745126975744956962a1724d5fd5"
+      tag:      "v1.0.85",
+      revision: "f866a828070c53bbfaa65877c1598dab946d6d39"
   license "Apache-2.0"
   head "https://github.com/meshery/meshery.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bc29382b69533464003188ca3146784fc96331d863596e38c06243dc1c2c39af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19df03ea49184ba424200ec2864c8e682991edd50b33c2b0037f72cc194e2d51"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f4e7a081bb8f43144aedd4a40a01d861fe281e1284c141ee4f1e3a5ebd6e3fb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e836026abf663c1648b6760e2831435cde7ddc765720385e46fcb78ab2d4578"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e0929c2fa0d2f2bdab5ff24698b2e174ca97ca1303079f1a2c8b6cb96fd6c328"
+    manifest_sha256 "6cf310703f0c3a9f4459e0506c81108f916d3a6635f1277312d48aec51f30b52"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48b709fb98c04280c08f6d7c97eeab858fe5287ab7985bee3654b37ec1d83edd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b203076d54140d5186474220cbea7bd68513632ff2d6e97689f59117943483f4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c6e707933c6b5d5b3618324bd5f501479011e40b9c4fc5126a2136ed2cbd754"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f504caa47a1f027a427de12ae75ca2a5bb96d16e489f3e22000e7c5b3aea11c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "957135bd393445231acda985c22c7eb0e53752c884019e475a585c0a4a3c933c"
   end
 
   depends_on "go" => :build

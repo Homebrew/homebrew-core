@@ -1,16 +1,17 @@
 class OpenclawCli < Formula
   desc "Your own personal AI assistant"
   homepage "https://openclaw.ai/"
-  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.11.5.tgz"
-  sha256 "a57d1272b7d87bdbf2b0a0e18811dc1ca3ffc5de02229d1f9e2884bd38470794"
+  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.11.13.tgz"
+  sha256 "2fae5b891a0bafa93fcd9b293d1ea09eaf282b099a44c2cfdbf0587ac169ce84"
   license "MIT"
 
   bottle do
-    sha256               arm64_golden_gate: "4280280dc3d7ddf7dcab876ee320d7ec75aeeb3c6dc20057757610739a603ee7"
-    sha256               arm64_tahoe:       "4280280dc3d7ddf7dcab876ee320d7ec75aeeb3c6dc20057757610739a603ee7"
-    sha256               arm64_sequoia:     "4280280dc3d7ddf7dcab876ee320d7ec75aeeb3c6dc20057757610739a603ee7"
-    sha256 cellar: :any, arm64_linux:       "9102c1212682fa325a71d1f2e895e14fd428c78c010d9a829682550d51654aaa"
-    sha256 cellar: :any, x86_64_linux:      "ed6467a5e61b3aee85b9ced947b79fa26f7e693a3a3fa7aca719dedf015894d7"
+    manifest_sha256 "ecbcc2e5764ac01b396e3ae0a3aa2f73f785e751eb791a121f4bfdc42f0ed1f0"
+    sha256               arm64_golden_gate: "14000882f60d2d4b1197ed04d0800fe96e5ad5f2bc324ff84e8f14a9c1748b3f"
+    sha256               arm64_tahoe:       "14000882f60d2d4b1197ed04d0800fe96e5ad5f2bc324ff84e8f14a9c1748b3f"
+    sha256               arm64_sequoia:     "14000882f60d2d4b1197ed04d0800fe96e5ad5f2bc324ff84e8f14a9c1748b3f"
+    sha256 cellar: :any, arm64_linux:       "a5244d298b703bede3e599ba8009d1fce46a582fe4bfbdd336e8241c58f0a294"
+    sha256 cellar: :any, x86_64_linux:      "49e45bd3b11ddbffcfa7506e00dd11e53df0f072b225634d63d84bea3cc647df"
   end
 
   depends_on "node"
@@ -35,7 +36,8 @@ class OpenclawCli < Formula
     # Remove incompatible pre-built binaries (non-native architectures
     # and GPU variants requiring CUDA/Vulkan)
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
-    target = "#{OS.linux? ? "linux" : "mac"}-#{arch}"
+    platform = OS.linux? ? "linux" : "mac"
+    target = "#{platform}-#{arch}"
 
     node_modules.glob("tree-sitter-bash/prebuilds/*").each do |dir|
       rm_r(dir) if dir.basename.to_s != target

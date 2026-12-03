@@ -11,6 +11,7 @@ class Iperf3 < Formula
   end
 
   bottle do
+    manifest_sha256 "1e864a430ce0edb3f0dcc76a2b06ce9ae3fe9f3ff3f514fd510466df558c997e"
     sha256 cellar: :any, arm64_golden_gate: "c2e60cf6ae2701590d8599782e0d24c0b15942cafce31566ef84b6a0b0e97ac0"
     sha256 cellar: :any, arm64_tahoe:       "5595f27cfd5e37aa86ee2bad61cdeb740f0b4d855522c0629bbd5f296bd259fd"
     sha256 cellar: :any, arm64_sequoia:     "4634f55a2b2cf94837ca31da3c7cdced30988bbc46dfef423123c4aa1f069cd4"
@@ -32,9 +33,10 @@ class Iperf3 < Formula
 
   def install
     system "./bootstrap.sh" if build.head?
+    openssl_prefix = dep("openssl").opt_prefix
     system "./configure", "--disable-silent-rules",
                           "--disable-profiling",
-                          "--with-openssl=#{formula_opt_prefix("openssl@4")}",
+                          "--with-openssl=#{openssl_prefix}",
                           *std_configure_args
     system "make", "clean" # there are pre-compiled files in the tarball
     system "make", "install"
@@ -42,11 +44,9 @@ class Iperf3 < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"iperf3", "--server", "--port", port.to_s
-    sleep 1
-    assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
-  ensure
-    Process.kill("SIGINT", pid)
-    Process.wait(pid)
+    with_test_process(bin/"iperf3", "--server", "--port", port.to_s, signal: "INT") do
+      sleep 1
+      assert_match "Bitrate", shell_output("#{bin}/iperf3 --client 127.0.0.1 --port #{port} --time 1")
+    end
   end
 end

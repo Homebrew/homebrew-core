@@ -2,8 +2,8 @@ class GitlabRunner < Formula
   desc "Official GitLab CI runner"
   homepage "https://gitlab.com/gitlab-org/gitlab-runner"
   url "https://gitlab.com/gitlab-org/gitlab-runner.git",
-      tag:      "v19.6.0",
-      revision: "9e4c6b50fd8a81ceaf2ee5c0b4d5d1c6c16067b0"
+      tag:      "v19.6.2",
+      revision: "ea3e7b9e312160a50e1df27eb9449575d738b63d"
   license "MIT"
   head "https://gitlab.com/gitlab-org/gitlab-runner.git", branch: "main"
 
@@ -13,11 +13,12 @@ class GitlabRunner < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "354609d557b6e07371d68aa5d70c8a99034b47c2525624710bce251d95069807"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42fe5d9df12b0c5e4fab0999a0115b8a81179cb991b4be0fbc3c48d82adbf4f8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b6b5043a11722a20971a9a764924e3dc5c3db3140dc28ab62f3e785c7846d58"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "86844943f96d85319cc3e7dd730fb401e416e80a97c434b2949742d6a01b113a"
-    sha256 cellar: :any,                 x86_64_linux:      "d5abd605d6191568f7e58050cd5135157e443354efce6bcc1eaac73e89d0c02e"
+    manifest_sha256 "a350da19f9a357f11d3dda517e70b561eece2dc486cfa606bcd6bcd4cddca7b6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe8d87cf69648c4f8b981f186ed769d435bbaf8dc3d602dc031092316826342d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "136b3a58b85b53cd2d35eb30e1e89d04bad6dea7b9d39a20dc1cd47e09464cea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b1cd0b4323794064eb3c1915426d39edb8f85ee80ee3e7fb6562a357e40ae70"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c1c65f8a85ad6f71d4504f6ee35ce8bf8f4d577addbe1650415dbca4177092f"
+    sha256 cellar: :any,                 x86_64_linux:      "c706dbc23ef46c0c33f3929814a1435873b1e25f47e28c921167c82a9c253b5d"
   end
 
   depends_on "go" => :build

@@ -1,8 +1,8 @@
 class Bitwuzla < Formula
   desc "SMT solver for bit-vectors, floating-points, arrays and uninterpreted functions"
   homepage "https://bitwuzla.github.io"
-  url "https://github.com/bitwuzla/bitwuzla/archive/refs/tags/0.10.0.tar.gz"
-  sha256 "5f4309dfe3e7d716889fa113e7a48a3b4e33efc95348b3cafb036f10e8d17e1d"
+  url "https://github.com/bitwuzla/bitwuzla/archive/refs/tags/0.11.1.tar.gz"
+  sha256 "592d0b33ac73f817df6a394b00d3483a2d3424f86527dc0caed5b7f5c23578fb"
   license "MIT"
   compatibility_version 2
 
@@ -12,11 +12,12 @@ class Bitwuzla < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e957fdaef1f997d0ff3e4fe8e42375587d93357ea24c42735ef95f1f6b02012a"
-    sha256 cellar: :any, arm64_tahoe:       "18b3b97bd771f3dc7fa7396b2368dd35c4d43790af52d3b83e7cb82fcdae90b8"
-    sha256 cellar: :any, arm64_sequoia:     "c8b8de29d8fbb8dbc81ce55dff35be8fdad2068a0fb3ebe4622de5166e7e3be2"
-    sha256 cellar: :any, arm64_linux:       "376c9474ba7973982cc8969162699d446e290cdb2276d62088314b4f85f4a3f2"
-    sha256 cellar: :any, x86_64_linux:      "18711ba903b1ec60a488879052340ce5a323768ce5d6ad91e12b35fbfb92be59"
+    manifest_sha256 "c3cdc7b7f839e6dfc7222727a8c64d6acdf1897160bfe975a05516125bb2b831"
+    sha256 cellar: :any, arm64_golden_gate: "ec5d237480b787fe605b2a88b1384a71eed703b156b7718f64aa9f9444c29612"
+    sha256 cellar: :any, arm64_tahoe:       "84c27761a860ae98044a692c1758bbece5ddf17e6b117a61730f94392de7b609"
+    sha256 cellar: :any, arm64_sequoia:     "d1a9d1fe15505443e49d085370e2ac239f61eaa2f4eb9d979cd9d76958ae3112"
+    sha256 cellar: :any, arm64_linux:       "eca450356f2029719f28a3435e0d486a95545c6aa18ff898f173848e10706d5e"
+    sha256 cellar: :any, x86_64_linux:      "454b63473107d88fdc39024c7144f488e28fa103801b3e78359b7d1e0ebd5a0c"
   end
 
   depends_on "meson" => :build

@@ -1,8 +1,8 @@
 class Bismark < Formula
   desc "Bisulfite read mapper and methylation caller"
   homepage "https://github.com/FelixKrueger/Bismark"
-  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.3.0.tar.gz"
-  sha256 "44267c3ec1f88c4d18fc98f36f70b113df154f49f39b2ff2a3fcb3e7b340bebc"
+  url "https://github.com/FelixKrueger/Bismark/archive/refs/tags/bismark-rust-v3.6.0.tar.gz"
+  sha256 "98dc84c27167fd749f98cf461109aa6cf1341554a0be0dd9d46b89dcf165ad7c"
   license "GPL-3.0-only"
   head "https://github.com/FelixKrueger/Bismark.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Bismark < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ada22dded3b36ae2d4a3af2ea65979cc715caa579311273046e9a47d147d5c8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29201c3c81ea64986724beef9a5da5acaf41c53a14d2e7093d7dbce7b977559a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18f2c0206d96ecef5f8b162290f93b8e49df7a8a9a07ad6bd95acd240a15754b"
-    sha256 cellar: :any,                 arm64_linux:       "6e07e09deb2856e65c0c1feca00dcc42d7c2a9861229e11278e63b9e92f55f57"
-    sha256 cellar: :any,                 x86_64_linux:      "90002616fdd53d4f34ce38862418c695826f0b5dd527754a51168e28c441bfb6"
+    manifest_sha256 "c8838d42813cc801c23f7f610d66d7929b01ab8fdc91f32e6037f80ce643e80e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "592f9fc422436137bb26273aa36bf7b0851e041f901a5adedeeda720a91245c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba5f61620432375f5dfec8588cd59fcfa391375cc74a932d631b43ca4d132ee5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7afa7542066861d3fb58bc727320fc73f7e06ef9dc69370918ebf29ab3456095"
+    sha256 cellar: :any,                 arm64_linux:       "cb632bd993687f2985e8a5eea5f2c5ef6b55a8e543fd928d0c123a597145c43f"
+    sha256 cellar: :any,                 x86_64_linux:      "6959c73042ce633eed3a698dde4606880bca09f6b902420220e10f83f461252e"
   end
 
   depends_on "rust" => :build

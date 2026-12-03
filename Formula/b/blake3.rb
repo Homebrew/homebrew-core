@@ -1,19 +1,18 @@
 class Blake3 < Formula
   desc "C implementation of the BLAKE3 cryptographic hash function"
   homepage "https://github.com/BLAKE3-team/BLAKE3"
-  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.7.tar.gz"
-  sha256 "c6782a28842b1c0478524ac06a4f2ede784038ee298d6e2162c0b089c4306a3c"
+  url "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz"
+  sha256 "e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748"
   license any_of: ["CC0-1.0", "Apache-2.0"]
   compatibility_version 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "12bd2a0bace675c7bc0d680da15f491b6c4ca0de2aed04ee6d6394390f804667"
-    sha256 cellar: :any, arm64_tahoe:       "58e8c92c82c52ff4290097cd31c6b6cfc61f9095b8ece8ab4157338f9ebd22f9"
-    sha256 cellar: :any, arm64_sequoia:     "dcb28e5b04890bd9c788e9ed948ace5c4e1ad7782faec3061e40e20300271204"
-    sha256 cellar: :any, arm64_sonoma:      "a3fec96703f5afaa29e78be7a8d00c811d506a6e134d3875349b93e99a3453d7"
-    sha256 cellar: :any, sonoma:            "c7611f7cd8e93ecbcf1b9e325e6dfdf2a7b5e2d451321b5e97d9028d17d6b854"
-    sha256 cellar: :any, arm64_linux:       "3c09c17aaa702ec0e77d643fb6624042cb852f60a819e300c53bae50b3780968"
-    sha256 cellar: :any, x86_64_linux:      "b9de15ad16931c25be34da4f9ede237100aeea4613a4cb8eb415f92c270c9874"
+    manifest_sha256 "49ceb934b493ea7c1b1dd7ba4802658af89cabc096a178a10906b339e49b2451"
+    sha256 cellar: :any, arm64_golden_gate: "9e88638790f2a52b916ecc517bb5c989bb7403f577d8443b0472e662d3b90692"
+    sha256 cellar: :any, arm64_tahoe:       "4dc913baa9dec0f1b203665690e36a797fb0f45a7ca2a14abb63a2d5a949b4c3"
+    sha256 cellar: :any, arm64_sequoia:     "d0af3a36567b2fd92d63161180d15485dc6ce223331fa18734fd823e1a63f914"
+    sha256 cellar: :any, arm64_linux:       "22687f6d52a4b1d5047d81762d04d2110e17f8ca0a7eaa4d8cc4a76d51101a24"
+    sha256 cellar: :any, x86_64_linux:      "0eac1c7d7193627efda89eed6a104850dce52e3dbcca8b601fb2005784c66d49"
   end
 
   depends_on "cmake" => :build

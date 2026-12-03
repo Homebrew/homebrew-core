@@ -1,17 +1,19 @@
 class Dagu < Formula
   desc "Lightweight and powerful workflow engine"
   homepage "https://dagu.sh"
-  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.27.0.tar.gz"
-  sha256 "4b9677f50307484d4d828b4b25dab5b7953d68dc25e4342e45d79d0021834be3"
+  url "https://github.com/dagucloud/dagu/archive/refs/tags/v2.28.1.tar.gz"
+  sha256 "af0d4342b484550e6a2d0a4fcc99dc4c0a15757575b71ef23d5d52189901de0e"
   license "GPL-3.0-only"
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e5154436729b000fbc66e7d456150de1fcffb62a7f0c0b93b788b0bb52d3518"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "511167cf2692c6f2019e64ba810c6d88326cefda05654543f68436a51eafd7a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12b847c86e523056f7bdbeafc998d5d645dddbfa810b675f638ad6873ede9582"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e647a58735492c5c1eac24fb65f16baa3b5999b47355ecc7e6fd570f0c7de87b"
-    sha256 cellar: :any,                 x86_64_linux:      "1475c31273a17df71fb820eaf7605b2311161707d9bdb179bbc618f747db0343"
+    rebuild 1
+    manifest_sha256 "45a04045e89a3b3d9f3605ab67ead54c2c6ca4481daf1b51a7eb4807231f5b95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ce18467fdd9e778eb411f7432364511c165fdf44d66e702b1ae7018ee806514"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf26639488c390ff54632867356f8dd615133c3af0fd635648a8391b53f74036"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d78b4e4c3417b676baf443c17f93610480a5eab1d8ddd75d5e7808d0bdfd113b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aa317e8fc410f367b4a29a4bee8e3da3227c4cab548eb42d0c7e5a17aeb0352"
+    sha256 cellar: :any,                 x86_64_linux:      "c003f36f65748ad7ead855dd9fa3597ce5bfa8663096789cf26e4d838e2cb09a"
   end
 
   depends_on "go" => :build
@@ -37,6 +39,7 @@ class Dagu < Formula
   service do
     run [opt_bin/"dagu", "start-all"]
     keep_alive true
+    environment_variables PATH: std_service_path_env
     error_log_path var/"log/dagu.log"
     log_path var/"log/dagu.log"
     working_dir var

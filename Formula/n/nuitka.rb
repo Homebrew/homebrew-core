@@ -3,17 +3,18 @@ class Nuitka < Formula
 
   desc "Python compiler written in Python"
   homepage "https://nuitka.net"
-  url "https://files.pythonhosted.org/packages/5f/ec/a9a448d2c429865483fdecf3e4d60e4dcdb8738085337cbd2482ec6468ef/nuitka-4.3.5.tar.gz"
-  sha256 "ca1dabc274b95efa7a46597f464ec27484b30f32cb89872d14d66541284d4f01"
+  url "https://files.pythonhosted.org/packages/38/52/f88a5b22183c26483ea6853971531e2576794a889aa6283faf4c75f89b33/nuitka-4.4.1.tar.gz"
+  sha256 "217fe3dcf4c9a7a946286c48a3e539517674298af8d42975b47576b3adedbf17"
   license "AGPL-3.0-only"
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0188a52f9933cc7d31aa3cd93951340e58db38d97b710d4ec4aaf2b2f1b4ac70"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1198a1d4fcf5bfc1542e9c4af7f3e3562ec46ac05d44fccfd9d0032f3e2f4c44"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae252cd556be84cec2b78a3f2d6200bee6a725f0899ae9f41a3fcc21bfb8c340"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "54686dbab16609ab61b21478c82ce1d611040093e0bfcacc07554fa22488eb7a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7b9c286eddd181faae28d5a3520ffcffff30a19071ac84f8737e173106a53b62"
+    manifest_sha256 "75bca11f41fe791a3f8e1f823c70a87366ec1c60eb618c0f6ee9d7ce25db2a54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51061fbe8b637e6bfb0ced655693230753cbee855cb08a1138cff982860ae846"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e54b99b0990bb8a5e7e52bd478e5a50278762e749cc7b38b21611d7723e379c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "924a2debe7979a0910f53710320b191e99bbe966ed343250be3eddce8cb46fd6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47b3a4a17492746081849d399ccc7f923d67c6912fa18f989b7eb04838a62467"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d015bf8f9453a8e229a480532cdec4090b07d728b80b94821f51595d9a04fd96"
   end
 
   depends_on "ccache"

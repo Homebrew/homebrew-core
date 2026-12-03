@@ -1,17 +1,18 @@
 class OpenCodeReview < Formula
   desc "AI-powered code review tool with deterministic pipelines and an LLM agent"
   homepage "https://open-codereview.ai"
-  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.13.13.tar.gz"
-  sha256 "15cd57954ea498d20c4384fff5d35b52b4e2a858205cfd52fa37f319b5219865"
+  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.7.tar.gz"
+  sha256 "bbd4224d9cde059e8792ab9f99961b8e1eff51b318f2351b01575ae5d8f2bb17"
   license "Apache-2.0"
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71d197a01d0a2be07cb98732d634d90f24a9c2370a46c384ac9e416786fbce26"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71d197a01d0a2be07cb98732d634d90f24a9c2370a46c384ac9e416786fbce26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71d197a01d0a2be07cb98732d634d90f24a9c2370a46c384ac9e416786fbce26"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f71df3570f642cc801fe867e47dd289e6732297498b0d2098b616030481ce4d"
-    sha256 cellar: :any,                 x86_64_linux:      "f7fca7da3ba81f0afa65cb53e147a3a96fadaa42e346b5dcd3316e5e8f9a8968"
+    manifest_sha256 "b3cbd87d40c4406068c80710f8c74f35df56aaf35638dafa2071061b56683c2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75d0de324c3bdc9c0d6f889d0bc653d76801fc80a46e23ceb85dbedbf0990419"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75d0de324c3bdc9c0d6f889d0bc653d76801fc80a46e23ceb85dbedbf0990419"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75d0de324c3bdc9c0d6f889d0bc653d76801fc80a46e23ceb85dbedbf0990419"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb3d505c8903a7c74bbbe267ab6ded62764bee578cd942ffe19c3bec7af55468"
+    sha256 cellar: :any,                 x86_64_linux:      "699048819f9fb504bd17a76dd0d3ab7cd9a993d2d14b632748fe185f057bb4f5"
   end
 
   depends_on "go" => :build

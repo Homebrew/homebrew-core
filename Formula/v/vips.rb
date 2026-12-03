@@ -1,10 +1,9 @@
 class Vips < Formula
   desc "Image processing library"
   homepage "https://github.com/libvips/libvips"
-  url "https://github.com/libvips/libvips/releases/download/v8.18.7/vips-8.18.7.tar.xz"
-  sha256 "5baaead3b0bb20ffdb9e9ff09aa9fda08620923df77b63b436654cb5e0b3bf94"
+  url "https://github.com/libvips/libvips/releases/download/v8.19.0/vips-8.19.0.tar.xz"
+  sha256 "a2eb91459bd12bbe25c5a76e186efb410f56291bec4b8939a40f80228c153464"
   license "LGPL-2.1-or-later"
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,11 +12,12 @@ class Vips < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "3ab6b72606d73d84988d178d4d2068fd7fc335f2bbd69255d1d020d5b4e0eb79"
-    sha256 arm64_tahoe:       "84953cacf9f680e4b117d56877af9eb970af31d362647a4e0b86af472572f229"
-    sha256 arm64_sequoia:     "3c51bcc9c013629477af326b92c798e3cf5e06cf85e68ebd2a5f2b19fa4b7200"
-    sha256 arm64_linux:       "7a2167ac06ef48bd94b851b67869882f34947a9de7b2e4721895770b2e549c0b"
-    sha256 x86_64_linux:      "e4c9b088442dd71d535760adad08b8fcd0d6a247cd7a80fdcc8b24ae01a270d4"
+    manifest_sha256 "a8c20e9c3b22bc82c5211fa96a672703d727728cb768833df8f3d654bd594f02"
+    sha256 arm64_golden_gate: "d46b18299368605590142ba347097192b826b1a61206fa30cb0e543c618ed900"
+    sha256 arm64_tahoe:       "ff3929a3c8b66bea90d068a0f6b03d6cc35082f573873b772728836d7cb28090"
+    sha256 arm64_sequoia:     "6d298f3b5eee9c239ecd6bdf4bb2e16b74affc8aad95df1f90c31958d6c48a6f"
+    sha256 arm64_linux:       "196654e0613fa3522cca7bb5ba2c17ba95dd8c3ae5770301a4ce30695b9f1a7c"
+    sha256 x86_64_linux:      "9bffdc17fa4423f88e70f3251f630642b567a956b7aac10fe5bb68776738b47f"
   end
 
   depends_on "gettext" => :build
@@ -63,6 +63,8 @@ class Vips < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # mozjpeg needs to appear before libjpeg, otherwise it's not used

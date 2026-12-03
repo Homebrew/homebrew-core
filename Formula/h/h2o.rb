@@ -8,6 +8,7 @@ class H2o < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "705292de46100519711de9925e26ae2e9f7dfbd2fffa59b015ced0c6738d453e"
     sha256 arm64_golden_gate: "711a0ca2299d2427ddeabe53869bb24e286df00b4607dea44ac26d33f1b175f9"
     sha256 arm64_tahoe:       "7052d31aee99253193fa7e7bdbdff7c1c1d838783c5f3bf01eb60303cadfcccb"
     sha256 arm64_sequoia:     "7a1fc642567278a8aa2a7d35860b34a5243b5632be0b710601222a70404525bd"
@@ -36,9 +37,10 @@ class H2o < Formula
     # https://github.com/Homebrew/brew/pull/251
     ENV.delete("SDKROOT")
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DWITH_BUNDLED_SSL=OFF
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@3")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
     ]
 
     # Workaround to build with CMake 4
@@ -90,8 +92,9 @@ class H2o < Formula
   test do
     port = free_port
     (testpath/"h2o.conf").write conf_example(port)
-    spawn "#{bin}/h2o -c #{testpath}/h2o.conf"
-    sleep 2
-    assert_match "Welcome to H2O", shell_output("curl localhost:#{port}")
+    with_test_process(bin/"h2o", "-c", testpath/"h2o.conf") do
+      sleep 2
+      assert_match "Welcome to H2O", shell_output("curl localhost:#{port}")
+    end
   end
 end

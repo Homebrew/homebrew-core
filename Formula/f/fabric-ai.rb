@@ -1,17 +1,18 @@
 class FabricAi < Formula
   desc "Open-source framework for augmenting humans using AI"
   homepage "https://github.com/danielmiessler/fabric"
-  url "https://github.com/danielmiessler/fabric/archive/refs/tags/v1.4.578.tar.gz"
-  sha256 "31116695b48df0ccfa9ef7fb44c08879bac5703ddf20c2cff145f76289c2fc51"
+  url "https://github.com/danielmiessler/fabric/archive/refs/tags/v1.4.588.tar.gz"
+  sha256 "abd0b3d36a7b559d67f441dc18c6452f230bba115bc002b73471f31c098c2b71"
   license "MIT"
   head "https://github.com/danielmiessler/fabric.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cdfbfd4158307755723545c340e169a9ebf2cc0618928aea2d042e57f5a0c35"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cdfbfd4158307755723545c340e169a9ebf2cc0618928aea2d042e57f5a0c35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9cdfbfd4158307755723545c340e169a9ebf2cc0618928aea2d042e57f5a0c35"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d44b92601f53884266ec57d0b26b5b95f574835f151612b3efd240f2cbf9c195"
-    sha256 cellar: :any,                 x86_64_linux:      "7df03d67f9bdb6ad9c61298bcd6b5bb4d81a9f72b8beaa9bc74fbcfe93cffb4c"
+    manifest_sha256 "b15ea178e399061cdec908b8e93800a19da8dcd382381fc0c2809f6defb1c618"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6fda7915ec7507715dce84e6f3192e13d1ca42a750d50403143011fa3246f4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6fda7915ec7507715dce84e6f3192e13d1ca42a750d50403143011fa3246f4d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6fda7915ec7507715dce84e6f3192e13d1ca42a750d50403143011fa3246f4d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b27dd5043a754111a2eb636f7fc26c7bb360abc322747399815e6e5b2796a29"
+    sha256 cellar: :any,                 x86_64_linux:      "67c427253503e2536755c3e32a97699acbedb63584d3c3e254f2f6cec5e8e81e"
   end
 
   depends_on "go" => :build

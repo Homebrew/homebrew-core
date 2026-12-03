@@ -1,8 +1,8 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.687.tar.gz"
-  sha256 "58ee1efe33525f98320eafaa1896011ab350629a2e1815106b7c578e69b70de8"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.697.tar.gz"
+  sha256 "5d44fba50da452971d614e5f94018cc996230aa1252970966170b32bfa021620"
   license "Apache-2.0"
 
   livecheck do
@@ -12,11 +12,12 @@ class Joern < Formula
   end
 
   bottle do
-    sha256               arm64_golden_gate: "4b523226e58bdd147f04c2ffe3076c9e38f35ba91a9bd9e523149bad156ca9ea"
-    sha256               arm64_tahoe:       "1378a08ba8bc08f33ec16cc3a44504466271c4f8fc1c47b635f5f3b60d3c19b0"
-    sha256               arm64_sequoia:     "2c7a845fccd48adbc9f0870cc5d9027322e23d37a8dd0a4643c122cf2ceaaebf"
-    sha256 cellar: :any, arm64_linux:       "3cee89e47fc06a80cc984735ea8707f95b2df2cc3d1fcc1e8a230f730635f8ec"
-    sha256 cellar: :any, x86_64_linux:      "b4e92c22748b3638fdc2ea36ae4d89aa78659309a07ca6b7be3bc6941db77d63"
+    manifest_sha256 "2b0b3b4abf887f55ca92d85ca7001f60be591791f8f6e37a152dc47c44c3ab79"
+    sha256                               arm64_golden_gate: "17be61a2cb18fe27399c9c519f43493aeddb4b1a02567c44ff3f4071f6480aea"
+    sha256                               arm64_tahoe:       "1dc7d0c0e3b2149cc13d2b2b964ed59c5f4f0ef1b021ea859b3985ebc0b9c426"
+    sha256                               arm64_sequoia:     "8be4fad443a5288be9953b3bca30f9cce495f54d6bc5c54c7a9f979b3274c0e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d308cfe4b209a6daa8d2147a8680a94649b4a0b6174af2ecac6128e1fb6cb9be"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b87028d1890b59a7cb6c29dc84db588233f3fda9ba0eb3cd2ad4db7815a1a8aa"
   end
 
   depends_on "sbt" => :build

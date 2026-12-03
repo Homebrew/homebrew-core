@@ -8,6 +8,7 @@ class DhallYaml < Formula
 
   bottle do
     rebuild 4
+    manifest_sha256 "1b03788275baaafc17a3b014470b1709d64316e0915c344e9f1b9fc4672f1f16"
     sha256 cellar: :any, arm64_golden_gate: "445ed67725f10e1a99fd25fcdeb6a688f0c95e7c36e4f91749c5535a7802131d"
     sha256 cellar: :any, arm64_tahoe:       "76fee8c56a37bb080cec73ed60a3e0caf376ad2d1634349bdc4ef0b9b95200b9"
     sha256 cellar: :any, arm64_sequoia:     "1c04b5b7d8fde10486c53a63de602b53333246c164d7aa276568e3455ed4f2b9"
@@ -28,13 +29,19 @@ class DhallYaml < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
+  deny_network_access!
 
+  def args
+    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+    res = ["--allow-newer=base,containers,template-haskell"]
+    # Backport support for GHC 9.10
+    res += ["--allow-newer=dhall-json:aeson", "--allow-newer=dhall-json:text"] if build.stable?
+
+    res
+  end
+
+  def fetch
     if build.stable?
-      # Backport support for GHC 9.10
-      args += ["--allow-newer=dhall-json:aeson", "--allow-newer=dhall-json:text"]
       inreplace "#{name}.cabal" do |s|
         # https://github.com/dhall-lang/dhall-haskell/commit/587c0875f9539a526037712870c45cc8fe853689
         s.gsub! "aeson                     >= 1.0.0.0   && < 2.2 ,",
@@ -46,6 +53,10 @@ class DhallYaml < Formula
     end
 
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *args, *std_cabal_v2_args
   end
 

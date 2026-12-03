@@ -1,21 +1,22 @@
 class Weaviate < Formula
   desc "Open-source vector database that stores both objects and vectors"
   homepage "https://weaviate.io/developers/weaviate/"
-  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.40.6.tar.gz"
-  sha256 "c0fa89bf0c785b66beda66a42cf2993c9d27736dce98fb7c6dcfd0cff6ab8994"
+  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.41.0.tar.gz"
+  sha256 "63c108f895a9bb999759680294dacabef78b6bf0b066416c7bee4c9bbdd98b6a"
   license "BSD-3-Clause"
 
   livecheck do
     url :stable
-    strategy :github_latest
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3584dc7f0d16cd9e21f927148492cb3126c3fd8054dfd34b6738e1636fc77af7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3584dc7f0d16cd9e21f927148492cb3126c3fd8054dfd34b6738e1636fc77af7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3584dc7f0d16cd9e21f927148492cb3126c3fd8054dfd34b6738e1636fc77af7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fd984e1cb133bf0fbe189b8e84f6e58ad94604d8f3dbc68c02e5e2d6e6183778"
-    sha256 cellar: :any,                 x86_64_linux:      "690c0d16904112d4fb34b8f4e9bf880b07fae1eff12201184782827ca7d26812"
+    manifest_sha256 "0d25cccacc4a614ac5c7fcf7642e057758ef38d515b20a4af8a52878bcd982bc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ee77eb855ba3d58766cfe675424c373a4b70dd8bf8e75c9eaa2f56de6f14c4d1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee77eb855ba3d58766cfe675424c373a4b70dd8bf8e75c9eaa2f56de6f14c4d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee77eb855ba3d58766cfe675424c373a4b70dd8bf8e75c9eaa2f56de6f14c4d1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9fb17a7438bba393f117d3d8a605f139cb3de15ef6259bf0f5ba2a89b8542328"
+    sha256 cellar: :any,                 x86_64_linux:      "0daf50eb4bf49f52235ef5f3871f3853026194e0334e18240a8d76152c3613b1"
   end
 
   depends_on "go" => :build

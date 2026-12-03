@@ -1,16 +1,17 @@
 class Netbird < Formula
   desc "Securely connects across any network with one identity-based platform"
   homepage "https://netbird.io"
-  url "https://github.com/netbirdio/netbird/archive/refs/tags/v0.83.1.tar.gz"
-  sha256 "5c8d32eab039acfa5720f280685bf864a7851504a0077a78d20b2f7cf6168f0f"
+  url "https://github.com/netbirdio/netbird/archive/refs/tags/v0.84.1.tar.gz"
+  sha256 "57edadc2f5f05cf906bb2a8630ee04f5a59d918bd6ae73dde1f4e16fd4db8ff1"
   license "BSD-3-Clause"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ca14b4bc96e43cca2bb8b9814021b883a021e3bb2fe3373ac1fc32bcdf8360c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ca14b4bc96e43cca2bb8b9814021b883a021e3bb2fe3373ac1fc32bcdf8360c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ca14b4bc96e43cca2bb8b9814021b883a021e3bb2fe3373ac1fc32bcdf8360c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1398ed8ac4fc0edce489d3219bb1632e3feb42e821b49d95c74cb35c9383375d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9474b7308b398a47ecc323b70ee4e7c3abdf88707336ee72139f9df4ee64404d"
+    manifest_sha256 "fbe8dc0aa628a0d9a2b1e2a6ff5abb917c82ebbb3a058a9e6715e28bda783210"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6dc264ebabe239428734c9cc49e21c69fe4ee8bb04415ce25b4f9736e805cd1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6dc264ebabe239428734c9cc49e21c69fe4ee8bb04415ce25b4f9736e805cd1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6dc264ebabe239428734c9cc49e21c69fe4ee8bb04415ce25b4f9736e805cd1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "88cc74c8268d4eccfcac6655135a81f1ab5f2f8be58ab938ea8ff0f5a7de0a72"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6711282eca4ca15cef2aee24107f34ee9a9123c19b129e64e2a024a8c6eefc6a"
   end
 
   depends_on "go" => :build

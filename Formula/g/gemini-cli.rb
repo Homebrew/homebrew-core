@@ -1,8 +1,8 @@
 class GeminiCli < Formula
   desc "Interact with Google Gemini AI models from the command-line"
   homepage "https://geminicli.com"
-  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.70.0.tgz"
-  sha256 "be811606fc364c5679693d686c456fa2413c50bc6174d568439b4ddb4533906b"
+  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.71.1.tgz"
+  sha256 "3381cebd8a58b43ab161fd9302d5b1f097ab2eb010278176e8afd3533d1c98bc"
   license "Apache-2.0"
 
   livecheck do
@@ -10,11 +10,12 @@ class GeminiCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c2efe02c739f8df0bf6c4c4ae1847cc265afce9c284d3f8afec5bf4008986bf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22fd1ae4c409217c593a4d996960be95adba7dcd92a6850f7012f9cfec61136f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b13e3956016b98bb372d8010bfb5f3369975a536468d29ff9f9f8d802a69d70c"
-    sha256 cellar: :any,                 arm64_linux:       "d7d8a9462ae211173377dec3bf0a64c76c36bb1975fc9eb463e0b56e87e3d29f"
-    sha256 cellar: :any,                 x86_64_linux:      "2959745066688b7039d762d0170daf92f65404dfbefeb5fe523c80d29ac3d445"
+    manifest_sha256 "db42e84fbc7df9fb7484d9e845d443a9c79ff4f2a3de970145512aad27d75fff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eb822ee45fea23fd40ff9a32afe76f7bf83b6161b39ae53fa356ebeb0ed06d92"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bed31ff0656efbe55dab8e3c815c8ce8002748b2d0a47aa344f6a0842fa4cdf9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b56abdde05e3291b845b9f7050c0f1c5d06721f2a3935860ed866277b160f288"
+    sha256 cellar: :any,                 arm64_linux:       "d661210d86b083fce62f526e3537a6207505ba9cc808f81c008866436600302a"
+    sha256 cellar: :any,                 x86_64_linux:      "aaa40502969b1a90fff1d9e76392ce2f03837171bb10fe99b25f1aa9ce6ad1c1"
   end
 
   deprecate! date: "2026-06-18", because: :unsupported, replacement_cask: "antigravity-cli"

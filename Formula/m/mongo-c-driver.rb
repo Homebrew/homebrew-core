@@ -1,8 +1,8 @@
 class MongoCDriver < Formula
   desc "C driver for MongoDB"
   homepage "https://github.com/mongodb/mongo-c-driver"
-  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.5.9.tar.gz"
-  sha256 "ee5059ceb222fcf2623fdc40be9e66b4e22754db7b94c13d23a2e723da703d92"
+  url "https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.6.0.tar.gz"
+  sha256 "2acc123e1924ecdb32c2b9360a470094d16a78394aea79911a0e1136b0637407"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/mongodb/mongo-c-driver.git", branch: "master"
@@ -13,11 +13,12 @@ class MongoCDriver < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "b552dbd5604e9d115e695372bda91cd2617840bda1f38139813f8603d5522a4e"
-    sha256 cellar: :any, arm64_tahoe:       "bb6a545dc25982d00344167bb5a510f43cd83eb2fbf1ac65bbbfdaeacd3375b2"
-    sha256 cellar: :any, arm64_sequoia:     "0856cb24882aa6dab719c8ad7a538ebe1af162e9bb0c60aa864dce22e1f9ea08"
-    sha256 cellar: :any, arm64_linux:       "b815c17e96ef88e2f18011d05ebc6ff7da0963c9f6cdde343925d5da2c9739ee"
-    sha256 cellar: :any, x86_64_linux:      "3da5f68b03c51a273867796568072827f45e937b8fbf8bcff9d362a7ba1d5473"
+    manifest_sha256 "d711d76738dac31d4323acd30d8e3b4bae60fdf64b7510dc7079efd307b8ccb5"
+    sha256 cellar: :any, arm64_golden_gate: "2ba12a9ed0ba0b8c73f2deeb7e1f85b6e8cd3ae43acf0a7976f00c6351c38701"
+    sha256 cellar: :any, arm64_tahoe:       "ae62e3c7683a461d75d58aaced60e4c009ff7142a5e6352324787de1867caf65"
+    sha256 cellar: :any, arm64_sequoia:     "9cd854d4638488af20ab1ba7a41d49328b9f1362e0d34c7c0652ebcc00c62a95"
+    sha256 cellar: :any, arm64_linux:       "93ab2d18e38d4640a7c69e1878a9391640256c2dc4087e710a46e095bab899b4"
+    sha256 cellar: :any, x86_64_linux:      "f425c281df8825d8472f27eb27d4e22992354078a18bdef19c794f4e072a9cee"
   end
 
   depends_on "cmake" => :build

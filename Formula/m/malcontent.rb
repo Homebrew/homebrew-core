@@ -1,17 +1,18 @@
 class Malcontent < Formula
   desc "Supply Chain Attack Detection, via context differential analysis and YARA"
   homepage "https://github.com/chainguard-dev/malcontent"
-  url "https://github.com/chainguard-dev/malcontent/archive/refs/tags/v1.28.2.tar.gz"
-  sha256 "752370f44512f05a1947b33d64048f96a895d82fd02db7aabf0116e103a03b60"
+  url "https://github.com/chainguard-dev/malcontent/archive/refs/tags/v1.28.3.tar.gz"
+  sha256 "25cef8ecfb77f2fa5cee0f481c0b5bbb29263c83db410d7eabddc0469e8a3e6e"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/malcontent.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "5cd4ddfa0971f285f93c0f531e712ba0aa813832502ded91dad1bebaaf024b56"
-    sha256 cellar: :any, arm64_tahoe:       "529cb4118c352c9b973e92e8494d8ad49f0239bfebc520867a661d2ae8da339e"
-    sha256 cellar: :any, arm64_sequoia:     "0daa0f6f3b306d09b2f13614b7990b469604a306b0200135d272e686c2cdd437"
-    sha256 cellar: :any, arm64_linux:       "48ca32b1a4bc9ac64cba9572008847eb43c64b8e871a2800bc82ba27a09569c3"
-    sha256 cellar: :any, x86_64_linux:      "8965d081146e26011c150b104cc0c05113347d648ffbc2ac7402489ae80a3d33"
+    manifest_sha256 "ef325f32f85089639b095795702ef10b0bd7013a65d995d19b672e231fd47ac0"
+    sha256 cellar: :any, arm64_golden_gate: "2b79781f496b2b56b5341ba4867c9f58bb044dc1d80288e4bebbfba471bb2f47"
+    sha256 cellar: :any, arm64_tahoe:       "6a08017122c23b7f334268707074aa49c475da97b9ee1f8c1a4cc373e37d7fd9"
+    sha256 cellar: :any, arm64_sequoia:     "2679c17df66701b02bf74f028f252f97d91221316499ec814b93d7be86790646"
+    sha256 cellar: :any, arm64_linux:       "3e7cfad3c2c15d0f6e777ee12a57a1b5d669273a5ff262694ed2bac8163e8055"
+    sha256 cellar: :any, x86_64_linux:      "993b7b072593e7619fac20ffee22aee4d91295afc19ba16e7113a0c2c363298b"
   end
 
   depends_on "go" => :build

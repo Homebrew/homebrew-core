@@ -1,16 +1,17 @@
 class Noodle < Formula
   desc "Terminal REST client with file-based collections"
   homepage "https://noodlerest.dev"
-  url "https://github.com/noodle-rest/noodle/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "5f6bbf259008ce1c76faf29ea8176985dd64c72535ced78ecde9ab37fea67eda"
+  url "https://github.com/noodle-rest/noodle/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "e9f1e86c6da4b5d13a00e77ee4c94b47e0c0e955bbb6a1290137fadfac6776aa"
   license "Apache-2.0"
 
   bottle do
-    sha256 arm64_golden_gate: "ad5da1240ccb26d2688b4679bf1c3cd8788ea67b302a83b6131ff1ea54eba5fb"
-    sha256 arm64_tahoe:       "e4a020c0372a95eb620e36112d2c1698760c8facbc0691c9362f6797ebbfa4ef"
-    sha256 arm64_sequoia:     "152a541f8a038ea2715dc3a89d0f19dbf2c458788c80afc2f176a419d60e3838"
-    sha256 arm64_linux:       "8b581407d2b050aefa7fc560915d69c225a54987582136c19bb2070237279d66"
-    sha256 x86_64_linux:      "672f3fbca81074b75d09e2ee56340fe8f69406290b7149756794dd45fb814b62"
+    manifest_sha256 "a85a10c1d3d65bbf5d6252c844d70b2b0b3908b2c589fb5b61d835330dedc786"
+    sha256 arm64_golden_gate: "cee68d4fa8a0169def38769d55bed5190a9889f658e02c882f8970efcc299832"
+    sha256 arm64_tahoe:       "0dc5f5c735f1396cb8d479972954c6a60c99ea0acb0a38a1bde14c8bf692f1dd"
+    sha256 arm64_sequoia:     "984a77594536bf764c715bf8e88043db9997289c1ce82c84fc875c078c2f2732"
+    sha256 arm64_linux:       "6e1ce18345b805305382048a7d9c81696816fb40af3e29d93f2962e2b1724b36"
+    sha256 x86_64_linux:      "18a77acfef44708ad35f95fe1d21af7eecea15515a0e13fbf9f47c0516c995f7"
   end
 
   depends_on "bun" => :build

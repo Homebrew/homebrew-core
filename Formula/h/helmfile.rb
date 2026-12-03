@@ -1,18 +1,19 @@
 class Helmfile < Formula
   desc "Deploy Kubernetes Helm Charts"
   homepage "https://github.com/helmfile/helmfile"
-  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.4.tar.gz"
-  sha256 "920f59113da7a09ab0d4b693c2b0d3a36cc5be9b974d146b2d6b76f572409468"
+  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "b0aaa99fff72cae82517355a9bf49223ee58f962612825de87034ae04f708109"
   license "MIT"
   version_scheme 1
   head "https://github.com/helmfile/helmfile.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "449edc030903f1d50d94017b21c92b3a9fa02618ed7140359e1ab3a43bded8e5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1670cd02a2e7f2618a29b6abe87709b755dfe47cee7f53cf7d6bdacb2af35bc1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a42236f0cc31a3621cd1561cce9a891473193e53de8a225830a9ae5c8662699"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a933f61d6fb2959a6cdfa09439f95da8892a23e8e50994b52932a03fa01309a8"
-    sha256 cellar: :any,                 x86_64_linux:      "8feab842e787c169b7e9ff1085d8dfc98e101d0c1cd66e2ddc53a2e839f5f0e0"
+    manifest_sha256 "cd7e1c065a402a6462c932b027df8a4f61c704225379aa33b3f14e81f3fae987"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4ba1756522b6e42ebaedada6653b410185621ab5abab4878478a5af25726a8d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "071a5bdfc021354aae8d9c8783ace4961c41d37879edb561d684dc36d5fd9180"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e4e9bb9bc8804f0718eeccbf4c86724a2feeb5da4374e439a0ff4c5f383200c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "808bebaf86aacd3195d9448e7f9315dfc215a425e5f5c872027445a0bceee424"
+    sha256 cellar: :any,                 x86_64_linux:      "8aae3af876d916a1199dd9b417578383be02bc1203dfb9bd53459e5aa6ad58aa"
   end
 
   depends_on "go" => :build

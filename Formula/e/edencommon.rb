@@ -1,18 +1,19 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "08f5597c7ddbc79b6fca13bf97cf6f8ef4695a7ac6bc9d50c67cb8a435600d9a"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "92aa3168b95c4cdc588c22e5b37f5566e92c77616e38d5047d31b1ba5895c6a2"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "316fbd1612e5e1603b1b9a0147d4c359c54b3b80ec7b4e322099d67c3aefc474"
-    sha256 cellar: :any, arm64_tahoe:       "875227a57731f52989dd2847f08ef45274d5e8c26277849d657c5ad0d9d40692"
-    sha256 cellar: :any, arm64_sequoia:     "c8d8501d3ecd0c4dece7700d99bd8647f83b4b44333f50e47810a5b2932763a6"
-    sha256 cellar: :any, arm64_linux:       "a2f4f76858007ad3f19683e5eb35e9f7175a2441007ac07b2448d1d664f0d70c"
-    sha256 cellar: :any, x86_64_linux:      "75ba1e9c05fdce730fdd81ccf20efa9247613349e59409d22d2d6842369bcbd9"
+    manifest_sha256 "7d67cc5e298e81a65492639b44690b0def05a9e1e956bc047548e2559ea33888"
+    sha256 cellar: :any, arm64_golden_gate: "4b11cd215e59803be5b63c76e2d8d27b1d14153ad71a86c1491af76c4d654f8f"
+    sha256 cellar: :any, arm64_tahoe:       "35ae841a26fb544529686c0d113e51b1ce5023b4dc3eb1dabd4ab6bf0a775219"
+    sha256 cellar: :any, arm64_sequoia:     "85481106261e9b71c1144a17d07fe83e29ae0dec5da64be67ad0155e8bea47ca"
+    sha256 cellar: :any, arm64_linux:       "d4292f3195cef1663bfebd0e9422493896e74899d293cad1386dd3e601e5fec9"
+    sha256 cellar: :any, x86_64_linux:      "3bb13a3045e7b69dde17e26cba0b3dace54aa7b37ddfef4ea3d9697eae88406d"
   end
 
   depends_on "cmake" => :build
@@ -26,6 +27,8 @@ class Edencommon < Formula
   depends_on "fb303"
   depends_on "fmt"
   depends_on "folly"
+
+  deny_network_access!
 
   def install
     # Fix "Process terminated due to timeout" by allowing a longer timeout.

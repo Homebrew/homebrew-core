@@ -1,17 +1,23 @@
 class PdfcraftCli < Formula
   desc "Headless PdfCraft CLI and MCP server to create, edit, inspect and fill PDFs"
   homepage "https://getartcraft.com/apps/pdfcraft"
-  url "https://github.com/storytold/pdfcraft/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "d6cb5a437aa531fe3ae91250e2b6aa52cf4208cc521c17fc30aeccc917c0e9f5"
+  url "https://github.com/storytold/pdfcraft/archive/refs/tags/v0.23.2.tar.gz"
+  sha256 "d2ddfe2f5329de2fe09cb729a03de80aa3765b89b81c132903b9851c72407541"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/pdfcraft.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86fd44faf603854604a37e4154ddb4faa69879883800fe901dd2c4b59f2f1a80"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f1e4fdd26db0b589fa83830ca32396143762566185740b60a2bd4059289a663"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a686d7556d2eba6cdc6b55dc8951ec601d5d08685a4113ab2ff24e7e749ca714"
-    sha256 cellar: :any,                 arm64_linux:       "e7da7562b7f57f3a886a4883c4d57ff34c821491c7e7a9871792846f2d7d2a26"
-    sha256 cellar: :any,                 x86_64_linux:      "f65a963ebf096eb9f9717828f14c4b3fa37ce15970f57d4643ef8185096daebd"
+    manifest_sha256 "84dfbdb9d916759c8aec26285da31b619c3aa862d27d81e35354e1f92f3e9c37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17cba5d1705c403efdabe140c31b0553150e8fc5de769fda15d87fb5183b111b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "131e488c6deded523bc591102d6a64f5caa59cfd1856bbfc05e9c2d9b297c634"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "799a48980b165fc1711dfa40bcf55b1ce4b96380aefa9291d83deeeabe7d7c0e"
+    sha256 cellar: :any,                 arm64_linux:       "8505112d1d7c45c9b640a970738bf018e426b750e411898dce3a9720d242d5e3"
+    sha256 cellar: :any,                 x86_64_linux:      "96526c9e3e1bebe6050a7553df759619e8dbde0d4ace39dad6ff9c068f7faa2b"
   end
 
   depends_on "rust" => :build

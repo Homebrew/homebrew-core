@@ -1,12 +1,17 @@
 class Quint < Formula
   desc "Core tool for the Quint specification language"
   homepage "https://quint-lang.org"
-  url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.33.1.tgz"
-  sha256 "a219b8566a2e559840a46ee85fc70e7e202c7c02e01e3eb9d393fa32ef692bd6"
+  url "https://registry.npmjs.org/@informalsystems/quint/-/quint-0.35.0.tgz"
+  sha256 "138ca6a9447bf485675e986c44388d1ba0bf06d9b7791023214faf4d63ceed7e"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "02fced92f8b9a486d58374f5c919c014a5e99345702d2c7e7c2e1ee3ab30b8eb"
+    manifest_sha256 "600718c07dab3580801a238155fae5eccd1d3037b3f094c986df2f0168991ca5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f5097812431675b629dec625caf8d4ed4e09ecf1eeb019c6a90abba6be1c47b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f5097812431675b629dec625caf8d4ed4e09ecf1eeb019c6a90abba6be1c47b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4888de52bdbcb9077c8b76571ad3400d540763bd53119f793daa532d80070fbb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7f5097812431675b629dec625caf8d4ed4e09ecf1eeb019c6a90abba6be1c47b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7f5097812431675b629dec625caf8d4ed4e09ecf1eeb019c6a90abba6be1c47b"
   end
 
   depends_on "node"

@@ -1,17 +1,18 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.0.0/LocalAI-v5.0.0-source.tar.gz"
-  sha256 "8879ff68b4356bef0c14997609d2e9740c4fbbbe62e8428e621286b9c5aaf42e"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.1.1/LocalAI-v5.1.1-source.tar.gz"
+  sha256 "72068477cb598e4ea80be42bf21af1b6c5977912d01806f02551a75ccecaae53"
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3929247d712ff9aee135690b9c68b9dfd951070fe8bc269531d10d064cbb2200"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8fd388329480f98324a7d0391d8cfd3861928c8e6e4b90ac397a297848db2189"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "930c6a4a68d6665e3e68658788cd5908319e9757e2e21aed9a5545b5efa187e4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9ca2e46c9f881d52d7c3be7d7f1ccddc473e00b2951d638e19f5c0923471bd94"
-    sha256 cellar: :any,                 x86_64_linux:      "47875d79f3ffc8011f13d570d204148273ce68ebeff58cb050facaee0641e750"
+    manifest_sha256 "ebad3070e80f556698007c8064225dbc091868309ba16c3429dabc8727a64609"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52ab5c61edc6570cbdf3e3adeb77df7e4284045363ffc0499c96b2e170c0cc40"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ccdb3840b7b746b7090749f53589cb0a351f2d526f6d3e4acf984318fe9fbef8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6f8570c7dcf6935bc5af1b8614a21abc1cfd3418ed0b375e37e66a017b1c85d8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e36ffa978e4255452367663aa7e576704658cfc0afaef2df9610e918d8d054d"
+    sha256 cellar: :any,                 x86_64_linux:      "96e58a3e965274202a1e1e8c4271ba29f68666769dc204e48c4da1a466a5792b"
   end
 
   depends_on "go" => :build
@@ -31,15 +32,11 @@ class Localai < Formula
     addr = "127.0.0.1:#{free_port}"
 
     # The add-on owner opens `/` at startup, which the Linux test sandbox denies
-    pid = spawn bin/"local-ai", "run", "--address", addr, "--addons-enabled=false"
-    sleep 5
+    with_test_process(bin/"local-ai", "run", "--address", addr, "--addons-enabled=false") do
+      sleep 5
 
-    begin
       response = shell_output("curl -s -i #{addr}/readyz")
       assert_match "HTTP/1.1 200 OK", response
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

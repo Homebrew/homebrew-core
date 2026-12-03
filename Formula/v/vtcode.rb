@@ -1,8 +1,8 @@
 class Vtcode < Formula
   desc "CLI Semantic Coding Agent"
   homepage "https://vinhnx.github.io"
-  url "https://static.crates.io/crates/vtcode/vtcode-0.184.0.crate"
-  sha256 "bdd0371f07b03df6ef34def6905e04193b2d2c641e9ab2b8394df7376b660477"
+  url "https://static.crates.io/crates/vtcode/vtcode-0.186.0.crate"
+  sha256 "7838b086343f791c80c0060353ad78ba51deffba09a3e971e6ce5df7c2da8cf4"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/vinhnx/vtcode.git", branch: "main"
 
@@ -11,11 +11,12 @@ class Vtcode < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08d04baab1bbef20d890c9446d87068a66076f5ef0f3c94d6f6282cf525a0afd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e2f3317a2f65da4edc78c7e3c608681f0f51377e7f6a720b2c92a648f7575e8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "819e93c55dbf289dfd0e5a8d878a41858f589faa84fd3f501f7dd7db6c95b6d3"
-    sha256 cellar: :any,                 arm64_linux:       "ae9ba5c66c5ca252f29a99555020d43bd8b9fcafb19afe980aab11582208e592"
-    sha256 cellar: :any,                 x86_64_linux:      "8607ca3812217b088add97464ecb170cee164b423b97c6dccf9e094febc78342"
+    manifest_sha256 "845d581eb885869741fdf06db29b8b31ca508dbe95b9d24764cd146999060d8b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4de909d90b621c780cbdd656ff2b3ff975d2f3a79436827b9f9f315eeeb0cf2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "06cfc5f704a07552f04c2901484e3f1da147e44c6b2dd03d67a3e393d975b63d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52451f5b43cb2c548daa59bf3c81ea9f80ae7704f308b4cf993207c4101b8f7a"
+    sha256 cellar: :any,                 arm64_linux:       "dab3fb8722ce8e20ca01d58fc30ed662f9388dcd0941b448d0389e930dc2b308"
+    sha256 cellar: :any,                 x86_64_linux:      "f95c12e5c0b1bcea67dda982b02431e0277248a0ede4a9afd12659a44d30da6c"
   end
 
   depends_on "pkgconf" => :build
@@ -33,7 +34,7 @@ class Vtcode < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 

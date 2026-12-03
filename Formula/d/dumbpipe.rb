@@ -6,6 +6,7 @@ class Dumbpipe < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
+    manifest_sha256 "f185fab0b6574dc28377d0e8381052ad180c9e298ab79fae71b4cac7127c83a0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0a2d36fca0a5bfffc714beca54f24b9c7adbe93ee01a74ea8c0b35a4b00572f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b08f4bab6621213934bd8cb8e3167e859f0931d645e45b124d4a77a5bec359a5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aaf5199e2e695cdf4cfe13f66e5494a280829c541deeb4e7bb14b31288a5e13d"
@@ -30,9 +31,7 @@ class Dumbpipe < Formula
 
     # We need to capture both stdout and stderr from the listener process
     # the node ID is output to stderror and the listener data is output to stdout.
-    listener_pid = spawn bin/"dumbpipe", "listen", err: write, out: write
-
-    begin
+    with_test_process(bin/"dumbpipe", "listen", err: write, out: write) do
       sleep 10
       node_id = while read.wait_readable(1)
         line = read.gets
@@ -46,14 +45,10 @@ class Dumbpipe < Formula
       refute_empty node_id, "No node ID found in listener output"
 
       sender_read, sender_write = IO.pipe
-      sender_pid = spawn bin/"dumbpipe", "connect", node_id, in: sender_read
-      sender_write.puts "foobar"
-      assert_match "foobar", read.gets
-    ensure
-      Process.kill "TERM", sender_pid unless sender_pid.nil?
-      Process.kill "TERM", listener_pid unless listener_pid.nil?
-      Process.wait sender_pid unless sender_pid.nil?
-      Process.wait listener_pid unless listener_pid.nil?
+      with_test_process(bin/"dumbpipe", "connect", node_id, in: sender_read) do
+        sender_write.puts "foobar"
+        assert_match "foobar", read.gets
+      end
     end
   end
 end

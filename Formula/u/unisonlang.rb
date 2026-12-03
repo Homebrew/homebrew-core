@@ -4,12 +4,12 @@ class Unisonlang < Formula
   license "MIT"
 
   stable do
-    url "https://github.com/unisonweb/unison/archive/refs/tags/release/2.0.0.tar.gz"
-    sha256 "892f3c8e26b22b45ea748a24cb99e60355deedd3528a6f437a29d304e590d1e2"
+    url "https://github.com/unisonweb/unison/archive/refs/tags/release/2.0.2.tar.gz"
+    sha256 "b8ee1754ccaafd67d7d069edd536ad9d64cfae24a85b4c38b04d116c11b78dc9"
 
     resource "local-ui" do
-      url "https://github.com/unisonweb/unison-local-ui/archive/refs/tags/release/2.0.0.tar.gz"
-      sha256 "50e0b0102ad5e1b8a49197b04cd4aacfc71cd249e63e748cb95476cd44ecf354"
+      url "https://github.com/unisonweb/unison-local-ui/archive/refs/tags/release/2.0.2.tar.gz"
+      sha256 "7eae3d82cd5a8508015848f85e0bb1576e652d84b56e988fbf93a6f43decfb04"
 
       livecheck do
         formula :parent
@@ -23,11 +23,12 @@ class Unisonlang < Formula
   end
 
   bottle do
-    sha256               arm64_golden_gate: "158526465b4049a7a874cbdb4420c128c684ecf4f0d873a8ef2f2b64b8f973b9"
-    sha256               arm64_tahoe:       "318e9d375df0f0ae8d79a177a2709ebd1861affd7d81f34a76d55b0768f87c16"
-    sha256               arm64_sequoia:     "1ea4d40e2b9e8041487c8ab4e76fcfd1e9e618d0a2d199268125025c37579275"
-    sha256 cellar: :any, arm64_linux:       "738c9ffc5de0bd74c1bfe07cb7fafa1b668965f4f6a11005c58bc7b20e78a461"
-    sha256 cellar: :any, x86_64_linux:      "9a9616e7a9728f1a41eb2ddcbe1c6022a0dee53a54a69ae878ce823cf73242d6"
+    manifest_sha256 "adc4ba09d64e1d1029e8a524ad9c724b1ade6ba93b47c3f7597cb4c966845ff9"
+    sha256               arm64_golden_gate: "13bc88d12b7511ae21e9c6cda39a9e46677ea02bfd0057a40ce0550b5de5f215"
+    sha256               arm64_tahoe:       "7f79f66856886d951ca5c8518164c6627a89b3231190cc70b3fd8b5f55841ddf"
+    sha256               arm64_sequoia:     "d5dea5c3babfc5d1797969c2704031af04cd879cb5d24732114388cee731ca01"
+    sha256 cellar: :any, arm64_linux:       "6c39e8aa727507e44999c69185dae1c03579a91aaac3efe9a4079fe2e7fe97e0"
+    sha256 cellar: :any, x86_64_linux:      "f15a0bc0834b1fd573dd7b80a285cd0891657d4aa9555048084d1e03313b4a4b"
   end
 
   head do
@@ -53,6 +54,10 @@ class Unisonlang < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # Trying to fetch packages with `stack build --dry-run --prefetch` fails
+  # Issue ref: https://github.com/commercialhaskell/stack/issues/5435
+  allow_network_access! [:build, :test]
 
   def install
     odie "local-ui resource needs to be updated" if build.stable? && version != resource("local-ui").version

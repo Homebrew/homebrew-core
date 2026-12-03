@@ -1,14 +1,15 @@
 class Asccli < Formula
   desc "App Store Connect CLI to manage apps, versions, and screenshots"
   homepage "https://github.com/tddworks/asc-cli"
-  url "https://github.com/tddworks/asc-cli/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "c463b5b786e4eb88188bb8f960c2c396f2463945457d85136010d9a781284815"
+  url "https://github.com/tddworks/asc-cli/archive/refs/tags/v0.19.2.tar.gz"
+  sha256 "1ffd1585a02c9557e2779c28538801e6412d88c29e461e09489321c15076b82b"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0834e83a6849bf05d66193cdceab48d3c720f3bb21e2bd131202489f5ca6f78f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b9893d986346668a77f76d163307c2549d0d2594a04055c8712218724ad8616"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c302f6698c6974d9934b053e7729c03549dda002322670776fa3b735525f569e"
+    manifest_sha256 "e700c8b2e7527d212a714b7a307d55b495e90e100158bd575e5975d14535e140"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e7e86e8aa5c3a0b9e7adef3218c995274fe3713498fa7711227ff48fc59d55b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4c877bc7204f15b522d95422e083c322cc93c1f2904069e87f41deec41aa0f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac200fddfbd606aa448fd104033202cbb46283a100eb1658a261dc0afa38ef43"
   end
 
   depends_on xcode: ["26.0", :build]
@@ -18,7 +19,9 @@ class Asccli < Formula
 
   conflicts_with "asc", because: "both install `asc` binaries"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Fix Swift 6.4 runtime compatibility: https://github.com/apple/swift-collections/issues/733
     inreplace "Package.resolved", <<-OLD, <<-NEW
         "revision" : "a66de878e87ef5a3d5d390e0f6d9002aa5541a43",
@@ -27,6 +30,12 @@ class Asccli < Formula
         "revision" : "98ef3c98609a1e31b7e157b5b619579001a789d6",
         "version" : "1.7.1"
     NEW
+    # SwiftPM tries to apply its own sandbox, which cannot nest inside the
+    # build sandbox; Homebrew's sandbox still confines the whole process.
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
+  def install
     inreplace "Sources/ASCCommand/Version.swift", 'let ascVersion = "0.1.3"', %Q(let ascVersion = "#{version}")
     system "swift", "build", *std_swift_args
     bin.install ".build/release/asc"

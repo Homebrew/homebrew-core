@@ -1,8 +1,8 @@
 class Dartsim < Formula
   desc "Dynamic Animation and Robotics Toolkit"
   homepage "https://dartsim.github.io/"
-  url "https://github.com/dartsim/dart/archive/refs/tags/v6.20.3.tar.gz"
-  sha256 "da78699a52468ac0931a4e03026ad2ff8a6bb03da99a23ba3fa2f7c58ee85538"
+  url "https://github.com/dartsim/dart/archive/refs/tags/v6.20.4.tar.gz"
+  sha256 "e8ea697477d15f2f2f4f6fb1f8c0a7461a416d05018df687f6d03f3fd50154c5"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,11 +11,12 @@ class Dartsim < Formula
   end
 
   bottle do
-    sha256               arm64_golden_gate: "38dbfba70bb139ce1b26840e90904bd953f7833d4217f7107bb0980dbd65d83a"
-    sha256               arm64_tahoe:       "f11493ba4bccffaa0a9b12cde633ebe3abefc45c63113a076b34fb2f4dde1614"
-    sha256               arm64_sequoia:     "d63295e6a8c354a4f995d727b895947aed3a119868eeba1bfcb5e9d6a8d670b0"
-    sha256               arm64_linux:       "28eb081ce7c20f762ebc43693ad117b96ae56716167ddcfe703773a0dfbcd349"
-    sha256 cellar: :any, x86_64_linux:      "e38969f68227b72927ecf11bc493621287a9ed982ea1a16751cda1951d41316a"
+    manifest_sha256 "3f584ce3501bf8707532abd675fcc8d31408c4de2ff6396caf0991594dd323d7"
+    sha256               arm64_golden_gate: "7ba9771a3e0ece0f5347c679bb3a54ac0fdac9dcd21b6c1d3445fd7ee040d033"
+    sha256               arm64_tahoe:       "7f224909f2fff23b08fcb6f674a7d0f6730d0403a19a7ed6a4ff5fd012f7a8d2"
+    sha256               arm64_sequoia:     "5d0fded2c92972a905cd6801c33c02636803dfe61184a752d31efe35bac7aa18"
+    sha256               arm64_linux:       "e7b05cf648cca4d7bfffe9c837507fb6600e1e7d27cc0354e106841e355aa247"
+    sha256 cellar: :any, x86_64_linux:      "dc590853539dd010bb21a34966c2318aa063851eac145960cfaf7f02e2b93d5f"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -23,17 +24,14 @@ class Dartsim < Formula
 
   depends_on "assimp"
   depends_on "bullet"
-  depends_on "eigen"
+  depends_on "eigen" => :no_linkage
   depends_on "fcl"
-  depends_on "flann"
   depends_on "fmt"
-  depends_on "ipopt"
   depends_on "libccd"
-  depends_on "nlopt"
   depends_on "octomap"
   depends_on "ode"
   depends_on "open-scene-graph"
-  depends_on "spdlog"
+  depends_on "spdlog" => :no_linkage
   depends_on "tinyxml2"
   depends_on "urdfdom"
 
@@ -57,18 +55,15 @@ class Dartsim < Formula
   def install
     resource("imgui").stage buildpath/"imgui"
 
+    # FIXME: octomap 2 only accepts 2.0.x version requests, so drop the 1.9.7 minimum until DART supports octomap 2
+    inreplace "cmake/DARTFindoctomap.cmake", "find_package(octomap 1.9.7 ", "find_package(octomap "
+
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DDART_BUILD_DARTPY=OFF
       -DDART_ENABLE_SIMD=OFF
       -DFETCHCONTENT_SOURCE_DIR_DART_IMGUI=#{buildpath}/imgui
     ]
-
-    if OS.mac?
-      # Force to link to system GLUT (see: https://cmake.org/Bug/view.php?id=16045)
-      glut_lib = "#{MacOS.sdk_path}/System/Library/Frameworks/GLUT.framework"
-      args << "-DGLUT_glut_LIBRARY=#{glut_lib}"
-    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

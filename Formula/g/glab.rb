@@ -2,8 +2,8 @@ class Glab < Formula
   desc "Open-source GitLab command-line tool"
   homepage "https://gitlab.com/gitlab-org/cli"
   url "https://gitlab.com/gitlab-org/cli.git",
-    tag:      "v1.131.0",
-    revision: "206ebab4fc3fa590b720d2885ac890c195c46650"
+    tag:      "v1.134.0",
+    revision: "589b73a5b7ab21689e28cf26176bd5a4b589df16"
   license "MIT"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/cli.git", branch: "main"
@@ -11,11 +11,12 @@ class Glab < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48283ac86539126c2a05ae9dce370126505f33cc8aa4fa09ec3941b26b8c6ca1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48283ac86539126c2a05ae9dce370126505f33cc8aa4fa09ec3941b26b8c6ca1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48283ac86539126c2a05ae9dce370126505f33cc8aa4fa09ec3941b26b8c6ca1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8856f1564bd5ebd488637789399391a199763ae32dae53a30ee508f594e68e9c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "de827854827b8fff72f888ddbbeb5bc220b5690f85c982fbc15db03621cd9a3b"
+    manifest_sha256 "77d134014ed9234335dcfdfd02f0d45f6c3526de4397bac3b8ea78a1a1619448"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bebc3ba9c13673b241f58ad697b8118897ef87c856e30a7af4c3c03b7641869"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3bebc3ba9c13673b241f58ad697b8118897ef87c856e30a7af4c3c03b7641869"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3bebc3ba9c13673b241f58ad697b8118897ef87c856e30a7af4c3c03b7641869"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c6bdcace7ef26cd8395eaeb0ab643df999ed2fb7d740d4b2d351bfb73a1ce451"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "41271ec80c4fdb8723c0ce885e2ce7277d6411bc766cd0f544a1d83360f4c830"
   end
 
   depends_on "go" => :build

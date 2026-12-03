@@ -1,16 +1,17 @@
 class Rea < Formula
   desc "Reverse engineering CLI and MCP server for agents"
   homepage "https://github.com/morluto/rea"
-  url "https://registry.npmjs.org/rea-agents/-/rea-agents-6.9.0.tgz"
-  sha256 "322338a1505e2557702a16012e7d46abdb5729641d98938662762dfbfb79262a"
+  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz"
+  sha256 "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2c29c7a339a0767113615640ebf91b47296408bf29483ed649bcfd38d51c2f7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2c29c7a339a0767113615640ebf91b47296408bf29483ed649bcfd38d51c2f7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2c29c7a339a0767113615640ebf91b47296408bf29483ed649bcfd38d51c2f7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "376dc1489619e329e248ffba13ff0531b58798f277bdfb80d0490220928fcc1c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "376dc1489619e329e248ffba13ff0531b58798f277bdfb80d0490220928fcc1c"
+    manifest_sha256 "179642057724179b9267fbfa0fcb5fb24db9da74a90df6e7166adb4a9828a7ea"
+    sha256 cellar: :any,                 arm64_golden_gate: "3e7963ea09f024870a431d6c8e0aa1246c81d50af2bcba119b7f70b23240425e"
+    sha256 cellar: :any,                 arm64_tahoe:       "3e7963ea09f024870a431d6c8e0aa1246c81d50af2bcba119b7f70b23240425e"
+    sha256 cellar: :any,                 arm64_sequoia:     "3e7963ea09f024870a431d6c8e0aa1246c81d50af2bcba119b7f70b23240425e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e19c62c25f42e3889f2c7fe251b3a9ef113f3ecb4c64b3201ed63ae844ba031"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dc80ed5456886ad9be691508e612d51ce253a9febcaf789af0a348a83ff7ecb9"
   end
 
   depends_on "node"
@@ -34,6 +35,15 @@ class Rea < Formula
     end
 
     rm_r libexec/"lib/node_modules/rea-agents/native/windows"
+
+    gnu = "-gnu" if OS.linux?
+    mv node_modules/"@napi-rs/lzma/node_modules/@napi-rs/lzma-linux-x64-gnu", node_modules/"@napi-rs"
+    node_modules.glob("@napi-rs/*").each do |dir|
+      dirname = dir.basename.to_s
+      next if ["lzma", "lzma-#{os}-#{arch}#{gnu}"].include?(dirname)
+
+      rm_r dir
+    end
   end
 
   test do

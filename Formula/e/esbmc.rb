@@ -1,8 +1,8 @@
 class Esbmc < Formula
   desc "Efficient SMT-based context-bounded model checker for C, C++, and Python"
   homepage "https://esbmc.github.io/"
-  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.7.tar.gz"
-  sha256 "594390f0c8520119f26cadd295419488c0824664ca8b251dbd5dfeade9fc3481"
+  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.8.tar.gz"
+  sha256 "c1b2b89f5c5701a551cfe41a953dec00ba35cc5e1f916f4049cfeab79a2ba7d1"
   license "Apache-2.0"
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
@@ -12,11 +12,13 @@ class Esbmc < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "3a47196e1c1f5bb58fc9d1479e87874d92b959c5278325252240cf21798a0d74"
-    sha256 cellar: :any, arm64_tahoe:       "8143eca75e3c8ddf8a3541ed7933f58a0710a159c3528dc697830845c3e5d38c"
-    sha256 cellar: :any, arm64_sequoia:     "38c28775710393af3a5ab299797a4e78485ba4d3c2fc6d950266d27f55884928"
-    sha256 cellar: :any, arm64_linux:       "f026ec2977b8029eaab0b03c80d9c1a7b8a621a68015c9fd94031555ffe4673a"
-    sha256 cellar: :any, x86_64_linux:      "1d40ae76f073b8e22e7a3e864d1df93d15c4e48de3d6c2306a20a6b199470a5a"
+    rebuild 1
+    manifest_sha256 "d85a27044d5a6b704a67f111da130465c9e216a459ac6b249e60ef96dd3f72cd"
+    sha256 cellar: :any, arm64_golden_gate: "a148f83267aab2ddf3c2a46efce82fc0c6a68ceb3eb37af811e08a0619065a9b"
+    sha256 cellar: :any, arm64_tahoe:       "22766a8471e637c48b29737b019769343d6e9ecf43d04f8d153d47e009ff3fc1"
+    sha256 cellar: :any, arm64_sequoia:     "4a07f477a6b51c8f3157d339dc909a52ac4577326e931d32e95f289a48d4b678"
+    sha256 cellar: :any, arm64_linux:       "d9197c25b6edaa4b065b013c569e79c91379734d9243661749167a23c43f21cc"
+    sha256 cellar: :any, x86_64_linux:      "bebbfa9605932b0a70446a5e6b7b87ef70803527aa027f9a015ddca80af0123e"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1
@@ -35,17 +37,22 @@ class Esbmc < Formula
 
   uses_from_macos "flex" => :build
 
-  # Avoid std::atomic<double> arithmetic, which needs libc++ 18 or newer.
-  patch :DATA
+  on_macos do
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1699
+  end
 
-  def python = deps.map(&:name).find { |d| d.match?(/^python(@\d+(\.\d+)*)?$/) }
+  fails_with :clang do
+    build 1699
+    cause "need C++20 floating point atomic (P0020r6)"
+  end
 
-  def llvm = deps.map(&:name).find { |d| d.match?(/^llvm(@\d+(\.\d+)*)?$/) }
+  deny_network_access!
 
   def install
+    llvm_lib = dep("llvm").opt_lib
     args = %W[
-      -DLLVM_DIR=#{formula_opt_lib(llvm)}/cmake/llvm
-      -DClang_DIR=#{formula_opt_lib(llvm)}/cmake/clang
+      -DLLVM_DIR=#{llvm_lib}/cmake/llvm
+      -DClang_DIR=#{llvm_lib}/cmake/clang
       -DPython3_EXECUTABLE=#{python3}
       -DBitwuzla_DIR=#{formula_opt_prefix("bitwuzla")}
       -DENABLE_PYTHON_FRONTEND=ON
@@ -59,10 +66,12 @@ class Esbmc < Formula
     ]
     args << "-DC2GOTO_SYSROOT=#{MacOS.sdk_path}" if OS.mac?
     args << "-DENABLE_BUNDLE_LIBC_32BIT=OFF" if OS.linux?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
-    bin.env_script_all_files libexec/"bin", PATH: "#{formula_opt_libexec(python)}/bin:$PATH"
+    python_libexec = dep("python").opt_libexec
+    bin.env_script_all_files libexec/"bin", PATH: "#{python_libexec}/bin:$PATH"
   end
 
   test do
@@ -85,22 +94,3 @@ class Esbmc < Formula
     assert_match "VERIFICATION FAILED", output
   end
 end
-
-__END__
-diff --git a/src/esbmc/bmc.cpp b/src/esbmc/bmc.cpp
---- a/src/esbmc/bmc.cpp
-+++ b/src/esbmc/bmc.cpp
-@@ -3037,7 +3037,12 @@
-       note_cov_suppressed_violation(claim.claim_cstr);
-     }
- 
--    solver_stats.total_time_ms.fetch_add(solve_stop - solve_start);
-+    // libc++ before 18 has no std::atomic<double> arithmetic (P0020R6),
-+    // so accumulate with a compare-exchange loop instead.
-+    double prev = solver_stats.total_time_ms.load(std::memory_order_relaxed);
-+    while (!solver_stats.total_time_ms.compare_exchange_weak(
-+      prev, prev + (solve_stop - solve_start), std::memory_order_relaxed))
-+      ;
- 
-     // A claim that reached no verdict — a backend failure (P_ERROR) or an
-     // SMTLIB-only emission (P_SMTLIB) — would otherwise leave final_result at

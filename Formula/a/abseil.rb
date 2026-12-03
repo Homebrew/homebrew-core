@@ -9,6 +9,7 @@ class Abseil < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "221050bd509b0c89c924bac4e58da97653d8ddb27037c0b8ca6230848ee7dc97"
     sha256 cellar: :any, arm64_golden_gate: "2646bd89795f0c7a87af89580cd3f14a29eef006ab76fed189eb1e70250c9fbc"
     sha256 cellar: :any, arm64_tahoe:       "ba58c7ded7fbf67a9bcd508055ad1ebd2b3503bf20e0153a92386cc9459d6568"
     sha256 cellar: :any, arm64_sequoia:     "8a6b64d5f9d44c579343f1ffa7587d08be653c193f5af24579f6ffc1530431ea"
@@ -27,17 +28,17 @@ class Abseil < Formula
     ENV.runtime_cpu_detection
 
     # Install test helpers.
-    extra_cmake_args = %w[ABSL_BUILD_TEST_HELPERS ABSL_USE_EXTERNAL_GOOGLETEST ABSL_FIND_GOOGLETEST].map do |arg|
-      "-D#{arg}=ON"
-    end
+    args = %w[
+      -DABSL_BUILD_TEST_HELPERS=ON
+      -DABSL_USE_EXTERNAL_GOOGLETEST=ON
+      -DABSL_FIND_GOOGLETEST=ON
+      -DCMAKE_CXX_STANDARD=17
+      -DBUILD_SHARED_LIBS=ON
+      -DABSL_PROPAGATE_CXX_STD=ON
+      -DABSL_ENABLE_INSTALL=ON
+    ]
 
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DCMAKE_INSTALL_RPATH=#{rpath}",
-                    "-DCMAKE_CXX_STANDARD=17",
-                    "-DBUILD_SHARED_LIBS=ON",
-                    "-DABSL_PROPAGATE_CXX_STD=ON",
-                    "-DABSL_ENABLE_INSTALL=ON",
-                    *extra_cmake_args, *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
@@ -52,23 +53,14 @@ class Abseil < Formula
       int main() {
         std::vector<std::string> v = {"foo","bar","baz"};
         std::string s = absl::StrJoin(v, "-");
-
         std::cout << "Joined string: " << s << "\\n";
       }
     CPP
     (testpath/"CMakeLists.txt").write <<~CMAKE
-      cmake_minimum_required(VERSION 3.16)
-
+      cmake_minimum_required(VERSION 4.0)
       project(my_project)
-
-      # Abseil requires C++14
-      set(CMAKE_CXX_STANDARD 14)
-
       find_package(absl REQUIRED)
-
       add_executable(hello_world hello_world.cc)
-
-      # Declare dependency on the absl::strings library
       target_link_libraries(hello_world absl::strings)
     CMAKE
     system "cmake", testpath

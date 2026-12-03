@@ -12,6 +12,7 @@ class Herdr < Formula
   end
 
   bottle do
+    manifest_sha256 "8efdb1872d5f7836bbe9bdb2da369dece515e1bfb9fda6f8d65cc2bf45cd6a2b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8388671d573476682d75b7517fbef151d75bc92e4a5859100dd7975c165bd1c5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "098f518ee5ce5438495eff09ddf67d7372a5ca60dfe995e6e4bfe5dd10391798"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1a0773148e4ad392a75123f6ac6f23031d8957c658bb5525528aab12015bee5"
@@ -46,26 +47,24 @@ class Herdr < Formula
     ENV["HERDR_CONFIG_PATH"] = (testpath/"config.toml").to_s
     ENV["HERDR_SOCKET_PATH"] = (testpath/"herdr.sock").to_s
 
-    pid = spawn bin/"herdr", "server"
-    status = ""
-    10.times do
-      status = shell_output("#{bin}/herdr status server")
-      break if status.include?("status: running")
+    with_test_process(bin/"herdr", "server") do
+      status = ""
+      10.times do
+        status = shell_output("#{bin}/herdr status server")
+        break if status.include?("status: running")
 
-      sleep 1
+        sleep 1
+      end
+      assert_match "status: running", status
+      assert_match "version: #{version}", status
+
+      output = shell_output("#{bin}/herdr workspace create --label brew-test --no-focus")
+      workspace = JSON.parse(output).dig("result", "workspace")
+      assert_equal "brew-test", workspace["label"]
+
+      output = shell_output("#{bin}/herdr workspace list")
+      workspaces = JSON.parse(output).dig("result", "workspaces")
+      assert_includes workspaces.map { |entry| entry["workspace_id"] }, workspace["workspace_id"]
     end
-    assert_match "status: running", status
-    assert_match "version: #{version}", status
-
-    output = shell_output("#{bin}/herdr workspace create --label brew-test --no-focus")
-    workspace = JSON.parse(output).dig("result", "workspace")
-    assert_equal "brew-test", workspace["label"]
-
-    output = shell_output("#{bin}/herdr workspace list")
-    workspaces = JSON.parse(output).dig("result", "workspaces")
-    assert_includes workspaces.map { |entry| entry["workspace_id"] }, workspace["workspace_id"]
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

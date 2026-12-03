@@ -3,12 +3,13 @@ class Faker < Formula
 
   desc "Python-based fake data generator"
   homepage "https://faker.readthedocs.io"
-  url "https://github.com/joke2k/faker/archive/refs/tags/v40.54.0.tar.gz"
-  sha256 "64d0c3ca542ac4548b4bd5c0b5daddd5e13851aba3e2df55289c692166c34713"
+  url "https://github.com/joke2k/faker/archive/refs/tags/v40.69.0.tar.gz"
+  sha256 "4fa2be88d1adbf12b8e521d31e8a5edceb38f78a0e44eb653a61d9ec317c177b"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "caf573617f09d7fd3973831194f014547be990151877511bc6bb6b22078896f5"
+    manifest_sha256 "18370d0af369318850ac840261f02134ff0f3627e8fc5164e3b20e5670c7b9e4"
+    sha256 cellar: :any_skip_relocation, all: "5c946f161b906e3f2b7180256b874718bd8b34b3a1a1dc525e065188359f7077"
   end
 
   depends_on "python@3.15"

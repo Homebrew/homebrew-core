@@ -1,8 +1,8 @@
 class Tt < Formula
   desc "Command-line utility to manage Tarantool applications"
   homepage "https://github.com/tarantool/tt"
-  url "https://github.com/tarantool/tt/releases/download/v2.15.2/tt-2.15.2-complete.tar.gz"
-  sha256 "8db35fb323fa84f3d83914ed2461e40604171c4793b496d6dfc804618e8d0fac"
+  url "https://github.com/tarantool/tt/releases/download/v2.16.0/tt-2.16.0-complete.tar.gz"
+  sha256 "3438d3c4d54ad960ca89b423a8aa18cd6db1248219f5b9d6d1113f4857e44f16"
   license "BSD-2-Clause"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,11 +14,12 @@ class Tt < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d14326a0bf7e84cfd7013cd8330c77eed1b33929822eac06cc8ab0ac51d96eff"
-    sha256 cellar: :any, arm64_tahoe:       "aec53a3f79902fac47d7b21d082da1e78652c8056a9c894dfaadcf2263f6e34d"
-    sha256 cellar: :any, arm64_sequoia:     "9cd7840ce4cb09ecabe750c326e49bca690c8719ffc2dc807eed0fdd64e534ea"
-    sha256 cellar: :any, arm64_linux:       "018b2bdade45ff1f7bde29c0dd56328900ee1bf988e70c114fceb205948f5c50"
-    sha256 cellar: :any, x86_64_linux:      "4abffd12a755b9c4054cae7437dc368db7cc05183e7d58f8c6be84c2c5a0df53"
+    manifest_sha256 "7000ca32bc5cbe8744d9aff9334808c96ee2c086d10ffad8e4bb5e3747d1108e"
+    sha256 cellar: :any, arm64_golden_gate: "fc4fb7a2d3f383ec73696706b5d3163cb1e54491c9975655633262d8bac3d201"
+    sha256 cellar: :any, arm64_tahoe:       "76614eb8e2c0ebba9c738502113abc6191166e9e827a765809b188d813b09a7c"
+    sha256 cellar: :any, arm64_sequoia:     "a772a68a297291e09b94f6cb0f492674f561443a9b71d9b6acaa9d544a7b16af"
+    sha256 cellar: :any, arm64_linux:       "8281fa34ee36cea0951c8193358404f99238d6cd7e0c7a46b2716cf3a0308d37"
+    sha256 cellar: :any, x86_64_linux:      "bc51d02f09fce15c2b4b62435dcabbb34f7003effa98cca5675d9bdc3cd24370"
   end
 
   depends_on "go" => :build
@@ -29,10 +30,6 @@ class Tt < Formula
   uses_from_macos "curl"
   uses_from_macos "unzip"
   uses_from_macos "zip"
-
-  on_macos do
-    depends_on "bash-completion"
-  end
 
   deny_network_access!
 
@@ -47,7 +44,10 @@ class Tt < Formula
     bin.install "tt"
     (etc/"tarantool").install "package/tt.yaml.default" => "tt.yaml"
 
+    # Avoid bash completion being manually sourced due to
+    # https://docs.brew.sh/Shell-Completion#bash
     generate_completions_from_executable(bin/"tt", "completion")
+    (share/"bash-completion/completions").install bash_completion.children
   end
 
   test do

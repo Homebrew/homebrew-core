@@ -1,8 +1,8 @@
 class Dhcpdump < Formula
   desc "Monitor DHCP traffic for debugging purposes"
   homepage "https://github.com/dhcpdump-org/dhcpdump"
-  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.00/dhcpdump-2.00.tar.xz"
-  sha256 "41c79aa975662f33b1b7acaa0ab4c071b654cc78166c6475e82e3f0cfbe4b009"
+  url "https://github.com/dhcpdump-org/dhcpdump/releases/download/v2.02/dhcpdump-2.02.tar.xz"
+  sha256 "1ebf9e83258a3d4b2d32f6a58957efd2c1044a8bde90baed88eb7d65975aa6d7"
   license "BSD-2-Clause"
 
   livecheck do
@@ -12,16 +12,17 @@ class Dhcpdump < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a6cf4df59a7a16f4f2379af5b72151b9d8f2f314ce2ee2570714295c81ffe0d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7d8e967b3562351014a01c6158a8e84fa2aaa66eba6cda344148b7c1040e14f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78a5cf4fa7e3f43c35a0fc0f9bfcef0b6564cc22fa29705f6fd7c71968096195"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "6c29f8cddc375fa941d9b2f7093001a09954a61fba0173e78f06f02b8bf3ccbf"
-    sha256 cellar: :any_skip_relocation, sonoma:            "edaea8254e1b3d8d0e1ce8cad5c7a6315ec3baeaa00eb38cc51d59a8722438f0"
-    sha256 cellar: :any,                 arm64_linux:       "9dfb5f7053c6bfe261ab26affdc1d401bc953d3a1d3c0236b270853fd0baa08b"
-    sha256 cellar: :any,                 x86_64_linux:      "0f42ecb8a2a6d0988124c7d03947f91027bb08c27ee8cbee6092e4022fe32bf8"
+    manifest_sha256 "b76665fcbd1b30aec521aa03dd2f4c5f137d8ecb15cf38a5776b1800952de482"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eab688432be1d7d822edae74a607cbea3f9e62267bb8f1d1c08a94687d9effc5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9373de2ece1b517793e5069d3b1e2f0f806da67e8482c1456e9164686f078d4b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04ae7c8c07db75673776f0721b14472a1bf47204351f079b336aad5709889dd7"
+    sha256 cellar: :any,                 arm64_linux:       "35ad2c32c2979383bb676407ec85e0a6894ca5601489b9f2753a9644307553e0"
+    sha256 cellar: :any,                 x86_64_linux:      "251d0aa9c751182b50387dc07b1d8def16153885d730546326edd3130a4a6d8d"
   end
 
   uses_from_macos "libpcap"
+
+  deny_network_access!
 
   def install
     # the interactive TUI (-t) needs yascreen, which isn't packaged

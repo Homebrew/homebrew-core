@@ -13,6 +13,7 @@ class VapoursynthMvtools < Formula
   end
 
   bottle do
+    manifest_sha256 "aedece3a67d6c4b310fb60105fdea6830a4291dc4f0815aee07d005851930f31"
     sha256 cellar: :any, arm64_golden_gate: "e630e9616c3ec7785bce37a3506bd4508b18f7c7dca29e165b4a545770b1ebf0"
     sha256 cellar: :any, arm64_tahoe:       "5cbd3626405d4020e28cf25af2c9a93e2827bda6ce681ae9b5ea4df14371057d"
     sha256 cellar: :any, arm64_sequoia:     "40e7f01cfff91b6f592c4bbcdbd87ba8f9f1846cc62ad02940ca351b6a114be4"
@@ -40,11 +41,13 @@ class VapoursynthMvtools < Formula
     resolves "https://github.com/dubhatervapoursynth/vapoursynth-mvtools/pull/104"
   end
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection if Hardware::CPU.intel?
 
     # Work around Homebrew's python prefix patch
-    args = %W[-Dpython.platlibdir=#{prefix/Language::Python.site_packages(python3)}]
+    args = %W[-Dpython.platlibdir=#{prefix}/#{Language::Python.site_packages(python3)}]
 
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

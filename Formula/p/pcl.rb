@@ -2,13 +2,16 @@ class Pcl < Formula
   desc "Library for 2D/3D image and point cloud processing"
   homepage "https://pointclouds.org/"
   license "BSD-3-Clause"
-  revision 8
+  revision 9
   compatibility_version 1
-  head "https://github.com/PointCloudLibrary/pcl.git", branch: "master"
 
   stable do
     url "https://github.com/PointCloudLibrary/pcl/archive/refs/tags/pcl-1.15.1.tar.gz"
     sha256 "e1d862c7b6bd27a45884a825a2e509bfcbd4561307d5bfe17ce5c8a3d94a6c29"
+
+    # TODO: try switching to nanoflann in future release as FLANN is unmaintained
+    # See https://github.com/PointCloudLibrary/pcl/pull/6468
+    depends_on "flann"
 
     # Backport support for eigen 5.0.0
     patch do
@@ -33,24 +36,36 @@ class Pcl < Formula
       type :backport
       resolves "https://github.com/PointCloudLibrary/pcl/pull/6394"
     end
+
+    # vtk 9.6+ is optional to x11, it doesn't link transitively and so here we need to add it as a dependency
+    patch do
+      url "https://github.com/PointCloudLibrary/pcl/commit/490996e66d36829394e01c19089385f23fdf3c9c.patch?full_index=1"
+      sha256 "f71b64ce5e8e606a5f57b3c011d961b625ace6c0c8956a7a25db1d4db8446664"
+      type :backport
+      resolves "https://github.com/PointCloudLibrary/pcl/pull/6435"
+    end
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "fb80ee80a2696ee30cf78f3a895db772db8e4e98cf3f595f3d031c8fb561398f"
-    sha256 cellar: :any, arm64_tahoe:       "96e7ff3c0b608fb8f47fcb84fcf91cc735f4abca956829f9394ce88dc194a78c"
-    sha256 cellar: :any, arm64_sequoia:     "bafd5a622108d37dd359b1c50c39d9a63c1416e797bbfbe5f7d9a8b2a58bf9f1"
-    sha256 cellar: :any, arm64_sonoma:      "292397594a7af0748192d22fbacaa58700ec145c871c7b369f851a58f935549e"
-    sha256 cellar: :any, sonoma:            "3a8e65473a20d68437902ce34ddd27de79219c08ae4ed03de674141450fea7f6"
-    sha256 cellar: :any, arm64_linux:       "ee362f427810c10491cd09d7bb6a7c082e2fd1185b2d1d78a1492e26b43b151a"
-    sha256 cellar: :any, x86_64_linux:      "2de32c8abdc01f93a0574e6f7e923ee166a96b789dc0b3397663638786d91b9b"
+    manifest_sha256 "b3343d144d0e16885cf1b84615e8c5e76c0c130f49dee28f66db60ae7a57722c"
+    sha256 cellar: :any, arm64_golden_gate: "f4b3b97dce4aef0957ef117f93235e26da2c8408b6fe55deb9d655614c3f7c19"
+    sha256 cellar: :any, arm64_tahoe:       "baffacea051a9e1bbda7e787bbcc6963a8573d48b85416eda951e941ebc9efe0"
+    sha256 cellar: :any, arm64_sequoia:     "82f943253cd648c34533bbc6397e89af5d5cbcb366a7a657da18a92ebd563e94"
+    sha256 cellar: :any, arm64_linux:       "9d14eb4b1bb1837705ace40bb914301956ac28318dd5df624d05a6c7c3d32e65"
+    sha256 cellar: :any, x86_64_linux:      "e6a6a7091e2f30420a06a77f695aa4797a728903b0f68e12d068dbd764a76786"
+  end
+
+  head do
+    url "https://github.com/PointCloudLibrary/pcl.git", branch: "master"
+
+    depends_on "nanoflann" => :no_linkage
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "pkgconf" => [:build, :test]
   depends_on "boost"
   depends_on "cjson"
-  depends_on "eigen"
-  depends_on "flann"
+  depends_on "eigen" => :no_linkage
   depends_on "glew"
   depends_on "libpcap"
   depends_on "libpng"
@@ -61,7 +76,6 @@ class Pcl < Formula
   depends_on "vtk"
 
   on_macos do
-    depends_on "freetype"
     depends_on "libomp"
   end
 
@@ -70,14 +84,6 @@ class Pcl < Formula
     depends_on "libx11"
     depends_on "mesa"
     depends_on "mesa-glu"
-  end
-
-  # vtk 9.6+ is optional to x11, it doesn't link transitively and so here we need to add it as a dependency
-  patch do
-    url "https://github.com/PointCloudLibrary/pcl/commit/490996e66d36829394e01c19089385f23fdf3c9c.patch?full_index=1"
-    sha256 "f71b64ce5e8e606a5f57b3c011d961b625ace6c0c8956a7a25db1d4db8446664"
-    type :backport
-    resolves "https://github.com/PointCloudLibrary/pcl/pull/6435"
   end
 
   def install
@@ -112,6 +118,9 @@ class Pcl < Formula
     # relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `...' which may bind
     # externally can not be used when making a shared object; recompile with -fPIC
     args << "-DCMAKE_POSITION_INDEPENDENT_CODE=ON" if OS.linux? && Hardware::CPU.arm?
+
+    # Avoid linkage to indirect dependencies like fmt and scnlib
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

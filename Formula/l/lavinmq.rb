@@ -1,23 +1,23 @@
 class Lavinmq < Formula
   desc "Message broker implementing the AMQP 0-9-1 and MQTT protocols"
   homepage "https://lavinmq.com"
-  url "https://github.com/cloudamqp/lavinmq/archive/refs/tags/v2.11.1.tar.gz"
-  sha256 "b81aee386d797c06d2c9aad62e526e6d8458eb1873bb8c3928cfe45d0c7a8ae3"
+  url "https://github.com/cloudamqp/lavinmq/archive/refs/tags/v2.12.0.tar.gz"
+  sha256 "2cf7a350d7acc0403cfe6775591ede641d62b238dc558554333990f6b4ebdb45"
   license "Apache-2.0"
   head "https://github.com/cloudamqp/lavinmq.git", branch: "main"
 
   bottle do
     rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "ddb7f618f81937bc92023b8abc77e6832e17d1d92df7f20b7d49f4e2fc862751"
-    sha256 cellar: :any, arm64_tahoe:       "2edf7a057f64e617921f1dce99a19b38314dcc8960a6c106bcf900cf8e5656c9"
-    sha256 cellar: :any, arm64_sequoia:     "b9ec880f67447340697d2b763a127083bf67139bc4b528595a837e14fa576b2b"
-    sha256 cellar: :any, arm64_linux:       "179b672807d48556447ec791aaf2fc1f3c3a62401138d28305f34535f4289d03"
-    sha256 cellar: :any, x86_64_linux:      "58a2623ae3cb15438061f27d71047a6a0379a9545b084fd62921adb52d3121bc"
+    manifest_sha256 "e6fa1e63e663e985a70d69df1de9a9713d3a4836a39b0f839cc7e94d8cf8921c"
+    sha256 cellar: :any, arm64_golden_gate: "d45c59a1786cb90b4054157c2955579499305474d4e78a634055418994c1a4b8"
+    sha256 cellar: :any, arm64_tahoe:       "1a9b728af6a0ca704cded846fa4be575e1992d55ce33457c771a28fa9de9a015"
+    sha256 cellar: :any, arm64_sequoia:     "5ed6bb37d4cf6ca12395f90a995745be2df64029e485648f073ddf6cec7101c9"
+    sha256 cellar: :any, arm64_linux:       "93b429a02dce70f1325f931b6bc5b373887f96652f382f64b959060657daa029"
+    sha256 cellar: :any, x86_64_linux:      "e5b76c32d5003bdfd953652395f98a2ae5aa08cc5dc0b9fb05baff0ad8de1f48"
   end
 
   depends_on "crystal" => :build
   depends_on "help2man" => :build
-  depends_on "bdw-gc"
   depends_on "lz4"
   depends_on "openssl@4"
   depends_on "pcre2"
@@ -64,16 +64,15 @@ class Lavinmq < Formula
     ENV["LAVINMQCTL_CONTROL_UNIX_PATH"] = control_unix_path = testpath/"lavinmqctl.sock"
     # Disable the TCP listeners, which the network sandbox doesn't allow
     tcp_ports = %w[amqp http mqtt mqtts metrics-http].map { |listener| "--#{listener}-port=-1" }
-    pid = spawn bin/"lavinmq", "--data-dir", testpath/"data", "--control-unix-path", control_unix_path, *tcp_ports
-    30.times do
-      break if control_unix_path.exist?
+    with_test_process(bin/"lavinmq", "--data-dir", testpath/"data", "--control-unix-path", control_unix_path,
+                      *tcp_ports) do
+      30.times do
+        break if control_unix_path.exist?
 
-      sleep 1
+        sleep 1
+      end
+      output = shell_output("#{bin}/lavinmqctl status")
+      assert_match "Uptime", output
     end
-    output = shell_output("#{bin}/lavinmqctl status")
-    assert_match "Uptime", output
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

@@ -1,8 +1,8 @@
 class Sdl3 < Formula
   desc "Low-level access to audio, keyboard, mouse, joystick, and graphics"
   homepage "https://libsdl.org/"
-  url "https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz"
-  sha256 "f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f"
+  url "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz"
+  sha256 "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/libsdl-org/SDL.git", branch: "main"
@@ -14,11 +14,12 @@ class Sdl3 < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "32a702e3769562e9ef607ca5844db08eb3e491cabc9484694b112252a4ab24dd"
-    sha256 cellar: :any, arm64_tahoe:       "5cc8db9dc41553bd56dcb0e6fd56591b9ac4f464ea29403c11936ec69043ac13"
-    sha256 cellar: :any, arm64_sequoia:     "c1b7b92cbf6446d1f3a228accd9d158c12742b39fadc8431b3624233bcadd202"
-    sha256 cellar: :any, arm64_linux:       "5b6cf2966f7e42e8c1a4d7639d6cf4b7a79adf501b2a798f4a49049f6865e799"
-    sha256 cellar: :any, x86_64_linux:      "21efc3443f4dd34b94506c85d53d2c20bbf206f0779ac458aafa5b8551c28ee6"
+    manifest_sha256 "498461b860b8ad762917c43a838ff89fcb1b0db00cfbeb79a41dfac1daf3b3de"
+    sha256 cellar: :any, arm64_golden_gate: "58891494d59c8db48f925be8932a4b016db745e9714dbe3d2f455cfbdbe85ea6"
+    sha256 cellar: :any, arm64_tahoe:       "4b763f4c11d31f3b2dd1307d9e03e1398732f5df1ff14d9ec66b3569e9146a8e"
+    sha256 cellar: :any, arm64_sequoia:     "5182bf06d7f654fb53beac1902c8e681a7d4929243d6f0d4ec71e806813896e1"
+    sha256 cellar: :any, arm64_linux:       "de2c4359b7966f70a1ea8f8ddf4e69a67c9b41edb16dd17b78862aaed94106b1"
+    sha256 cellar: :any, x86_64_linux:      "36d81dda74a003bfcc18d4f50ac6bf9ab33ced57c9c1d36d51e368eddcfe1383"
   end
 
   depends_on "cmake" => :build

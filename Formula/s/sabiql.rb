@@ -1,16 +1,17 @@
 class Sabiql < Formula
   desc "Fast, safe-by-design, driverless, Vim-first DB TUI with ER diagrams"
   homepage "https://github.com/riii111/sabiql"
-  url "https://github.com/riii111/sabiql/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "c2a0ca871891518f875400947ab550230d34f670767b5108215ccb5f460319ea"
+  url "https://github.com/riii111/sabiql/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "208ed6a7683a32f2cd09db7598075b0d90c801a8237f5006cdcc7a442507ee76"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9b7a5f1f4b686c6556631f3d56809b48bdc4feda40704b037beb9ef6c40dd65"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a23c4c1d626806444ed389434a589dcd815ffc9625411c553cb41debdb404d48"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6029c9cf183785af7d7f6f9f0f4e18cc14d82c85083f9a781467897be2a5c472"
-    sha256 cellar: :any,                 arm64_linux:       "87c055b3652a1505f8df497c501fa7b59d8d563671aba55e860962122a203fec"
-    sha256 cellar: :any,                 x86_64_linux:      "4409c56b4a2f0be182bcaee6d603364a5e2fe585ad8f9db372b86af864079774"
+    manifest_sha256 "3cd0dec85ab78f7760895b2a74ab41c9451fa61a4cb1a124779ca31e14e28a36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5691ac69f207972139e22faa5f2be6ad4da7dc5a39f059fc1762776e02737ecc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc53e61a1e54f8fe682dd3cd97542cacae5b60b6cdfd8efd8c80992395a006fb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f874d14713a0eac84791d45b29f8056538a21a6e48abb1ce764d6f3c58364a1"
+    sha256 cellar: :any,                 arm64_linux:       "358284de410d34b3bb1f9f1626b227fedc610f1d6e24157bedd19d546f0a2fd4"
+    sha256 cellar: :any,                 x86_64_linux:      "07de9c589436c2f19e2e7dc80ec8c2506db65dd38d80aad7be311a30247fdd52"
   end
 
   depends_on "rust" => :build

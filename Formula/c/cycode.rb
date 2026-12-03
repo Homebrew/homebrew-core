@@ -3,17 +3,18 @@ class Cycode < Formula
 
   desc "Boost security in your dev lifecycle via SAST, SCA, Secrets & IaC scanning"
   homepage "https://github.com/cycodehq/cycode-cli"
-  url "https://files.pythonhosted.org/packages/a4/6c/f91d45edbd0032367c3e5af790758aa5d375b5cd369d8e531299a3061ff4/cycode-3.28.1.tar.gz"
-  sha256 "65cbcc2df3788f3f17f1b03dcda9e3cbf16847aade0e143925e07837362a9060"
+  url "https://files.pythonhosted.org/packages/92/6c/bc7bc5201755c110bf9d5724c91bceb41fef8c7d85cc1badd4b8206698c4/cycode-3.28.3.tar.gz"
+  sha256 "6c7b1eb4236c5e2747edca24dd2e6b4464958053f7a2aea9ec2058d0688dd654"
   license "MIT"
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "b99c0f40e5bd6ac3ece45e83146c99ce18a56f67e2c49028b58e833a0b4ee4a2"
-    sha256 cellar: :any, arm64_tahoe:       "97d91889014eebfb95c7fcf74c811e007a7e679107136a74cff18c87f20ceab0"
-    sha256 cellar: :any, arm64_sequoia:     "b9511d1a453a69145510d01199caf1980bf8b3f7fd2a6c111edb153f98bdcc69"
-    sha256 cellar: :any, arm64_linux:       "c97c01e73493a31e1d7ccebc29d29a92606ead2ca3bd600c9d2c6874c72a93ac"
-    sha256 cellar: :any, x86_64_linux:      "3075b6cc11f50f5c0e370dc612f88c40c731449f4c0a9b219c787cc148489853"
+    manifest_sha256 "ceb983cf84d3d447a40d94104c7522278e5b51409b54c5068e7867f879983696"
+    sha256 cellar: :any, arm64_golden_gate: "5c1a537308d7fc08fa3fa57b353feb1fbdfcc5f7a4d3e86a8bb627ca2cd5d2d2"
+    sha256 cellar: :any, arm64_tahoe:       "465b08374f640c1b71c7e90766f820ddc1b1c59956d084e352d827e06bbe144d"
+    sha256 cellar: :any, arm64_sequoia:     "47cd076687acdbefc3eea2a81a95c3b27409a0b3d13ffd3aad3597293ac21661"
+    sha256 cellar: :any, arm64_linux:       "857bc54c23d30a012c663076bc8bc0b881e47c1e6b98a284c6de547541bcafa3"
+    sha256 cellar: :any, x86_64_linux:      "a8fcaf6c2f1fcf40bb6f3a1d160002d137474b6e99cbb3f602cdb0ba08988358"
   end
 
   depends_on "certifi" => :no_linkage
@@ -46,8 +47,8 @@ class Cycode < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -81,8 +82,8 @@ class Cycode < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx-sse" do
@@ -166,8 +167,8 @@ class Cycode < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "referencing" do
@@ -196,8 +197,8 @@ class Cycode < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/41/43/a232e3cd804293bd4f6d01e8895bc0f6f83ea148d712baf9d783c7d93d23/sse_starlette-3.7.0.tar.gz"
-    sha256 "326416da2ab52e9a41b3f409d3ff897eda45aa68c9f3b7b17d0913aab8d219c3"
+    url "https://files.pythonhosted.org/packages/12/c0/eb8c9eec5c0e29ce2a1c4d4654ddfb06c77b52b4db63ab40226198456be6/sse_starlette-3.7.1.tar.gz"
+    sha256 "9a8256e3e80a0fdc8d1dec14f2bb0b3f304c99f23a6d4d26c61ff50145761597"
   end
 
   resource "starlette" do
@@ -236,9 +237,11 @@ class Cycode < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

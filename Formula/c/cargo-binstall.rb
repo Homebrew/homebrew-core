@@ -1,8 +1,8 @@
 class CargoBinstall < Formula
   desc "Binary installation for rust projects"
   homepage "https://github.com/cargo-bins/cargo-binstall"
-  url "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "b07ca41ca1f6fbe9b93982b04b04505645c3640da4925315ff86d956e2197f88"
+  url "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.29.0.tar.gz"
+  sha256 "de3fb6e79eb58bbfca7c0b7d7ad02d6cd647d94f7c817df742b5e14ffe88c3ea"
   license "GPL-3.0-only"
   head "https://github.com/cargo-bins/cargo-binstall.git", branch: "main"
 
@@ -15,11 +15,12 @@ class CargoBinstall < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59ff0e3616e2f7cfa8e45e1ac53e1ace44bed60ef754d9ee05c9367022257cab"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b9686e2d8e0c368880696e6dd97276d14088e34257fd18640c58f60e20876e76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0125f94563e2441cb1781e9d45db24d247fdada2b331d84a9bf78e70321da4c4"
-    sha256 cellar: :any,                 arm64_linux:       "7ea84986c07b0c72c609c1a7122a14628dfcadf37724e6803e8fb9f96ce65ac1"
-    sha256 cellar: :any,                 x86_64_linux:      "003d6572af4bd3b4fa5c163e88a361bc3d126a3e8e214c6855cba3ecc4f3368b"
+    manifest_sha256 "b3b3148f761ea5a6bbeef207712eea12efe6e5df3e061272d15e30bdbf10339e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "096210030c06e188ebb24100a936294b646dc50445a411d8c2349303ad704414"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "955f110d9332e281b64bcc9513a2f0ec7b13b731ca8b13d41cf6fd4eeae32a8e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b379a9ca7d6de9b9bdf8139080e4aadea66cb899ebe1eac9c2795c554592e07c"
+    sha256 cellar: :any,                 arm64_linux:       "91e4ad7bc7a13dc623d7befd824f84494e28e6e1dd7eedbd757320419da3dfad"
+    sha256 cellar: :any,                 x86_64_linux:      "b87f00b034a35b2f869cdc530d70c473319c80117bff464af777ca702659c100"
   end
 
   depends_on "rust" => :build

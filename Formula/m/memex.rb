@@ -1,18 +1,18 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.34.0.tar.gz"
-  sha256 "f6f2ea783bc5b95419bcc747aeefb792eed5a0c7496d434a6a2f4a80607a73b3"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.36.0.tar.gz"
+  sha256 "32b4e15fab4a8639163b2fa5cc5cdff576780d21ab632c807d2a65ff17245159"
   license "MIT"
-  revision 1
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "1be235976315a01278cd00231b4586d5af1388400d79436b26046c46a110c28d"
-    sha256 cellar: :any, arm64_tahoe:       "2f0f8aa55059a4689c86c0381ffee1ad2cc46f7ff0151030da499f0bbf532f0c"
-    sha256 cellar: :any, arm64_sequoia:     "71a40fac4ebf540365406cdefeece016bad99ac022279c328079c31083b47448"
-    sha256 cellar: :any, arm64_linux:       "1ee379363fd98b1e4fca1e0b5ec95d370e6465df1e98ff671840c1ad986783db"
-    sha256 cellar: :any, x86_64_linux:      "4815513a002c537f51fb544b78e6e2cbf4ffe4ebafe6f2741fd4dae0b771908f"
+    manifest_sha256 "3e8ada1fa12b991316f98d34c2fabcf24d7c84b1d28bcef804352c76cf9c4cc2"
+    sha256 cellar: :any, arm64_golden_gate: "f5e4ce65716846f18b6ad2eac6c1489f007af7eb10ca61fb935c9f69679dcf42"
+    sha256 cellar: :any, arm64_tahoe:       "18f7246b251e1fb0784b41d030847c4b2aad8218da0922917805fc7e0f060631"
+    sha256 cellar: :any, arm64_sequoia:     "aa7bcf19b79ed2e6dc356db49b051693d51fe0b067e5fa19b73d3a1162f71fad"
+    sha256 cellar: :any, arm64_linux:       "c46bfefdd48b916dcf5b5d425a6053d888556a5a0c2d0967c180909ba3ff6c55"
+    sha256 cellar: :any, x86_64_linux:      "e481838e6f543599174099ca9c29afbaca5c640f9fa98aea3a4ca7fe10fd27cc"
   end
 
   depends_on "pkgconf" => :build
@@ -32,10 +32,9 @@ class Memex < Formula
   end
 
   def install
-    ENV["ORT_LIB_PATH"] = formula_opt_lib("onnxruntime")
-    ENV["ORT_PREFER_DYNAMIC_LINK"] = "1"
+    ENV["MEMEX_ORT_DYLIB_PATH"] = formula_opt_lib("onnxruntime")/shared_library("libonnxruntime")
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
-    system "cargo", "install", *std_cargo_args, "--no-default-features"
+    system "cargo", "install", *std_cargo_args(features: "ort-load-dynamic"), "--no-default-features"
   end
 
   service do

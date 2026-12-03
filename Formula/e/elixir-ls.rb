@@ -12,17 +12,24 @@ class ElixirLs < Formula
   end
 
   bottle do
+    manifest_sha256 "7f1ea66b8388d963d1d0f7a13daf44f60743cef078843d419f8108c85d18f06d"
     sha256 cellar: :any_skip_relocation, all: "0788f842a7ba329056572b0aaf459f265d1044e7493de645ac9e83c3713021d0"
   end
 
   depends_on "elixir"
 
-  def install
-    ENV["MIX_ENV"] = "prod"
+  allow_network_access! :test
 
+  def fetch
     system "mix", "local.hex", "--force"
     system "mix", "local.rebar", "--force"
-    system "mix", "deps.get"
+    system "mix", "deps.get", "--only", "prod"
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+
     system "mix", "compile"
     system "mix", "elixir_ls.release2", "-o", libexec
     rm Dir[libexec/"*.bat"]

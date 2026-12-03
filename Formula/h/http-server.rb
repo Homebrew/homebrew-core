@@ -8,6 +8,7 @@ class HttpServer < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "d9c6b475faf39de79c0dd91f970f64f4cbf9f9432a4e8bbf90e02647a4674f12"
     sha256 cellar: :any_skip_relocation, all: "255fa4f7d541f2485fc11af34b8d240785fd6b364d7e98eae44800da7dcf87d1"
   end
 
@@ -23,11 +24,9 @@ class HttpServer < Formula
   test do
     port = free_port
 
-    pid = spawn bin/"http-server", "-p#{port}"
-    sleep 10
-    output = shell_output("curl -sI http://localhost:#{port}")
-    assert_match "200 OK", output
-  ensure
-    Process.kill("HUP", pid)
+    with_test_process(bin/"http-server", "-p#{port}", signal: "HUP") do
+      output = shell_output("curl --silent --retry 5 --retry-connrefused --head http://localhost:#{port}")
+      assert_match "200 OK", output
+    end
   end
 end

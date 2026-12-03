@@ -1,12 +1,13 @@
 class Lit < Formula
   desc "Portable tool for LLVM- and Clang-style test suites"
   homepage "https://llvm.org"
-  url "https://files.pythonhosted.org/packages/e5/9d/79451b39397225c719a3e1c904dcf6652d2752fbb605bb8a25e41f5cd3da/lit-23.1.6.tar.gz"
-  sha256 "b206d857e34a63360ee4cda416802be12478dda01c83d28d183b83703b31894f"
+  url "https://files.pythonhosted.org/packages/7a/5c/b4615f7a73e941b991ed36be2173548ad1b5df16f64efa40bc7b6c046010/lit-23.1.7.tar.gz"
+  sha256 "05a631e3b5adb1a382847316d5b8ace013913cb07d7d9df6fc216e3ad126ea36"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "82fd9f80f80561dcce78b0b3a2856390f9b97d5ac7ad60fdcd8d1c034b7bc119"
+    manifest_sha256 "cb4a79d49d4d7b15af29e9f3d0a4c29f51706cbcb4015795476d54da13e6444d"
+    sha256 cellar: :any_skip_relocation, all: "dccb6b6283ce83afa2ea2ff25ef0b6dccf1449e5b1a41235ebfab15fc9a4d5fb"
   end
 
   depends_on "llvm" => :test
@@ -57,10 +58,7 @@ class Lit < Formula
     if OS.mac?
       ENV.prepend_path "PYTHONPATH", prefix/Language::Python.site_packages(python3)
     else
-      python = deps.reject { |d| d.build? || d.test? }
-                   .find { |d| d.name.match?(/^python@\d+(\.\d+)*$/) }
-                   .to_formula
-      ENV.prepend_path "PATH", python.opt_bin
+      ENV.prepend_path "PATH", dep("python").opt_bin
     end
     system python3, "-c", "import lit"
   end

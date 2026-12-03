@@ -10,6 +10,7 @@ class Waybackpy < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "0e49a8cf1e96ec395a719de795649b5b97408a71abb3a9c892deeee53dbd2dd4"
     sha256 cellar: :any_skip_relocation, all: "d2ab889e394ecae6bcf54281539641d40f60892e09bedd7f09e47f58b52c8beb"
   end
 
@@ -42,6 +43,8 @@ class Waybackpy < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

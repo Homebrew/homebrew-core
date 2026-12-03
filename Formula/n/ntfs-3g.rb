@@ -2,10 +2,10 @@ class Ntfs3g < Formula
   desc "Read-write NTFS driver for FUSE"
   homepage "https://www.tuxera.com/community/open-source-ntfs-3g/"
   # tuxera.com returns 403 to CI runners, so use the GitHub tag tarball instead
-  url "https://github.com/tuxera/ntfs-3g/archive/refs/tags/2026.9.28.tar.gz"
-  sha256 "8a75293f07bf40df5701d296de32a4cb0e46d6ae135abb4f41b438df9868a390"
+  url "https://github.com/tuxera/ntfs-3g/archive/refs/tags/2026.11.30.tar.gz"
+  sha256 "3a86ffaac5a10aa7f432de43b30be25777c233ec3108d1b2787ca004f7a467d3"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/tuxera/ntfs-3g.git", branch: "edge"
 
   livecheck do
@@ -14,8 +14,9 @@ class Ntfs3g < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_linux:  "0fe401877e6a03904563450a90dfdc6cc6b2706af0877672e9b3e365203c1a27"
-    sha256 cellar: :any, x86_64_linux: "60da469cb04ac47158f1ca829de37e3305a89ae441516091868aa7ddda216615"
+    manifest_sha256 "2420c5754faacb8519e249e8666ac2fa4c416780b2d2ed12a212a5ea5a9a06f4"
+    sha256 cellar: :any, arm64_linux:  "123bface2187a0d61dce6658c3a165987ba6adb1295980739753a0e48c290fdb"
+    sha256 cellar: :any, x86_64_linux: "16391f7160985578ab06b2f8b420018d2890527362eabed182c3f1c3a0a8b506"
   end
 
   depends_on "autoconf" => :build

@@ -11,6 +11,7 @@ class Chrony < Formula
   end
 
   bottle do
+    manifest_sha256 "9c4886584117f1de6317f1b836415d22b0a362b5819072a89d47d35495a88557"
     sha256 cellar: :any, arm64_golden_gate: "56089ce68a07826e7b4c4fb52b15b1dac275b771001e45d02437186d52dde80f"
     sha256 cellar: :any, arm64_tahoe:       "a1df029e9d933dd0dcce82a8b260475751ff01eeb68767b8362735a7c88c923d"
     sha256 cellar: :any, arm64_sequoia:     "5e74476cc6557b1240bea6d5aefe3aecede3148be44375fc1120de2dc03122cb"
@@ -45,13 +46,9 @@ class Chrony < Formula
     EOS
     (testpath/"client.conf").write "server 127.0.0.1 port #{port} iburst\n"
 
-    server = spawn sbin/"chronyd", "-U", "-x", "-d", "-f", testpath/"server.conf", [:out, :err] => File::NULL
-    begin
+    with_test_process(sbin/"chronyd", "-U", "-x", "-d", "-f", testpath/"server.conf", [:out, :err] => File::NULL) do
       output = shell_output("#{sbin}/chronyd -Q -f #{testpath}/client.conf 2>&1")
       assert_match(/System clock wrong by -?\d+\.\d+ seconds \(ignored\)/, output)
-    ensure
-      Process.kill "TERM", server
-      Process.wait server
     end
   end
 end

@@ -10,32 +10,34 @@ class Luajit < Formula
   # Get the latest commit with:
   #   `git ls-remote --heads https://github.com/LuaJIT/LuaJIT.git v2.1`
   # This is a rolling release model so take care not to ignore CI failures that may be regressions.
-  url "https://github.com/LuaJIT/LuaJIT/archive/63c8f1a9b479ba5518cf6a170ff7729178bc3cfd.tar.gz"
+  url "https://github.com/LuaJIT/LuaJIT/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz"
   # Use the version scheme `2.1.timestamp` where `timestamp` is the Unix timestamp of the
   # latest commit at the time of updating.
   # `brew livecheck luajit` will generate the correct version for you automatically.
-  version "2.1.1794386141"
-  sha256 "8cad76f444b76001b7123dc626c5d0bfc24f1f790333737443345f7e6b41bb5f"
+  version "2.1.1795877850"
+  sha256 "f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e"
   license "MIT"
-  compatibility_version 39
+  compatibility_version 42
   head "https://github.com/LuaJIT/LuaJIT.git", branch: "v2.1"
 
   livecheck do
     url "https://api.github.com/repos/LuaJIT/LuaJIT/branches/v2.1"
     strategy :json do |json|
       date = json.dig("commit", "commit", "author", "date")
-      "2.1.#{DateTime.parse(date).strftime("%s")}"
+      timestamp = DateTime.parse(date).strftime("%s")
+      "2.1.#{timestamp}"
     end
   end
 
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d62a0ad3df73f9c153112e0cfdab553cc3f60883d7efca35870bc42d532226a2"
-    sha256 cellar: :any, arm64_tahoe:       "32732f91a37a8561454ef699378c6b6fa6d7fa787681e69038e1cf7010723b68"
-    sha256 cellar: :any, arm64_sequoia:     "6ade1ce5aae49a2c2e04c4ec71485d13d7e76cfda6ba0e9ae7b6fbad3fa4cbc1"
-    sha256 cellar: :any, arm64_linux:       "7be2ade3dffa43485f143581f3a7cadf59f8810fb70085f79fde87c26f680a95"
-    sha256 cellar: :any, x86_64_linux:      "e63ed8857aca2946ca2af944824d194803223d93e5f8172dde458f2f7b142474"
+    manifest_sha256 "36cf0b55ef63b1d4aa71bb22665f14f0a448c9fb20732e472f492e10ebb9cf01"
+    sha256 cellar: :any, arm64_golden_gate: "2f48cd91c9b092238caf5157f828100e8ce9c0adb8e975b9d4e61cbba038c0ac"
+    sha256 cellar: :any, arm64_tahoe:       "c02c6be3b1533e9bd210c4e568565244e70926712844d34ee4959ebbb2f40553"
+    sha256 cellar: :any, arm64_sequoia:     "56d0af8b0c783ead751b593e39cb4cc9c330d6d03e5b703ce6fef60ed2da33af"
+    sha256 cellar: :any, arm64_linux:       "45032f5a9809b86612a06d4a26661083929c8b0198003c319a507fbd45ae3dc5"
+    sha256 cellar: :any, x86_64_linux:      "4a4f4244d31b7ef231a0e8f0822d31de2d79a7ec4cb50e34193d70039d5b70fa"
   end
 
   deny_network_access!

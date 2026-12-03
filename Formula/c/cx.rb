@@ -1,16 +1,17 @@
 class Cx < Formula
   desc "CLI for querying and managing Coralogix observability data"
   homepage "https://github.com/coralogix/cx-cli"
-  url "https://github.com/coralogix/cx-cli/archive/refs/tags/v0.1.34.tar.gz"
-  sha256 "1fedcb9f723893c85222fbb2681e83c638b78a1d2999fb28258471b0987bfd1b"
+  url "https://github.com/coralogix/cx-cli/archive/refs/tags/v0.1.38.tar.gz"
+  sha256 "e5b47b0ad24cef698154ae0cfa01c47677670503fb0285eba0328cfa5e67a33f"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dcc41b34e7a966ba0fa24bbf3b0817ed0918237eacced8ca9981385e73c2e851"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e678b6786d1d0abf513e78f45263e2b3e722239d2296f63dfd840b4159d5efb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d116f03337613c3a4d710b1f53e46efc349e1c4843ce4dba1224e846bb5afee8"
-    sha256 cellar: :any,                 arm64_linux:       "907549d8b7a6a8ac0b85ed8a047aba8794a93f9d417fed5001c3dc072cb3d5b8"
-    sha256 cellar: :any,                 x86_64_linux:      "fba7f4b9227101956e73399f5dad6ad9944d60a5a2d86f0b1759848b788b8166"
+    manifest_sha256 "6b46494b5c21b8a35e8a66eb0f1847a2f2470339fa38d08a711ec579f2e7503b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10a95bc53493839f70cbf5ac9d2745502fb5e0ba8b654452066fe386f7cb8908"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f87adfe339988414669435ef66da03ec596bf36694bd347f9e505fac2acad098"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d7165f8c9e8a244613480742067067f5f3317194140afae61572a47948deb48"
+    sha256 cellar: :any,                 arm64_linux:       "48aa9575c7cfe819249f3eafc4af5f24e8fe8cc3500be4ce61fe02347f356a50"
+    sha256 cellar: :any,                 x86_64_linux:      "75ce5ce88729f16b7ac4a4d491f2e66da1146664539820d608b5604364cc2130"
   end
 
   depends_on "rust" => :build

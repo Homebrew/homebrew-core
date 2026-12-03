@@ -8,6 +8,7 @@ class Wxlua < Formula
   head "https://github.com/pkulchenko/wxlua.git", branch: "master"
 
   bottle do
+    manifest_sha256 "12791e811cc2a3a10a2aabaeacfd8cd6cc8e4282dc97b2ae08caaec32bda36d5"
     sha256 cellar: :any,                 arm64_golden_gate: "32f85ce2cde8ec9531247321c4893f7b988c86215c43e781e1d08ae8897d9d50"
     sha256 cellar: :any,                 arm64_tahoe:       "5615d825d18fa290ebb828623ad3276ab34c5943ad08c5cad47191afe7d6e2a8"
     sha256 cellar: :any,                 arm64_sequoia:     "32e47f1afc987ec94238af58e9e269fb9b5fec627251a96c02c482dd6e44ca44"
@@ -30,20 +31,22 @@ class Wxlua < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def lua
     Formula["lua@5.4"]
   end
 
   def install
     lua_version = lua.version.major_minor
-    wxwidgets = deps.find { |dep| dep.name.match?(/^wxwidgets(@\d+(\.\d+)*)?$/) }.to_formula
+    wxwidgets = dep("wxwidgets").to_formula
     wx_config = wxwidgets.opt_bin/"wx-config-#{wxwidgets.version.major_minor}"
 
     args = %W[
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       -DwxLua_LUA_LIBRARY_VERSION=#{lua_version}
       -DwxLua_LUA_INCLUDE_DIR=#{lua.opt_include}/lua
-      -DwxLua_LUA_LIBRARY=#{lua.opt_lib/shared_library("liblua")}
+      -DwxLua_LUA_LIBRARY=#{lua.opt_lib}/#{shared_library("liblua")}
       -DwxWidgets_CONFIG_EXECUTABLE=#{wx_config}
       -DwxLua_LUA_LIBRARY_USE_BUILTIN=FALSE
     ]

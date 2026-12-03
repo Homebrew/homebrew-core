@@ -12,6 +12,7 @@ class Echidna < Formula
   end
 
   bottle do
+    manifest_sha256 "2ada201f15e193c03ed6b9d5fc492d34dfe0a3af88dd3119b3b8ba37e252fb0c"
     sha256 cellar: :any, arm64_golden_gate: "625a1a2f9106a562dfa2b5cefaab18c9e3e220b223ff182cc8e932003cc4600e"
     sha256 cellar: :any, arm64_tahoe:       "732961d8a2cd5705e2892030d504289fee67c3d297af1dd3f3b5b70f53a50b13"
     sha256 cellar: :any, arm64_sequoia:     "8b03d9b5d50e7ead10c311bdd02823d10163d5ec61e214591f1a5a8bc9eb945f"
@@ -37,10 +38,10 @@ class Echidna < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    ENV.cxx11
+  deny_network_access!
 
-    args = %W[
+  def stack_args
+    %W[
       --extra-include-dirs=#{formula_opt_include("libff")}
       --extra-include-dirs=#{formula_opt_include("secp256k1")}
       --extra-lib-dirs=#{formula_opt_lib("libff")}
@@ -53,18 +54,27 @@ class Echidna < Formula
       --skip-ghc-check
       --system-ghc
     ]
-    if OS.linux?
-      args << "--ghc-options=-pie"
+  end
 
-      # Using global configuration to apply options to all dependencies
-      Pathname("#{Dir.home}/.stack/config.yaml").write <<~YAML
+  def fetch
+    # Old version doesn't support base >=4.20 which comes with GHC 9.10+
+    inreplace "stack.yaml", "allow-newer-deps:", "allow-newer-deps:\n- aeson-optics"
+
+    # Using global configuration to apply options to all dependencies
+    if OS.linux?
+      stack_root = Pathname("#{Dir.home}/.stack").mkpath
+      (stack_root/"config.yaml").write <<~YAML
         ghc-options:
           "$everything": -split-sections -fPIC -fexternal-dynamic-refs
       YAML
     end
 
-    # Old version doesn't support base >=4.20 which comes with GHC 9.10+
-    inreplace "stack.yaml", "allow-newer-deps:", "allow-newer-deps:\n- aeson-optics"
+    system "stack", "build", "--dry-run", "--prefetch", *stack_args
+  end
+
+  def install
+    args = stack_args.dup
+    args << "--ghc-options=-pie" if OS.linux?
 
     # Let `stack` handle its own parallelization
     ENV.deparallelize { system "stack", "install", *args }

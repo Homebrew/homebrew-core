@@ -3,17 +3,17 @@ class Dxpy < Formula
 
   desc "DNAnexus toolkit utilities and platform API bindings for Python"
   homepage "https://github.com/dnanexus/dx-toolkit"
-  url "https://files.pythonhosted.org/packages/2e/3b/481347ef444726c9dc6ad6e4b4b2faee795dae89b132a4e9daeb1865abd8/dxpy-0.419.0.tar.gz"
-  sha256 "977bd62ee56bebc9fbd875243613e42229742535f03876c1cbb048aaf4a5d673"
+  url "https://files.pythonhosted.org/packages/f0/a6/8e5fa310cab69f67a776f44a5020dbbf4cc4c35ce3dc857e81c5aa9905df/dxpy-0.421.1.tar.gz"
+  sha256 "fe112ae9249386b90a02925537879c7901152edec5e13666f4dacc87bd28b36c"
   license "Apache-2.0"
-  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "38dadbb49f3f288b0fe8369202513de0fd81f01eaefc3541c96db95f5b0e1838"
-    sha256 cellar: :any, arm64_tahoe:       "5d133b9989507cb3a0d66c981e9f700566fa34cb95900354b94c29409947d4e8"
-    sha256 cellar: :any, arm64_sequoia:     "9402dde5873dc7b0cb59ff82311e7a142d6c762b349fb33c45d6de9dfc372ba2"
-    sha256 cellar: :any, arm64_linux:       "d0d55aaa37996a7e88a6ab9de8391514b0b18dd48201656f3bcab9eee5bddc1e"
-    sha256 cellar: :any, x86_64_linux:      "f26b7ffef85be90a74a24148ab2f783ee4e64d610ba45b1b57209c498d37f208"
+    manifest_sha256 "aebc25c99707ce98c625c1a98b755862bc6f2d17c55199fa9c727885cc0b423c"
+    sha256 cellar: :any, arm64_golden_gate: "fb962f5b2b9e533faa17e06008b906309a1c36334f579e5de3deacb2de811c6e"
+    sha256 cellar: :any, arm64_tahoe:       "d4430f4db7586f870def7f4549140dc7733819e3e264f77bc9cd7f76df2b756b"
+    sha256 cellar: :any, arm64_sequoia:     "e45d572d25dbf6fcf0d57d3da1b1ac5ea4bd2b9cae62d7ca0d39e61be8ea6b6a"
+    sha256 cellar: :any, arm64_linux:       "6872e3d038d4d01756173a5ee83b5f16f7aae1daf2a02196ca04d75519f164eb"
+    sha256 cellar: :any, x86_64_linux:      "82c7fa84d1dda0885f6603b710f0ab8b0bf87970cf1afabc4332b8f1a42ed7b3"
   end
 
   depends_on "aws-c-auth"
@@ -34,8 +34,8 @@ class Dxpy < Formula
   pypi_packages exclude_packages: %w[cryptography certifi websocket-client]
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
-    sha256 "aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"
+    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
+    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
   end
 
   resource "awscrt" do

@@ -1,8 +1,8 @@
 class Dnote < Formula
   desc "Simple command-line notebook"
   homepage "https://www.getdnote.com"
-  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.17.0.tar.gz"
-  sha256 "29a15bc4e397a1c02117adc1e5a35ff8f6bd35d50cb36f570144a3d10c2ed0bc"
+  url "https://github.com/dnote/dnote/archive/refs/tags/cli-v0.20.0.tar.gz"
+  sha256 "7ef2d595e901bc3ccac31ec0ec0c1175fd5a87fc89fba4ead1107e84a0a20c24"
   license "Apache-2.0"
   head "https://github.com/dnote/dnote.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Dnote < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c0f624aa1d2dc38208be0ae287a76e0c2e8fa6d688068ad31d1375499c27d41"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21fa4192d6a2339847043dd0594643ba4463cfc15a543e19c4bac6d425833370"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0edb2943f3e6812fe0d59141ce3dd403638e89436d4cffec7fc6d1f0f6eb3762"
-    sha256 cellar: :any,                 arm64_linux:       "271061a746c03a40565e4c9082b3a411c21ecfbe779ac775b3dfe80df2cb8374"
-    sha256 cellar: :any,                 x86_64_linux:      "60be9af2505c5c1073535d141ff5005a263e01e7a788858d769093a782ca0a8d"
+    manifest_sha256 "103ebaeae68181118f444063113a26acf49ab1af17ef70875a17eab580082990"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "423cce26c5fb6230f690c5ffb9546dc79b369559f6aa7e1bf74cee9650d4d4bf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7603bceb14252705998e94e569c5727e6544a4870b04091bdcae019073c1df0e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b190d70ab10dc033cb4441801539981233ecc3d3007e53614e2750016b94a0fb"
+    sha256 cellar: :any,                 arm64_linux:       "1fcc4ca13931ce470439676807cd7d53d1c42ff955f07fad5e5333a3a53d35e7"
+    sha256 cellar: :any,                 x86_64_linux:      "7605042bbed501d9ab08166369dd02cb6b16052e6bcb231083140d0a2e7b55dd"
   end
 
   depends_on "go" => :build

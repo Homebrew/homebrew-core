@@ -3,17 +3,18 @@ class AwsSamCli < Formula
 
   desc "CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM"
   homepage "https://aws.amazon.com/serverless/sam/"
-  url "https://files.pythonhosted.org/packages/70/bf/64a7de1d1ad2807367fcb531893a3447a4dd26fb24f73d566ceb9803134a/aws_sam_cli-1.173.0.tar.gz"
-  sha256 "971bab3910b37d0fe1f97205df0e79d635bc2749e367771fec6067be719a3a64"
+  url "https://files.pythonhosted.org/packages/4a/ba/9b77041ddfd31e7e084e7becdb188acdaf9c1ffd6f78ef227fc084769868/aws_sam_cli-1.174.1.tar.gz"
+  sha256 "efa3a80a6268d7ca621d20ba5da315061fdf24e08f0a798d1a1309265753fbe4"
   license "Apache-2.0"
   head "https://github.com/aws/aws-sam-cli.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d25aafa150ec21fbf7e10491a762a0e0c9fcf721d659aaabcaea649e6f9ca28d"
-    sha256 cellar: :any, arm64_tahoe:       "751cf5b1a82e3140ac71b59cbed2e2f2e4e7c33b38aa4ed607be558a0559e7db"
-    sha256 cellar: :any, arm64_sequoia:     "04ba874b04e3fe0db09fda1879206f44edb4a7f6a2832489bd36f4ab338977aa"
-    sha256 cellar: :any, arm64_linux:       "39d49ecdc6d9e1ffc78aecddb9f4ac8b474f586494d70c756f026610883022c1"
-    sha256 cellar: :any, x86_64_linux:      "d98cef20e9183a1280abe9fbb3334a6675d91610e69f2e99c7570537dde7b8a4"
+    manifest_sha256 "4af51a65c9c3c270876983d0f04e74162f9e973732808e7e19a1ba837408500f"
+    sha256 cellar: :any, arm64_golden_gate: "4beb25e3d7a6135af4a91ac94e08873f7fd894d0af20b21e59bb7330bee87af5"
+    sha256 cellar: :any, arm64_tahoe:       "a20051397fba078d951fcabbd9799dcf9cb680af13e5ef6685b21bd1f7f2fe6a"
+    sha256 cellar: :any, arm64_sequoia:     "81ab41b4a4df26f9cb26bcd6a4d632ae2d85f29b155f64405b73d0fcbb3ba47c"
+    sha256 cellar: :any, arm64_linux:       "e2c9ddfd3376b5385174a98e50a7b42ab5e8f39fb9ffc064995ef279cf1b045b"
+    sha256 cellar: :any, x86_64_linux:      "594e8a93c85dac0e2cccdd298eb111ba9088e1daa6523fb8379bd7dbef04d298"
   end
 
   depends_on "go" => :build
@@ -47,13 +48,13 @@ class AwsSamCli < Formula
   end
 
   resource "aws-lambda-builders" do
-    url "https://files.pythonhosted.org/packages/7f/ea/2da90c1b61df96ae061f9fbb0e7f850c47ddec1f7f6c10a0465430b8bbde/aws_lambda_builders-1.70.0.tar.gz"
-    sha256 "ab5f4ac5dbfc851961c5e58378deb9dab701ecf9615c2897202d47be814fa4c0"
+    url "https://files.pythonhosted.org/packages/fe/b9/df67eb8d61cdf65f70b91eee906a4119dea5dc4df0b41eb8403cf6eb5b33/aws_lambda_builders-1.71.0.tar.gz"
+    sha256 "d904e1a21c172398eba74d15a9723273751d975fd5a83b36112f0a47f60cf275"
   end
 
   resource "aws-sam-translator" do
-    url "https://files.pythonhosted.org/packages/df/d7/022b2a74bf4c0ef1b2f5b04ffc862690f177e0a158295ba165e1552062d6/aws_sam_translator-1.117.0.tar.gz"
-    sha256 "4b5a295b5177acf4267374fea8d6c362756304f2d060b8726aaaaa22a97efc05"
+    url "https://files.pythonhosted.org/packages/2d/2b/b47c5c8e7f5f7df694348cc679e03904beb5425b75ff2dd55c96eb51fe9f/aws_sam_translator-1.118.0.tar.gz"
+    sha256 "117885ba599c6f890c3a5ed20d80dde2a2a3b8c5a784fa58fdccd8ae822f34ef"
   end
 
   resource "awscrt" do
@@ -72,18 +73,18 @@ class AwsSamCli < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/48/59/fb93b6ebd9ad43eb9a58c7a6da51a0fe24ab0c04bc4d534a0bfc5eba7f59/boto3-1.43.108.tar.gz"
-    sha256 "03341f089158368acf83e921aca98b706095322ca52bc4c039a616940aa5ad41"
+    url "https://files.pythonhosted.org/packages/aa/b8/149e2c2a599a6a3d3818bb7d9c30996be703d6bfc71b2bbe11b7c1a86ecc/boto3-1.44.5.tar.gz"
+    sha256 "667b344e25d2bcbb7c42fcf6b92a07bb1d73ee9d6d12c3a7873ec4c490b6fb64"
   end
 
   resource "boto3-stubs" do
-    url "https://files.pythonhosted.org/packages/57/a1/fff9dbdcef278f998cab4aa9daa25663102df36ce15c1e23981a53cf85d8/boto3_stubs-1.44.5.tar.gz"
-    sha256 "6ec95be2efedea5f5e59daf6091dadd4aba5061f0e6c3cca0c85640f1faf43f0"
+    url "https://files.pythonhosted.org/packages/13/a3/cc159729254cf56001ed86cc919e3cd11367fe6d81f6a5d2d26f36c230f0/boto3_stubs-1.44.11.tar.gz"
+    sha256 "8ee4fd68b5ad7397e9d110290f4fd2e918549d3d3d664a914e659266c0604e75"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/8f/45/b4e606b0f66c11c6bd44e91381aa562c6b4dacf478b97b461a429036a89a/botocore-1.43.127.tar.gz"
-    sha256 "93bae360fb3a6f1b8e36593faa8bbbfa05b19866f7a37e9606a98f13394156f8"
+    url "https://files.pythonhosted.org/packages/c3/d5/4adb74ed2633ac703e7574d8f48765a3ac7b0b3e38d82e5a24711af55c09/botocore-1.44.11.tar.gz"
+    sha256 "c889792a88e04cc9f0b6eebc742112e5edb2710fe932f4c9a3ba784f92f09d75"
   end
 
   resource "botocore-stubs" do
@@ -97,8 +98,8 @@ class AwsSamCli < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "chevron" do
@@ -152,8 +153,8 @@ class AwsSamCli < Formula
   end
 
   resource "jsonpatch" do
-    url "https://files.pythonhosted.org/packages/8f/13/43ae689f9340dc7339dc7f5a3b1772edcd48fb1eb62fd5d801a2aa09d382/jsonpatch-1.47.tar.gz"
-    sha256 "5ed650b7517789e0f43428aa7b09442c0b90de0a0fd17a53fd0ebf55205c601e"
+    url "https://files.pythonhosted.org/packages/9c/b5/0236966b8a3d5b9bf147ea81932c0cd59358a77497bdb95d137e5ee3f080/jsonpatch-1.48.tar.gz"
+    sha256 "81e9a03754137a1201d9b534ddd599cc0eb5983fe941bce238dc8a76e442bb94"
   end
 
   resource "jsonpointer" do
@@ -197,8 +198,8 @@ class AwsSamCli < Formula
   end
 
   resource "mypy-boto3-cloudformation" do
-    url "https://files.pythonhosted.org/packages/ab/81/757b8255480ec7f186886e5f2f358275c199fd464aac2f343b3e5a958f72/mypy_boto3_cloudformation-1.44.3.tar.gz"
-    sha256 "e109dc7099fb2e448775f504e963fc95cf0c8e278ae8948b7684593bef07e921"
+    url "https://files.pythonhosted.org/packages/fe/f0/69005663a7cbe837e6f1ce7884600a25ab8692d505e98bd9d1b874efcb24/mypy_boto3_cloudformation-1.44.7.tar.gz"
+    sha256 "2a9063acead9f4dee17107c4dce1903ff46ed3c86248734348c46fd64a25326e"
   end
 
   resource "mypy-boto3-ecr" do
@@ -207,8 +208,8 @@ class AwsSamCli < Formula
   end
 
   resource "mypy-boto3-iam" do
-    url "https://files.pythonhosted.org/packages/77/58/3cbe609058a7a4d56f0dd2e73ee2adaa91690244db49dd99304d99cbaa6a/mypy_boto3_iam-1.44.3.tar.gz"
-    sha256 "1658b93750f91b889f694800d36cc0c6b0dab5e62a7689bc37a46d2814c43a3f"
+    url "https://files.pythonhosted.org/packages/b5/eb/4cead4fa4868648ceea40d5bf5ef9270f28e6e50b64d0b028dcbb3271cd5/mypy_boto3_iam-1.44.7.tar.gz"
+    sha256 "0d6f72b9a5c902e8a9b77da34b650a08d93dea816b14fcef4914a1ec85364020"
   end
 
   resource "mypy-boto3-kinesis" do
@@ -217,13 +218,13 @@ class AwsSamCli < Formula
   end
 
   resource "mypy-boto3-lambda" do
-    url "https://files.pythonhosted.org/packages/b2/1c/ce1083afe3fc10ba9c9d50d2a1cc14f7b8be9f172bbfb8fd78534d24ff77/mypy_boto3_lambda-1.44.5.tar.gz"
-    sha256 "a6187ee35612c5c271cffd8c78683f035215fefc3a6dbbe9226d2e00ccc7bf15"
+    url "https://files.pythonhosted.org/packages/f2/38/70cde444979fa3ce1ca2d8c2c5e246e486e0016f642b7ecc31cb0a1f950a/mypy_boto3_lambda-1.44.7.tar.gz"
+    sha256 "ed871acff762efd7bf853a780450f1e7a0f2122eddb5baceeaa2b26b7f6fe1ad"
   end
 
   resource "mypy-boto3-s3" do
-    url "https://files.pythonhosted.org/packages/be/1e/071a9c4220bb212f153ae1bd1d1732e37450d94d838dbf0c671d1c54984f/mypy_boto3_s3-1.44.5.tar.gz"
-    sha256 "7033aa21c77982783eccc9801992f6e36222787b7fcb228db35790aabbbaf40d"
+    url "https://files.pythonhosted.org/packages/1b/34/2cfc7c13650830a2d6ab593218a09dbb7fed9bdcfca229f8206c3f1a52a8/mypy_boto3_s3-1.44.6.tar.gz"
+    sha256 "82149e61a10ba7e1cab3a2d2c6333370d81143bb93ee2ae2348c355e7df2b7ef"
   end
 
   resource "mypy-boto3-schemas" do
@@ -252,8 +253,8 @@ class AwsSamCli < Formula
   end
 
   resource "mypy-boto3-sts" do
-    url "https://files.pythonhosted.org/packages/e4/4b/e43939ab6078aa31d362ced9b22b6cee26856d8cebac5178928c605b85a2/mypy_boto3_sts-1.44.0.tar.gz"
-    sha256 "4828500c2c7b2c55c9c2aa5ad23997430db24a6c19a548e80a421e2d0533f67c"
+    url "https://files.pythonhosted.org/packages/44/98/6d4675b428757b0b161829944fcd1f424e5f59a39c7af31241910b87e380/mypy_boto3_sts-1.44.7.tar.gz"
+    sha256 "f509aa03f558698f8eec9c629f928c1ce5ec4dd7459668932bbdaa3eb30765a4"
   end
 
   resource "mypy-boto3-xray" do
@@ -267,8 +268,8 @@ class AwsSamCli < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pygments" do
@@ -302,8 +303,8 @@ class AwsSamCli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "referencing" do
@@ -312,8 +313,8 @@ class AwsSamCli < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/b8/17/ef8c46a9e7cf2304968eb260f594bbd4220fab6281e64c090cdd85884511/regex-2026.11.19.tar.gz"
-    sha256 "2826a006b68acfd3ed5074433caafe21d7f9d026eb82cb856724a4a893a70915"
+    url "https://files.pythonhosted.org/packages/e7/32/7c768de6489417ef32a49480af8a2dfba3adc5b1784d6e7142f32972018a/regex-2026.11.24.tar.gz"
+    sha256 "07f222de81cdcfd39eef8671e92d14f50f61f1666f756659b0e649cf700b1b10"
   end
 
   resource "requests" do

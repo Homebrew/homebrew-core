@@ -1,17 +1,18 @@
 class DockerAgent < Formula
   desc "Agent Builder and Runtime by Docker Engineering"
   homepage "https://docker.github.io/docker-agent/"
-  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.163.0.tar.gz"
-  sha256 "24fb21b39133097248fe1acf925d0688ee66bbd4bce4af8ac48c99e088a5f43e"
+  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.168.1.tar.gz"
+  sha256 "5b7c94d01fd53d6022db7b8a37ddfb4dda23a4e205833e417a240f904ff1df7b"
   license "Apache-2.0"
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2032620a0e87309d0a0721b95726c0160989fca20be18de851650b2151c2e433"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "952218c2fc3241925191197baa3e45c33a41c36f1b15a7894fdd5e87a2f0e472"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f3c33858a2138ea1a5269c90a2d2c1200880f664b5a643c90fad71df960605e"
-    sha256 cellar: :any,                 arm64_linux:       "f3981af6bef984d83c12e9a69e1308e190d07fb8e4292900053bc017c97dcc8b"
-    sha256 cellar: :any,                 x86_64_linux:      "4e2d8b58a76100c990948bc20ad917579a1a696812eebe555658ce28c8f09650"
+    manifest_sha256 "a77ecefe5f9bc1e6d782b2ee80999e839e20c5d69e99f99d08322f30d5ed2302"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64720d822a603a7fccc5efaeb3ca4cba12fc74a06d21658d017b56c0a75a6d60"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2beb3770811b01449076d2004f6179f64d864dd20b5a6d81f969a1b5567944d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad3fb9b9a94571d05d0de0e50b8830fcd70b9d8c6a54916500908b1495a31ecd"
+    sha256 cellar: :any,                 arm64_linux:       "31a79c297dc23df6992c849589ba4e62af9282fbc22025fe880f82dc442c5f97"
+    sha256 cellar: :any,                 x86_64_linux:      "c29b152b0758e2eadb241146d7ecba97a341c47a9e92db8e7ac52a0ff895c4e9"
   end
 
   depends_on "go" => :build

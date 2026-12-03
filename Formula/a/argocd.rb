@@ -2,8 +2,8 @@ class Argocd < Formula
   desc "GitOps Continuous Delivery for Kubernetes"
   homepage "https://argoproj.github.io/cd/"
   url "https://github.com/argoproj/argo-cd.git",
-      tag:      "v3.6.2",
-      revision: "8e8268ef2f3df99ca95663f5080fa6056f156805"
+      tag:      "v3.6.4",
+      revision: "79451a971995f2e3d61cb6dd222755f78c172afd"
   license "Apache-2.0"
 
   # There can be a notable gap between when a version is tagged and a
@@ -18,11 +18,12 @@ class Argocd < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef53a4cfdce846bfec3bd50f1dbf531a51487002f75ffb5c959d1b50c4eb9e7a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e1f7b79814e10657471a0da506e46849269458fd5ca482257188c013dffb94ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef56710de51983f94cbbb444b40e55a4335e9af98e3178944b9e1185cc3391d2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9569c9387867b7b0b45987eae7a13d9c52a8caf3fb3384dfac99cb00c173fa0f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "905e8cd36c27dabfd560f65b8d6b1b275bcfe3e30503f71e09158526349a6233"
+    manifest_sha256 "4eb45e7d989bfaee312029d997b0ea1c6ad3d75af47b24dae7613bdc1623531c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "082e09431cb572860505e976d129109572722dcf88ef67b4010ef8426ef1aa22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ac26b7f4706c7f3b34ca23af693275b9b80498116f9e4c5daca29fbf95f7554"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1fafbc8505497a73839b2cb3176ccfaf5c4a2a2649c1a2db21db3ccd81c9400e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "921b3ffc105436e617d2da10bb605abd3cf10e496f720df56e636a8cd22d3456"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4123dac124ffcd868683bba8c0986bcb61de2e61bd8038d60085c88876861198"
   end
 
   depends_on "corepack" => :build # requires newer `yarn`

@@ -1,16 +1,17 @@
 class DbmlCli < Formula
   desc "Convert DBML file to SQL and vice versa"
   homepage "https://www.dbml.org/cli/"
-  url "https://registry.npmjs.org/@dbml/cli/-/cli-12.1.0.tgz"
-  sha256 "eca98d3fe23a89f6721ffd478d50e307099874f31cdf687321f77f144e5011db"
+  url "https://registry.npmjs.org/@dbml/cli/-/cli-13.1.0.tgz"
+  sha256 "3786db70753e4862aff2a087b4a6ef3a9ea074bcf945156055d908899b22c97c"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "245cbc940623059f2a8b51199e993e363778d4debf12545e6d6de6b32de8b149"
-    sha256 cellar: :any,                 arm64_tahoe:       "245cbc940623059f2a8b51199e993e363778d4debf12545e6d6de6b32de8b149"
-    sha256 cellar: :any,                 arm64_sequoia:     "245cbc940623059f2a8b51199e993e363778d4debf12545e6d6de6b32de8b149"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e90eec49750d43a278931ea867c958def15e7599f75845e03f3e139886bee02"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9359d6b52ecfc2091ce2f02d45d6eff5bd91ae73f6cd7e4eb92d49cf1f542c38"
+    manifest_sha256 "7912bd46c67056827ba5671803e1fe58a2fe2ae9e8392b1710e3bacde825fc50"
+    sha256 cellar: :any,                 arm64_golden_gate: "2017e3f50634c615a293de85c99ae818934be3923316f033c4f53b1d4c72d3ac"
+    sha256 cellar: :any,                 arm64_tahoe:       "2017e3f50634c615a293de85c99ae818934be3923316f033c4f53b1d4c72d3ac"
+    sha256 cellar: :any,                 arm64_sequoia:     "2017e3f50634c615a293de85c99ae818934be3923316f033c4f53b1d4c72d3ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4c4e5b221aa2c58c7a48239c1fbd133f6c8dec9c34d049fc24a828dbba04530d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "16a63ff4c609d997973ec37bb61cfeeaba8983ade53818189bda4d1cd13fe51b"
   end
 
   depends_on "node"

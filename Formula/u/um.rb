@@ -7,6 +7,7 @@ class Um < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8ae6934a76e2589395bfdd3f87e58f11b630ab3a6006c2dffd117e5b9dea5239"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "911bfea4cf78ace2bc79cc1997540415d7fdf4437bca0c9180fb5639daf38c86"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "957d4984160680529f05dbe36a2363b541a29f288dde10c65cc3eefa05934cc6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "957d4984160680529f05dbe36a2363b541a29f288dde10c65cc3eefa05934cc6"
@@ -22,6 +23,8 @@ class Um < Formula
     url "https://rubygems.org/gems/kramdown-1.17.0.gem"
     sha256 "5862410a2c1692fde2fcc86d78d2265777c22bd101f11c76442f1698ab242cd8"
   end
+
+  deny_network_access!
 
   def install
     ENV["GEM_HOME"] = libexec

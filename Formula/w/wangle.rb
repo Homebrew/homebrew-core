@@ -1,23 +1,23 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
-  homepage "https://github.com/facebook/wangle"
-  url "https://github.com/facebook/wangle/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "5c482135fbea0ca6359c2093f1b725e5abfbed205fa59cecb0ed2fb9234cfbf3"
+  homepage "https://github.com/meta/wangle"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "ff5bbf55038a84c276a9784bf93885b405fe57eccf006cc4d9a0e2ca6216056d"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/wangle.git", branch: "main"
+  head "https://github.com/meta/wangle.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ca30aa43feebdfc6ccbf1ff46b8a6ebae3025d8e67ea8f1ee3718f6a708974be"
-    sha256 cellar: :any, arm64_tahoe:       "6254820082dae6b22502b7f4ee24a5296162e3de42d6b15e0de6874edb00de26"
-    sha256 cellar: :any, arm64_sequoia:     "732644ec086bebe24a29b8b0b4fccc28d9b043e31f65a394e75243ab847636c9"
-    sha256 cellar: :any, arm64_linux:       "eb481678cfd2c69abd811cc7c4df9abe2ee6697d59cb09a92c235b77236382c3"
-    sha256 cellar: :any, x86_64_linux:      "203ab774e280bf5a17d8c29ced54ae61565aea678cf793dcda3a5d7721b00920"
+    manifest_sha256 "f1e48251a3a8f97bcfa3612d70ea346c8ee15d24de33e8136be73138e484f437"
+    sha256 cellar: :any, arm64_golden_gate: "c47b08364c9cb5d57e65a5c3829b4d8e90739d34816a79a7fe130a771b3e4702"
+    sha256 cellar: :any, arm64_tahoe:       "238e7b3def4476efa14905aa1505824acd950fc70f8794b96cfaf21bf0e06dcf"
+    sha256 cellar: :any, arm64_sequoia:     "f6a6a0f81521c4e78dd4f751f28d32abd64df6869808ea1209638224fb2b593c"
+    sha256 cellar: :any, arm64_linux:       "89cfbf1539036822f9064514ca3b2bd243efc3c2db273906d5d4f060eeaad8a1"
+    sha256 cellar: :any, x86_64_linux:      "c1f5948def6cf90a3f90618b006daf5575327b76922dff29367033e0a76b7422"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "libevent" => :build
-  depends_on "double-conversion"
   depends_on "fizz"
   depends_on "fmt"
   depends_on "folly"
@@ -62,9 +62,10 @@ class Wangle < Formula
     CMAKE
 
     ENV.delete "CPATH"
+    openssl_prefix = dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_MODULE_PATH=#{testpath}/cmake",
                     "-DCMAKE_BUILD_RPATH=#{HOMEBREW_PREFIX}/lib",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}", "-Wno-author"
+                    "-DOPENSSL_ROOT_DIR=#{openssl_prefix}", "-Wno-author"
     system "cmake", "--build", "build"
 
     port = free_port

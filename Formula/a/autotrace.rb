@@ -1,8 +1,8 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.11.tar.gz"
-  sha256 "da595b49d2419ef7f771533f46710c92a0267e380b8ff8a4ca8b9f2f41a76093"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.14.tar.gz"
+  sha256 "9473f55f35b0f1cef05dbbbbba6f4e1f7db1194c99f4ea3f2cb6645aa4feb567"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Autotrace < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "81a33f0be76186e8d6ed2c6533a0e502d9f9747ec69424958b7fed2c51349a09"
-    sha256 cellar: :any, arm64_tahoe:       "70726ee0cc68faf87b08106363a0d89b7a82184916ba6806139f4d8fbbf86bf0"
-    sha256 cellar: :any, arm64_sequoia:     "239cf73c61aa90bc71a7581d470aad88b5aead2c6e459217807b859af999af3e"
-    sha256               arm64_linux:       "8a71cfd4c2cf335753439f535056b5e62dcb01a3905af6cab63b47ce66fbba75"
-    sha256               x86_64_linux:      "b7d2b7ca67f69ce83f9b3c9cfb28644e1453d911d382c10b1110cbba53ebb69f"
+    manifest_sha256 "9d700bfd8cfebc0070d853b616c1a3e453c8447d0c23f8045202d6c6cb740021"
+    sha256 cellar: :any, arm64_golden_gate: "56cf20268ffa700dde79aaa68d0d7c00095e8a7b581b956d6d1c1a75b84de30b"
+    sha256 cellar: :any, arm64_tahoe:       "120c3f4a6697ba8fbdbc23197f5429b248c495c11b9f5bfa99c104387f85dbc0"
+    sha256 cellar: :any, arm64_sequoia:     "fc5843a2482309f8c3251a05292360732d21654d4502acc0b86370ea0eab48f1"
+    sha256               arm64_linux:       "e26f4bb502e81a312f51b032506ff54953f571ec6964dfd13a1e13a103f6251f"
+    sha256               x86_64_linux:      "b9ad42153a786c1f6805d4820f32b7dbdbf9dfc1edfb121215f6f2569ac1e011"
   end
 
   depends_on "autoconf" => :build

@@ -1,17 +1,18 @@
 class Miller < Formula
   desc "Like sed, awk, cut, join & sort for name-indexed data such as CSV"
   homepage "https://github.com/johnkerl/miller"
-  url "https://github.com/johnkerl/miller/releases/download/v6.22.0/miller-6.22.0.tar.gz"
-  sha256 "a6fba59814a49821896be2096aab80eb4818eb26fd2bfce72a231623be38b246"
+  url "https://github.com/johnkerl/miller/releases/download/v6.23.1/miller-6.23.1.tar.gz"
+  sha256 "2c0ff011198f5a5a18bfa5b12d0858116bf1d4c20c3c905a2b829f18d19c0989"
   license "BSD-2-Clause"
   head "https://github.com/johnkerl/miller.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae20086e916bbe716850278ff3f996f8a48b09420d37add897fea3cb5d3e3bb4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cb845519ef5f71c8b53284ab935ae550f1397846e4c0cffeeb7c2f093608ffdd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf1459de90c3878d38fd340ef13073067c1096bca9bd92d52f797088dae95e19"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "db09359fe64ff5f95977cdaf16aa2aaaca60d2a1321acf174e076e7c03881dba"
-    sha256 cellar: :any,                 x86_64_linux:      "466df6f0ce46908a9ccac859a6207a03ac70f3eeb95026c0c4b6264a666db03a"
+    manifest_sha256 "be20c22cbbb528638265433f91c0a3666ab33e2189dba255d1c481af14ba6d17"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68102d60d63dd6811693128cae95162833af3a7b4eff7b709bd787b3a99b71a3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c39a519197b9dea5b789a1015dfbf8777ef35320a5b64c6b11744828ed3ee69"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11c432706affa62713242070175d388358ecaaa45611f082b573c27314093edc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b4ef8d23afc70745d17f233d1f69acabd4503a7fdeb0ed28f766c8cf300d8c76"
+    sha256 cellar: :any,                 x86_64_linux:      "459fb5466c9a266e734f082d47682f1e610f2eb241c54ef8f3d868c293dfb16c"
   end
 
   depends_on "go" => :build

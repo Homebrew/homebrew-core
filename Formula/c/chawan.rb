@@ -1,17 +1,18 @@
 class Chawan < Formula
   desc "TUI web browser with CSS, inline image and JavaScript support"
   homepage "https://sr.ht/~bptato/chawan/"
-  url "https://git.sr.ht/~bptato/chawan/archive/v0.5.2.tar.gz"
-  sha256 "21201936aa3a5ff0117fd55bfa1805ab77647761f4341fd2f77eca15bb66c807"
+  url "https://git.sr.ht/~bptato/chawan/archive/v0.5.4.tar.gz"
+  sha256 "2be3e06668664e981569c22167543e61cd6ed1a3b114dbcbda6679020eb82ef9"
   license "Unlicense"
   head "https://git.sr.ht/~bptato/chawan", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "aff9eab6a17a31ca2ca4e8accde7f2a00cb41df239a7dcc4722e9423a5684e2c"
-    sha256 cellar: :any, arm64_tahoe:       "715d381152f6b436ef22e45328bcca6b707ac3bfcd93590359be5f1e4d11f52c"
-    sha256 cellar: :any, arm64_sequoia:     "e53d2e84957a1e267f3f9df832a21b15ca2fb760744d6c05409fc6728a7180b7"
-    sha256 cellar: :any, arm64_linux:       "7534a69a8201f5db2ee950ebaebb2405aa73eb224c48e4a0148de76b0d39df1e"
-    sha256 cellar: :any, x86_64_linux:      "532d3dd8ad4673b30d51d7e494b02ab4fa177ace33b4c5b5dc0a15896ac96407"
+    manifest_sha256 "88c8e5d7c4c6a19702ac104405d0264764057145b77e3962c0ee177db9231e44"
+    sha256 cellar: :any, arm64_golden_gate: "351bbd422250cf400bb738661f063ab5a84698e512a7b7d0eb05a666949f77b6"
+    sha256 cellar: :any, arm64_tahoe:       "ad5c97abdea697bffbe7c1aeb15d2d680492282a55869b12c7a22e5fc46b33d1"
+    sha256 cellar: :any, arm64_sequoia:     "dee69498a13c662481a1bcc58b091fe587faf1a0e198a03a374e0de27e8cc378"
+    sha256 cellar: :any, arm64_linux:       "d7f92dd16a1fa6eafbd5f8f3baea0645b6c0d8b8e5c9deccce0fc8ad4db30076"
+    sha256 cellar: :any, x86_64_linux:      "efa0cea56be7f616ddc15b7d72d2073d7e9e288988b021b5cfbb7866128a4f29"
   end
 
   depends_on "nim" => :build

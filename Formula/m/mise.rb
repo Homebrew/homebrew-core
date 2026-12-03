@@ -1,8 +1,8 @@
 class Mise < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  url "https://github.com/jdx/mise/archive/refs/tags/v2026.11.10.tar.gz"
-  sha256 "46a75ec4b9d474fd292501129f1ead99502c44a17103f97677463a57eb623e52"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.1.tar.gz"
+  sha256 "9b45cf5740b4e9d50581cd4eebbb43273ce54942e699ecedf88370fb59a8c506"
   license "MIT"
   head "https://github.com/jdx/mise.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Mise < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "380e2c26e475e0d5ef82dfaef8ccf5f4949ed3edafe2cbd8f946d77421b6f09e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "049fa95b1dc3962a43c9847902fbbf7e8665bed7ad1543f1e2cff9ed64a6065b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "574779c8492329f46a20d6d85eb15c3d5a3d2524c469bea99553cc090e37b4e7"
-    sha256 cellar: :any,                 arm64_linux:       "e5c4bbc11c26fab3614b9c7c65ab5977650906b2ad43753ed4f04b8f3456f6d2"
-    sha256 cellar: :any,                 x86_64_linux:      "2bbbf3f248225df540659fdd328a3d826798cc384d4bcb84977ebeb5669b654d"
+    manifest_sha256 "c86d7e8cef99f36835e514452fe4dbd915a0aeee9e3c418b8bfc99ab6874a4e9"
+    sha256               arm64_golden_gate: "20a93ae8327e483dd15aab787d4f30df2fc45d671d18ff3874ff3d6b4f2f152f"
+    sha256               arm64_tahoe:       "03874f56e7471bacbcf1ed0ac2e00435fbc85385830296564ea3fb7fcc8d5ca0"
+    sha256               arm64_sequoia:     "b970a64a6ee02b921f15cbfa787d27bde0c78b6dc5693a122464a63248a6d535"
+    sha256 cellar: :any, arm64_linux:       "958ce3873ff2116996d80c5b664194e6c12f53fbbf16f8d9d1579f5f2eaa9d36"
+    sha256 cellar: :any, x86_64_linux:      "e12c5c11580c91d62b426beeb720c2459b63dfc7a9f4345df0b654046f5b9436"
   end
 
   depends_on "cmake" => :build
@@ -35,7 +36,7 @@ class Mise < Formula
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     system "cargo", "install", *std_cargo_args
     man1.install "man/man1/mise.1"

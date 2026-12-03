@@ -1,17 +1,18 @@
 class Tgrep < Formula
   desc "Trigram-indexed grep for fast regex search in large codebases"
   homepage "https://github.com/microsoft/tgrep"
-  url "https://github.com/microsoft/tgrep/archive/refs/tags/v1.2.8.tar.gz"
-  sha256 "e0d3fd22e464475577e5de9c4bddc8c56ae23a15ece705b94ef883b11909641c"
+  url "https://github.com/microsoft/tgrep/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "bc38c0e8166055e5f3285eac1ae0bc433ebf6e4c55e612fc026c43ea27f44458"
   license "MIT"
   head "https://github.com/microsoft/tgrep.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e019b16a6cc258d370d453f74062acd0832ec55cc98d0833e6e4e36f63810297"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c1c7f9d991d6e8190a3cd3ce69fd4e97cd1fdfac5a1aafc96c7e2e13f2e7fae0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94e21d109513658d58895007ffc7fd15fa9d8a41b01a895311594181ed880ce4"
-    sha256 cellar: :any,                 arm64_linux:       "53fadab626d390db52af45458e21e124376acf11f441e98c78cb2f5d07d664c3"
-    sha256 cellar: :any,                 x86_64_linux:      "e0e8964dce1a7bdcda8838f7bbf83719c151e25fd291c7e6b9b6d9714fc6be69"
+    manifest_sha256 "be55e6170784bad04430eccf0eff75f070361a4b752e6a1aeb2822535d2f6bd9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "595d5681305384c2115766eda37086e4f5ef1f346a7cc9230efbaac5bb2ea97c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51cbc95b3f097499ed5299bebf25a74fb0b6e2509fededea0296c1785b8f6123"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc6fd50b6f302ef271b5b5c54f48f473f35fa6fc860512029513648615cd2baf"
+    sha256 cellar: :any,                 arm64_linux:       "30008d072893ed9116d0be6a7abdcb4cf4383cee42c5cd7efe58c3b363142d47"
+    sha256 cellar: :any,                 x86_64_linux:      "484e1d5e22a4492d0590cca1237fd6a18cb11a389cf6c713f23233b7fb324fa6"
   end
 
   depends_on "rust" => :build

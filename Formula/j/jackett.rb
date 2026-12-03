@@ -1,28 +1,25 @@
 class Jackett < Formula
   desc "API Support for your favorite torrent trackers"
   homepage "https://github.com/Jackett/Jackett"
-  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.24.3036.tar.gz"
-  sha256 "bbc01b322c24b5cb1520c22dfd58b266175431300743516603c9b91e766e0007"
+  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.25.77.tar.gz"
+  sha256 "e086149d60aec02501845d105bd3a6e41537887405fb968870e0023d025359a8"
   license "GPL-2.0-only"
   head "https://github.com/Jackett/Jackett.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "29d8fc90be3f13011b9feb8b0f4f3e9f960c5220b98a2b4b45acb38d39419896"
-    sha256 cellar: :any, arm64_tahoe:       "eba6b23a08096a233cd99f8fadd470dc0deac583793f5b4326c204bd725a3ef0"
-    sha256 cellar: :any, arm64_sequoia:     "4122663c8a1628272eabcaee7c75216bf6d7eca153dfe806f0ad499c4b7b84d3"
-    sha256 cellar: :any, arm64_linux:       "743a97e06103f044e9ebc95533b9a8d1f730a55a399c84e3771b26a698b20cc2"
-    sha256 cellar: :any, x86_64_linux:      "40873c7c59eb1a1405f14e12eadbadeedc90a8829dcaa978b3224467748d870d"
+    manifest_sha256 "4e1a02035247b0d68270992b17d21af3630b3366779d7f214e5a60dfbc580937"
+    sha256 cellar: :any, arm64_golden_gate: "a556c2bd61a1abf0865e6487bf9dcc2ed15918ce68f0055221ea9063aac51895"
+    sha256 cellar: :any, arm64_tahoe:       "6d0d56c0c286ad9863dd7c9f776518406a8d1a52232bede7f1fca15544e4776d"
+    sha256 cellar: :any, arm64_sequoia:     "34d771350a08d69ebe245560e9c674d789e4a9a5dd4c26a27918fe8339913284"
+    sha256 cellar: :any, arm64_linux:       "32ca81db1f079d6d8640248b37c8b8b70204794a702d083169020e88e110e846"
+    sha256 cellar: :any, x86_64_linux:      "df830904d5aff53eebe7f1b886c21b16d1d2d62954cb0bc3144332e58ee28bf4"
   end
 
-  # Aligned to .NET dependency. Can remove if updated to latest .NET
-  deprecate! date: "2026-11-10", because: "needs end-of-life .NET 9"
-  disable! date: "2027-11-10", because: "needs end-of-life .NET 9"
-
-  depends_on "dotnet@9"
+  depends_on "dotnet@10"
 
   allow_network_access! :test
 
-  def dotnet = deps.find { |d| d.name.match?(/^dotnet(@\d+)?$/) }.to_formula
+  def dotnet = dep("dotnet").to_formula
 
   def fetch
     ENV["XDG_RUNTIME_DIR"] = buildpath
@@ -73,14 +70,9 @@ class Jackett < Formula
 
     port = free_port
 
-    pid = spawn bin/"jackett", "-d", testpath, "-p", port.to_s
-
-    begin
+    with_test_process(bin/"jackett", "-d", testpath, "-p", port.to_s) do
       sleep 15
       assert_match "<title>Jackett</title>", shell_output("curl -b cookiefile -c cookiefile -L --silent http://localhost:#{port}")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

@@ -7,6 +7,7 @@ class Ghostunnel < Formula
   head "https://github.com/ghostunnel/ghostunnel.git", branch: "master"
 
   bottle do
+    manifest_sha256 "db0fb153094daeaa2e8246ea686ec9e34b578b43c1b6aface1f7020622549e3b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "87199dbe335f17356181a6939285733718c568b0e15ba39518ff4e6019756ee5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "138b3f258d98d08319b4ba8136ba3f7340e2643ea0ec63051143ba90cd0a0648"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97b6ac16d308143bdbffc49caeb9dbe85778094e465119bc77f6d70b964f24c7"
@@ -31,11 +32,16 @@ class Ghostunnel < Formula
 
   test do
     port = free_port
-    fork do
-      exec bin/"ghostunnel", "client", "--listen=localhost:#{port}", "--target=localhost:4",
-        "--disable-authentication", "--shutdown-timeout=1s", "--connect-timeout=1s"
+    args = %W[
+      --listen=localhost:#{port}
+      --target=localhost:4
+      --disable-authentication
+      --shutdown-timeout=1s
+      --connect-timeout=1s
+    ]
+    with_test_process(bin/"ghostunnel", "client", *args) do
+      sleep 1
+      shell_output("curl -o /dev/null http://localhost:#{port}/", 56)
     end
-    sleep 1
-    shell_output("curl -o /dev/null http://localhost:#{port}/", 56)
   end
 end

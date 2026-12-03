@@ -1,8 +1,8 @@
 class ChainloopCli < Formula
   desc "CLI for interacting with Chainloop"
   homepage "https://docs.chainloop.dev"
-  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.136.1.tar.gz"
-  sha256 "18b0cf3025b98d6259d74515063ab078f467c5850f8edfd8b08c60edfa5402b7"
+  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.140.1.tar.gz"
+  sha256 "29880a88352d2e3472514a927c2c7b03626dbd0526b8ace4b15716a9b60e4a18"
   license "Apache-2.0"
   head "https://github.com/chainloop-dev/chainloop.git", branch: "main"
 
@@ -12,11 +12,12 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef00458c83eae0eaafacfa00994f4e0d579c0ebf06b574ae5fb1c1b7b4ad55c7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef00458c83eae0eaafacfa00994f4e0d579c0ebf06b574ae5fb1c1b7b4ad55c7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef00458c83eae0eaafacfa00994f4e0d579c0ebf06b574ae5fb1c1b7b4ad55c7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0ea3f71a2cfa2593322c3a99e3c4b8dc8d7d7e6f92abc97ed27aa3c390f15b9"
-    sha256 cellar: :any,                 x86_64_linux:      "b5de2acc3196202ba3bbfbd78c0e8d2d8d4a13e42c2f1940cb62ee419c1eac14"
+    manifest_sha256 "e1aa1fd77cc852bb5d618e83cc230f6bdb2a4c89d4d2fde026d17b459a8b81a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c78b0703d64db08844583e995017c752896d6d094b6046527ff3d304a829237"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c78b0703d64db08844583e995017c752896d6d094b6046527ff3d304a829237"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c78b0703d64db08844583e995017c752896d6d094b6046527ff3d304a829237"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee15731c9452e5936c8d1ced6538b44332e91dc68480c959310f75afdcc4fe26"
+    sha256 cellar: :any,                 x86_64_linux:      "67cd607ce9986d5ccff89d16d94f9dac9520a0f6073204c41154b1d9d2146fef"
   end
 
   depends_on "go" => :build

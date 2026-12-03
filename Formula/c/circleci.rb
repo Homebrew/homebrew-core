@@ -3,8 +3,8 @@ class Circleci < Formula
   homepage "https://cli.circleci.com"
   # Updates should be pushed no more frequently than once per week.
   url "https://github.com/CircleCI-Public/circleci-cli.git",
-      tag:      "v1.18.0",
-      revision: "de81f172cab71681440d72f2b9075209e4c1641e"
+      tag:      "v1.21.0",
+      revision: "bec7a4261a5a8bf5805c57182c6823c47f263540"
   license "MIT"
   head "https://github.com/CircleCI-Public/circleci-cli.git", branch: "main"
 
@@ -14,11 +14,12 @@ class Circleci < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f54b28f13ca20f4d8f9002f1d9d120f7d237fa6414d1d86760b064a879a8d4b3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d960ae81fca543aa1e732bbaeec93b9c9eac0943cbde3cae9ddef1f5f4cb12e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "963fc85f3063129a70d97745747be4d9e0accf9b489fcded6adcf2e2201aabd3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c206ce9b6413f210146e23e6ef50f193922490c786c1dd4384f3589a425263b3"
-    sha256 cellar: :any,                 x86_64_linux:      "2571519b0a51ef983a1ede4c7adb5645095db56af3416f74e86a5f1946216147"
+    manifest_sha256 "3bc2a376321ef51767e42fc78ec97098ec4566dc4eb8afefea0107799d2f6b69"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce9f5741c012fbb4d951387b8a02f7f3faf69018a203069a4b66dfc404d8c400"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d1527eb9457fe94fb7d1946c87e61412871a1503f3bcd54cfd6165b6c2e0a93"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11aa4c44c5c69e60086ac7aab4ce6311f194dfe8a1037b69ab314d18a7c099dc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e73b34235de603881a4c8ddd9382f68728ecb54b07d1581d5381bc4f01fa5f04"
+    sha256 cellar: :any,                 x86_64_linux:      "28ddc91a8115fff7420f54501e1379fc836e2d3633dbb37d58e47cf1b4412061"
   end
 
   depends_on "go" => :build

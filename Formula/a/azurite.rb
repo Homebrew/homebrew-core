@@ -6,6 +6,7 @@ class Azurite < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "f9deb9cac24e57a6bba3b44e2ce2e5d4ee31c993eb3b7c1b84e54e7575b1004c"
     sha256 cellar: :any_skip_relocation, all: "3cedd02627114013d39f06a10be64e79985b09293c267f6d9f26e3e24cc9c6e5"
   end
 
@@ -25,22 +26,19 @@ class Azurite < Formula
     queue_port = free_port.to_s
     table_port = free_port.to_s
 
-    pid = spawn bin/"azurite", "--location", testpath/"data",
-                               "--debug", testpath/"log.txt",
-                               "--blobPort", blob_port,
-                               "--queuePort", queue_port,
-                               "--tablePort", table_port
+    with_test_process(bin/"azurite", "--location", testpath/"data",
+                                     "--debug", testpath/"log.txt",
+                                     "--blobPort", blob_port,
+                                     "--queuePort", queue_port,
+                                     "--tablePort", table_port) do
+      sleep 2
 
-    sleep 2
+      assert_match "Azurite Blob service is starting", (testpath/"log.txt").read
+      assert_path_exists testpath/"log.txt"
 
-    assert_match "Azurite Blob service is starting", (testpath/"log.txt").read
-    assert_path_exists testpath/"log.txt"
-
-    assert_match "InvalidQueryParameterValue", shell_output("curl --silent http://127.0.0.1:#{blob_port} 2>&1")
-    shell_output("curl --silent http://127.0.0.1:#{queue_port} 2>&1")
-    shell_output("curl --silent http://127.0.0.1:#{table_port} 2>&1")
-  ensure
-    Process.kill("TERM", pid) if pid
-    Process.wait(pid)
+      assert_match "InvalidQueryParameterValue", shell_output("curl --silent http://127.0.0.1:#{blob_port} 2>&1")
+      shell_output("curl --silent http://127.0.0.1:#{queue_port} 2>&1")
+      shell_output("curl --silent http://127.0.0.1:#{table_port} 2>&1")
+    end
   end
 end

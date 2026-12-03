@@ -1,17 +1,18 @@
 class Doctl < Formula
   desc "Command-line tool for DigitalOcean"
   homepage "https://docs.digitalocean.com/reference/doctl/"
-  url "https://github.com/digitalocean/doctl/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "6c5562320fa40457c858393bd305ba1ae60a538c3f89264b82af65f6072fd212"
+  url "https://github.com/digitalocean/doctl/archive/refs/tags/v2.12.2.tar.gz"
+  sha256 "1f9aaeb1ce664caace0f644636362215d0b4975f7eb6c4611ee61847a9ea7613"
   license "Apache-2.0"
   head "https://github.com/digitalocean/doctl.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f03eb18b28234b60870cd20d380e74a1509e54e977153e58a9e223235149467"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f03eb18b28234b60870cd20d380e74a1509e54e977153e58a9e223235149467"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f03eb18b28234b60870cd20d380e74a1509e54e977153e58a9e223235149467"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "386907b856127f97166bef6613df27b27cb84b1011b0709cb253a7c79ae5bdf5"
-    sha256 cellar: :any,                 x86_64_linux:      "4647d955c6543f4a6426420bdb641fff81c8b1569122bd46c9f25bc5b96ef9a2"
+    manifest_sha256 "146064546da4d958e0764d1ca54802d2d8d005ac9acfb157f0fdc73c5f190b5c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "350826380fcd464fd4796a5febd9bc74c1d929ae3a4044b5035476e39119aca1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "350826380fcd464fd4796a5febd9bc74c1d929ae3a4044b5035476e39119aca1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "350826380fcd464fd4796a5febd9bc74c1d929ae3a4044b5035476e39119aca1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb643b906a6935ca30f913c78dd3619702d48ec0e45b8595ed8bf6979dd1a961"
+    sha256 cellar: :any,                 x86_64_linux:      "8c40f9cdf5149a1f1a2c43e40778d3bd4dbb5e259a6509df5a4e2e5011eeef18"
   end
 
   depends_on "go" => :build

@@ -1,49 +1,29 @@
 class Morphe < Formula
   desc "Desktop app and CLI for patching Android apps with Morphe"
   homepage "https://github.com/MorpheApp/morphe-desktop"
-  url "https://github.com/MorpheApp/morphe-desktop/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "69b16993b83e3f682f80980118f655d82cf84befc133217c166bcca244798b18"
+  url "https://github.com/MorpheApp/morphe-desktop/archive/refs/tags/v2.6.2.tar.gz"
+  sha256 "c2c8a66720a494951e56f9a54c28c4f734f5a7a8ffb1ed5578d8d3e9b91381b6"
   license "GPL-3.0-only"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc1eef06120ec77e7d700071efed4049fd9d75d1ec23eacaec90358e4acd28a6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc1eef06120ec77e7d700071efed4049fd9d75d1ec23eacaec90358e4acd28a6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc1eef06120ec77e7d700071efed4049fd9d75d1ec23eacaec90358e4acd28a6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c7c98553b2538f0faf28bc53478c0a7e7d548e1606f4107d3c01419ee907c2e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6c7c98553b2538f0faf28bc53478c0a7e7d548e1606f4107d3c01419ee907c2e"
+    manifest_sha256 "d91693901db914d834ff047a6fcfe5063b256cf1de854db28ea958007cb7cb62"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e3cc3db18ce8f1ccd95b6551bbc8e69542e2beb9260730a664b0397bdee1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e3cc3db18ce8f1ccd95b6551bbc8e69542e2beb9260730a664b0397bdee1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e3cc3db18ce8f1ccd95b6551bbc8e69542e2beb9260730a664b0397bdee1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "730a7bf98063951e1c19c9989072c4c96cc4d3596241953b097c6f296b4eb0f9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "730a7bf98063951e1c19c9989072c4c96cc4d3596241953b097c6f296b4eb0f9"
   end
 
   depends_on "gradle" => :build
-  depends_on "maven" => :build
   depends_on "openjdk"
 
   resource "morphe-patcher" do
-    url "https://github.com/MorpheApp/morphe-patcher/archive/refs/tags/v2.4.0.tar.gz"
-    sha256 "a29224da1c91d727f75672b495b69ddd87429ae9dcf54bf30228f78602df4065"
+    url "https://github.com/MorpheApp/morphe-patcher/archive/refs/tags/v2.8.1.tar.gz"
+    sha256 "47b68b0bd66f1ca9298d54b2dff1387d09ddc9bc19d152edbfb21ad69ccf7f31"
 
     livecheck do
       url "https://raw.githubusercontent.com/MorpheApp/morphe-desktop/refs/tags/v#{LATEST_VERSION}/gradle/libs.versions.toml"
       regex(/^morphe-patcher\s*=\s*"([^"]+)"/)
-    end
-  end
-
-  resource "morphe-library" do
-    url "https://github.com/MorpheApp/morphe-library/archive/refs/tags/v1.4.0.tar.gz"
-    sha256 "b6c78c45e90b44bca6c3aa12f7ea9281396eac4dbdecaee23ee30b312f4e2b50"
-
-    livecheck do
-      url "https://raw.githubusercontent.com/MorpheApp/morphe-desktop/refs/tags/v#{LATEST_VERSION}/gradle/libs.versions.toml"
-      regex(/^morphe-library\s*=\s*"([^"]+)"/)
-    end
-  end
-
-  # Unused by morphe-desktop itself but still required by `morphe-library`
-  resource "jadb" do
-    url "https://github.com/MorpheApp/jadb/archive/refs/tags/v1.2.3.tar.gz"
-    sha256 "d2391d34c46d5844eee225e37e8b8b56ac5c4378073db1379cb9414b07b74da7"
-
-    livecheck do
-      url :url
     end
   end
 
@@ -52,13 +32,9 @@ class Morphe < Formula
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
 
-    # Build these from source as their published packages require GitHub authentication
-    %w[morphe-patcher morphe-library].each { |r| resource(r).stage buildpath/r }
-    inreplace "settings.gradle.kts" do |s|
-      s.gsub! 'file("../$libraryPath")', 'file("$libraryPath")'
-      s.gsub! "app.morphe:morphe-library", "app.morphe:morphe-library-jvm"
-    end
-    resource("jadb").stage { system "mvn", "--batch-mode", "-Dmaven.test.skip=true", "install" }
+    # Build the patcher from source because its published package requires GitHub authentication.
+    resource("morphe-patcher").stage buildpath/"morphe-patcher"
+    inreplace "settings.gradle.kts", 'file("../$libraryPath")', 'file("$libraryPath")'
 
     # Keep public dependencies on public repositories; Morphe components are built locally above.
     inreplace "build.gradle.kts", "credentials {", 'content { includeGroup("app.morphe") }; credentials {'

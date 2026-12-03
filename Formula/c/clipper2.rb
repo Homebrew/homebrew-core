@@ -1,10 +1,11 @@
 class Clipper2 < Formula
   desc "Polygon clipping and offsetting library"
-  homepage "https://github.com/AngusJohnson/Clipper2"
-  url "https://github.com/AngusJohnson/Clipper2/releases/download/Clipper2_2.0.1/Clipper2_2.0.1.zip"
+  homepage "https://github.com/PolyClipping/Clipper2"
+  url "https://github.com/PolyClipping/Clipper2/releases/download/Clipper2_2.0.1/Clipper2_2.0.1.zip"
   sha256 "63e893fc40c3453c9d14cbe98bc7647f16a9d5846ae25b513d8a1ed5b8421144"
   license "BSL-1.0"
   compatibility_version 1
+  head "https://github.com/PolyClipping/Clipper2.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,6 +13,7 @@ class Clipper2 < Formula
   end
 
   bottle do
+    manifest_sha256 "c0a91b96d2ee1b5b7ae5ba554d72f514eb4e6541493613c53d80f30c5d6b0de7"
     sha256 cellar: :any,                 arm64_golden_gate: "94f0f8adae6349c8779d815d658baa86aee088f4606343d193aa9396c2033c24"
     sha256 cellar: :any,                 arm64_tahoe:       "644de3fa5088f0f37d9d1d1530567896fef82371eaf7cb848e8114c3ae4974ca"
     sha256 cellar: :any,                 arm64_sequoia:     "fa455f826081f9afa0964f14d73f607d2fc9853404a15f26f2aa8c7b12650c34"

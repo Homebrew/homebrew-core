@@ -16,6 +16,7 @@ class Wal2json < Formula
   end
 
   bottle do
+    manifest_sha256 "2c9f3526b554da997a586b9a208a023150d7c6e38b6c4d72ed5a7933bf9c4a04"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "637660a5479433b8b76554b99aa618c3dee922eb4f4345de7bb01d597dc0ccca"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0c31107ebfb1aed013ee8f044677f674df810769ed3340ff8e7430a00f9fdfb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d02a290c0ca4e7365d0ab1baeb88638411355867420d2b1b96371df0c3399a95"
@@ -27,8 +28,10 @@ class Wal2json < Formula
   depends_on "postgresql@19" => [:build, :test]
 
   def postgresqls
-    deps.map(&:to_formula).sort_by(&:version).filter { |f| f.name.start_with?("postgresql@") }
+    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
+
+  allow_network_access! :test
 
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
@@ -36,7 +39,7 @@ class Wal2json < Formula
     postgresqls.each do |postgresql|
       system "make", "install", "USE_PGXS=1",
                                 "PG_CONFIG=#{postgresql.opt_bin}/pg_config",
-                                "pkglibdir=#{lib/postgresql.name}"
+                                "pkglibdir=#{lib}/#{postgresql.name}"
       system "make", "clean"
     end
   end

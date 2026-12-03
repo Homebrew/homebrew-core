@@ -1,17 +1,18 @@
 class JustLsp < Formula
   desc "Language server for just"
   homepage "https://github.com/terror/just-lsp"
-  url "https://github.com/terror/just-lsp/archive/refs/tags/0.11.2.tar.gz"
-  sha256 "1c79704097b7fadfa9ccfd8c39847841e15d9a33433ac7b01023eff0534a6700"
+  url "https://github.com/terror/just-lsp/archive/refs/tags/0.13.0.tar.gz"
+  sha256 "649b2bcdc5663c2adbcd6cb8facd2244adeb7ace14cb7b2e6bc59e33b4f4487e"
   license "CC0-1.0"
   head "https://github.com/terror/just-lsp.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1579a11a33de080f4942db3ebc81b02ef71df6d106d53b2ac2ba6d13f684d819"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74ded5b6933a9b55f3f03e19fe6c5308799c6f947f94563ded92bbd22fda3e7b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3be011928a6fb5b70e64aca16ef22405046f8f4dc4c9f7ce316089f2fd48ea78"
-    sha256 cellar: :any,                 arm64_linux:       "0002abfc9c456efcc03d134bf928c39962adf35f7c84f01b1274a2de82b94ad4"
-    sha256 cellar: :any,                 x86_64_linux:      "394028a4d76a8ab8606c3367ebe66f6e54b550ba7a8cd0c2707299a6203b45dc"
+    manifest_sha256 "944401e16f9bdfa5725b2a0256a5ddd345a312e43679db22b38809ec5366d50c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c408d13dc463a60f30cc6e317d462c68f8906e96aa10a0c8f5414715cca213b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3feadb49a4333c71d45304d32aa758d341f8c181de45f5f59f3bde05abd4ba11"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "202ed5481ae8b2ed6fba0b02c380f54748db15665750f322b8db70ca777014dd"
+    sha256 cellar: :any,                 arm64_linux:       "bfe7d5b413c0b54ff06318403f874b07f301cc0d5b0c0318bb8fc64c8a6876b9"
+    sha256 cellar: :any,                 x86_64_linux:      "7b4759f1410c6a9af395956d2612afe9c0fc6f0306a54432d43917d8a62ee13e"
   end
 
   depends_on "rust" => :build

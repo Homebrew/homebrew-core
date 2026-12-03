@@ -5,21 +5,22 @@ class Icloudpd < Formula
   homepage "https://github.com/icloud-photos-downloader/icloud_photos_downloader"
   # We use a git checkout as scripts/patch_version runs git commands to update SHA
   url "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git",
-      tag:      "v1.33.1",
-      revision: "33805aea4cc212f26b1298951c2abf553c0acab2"
+      tag:      "v1.35.0",
+      revision: "01c5beeee5d428dca5bccab2353a7d2226b52988"
   license "MIT"
   head "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "831d759bed802e5e30aa85f08262b8950722b6e7b5981e25d2f47dd61b9a548c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1967a3b47ed98c1809c42f35cff71346c6f5f8065e7d7b488cc8b1ddbcb91560"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd3f9d941a0aad26ee14eb507ab946fad5d6750403ad7db862486f18e536562f"
-    sha256 cellar: :any,                 arm64_linux:       "402e5d99749e34bb53e0716d99306f365409b27a283f4ac33684f773d1921686"
-    sha256 cellar: :any,                 x86_64_linux:      "5fd80bae03dda07da91ffe36d15d14a1fea07c690e6c4078ef71e37e91668a97"
+    manifest_sha256 "2d70c2bcfc93a88c196d03ec264cd82b2cef6ff57e5e6474d98482ad2b49cb78"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b317a6707900e5b227278e70001feaaf77c6ec9b200f768e57da334bce7baaee"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba71b73548e516b846f41f4c5cb48d5563161f397d7831f25774c54703c11619"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c652e49416bc9a70bd5d593bb36989cd0e87312e84ccb021e91d071f95b1565"
+    sha256 cellar: :any,                 arm64_linux:       "924da9d34e00fed1f1d7380b57bc93d4ee2a1f0c2ff33ba1510785ab21e1be0b"
+    sha256 cellar: :any,                 x86_64_linux:      "31431cca318fbc8f999d79e9f5f014c50bfe2834b53c411689c662c9c8f4b088"
   end
 
   depends_on "certifi" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   on_macos do
     depends_on "gnu-sed" => :build
@@ -38,8 +39,8 @@ class Icloudpd < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do

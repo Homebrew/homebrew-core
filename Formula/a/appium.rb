@@ -1,13 +1,14 @@
 class Appium < Formula
   desc "Automation for Apps"
   homepage "https://appium.io/"
-  url "https://registry.npmjs.org/appium/-/appium-4.0.0.tgz"
-  sha256 "9edb822db5aa25d966e32ceaeba210aa64b25adeb2cd255cc0771b0060abf4ad"
+  url "https://registry.npmjs.org/appium/-/appium-4.0.2.tgz"
+  sha256 "7db80d25a2247b276ca8304bcb20659d909c0d74ce9526aedd0d828342e74966"
   license "Apache-2.0"
   head "https://github.com/appium/appium.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e1bc98571f659a9a29538064e9eb068f3133f5dddb1dd64e4151294c2c806253"
+    manifest_sha256 "e7b61ae07d91bd38180b2c0d2ed2214f6460e911d70094cc7f3c7505275e14ec"
+    sha256 cellar: :any_skip_relocation, all: "c6faf46d2820ffce51003df3961678c0eec0ff267c5ad270e36d624cfbe5f496"
   end
 
   depends_on "node"
