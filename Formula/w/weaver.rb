@@ -27,6 +27,12 @@ class Weaver < Formula
 
   conflicts_with "service-weaver", because: "both install a `weaver` binary"
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
