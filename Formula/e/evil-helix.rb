@@ -32,6 +32,10 @@ class EvilHelix < Formula
   conflicts_with "helix", because: "both install `hx` binaries"
   conflicts_with "hex", because: "both install `hx` binaries"
 
+  # Build needs to git clone all grammars defined in:
+  # https://github.com/usagi-flow/evil-helix/blob/main/languages.toml
+  allow_network_access! :build
+
   def install
     ENV["HELIX_DEFAULT_RUNTIME"] = libexec/"runtime"
     system "cargo", "install", "-vv", *std_cargo_args(path: "helix-term")
@@ -44,9 +48,6 @@ class EvilHelix < Formula
   end
 
   test do
-    file = "https://raw.githubusercontent.com/usagi-flow/evil-helix/refs/tags/release-#{version}/Cargo.toml"
-    version = shell_output("curl #{file}")&.gsub!(/.0$/i, "")
-    assert_match version.to_s, shell_output("#{bin}/hx --version")
     assert_match "✓", shell_output("#{bin}/hx --health")
   end
 end
