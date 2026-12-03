@@ -1,19 +1,17 @@
 class Zoxide < Formula
   desc "Shell extension to navigate your filesystem faster"
   homepage "https://github.com/ajeetdsouza/zoxide"
-  url "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "4fcd4272b013a10b637dbcc299c58a9924b94470a9042677ca1a204cc2e9150e"
+  url "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5fa32bde3f67d4b20f48558d61781731d6fc5d09451fa9b656702ac372b896a7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d591523b83143df92053df210b07eea31a0c3ebf892951e957c3e57d7baff2d0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc0c0099a4fa529d296ccb9e295e1816ded39a89ab816ba7fccec2e739f46974"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9547dc2a1830e3900f7915b47ac7fa42a3d2d5ee9b125007e7e860920d0e899f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0d7fbfa1e878ceefbc5fd0c3d97b8e9c1ae54f81ff79354fa792b59875391818"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d3c9b69ac0b3d814619be69d32acfd5416d9e082ef5cddf21c698a5e0ae90ecb"
-    sha256 cellar: :any,                 arm64_linux:       "e49cb48600200939509b9d1171c041e36f9d93a5b49559b80ae6279940c14861"
-    sha256 cellar: :any,                 x86_64_linux:      "2c8a3b3c72267d9ecc0ba764e9338ce6da34dd8eaeb828743f025c9d1c94befa"
+    manifest_sha256 "138cc2d52bd1a9c85666560ccf63f525799b4bbab8cf7bdbfe90978bfbb01b2d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7015dac31d6f50c588bb2faccef09aaf9e535514aec5e66df4ed924c35c6d4b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cf03ddd9921e1d0d0b958b49340b1e0e769f353d2fa073c6ed0fd504b7580aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b748347b19fb400e69717371344091bfc5045a8875135b138c2c4d01230ebc0f"
+    sha256 cellar: :any,                 arm64_linux:       "84958f86ac703d04d0a2eb109f3ba1a02e6caf5ee501d209a4eaf055b06f1207"
+    sha256 cellar: :any,                 x86_64_linux:      "e1752a343c80ad12ec435a7275bd97cb689f65ca96d4e1f540533f0d1f46a75a"
   end
 
   depends_on "rust" => :build
