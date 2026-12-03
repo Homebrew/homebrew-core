@@ -1,18 +1,18 @@
 class Comrak < Formula
   desc "CommonMark + GFM compatible Markdown parser and renderer"
   homepage "https://comrak.ee"
-  url "https://github.com/kivikakk/comrak/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "b044929629fcad3ca2dfafeaccb3dfb8ea91deeae4ec10475eb7c322d1a721aa"
+  url "https://github.com/kivikakk/comrak/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "d0c29b4f1d8209656fced1e3c8859367c245a9729e4fef3ff1fb081c196de2c3"
   license "BSD-2-Clause"
   head "https://github.com/kivikakk/comrak.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f273dd5ba74b8130ccefa7c12f13e56758695499a5e8fa8734af3ebc31ef6e6a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f7eff57b3b615fbef26e07fc941aefef7653c6c2d5a6d61102b9f64201183ab"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56180050bff64310f3ba72e8e441886d5b49dd1d94180219022a200ea913673b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89e3af3ddd5e3134849ebc44a688e72d2ae88603592136e640f686b82788b6ad"
-    sha256 cellar: :any,                 arm64_linux:       "43c6defdbac95b13fc07f7d85b3a6a24c41065f94ba85abc6328554df049c011"
-    sha256 cellar: :any,                 x86_64_linux:      "16a1e8a8df4e62217361f52780f9f1052c19f96cedd7c76ac30949a3702076fa"
+    manifest_sha256 "28e32b8ba2e7dcbe0654d70c59737933008d5239cc35ae829e1e9821f701fe77"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "61633ab9c26383fe3a74b03c25394858d64db3b72fa0f19a4fa9a57d2ed169dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d558cb662afcb2d9bfbf7f700e51ce8361f5dd73fa6696d3399a1b26764d78f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6d6cee423a32de7e1ab8e578e55c7fce5fba2711ef9a7000b08a9a02df301bd"
+    sha256 cellar: :any,                 arm64_linux:       "d3202a5f0c574fbf56e078e26b72aaafc7877dfa95ebff149214252878955dd7"
+    sha256 cellar: :any,                 x86_64_linux:      "cccfa23509207b1953750dbbd3fa4306dc0ee2a8982f614a3c5d62bee85c92a7"
   end
 
   depends_on "rust" => :build
