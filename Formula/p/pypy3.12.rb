@@ -1,10 +1,9 @@
 class Pypy312 < Formula
   desc "Implementation of Python 3 in Python"
   homepage "https://pypy.org/"
-  url "https://downloads.python.org/pypy/pypy3.12-v8.0.1-src.tar.gz"
-  sha256 "9d5c82d39d590dc04677f4721738b21d670570cdc9824c003836bafd38556cda"
+  url "https://downloads.python.org/pypy/pypy3.12-v8.1.1-src.tar.gz"
+  sha256 "e2ab6c1a201cc69cfb8a9cc97c0118358188f7a13db98c64384a506712564e18"
   license "MIT"
-  revision 1
 
   livecheck do
     url "https://downloads.python.org/pypy/"
@@ -12,12 +11,12 @@ class Pypy312 < Formula
   end
 
   bottle do
-    manifest_sha256 "7e26aab24288af8ae7c3a39a4bb1b87f2d068ce5d8218c2c2ac41ee40930a1a2"
-    sha256 cellar: :any, arm64_golden_gate: "5b60fc781c5db0d801194a7cba1e5e13560fd597e663c2e14132eed313442831"
-    sha256 cellar: :any, arm64_tahoe:       "e3c607748e82b07838bb1fe691ff7264874e596bee15aadef20c410d2bb636f4"
-    sha256 cellar: :any, arm64_sequoia:     "79e8031412629b175a9685cab2fe51a86791a17331bfe2d95baba81372336c7f"
-    sha256 cellar: :any, arm64_linux:       "d4501020fee29afdbbd43d296cb405eacc76e96ac952c67a5c2a18c44919fb78"
-    sha256 cellar: :any, x86_64_linux:      "24c46483c77fb72d9a2980df39793ac8f1a8a4e9c70440db36efb744741e0d8e"
+    manifest_sha256 "25cdeb3257d3d1802bb4ef652eb13bc8ef14d49497a21e8005a1c543c2065022"
+    sha256 cellar: :any, arm64_golden_gate: "ac83f4ce71e7110031477cf1619eaf4fa329871ffbaec397340d13cfeaa33496"
+    sha256 cellar: :any, arm64_tahoe:       "d6c0895831aade6dd8854c74d4f5649d1ea7d1f2e5505258a88461c857d664ff"
+    sha256 cellar: :any, arm64_sequoia:     "2ef5a08da461e6c29fdc156698291bec093b05c5659709792dd5b19f970a96b6"
+    sha256 cellar: :any, arm64_linux:       "18e28289b120e149229293bcf3ac5d089226fa6d698683df68c9e15626f2694b"
+    sha256 cellar: :any, x86_64_linux:      "48b776241df6d328b64ecb92771ed8e4d7e960288fd20b3b56f0818bd57b1355"
   end
 
   depends_on "pkgconf" => :build
@@ -42,21 +41,25 @@ class Pypy312 < Formula
                 extra_packages: %w[flit-core pip setuptools]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
-    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
-    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
+    url "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz"
+    sha256 "6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz"
-    sha256 "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "bootstrap" do
+    livecheck do
+      skip "Ignore for `brew update-python-resources`"
+    end
+
     on_macos do
       on_arm do
         url "https://downloads.python.org/pypy/pypy2.7-v7.3.23-macos_arm64.tar.bz2"
