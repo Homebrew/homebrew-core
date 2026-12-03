@@ -7,9 +7,15 @@ class Lxc < Formula
   compatibility_version 1
   head "https://github.com/canonical/lxd.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check releases instead of the Git
+  # tags. Upstream maintains multiple major/minor versions and the "latest"
+  # release may be for an older version, so we have to check multiple releases
+  # to identify the highest version.
   livecheck do
     url :stable
     regex(/^lxd-(\d+(?:\.\d+)+)$/i)
+    strategy :github_releases
   end
 
   bottle do
