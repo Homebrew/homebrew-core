@@ -3,17 +3,17 @@ class LanggraphCli < Formula
 
   desc "Command-line interface for deploying apps to the LangGraph platform"
   homepage "https://www.github.com/langchain-ai/langgraph"
-  url "https://files.pythonhosted.org/packages/01/45/5978998423533f4c21a6e4f835f790d88761d5e46176df7209ab09004055/langgraph_cli-0.4.44.tar.gz"
-  sha256 "79b9708da0d0b2c64efc3f434720db67a844b9788fa6b02faf508232f3d8f644"
+  url "https://files.pythonhosted.org/packages/67/b0/b0a2d7062b2a84fa00a98b8281bf85329afc3eea0bd88d4fe7f01a20231c/langgraph_cli-0.4.45.tar.gz"
+  sha256 "f27c81d21cffa07bd9c295eff89941740ebe33289d3daf32aa59f4eb72b11306"
   license "MIT"
 
   bottle do
-    manifest_sha256 "48ed995c8813b6ad2fc303148b1a968727ac81c68e96e972cebce3ee2da49317"
-    sha256 cellar: :any, arm64_golden_gate: "3c2a1d718445e373dc88347ad6f6d4fc1f3fdf14e5d2205dd6671ae8855da3b9"
-    sha256 cellar: :any, arm64_tahoe:       "961dd9b4cac057f8f6a33ffb4a2589d23e2d773bd0267602413efb838767fcd7"
-    sha256 cellar: :any, arm64_sequoia:     "55910b704026e5523634e5eddb2d4ef5cd20aeb880776d141ceebab8b38248f7"
-    sha256 cellar: :any, arm64_linux:       "0b23b52cdd0499db819fb7fa58f40fdc6d42e965a62f49b7f8863c17d8b94920"
-    sha256 cellar: :any, x86_64_linux:      "e568d158f942303e7d19e4cd1f8049b479d97d38228a1ad591ddddaa9253266a"
+    manifest_sha256 "486770774afaac364f629401845f79aeea756e05c4df869e269c9909228a0263"
+    sha256 cellar: :any, arm64_golden_gate: "dfde0f2cdf53e5caa542eb9d27524ca76ec284ce61efca016eca56fa853be0a2"
+    sha256 cellar: :any, arm64_tahoe:       "a056f06da7a43216bdae2eb5afafbd49c81cfbf641c49e971afd30006bc36461"
+    sha256 cellar: :any, arm64_sequoia:     "7cce1fe569cea6763ea41f69e4d1e61574a703557446c43e034688732196eb0f"
+    sha256 cellar: :any, arm64_linux:       "f3fd6dd0380757d29a8b1a778583d6df5835846d298b5e71c40da915c225be5d"
+    sha256 cellar: :any, x86_64_linux:      "7d52480ea90030163cc4635099e658fda95a5e5f6347703d749b37259434ca34"
   end
 
   depends_on "rust" => :build # for orjson
@@ -57,18 +57,18 @@ class LanggraphCli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
+    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
+    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
   end
 
   resource "idna" do
@@ -102,8 +102,8 @@ class LanggraphCli < Formula
   end
 
   resource "langsmith" do
-    url "https://files.pythonhosted.org/packages/bb/6b/83233750eaa407df7d1c14df1fd0ed3be866fac5d185d7f879aa434b6b2f/langsmith-0.16.2.tar.gz"
-    sha256 "991592265e5ae7087d5ce0b77545ea593f0e4648e8f23178b12bb44be4ac3f96"
+    url "https://files.pythonhosted.org/packages/2b/d8/40245421c1d6a35ffc141830bc8551d20abfca9e8580185b4df700f36c85/langsmith-0.16.4.tar.gz"
+    sha256 "58cdff427512b2b3bf13b3893f779b1c50393dee8f3dbef15a2fdcb7ea369c7d"
   end
 
   resource "orjson" do
@@ -162,8 +162,8 @@ class LanggraphCli < Formula
   end
 
   resource "uuid-utils" do
-    url "https://files.pythonhosted.org/packages/f1/0f/cd9b3e495e514441e9af3a42c5c63436aee620f61412cafcce67e259228b/uuid_utils-0.19.0.tar.gz"
-    sha256 "4b2996bb9d12da9b62f6f4c64a066b26926fa75dbe47b4f8e309e24e187abf1d"
+    url "https://files.pythonhosted.org/packages/17/3a/f84d9705d5023f2ac6006c57d35063e727e21ba12ce108a545e179965718/uuid_utils-0.20.0.tar.gz"
+    sha256 "754182d6fddcf2fca3ee4c9172c8f36a8b1ea42c0a17528c51cfeb2233afdfc1"
   end
 
   resource "websockets" do
