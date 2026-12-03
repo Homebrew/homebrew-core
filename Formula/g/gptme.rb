@@ -3,18 +3,18 @@ class Gptme < Formula
 
   desc "AI assistant in your terminal"
   homepage "https://gptme.org/docs/"
-  url "https://files.pythonhosted.org/packages/a7/1a/78c0022b666e152641f336281ef9420df2512b042ec084024efb5d734f46/gptme-0.38.0.tar.gz"
-  sha256 "db6d7e25969dba756579db14ba8da5854d80a4429eb010f69d9ff3734c6a7da2"
+  url "https://files.pythonhosted.org/packages/53/ce/4f6c8e90b9bbe665a6b18f03253b7d138317369b9ffeb806491bfd086839/gptme-0.39.0.tar.gz"
+  sha256 "63ad9fdcca19c4a2ebe74fb5082962d08c33933872caf093ef1edde96b093fcf"
   license "MIT"
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b93572d6cc86ea8fca21182411d1991df8ce0d0c216786af11733b5b710ff293"
-    sha256 cellar: :any, arm64_golden_gate: "3ddb602a1deb855c2f4eda1e927b6e0cd143dbac4190b58136a1aff652b6428a"
-    sha256 cellar: :any, arm64_tahoe:       "7571f493c606692b503ec9f3a38b5ce398124116b230933fed69549715b8d596"
-    sha256 cellar: :any, arm64_sequoia:     "c5b38c67580ce619f83eba0226afa6bcf234f4d89df100e108e2f4d5e60e5b4c"
-    sha256 cellar: :any, arm64_linux:       "5079233da53a82fc741c821b0d153c8962148d27c9f778fd5f60010d95275c5c"
-    sha256 cellar: :any, x86_64_linux:      "2449ca82004ca134474700d9582bfae90724abfeca875ea7136a86a48b0cadba"
+    manifest_sha256 "b76b6ee13d6d31b1cfb770ea36934f23c0b1b26d415651a7edf25ec13ebbcfde"
+    sha256 cellar: :any, arm64_golden_gate: "cf58243d7cfbc659afddc5025b32a261439609258564a7ccfa2f6e9c067b3f71"
+    sha256 cellar: :any, arm64_tahoe:       "80bdec152468dcc17fd1f624d6ccab244ac900ed5c60cbc8e632e8f057d1555c"
+    sha256 cellar: :any, arm64_sequoia:     "a05212a527b8f4104193a584f1358b95cc5a3be2bf5bd57b7a155ea7af3029e8"
+    sha256 cellar: :any, arm64_linux:       "8b38561e307b1e50fe012626fe4361db03a5d65724c85d803c58cc7d8e0f4f5b"
+    sha256 cellar: :any, x86_64_linux:      "bec3e21f1f1ae0bee9992a028240baeb90c8f7c29d7656394ba13832460bfdfe"
   end
 
   depends_on "rust" => :build # for jitter
@@ -92,8 +92,8 @@ class Gptme < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
+    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
   end
 
   resource "httpx" do
@@ -107,8 +107,8 @@ class Gptme < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
+    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
   end
 
   resource "idna" do
@@ -137,8 +137,8 @@ class Gptme < Formula
   end
 
   resource "json-repair" do
-    url "https://files.pythonhosted.org/packages/78/2b/537bf1dab1c058bfb2287662bf6c10de0c3907570781ccc0fc56878e39a7/json_repair-0.64.9.tar.gz"
-    sha256 "0e7e02e1c04d14b3677f97d13a8ff6b473cacb07b7111857c4202721b14efdc2"
+    url "https://files.pythonhosted.org/packages/a1/9c/1128b9589faeeafe8781d681b41e48cd50bec29f55be83f6ac735aa98db7/json_repair-0.64.10.tar.gz"
+    sha256 "5ecac863042edc067673a6d94f900c8f52840346107068e5f03422c84ce1666d"
   end
 
   resource "jsonschema" do
@@ -217,8 +217,8 @@ class Gptme < Formula
   end
 
   resource "publicsuffixlist" do
-    url "https://files.pythonhosted.org/packages/d3/34/34c010112ad66621681b2b42056b65fe55123dc5a104e7ec235f0caf8a24/publicsuffixlist-1.1.2.20261129.tar.gz"
-    sha256 "3f766a27c1219d1482dd847f4f9ddd26694e5c3f00bb39d77409c067d78f02bd"
+    url "https://files.pythonhosted.org/packages/5c/c4/57efa2fb6955dcca0125571f2e75d037878b4eda8327aeff78d067ac59ef/publicsuffixlist-1.1.2.20261201.tar.gz"
+    sha256 "7a546bcac737852ad864aeee2fb3142f608f9b391d434c9e563c16b8275054eb"
   end
 
   resource "pure-eval" do
@@ -272,8 +272,8 @@ class Gptme < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/a2/60/19b5ec2ec57aeebbbe885ef4ee4722e135397b682380ecaf5e17fcbad068/regex-2026.11.30.tar.gz"
+    sha256 "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
   end
 
   resource "requests" do
