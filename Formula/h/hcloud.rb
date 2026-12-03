@@ -1,18 +1,18 @@
 class Hcloud < Formula
   desc "Command-line interface for Hetzner Cloud"
   homepage "https://github.com/hetznercloud/cli"
-  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.72.0.tar.gz"
-  sha256 "5f76317d46f1bf70d6452fb3dc9a94fdce34b70364dc19a8438112071f40b13c"
+  url "https://github.com/hetznercloud/cli/archive/refs/tags/v1.72.1.tar.gz"
+  sha256 "cd56db106a191759d0c5dd0c5c6896b5dd80b7ee4582ed7939c36588bb600585"
   license "MIT"
   head "https://github.com/hetznercloud/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b5488acde9bab48b9ff8903b73e4c5e6ef9dab217b73bcc20224518c985d830a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe3f646a306d22f1f276309d525576d97ea540bc51e2ab889643c7aca5a2569e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e744599197288ccb0fad08467b94006359e30a69c0f3cb807855d638f53739ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b6df6931cf1fb852c6b5cb95356dc8a0fa5fb8046601069e8bc8ac5996612a3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e8ca8ce4b9038b17fb4bca512cd77fcdebc179c8a755b1d51081b5c0c1b26efa"
-    sha256 cellar: :any,                 x86_64_linux:      "c1cf9a955170566865c8cd73987b8072c942b2e8584cd4382056dce959bdeb40"
+    manifest_sha256 "99bd87a791440cdba2a5a0c97c7058f29ee86b884b9126a1f8b43990b515cbef"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f06f433e1cc4dd0d7edf84ed3a91c6ef18cbaa11f9cfa0c082ba053ba4b9f7f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f92f73c2c4e3287d597d2d9b3ce215430df0f2c8450c0a7061ff00d446edbe92"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e77ab024b99b61624191d624015cb6e5d8a5c1a201e70e3d0ffc9e3ede5bf125"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f3375c81067648347c7faae8626dea0d4b14670bb310eb26e6266bf27d2d2f5"
+    sha256 cellar: :any,                 x86_64_linux:      "210fc0e7af224fd905d8a35ab410b42dd11771f7a5d78f7d1bd7e8013e50626e"
   end
 
   depends_on "go" => :build
