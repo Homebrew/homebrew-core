@@ -2,8 +2,8 @@ class ArchiSteamFarm < Formula
   desc "Application for idling Steam cards from multiple accounts simultaneously"
   homepage "https://github.com/JustArchiNET/ArchiSteamFarm"
   url "https://github.com/JustArchiNET/ArchiSteamFarm.git",
-      tag:      "6.3.11.7",
-      revision: "6dca024487b9cfe47fc8cc86a38d9dcaa17f5cc8"
+      tag:      "7.0.0.11",
+      revision: "87e558562a422055327176f425d29ac44a828783"
   license "Apache-2.0"
   head "https://github.com/JustArchiNET/ArchiSteamFarm.git", branch: "main"
 
@@ -13,12 +13,12 @@ class ArchiSteamFarm < Formula
   end
 
   bottle do
-    manifest_sha256 "5af3dd125543f944355a28cf5d3a79765718757df7feabde46c6fa35d4be983d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6ea7d56b5af0b0fce8d6f2fb46e5de15d59ab70c71328ccc1e3e2d061c40644"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a8940d885045c8a585684277b77a47d098cc2d4cf9637f870a92c6daaeb1089"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5889d9110decf302f8abdef2e47f1435fadffc75b88aab1cc16bea025a783333"
-    sha256 cellar: :any,                 arm64_linux:       "986ea66238248fde511c81468606f976499247ba57f640d2db2082ef30c33f45"
-    sha256 cellar: :any,                 x86_64_linux:      "a299313ba33d333ced3c031c7382f9fd2b6f64a44b8a57dccc6145f86e4c9811"
+    manifest_sha256 "e6e16c9271c11bbb3fc71c917de0f70fbfdeccc4a918e7df2ba9db1265f03ed4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30c5b0910da1587cd63841ce24aa946583585b8c4187a97417b140aa2c70d504"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a157c2913882452962824dde000013f7f7889daecf72c3432cd8e3c5e05c264"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c253d8ab4c09a197e23bf68ff3167b380e4a075dd1100e726b2023adb761bcf"
+    sha256 cellar: :any,                 arm64_linux:       "e815d3fbc97644e03b69d6202150bd40f9df14c924b937091092472c0c844653"
+    sha256 cellar: :any,                 x86_64_linux:      "6eb6787410e9d4efb687c4d3f66eeeaaaa46d7fbf9d8437377d96ee31807d8dd"
   end
 
   depends_on "node" => :build
@@ -59,7 +59,6 @@ class ArchiSteamFarm < Formula
     asf_args = %W[
       --output #{libexec}
       -p:AppHostRelativeDotNet=#{dotnet.opt_libexec.relative_path_from(libexec)}
-      -p:PublishSingleFile=true
     ]
 
     system "npm", "run-script", "deploy", "--prefix", "ASF-ui"
