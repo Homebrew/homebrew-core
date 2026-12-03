@@ -6,12 +6,12 @@ class TodoistCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a84cb4701fb89395ef3974bfe09b4b1ec6b42113ec71d52c1f61e6f86dd0f769"
-    sha256 cellar: :any,                 arm64_golden_gate: "aaabec6332e1408d1679b2d4ed9cca90dc5d434594d28bc3a2a8a69a10a5f86e"
-    sha256 cellar: :any,                 arm64_tahoe:       "8f4a27c8cd621829d5b3fd1f15787c298154aa19f0fe88a495465acbed0198a5"
-    sha256 cellar: :any,                 arm64_sequoia:     "e5e80a5c60eae628ac6f5973c46001e44100ffe6f1047699d5fe62c14ae43fdb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5cc71b0ef5595732d56266e1ecb09135fba5907776b7aa7dc87099dcac4b17f5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1f4487ad09286cbd96c53c81d4378ebe46bf394010ff9251ad4093b01788b5c3"
+    manifest_sha256 "78d93da7659d5710c359fe50001e937e0ceda24a0a9bdf1b9f24ee23f3292224"
+    sha256 cellar: :any,                 arm64_golden_gate: "1b6be562cc79015cdf23a0acc07704809cfb89e491f3f0ab649af1374ff86cc6"
+    sha256 cellar: :any,                 arm64_tahoe:       "84db5e6fdf3d81da72e69e833ba4bcf9e4c81233f19b0cd78208fd1e083779e6"
+    sha256 cellar: :any,                 arm64_sequoia:     "00284afe4bae6d71bd187c26e3ac8cec9ac842bfa9347835bffb96228477c7bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fa70d2c80dbdcd77739aaa7c9c232b60d4f93d9033e86d7ebd5f8b863cba2242"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "be43b49e3bdf2379f13ed2abf6cca1072dbdabe0b5793ba43fb4988340ac102f"
   end
 
   depends_on "rust" => :build
