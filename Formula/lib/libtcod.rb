@@ -1,8 +1,8 @@
 class Libtcod < Formula
   desc "API for roguelike developers"
   homepage "https://github.com/libtcod/libtcod"
-  url "https://github.com/libtcod/libtcod/archive/refs/tags/2.3.3.tar.gz"
-  sha256 "e42d67c9afac51d4ff45a7c35fc25b216ccd6a23897cd4dd21a4b2e0e2337277"
+  url "https://github.com/libtcod/libtcod/archive/refs/tags/2.3.4.tar.gz"
+  sha256 "4e8553bd879e6a82519cffaa2b9cd3c11daf0db41edc67722cee5d53b6845313"
   license all_of: [
     "BSD-3-Clause",
     "Zlib", # src/vendor/lodepng.c
