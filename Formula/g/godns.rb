@@ -7,12 +7,12 @@ class Godns < Formula
   head "https://github.com/TimothyYe/godns.git", branch: "master"
 
   bottle do
-    manifest_sha256 "306b2ba6b20e0455ae4d57cb2f5aba1bdecc5f357ba28796139b7cba115cd97b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bd2f3cc464a9b13ed3d180f2afaff2e52ee3aa8f814d35f714b03ffbd04e29b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bd2f3cc464a9b13ed3d180f2afaff2e52ee3aa8f814d35f714b03ffbd04e29b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bd2f3cc464a9b13ed3d180f2afaff2e52ee3aa8f814d35f714b03ffbd04e29b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0f454c4a029db52efb65a464e90eb29fea566f4e46efd19b37f7deb1e42063e9"
-    sha256 cellar: :any,                 x86_64_linux:      "073a73bc76f555f42912cad98f20c54dea8bbdcf558150927eea0850bcd5b49a"
+    manifest_sha256 "835f134657d40b66fb798b5597d22033fa7d1b15bbac561c56dbd77eb4f33f30"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9145bcf55e28ebb68a49c595de061d46375795b98ad4bbc9bc883a6019c7b5dd"
+    sha256 cellar: :any,                 x86_64_linux:      "86e8da21fe992c2549af8aaaf8b2c4142dfe053c9af0129d89282f037116f948"
   end
 
   depends_on "go" => :build
