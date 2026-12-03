@@ -3,24 +3,24 @@ class Tox < Formula
 
   desc "Generic Python virtualenv management and test command-line tool"
   homepage "https://tox.wiki/en/latest/"
-  url "https://files.pythonhosted.org/packages/13/75/3832f5b6684b93720182ea77322c064b662595e92c1622d23ee06f169651/tox-4.67.18.tar.gz"
-  sha256 "9af60169ad702ea4c92167233da2c5d3f11828801f8e716508bb1fd83fd2e4c6"
+  url "https://files.pythonhosted.org/packages/11/26/240421818344660d304d5d66b2568ebbf9908a41be79a113050d1d393f0e/tox-4.67.19.tar.gz"
+  sha256 "b9e57faab4f49219f65551ceb13e8c2df827b0bd4069e9f9ed6d21b899674106"
   license "MIT"
 
   bottle do
-    manifest_sha256 "53e89893d04cf755ce06a6b88efba0c75a65058cb6a250a7d1f845174ae2b518"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f691383c934bc5e79ab4b03c516fc6fb60e771f9d2f149f11d581cd3187b4a0b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f691383c934bc5e79ab4b03c516fc6fb60e771f9d2f149f11d581cd3187b4a0b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f691383c934bc5e79ab4b03c516fc6fb60e771f9d2f149f11d581cd3187b4a0b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "464bac0dd8b46c03bf449be642b51ee98c9d47a9a8c06a27818ff51390bbf082"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "464bac0dd8b46c03bf449be642b51ee98c9d47a9a8c06a27818ff51390bbf082"
+    manifest_sha256 "a10fdfcaedef864f97e38d8aedb26bd3e44d8580d27496396866f758ae4eae3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bcfb11d3b847f957ffb979b9d641f82e584aac0bb44aa7443afe825e74e002d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6bcfb11d3b847f957ffb979b9d641f82e584aac0bb44aa7443afe825e74e002d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6bcfb11d3b847f957ffb979b9d641f82e584aac0bb44aa7443afe825e74e002d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "535a1ac4141d3e9d5a333010b47ead5b0d3dec09b08757a9ba50605d29bc2493"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "535a1ac4141d3e9d5a333010b47ead5b0d3dec09b08757a9ba50605d29bc2493"
   end
 
   depends_on "python@3.15"
 
   resource "cachetools" do
-    url "https://files.pythonhosted.org/packages/23/c0/8b8604ddbcc52916e4ee0753b921376d8f56eb7788ed08c0e204a1beda1a/cachetools-8.0.4.tar.gz"
-    sha256 "ce520d6f857f34d792847328f1a55f567650c34f86be6a99ba720330f14b9abd"
+    url "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz"
+    sha256 "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
   end
 
   resource "colorama" do
