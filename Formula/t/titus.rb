@@ -1,17 +1,17 @@
 class Titus < Formula
   desc "High-performance secrets scanner"
   homepage "https://github.com/praetorian-inc/titus"
-  url "https://github.com/praetorian-inc/titus/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "00b22bc9896f36351259153989ef1a5d1061598e56dfb009097e5a5115742fd5"
+  url "https://github.com/praetorian-inc/titus/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "67aecf377180bcd3e60969e2e4f860950e67d62f7af148e3c18719b6f285d52f"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b6fbc5232c803a73082831cc3d6f1a61920ec8383eb06327cbe86b1ec52164c2"
-    sha256 cellar: :any, arm64_golden_gate: "d771130129b920f1bb6f348ebc967118c0030ade27d8b0c021f32a265179e268"
-    sha256 cellar: :any, arm64_tahoe:       "2355122f540cccc2baf019e0e101c171de401af47ce78bdfb2f982d0ac5ec2ce"
-    sha256 cellar: :any, arm64_sequoia:     "e83ddfea9f2fa8e6043652c14bb11994c82e62170adb07fd5573f69a34fd99a6"
-    sha256 cellar: :any, arm64_linux:       "f4fdc982aa7e5e449586b5c158e07dcec96085e151edb328522a4c852fdd9055"
-    sha256 cellar: :any, x86_64_linux:      "8370c278be8ad4fe58f28f386e4a4acd9a4bef9baf3afc28c3a76088649f61ff"
+    manifest_sha256 "0b567ee6c656c382de0df669a9c86767dd93b76ed0fc732769e8e86654f9b72f"
+    sha256 cellar: :any, arm64_golden_gate: "30740f73010c339d9949aa9b1465d3b966b8567ef42867ca7e458529510d5610"
+    sha256 cellar: :any, arm64_tahoe:       "b00b8ed9b5e52651f975e8ef20d6b9943a117c862717a52c6ebcb843a6a6bf43"
+    sha256 cellar: :any, arm64_sequoia:     "d77d7b1d79222128400f761ab5cc6c24e8a70d0e74ad71a6e1a205e3644883a7"
+    sha256 cellar: :any, arm64_linux:       "613899ac1a654c6601e85a027ba7ad0696b5ce99598005a26760da88224763e8"
+    sha256 cellar: :any, x86_64_linux:      "f671c8aa2ac06201d645ab86b8b348103f515717ff69211598239148ad83d71a"
   end
 
   depends_on "go" => :build
