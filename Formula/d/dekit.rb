@@ -1,8 +1,8 @@
 class Dekit < Formula
   desc "Process manager for dev and prod"
   homepage "https://dekit.run"
-  url "https://github.com/pvolok/dekit/archive/refs/tags/v0.10.3.tar.gz"
-  sha256 "175467fb30195c084df4bd38bf2000fad80f7e03b1e3488c29e3b114f3587ca9"
+  url "https://github.com/pvolok/dekit/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "43f61dbc58ae923395f4b1d832a60e68a7118b03b7b524190a89c5159d5ded84"
   license "MIT"
   head "https://github.com/pvolok/dekit.git", branch: "master"
 
