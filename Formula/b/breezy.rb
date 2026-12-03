@@ -10,12 +10,12 @@ class Breezy < Formula
   head "https://github.com/breezy-team/breezy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "06b488c7752f90c38c6392a5f143e7d6cd878b1e39dc0a64391099c9e97c3721"
-    sha256 cellar: :any, arm64_golden_gate: "5019b82bc91a7086f27e67f1ce5fdc4d5c6c9b75b0c379180b641219296d900d"
-    sha256 cellar: :any, arm64_tahoe:       "d9b2d5d6e28bddab37a363fb8578dd3f73cadb684f8828408142f8fa6e8d347e"
-    sha256 cellar: :any, arm64_sequoia:     "f76d6fd562d1d1c663b645aafafc6a62bb73b8d680fc970089539ba4f8273c64"
-    sha256 cellar: :any, arm64_linux:       "00109f3d97bc901d304111cfc6aee34a3dff5eedad6b5eb8b56a2f5122233005"
-    sha256 cellar: :any, x86_64_linux:      "eed3019539fed6524a80dbaf32c5d6cd30490542e5ae0d5684326a7565ddcf34"
+    manifest_sha256 "df9aec02d36deef3d968ac099b02c7bc942c5ab70f264daa323c4cbf8752aa6c"
+    sha256 cellar: :any, arm64_golden_gate: "be38c53fd004b973554b5e7126324877101cc140b0d65e9389a349ff9d8cd8c7"
+    sha256 cellar: :any, arm64_tahoe:       "b8d35dbe190aec28d40e7ff6fb7e8870ac3db858aa43df2a9e028335681aeffd"
+    sha256 cellar: :any, arm64_sequoia:     "c844ee436fc7077e47243789d91eb5bfe09b1e7acfe4ca45e3cc27fa3bde4235"
+    sha256 cellar: :any, arm64_linux:       "025a786b7bbcc888f54ba7a1b9ed4b7bf0f07888f58d04dc8bf7f9185b526f45"
+    sha256 cellar: :any, x86_64_linux:      "947163767111b99686106fc31f12bdc5f51f980509a54425f3439870d7f5a622"
   end
 
   depends_on "gettext" => :build
