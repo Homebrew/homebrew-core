@@ -12,12 +12,12 @@ class Grokj2k < Formula
   end
 
   bottle do
-    manifest_sha256 "a7aedc41552c88e16cae18ff21f99d091052959a1144b1a7ae12c000e5814059"
-    sha256 cellar: :any, arm64_golden_gate: "fccb9ac4a283bfa11c9226589782c37dc7f73ec0199aea880aaee52f8bbd8efc"
-    sha256 cellar: :any, arm64_tahoe:       "bafc4b6fdce2a92907104bcec273aaa9e3065e2bfb5bd72c438ad24e4c3fa9d9"
-    sha256 cellar: :any, arm64_sequoia:     "e5181a27a01212f5316110130fe9d7daa0b44b098156f5de5e525d384a36c205"
-    sha256 cellar: :any, arm64_linux:       "6bf284b2480b63945668366c9113541a62e5561649d8829813f66ee3752d8a26"
-    sha256 cellar: :any, x86_64_linux:      "83cce642899b16babc7ecc65f1a48bb33569926b3c378d3565141bc51ae9a131"
+    manifest_sha256 "c7d8a87fee2f0ede5daa03393defaff8e6c24a2a906b6b7e766ab04762595f1e"
+    sha256 cellar: :any, arm64_golden_gate: "6e063882105cc5286aa00fe2e7885800f12b5226e1851bc0cb691be1bcbcea67"
+    sha256 cellar: :any, arm64_tahoe:       "b0dcccd37cf08b3921aa184c793c0cd0244373fd2d11c0e9b36b5d09a4623c13"
+    sha256 cellar: :any, arm64_sequoia:     "7dbb4b1b214f1fc8cbd93714f6b0790f1d9ec1caf755cc3cb29869815fbff0ba"
+    sha256 cellar: :any, arm64_linux:       "bb2b4891b280b06fa610fc19c4ae7972fb85d314435399919b0b53956a74d55c"
+    sha256 cellar: :any, x86_64_linux:      "4faa1c0bab72b3fecacb74ca0672b0307ba8ebaae3c430e995adbae30c900d9d"
   end
 
   depends_on "cmake" => :build
