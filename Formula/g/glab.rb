@@ -2,8 +2,8 @@ class Glab < Formula
   desc "Open-source GitLab command-line tool"
   homepage "https://gitlab.com/gitlab-org/cli"
   url "https://gitlab.com/gitlab-org/cli.git",
-    tag:      "v1.134.0",
-    revision: "589b73a5b7ab21689e28cf26176bd5a4b589df16"
+    tag:      "v1.135.0",
+    revision: "97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f"
   license "MIT"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/cli.git", branch: "main"
@@ -11,12 +11,12 @@ class Glab < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "77d134014ed9234335dcfdfd02f0d45f6c3526de4397bac3b8ea78a1a1619448"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bebc3ba9c13673b241f58ad697b8118897ef87c856e30a7af4c3c03b7641869"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3bebc3ba9c13673b241f58ad697b8118897ef87c856e30a7af4c3c03b7641869"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3bebc3ba9c13673b241f58ad697b8118897ef87c856e30a7af4c3c03b7641869"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c6bdcace7ef26cd8395eaeb0ab643df999ed2fb7d740d4b2d351bfb73a1ce451"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "41271ec80c4fdb8723c0ce885e2ce7277d6411bc766cd0f544a1d83360f4c830"
+    manifest_sha256 "c0f0631b294fd8da3bc885a7b4b47902d600df505e51625e50fb98a1075ba5ad"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9ba5c2bece25567e198f45c8620bbb9df5aec7473464914da6322d01364bb03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9ba5c2bece25567e198f45c8620bbb9df5aec7473464914da6322d01364bb03"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c9ba5c2bece25567e198f45c8620bbb9df5aec7473464914da6322d01364bb03"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f1d1b20a13cdc4d92a79ae1b4e3001f380299a41dbba97a9b1cfeae0e34caaa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "90886e6de3c61092b7b6199caa3222431992bb36189851292618ee8d1a44c49b"
   end
 
   depends_on "go" => :build
