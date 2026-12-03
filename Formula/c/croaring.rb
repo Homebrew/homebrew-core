@@ -1,19 +1,19 @@
 class Croaring < Formula
   desc "Roaring bitmaps in C (and C++)"
   homepage "https://roaringbitmap.org"
-  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.5.5.tar.gz"
-  sha256 "f78a93b8cf373fe4a3d31075cf2b3dc21dcfd7bbbc17674df35071ec8e461aef"
+  url "https://github.com/RoaringBitmap/CRoaring/archive/refs/tags/v5.6.0.tar.gz"
+  sha256 "0f2af05b04d2a77185ed71dd27da0f01665c7b688a61ce0f9f3dc3f758236657"
   license "Apache-2.0"
-  compatibility_version 3
+  compatibility_version 4
   head "https://github.com/RoaringBitmap/CRoaring.git", branch: "master"
 
   bottle do
-    manifest_sha256 "81712b4282218e364959c7ea4952c6e0f1e9da71fee829abef1013aaa05903d8"
-    sha256 cellar: :any, arm64_golden_gate: "aa25fc1178d54edcd5d0cc846882f8ec8dc6df3f2ce263aaecc53858b33feffc"
-    sha256 cellar: :any, arm64_tahoe:       "45f0571e632ee31cd543a7a1e6266aae3ba28b588abb4a60c44cd9173743897a"
-    sha256 cellar: :any, arm64_sequoia:     "1569c2cec24e858e51dac303adf97e04ef18c641a221ff09afdb1a264e916fc6"
-    sha256 cellar: :any, arm64_linux:       "13479cb848fd8f1966e831ffe9a7c2d9e54ff4f5d0b05e6907bc051451b20ec1"
-    sha256 cellar: :any, x86_64_linux:      "225fe434607b451e1e838135112be59960b4d5c9d7c1a808884ac1795bdafcd2"
+    manifest_sha256 "2acf2b32caa89513a2b42672433cb38561ab415be64ed29e91a1359c3ea265b3"
+    sha256 cellar: :any, arm64_golden_gate: "01dd2f0a31a3456843e54d5dbc7974af30399f3aa326f4faf3824084bcf1dc6d"
+    sha256 cellar: :any, arm64_tahoe:       "4f758f7b405f72d08a6dd073262cb3672f363a35dc60a7a672188378ed620f56"
+    sha256 cellar: :any, arm64_sequoia:     "cdf17586d5f8bb233ae93e6e6e19e31334140f5bdade573b9006bd84ea7ff044"
+    sha256 cellar: :any, arm64_linux:       "7894b63054ea0a541417661a3477e9d2f7de0ee0f2efe046a91a1029dcfcdd61"
+    sha256 cellar: :any, x86_64_linux:      "37660fdad0494cc4ef702a723fd51e82b7368ab59af03418eb39ab6c308ae0a2"
   end
 
   depends_on "cmake" => :build

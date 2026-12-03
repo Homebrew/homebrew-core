@@ -5,6 +5,7 @@ class Manticoresearch < Formula
     "GPL-3.0-or-later",
     { any_of: ["Unlicense", "MIT"] }, # uni-algo (our formula is too new)
   ]
+  revision 1
   version_scheme 1
   head "https://github.com/manticoresoftware/manticoresearch.git", branch: "main"
 
@@ -35,13 +36,12 @@ class Manticoresearch < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8f632e216b1182e5774d97a45a2d13917a304d69c4ed37437b0218736b890aff"
-    sha256 arm64_golden_gate: "ed6ebd45d8e46bf2ff2d553019b76f230e777feff8f182582dc6b90cad42c6ad"
-    sha256 arm64_tahoe:       "9af03c4f255de6af0f996efb40fa4015262397e619793af3d216b0c443ebdf2d"
-    sha256 arm64_sequoia:     "d71b79ef5fdf860e4a8ae7bf79e6baca4926f39fb91695ebea3e3d155f959aa5"
-    sha256 arm64_linux:       "f6a211268470a276a22b56ed66dde7fc141b1dc25e53850e73be69ca81881124"
-    sha256 x86_64_linux:      "204ed88e38f0209095b30e3dd6b3fc501c58bbf51cb119b065bdf96320f6bbfd"
+    manifest_sha256 "3f1e1e4d717b677a6727fd2ac0f2fa8bad72b20895a23897d69a2e3d7496bb1b"
+    sha256 arm64_golden_gate: "0fba4ee8b25c054c78b5bdb836cdb137b0d193071bd9f49e9d1b8c67526be6f4"
+    sha256 arm64_tahoe:       "12effaaeb0b935923be6a11427273619b64625b91af3638f0f0fade6ef68e9dc"
+    sha256 arm64_sequoia:     "ef2fec20266fa81d7e7c49f6ae4928f4eef6669a197b5b907b311691ca4f6a3a"
+    sha256 arm64_linux:       "ea18d2bed9c69cb766c28a6d106f7ff084305fdceb36c43e4e4807686876a5d5"
+    sha256 x86_64_linux:      "3018aa5a407203014fd3adab431db9c446717759a3f3af526da0877f7c4d3d7e"
   end
 
   depends_on "cmake" => :build
