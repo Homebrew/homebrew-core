@@ -1,8 +1,8 @@
 class WildflyAs < Formula
   desc "Managed application runtime for building applications"
   homepage "https://www.wildfly.org/"
-  url "https://github.com/wildfly/wildfly/releases/download/42.0.0.Final/wildfly-42.0.0.Final.tar.gz"
-  sha256 "6c2e50b8f3e2c0c3ad8f5241e18276f12bfd3e6e37b750e3fe1d6ce1dd2800ce"
+  url "https://github.com/wildfly/wildfly/releases/download/42.0.1.Final/wildfly-42.0.1.Final.tar.gz"
+  sha256 "c481c58b9e090fa34e3e06ebe5fea56b8dd2793fc7afc76757818b5e01a6cdc5"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class WildflyAs < Formula
   end
 
   bottle do
-    manifest_sha256 "37ea78cee59e4678d5c5f0b39f3bd5c003a2b4d93d174430fb1ae3eccfc3a410"
-    sha256 cellar: :any, arm64_golden_gate: "e15ba595522ebff78f2a3f47cbf76604712f5972da053e739bee05b9c912e954"
-    sha256 cellar: :any, arm64_tahoe:       "e01973832f9f060ee7986e6309d7483883f1d72e83663c3a61af0e7939e3c321"
-    sha256 cellar: :any, arm64_sequoia:     "ca64ad72e71315d85e54617590a638adae720940286ab64382164fad5cd9e8b4"
-    sha256 cellar: :any, arm64_linux:       "6a6207427b143a2bf17cc40b73faf5c8892f9f7357fc9eaedc45a74a28c32473"
-    sha256 cellar: :any, x86_64_linux:      "5fcf40f36811f08903598d1e60355ad564625b1bc2b7582d76519a270efbc93c"
+    manifest_sha256 "91511f83fc684e6bf76216ec102855c65ab093f15ed0a0d23cec860282fcc844"
+    sha256 cellar: :any, arm64_golden_gate: "319abed16ca975a70e814b28d2898217106b41df47580e7540d54450a94ddf2a"
+    sha256 cellar: :any, arm64_tahoe:       "d18e490db9c6c94866136f2d54ddc590809b1f4e149409496860e8430b6df59a"
+    sha256 cellar: :any, arm64_sequoia:     "06b3229fc10aa2085492fd10c11fde321e086155bdd3779740019e68a72e5a80"
+    sha256 cellar: :any, arm64_linux:       "c797dfe491cd614b3a364166af0eb4f5578414ad454d75b20e1bfe261cc5bf96"
+    sha256 cellar: :any, x86_64_linux:      "1ef925052a6d25447ac3dc73e2a409bfebbd1ae46c1ebfbe7a08c89a41bd89d0"
   end
 
   depends_on "autoconf" => :build
@@ -43,8 +43,8 @@ class WildflyAs < Formula
   end
 
   resource "netty" do
-    url "https://github.com/netty/netty/archive/refs/tags/netty-4.1.139.Final.tar.gz"
-    sha256 "eb1da5afe6042b6a2c4a0dfe7cdd20afacffdf9d855a7ec802202e1ac44392d5"
+    url "https://github.com/netty/netty/archive/refs/tags/netty-4.1.141.Final.tar.gz"
+    sha256 "b0385c1683cc738e978fdcae07b605c09ef49877d2dabecc02d70f5e5a12135c"
 
     livecheck do
       url "https://raw.githubusercontent.com/wildfly/wildfly/refs/tags/#{LATEST_VERSION}.Final/pom.xml"
