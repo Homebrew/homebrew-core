@@ -3,13 +3,13 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/e0/25/b2c0c19212e82b49b217f2cb33e3448d29916995df1608f9c158d9c1d24e/fobis_py-3.19.3.tar.gz"
-  sha256 "93e12603c8ac2f3720f71ffe66ad90895bc45ebb866c2757ef202a14fffea45d"
+  url "https://files.pythonhosted.org/packages/a6/09/e04a8e9ea542632a5203b2ee63eb7d1fbef4bbeb779e71a10123a87ee66a/fobis_py-4.0.1.tar.gz"
+  sha256 "e367ec263f6dadead927238d50cc32de5fdd567d7595538033f5e86fd80d53be"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "e1f43a85e27e51499565da1fc8cd47d64a0bddf7c2ea0a449cbca8be8d85da0d"
-    sha256 cellar: :any_skip_relocation, all: "661786ee3e33094f43226e2b378b06f762fadd98ac7f684ba37d1b9cdb6677ce"
+    manifest_sha256 "6feebe301441f2ae984349f48495d75aaf6b4a5b348b45d727dfd25450e4dce4"
+    sha256 cellar: :any_skip_relocation, all: "41770836ebd46b95bf9cc60d49896f389b893b7371e91f086430026874bcccc0"
   end
 
   depends_on "gcc" # for gfortran
