@@ -1,8 +1,8 @@
 class Baguette < Formula
   desc "Headless iOS Simulator manager and host-side input injection for iOS 26"
   homepage "https://tddworks.github.io/baguette/"
-  url "https://github.com/tddworks/baguette/archive/refs/tags/v0.5.6.tar.gz"
-  sha256 "aa6068db46c30f030470ff2626e26a410fd1fc2dac61389012c5c3455b0e7cd2"
+  url "https://github.com/tddworks/baguette/archive/refs/tags/v0.5.7.tar.gz"
+  sha256 "73ea0070fa11bbb51c21b70117de62ad8f95eeb6d769205447334a4907c86bfb"
   license "Apache-2.0"
   head "https://github.com/tddworks/baguette.git", branch: "main"
 
