@@ -3,10 +3,9 @@ class Jello < Formula
 
   desc "Filter JSON and JSON Lines data with Python syntax"
   homepage "https://github.com/kellyjonbrazil/jello"
-  url "https://files.pythonhosted.org/packages/fb/5e/fe41641ce367cb8b57a6514372fffd7aed4a8c916cd7dc0bb7e9ae8f6ae2/jello-1.6.1.tar.gz"
-  sha256 "eee1d43f2d9bb3b3b8c857b713e56191badb9a03a2274defaad1e727fad35521"
+  url "https://files.pythonhosted.org/packages/39/ca/0a9c66bae5e836a4d573dfdd2cdaf39c0fafa28bd3b959990830c53f0f8c/jello-2.0.0.tar.gz"
+  sha256 "10d69379f67802bbbff7a83936a6c0cea74d94fe533a3822a1194fa9e8cc4a4e"
   license "MIT"
-  revision 1
 
   bottle do
     rebuild 1
