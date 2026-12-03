@@ -1,8 +1,8 @@
 class Tbox < Formula
   desc "Glib-like multi-platform C library"
   homepage "https://tboox.top"
-  url "https://github.com/tboox/tbox/archive/refs/tags/v1.8.2.tar.gz"
-  sha256 "8601bd1443ad3e3eb998406a71c3896f8563ed1aeb94a9ccf8c17543742d508e"
+  url "https://github.com/tboox/tbox/archive/refs/tags/v1.8.3.tar.gz"
+  sha256 "5c9789729047e80e90b221f9f511004b8647d993793cfb5943550ecd19a2ff23"
   license "Apache-2.0"
   head "https://github.com/tboox/tbox.git", branch: "dev"
 
@@ -12,14 +12,12 @@ class Tbox < Formula
   end
 
   bottle do
-    manifest_sha256 "9e173a4332595c8c5d13e078ae67f303525b0e7cef7353ca266e0503ac6a6ad3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "193a3f964f29fae574b1ea3e9f34f00ace2e3dd7ee1130a11e31522e75dee320"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b6c95551a1db5b83f9d6536cee1c12f530f32779c905a5685fd0d17d797c46a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64851334ab38636d05e48384bcf87a8dc0dae0b9314dbab02ef7dced5978d4ee"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "567efe598f87c57a5841c03a62ea850efedac799a0b2ba398fda9bb00ee4d13a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "cd9a4b2fbf4a4aaebcaeae4bff515f4967377d5bd1251d9c8552f095430f3ea7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "229340c927f6392b6bcbc029c3b84b48c0a37f65ef1c602b292ec0bb7f987c49"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ae1057799d9c46b2a8bb5074ce94453f02a41e61aac512e9cf81ebfa3f1a1aa3"
+    manifest_sha256 "375ce50d63b24fc8495cafcdc5cd2c6b44c01286dd0a66ada5338d0d2900162b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeccc890daca6000f1e101e55f79cb6ae945709c40178fd3aeb113dfb403c20c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a5afda62c72b2290f05d66d09a9eb0c01fe9a98f484f06579749cc431cb762f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e59219b7fd04a7fbae576c73957bf58cc3eec4177f0243c9cd4237325541e8c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cbc770b3250bd4ff903b47d3f31a5dfa1b529c4f65073a44bde80417324dc4d5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "393d1438652f8e64e831b62bf2035b1b0dfc1185cac7307d1f7aca3315442903"
   end
 
   depends_on "xmake" => :build
