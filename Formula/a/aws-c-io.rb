@@ -1,18 +1,18 @@
 class AwsCIo < Formula
   desc "Event driven framework for implementing application protocols"
   homepage "https://github.com/awslabs/aws-c-io"
-  url "https://github.com/awslabs/aws-c-io/archive/refs/tags/v1.1.3.tar.gz"
-  sha256 "f7f66ee5ec6b8c959b61581fddaf390be3d0ef5dba8502985107184a6b339c92"
+  url "https://github.com/awslabs/aws-c-io/archive/refs/tags/v1.1.4.tar.gz"
+  sha256 "61940296eab29fdfc2b3d8c8c53f78ae7fed238cc7182588964427b62adfe22f"
   license "Apache-2.0"
   compatibility_version 3
 
   bottle do
-    manifest_sha256 "0fac1881a25582c70065acbf76fc7f2a92ad320274be659c68dee64e88b4ff61"
-    sha256 cellar: :any, arm64_golden_gate: "b40a0307eaf80119e35bfaa35b71775790a3e8ca67e9d1b48e9bd0159f7cf572"
-    sha256 cellar: :any, arm64_tahoe:       "d2e791b16419059814d17182e78a14b3a760ab07acfdfd8428b46db0af2c66e6"
-    sha256 cellar: :any, arm64_sequoia:     "b6096bb653b317f91a51a8556bf1d0e28102420ec1046f4dfaf078709e9e12ba"
-    sha256 cellar: :any, arm64_linux:       "eee24b79ac6bdc0593ad1e8ac3a8a1c398a5db3094d55b02bd46332bcba9d0e6"
-    sha256 cellar: :any, x86_64_linux:      "477c0b0f4a174d5121b9b319960a9349a68c8139423f64e47012a6319ccfcfa1"
+    manifest_sha256 "b3ec8eb48c3b770037dcae55145f8df1fcb558fc9f344ee411a74904c125fbd3"
+    sha256 cellar: :any, arm64_golden_gate: "d6763de39bedaa0f6bb9f192ce1ef2748edc1d29ff5d383b005e096db8b1cda9"
+    sha256 cellar: :any, arm64_tahoe:       "aa309d9f08d3bd0c7cd68f85b6a031da53e6f15298b0dd700f547ed008a9f983"
+    sha256 cellar: :any, arm64_sequoia:     "9b3f44204a4bc1057d27f35f0ed139cd416cb12a7acc3059f699c6c6aaf99c00"
+    sha256 cellar: :any, arm64_linux:       "09bf2623d146b25975a8a6f39caf1d54911ba8181ee14fd2d1733c5aaf67ee2e"
+    sha256 cellar: :any, x86_64_linux:      "28217468357d613dcf639311026e69a7c4a26fd38f91a8631539ccc642070014"
   end
 
   depends_on "cmake" => :build
