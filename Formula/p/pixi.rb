@@ -1,8 +1,8 @@
 class Pixi < Formula
   desc "Package management made easy"
   homepage "https://pixi.sh"
-  url "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.85.0.tar.gz"
-  sha256 "e721f21c5e3c5cf6c608392a55b2d65c7d625052d77d233b67452deb35799bf2"
+  url "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.86.0.tar.gz"
+  sha256 "20bc6933bbf2cea1294ae82ba159493d91826c5c84aaf7dbcda2ce81def8ebc2"
   license "BSD-3-Clause"
   head "https://github.com/prefix-dev/pixi.git", branch: "main"
 
