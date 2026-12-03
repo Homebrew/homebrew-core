@@ -1,8 +1,8 @@
 class CaCertificates < Formula
   desc "Mozilla CA certificate store"
   homepage "https://curl.se/docs/caextract.html"
-  url "https://curl.se/ca/cacert-2026-11-05.pem"
-  sha256 "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
+  url "https://curl.se/ca/cacert-2026-12-03.pem"
+  sha256 "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
   license "MPL-2.0"
   compatibility_version 1
 
@@ -12,8 +12,8 @@ class CaCertificates < Formula
   end
 
   bottle do
-    manifest_sha256 "0d9bed8093966a8372a95f5d487db851d9a3fe36be88e957cb9ffe3d6fcb8f51"
-    sha256 cellar: :any_skip_relocation, all: "8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9"
+    manifest_sha256 "a43bd5610e5fbcebc2f40dff0b1ecde91c8b143f9af7b622dce48cb4ca6ef4fc"
+    sha256 cellar: :any_skip_relocation, all: "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
   end
 
   deny_network_access!
