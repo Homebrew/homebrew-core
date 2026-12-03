@@ -1,8 +1,8 @@
 class Libsepol < Formula
   desc "SELinux binary policy manipulation library"
   homepage "https://github.com/SELinuxProject/selinux"
-  url "https://github.com/SELinuxProject/selinux/releases/download/3.11/libsepol-3.11.tar.gz"
-  sha256 "79f3d2c88f44b7eb5cf54d9792e03232297e17f97a179163f2750099a00f164d"
+  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12/libsepol-3.12.tar.gz"
+  sha256 "f9dfe54886e4ed171568ffda2a3592312191fa6c021aa50523c626fbc9e30c77"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -35,6 +35,8 @@ class Libsepol < Formula
     url "https://web.archive.org/web/20250912032601/https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Server/x86_64/os/Packages/s/selinux-policy-targeted-42.8-1.fc44.noarch.rpm"
     sha256 "f551899bec63f9496e4fda49db734a0dbd740c63537d3d4bf285cc5c742b8c2a"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "SHLIBDIR=#{lib}"
