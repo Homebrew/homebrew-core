@@ -44,26 +44,6 @@ class Sandvault < Formula
     bin.write_exec_script libexec/"sv", libexec/"sv-clone", libexec/"sv-agentsview-setup", libexec/"sv-gh-token"
   end
 
-  def caveats
-    s = <<~EOS
-      Before `brew uninstall sandvault`, remove the sandbox accounts and
-      files that sv created outside the Homebrew prefix:
-        sv uninstall --all
-    EOS
-    on_arm do
-      s += <<~EOS
-
-        sv2 is a pre-release of sandvault 2, installed alongside sv on Macs
-        with Apple silicon. Intel Macs get sv only.
-        Before using it, and again whenever it says so after an upgrade, run:
-          sv2 install
-        Before `brew uninstall sandvault`, also run `sv2 uninstall` to remove
-        what `sv2 install` put outside the Homebrew prefix.
-      EOS
-    end
-    s
-  end
-
   test do
     assert_equal "sv version #{version}", shell_output("#{bin}/sv --version").chomp
     if Hardware::CPU.arm?
