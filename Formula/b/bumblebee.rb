@@ -1,8 +1,8 @@
 class Bumblebee < Formula
   desc "Read-only developer endpoint scanner for supply-chain exposure"
   homepage "https://github.com/perplexityai/bumblebee"
-  url "https://github.com/perplexityai/bumblebee/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "6ed6c27ae6b5c040eb018e247c09e53baa2fdea43bba1c3e63515d14d46157d2"
+  url "https://github.com/perplexityai/bumblebee/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "4b09728447cc4b09ebd750420f560a07e9f604a67ba899f8ce59a68a66ae5423"
   license "Apache-2.0"
   head "https://github.com/perplexityai/bumblebee.git", branch: "main"
 
@@ -12,14 +12,12 @@ class Bumblebee < Formula
   end
 
   bottle do
-    manifest_sha256 "54e6fd25ea74bc5e00888904b67f801df7a8e0725ec51a3896510274c98cce74"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2460a8c31a9ee8ff7ac7424b5b57303c713ed06e625e47e4b434539095d426b3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6dbfe7e8d0492c91365a14e8431707c6ddbb75dd83b465087981cd13a018958a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6dbfe7e8d0492c91365a14e8431707c6ddbb75dd83b465087981cd13a018958a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "6dbfe7e8d0492c91365a14e8431707c6ddbb75dd83b465087981cd13a018958a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "70dc47858de6093e94ef9d4ca23753564c392db18da1db57c1e023e933e06952"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ebcfb6442909c462f37b22ac723e24c2c141a6463c285587194595851fa00811"
-    sha256 cellar: :any,                 x86_64_linux:      "a9e7b989b1259e38fc8601f043ccf43b35c7de756d3dfa86176220179ed47e71"
+    manifest_sha256 "d907d3c12d9ae9a2adfeeb2d9341ac4e4b5e7a5094f2e30754b3a98d9579c729"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cb00fa68fccfc72c848dffa21124f52f49682a2d769ad82ef08bcde28b3425a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cb00fa68fccfc72c848dffa21124f52f49682a2d769ad82ef08bcde28b3425a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cb00fa68fccfc72c848dffa21124f52f49682a2d769ad82ef08bcde28b3425a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56c04efa9e369ea17589a614b22ee973e5b7534a15a6f924f5799850cb074825"
+    sha256 cellar: :any,                 x86_64_linux:      "0c44185bfccd7a84ad23c241ebeeb67a8babf686a6642e7efd4925f23b19976b"
   end
 
   depends_on "go" => :build
