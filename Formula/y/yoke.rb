@@ -3,8 +3,8 @@ class Yoke < Formula
   homepage "https://yokecd.github.io/docs/"
   # We use a git checkout since the build relies on tags for the version
   url "https://github.com/yokecd/yoke.git",
-      tag:      "v0.23.1",
-      revision: "4b95f0cbf54ba6b36b530b5b6ee5ad6155407d8c"
+      tag:      "v0.23.2",
+      revision: "68779d1975244570b98d0c682ddb4b8dfdc32e82"
   license "MIT"
   head "https://github.com/yokecd/yoke.git", branch: "main"
 
