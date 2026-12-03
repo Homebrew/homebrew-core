@@ -3,10 +3,9 @@ class WeaviateCli < Formula
 
   desc "Command-line interface for managing and interacting with Weaviate"
   homepage "https://pypi.org/project/weaviate-cli/"
-  url "https://files.pythonhosted.org/packages/a1/e8/4de5b5a3ebc1f1b20512159bda3c0379efe0f291eee2cbc876877ee560ba/weaviate_cli-3.4.2.tar.gz"
-  sha256 "eb4a3686a45d48bd2f8833af676b2f1c25effd43ef556ec28535b07fce44ce5c"
+  url "https://files.pythonhosted.org/packages/5f/08/ef2139784a0d3671be7ab9284c942aa49880eb1a43b49a160a8a444e98e8/weaviate_cli-3.4.3.tar.gz"
+  sha256 "0fee13211f4d36015b25d8e489d031074175daf4de6942a423b217eef72dceb8"
   license "BSD-3-Clause"
-  revision 2
 
   bottle do
     manifest_sha256 "76c857a8584df41a2e96c0db1f76763c50c1f0a95c44e82ad60e5c650cadc481"
