@@ -1,8 +1,8 @@
 class UnorderedDense < Formula
   desc "Hashmap and hashset based on robin-hood backward shift deletion"
   homepage "https://github.com/martinus/unordered_dense"
-  url "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.3.3.tar.gz"
-  sha256 "862605ef21424c6c92881aac4cf8f09c3abd91c80588446c83892583228eca67"
+  url "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.4.0.tar.gz"
+  sha256 "76748ef4b3386fa6df5afc3433984bcc37582de7bced8ffbf5f6de04252efb98"
   license "MIT"
 
   bottle do
