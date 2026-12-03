@@ -6,8 +6,8 @@ class Babel < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "00ca3ce25ee3f6979df993de93c131449c1294b20c822ee5ec76cdfb665db7c4"
-    sha256 cellar: :any_skip_relocation, all: "b9da15d4adcbe53fc0484d4750edfb2667697c9c91b3153bb15eed377f5fc733"
+    manifest_sha256 "133f0093819cfd3fdc1765d42b133ffb13e6c372b859fa96a427aeca51d21b66"
+    sha256 cellar: :any_skip_relocation, all: "8ca7664d20dfb458e3ce32c66ffac8f0a8231327f188513a7bf2baa75c6de05b"
   end
 
   depends_on "node"
