@@ -1,8 +1,8 @@
 class Kics < Formula
   desc "Detect vulnerabilities, compliance issues, and misconfigurations"
   homepage "https://kics.io/"
-  url "https://github.com/Checkmarx/kics/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "df72535798cb79671d570c41e95bfd6b38e30f893850e67c8c522b94ebb61cbe"
+  url "https://github.com/Checkmarx/kics/archive/refs/tags/v2.2.2.tar.gz"
+  sha256 "1dc51a0c5041118e52610945a358be6cd5d8c676b615cec733d68cf4d821e26b"
   license "Apache-2.0"
   head "https://github.com/Checkmarx/kics.git", branch: "master"
 
