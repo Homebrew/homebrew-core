@@ -5,14 +5,14 @@ class Shaderc < Formula
   compatibility_version 1
 
   stable do
-    url "https://github.com/google/shaderc/archive/refs/tags/v2026.4.tar.gz"
-    sha256 "f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947"
+    url "https://github.com/google/shaderc/archive/refs/tags/v2026.5.tar.gz"
+    sha256 "3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b"
 
     resource "glslang" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/glslang.git",
-          revision: "e1b562a8bed273a02f30b59b66a5d499793cede5"
-      version "e1b562a8bed273a02f30b59b66a5d499793cede5"
+          revision: "d1af4663be4afac702c852479b233a93272165b9"
+      version "d1af4663be4afac702c852479b233a93272165b9"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -23,8 +23,8 @@ class Shaderc < Formula
     resource "spirv-headers" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Headers.git",
-          revision: "04fd3caa1e8267e4d95c806cad901181728e1006"
-      version "04fd3caa1e8267e4d95c806cad901181728e1006"
+          revision: "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
+      version "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -35,8 +35,8 @@ class Shaderc < Formula
     resource "spirv-tools" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Tools.git",
-          revision: "ef96ed763b43b59b33b31b362f09a02b729fa1c9"
-      version "ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+          revision: "bae21b0eccf2959ae63addd37723403a30eb1070"
+      version "bae21b0eccf2959ae63addd37723403a30eb1070"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -46,12 +46,12 @@ class Shaderc < Formula
   end
 
   bottle do
-    manifest_sha256 "70f25ad542a9a565604058dddd303df70a0d6f46a60f1bbfa12e894866aa33bd"
-    sha256 cellar: :any, arm64_golden_gate: "463549d39c59ba245f05379667d89e83f223f1b035226926534fc28ede01455e"
-    sha256 cellar: :any, arm64_tahoe:       "12ba0c59a98fb8f671f9473573002b2a812f26d2e60ea4f577f0c8c750c9838a"
-    sha256 cellar: :any, arm64_sequoia:     "1313ffbae9ac1559f7160cc89657ecd5fc324895ff46e15a4bd198ec3bbebec0"
-    sha256 cellar: :any, arm64_linux:       "9ffed598e151f5e279f58a041bd3cea982d2bad8d9f04a7b47abda96f2cdaa14"
-    sha256 cellar: :any, x86_64_linux:      "65e6b619e6cf08aefe36198634c19443f3abde8e1db49ab25dc937884e9f9f80"
+    manifest_sha256 "cb3b14faa285d7de843e02252bfb1421caabe9ce8cb81e0045f71960ab92f35e"
+    sha256 cellar: :any, arm64_golden_gate: "c5e698726ddd1d198bed0bb98629a368d806734807693cbdb6a4442e44013249"
+    sha256 cellar: :any, arm64_tahoe:       "4779bec027f8999f8809b0b5e9ffef6f9828e732edf3f3dc9e175db6a55a237a"
+    sha256 cellar: :any, arm64_sequoia:     "30d5ab5629449818562e3b09e75e545978a2111ec7074e3b9fc3af2e44a89d62"
+    sha256 cellar: :any, arm64_linux:       "c159abd6ffd984748184f02860f9bf3758d84b4c1af0d1cd560c2762fb519d00"
+    sha256 cellar: :any, x86_64_linux:      "e20a788ddde11316b348aa619e19581b203e393e8be0123647699667c397e66d"
   end
 
   head do
