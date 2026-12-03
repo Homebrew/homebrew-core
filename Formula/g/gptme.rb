@@ -9,12 +9,12 @@ class Gptme < Formula
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b93572d6cc86ea8fca21182411d1991df8ce0d0c216786af11733b5b710ff293"
-    sha256 cellar: :any, arm64_golden_gate: "3ddb602a1deb855c2f4eda1e927b6e0cd143dbac4190b58136a1aff652b6428a"
-    sha256 cellar: :any, arm64_tahoe:       "7571f493c606692b503ec9f3a38b5ce398124116b230933fed69549715b8d596"
-    sha256 cellar: :any, arm64_sequoia:     "c5b38c67580ce619f83eba0226afa6bcf234f4d89df100e108e2f4d5e60e5b4c"
-    sha256 cellar: :any, arm64_linux:       "5079233da53a82fc741c821b0d153c8962148d27c9f778fd5f60010d95275c5c"
-    sha256 cellar: :any, x86_64_linux:      "2449ca82004ca134474700d9582bfae90724abfeca875ea7136a86a48b0cadba"
+    manifest_sha256 "b76b6ee13d6d31b1cfb770ea36934f23c0b1b26d415651a7edf25ec13ebbcfde"
+    sha256 cellar: :any, arm64_golden_gate: "cf58243d7cfbc659afddc5025b32a261439609258564a7ccfa2f6e9c067b3f71"
+    sha256 cellar: :any, arm64_tahoe:       "80bdec152468dcc17fd1f624d6ccab244ac900ed5c60cbc8e632e8f057d1555c"
+    sha256 cellar: :any, arm64_sequoia:     "a05212a527b8f4104193a584f1358b95cc5a3be2bf5bd57b7a155ea7af3029e8"
+    sha256 cellar: :any, arm64_linux:       "8b38561e307b1e50fe012626fe4361db03a5d65724c85d803c58cc7d8e0f4f5b"
+    sha256 cellar: :any, x86_64_linux:      "bec3e21f1f1ae0bee9992a028240baeb90c8f7c29d7656394ba13832460bfdfe"
   end
 
   depends_on "rust" => :build # for jitter
