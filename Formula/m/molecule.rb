@@ -3,17 +3,17 @@ class Molecule < Formula
 
   desc "Automated testing for Ansible roles"
   homepage "https://docs.ansible.com/projects/molecule/"
-  url "https://files.pythonhosted.org/packages/19/d1/c9e0c748e2158dc58508188bc36ebbc88cdceacdfc7df77fe4b5a90b699c/molecule-26.11.1.tar.gz"
-  sha256 "34035f2852f1c0461539051ec1dd2398492c1e4f370ba507b81a781f322e4147"
+  url "https://files.pythonhosted.org/packages/83/c7/27ff59f92bbae7ebd7549d0553edf93217909cba6562176450962c8039e6/molecule-26.12.0.tar.gz"
+  sha256 "da1121b573ca78643888ba79d73b2251fba7c1e6b038357972af4062fd987362"
   license "MIT"
 
   bottle do
-    manifest_sha256 "ac4f9ee8ad32690ef24caff524dfe85ff42d8e526704784dcbe513d2c96d42fd"
-    sha256 cellar: :any, arm64_golden_gate: "e1bb3416ace9555ec9f4f05f2942a2d39870ccdb08a1a3b5a5eedc61d501b29b"
-    sha256 cellar: :any, arm64_tahoe:       "ffaf4cd9d6c35a7ba5c551d901627ca63595092315b6ed495d1514bb339f37ef"
-    sha256 cellar: :any, arm64_sequoia:     "426d08ef945a5607a83aa603162008d3e8b5e90f81958692d1599c5b213e11ec"
-    sha256 cellar: :any, arm64_linux:       "4a574eb7285678c4a697e3e0bef8da869bbf7c064d511e0ab431e060b4ca97dc"
-    sha256 cellar: :any, x86_64_linux:      "f4e7b16c6a232b242ecdb9bf130719207362ef87ac2303bda985879d75c99120"
+    manifest_sha256 "ef59ee65be9a4c18d12029a67d7dddc8c918dea6a0b2756560c423318d2775c7"
+    sha256 cellar: :any, arm64_golden_gate: "c8267ca098d3ffe912ddea3dc55cd53cd0cfacf3582d15a985da20e14cd088ce"
+    sha256 cellar: :any, arm64_tahoe:       "5523683144ad58d962768c0e6f606fba6bf428cb922b2c8c550cf9c20af77879"
+    sha256 cellar: :any, arm64_sequoia:     "a1d78b46a862fd9eeb301d819481856cceaea2f317724b49d86e8af873bf9d62"
+    sha256 cellar: :any, arm64_linux:       "06f3d4310a6598e54859b0a93c17a767c524b7762dcb3d91c3200cc0d79ecd74"
+    sha256 cellar: :any, x86_64_linux:      "1c5dbb869482c8047d3f872add01ce2aefaba907470aa017af23c7f7b3bbacf3"
   end
 
   depends_on "ansible"
@@ -38,8 +38,8 @@ class Molecule < Formula
   end
 
   resource "ansible-core" do
-    url "https://files.pythonhosted.org/packages/9d/9c/320090b2f1542122259cd759d5148678fd98945913837ee05718920f73ea/ansible_core-2.22.0.tar.gz"
-    sha256 "bf50b4a0cfa985e30585c7ba301897ea7050d224ca49d2816cab10e33a160e1c"
+    url "https://files.pythonhosted.org/packages/a0/ab/738458619153c2bd32a8d1c6da68530c1092151a3016f0879ea34998644a/ansible_core-2.22.1.tar.gz"
+    sha256 "6e6d1a811f23e811b3279ffc18d856a885647402f60d342276885ba9d5e70475"
   end
 
   resource "attrs" do
@@ -133,8 +133,8 @@ class Molecule < Formula
   end
 
   resource "keystoneauth1" do
-    url "https://files.pythonhosted.org/packages/75/b4/71d5bf07636cd038dd70375e3616748c41665dd15fba492cd86d6b47cabf/keystoneauth1-5.19.0.tar.gz"
-    sha256 "c344dbe0d096a01b37e2c282f4ece5c6e96d50811da791c676ef8ef967f45133"
+    url "https://files.pythonhosted.org/packages/a7/4e/7a661e8396d7bcd0e48d10494bd8991e2730063d9d054d8c68fde0cb6ff5/keystoneauth1-5.20.0.tar.gz"
+    sha256 "c72a66b3c8546602be8fd1de86fdee71390b4983188489cffe049ed71e28375d"
   end
 
   resource "markdown-it-py" do
@@ -158,8 +158,8 @@ class Molecule < Formula
   end
 
   resource "openstacksdk" do
-    url "https://files.pythonhosted.org/packages/9f/85/d7ec36842c3a32b88ea22569b07674af9e30d72e05d190386ea8fd3e2020/openstacksdk-4.25.0.tar.gz"
-    sha256 "23c3157032d142e2b6ad5e7582a307cbc513b240509ee2dfdcc8dea8773d2096"
+    url "https://files.pythonhosted.org/packages/3f/9c/dd3ea500bfbad807ccd9fe508dda83c88f0de5eac27fcb24966f6993eac8/openstacksdk-4.26.0.tar.gz"
+    sha256 "ab89b8a378af9ba74de87cf37c3f48219cdf4bf0189638a638eb0bd844888b0d"
   end
 
   resource "os-service-types" do
@@ -178,8 +178,8 @@ class Molecule < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pluggy" do
@@ -268,8 +268,8 @@ class Molecule < Formula
   end
 
   resource "wcmatch" do
-    url "https://files.pythonhosted.org/packages/96/3a/fd5e95b2c1c04e3874682f9796d06f7389e2a95ab581177800ca17e785fa/wcmatch-12.0.4.tar.gz"
-    sha256 "23fe77fbfa3fff9e46f0f4a3d1891065270596774bd6131bd2f973fb822242a1"
+    url "https://files.pythonhosted.org/packages/5c/95/a3da8f664ecc0700479de06a9e32178e53bd2c1166e77bf7d19fd43c4c89/wcmatch-13.0.tar.gz"
+    sha256 "ca57423a80aed39b7fb7f8b5def379df1eeab7b7a9c413e34f5a45c8a119e70c"
   end
 
   def install
