@@ -1,8 +1,8 @@
 class Libselinux < Formula
   desc "SELinux library and simple utilities"
   homepage "https://github.com/SELinuxProject/selinux"
-  url "https://github.com/SELinuxProject/selinux/releases/download/3.11/libselinux-3.11.tar.gz"
-  sha256 "73d419c6e20e874adaa4019372cbd097eecf4d276e13f27ec5e67d35c0bd203c"
+  url "https://github.com/SELinuxProject/selinux/releases/download/v3.12/libselinux-3.12.tar.gz"
+  sha256 "ba3734aca752ddb6cd53cd9f666e7582ee2f55ba8163a09c2c493d0377ac1b49"
   license :public_domain
   compatibility_version 1
 
