@@ -125,7 +125,11 @@ jobs:
 
       - name: Install Homebrew subversion if needed for downloading sources
         run: |
-          if comm -23 <(brew deps --include-implicit --direct "$FORMULA" | sort) <(brew deps --direct "$FORMULA" | sort) | grep -Fqx subversion; then
+          if grep -Fqx subversion < <(
+            comm -23 \
+              <(brew deps --include-implicit --direct "$FORMULA" | sort) \
+              <(brew deps --direct "$FORMULA" | sort)
+          ); then
             brew install subversion
           fi
 
