@@ -9,12 +9,12 @@ class Boring < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "48411594d5aab6563cd708b3482bbaba06b11abf4c8501b19fc79ed9be9a5842"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca4c39fc26801dae4cfe6ed3b724c761cdd02d56847c4526bfa89e53201e93bd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca4c39fc26801dae4cfe6ed3b724c761cdd02d56847c4526bfa89e53201e93bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca4c39fc26801dae4cfe6ed3b724c761cdd02d56847c4526bfa89e53201e93bd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "71efcc65b4eecad9b1f15651c6c1e20f407d430e5253c96c1aad00d159491dde"
-    sha256 cellar: :any,                 x86_64_linux:      "e8b3e5b0209e3b3a82678717f6639ee0fe1a284978ed37d892049d1acbb9363a"
+    manifest_sha256 "14f996f6d98fc3e9aea2defad8e4ae1fa23ef08aa2fbf43fed5e8644fca4e26d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed12258ffaadb642fe2257f8a516b5d5ec4a249ade5c3b62848bd0ed40586d75"
+    sha256 cellar: :any,                 x86_64_linux:      "d91c483315980d76b9a111325cfc05bd81294356a2aa2e98c27ce2a2f1ae9ebd"
   end
 
   depends_on "go" => :build
