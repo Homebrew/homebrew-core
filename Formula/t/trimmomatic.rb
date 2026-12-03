@@ -1,8 +1,8 @@
 class Trimmomatic < Formula
   desc "Flexible read trimming tool for Illumina NGS data"
   homepage "https://github.com/usadellab/Trimmomatic"
-  url "https://github.com/usadellab/Trimmomatic/archive/refs/tags/v0.41.tar.gz"
-  sha256 "ad4cd81f665a6b8b066fc9513cd4a13612fa98f06ada27988473248ee6110ad3"
+  url "https://github.com/usadellab/Trimmomatic/archive/refs/tags/v0.42.tar.gz"
+  sha256 "f113a8768dc5cc7704996189d830c8c778b3a74deb58418e3125d7cff66f16ac"
   license "GPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/usadellab/Trimmomatic.git", branch: "main"
