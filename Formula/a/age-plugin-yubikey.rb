@@ -1,8 +1,8 @@
 class AgePluginYubikey < Formula
   desc "Plugin for encrypting files with age and PIV tokens such as YubiKeys"
   homepage "https://github.com/str4d/age-plugin-yubikey"
-  url "https://github.com/str4d/age-plugin-yubikey/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "51e4680ad7ad7f56535e4f3018531bd0196815659378709979617d4f17102700"
+  url "https://github.com/str4d/age-plugin-yubikey/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "728498438591e11be0b0906ea9bbcc533ad90c5b885ebf7445519d7c8b710657"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/str4d/age-plugin-yubikey.git", branch: "main"
 
