@@ -1,8 +1,8 @@
 class E1s < Formula
   desc "TUI for managing AWS ECS, inspired by k9s"
   homepage "https://github.com/keidarcy/e1s"
-  url "https://github.com/keidarcy/e1s/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "d2846602a86b245ca85e0f80d3a02f5cdeb6320d12b87189894f1cfc5531ac28"
+  url "https://github.com/keidarcy/e1s/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "6a538490725d87d0bc6855c28b4fb414edb617d17a2fca616163b3fc6681bf09"
   license "MIT"
   head "https://github.com/keidarcy/e1s.git", branch: "master"
 
