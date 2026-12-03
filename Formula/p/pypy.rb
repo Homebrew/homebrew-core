@@ -1,8 +1,8 @@
 class Pypy < Formula
   desc "Highly performant implementation of Python 2 in Python"
   homepage "https://pypy.org/"
-  url "https://downloads.python.org/pypy/pypy2.7-v8.0.1-src.tar.gz"
-  sha256 "1397c303c46fdb6eb28091377668bf2bf89909fdf5824dfe067f9b47da31844a"
+  url "https://downloads.python.org/pypy/pypy2.7-v8.1.1-src.tar.gz"
+  sha256 "6be793db4b2a97e1b6aa440fe655f527f78bd2b977d53c4d462868bfe63419e8"
   license "MIT"
   head "https://github.com/pypy/pypy.git", branch: "main"
 
