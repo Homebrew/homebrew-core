@@ -1,8 +1,8 @@
 class Nmstatectl < Formula
   desc "Command-line tool that manages host networking settings in a declarative manner"
   homepage "https://nmstate.io/"
-  url "https://static.crates.io/crates/nmstatectl/nmstatectl-2.2.63.crate"
-  sha256 "86ba1ec1ea4059c75dc27dd4284a0e83e0b1311c0949668ab58ef9781f521e66"
+  url "https://static.crates.io/crates/nmstatectl/nmstatectl-2.2.64.crate"
+  sha256 "7e426dc625ef3f3259e403f838d26520e0d3be72108604257f5c1468f248c942"
   license "Apache-2.0"
   head "https://github.com/nmstate/nmstate.git", branch: "base"
 
