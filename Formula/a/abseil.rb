@@ -37,6 +37,9 @@ class Abseil < Formula
       -DABSL_PROPAGATE_CXX_STD=ON
       -DABSL_ENABLE_INSTALL=ON
     ]
+    # Reduce overlinking to improve load performance
+    # TODO: try monolithic libraries to improve further
+    args << "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
