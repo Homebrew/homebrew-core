@@ -1,8 +1,8 @@
 class SystemdLsp < Formula
   desc "Language server for systemd unit files"
   homepage "https://github.com/JFryy/systemd-lsp"
-  url "https://github.com/JFryy/systemd-lsp/archive/refs/tags/v2026.11.02.tar.gz"
-  sha256 "2f8e31311e2c8b93a6e02d7be2b81691ffc02066fdf1a6d41529e7b53a4e80aa"
+  url "https://github.com/JFryy/systemd-lsp/archive/refs/tags/v2026.12.03.tar.gz"
+  sha256 "cc2177a721e1a08818ed4adb416c48b850ef0b3ad6c7f6ac2405013a9ece3803"
   license "MIT"
 
   bottle do
