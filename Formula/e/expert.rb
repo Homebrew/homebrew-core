@@ -26,10 +26,16 @@ class Expert < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "mix", "local.hex", "--force", "--if-missing"
     system "mix", "local.rebar", "--force", "--if-missing"
+    system "just", "deps"
+  end
 
+  def install
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
     system "just", "install", "--prefix=#{prefix}"
 
     # Use brewed ca-certificates PEM file instead of the bundled copy
