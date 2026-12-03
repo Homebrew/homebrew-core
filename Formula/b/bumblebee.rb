@@ -1,8 +1,8 @@
 class Bumblebee < Formula
   desc "Read-only developer endpoint scanner for supply-chain exposure"
   homepage "https://github.com/perplexityai/bumblebee"
-  url "https://github.com/perplexityai/bumblebee/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "6ed6c27ae6b5c040eb018e247c09e53baa2fdea43bba1c3e63515d14d46157d2"
+  url "https://github.com/perplexityai/bumblebee/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "4b09728447cc4b09ebd750420f560a07e9f604a67ba899f8ce59a68a66ae5423"
   license "Apache-2.0"
   head "https://github.com/perplexityai/bumblebee.git", branch: "main"
 
