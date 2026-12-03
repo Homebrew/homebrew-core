@@ -1,9 +1,9 @@
 class Pyside < Formula
   desc "Official Python bindings for Qt"
   homepage "https://wiki.qt.io/Qt_for_Python"
-  url "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/pyside-setup-everywhere-src-6.12.0.tar.xz"
-  mirror "https://cdimage.debian.org/mirror/qt.io/qtproject/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/pyside-setup-everywhere-src-6.12.0.tar.xz"
-  sha256 "099c1a597cf33c1b000e11cf68a0b82d216fb802bf81726efc720394f10c7751"
+  url "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz"
+  mirror "https://cdimage.debian.org/mirror/qt.io/qtproject/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz"
+  sha256 "0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300"
   # NOTE: We omit some licenses even though they are in SPDX-License-Identifier or LICENSES/ directory:
   # 1. LicenseRef-Qt-Commercial is removed from "OR" options as non-free
   # 2. GFDL-1.3-no-invariants-only is only used by not installed docs, e.g. sources/{pyside6,shiboken6}/doc
@@ -13,7 +13,6 @@ class Pyside < Formula
     { "GPL-3.0-only" => { with: "Qt-GPL-exception-1.0" } },
     { any_of: ["LGPL-3.0-only", "GPL-2.0-only", "GPL-3.0-only"] },
   ]
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -22,12 +21,12 @@ class Pyside < Formula
   end
 
   bottle do
-    manifest_sha256 "eb4e540ba1172118da4e8c79dfd2a39f0338dc0cc1fabbac5a7dc2e1f06d555c"
-    sha256 cellar: :any, arm64_golden_gate: "1b52a597a446b5b24af3bfa01868ea465036d6013aa7a0437a6ef3716f48dca9"
-    sha256 cellar: :any, arm64_tahoe:       "7240df87b8dd20868d135facf56e448f7d0462bd1c3fc0d736a79881643e9ae9"
-    sha256 cellar: :any, arm64_sequoia:     "1b702c64c6a75f477e525fc5b08dbeceec7d561bf5d051aff63587273d5ffb2d"
-    sha256 cellar: :any, arm64_linux:       "cd06a715b38fb31ca6a4a6b301b8af542391a7be70d14850d86677016e1ceb61"
-    sha256 cellar: :any, x86_64_linux:      "8ca8e4e9b32c1a42e625e4cd71459b44790013e47ef3a8ad1af7fa47bc0db76e"
+    manifest_sha256 "60456a39c9d883fc0e46ab1600cb0ad269329d268641b4ba476552efdbee18bc"
+    sha256 cellar: :any, arm64_golden_gate: "950419af70aa162707d910df0a8b1f0d9c6f8e7c3ddf1c50fa2b493486b73a4b"
+    sha256 cellar: :any, arm64_tahoe:       "235ecb564aa9d7c69f9d1951c011f792aa012ed3da23260de0dd127344839866"
+    sha256 cellar: :any, arm64_sequoia:     "093cfb9b92833125611dfd7329c0d5496ab980dd9192795b69d6c69533f1412c"
+    sha256 cellar: :any, arm64_linux:       "7af8aa5c8711c78bbbcbf406b1a000424c5dfdba5b728c40b3f3e1b6e62f6460"
+    sha256 cellar: :any, x86_64_linux:      "5c1ac34d0cc48848d8640609a4a826450f5d0dae8d785ae851e0212d95bc3b79"
   end
 
   depends_on "cmake" => :build
@@ -90,7 +89,11 @@ class Pyside < Formula
               "${shiboken_include_dirs}:#{extra_include_dirs.join(":")}"
 
     # Install python scripts into pkgshare rather than bin
-    inreplace "sources/pyside-tools/CMakeLists.txt", "DESTINATION bin", "DESTINATION #{pkgshare}"
+    inreplace "sources/pyside-tools/cmake/PySideToolsHelpers.cmake", "DESTINATION bin", "DESTINATION #{pkgshare}"
+    inreplace "sources/pyside-tools/CMakeLists.txt" do |s|
+      s.gsub! "DESTINATION bin", "DESTINATION #{pkgshare}"
+      s.gsub! "\"bin/deploy_lib/android\"", "\"#{pkgshare}/deploy_lib/android\""
+    end
 
     # Avoid shim reference
     inreplace "sources/shiboken6_generator/ApiExtractor/CMakeLists.txt", "${CMAKE_CXX_COMPILER}", ENV.cxx
