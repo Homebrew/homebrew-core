@@ -1,25 +1,25 @@
 class Morphe < Formula
   desc "Desktop app and CLI for patching Android apps with Morphe"
   homepage "https://github.com/MorpheApp/morphe-desktop"
-  url "https://github.com/MorpheApp/morphe-desktop/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "fc90e40e428d30358c55f7458236ab9d6c55581adb929bc5b9357435cc6fa8f8"
+  url "https://github.com/MorpheApp/morphe-desktop/archive/refs/tags/v2.6.2.tar.gz"
+  sha256 "c2c8a66720a494951e56f9a54c28c4f734f5a7a8ffb1ed5578d8d3e9b91381b6"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "9af7337c3978d3f302793c15b2f98f67b5a360718c997618f541b30608c47d99"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6394b552833fa043ced97ae868f8cc252db0278a42df72a49270ed51bb7656c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6394b552833fa043ced97ae868f8cc252db0278a42df72a49270ed51bb7656c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6394b552833fa043ced97ae868f8cc252db0278a42df72a49270ed51bb7656c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3bd997512a832e3768ac731568d14bc6e611e6aa77fd458d1c2f29e36dc74f8c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3bd997512a832e3768ac731568d14bc6e611e6aa77fd458d1c2f29e36dc74f8c"
+    manifest_sha256 "d91693901db914d834ff047a6fcfe5063b256cf1de854db28ea958007cb7cb62"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e3cc3db18ce8f1ccd95b6551bbc8e69542e2beb9260730a664b0397bdee1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e3cc3db18ce8f1ccd95b6551bbc8e69542e2beb9260730a664b0397bdee1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e3cc3db18ce8f1ccd95b6551bbc8e69542e2beb9260730a664b0397bdee1f3b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "730a7bf98063951e1c19c9989072c4c96cc4d3596241953b097c6f296b4eb0f9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "730a7bf98063951e1c19c9989072c4c96cc4d3596241953b097c6f296b4eb0f9"
   end
 
   depends_on "gradle" => :build
   depends_on "openjdk"
 
   resource "morphe-patcher" do
-    url "https://github.com/MorpheApp/morphe-patcher/archive/refs/tags/v2.8.0.tar.gz"
-    sha256 "83d109e1354cf94ae423ce09fd5ff0616f2dbd8b825d0aa9a64a84d03be2d707"
+    url "https://github.com/MorpheApp/morphe-patcher/archive/refs/tags/v2.8.1.tar.gz"
+    sha256 "47b68b0bd66f1ca9298d54b2dff1387d09ddc9bc19d152edbfb21ad69ccf7f31"
 
     livecheck do
       url "https://raw.githubusercontent.com/MorpheApp/morphe-desktop/refs/tags/v#{LATEST_VERSION}/gradle/libs.versions.toml"
