@@ -1,8 +1,8 @@
 class Melange < Formula
   desc "Build APKs from source code"
   homepage "https://github.com/chainguard-dev/melange"
-  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.0.tar.gz"
-  sha256 "d15ab71cdd4c239796ff44896439e4d1608db1da867406ddfe695e2184083b6e"
+  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.1.tar.gz"
+  sha256 "697f33eb723fa6fefad338d8bc5d2f8addf45cd42579715761293bc6e863cdeb"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/melange.git", branch: "main"
 
