@@ -7,12 +7,12 @@ class OpenCodeReview < Formula
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b3cbd87d40c4406068c80710f8c74f35df56aaf35638dafa2071061b56683c2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75d0de324c3bdc9c0d6f889d0bc653d76801fc80a46e23ceb85dbedbf0990419"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75d0de324c3bdc9c0d6f889d0bc653d76801fc80a46e23ceb85dbedbf0990419"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75d0de324c3bdc9c0d6f889d0bc653d76801fc80a46e23ceb85dbedbf0990419"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb3d505c8903a7c74bbbe267ab6ded62764bee578cd942ffe19c3bec7af55468"
-    sha256 cellar: :any,                 x86_64_linux:      "699048819f9fb504bd17a76dd0d3ab7cd9a993d2d14b632748fe185f057bb4f5"
+    manifest_sha256 "e15c8b5d8c12c28a9183db88473725e249422dad69450d3a5a1560664e17479a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5d0ede824e11360710bb4ea75e8c120f76ea21810ca2e7e89cdd45b33f9464e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d0ede824e11360710bb4ea75e8c120f76ea21810ca2e7e89cdd45b33f9464e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d0ede824e11360710bb4ea75e8c120f76ea21810ca2e7e89cdd45b33f9464e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4cc50ad08ae75fa7c6090b48fcc9c7f00a38413a2c91c87f855da8a0c1bfaa98"
+    sha256 cellar: :any,                 x86_64_linux:      "a2db8d2a0c4bc03635b14bfd66b537231cff84cbe96a41c21fbbab700d3848fe"
   end
 
   depends_on "go" => :build
