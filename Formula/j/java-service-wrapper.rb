@@ -1,8 +1,8 @@
 class JavaServiceWrapper < Formula
   desc "Simplify the deployment, launch and monitoring of Java applications"
   homepage "https://wrapper.tanukisoftware.com/"
-  url "https://download.tanukisoftware.com/wrapper/3.7.4/wrapper_3.7.4_src.tar.gz"
-  sha256 "d8c5936fb894d27701e96a5685fdbf8cf1a3d4d61c465c3abdc944361ea23905"
+  url "https://download.tanukisoftware.com/wrapper/3.7.5/wrapper_3.7.5_src.tar.gz"
+  sha256 "e0dee18ece6a77389bfba74d7b646449f76986edbd3885353428af803ea81067"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"]
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class JavaServiceWrapper < Formula
   end
 
   bottle do
-    manifest_sha256 "ffc1ff08b51f338b0970da9e4069af5ca93945722189055bc5b0a7de706abfd5"
-    sha256 cellar: :any, arm64_golden_gate: "1e651d620cedc5a7181020b116f9934dc26573f6f73d9202dc92c85706ec9e7c"
-    sha256 cellar: :any, arm64_tahoe:       "9a7a72187165750e8557fdefa324a45190d8bae5bad3a7620c53de9dad4cc0fe"
-    sha256 cellar: :any, arm64_sequoia:     "a13d5d3891727ae53a31bd25211daee9010cf31384ac7d2abecb6ce8d34ee9d3"
-    sha256 cellar: :any, arm64_linux:       "1f798359967269be8b81ffad2563a4ad87e7ccc1a8bc64021e3535f77b4825ba"
-    sha256 cellar: :any, x86_64_linux:      "013e1e60fc8335865575ea2b25363dc30ba9cf2322bca596e8582ba6bb92dadf"
+    manifest_sha256 "b3b7603d7f6c67fc8b330fbc91464bdf7972e21b649c49e23e12e347b302e1be"
+    sha256 cellar: :any, arm64_golden_gate: "b41f380e673f33e573335f45a2417755f0c926961a7b5d64512e0376910e59a1"
+    sha256 cellar: :any, arm64_tahoe:       "e14ed83e6dff107bd27fc73068971be4fcc7facae7e8b47f918001b7f1bb144b"
+    sha256 cellar: :any, arm64_sequoia:     "cc5611f1a2309f61408f57ffbb5bb7de08a290829ffa83e91fc864fb9ded49e3"
+    sha256 cellar: :any, arm64_linux:       "3a5ecf447f551eb23d439d68eba15c61172825818f10ce317311e72ae8e6f246"
+    sha256 cellar: :any, x86_64_linux:      "aea537cb13e891888c1c6edb0170e3a32f4264b864feedfca3338a772e0850a8"
   end
 
   depends_on "ant" => :build
