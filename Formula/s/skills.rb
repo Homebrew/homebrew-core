@@ -6,8 +6,8 @@ class Skills < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b419aa6258f0edf2ecc3844e7c93b243c964d91ca1cac4b588bc45d6a8649223"
-    sha256 cellar: :any_skip_relocation, all: "fc21155e78e433560767ed15573799914fe72328061b7ac7262a0fcdf3022f7c"
+    manifest_sha256 "9fecff93941370a106bba36f588fa452b637fd2368658a550b6bf2558b5a6c0a"
+    sha256 cellar: :any_skip_relocation, all: "e27f222dec083a9dbadd1ed90383eac117288b837732d97b498787971314bf04"
   end
 
   depends_on "node"
