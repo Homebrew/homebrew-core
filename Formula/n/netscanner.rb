@@ -1,8 +1,8 @@
 class Netscanner < Formula
   desc "Network scanner with features like WiFi scanning, packetdump and more"
   homepage "https://github.com/Chleba/netscanner"
-  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "626988692b3cab4c66bf5c9a2f61c12c4b14a2bef4ecb0b9f851896f282392d1"
+  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "6ced94f5b68dce49330105e95e0a3404767c4a682822b1359db164f2db36152d"
   license "MIT"
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
@@ -16,14 +16,6 @@ class Netscanner < Formula
   end
 
   depends_on "rust" => :build
-
-  # Fix non-Linux build
-  patch do
-    url "https://github.com/Chleba/netscanner/commit/5508008e7388fae5cf28dc72c03acc6da9822ab8.patch?full_index=1"
-    sha256 "b551e25542f4cb1996e446b10a55819438469a8fa36cedac2cae5849edebe7c4"
-    type :unofficial
-    resolves "https://github.com/Chleba/netscanner/pull/65"
-  end
 
   deny_network_access!
 
