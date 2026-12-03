@@ -1,8 +1,8 @@
 class Comrak < Formula
   desc "CommonMark + GFM compatible Markdown parser and renderer"
   homepage "https://comrak.ee"
-  url "https://github.com/kivikakk/comrak/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "b044929629fcad3ca2dfafeaccb3dfb8ea91deeae4ec10475eb7c322d1a721aa"
+  url "https://github.com/kivikakk/comrak/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "d0c29b4f1d8209656fced1e3c8859367c245a9729e4fef3ff1fb081c196de2c3"
   license "BSD-2-Clause"
   head "https://github.com/kivikakk/comrak.git", branch: "main"
 
