@@ -2,8 +2,8 @@ class Eksctl < Formula
   desc "Simple command-line tool for creating clusters on Amazon EKS"
   homepage "https://eksctl.io"
   url "https://github.com/eksctl-io/eksctl.git",
-      tag:      "v0.232.0",
-      revision: "69bb49fc68dbd532398c78abcfca27ed43df85cb"
+      tag:      "v0.233.0",
+      revision: "58b751a3d95f5a74139e85c833166b1554f1ffde"
   license "Apache-2.0"
   head "https://github.com/eksctl-io/eksctl.git", branch: "main"
 
