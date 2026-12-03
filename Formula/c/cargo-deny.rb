@@ -1,18 +1,18 @@
 class CargoDeny < Formula
   desc "Cargo plugin for linting your dependencies"
   homepage "https://github.com/EmbarkStudios/cargo-deny"
-  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.2.tar.gz"
-  sha256 "ac56e12dfab673dcbf4f219a1f49ea8ed2165a98db6e7227a8bda9f221a755e6"
+  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.3.tar.gz"
+  sha256 "74d762e76b79d1d09250ae21f85a0461c2904c0de9558e13400c55dc843c9276"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
   bottle do
-    manifest_sha256 "46d74a01f9171ec075569242611e600d2f7af269ba0858cb78915929c7716faf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53ec72e28ddf36aaceec1c0735d446e39e709f36582bd6d007021abb700d1fdc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64deb26d084270226a8d3e0bc0e730f2660284623c4b28a3192ed5d3e0bdae4b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8bbdd3549342d586acb14e0cd8fcba5ed645ed655bd247b38de65cebe1fc3b36"
-    sha256 cellar: :any,                 arm64_linux:       "54cf7ed08ae327f716326d5beb9abae710299479b96918c66a596bd4b015fdf6"
-    sha256 cellar: :any,                 x86_64_linux:      "42209ff7a987b094ccd7a6437ef466210d7f614764320ac927020c891b42c129"
+    manifest_sha256 "ac647449ef4892d8eaf2bb26085933245fe5293ab83c85ecc73cc8bed862f86a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eccb0c2d21c1c4113e2c3eb7ea77ca83273756270b914fd1434217e3e4c9e6f2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27301258f36ead0caa8bd25afad8ca94334e03794bd782cb0b2017d412a12feb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a14385c5af92b46a2037ecdf506d7bcc64a91acd8c32d1d4557036ebd73dd17"
+    sha256 cellar: :any,                 arm64_linux:       "d410edda870a566b271dd5192d641775dd45656c366c10d1f772dca94f6da865"
+    sha256 cellar: :any,                 x86_64_linux:      "6cf3c26395180e4066840188cc383303dc3589909c0fb106936b8fe4a44c40c1"
   end
 
   depends_on "pkgconf" => :build
