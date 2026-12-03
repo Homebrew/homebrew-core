@@ -9,12 +9,12 @@ class Otterdog < Formula
   head "https://github.com/eclipse-csi/otterdog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4ca9520bbff724641ebef3c4a912675a9dd0af12d6cd823455f6ecfe88c617ad"
-    sha256 cellar: :any, arm64_golden_gate: "06cdf808293503ec58af17518b9f6e65da22076ee4fc82165421245556a7ed87"
-    sha256 cellar: :any, arm64_tahoe:       "66e816eee0f2aea86fe387acba991887f776be134ccf3ce2bc003da73da4a8f2"
-    sha256 cellar: :any, arm64_sequoia:     "b53f42c6c915254a20f57943fe9a07f2f58d8c35d22c4a2fc03a00fde3bf881c"
-    sha256 cellar: :any, arm64_linux:       "d80d24cc7a91d54b69207b2ffda6d4cbe603375b82e1b5ad79a145ff6be7e8ee"
-    sha256 cellar: :any, x86_64_linux:      "f3a29b01f34631357f4191ffe703092b9f1328f940b45d2835c181bcc7dec4e8"
+    manifest_sha256 "19e9f2e9b30abd89dbad14f304f27397ec6e3a7410ef5b14e5d2aee591183110"
+    sha256 cellar: :any, arm64_golden_gate: "72b17d96f8b1548c698a188c8a0447d2b6fc44c6058466cec013abc17739450b"
+    sha256 cellar: :any, arm64_tahoe:       "56f672596472385cbee8bb08483358b7703cbd7648df333ed15df087c4f2fde5"
+    sha256 cellar: :any, arm64_sequoia:     "3fa935f2ca9a0f3e7f05e2f7c1b6e15c09765d5aa650bb711ac9c9d5ced3985c"
+    sha256 cellar: :any, arm64_linux:       "a391143d55f4d2d53e669d3e634734aa37ee7d0aed01206971f8216dc9924c39"
+    sha256 cellar: :any, x86_64_linux:      "c8f97661c43e32feca72a7886d7c6ab030e0e2ee2e76b5ec3d9a5fb3b93018d1"
   end
 
   depends_on "rust" => :build # for rjsonnet
