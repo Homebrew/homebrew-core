@@ -3,17 +3,17 @@ class AnsibleCreator < Formula
 
   desc "CLI tool for scaffolding Ansible Content"
   homepage "https://ansible.readthedocs.io/projects/creator/"
-  url "https://files.pythonhosted.org/packages/7e/51/0092ba38b3dda96dcf626d5df9b8238c92332dc36605d40820a7f66ae9c4/ansible_creator-26.11.1.tar.gz"
-  sha256 "99eebe6dba30539eb76549d2bdcaee692dd0b2b48e6f942abc5728ce2ec9f4e5"
+  url "https://files.pythonhosted.org/packages/6f/e8/94dcf7ef40fd25ed5ca8eba7da9016228b7c2ce9a34b55fa11cf28d56682/ansible_creator-26.12.0.tar.gz"
+  sha256 "7fe95779ed08c90a4bdbfe6110a21c52afc21b9af97de0bb2cc6b2bdcc4f191b"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "ca391930f36a056a1ef0b046893d00665486471968776586ffa0c64db9b6b7ff"
-    sha256 cellar: :any, arm64_golden_gate: "10332c2bed59f1293155f49bb0381f8d38276ff244bfd2c47093634187c8a9c6"
-    sha256 cellar: :any, arm64_tahoe:       "331ad6911cf21f89525d401d0cd899c139f07898756a21fea24c40ae5606f2c6"
-    sha256 cellar: :any, arm64_sequoia:     "b5cb227213a64b12367299d06efab3bda70cd0361c1b1e3f33d15e31701ccaff"
-    sha256 cellar: :any, arm64_linux:       "ebccc527782d9515dd3f2512283d46efcf377a4c1251d7c8130bd91524301526"
-    sha256 cellar: :any, x86_64_linux:      "4f51be46b1107ee2414c70b11e05ca0d7d2308965c95cb58f857b1a53ccfb95b"
+    manifest_sha256 "01401aefd8266b9cfc5ffe399c109988321514e5794f92f0c7bd3b8a15e6423f"
+    sha256 cellar: :any, arm64_golden_gate: "a06c56830f4e80a897592dcc5d0b5133a86407e5e94685ed49a54522d6258041"
+    sha256 cellar: :any, arm64_tahoe:       "ae1aaa9fb50b059bea890db1bf239667e3a136d139b746ce78b37f29a1078162"
+    sha256 cellar: :any, arm64_sequoia:     "ac9bd31506abb9d5abc31043d7447f01c97a306677a2df6c1e4e031b459c9211"
+    sha256 cellar: :any, arm64_linux:       "f3a848ecb0e62147a92cb49a17f8052db59b35e982432d761c4ca7fd24dfdd36"
+    sha256 cellar: :any, x86_64_linux:      "fc35c88b1bbc5d62b51ff8c608e907253e6784d31f1b4cd6899fa0b1d0541a19"
   end
 
   depends_on "libyaml"
