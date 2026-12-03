@@ -2,21 +2,18 @@ class Vrpn < Formula
   desc "Virtual reality peripheral network"
   homepage "https://github.com/vrpn/vrpn/wiki"
   # Avoid git checkout which pulls in bundled libraries as submodules
-  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.36.tar.gz"
-  sha256 "bed00ae060fc7c0cfdaa2fa01f6f2db4976d431971e8824b710eb63cfbba0df7"
+  url "https://github.com/vrpn/vrpn/archive/refs/tags/v07.40.tar.gz"
+  sha256 "1c53e5365ea108d414e52784fc59b71afc828a92aa43e053000b42e21c153a2d"
   license "BSL-1.0"
-  revision 1
   head "https://github.com/vrpn/vrpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3cea732bb380f21339744be146e80b9c1ed49bfa45390144b8ea2b0bd0a1b838"
-    sha256 cellar: :any,                 arm64_golden_gate: "630e6bbc95a65b982e7775a820a03ede59221a3af92f6112f5590ebbc882d321"
-    sha256 cellar: :any,                 arm64_tahoe:       "9603f17d75a969d12480768a545cc130101048f060fcd729183634d424989822"
-    sha256 cellar: :any,                 arm64_sequoia:     "46b2a9dea5c5c51546765597b55f52c5ae57e5925dc02b1e78cdaf2ebed0ccb2"
-    sha256 cellar: :any,                 arm64_sonoma:      "676d4ad9c12df857f5953140b7c547041f70954d23c815609b995b2b39709bde"
-    sha256 cellar: :any,                 sonoma:            "25ef7f6f6ac199d06d3b6317f0ab7e0ffd0d5fd7c551ae9ce1fbfe7e8428d85d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eec1d88a5687a1cdd327f2102ebe966a79eec1bb3759739029441e7bdee56461"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "217a232e86cccbb540c9b2630f73936c5af3357e77425fc307ea62eb948d26a4"
+    manifest_sha256 "a0cd8c675b6709ea5f4ff0d894af16bb49c2641db9ce16aaa2e44b531d5104c7"
+    sha256 cellar: :any, arm64_golden_gate: "8176db78eed204e99ca22d38bf66b1f7af46863d7870ea2c2f9cec4d13554e3c"
+    sha256 cellar: :any, arm64_tahoe:       "9c2fc2e04a103dab5f8c82e4213e0517124d0e1860ce908bd8945df243004e38"
+    sha256 cellar: :any, arm64_sequoia:     "1db4766ffbec8e6cd783d98c382cc2f2827e0c816ca9a6abf46e17c0c9a38fab"
+    sha256 cellar: :any, arm64_linux:       "389fc416a7d5b0560d36a990ad67c7c0d215ddb44661b88b77958f794b22d27f"
+    sha256 cellar: :any, x86_64_linux:      "5aa55d111d9c1f6a54b479754c174f553768c77590a3f6ea83041e217038755b"
   end
 
   depends_on "cmake" => :build
