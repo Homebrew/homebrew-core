@@ -1,8 +1,8 @@
 class Buf < Formula
   desc "New way of working with Protocol Buffers"
   homepage "https://buf.build"
-  url "https://github.com/bufbuild/buf/archive/refs/tags/v1.75.0.tar.gz"
-  sha256 "e1b688283938b19ff072789d37f371e9bdfbc866ebb719b20c1f1bdc4a9ca8ff"
+  url "https://github.com/bufbuild/buf/archive/refs/tags/v1.76.0.tar.gz"
+  sha256 "03f461d8e5a325bc67a86172994a8e9ec7de167a5aca0d256e4d72c314ee1f49"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/bufbuild/buf.git", branch: "main"
@@ -16,12 +16,12 @@ class Buf < Formula
   end
 
   bottle do
-    manifest_sha256 "8c42b81a4015b4c5138ab9e1f4fde807355cb68e97a15e8d09ae8b54158da9f7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26ef8718b2394cab46f67eb88be5f0ee7084e1af79a0f9d2fc6ea2c9193a0d99"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26ef8718b2394cab46f67eb88be5f0ee7084e1af79a0f9d2fc6ea2c9193a0d99"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26ef8718b2394cab46f67eb88be5f0ee7084e1af79a0f9d2fc6ea2c9193a0d99"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f522aefcbc0810caadbd88d89cf07093e0a4f07901b0b5f2f7c7fc5770f0cd92"
-    sha256 cellar: :any,                 x86_64_linux:      "0e7ef4b67ed02fb4ecc5f26877173106a95ea61aeba8fc64c83c47f2bf3c4991"
+    manifest_sha256 "24deba3ec3bcc973639bd4da8273159a932b8652c982270c0c6fc525918db547"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e457db511b9e759015f774daee945cbc9f3cfb2a8446b375aa76564bec795be8"
+    sha256 cellar: :any,                 x86_64_linux:      "66913f2f5cf361c91bf926760dbf18bd77d1767e010060140a34f742aac8f514"
   end
 
   depends_on "go" => :build
