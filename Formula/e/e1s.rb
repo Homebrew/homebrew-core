@@ -1,8 +1,8 @@
 class E1s < Formula
   desc "TUI for managing AWS ECS, inspired by k9s"
   homepage "https://github.com/keidarcy/e1s"
-  url "https://github.com/keidarcy/e1s/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "d2846602a86b245ca85e0f80d3a02f5cdeb6320d12b87189894f1cfc5531ac28"
+  url "https://github.com/keidarcy/e1s/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "6a538490725d87d0bc6855c28b4fb414edb617d17a2fca616163b3fc6681bf09"
   license "MIT"
   head "https://github.com/keidarcy/e1s.git", branch: "master"
 
@@ -13,13 +13,12 @@ class E1s < Formula
   end
 
   bottle do
-    manifest_sha256 "827917b50dd0e440ef11a5caed38f3e069e61e4f7de328a2521297d75ce81ea1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "079be6764c8e19e17fa3a67a97fa48619623abda1db780697d147d5481074777"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "079be6764c8e19e17fa3a67a97fa48619623abda1db780697d147d5481074777"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "079be6764c8e19e17fa3a67a97fa48619623abda1db780697d147d5481074777"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "079be6764c8e19e17fa3a67a97fa48619623abda1db780697d147d5481074777"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "18c98a16ddaa6b8d57d1e11022c239cad08ad4e31c9e0e91668800097faea1d2"
-    sha256 cellar: :any,                 x86_64_linux:      "ff4d2390b72eab0b4e371c7309bfe748303c1667e072a5ec0193c72f85002074"
+    manifest_sha256 "5a8267cb8f4c444c3b040b74b703036f43bf266a4ff71c2be94f304ad3b7da97"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "218eddb67b1eb5e1448a09e510693dda4cb712c5d40b5e93dc87be9319c79332"
+    sha256 cellar: :any,                 x86_64_linux:      "dc4d7da2a771c2ae514147e8b8d708ebe3821c57a7042fb161e890652c97bc42"
   end
 
   depends_on "go" => :build
