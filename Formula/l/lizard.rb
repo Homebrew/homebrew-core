@@ -1,8 +1,8 @@
 class Lizard < Formula
   desc "Efficient compressor with very fast decompression"
   homepage "https://github.com/inikep/lizard"
-  url "https://github.com/inikep/lizard/archive/refs/tags/v2.1.tar.gz"
-  sha256 "0c1a7efceeb8ae66bfa2b7b659f01dec120925d846b01ce4dfc6960ba8cd61e5"
+  url "https://github.com/inikep/lizard/archive/refs/tags/v2.2.tar.gz"
+  sha256 "5415fe5d5e54e7075ba482f65e6a227375c4d2c50e5323efc904e447fc85310c"
   license all_of: ["BSD-2-Clause", "GPL-2.0-or-later"]
   version_scheme 1
 
@@ -12,16 +12,12 @@ class Lizard < Formula
   end
 
   bottle do
-    manifest_sha256 "c4da664e3328f729d05929a1445490bbf2e11d5ee3515b2368047ba0b325ba80"
-    sha256 cellar: :any,                 arm64_golden_gate: "d839d07b96985a9e23f60ab997e95e33adc53ef4368d7fcc7d76bc10edbb6ac6"
-    sha256 cellar: :any,                 arm64_tahoe:       "027cd559caf4e36ee689c1430cbd1d6719ef7859daf9f3b62fcbabeb52bf65c9"
-    sha256 cellar: :any,                 arm64_sequoia:     "a9de7741a01031727be56d4e8114c07ca8b108607393e7fc81de10a3ef38ac2c"
-    sha256 cellar: :any,                 arm64_sonoma:      "f0096c7097d15b80a8b1380e9875f01dc9c774f9c4486037079e87614179b32f"
-    sha256 cellar: :any,                 arm64_ventura:     "6e41f950c3122da4196d7f1f9501e9c32f095465587090615bba4be931543f07"
-    sha256 cellar: :any,                 sonoma:            "9bd2c13adb64d92944260e290b9416218f4eeb424487ea49ae83bb015ffd9f81"
-    sha256 cellar: :any,                 ventura:           "39b3961d0fc7b870dcc7d375782ccd5c51ac716e4a3ef8bb6ffa16431409ae37"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6212d114544ae8160922823d29a649f51b2bb89fe30a114e93b6b063e9ebac0f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "baf6aa7976a0ebf3f70dca4b20b19dac4cebcf104d40806af223fa0be2b0607f"
+    manifest_sha256 "8e7c2103763869541ea60e02c74bb5d3bdcfe23a6302a1bef95d50dda8fc93e9"
+    sha256 cellar: :any, arm64_golden_gate: "b1974b85646823029d64076792d088cd398a9695730a02db6584785790266942"
+    sha256 cellar: :any, arm64_tahoe:       "3b19eccedb3c2a02dea8d4f104f33719f8c281a5e1384583486bdbdd42358df2"
+    sha256 cellar: :any, arm64_sequoia:     "e4a36861dea5294960084b556bdfe442863ee65a6818052af32097acd4cd7a79"
+    sha256 cellar: :any, arm64_linux:       "cc2a4c80e7811d73518525d41f705292e01c58cd14cddb9316185b6612c15b0b"
+    sha256 cellar: :any, x86_64_linux:      "24fedd9376f6b1a880cf495b3fb4b49dd5da4011fbbcdc2b111bd3ff22f02521"
   end
 
   conflicts_with "lizard-analyzer", because: "both install `lizard` binaries"
