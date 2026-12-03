@@ -3,8 +3,8 @@ class Mediamtx < Formula
   homepage "https://mediamtx.org"
   # need to use the tag to generate the version info
   url "https://github.com/bluenviron/mediamtx.git",
-      tag:      "v1.22.0",
-      revision: "b6e9d9076ea41cb6bf40a45b55a8fc7dc95166f9"
+      tag:      "v1.22.1",
+      revision: "1ac538a05a29c3050c46f159c56f1dbf57bfbb25"
   license "MIT"
   head "https://github.com/bluenviron/mediamtx.git", branch: "main"
 
