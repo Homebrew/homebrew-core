@@ -1,8 +1,8 @@
 class WildflyAs < Formula
   desc "Managed application runtime for building applications"
   homepage "https://www.wildfly.org/"
-  url "https://github.com/wildfly/wildfly/releases/download/42.0.0.Final/wildfly-42.0.0.Final.tar.gz"
-  sha256 "6c2e50b8f3e2c0c3ad8f5241e18276f12bfd3e6e37b750e3fe1d6ce1dd2800ce"
+  url "https://github.com/wildfly/wildfly/releases/download/42.0.1.Final/wildfly-42.0.1.Final.tar.gz"
+  sha256 "c481c58b9e090fa34e3e06ebe5fea56b8dd2793fc7afc76757818b5e01a6cdc5"
   license "Apache-2.0"
 
   livecheck do
@@ -43,8 +43,8 @@ class WildflyAs < Formula
   end
 
   resource "netty" do
-    url "https://github.com/netty/netty/archive/refs/tags/netty-4.1.139.Final.tar.gz"
-    sha256 "eb1da5afe6042b6a2c4a0dfe7cdd20afacffdf9d855a7ec802202e1ac44392d5"
+    url "https://github.com/netty/netty/archive/refs/tags/netty-4.1.141.Final.tar.gz"
+    sha256 "b0385c1683cc738e978fdcae07b605c09ef49877d2dabecc02d70f5e5a12135c"
 
     livecheck do
       url "https://raw.githubusercontent.com/wildfly/wildfly/refs/tags/#{LATEST_VERSION}.Final/pom.xml"
