@@ -1,8 +1,8 @@
 class Infisical < Formula
   desc "CLI for Infisical"
   homepage "https://infisical.com/docs/cli/overview"
-  url "https://github.com/Infisical/cli/archive/refs/tags/v0.45.17.tar.gz"
-  sha256 "3f0d9b30aa4bc5447a21980aaf3df273f008fa1916dc18ffbc7861e3c7fda459"
+  url "https://github.com/Infisical/cli/archive/refs/tags/v0.45.18.tar.gz"
+  sha256 "15cf0adeac453158abea6c5b9cca021b98fb008f46b78726202b48ad09115593"
   license "MIT"
   head "https://github.com/Infisical/cli.git", branch: "main"
 
