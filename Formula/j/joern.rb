@@ -1,8 +1,8 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.697.tar.gz"
-  sha256 "5d44fba50da452971d614e5f94018cc996230aa1252970966170b32bfa021620"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.699.tar.gz"
+  sha256 "ba857156aeea3bbd17e6dbe3010ba6efad8d540e613430ca8b38c91423a4ed01"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Joern < Formula
   end
 
   bottle do
-    manifest_sha256 "2b0b3b4abf887f55ca92d85ca7001f60be591791f8f6e37a152dc47c44c3ab79"
-    sha256                               arm64_golden_gate: "17be61a2cb18fe27399c9c519f43493aeddb4b1a02567c44ff3f4071f6480aea"
-    sha256                               arm64_tahoe:       "1dc7d0c0e3b2149cc13d2b2b964ed59c5f4f0ef1b021ea859b3985ebc0b9c426"
-    sha256                               arm64_sequoia:     "8be4fad443a5288be9953b3bca30f9cce495f54d6bc5c54c7a9f979b3274c0e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d308cfe4b209a6daa8d2147a8680a94649b4a0b6174af2ecac6128e1fb6cb9be"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b87028d1890b59a7cb6c29dc84db588233f3fda9ba0eb3cd2ad4db7815a1a8aa"
+    manifest_sha256 "6833952d5a1096f95f4fa525dbbfdf83b9213105bac35cd9fefe783ec1c38fff"
+    sha256                               arm64_golden_gate: "6ff20d8169874610e121b17f33af4096a34c31aaf3f54546977a7ccc4676ad2b"
+    sha256                               arm64_tahoe:       "335c8173ca9861ae4f40d90c39aec86c542e659606847a51b3854e1d8a6cba90"
+    sha256                               arm64_sequoia:     "e9b239a73e7f6a7a80f495e76537d4ff46f3ebc81c51a81fe74a02a97b204a01"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "352d29d3d951225ba025f5080d75c03b86d887050088ab628da74c6332a49f96"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "329238d0c08939f8152dec84c6053cfccd4d27aab83f8a3e90b60ddb1ed933e9"
   end
 
   depends_on "sbt" => :build
