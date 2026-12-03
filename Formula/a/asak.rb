@@ -1,18 +1,18 @@
 class Asak < Formula
   desc "Cross-platform audio recording/playback CLI tool with TUI"
   homepage "https://github.com/chaosprint/asak"
-  url "https://github.com/chaosprint/asak/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "6ae0b4fa884186c8de58d78e65d37c3d946611211ea768342b912c382baf6f24"
+  url "https://github.com/chaosprint/asak/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "ef9b0603c9901e497c78763cdb4ccb13a8c730d8a8496b4bbf3371569912e23e"
   license "MIT"
   head "https://github.com/chaosprint/asak.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a9e1346424718fb48a0a4cb9756b69e01c9a9766302217e0179d0f8b78de352e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaeb73c4130672874bc11afb178f1243db313b6c7e8e0d6b64c0926578519fc4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33b74fd5f3dd1ff1df19a4aec35f4a9274085a591123dfa71725417ebe45e03a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60aaf418fb073f8855925b3960b26b38193a72f955c5cac2e296dba09f5edc63"
-    sha256 cellar: :any,                 arm64_linux:       "664027844e66735b2f1e7f35c3af75b424bed3ba55d0dd8510baad866902bfc8"
-    sha256 cellar: :any,                 x86_64_linux:      "03a3241a77148821551e92f16bb86f3ce42704dadd22e4206ad81701bbbbb2a7"
+    manifest_sha256 "216dea6abad99bb7551d5a7d494e62bfe4f725f495d79877d9e9b4d7866fda17"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bafdbd1d3199b74be2fb01a99484642d713c91baaeb694ff33cc46a034458e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f40011d3a2dc543af6d8d6d541701469dc5acb190246d5a84dca3a421f068e5d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3baca04e687232ae83999be1f5961fb5a9911433614a1544866ed5d516bef57f"
+    sha256 cellar: :any,                 arm64_linux:       "f38f5cf0b208155286a73bc0dac1207dfa975629799e22caa89ab9f32f186ee1"
+    sha256 cellar: :any,                 x86_64_linux:      "55e5656be58288f66f6c9d9e3c63511aa59427811f93395edccd3585aaa82736"
   end
 
   depends_on "pkgconf" => :build
@@ -39,8 +39,9 @@ class Asak < Formula
   end
 
   test do
-    output = shell_output("#{bin}/asak play 2>&1", 2)
-    assert_match "unexpected argument 'play' found", output
+    touch "play.wav"
+    output = shell_output("#{bin}/asak play.wav 2>&1", 1)
+    assert_match "no suitable format reader found", output
 
     assert_match version.to_s, shell_output("#{bin}/asak --version")
   end
