@@ -1,8 +1,8 @@
 class Kics < Formula
   desc "Detect vulnerabilities, compliance issues, and misconfigurations"
   homepage "https://kics.io/"
-  url "https://github.com/Checkmarx/kics/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "df72535798cb79671d570c41e95bfd6b38e30f893850e67c8c522b94ebb61cbe"
+  url "https://github.com/Checkmarx/kics/archive/refs/tags/v2.2.2.tar.gz"
+  sha256 "1dc51a0c5041118e52610945a358be6cd5d8c676b615cec733d68cf4d821e26b"
   license "Apache-2.0"
   head "https://github.com/Checkmarx/kics.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Kics < Formula
   end
 
   bottle do
-    manifest_sha256 "906299ff9607440db4ff166d06e309a71144bc31634a7d85fcc6b3ea49a09a85"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72ac0272cb75f9d41efebf788e4669e9eefa96dbd558115ccbf0e88aba47d63c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e297e7433bfc7884d47d2bb846cdfc2b9f5c5d819b72f44a20d7890dc4984bd3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5eb9df859657c878011e0a27239dd704878a5fe9902275c092c86c39001043d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb2f93870c4d2dd3fa6efb7791de7a6c67b315e795d22473eb9ef32292dda939"
-    sha256 cellar: :any,                 x86_64_linux:      "95e4a977449d8ca2d81912fe80fdc75563753a700f05c0402a04bb1542a0fc64"
+    manifest_sha256 "4aacee3a62088d26c516a0adc4469495485c5bbc9dc780898be4fd4655e77690"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7dfb8075fcf289270f2f6a95b885bd9fb8b7c947bb7b498068c4429861a7c69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd55f22d557e7dde734e5c61d1c421aa0683fc4a5d0e9f9b7957fbad6f018faf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3f3aca273036dcecdde1ed9cf84c40dc074c5f7d0783535487134f3670ca020"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3778c77a7786c9835957f2c40e1ffbcb6b047722662f1cada1e9892705eb332f"
+    sha256 cellar: :any,                 x86_64_linux:      "f631adced45fb858115d6125dc7d7d2c85257b0dad5672210981f66e47df8fb5"
   end
 
   depends_on "go" => :build
