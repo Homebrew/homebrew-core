@@ -3,10 +3,10 @@ class Openvino < Formula
 
   desc "Open Visual Inference And Optimization toolkit for AI inference"
   homepage "https://docs.openvino.ai"
-  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.4.1.tar.gz"
-  sha256 "1ee85264556025486a4745a2d452ea823c578b3d162768bfef590366d2e6c539"
+  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.0.tar.gz"
+  sha256 "d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da"
   license "Apache-2.0"
-  compatibility_version 8
+  compatibility_version 9
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
 
   livecheck do
@@ -15,13 +15,12 @@ class Openvino < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "3c499a5ce367febbadedc3c9104efa9254cc6863814fa0f975c2e8b9379a1cea"
-    sha256 cellar: :any, arm64_golden_gate: "bba2087a097ef23ec6a58e170801237b66f812b41f5488ab77351400e6d63bcf"
-    sha256 cellar: :any, arm64_tahoe:       "782dac2200a720cbec5d8c4574a28a1adf56997de8bb9db43b3f678d45f6e5d6"
-    sha256 cellar: :any, arm64_sequoia:     "b8d16f1e2d74a103bc21c41127bc841919f13b6b50e476950a74127e5685192b"
-    sha256               arm64_linux:       "665cbf2ff641a2303f075e0d0547f309b6b1b6c19b2222894b0fd75c8fca58ce"
-    sha256               x86_64_linux:      "9084b9d40121d38337fd3fa83519c2ba9e24bf51cfb8f44b3817a7d2df86c48a"
+    manifest_sha256 "a4a4dfd0115831235f4bdc3e7348f616d5b2a5262cd0af4e828bda7d1168f9af"
+    sha256 cellar: :any, arm64_golden_gate: "9ce948eecd7a2a2318c6e957d63338aaf570396eb8a039dd36adb990e687cb20"
+    sha256 cellar: :any, arm64_tahoe:       "5e22850280a2ecf81cdec78ad74da0adf78c41eb857d0f96f79c71bc47e29b07"
+    sha256 cellar: :any, arm64_sequoia:     "13878b091aab0ddcb62a38446a603e911aa67b50755c40f5311130866930fadb"
+    sha256               arm64_linux:       "71e5acfacafc58a1742a4e86a3161a790f23d9a06571a04b7d5dd81996352f26"
+    sha256               x86_64_linux:      "b3ae905d2a5fa5cb7a19d08e1a1c0ed8aa4160fe25f6d71526fa135af45220c5"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -47,12 +46,25 @@ class Openvino < Formula
     depends_on "opencl-icd-loader"
 
     resource "onednn_gpu" do
-      url "https://github.com/uxlfoundation/oneDNN/archive/a3d459721b72c3a9d2685b46c03dafee7af0f25c.tar.gz"
-      version "a3d459721b72c3a9d2685b46c03dafee7af0f25c"
-      sha256 "cf6b29b5b41c8f2de1a05c3dd0013c4ee773724b0d20d6fa7dbb9b332e698180"
+      url "https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz"
+      version "6038ce6eadf35b5ffe268bd7017de4b149625147"
+      sha256 "090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_gpu/thirdparty/onednn_gpu?ref=#{LATEST_VERSION}"
+        strategy :json do |json|
+          json["sha"]
+        end
+      end
+    end
+
+    resource "ternocl" do
+      url "https://github.com/libxsmm/TernOCL/archive/43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6.tar.gz"
+      version "43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6"
+      sha256 "3788438366201dfa83e9b5a3c574fcb2f19a4f7b7fc46930a522a402f1d560b8"
+
+      livecheck do
+        url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_gpu/thirdparty/TernOCL?ref=#{LATEST_VERSION}"
         strategy :json do |json|
           json["sha"]
         end
@@ -64,9 +76,9 @@ class Openvino < Formula
     depends_on "scons" => :build
 
     resource "arm_compute" do
-      url "https://github.com/ARM-software/ComputeLibrary/archive/7f8a8ab512ad8d1c1c207003ac5f96c4445da36f.tar.gz"
-      version "7f8a8ab512ad8d1c1c207003ac5f96c4445da36f"
-      sha256 "040222d5e80191dc3c1f6c855b35638d9e0b547f6c1bf81b0618778c26d8307c"
+      url "https://github.com/ARM-software/ComputeLibrary/archive/ff4646a9683aa80f74527e8d7ee3b42061040505.tar.gz"
+      version "ff4646a9683aa80f74527e8d7ee3b42061040505"
+      sha256 "926a1c606049da583f4d8bd1d6762c55b731822330bad257b3b6345c90229845"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_cpu/thirdparty/ComputeLibrary?ref=#{LATEST_VERSION}"
@@ -90,7 +102,7 @@ class Openvino < Formula
   end
 
   # Header only library, keep in sync with corresponded submodule version on release tag, i.e.
-  # https://github.com/openvinotoolkit/openvino/tree/2026.4.0/thirdparty
+  # https://github.com/openvinotoolkit/openvino/tree/2026.5.0/thirdparty
   # currently there is no possibility to use latest xbyak from homebrew
   resource "xbyak" do
     on_intel do
@@ -127,9 +139,9 @@ class Openvino < Formula
   end
 
   resource "onednn_cpu" do
-    url "https://github.com/openvinotoolkit/oneDNN/archive/1289c3b65dd6a119a5ed12a816517d9c3a21d81b.tar.gz"
-    version "1289c3b65dd6a119a5ed12a816517d9c3a21d81b"
-    sha256 "726a93992e65152f338fa7bce536fa9ed6c9f395de80d1e55f01ecc3fece7f11"
+    url "https://github.com/openvinotoolkit/oneDNN/archive/12bc410b707814ea1e9082094cb2e930c9e6c319.tar.gz"
+    version "12bc410b707814ea1e9082094cb2e930c9e6c319"
+    sha256 "461bd8b66e4f2bc1e9863a602607825a6b73828acfbfb167906650f805e914ab"
 
     livecheck do
       url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_cpu/thirdparty/onednn?ref=#{LATEST_VERSION}"
@@ -140,8 +152,8 @@ class Openvino < Formula
   end
 
   resource "openvino-telemetry" do
-    url "https://files.pythonhosted.org/packages/71/8a/89d82f1a9d913fb266c2e6dc2f6030935db24b7152963a8db6c4f039787f/openvino_telemetry-2025.2.0.tar.gz"
-    sha256 "8bf8127218e51e99547bf38b8fb85a8b31c9bf96e6f3a82eb0b3b6a34155977c"
+    url "https://files.pythonhosted.org/packages/fd/c6/c7d5a4ada50c0420f6cca85c90bbadfb83a783d1ccddf4ecf780d6025f1b/openvino_telemetry-2026.5.0.tar.gz"
+    sha256 "e9bb1915bab32d824e8f0d28e62d03060d55ab16ca2f83b1c41c10988858da10"
 
     livecheck do
       url :url
@@ -149,11 +161,12 @@ class Openvino < Formula
   end
 
   def install
-    # Work around for Protobuf C++ 6.x until OpenVINO adds support
-    inreplace "thirdparty/dependencies.cmake", "find_package(Protobuf 5.26.0 ",
-                                               "find_package(Protobuf 7.34.0 "
+    # Homebrew Protobuf uses the release number as its major version.
+    inreplace "thirdparty/dependencies.cmake", "Protobuf_VERSION_MINOR", "Protobuf_VERSION_MAJOR"
 
-    # Remove git cloned 3rd party to make sure formula dependencies are used
+    enable_gpu = OS.linux? && Hardware::CPU.intel?
+
+    # Remove bundled dependencies so the formula dependencies are used.
     dependencies = %w[thirdparty/ocl
                       thirdparty/xbyak thirdparty/gflags
                       thirdparty/ittapi thirdparty/snappy
@@ -168,7 +181,10 @@ class Openvino < Formula
 
     resource("mlas").stage buildpath/"src/plugins/intel_cpu/thirdparty/mlas"
     resource("onednn_cpu").stage buildpath/"src/plugins/intel_cpu/thirdparty/onednn"
-    resource("onednn_gpu").stage buildpath/"src/plugins/intel_gpu/thirdparty/onednn_gpu" if OS.linux?
+    if enable_gpu
+      resource("onednn_gpu").stage buildpath/"src/plugins/intel_gpu/thirdparty/onednn_gpu"
+      resource("ternocl").stage buildpath/"src/plugins/intel_gpu/thirdparty/TernOCL"
+    end
 
     if Hardware::CPU.arm?
       resource("arm_compute").stage buildpath/"src/plugins/intel_cpu/thirdparty/ComputeLibrary"
@@ -179,11 +195,10 @@ class Openvino < Formula
 
     cmake_args = %w[
       -DENABLE_TESTS=OFF
-      -DENABLE_CPPLINT=OFF
       -DENABLE_CLANG_FORMAT=OFF
       -DENABLE_NCC_STYLE=OFF
       -DENABLE_OV_JAX_FRONTEND=OFF
-      -DENABLE_OV_ZERO_LOADER=OFF
+      -DENABLE_OV_GGUF_FRONTEND=ON
       -DENABLE_PROFILING_ITT=OFF
       -DENABLE_JS=OFF
       -DENABLE_TEMPLATE=OFF
@@ -199,6 +214,10 @@ class Openvino < Formula
       -DProtobuf_USE_STATIC_LIBS=OFF
       -DOV_FORCE_ADHOC_SIGN=ON
     ]
+    cmake_args << "-DPython3_EXECUTABLE=#{python3}"
+    cmake_args << (enable_gpu ? "-DENABLE_INTEL_GPU=ON" : "-DENABLE_INTEL_GPU=OFF")
+    cmake_args += %w[-DENABLE_SYSTEM_OPENCL=ON -DGPU_RT_TYPE=OCL] if enable_gpu
+
     if OS.mac?
       cmake_args << "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{MacOS.version}.0"
       ENV["MACOSX_DEPLOYMENT_TARGET"] = "#{MacOS.version}.0"
@@ -298,16 +317,22 @@ class Openvino < Formula
       #include <iostream>
 
       int main() {
-        std::cout << ov::frontend::FrontEndManager().get_available_front_ends().size();
+        ov::frontend::FrontEndManager manager;
+        // GGUF is intentionally hidden from get_available_front_ends() in 2026.5.
+        if (!manager.load_by_framework("gguf")) {
+          std::cerr << "Failed to load the GGUF frontend";
+          return 1;
+        }
+        std::cout << manager.get_available_front_ends().size();
         return 0;
       }
     CPP
     (testpath/"CMakeLists.txt").write <<~CMAKE
       cmake_minimum_required(VERSION 3.13)
       project(openvino_frontends_test)
-      set(CMAKE_CXX_STANDARD 11)
+      set(CMAKE_CXX_STANDARD 17)
       add_executable(${PROJECT_NAME} openvino_available_frontends.cpp)
-      find_package(OpenVINO REQUIRED COMPONENTS Runtime ONNX TensorFlow TensorFlowLite Paddle PyTorch)
+      find_package(OpenVINO REQUIRED COMPONENTS Runtime IR ONNX TensorFlow TensorFlowLite Paddle PyTorch)
       target_link_libraries(${PROJECT_NAME} PRIVATE openvino::runtime)
     CMAKE
 
