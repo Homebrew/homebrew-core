@@ -6,6 +6,12 @@ class DiffPdf < Formula
   license "GPL-2.0-or-later"
   revision 1
 
+  # Releases are created as GitHub pre-releases and promoted later
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "d9385b019246f16de9802251b40f16ae3831b6ee210281a1740379e5c0a2e26f"
     sha256 cellar: :any, arm64_golden_gate: "b0f369e96595e1c71c820869b8c9e64878911d6a3d55b8e50dfee3e19b70cdbd"
