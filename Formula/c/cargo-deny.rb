@@ -1,8 +1,8 @@
 class CargoDeny < Formula
   desc "Cargo plugin for linting your dependencies"
   homepage "https://github.com/EmbarkStudios/cargo-deny"
-  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.2.tar.gz"
-  sha256 "ac56e12dfab673dcbf4f219a1f49ea8ed2165a98db6e7227a8bda9f221a755e6"
+  url "https://github.com/EmbarkStudios/cargo-deny/archive/refs/tags/0.22.3.tar.gz"
+  sha256 "74d762e76b79d1d09250ae21f85a0461c2904c0de9558e13400c55dc843c9276"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
