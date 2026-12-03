@@ -1,20 +1,18 @@
 class Bagel < Formula
   desc "CLI to audit posture and evaluate compromise blast radius"
   homepage "https://boostsecurityio.github.io/bagel/"
-  url "https://github.com/boostsecurityio/bagel/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "2707877746844c2c769e817eb64f5d3b3c696f723fec927284e93451236882af"
+  url "https://github.com/boostsecurityio/bagel/archive/refs/tags/v0.7.2.tar.gz"
+  sha256 "4e1c2629c9a5fc503322c90e54bfd760049b95eac9766ed6d3e2c0deb726fd14"
   license "GPL-3.0-or-later"
   head "https://github.com/boostsecurityio/bagel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0aff4de10e1576162f7682325e667db0f614b3e3b9908f588a7718db467d461b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eea8bb259b650509513bc8b3c8334b6de77861dff642c4c8f6f2e7dc89cc616a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cf715981bf87fdb4aef2cdd6eb4af837f3338607aa1ffacc0676caa59fc27bf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cf715981bf87fdb4aef2cdd6eb4af837f3338607aa1ffacc0676caa59fc27bf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0cf715981bf87fdb4aef2cdd6eb4af837f3338607aa1ffacc0676caa59fc27bf"
-    sha256 cellar: :any_skip_relocation, sonoma:            "51f18c4663f5db81ae945b5c3fa8a656de8ddaf77007965d1052a37a8583b361"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e37d48d76657f3789b37ca3d3d996680f6efd53e55856bbd7d36a880f895b9e"
-    sha256 cellar: :any,                 x86_64_linux:      "b6ee520ff010322d113ad92fb6dd41bab9cdb0aa683864732f04895495322490"
+    manifest_sha256 "a8cd38330073daa6b416254553155afc133009fdc85fd2242c826f1c5aa3c827"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32c40e17301023403b42f5a8079d86b99de5108aa4fb8c7ac869038637958325"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32c40e17301023403b42f5a8079d86b99de5108aa4fb8c7ac869038637958325"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32c40e17301023403b42f5a8079d86b99de5108aa4fb8c7ac869038637958325"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d1f5a742be0ec56ccd0e6a2b2db40557bbc4098331139de00f28b756be394675"
+    sha256 cellar: :any,                 x86_64_linux:      "1520025d0b79ccff78374f0e43fc39c0ade0367a695393d042dad75e011595f9"
   end
 
   depends_on "go" => :build
