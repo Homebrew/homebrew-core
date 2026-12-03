@@ -1,8 +1,8 @@
 class Jruby < Formula
   desc "Ruby implementation in pure Java"
   homepage "https://www.jruby.org/"
-  url "https://search.maven.org/remotecontent?filepath=org/jruby/jruby-dist/10.1.3.0/jruby-dist-10.1.3.0-src.zip"
-  sha256 "8b33682fd33f0338e9435ed9941d60d5b1ad5b28bc3ee688c1a288d039252dc6"
+  url "https://search.maven.org/remotecontent?filepath=org/jruby/jruby-dist/10.1.3.1/jruby-dist-10.1.3.1-src.zip"
+  sha256 "9ff3566481d109d841eef07a1b82bb61d878285bb0c9ca20db6c3c5a49f374e4"
   license any_of: ["EPL-2.0", "GPL-2.0-only", "LGPL-2.1-only"]
 
   livecheck do
@@ -11,12 +11,12 @@ class Jruby < Formula
   end
 
   bottle do
-    manifest_sha256 "8772acd05b3b82dc539ba3dad6a093409da265fc733eaa46163c8192be077420"
-    sha256 cellar: :any, arm64_golden_gate: "a13eac35582c548fb83bb933e35dafdd98120a08fad13904cbd802b975e8be60"
-    sha256 cellar: :any, arm64_tahoe:       "dc76d17f8c561f9f5e01a0dd0aab19ef7526ac528da092c2fe64866a08904452"
-    sha256 cellar: :any, arm64_sequoia:     "afbcce81a9121c10e95c10b1bd64848bd272bba81f3265d5bc217a38e4b66077"
-    sha256 cellar: :any, arm64_linux:       "2cdb08e666b5986e4cd08a48414152589e8107900ce2ae1bd44dcf03ae551e87"
-    sha256 cellar: :any, x86_64_linux:      "dcadbcd10e8091e88ba74f639cbb62a35c0a67a815baf664d9771e6df8ab0ebb"
+    manifest_sha256 "f7e3eeef781e16392aefa1703bfdc69d8de17872fa02facd6040892e27981bda"
+    sha256 cellar: :any, arm64_golden_gate: "6a1f63f649053b7df5651a028000ea45bcf54c5100ce0feb56286261e88964bc"
+    sha256 cellar: :any, arm64_tahoe:       "fa6ee8434741da5f04281c5ddc032da598dde735dc90a1f78561dc5e4689d0bb"
+    sha256 cellar: :any, arm64_sequoia:     "02f0a689f9ce1d3d5b15a2359f61b663ee884818fad93d7bc8552ff34efc18ad"
+    sha256 cellar: :any, arm64_linux:       "9660e24561132dcd87086b5c418529d4a8f743cf25a5249f9d606e0aa1610836"
+    sha256 cellar: :any, x86_64_linux:      "2ed62b4ac6b890a378f62151083474e62091a1f4c07ce52e2e6d990eea6c47df"
   end
 
   depends_on "ant" => :build # for jffi
