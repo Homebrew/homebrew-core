@@ -1,8 +1,8 @@
 class ChainloopCli < Formula
   desc "CLI for interacting with Chainloop"
   homepage "https://docs.chainloop.dev"
-  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.140.0.tar.gz"
-  sha256 "ad0dbc4ee9f7ff365d8bf34658191fd722032d8148839f02a8ae4bde4988846f"
+  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.140.1.tar.gz"
+  sha256 "29880a88352d2e3472514a927c2c7b03626dbd0526b8ace4b15716a9b60e4a18"
   license "Apache-2.0"
   head "https://github.com/chainloop-dev/chainloop.git", branch: "main"
 
