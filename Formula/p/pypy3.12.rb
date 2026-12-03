@@ -11,12 +11,12 @@ class Pypy312 < Formula
   end
 
   bottle do
-    manifest_sha256 "7e26aab24288af8ae7c3a39a4bb1b87f2d068ce5d8218c2c2ac41ee40930a1a2"
-    sha256 cellar: :any, arm64_golden_gate: "5b60fc781c5db0d801194a7cba1e5e13560fd597e663c2e14132eed313442831"
-    sha256 cellar: :any, arm64_tahoe:       "e3c607748e82b07838bb1fe691ff7264874e596bee15aadef20c410d2bb636f4"
-    sha256 cellar: :any, arm64_sequoia:     "79e8031412629b175a9685cab2fe51a86791a17331bfe2d95baba81372336c7f"
-    sha256 cellar: :any, arm64_linux:       "d4501020fee29afdbbd43d296cb405eacc76e96ac952c67a5c2a18c44919fb78"
-    sha256 cellar: :any, x86_64_linux:      "24c46483c77fb72d9a2980df39793ac8f1a8a4e9c70440db36efb744741e0d8e"
+    manifest_sha256 "25cdeb3257d3d1802bb4ef652eb13bc8ef14d49497a21e8005a1c543c2065022"
+    sha256 cellar: :any, arm64_golden_gate: "ac83f4ce71e7110031477cf1619eaf4fa329871ffbaec397340d13cfeaa33496"
+    sha256 cellar: :any, arm64_tahoe:       "d6c0895831aade6dd8854c74d4f5649d1ea7d1f2e5505258a88461c857d664ff"
+    sha256 cellar: :any, arm64_sequoia:     "2ef5a08da461e6c29fdc156698291bec093b05c5659709792dd5b19f970a96b6"
+    sha256 cellar: :any, arm64_linux:       "18e28289b120e149229293bcf3ac5d089226fa6d698683df68c9e15626f2694b"
+    sha256 cellar: :any, x86_64_linux:      "48b776241df6d328b64ecb92771ed8e4d7e960288fd20b3b56f0818bd57b1355"
   end
 
   depends_on "pkgconf" => :build
