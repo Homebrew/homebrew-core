@@ -1,18 +1,18 @@
 class Mpd < Formula
   desc "Music Player Daemon"
   homepage "https://www.musicpd.org/"
-  url "https://github.com/MusicPlayerDaemon/MPD/archive/refs/tags/v0.25.tar.gz"
-  sha256 "14c021527ee4ab1dc722772db0b5d3e8e0eede13ef15b658fd79d431dc82e4e5"
+  url "https://github.com/MusicPlayerDaemon/MPD/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "09d6c39590f5661018a9a9355b1cd2c229655e793bfdf9bb64356f306ce77fcb"
   license "GPL-2.0-or-later"
   head "https://github.com/MusicPlayerDaemon/MPD.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fa73b80df26135fe7580d4a40a4ee7ef8b041cb883c6f111c22cd58773eb0347"
-    sha256 cellar: :any, arm64_golden_gate: "0921671e385e1653675da4c9fbd5b57c2d3de163253c075b4d90eec1505b340e"
-    sha256 cellar: :any, arm64_tahoe:       "e281695cb277928cf97d7aed7141fe543f0af27868c01580c353c8534f5634be"
-    sha256 cellar: :any, arm64_sequoia:     "f40cf533c163a973eee01bdb912e72b30dd74061b2b196bd9ed1848a8db4e9a0"
-    sha256 cellar: :any, arm64_linux:       "8b40d5344c11eb10cbdb24d7b7b66e7a387153ea2801fd65e526401e685d4f3a"
-    sha256 cellar: :any, x86_64_linux:      "35198d13dc3b289ce9cd6834a7873d893a3dacaea5652b286687711e28fd63dc"
+    manifest_sha256 "182d0596651e6ce5fc3d3cd0bfd2891f918ec12fe99fc87cd82cba1daa4d1a1c"
+    sha256 cellar: :any, arm64_golden_gate: "ab9b8b4c38d8f6410634eca13be5b69a693e88c09732648cc81cd8065419a737"
+    sha256 cellar: :any, arm64_tahoe:       "31a6c0a6a67fdbfa5f3dea0b4e68cd1e2ca87723320d467aa1eafef86af8eab4"
+    sha256 cellar: :any, arm64_sequoia:     "e88b8a2e5f089024d0fdf68e150ade8fc422d8805313d29f6ce780d28feebbe5"
+    sha256 cellar: :any, arm64_linux:       "0b59463da52ea4761009938c462f72c213aa75df1c9fc2174608549de666814f"
+    sha256 cellar: :any, x86_64_linux:      "58f3d01cca5c59a2d5595c30f80771ebf85efd39ca8470f4ea00eda7a94875e9"
   end
 
   depends_on "meson" => :build
