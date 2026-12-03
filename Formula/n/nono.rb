@@ -1,8 +1,8 @@
 class Nono < Formula
   desc "Capability-based sandbox shell for AI agents with OS-enforced isolation"
   homepage "https://nono.sh"
-  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.82.0.tar.gz"
-  sha256 "7a2db3faa14a6218d336d62ed14e0447a9876c3a26478dab25854929774cd680"
+  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.83.0.tar.gz"
+  sha256 "d9b86a4d0228b0a9810480ee09fe5344a623c6698eb48439102d21bf903f8551"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Nono < Formula
   end
 
   bottle do
-    manifest_sha256 "9ec1d3b2358e96a27fd0955a70242e5ec77be748a3e5bd9aa43c56bcc3265f31"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b2561479b9f4511afe0aaa0f31a750924520a55fdf55f74e57e77d8fb47fa55"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc941ac53eb2db39d5e7a9fc2dac8bd759488700402d2940827309f56b12702a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40f98cd85f78f366a4390ff181963afe7df01fbb0263d3e5163509883c0b1563"
-    sha256 cellar: :any,                 arm64_linux:       "63ec3073004c8a51b8931c569012c252e91ead81673c0c4ea4bdd0b10fd0b63d"
-    sha256 cellar: :any,                 x86_64_linux:      "55f7ca8e5430cfbfcdea57974818df968f2de5bb250cdda99b2f6c5cf7b081ac"
+    manifest_sha256 "091b0536f9e91f475790fc1fd531a05572b513b955bb0ce3ba19366632aa2988"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d909f4b1dfe46318eabe55ee9f426384c46474af75298dffeff8ae2e2c58ab27"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "004c86b7a57b4dbe1d6ce373f2d6d8a3a2a258a5c79788d4385fcedd10816b17"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3075c00901013c2db20c79b5dd4406700cc7ca9c53bafc08746c09d14eb8ff40"
+    sha256 cellar: :any,                 arm64_linux:       "f2c737389c1769f3a2537051468a5d8c233a90bbbf8f4311c3b9ded45be69a6c"
+    sha256 cellar: :any,                 x86_64_linux:      "786885d97e5b7814058b5de60ca9f72997b0279dbe0b3d8506d60e45503742dd"
   end
 
   depends_on "pkgconf" => :build
