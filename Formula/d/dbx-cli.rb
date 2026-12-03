@@ -11,12 +11,12 @@ class DbxCli < Formula
   end
 
   bottle do
-    manifest_sha256 "ef5c68beff8ed9eb1b7b8389f526b479c952546984dd5cc068d0fe61792b3b20"
-    sha256 cellar: :any, arm64_golden_gate: "00f8fcadca7301015dae0edfa3ee88e3ceeba8515b900449e68a2a45e59c9525"
-    sha256 cellar: :any, arm64_tahoe:       "b48e5b6ae0903aacf39b98c4129717944ddf5aa7ef6f1feebab85782a23df6c1"
-    sha256 cellar: :any, arm64_sequoia:     "9ca18d584a7bfe413ad23b46c4a58b2b09782070cbccbc497097cf14c64dca71"
-    sha256 cellar: :any, arm64_linux:       "bd76956f1bca4fc7a85385c12a17966d72a651c2da96ce91b791e379228d64ce"
-    sha256 cellar: :any, x86_64_linux:      "f42f08be07c1ebafe5f99be9a8f171775046eb27c7ea831cea24eaf57187bcdc"
+    manifest_sha256 "66ea71899559f4bedf11c7491174c515507414c20f0247fb1d79da20d357e6d3"
+    sha256 cellar: :any, arm64_golden_gate: "5e3f9c6928145e7d2240dd7ee2617bd91e3809aa0f056a88b95c76e138771b1e"
+    sha256 cellar: :any, arm64_tahoe:       "a79b3bc683c88b9216edd200eee48b923bdf833565916d1457a8b993aebf49ef"
+    sha256 cellar: :any, arm64_sequoia:     "cec824f18b72847d507d5803545463906b3b83883f22185d1796bade58d687dc"
+    sha256 cellar: :any, arm64_linux:       "460fdaa35e50847d9f47cd4d24d63a22572ab72bb8af4344a32ddab3f9591581"
+    sha256 cellar: :any, x86_64_linux:      "04640c21ee9f690a73020888aa01ba0556fda8f775c67b406d9e45c5e064f09d"
   end
 
   depends_on "pkgconf" => :build
