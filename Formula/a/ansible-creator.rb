@@ -3,8 +3,8 @@ class AnsibleCreator < Formula
 
   desc "CLI tool for scaffolding Ansible Content"
   homepage "https://ansible.readthedocs.io/projects/creator/"
-  url "https://files.pythonhosted.org/packages/7e/51/0092ba38b3dda96dcf626d5df9b8238c92332dc36605d40820a7f66ae9c4/ansible_creator-26.11.1.tar.gz"
-  sha256 "99eebe6dba30539eb76549d2bdcaee692dd0b2b48e6f942abc5728ce2ec9f4e5"
+  url "https://files.pythonhosted.org/packages/6f/e8/94dcf7ef40fd25ed5ca8eba7da9016228b7c2ce9a34b55fa11cf28d56682/ansible_creator-26.12.0.tar.gz"
+  sha256 "7fe95779ed08c90a4bdbfe6110a21c52afc21b9af97de0bb2cc6b2bdcc4f191b"
   license "Apache-2.0"
 
   bottle do
