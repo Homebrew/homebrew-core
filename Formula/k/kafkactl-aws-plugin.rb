@@ -6,16 +6,12 @@ class KafkactlAwsPlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "0f4d7ba18d37a76559e694ff45bd459655f5ef5c14ec192aa868f18bc62fa578"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "344710e82c65451cfb7a29fcf69c79f6649e82cbdc4923489276305a94818daf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e838d485a417e87c9e482776ceab356ad7dce0274fda032766c2b82488c94bd7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ac140f12e3dc048b7017d32738dc76a618ba535a531f78ade73ae48561e1748"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "1ac140f12e3dc048b7017d32738dc76a618ba535a531f78ade73ae48561e1748"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "1ac140f12e3dc048b7017d32738dc76a618ba535a531f78ade73ae48561e1748"
-    sha256 cellar: :any_skip_relocation, sonoma:            "b37d14848bd63b210d5372b65d24d816555f9d944866acd7ac17e94123b3472a"
-    sha256 cellar: :any_skip_relocation, ventura:           "b37d14848bd63b210d5372b65d24d816555f9d944866acd7ac17e94123b3472a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b680ae3be1e51255b083f308540b469bcdde603747c25ef79a10f6237817919"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7c767ccab3c413b187272ebe7934d86990adbeec58bdba4d6a2b54f8b1b2efbc"
+    manifest_sha256 "85a64e12d450171bb0e73184cd80ef95a21668a45af68d99eaec52055df0484f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88991c3250be198ff0ec35da518ff45c6dae53885269725ed51813716f130b90"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88991c3250be198ff0ec35da518ff45c6dae53885269725ed51813716f130b90"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88991c3250be198ff0ec35da518ff45c6dae53885269725ed51813716f130b90"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56b7a011d5f82c825840bcc397fb1cad486e9a3a359b319dd68369012beb9047"
+    sha256 cellar: :any,                 x86_64_linux:      "76bc5ae69c3931475f1bbc66ad167ecfbef504aaa2540a83cbc999fd23890190"
   end
 
   depends_on "go" => :build
