@@ -14,12 +14,13 @@ class Trinity < Formula
   end
 
   bottle do
-    manifest_sha256 "f12e29af77870d5fef652d4a5ee6be110b411ec001f27725aedfef6c9731779e"
-    sha256 cellar: :any, arm64_golden_gate: "eac4fe3f132a5e975a38d3fc278c219b483215710d391e3474b43fe5e4780f6b"
-    sha256 cellar: :any, arm64_tahoe:       "1323f89aec5fe444cd9441066e40b3dd434353328a0deec072f2297d5f5eb72a"
-    sha256 cellar: :any, arm64_sequoia:     "57f69593c5b15147f7f149d1bb223c6a05c2c11fe3682726f46b356ead62c40c"
-    sha256 cellar: :any, arm64_linux:       "8c6fdc7b15389cc4f6857d34f5109e03404b1e64ebbc3daf86989a427334cd31"
-    sha256 cellar: :any, x86_64_linux:      "7e595df751588e46714ffed07b5cdd8fdf9546589fb5cf03d49c8a4e61cf5c9a"
+    rebuild 1
+    manifest_sha256 "0bce1aa66ced606956b14009bbbbe7c362aafed1cc223309ea51b0006ffc3e55"
+    sha256 cellar: :any, arm64_golden_gate: "0b5cc6b730660fd1abe3250192f29d1861e785ba55e6bfa6d65b9f727184f30d"
+    sha256 cellar: :any, arm64_tahoe:       "f1e499e7ac852fb0dbb1410ac1633e3f6e3102ade371d263fc6cce5a2f3a6654"
+    sha256 cellar: :any, arm64_sequoia:     "88821fb150ad44f8c0685438e30c38f040d1509bfefb9402c0b4d5032f517f42"
+    sha256 cellar: :any, arm64_linux:       "1f894f3f2a6361fc1ebb2799267fe6057c128e59bc7739c957912ff102e04c2e"
+    sha256 cellar: :any, x86_64_linux:      "1bd782609fb602104660194063707040fd82c99c1ea4f41ab654e73f8a663a5f"
   end
 
   depends_on "cmake" => :build
@@ -34,7 +35,6 @@ class Trinity < Formula
   depends_on "trimmomatic"
 
   uses_from_macos "perl"
-  uses_from_macos "zlib"
 
   on_macos do
     depends_on "libomp"
