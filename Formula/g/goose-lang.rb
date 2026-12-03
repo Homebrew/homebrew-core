@@ -7,12 +7,12 @@ class GooseLang < Formula
   head "https://github.com/aardappel/goose.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cd504c79c46d6434a5ab4ce7a5c62dcc438026d4ff669456c5d7f5c2f41094c2"
-    sha256 arm64_golden_gate: "28a9e5fee8c539aa2c7737ccfce3f5d3dac632f45a05665b3d2868fa975a28f9"
-    sha256 arm64_tahoe:       "54a2bb55837e0e800801836da97109175855e94e4dc7e5e71dc838d3bd3f429e"
-    sha256 arm64_sequoia:     "c3ab0cae845f314248cd6116f5ad49d52f9b13c5032a4ea7cd8e3b6083b17215"
-    sha256 arm64_linux:       "af6715deb202646c6e0fdaefc85526ba66270809b430fa6992d176a2b02082b7"
-    sha256 x86_64_linux:      "f3c32cd23fd97a2f097318aa18006542fa9bd0fe65c1357d1a47352f5ec89290"
+    manifest_sha256 "f4dc3ef5e2347acbb1d5984e84d6a04761277af47db3babe87f38dcf799234c4"
+    sha256 arm64_golden_gate: "dca0dc8f7ccfe5d2257f0eb0652119e40719556156c03128f8505682041e3f56"
+    sha256 arm64_tahoe:       "2eb0cc46dd879586d418a6075654c988652fb05fb126f23c56eecf0850d01711"
+    sha256 arm64_sequoia:     "4d098c0a06350454218c6163700f42d219039b825382f53e402160902fae1cb6"
+    sha256 arm64_linux:       "c600d7d95d5b5f7b4f9893b076f66182873bd014debc33f5f6a2d68f8de677e0"
+    sha256 x86_64_linux:      "e12be830593ecb3b3dec8f02fe66bce9442e23472ae7a5c546612214baa46215"
   end
 
   depends_on "cmake" => :build
