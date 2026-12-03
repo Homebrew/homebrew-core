@@ -1,8 +1,8 @@
 class KosliCli < Formula
   desc "CLI for managing Kosli"
   homepage "https://docs.kosli.com"
-  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.61.1.tar.gz"
-  sha256 "290520ce62145b65a7c7cc017b341b9a6708cd21822f1687a3d1ce6631012ad6"
+  url "https://github.com/kosli-dev/cli/archive/refs/tags/v2.62.0.tar.gz"
+  sha256 "6cb467f619c3cd8be70ec1c93ee3fcc72d52a91e125a30f7ef3b7e5ff0c1f88f"
   license "MIT"
   head "https://github.com/kosli-dev/cli.git", branch: "main"
 
