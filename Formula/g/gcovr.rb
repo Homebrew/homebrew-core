@@ -9,12 +9,12 @@ class Gcovr < Formula
   head "https://github.com/gcovr/gcovr.git", branch: "main"
 
   bottle do
-    manifest_sha256 "49bea53e8c8ed8dff34acb44c18e9a09f2a473c5e8aea69aad34f2780ebc85e6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfede2b0df62e8e982bc45a2f891e6809becfd22fb52324f80ee8c317a037556"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20ef4bc5d10ea700df93c319c420f663986a4c02dd3e2f2ce1f570669e0a3462"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1c7fcea0a995ac322e619866c38d32379d553ddf06cfe58567f9acfbb0aa71c"
-    sha256 cellar: :any,                 arm64_linux:       "31a36ba0bae1c6503ed7fc75eb9396b4a3085d95d791c1645aa8725fd70783ea"
-    sha256 cellar: :any,                 x86_64_linux:      "abd62c30b86859df50ea264e2480b6a67044bc78b2fde64f57e1cd4f67a39fbb"
+    manifest_sha256 "73d0e7fea542d15e020ab83e1887b6b62cc89ed80ff72255524da46abce898e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5d26b5cc8e8c212256f4e62e8901ec2fb29061237eb71622c00469d37f4d205"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eebb7be4341730fedeb4366786a5b0cfdfdb2f72dfaf24f679ba41bb8d7152bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75c640b02eac8b2fcf1b642e7c8b236c6dead98df6b6e87d9ff5ac0fea9600eb"
+    sha256 cellar: :any,                 arm64_linux:       "2c179fe802b67f28c61702aa2b628948bbfa331464cd41124c201a007d012d8a"
+    sha256 cellar: :any,                 x86_64_linux:      "f8462b5d6e8ff8ebb17eac834cb74840fc66f69f14e35a1d5e8955386a4a10d2"
   end
 
   depends_on "python@3.15"
