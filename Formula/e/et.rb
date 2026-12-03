@@ -4,6 +4,7 @@ class Et < Formula
   url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
   sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "56c979b7a0d16a59373d5e89e021d184e48cbd4a01b2f6983f73e93012ca174a"
@@ -24,6 +25,14 @@ class Et < Formula
   on_linux do
     depends_on "brotli"
     depends_on "zlib-ng-compat"
+  end
+
+  # Fix build missing link to CoreFoundation framework
+  patch do
+    url "https://github.com/MisterTea/EternalTerminal/commit/e9c07c71456c651799fc7318768e40e58387078a.patch?full_index=1"
+    sha256 "d66558b1c6bea83bdc8ce84218835c3911cefc5cf81359b82af12f00e78ba177"
+    type :unofficial
+    resolves "https://github.com/MisterTea/EternalTerminal/pull/941"
   end
 
   allow_network_access! :test
