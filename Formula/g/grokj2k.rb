@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v21.0.0/source-full.tar.gz"
-  sha256 "7d7f388e773ddc7a0215fb1ef5e4a8060edcecf15261518251e1bca6bf850f84"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v21.1.0/source-full.tar.gz"
+  sha256 "c2900f76f5f5f35cf0b49447d2ccbb18df8698a98bd5291481f1e395e2842634"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
@@ -12,16 +12,17 @@ class Grokj2k < Formula
   end
 
   bottle do
-    manifest_sha256 "a7aedc41552c88e16cae18ff21f99d091052959a1144b1a7ae12c000e5814059"
-    sha256 cellar: :any, arm64_golden_gate: "fccb9ac4a283bfa11c9226589782c37dc7f73ec0199aea880aaee52f8bbd8efc"
-    sha256 cellar: :any, arm64_tahoe:       "bafc4b6fdce2a92907104bcec273aaa9e3065e2bfb5bd72c438ad24e4c3fa9d9"
-    sha256 cellar: :any, arm64_sequoia:     "e5181a27a01212f5316110130fe9d7daa0b44b098156f5de5e525d384a36c205"
-    sha256 cellar: :any, arm64_linux:       "6bf284b2480b63945668366c9113541a62e5561649d8829813f66ee3752d8a26"
-    sha256 cellar: :any, x86_64_linux:      "83cce642899b16babc7ecc65f1a48bb33569926b3c378d3565141bc51ae9a131"
+    manifest_sha256 "c7d8a87fee2f0ede5daa03393defaff8e6c24a2a906b6b7e766ab04762595f1e"
+    sha256 cellar: :any, arm64_golden_gate: "6e063882105cc5286aa00fe2e7885800f12b5226e1851bc0cb691be1bcbcea67"
+    sha256 cellar: :any, arm64_tahoe:       "b0dcccd37cf08b3921aa184c793c0cd0244373fd2d11c0e9b36b5d09a4623c13"
+    sha256 cellar: :any, arm64_sequoia:     "7dbb4b1b214f1fc8cbd93714f6b0790f1d9ec1caf755cc3cb29869815fbff0ba"
+    sha256 cellar: :any, arm64_linux:       "bb2b4891b280b06fa610fc19c4ae7972fb85d314435399919b0b53956a74d55c"
+    sha256 cellar: :any, x86_64_linux:      "4faa1c0bab72b3fecacb74ca0672b0307ba8ebaae3c430e995adbae30c900d9d"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "rust" => :build
   depends_on "exiftool" => :test
   depends_on "fmt"
   depends_on "jpeg-turbo"
@@ -55,7 +56,17 @@ class Grokj2k < Formula
     sha256 "d0b9715d79b10b088333350855f9721e3557b38465b1354b0fa67f230f5679f3"
   end
 
+  # Disable SVE in mercury's Highway kernels like the classic ones to fix GCC aarch64 build
+  # https://github.com/GrokImageCompression/grok/issues/449
+  patch :DATA
+
   allow_network_access! :test
+
+  def fetch
+    cd "mercury" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
 
   def install
     # Ensure we use Homebrew libraries
@@ -68,6 +79,7 @@ class Grokj2k < Formula
       -DGRK_BUILD_LCMS2=OFF
       -DGRK_BUILD_LIBPNG=OFF
       -DGRK_BUILD_LIBTIFF=OFF
+      -DGRK_BUILD_PYTHON_SWIG=OFF
       -DSPDLOG_FMT_EXTERNAL=ON
     ]
 
@@ -113,3 +125,58 @@ class Grokj2k < Formula
     end
   end
 end
+
+__END__
+diff --git a/mercury/native/transform/hwy_dwt.cpp b/mercury/native/transform/hwy_dwt.cpp
+index 599b534..7973bd4 100644
+--- a/mercury/native/transform/hwy_dwt.cpp
++++ b/mercury/native/transform/hwy_dwt.cpp
+@@ -1,3 +1,5 @@
++#include "hwy_arm_disable_targets.h"
++
+ #include "transform/dwt_kernels.h"
+ #include <assert.h>
+ #include <cmath>
+diff --git a/mercury/native/transform/hwy_dwt_analysis.cpp b/mercury/native/transform/hwy_dwt_analysis.cpp
+index ff6f254..ebdb451 100644
+--- a/mercury/native/transform/hwy_dwt_analysis.cpp
++++ b/mercury/native/transform/hwy_dwt_analysis.cpp
+@@ -1,3 +1,5 @@
++#include "hwy_arm_disable_targets.h"
++
+ #include "transform/dwt_kernels.h"
+ #include "Forward97Constants.h"
+ 
+diff --git a/mercury/native/transform/hwy_ict.cpp b/mercury/native/transform/hwy_ict.cpp
+index 6490ef3..a34c07b 100644
+--- a/mercury/native/transform/hwy_ict.cpp
++++ b/mercury/native/transform/hwy_ict.cpp
+@@ -1,3 +1,5 @@
++#include "hwy_arm_disable_targets.h"
++
+ #include <cmath>
+ #include <cstdint>
+ #include <vector>
+diff --git a/mercury/native/transform/hwy_quantize.cpp b/mercury/native/transform/hwy_quantize.cpp
+index 218c369..b18f46a 100644
+--- a/mercury/native/transform/hwy_quantize.cpp
++++ b/mercury/native/transform/hwy_quantize.cpp
+@@ -1,3 +1,5 @@
++#include "hwy_arm_disable_targets.h"
++
+ #include <cmath>
+ #include <cstdint>
+ 
+diff --git a/src/lib/core/mercury_encode_oracle.cpp b/src/lib/core/mercury_encode_oracle.cpp
+index e6a9597..7a61481 100644
+--- a/src/lib/core/mercury_encode_oracle.cpp
++++ b/src/lib/core/mercury_encode_oracle.cpp
+@@ -14,6 +14,8 @@
+  *    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include "hwy_arm_disable_targets.h"
++
+ #undef HWY_TARGET_INCLUDE
+ #define HWY_TARGET_INCLUDE "mercury_encode_oracle.cpp"
+ #include <hwy/foreach_target.h>
