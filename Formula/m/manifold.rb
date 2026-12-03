@@ -4,6 +4,7 @@ class Manifold < Formula
   url "https://github.com/elalish/manifold/releases/download/v3.5.5/manifold-3.5.5.tar.gz"
   sha256 "5b5bb677e819a73a7b4ac96bbf95d35120b2fc324bb22446a6b717a30bca82c0"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "04bc46ad1227fa89c6f7fbbb59bf1a75d49a228ef8f0b895e12fc550d6b2bcf6"
