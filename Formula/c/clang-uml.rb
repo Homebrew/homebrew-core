@@ -7,14 +7,12 @@ class ClangUml < Formula
   head "https://github.com/bkryza/clang-uml.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a67d6515c0bdf071f02ee9c59e16b7b2c707c311498c4497290de1221648cfd3"
-    sha256 cellar: :any, arm64_golden_gate: "f5cc2099f1a23b73bf3523722a6193ad3149673f537881469431e88c3ac53cf1"
-    sha256 cellar: :any, arm64_tahoe:       "b0973e4c60640441b2437dbf1300330c2edbd15dacd28d91f36fe2002de78dba"
-    sha256 cellar: :any, arm64_sequoia:     "b0e81d9d8c5bb4b5132d5a2b7a0c2989ab584a7454dc1a740025a51a64ec22b2"
-    sha256 cellar: :any, arm64_sonoma:      "53ffcb31c0cb681a84dffc177b313fdcd2c5edfbe382916d575d9a64aa20221e"
-    sha256 cellar: :any, sonoma:            "058f3a7265843d4cb03ad3a1297498ac84333c5008680f92ec19aefab854cd12"
-    sha256 cellar: :any, arm64_linux:       "9529b1fa7f299dc8c338c521454a85f5ded7ff321edbea04dc2ea6a0602ffc01"
-    sha256 cellar: :any, x86_64_linux:      "fbd208536d3b5d16849d7ce2dcfbbf2e0b54033b3d5e3ba5b5c6b1edb82f1b86"
+    manifest_sha256 "49c408ddc6f26b19b5ae42218293f6f7b4ea6312b0b46232a5c11aa58e2e47e5"
+    sha256 cellar: :any, arm64_golden_gate: "9ca37c16eda458bdaae695481cc86d74c53a6fcf5fd5b0dfceb726be7d60cac0"
+    sha256 cellar: :any, arm64_tahoe:       "f5b1c0fc410bd99f297857bb7392cf65d65a7a2793e665e0a4df9b19375b4f92"
+    sha256 cellar: :any, arm64_sequoia:     "e791ecfaf67cb2c4190ffff7bbd1a171826026c1f2b8aeca2534548752433b2a"
+    sha256 cellar: :any, arm64_linux:       "ea6ef75298af2c2fe42990841a8fef6542e083ad0df024def374add323458a96"
+    sha256 cellar: :any, x86_64_linux:      "b5163f60b2df2469cf7c2359f155450a40e23549a280ce40a601c5fed7bdb2b0"
   end
 
   depends_on "cmake" => [:build, :test]
