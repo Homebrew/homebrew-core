@@ -7,11 +7,12 @@ class Fpm < Formula
   revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "2b91d3c3dd71bf82d76253ae7d1c8930bf920c574f367aacf067863f496afd51"
-    sha256 cellar: :any, arm64_tahoe:       "a19641f1606992444c4f5c0813572397b184cbbe4cf6ffd0b67c02c54f80d5ee"
-    sha256 cellar: :any, arm64_sequoia:     "792c5891be558b482bae3bb0db8909832eae25f8315513c8e2fed213c0a544b2"
-    sha256 cellar: :any, arm64_linux:       "ac37ca985d6824a990a97dc861259b7a09e307c1b834854939540bf3a1e220ce"
-    sha256 cellar: :any, x86_64_linux:      "d8a802c5e9a80570904005ae0849e8717e4e1c569021021bcfcdc94a25d13dcf"
+    manifest_sha256 "76449a327b5891194dfdd47660306ebabe830e1e220956dfca164fb5cf49a13e"
+    sha256 cellar: :any, arm64_golden_gate: "b7a498746d46af0a3b35b629e45bf206c876e86bba476357e4144851cb7210c5"
+    sha256 cellar: :any, arm64_tahoe:       "04e1bea52765003980ec4e81a8301c8da0c8b978cfc728f8dea20305aca7cee8"
+    sha256 cellar: :any, arm64_sequoia:     "76aeaf59efa4af237cd0beba7f47294f1b65342c5c3399d3e093e88c5a2b67d4"
+    sha256 cellar: :any, arm64_linux:       "d634fe8d149579d5025d09e4d0ee1c7bbd7de2dc8ac441d9d08a4e285ae2a796"
+    sha256 cellar: :any, x86_64_linux:      "97d878d50a86448ffdd8cdbfe0cc445650e2464b350238f769fdbc2a3e89a9f4"
   end
 
   depends_on "gcc" # for gfortran
