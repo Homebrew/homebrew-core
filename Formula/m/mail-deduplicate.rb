@@ -9,12 +9,12 @@ class MailDeduplicate < Formula
   head "https://github.com/kdeldycke/mail-deduplicate.git", branch: "main"
 
   bottle do
-    manifest_sha256 "28ea07f4f9e4a2716cc703594deba70a8c1a73aa574fb2ad10a8a39320f47704"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a49c1ad2c9aba0d3cdbb2a6c9f6a69106c011a8849ac073995994ac3b5a0ec1b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "df4a19c4bc69566e9603fd12f4dafe3e051f239ad517849a93f6cd4c131fa732"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f30f3105a394f3692cf7d68dff5d5802899581a3d222990e91c572dccc2a4d11"
-    sha256 cellar: :any,                 arm64_linux:       "6955fc158574c3d7c6c759c410163279788db7e67bdae5d55144dc9b79f8d817"
-    sha256 cellar: :any,                 x86_64_linux:      "6e69963fcd9cc7cf0008c8c08c6031e03297f0fd701741b03a9038d8a3c515c6"
+    manifest_sha256 "84e3013bc9a6f8390a41774392da99b1c24506f89746490c45394713f4fe4258"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db22df3c9625adeed7fb2f6768f0dd3f254d76b5afac1d96957862ce91470b41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac89cbf0f4b9e036b590fbe3f1c574b1092c248cd9fcdbe676139055887ac34c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3dba98cafb8695a7d0d38d66b89a95b1d1c8f3b0613e9e82369cb3ed84af2c2c"
+    sha256 cellar: :any,                 arm64_linux:       "533b6df528d758d8fa29480e18c95aa75bb6d54403da9a4da8bb3a9dc672b44f"
+    sha256 cellar: :any,                 x86_64_linux:      "83ff2c9765b28f07b20f66ab1edb52caa6a46716395698d765980191b5d984ca"
   end
 
   depends_on "rust" => :build # for click_extra > uv_build
