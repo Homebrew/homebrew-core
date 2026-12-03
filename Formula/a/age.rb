@@ -1,20 +1,19 @@
 class Age < Formula
   desc "Simple, modern, secure file encryption"
   homepage "https://github.com/FiloSottile/age"
-  url "https://github.com/FiloSottile/age/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "b07c28c6c4bdafa272073a310b75bc22c49da8904585a89c30e5ca4233e63843"
+  url "https://github.com/FiloSottile/age/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/FiloSottile/age.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "26b26360b892e7e5ac7a1373a6b371a804a8f954de862e8f1064d4f875499ea0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be936f9451d194d8c96df7b12e6ab75b60919d794b934cc2b58e8be7c3459f9c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be936f9451d194d8c96df7b12e6ab75b60919d794b934cc2b58e8be7c3459f9c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "be936f9451d194d8c96df7b12e6ab75b60919d794b934cc2b58e8be7c3459f9c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d81433310344d11fbb32059238f6600153601ffe6495b43ac32203b6fef4b5eb"
-    sha256 cellar: :any,                 x86_64_linux:      "9ed9a65cc817d529b9d5e53044d77d133735f4ecd5e0a54f2b5552830b38f82d"
+    manifest_sha256 "f29ae7dba8d2da797b5c7406ef6896b2281f7a3e63b4c7fd3f5456af6eeccbe0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5b70465cea2b44bb074c7584443c50ce52edac39fa07d5c4593ab585da548dfd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b70465cea2b44bb074c7584443c50ce52edac39fa07d5c4593ab585da548dfd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b70465cea2b44bb074c7584443c50ce52edac39fa07d5c4593ab585da548dfd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b58b470b3d060a61b12edf9c1b6a7280fb2520f0615355bbd0e47c2b80c0e6f"
+    sha256 cellar: :any,                 x86_64_linux:      "820c3c3528b2101ed6bc02ddfc2f50b2e693d2e80ba770fbdee89b78c6f21593"
   end
 
   depends_on "go" => :build
