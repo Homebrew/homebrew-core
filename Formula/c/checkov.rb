@@ -3,8 +3,8 @@ class Checkov < Formula
 
   desc "Prevent cloud misconfigurations during build-time for IaC tools"
   homepage "https://www.checkov.io/"
-  url "https://files.pythonhosted.org/packages/81/dd/fb68b3e7ffad4839724a64a068270aec8ccf79caf75900d0ad57c9de451d/checkov-3.4.12.tar.gz"
-  sha256 "7b1b18ff2acbbee19728477ddd14d051fdc617f27e4200cfc2e526f0264ceb70"
+  url "https://files.pythonhosted.org/packages/0d/24/a99b62691e30eb5114c0daa2778d64019fe9167a37c4eb326b338655c5b2/checkov-3.4.14.tar.gz"
+  sha256 "6d4c8b0608a465c8b97c88b3211c82d70c3ca9972614db300c8305d449cf8398"
   license "Apache-2.0"
 
   livecheck do
@@ -12,12 +12,12 @@ class Checkov < Formula
   end
 
   bottle do
-    manifest_sha256 "83379693175a0ddbd0b49571ddc0dda46ea60dfac9c21f708e351ee74a12cd9f"
-    sha256 cellar: :any, arm64_golden_gate: "a7f3c1e37739a1dcd6b36235673e0a4e06df3f714a38b5f19ff53d87c5071f16"
-    sha256 cellar: :any, arm64_tahoe:       "25a20300babbfeee7440552234d992633ea45c4076bd2cd0886f163fc1e51ece"
-    sha256 cellar: :any, arm64_sequoia:     "bc612d7cfb4a00a63b331e6ecab4f5e4075cce0cbf2428121adda1a751a2abbd"
-    sha256 cellar: :any, arm64_linux:       "c88d4cf0860ff618ec73f4376bd87d18556a323f01d2aa580a32ce3e9a1d3644"
-    sha256 cellar: :any, x86_64_linux:      "821330250cdfa1850253c02660b4aac8f674ba3f3dcbce426abbcce48ffae944"
+    manifest_sha256 "bcc34ecb4bb9e1f27c5d4466065fe5174b826486764800bf39b31ace0b8da26f"
+    sha256 cellar: :any, arm64_golden_gate: "d9e1b9dbad5aeca655abe517c07335833ed71d0eb5313474c1dc625a20383b95"
+    sha256 cellar: :any, arm64_tahoe:       "5548846b0a7f3b6ae5e078f09d0367f70ff3ee5a8a11e9d4b1c4e97fc938b1c6"
+    sha256 cellar: :any, arm64_sequoia:     "3199c6b9764090c9bc1a8867aec6ade479c3ab97ab815093d5146dfd4f580525"
+    sha256 cellar: :any, arm64_linux:       "3a11fe89ea1f7b9636a438efcff509bddacaef71826a7d9cd7eac353b7c50e0f"
+    sha256 cellar: :any, x86_64_linux:      "6eef7200c459927ecf49d625dee2d382a19df3b5855223c21f76083fc16508d7"
   end
 
   depends_on "cmake" => :build # for igraph
@@ -400,8 +400,8 @@ class Checkov < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz"
-    sha256 "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "spdx-tools" do
