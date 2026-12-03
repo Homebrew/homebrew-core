@@ -3,18 +3,18 @@ class Otterdog < Formula
 
   desc "Manage GitHub organizations at scale using an infrastructure as code approach"
   homepage "https://otterdog.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/0e/7c/39a0ca5cf9ca1060d10570564cf77e990d7a161d0f265876fe1d16327782/otterdog-1.8.0.tar.gz"
-  sha256 "ee650753f9e2e13be4e9140b06d010a3b9104b038c7c26c69c65fbe7166c4430"
+  url "https://files.pythonhosted.org/packages/b4/bb/f4a82d88e06d8829b284a21317d45182dbf85a0d3dac6cad6a35ca014f0e/otterdog-1.9.0.tar.gz"
+  sha256 "7fcceff067c5f18ecc15a63f719d4822749de49694129853739182024629b1c9"
   license "EPL-2.0"
   head "https://github.com/eclipse-csi/otterdog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4ca9520bbff724641ebef3c4a912675a9dd0af12d6cd823455f6ecfe88c617ad"
-    sha256 cellar: :any, arm64_golden_gate: "06cdf808293503ec58af17518b9f6e65da22076ee4fc82165421245556a7ed87"
-    sha256 cellar: :any, arm64_tahoe:       "66e816eee0f2aea86fe387acba991887f776be134ccf3ce2bc003da73da4a8f2"
-    sha256 cellar: :any, arm64_sequoia:     "b53f42c6c915254a20f57943fe9a07f2f58d8c35d22c4a2fc03a00fde3bf881c"
-    sha256 cellar: :any, arm64_linux:       "d80d24cc7a91d54b69207b2ffda6d4cbe603375b82e1b5ad79a145ff6be7e8ee"
-    sha256 cellar: :any, x86_64_linux:      "f3a29b01f34631357f4191ffe703092b9f1328f940b45d2835c181bcc7dec4e8"
+    manifest_sha256 "19e9f2e9b30abd89dbad14f304f27397ec6e3a7410ef5b14e5d2aee591183110"
+    sha256 cellar: :any, arm64_golden_gate: "72b17d96f8b1548c698a188c8a0447d2b6fc44c6058466cec013abc17739450b"
+    sha256 cellar: :any, arm64_tahoe:       "56f672596472385cbee8bb08483358b7703cbd7648df333ed15df087c4f2fde5"
+    sha256 cellar: :any, arm64_sequoia:     "3fa935f2ca9a0f3e7f05e2f7c1b6e15c09765d5aa650bb711ac9c9d5ced3985c"
+    sha256 cellar: :any, arm64_linux:       "a391143d55f4d2d53e669d3e634734aa37ee7d0aed01206971f8216dc9924c39"
+    sha256 cellar: :any, x86_64_linux:      "c8f97661c43e32feca72a7886d7c6ab030e0e2ee2e76b5ec3d9a5fb3b93018d1"
   end
 
   depends_on "rust" => :build # for rjsonnet
@@ -28,14 +28,11 @@ class Otterdog < Formula
   pypi_packages exclude_packages: %w[certifi cryptography playwright rpds-py],
                 extra_packages:   %w[greenlet pyee typing-extensions]
 
-  # No sdist on PyPI, so we use the GitHub tarball
-  # Ref: https://github.com/microsoft/playwright-python/issues/2579
   resource "playwright" do
-    url "https://github.com/microsoft/playwright-python/archive/refs/tags/v1.64.1.tar.gz"
-    sha256 "7fb347825975afdeabbf7284a273d2335fd05e64b6a3ed1ec005afaa7b8696a9"
+    url "https://files.pythonhosted.org/packages/b9/33/151d28773e930d0d438b73e5dcd29b418da65150f9ad05ddd772b275395e/playwright-1.65.2.tar.gz"
+    sha256 "8b031f81de9cdbe8550d8fe8b58dba47d96239e53177ee4cd47dab0fff07a87e"
 
-    # We track poetry.lock version while PyPI sdist is not available as it
-    # guarantees a compatible version is installed.
+    # We track poetry.lock version as it guarantees a compatible version is installed.
     livecheck do
       url "https://raw.githubusercontent.com/eclipse-csi/otterdog/refs/tags/v#{LATEST_VERSION}/poetry.lock"
       regex(/name = "playwright"\nversion = "(\d+(?:\.\d+)+)"/i)
@@ -88,8 +85,8 @@ class Otterdog < Formula
   end
 
   resource "asyncer" do
-    url "https://files.pythonhosted.org/packages/95/e3/a9de31596d386b8e76e17c609e20775c6a414cff95d025551aca3c63f282/asyncer-0.0.18.tar.gz"
-    sha256 "dc233a466f85f1bc17dafcdb861b06291b64777a8d9076f7884467cbb66f95ef"
+    url "https://files.pythonhosted.org/packages/33/29/b6e9cc2b554e62535e647065331258a44e3d44e384a09fa0d1178e023d2e/asyncer-0.0.20.tar.gz"
+    sha256 "9e384a3e4ce13cff0caaca9dc0f242c3515ffd38589e8c657f1b80d98bff6fe5"
   end
 
   resource "attrs" do
@@ -98,8 +95,8 @@ class Otterdog < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "chevron" do
@@ -153,8 +150,8 @@ class Otterdog < Formula
   end
 
   resource "jsonata-python" do
-    url "https://files.pythonhosted.org/packages/5b/e1/a1247412b909987479acc5e376c65f975a7daf25ec37e91cc0c8ec5fa74e/jsonata_python-0.7.1.tar.gz"
-    sha256 "c3c4dd3e68d913cf079ed5374cfcc6b249fb33fedaef55b23b14c7168b797e4e"
+    url "https://files.pythonhosted.org/packages/23/cb/b910679e8c0b2b4c4ccb2e6a0b6290666f0945f50224302de943b7f6f679/jsonata_python-0.7.2.tar.gz"
+    sha256 "f976c3bf06a675cf0076f65cbe224af73afdd1ac0f959133c6b0763d2af7b165"
   end
 
   resource "jsonbender" do
@@ -173,8 +170,8 @@ class Otterdog < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
   end
 
   resource "mdurl" do
@@ -198,8 +195,8 @@ class Otterdog < Formula
   end
 
   resource "pyee" do
-    url "https://files.pythonhosted.org/packages/25/f7/c05c22ce87ee176fca235850788cfd1a9241adce21fdfb3326c1ae838bf5/pyee-16.0.1.tar.gz"
-    sha256 "bdc6e9214429ae5ec10b8a51604cf68c363b11cbc105e3da72204fce8c111e59"
+    url "https://files.pythonhosted.org/packages/ab/bc/8d7e802a90112ce62c6cbcdeb519c79b966c528956054fa43b6c2e5e5993/pyee-16.1.0.tar.gz"
+    sha256 "fe092d3a2a66f0f6a277fb227b078d3d849318da9a9d5d2f6576143236e84e48"
   end
 
   resource "pygments" do
@@ -258,8 +255,8 @@ class Otterdog < Formula
   end
 
   resource "url-normalize" do
-    url "https://files.pythonhosted.org/packages/84/d3/af36d36d189cb33237732a7fe6bba2df08189ac8c5975dab0510d5c6a5f2/url_normalize-3.1.0.tar.gz"
-    sha256 "138912833c0005ec77e756ec220590f8971ff046227280790ceb00f5ab9d56b6"
+    url "https://files.pythonhosted.org/packages/6c/1b/0651cd4dc1a2c0b81151a7f0a06ff171e324a2bce47b092121d75fbeb27c/url_normalize-4.0.0.tar.gz"
+    sha256 "52ad9004d6278ea4b581f1cf2f4d016c4873bf3d81fd749b7472ac0206355d05"
   end
 
   resource "urllib3" do
@@ -273,7 +270,6 @@ class Otterdog < Formula
   end
 
   def install
-    ENV["SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PLAYWRIGHT"] = resource("playwright").version
     venv = virtualenv_install_with_resources
 
     generate_completions_from_executable(bin/"otterdog", shell_parameter_format: :click)
@@ -282,9 +278,8 @@ class Otterdog < Formula
     rm(bin/name)
     (bin/name).write_env_script libexec/"bin"/name, PATH: "#{libexec}/bin:${PATH}"
 
-    # Replace bundled node
+    # The sdist driver does not bundle node
     bundled_node = venv.site_packages/"playwright/driver/node"
-    rm(bundled_node)
     ln_sf (formula_opt_bin("node")/"node").relative_path_from(bundled_node.dirname), bundled_node
   end
 
