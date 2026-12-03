@@ -1,18 +1,18 @@
 class LiquidDsp < Formula
   desc "Digital signal processing library for software-defined radios"
   homepage "https://liquidsdr.org/"
-  url "https://github.com/jgaeddert/liquid-dsp/archive/refs/tags/v1.8.3.tar.gz"
-  sha256 "18fa83b73db8bb6fe6ea0376e4b5aecf8645970f4604d10d9dadbf609f3f95e2"
+  url "https://github.com/jgaeddert/liquid-dsp/archive/refs/tags/v1.8.4.tar.gz"
+  sha256 "c1c790b410df539464d99786b1e7af5fcab1376da0bd8d4763a971528ebcd35c"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ea73f254cbca52d63f1bc65643c4abb46273035810e8e22bdb36daa11fea0a02"
-    sha256 cellar: :any, arm64_golden_gate: "08f26b099934aba3db8a1a0c7b312f1fbc05a3790e7469d1e1433edcf972196c"
-    sha256 cellar: :any, arm64_tahoe:       "3edba8c938fce60d57b7cfef877a5cf2e82c5c547b4e748b9731c8048e6b9492"
-    sha256 cellar: :any, arm64_sequoia:     "1625b8ac210ee3edb1bf5763baf33ac8706c43eead41be7e3f3d27ab1a0d71b0"
-    sha256 cellar: :any, arm64_linux:       "270dc966585dccfe228ee8d83e542eb5973f1a0f2880f12268b614e21eef3ae7"
-    sha256 cellar: :any, x86_64_linux:      "a2fa13745f522f7060306acd7aaac916e2220b53c29c290481b4b761cad67f56"
+    manifest_sha256 "6d90ce7484ad8e3ebe37d6831890a634582f07b0fa98cc14ca9e3a8ebce06356"
+    sha256 cellar: :any, arm64_golden_gate: "86da2c2f7d475c7500f79b549747e2fc2c55034966db5405fdc41310cb2cf0d8"
+    sha256 cellar: :any, arm64_tahoe:       "286acb3a3084f90a8e19f2114840590ae382fa58c7e16cad497dbadaa88316d3"
+    sha256 cellar: :any, arm64_sequoia:     "e73b817c3d39b93782c7696f5ddc9bb0ab65ee22c5cba1c821f02ab9b6617b38"
+    sha256 cellar: :any, arm64_linux:       "c0b7e3957f417b435ac8e90f18f270e717a08faeedb449762b7b3e7ada576f60"
+    sha256 cellar: :any, x86_64_linux:      "712c667c40da7aa5347447b7537026696612c30d637186f56ed2ebcb077e7142"
   end
 
   depends_on "autoconf" => :build
