@@ -2,9 +2,9 @@ class Rpiboot < Formula
   desc "Raspberry Pi USB boot tool for Compute Modules"
   homepage "https://github.com/raspberrypi/usbboot"
   url "https://github.com/raspberrypi/usbboot.git",
-      tag:      "20261103-150646",
-      revision: "8639e9da26db78fab8c53058e10b0ff1bf253483"
-  version "20261103-150646"
+      tag:      "20261202-080006",
+      revision: "053c56d3178aedc0be4e1521c72b42e9fd4cdfce"
+  version "20261202-080006"
   license "Apache-2.0"
   head "https://github.com/raspberrypi/usbboot.git", branch: "master"
 
@@ -14,12 +14,12 @@ class Rpiboot < Formula
   end
 
   bottle do
-    manifest_sha256 "a05702fd1a0cd63a7af39aa722ddcce995838f579f2d7e8847f35b297552d252"
-    sha256 arm64_golden_gate: "eb13356c2c0b6ffc0c598b4c5c56330925ce88f3389aaffef2994de01e7e1864"
-    sha256 arm64_tahoe:       "8e4cbde8e831ae6cd56841b54bddb883b62b5395e2c81b11c7da3a4be72324a0"
-    sha256 arm64_sequoia:     "2cbdc1bcdb5fb137a8ad04b0df3a1212136e764ebcd15191e4f9006033d8803c"
-    sha256 arm64_linux:       "f3bc942d4fcb388a8d90e594d10c5ca447f9668ce146d899cf305a16f65a9113"
-    sha256 x86_64_linux:      "3df21f052fb82a1eb3fccdcbfdd5946cb9e8f3e5824e9f9a7f3954f5f03d1585"
+    manifest_sha256 "a8fb729a39595ec5b003519df6f8597bc650a7384d3e24e436e12e6866e41d02"
+    sha256 arm64_golden_gate: "3a21198e53d74e8df2817a368ed5108c34e7da7affdc5534bb0c4f9f695eab2b"
+    sha256 arm64_tahoe:       "b2d1bc799da34dd5244b9d9b806dc9e53ce9d15ad50c1d6218b016d9a387092c"
+    sha256 arm64_sequoia:     "3130dd6a91d96a767cfbb4a3a509008c1898a38924a36a9a1cc16632aaa7b1ed"
+    sha256 arm64_linux:       "3b7a854ef4aecf4c252fdbabb45bae7958886f4d4a0a788e0955927738b19b30"
+    sha256 x86_64_linux:      "00f7044e0762ef726c0ee779c95fe9bb695e213f75334c72cad38975e9089e3e"
   end
 
   depends_on "pkgconf" => :build
