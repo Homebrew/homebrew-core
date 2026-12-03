@@ -1,29 +1,21 @@
 class Netscanner < Formula
   desc "Network scanner with features like WiFi scanning, packetdump and more"
   homepage "https://github.com/Chleba/netscanner"
-  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "626988692b3cab4c66bf5c9a2f61c12c4b14a2bef4ecb0b9f851896f282392d1"
+  url "https://github.com/Chleba/netscanner/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "6ced94f5b68dce49330105e95e0a3404767c4a682822b1359db164f2db36152d"
   license "MIT"
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9b4ef6da14cd8386335b916eb6b1acc80310e947457e3b3f02c418479ebffcca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "963c34f14753ada49433eb0e8c9966e3fb9458a5ec89871203a9ef55f42bd719"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d4b7142a482ea87b5db570510aaf24ad1b0bc062ac384232e6610b927599daf5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94941a56f26b4cc1487f68a62185e11ead0e85250ebbd46b9b297be6a2998982"
-    sha256 cellar: :any,                 arm64_linux:       "3d7f229e88b804e44de20b4b264329be7d69c82af99e76b3c50731d01189a5ae"
-    sha256 cellar: :any,                 x86_64_linux:      "394486ad1b77a34e6b623340d8c3ea7b7921c9fec4f7274ec39ab5f1d9781b69"
+    manifest_sha256 "ee1b963f3cbbd20ed0d1d95e9a4f441c6f03643c649b166722409bd36e3339dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5eda7f50f115c3d0a6c0ca42248a2c3b7db84d2ea0bb8e75477fd2ad9b49880"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10b6a9bcb09c44c73945ba6e0f2884cbb0ea56f1ebaa305dc47d9008e1cafd63"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18a78f52f0d91f1b6e9045f44678e649c3231ff0b0520c3a354d9543d11fe7a9"
+    sha256 cellar: :any,                 arm64_linux:       "281839d81258332ad60a9489edffad8c6040efd273567dc0fc5d619c4d45d84d"
+    sha256 cellar: :any,                 x86_64_linux:      "81f65bbc3dfc01271aadc455e8f8a984fc89b99596a72534f909630aad351b3b"
   end
 
   depends_on "rust" => :build
-
-  # Fix non-Linux build
-  patch do
-    url "https://github.com/Chleba/netscanner/commit/5508008e7388fae5cf28dc72c03acc6da9822ab8.patch?full_index=1"
-    sha256 "b551e25542f4cb1996e446b10a55819438469a8fa36cedac2cae5849edebe7c4"
-    type :unofficial
-    resolves "https://github.com/Chleba/netscanner/pull/65"
-  end
 
   deny_network_access!
 
