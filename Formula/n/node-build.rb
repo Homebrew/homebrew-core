@@ -13,8 +13,8 @@ class NodeBuild < Formula
   end
 
   bottle do
-    manifest_sha256 "625f5f7594e0b179e02d2fa43ec2df1efb18f70172ddfcdd9bc1d58b165dfd09"
-    sha256 cellar: :any_skip_relocation, all: "6e13b4381ed2cff96c6eeed25e0f237d5588480677a036635593ed5829d2021f"
+    manifest_sha256 "e62e2fdb85fc349a9e9147c584d9972af2185434965f54e76f1738329ec6a664"
+    sha256 cellar: :any_skip_relocation, all: "c14eec080f5b3565c3f9094d65abe7d6217b55018bc48e492d7b8c4b11ec34f6"
   end
 
   depends_on "autoconf"
