@@ -1,22 +1,19 @@
 class Shellcheck < Formula
   desc "Static analysis and lint tool, for (ba)sh scripts"
   homepage "https://www.shellcheck.net/"
-  url "https://github.com/koalaman/shellcheck/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "8b07554f92e4fbfc33f1539a1f475f21c6503ceae8f806efcc518b1f529f7102"
+  url "https://github.com/koalaman/shellcheck/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "613e86f171ea29e9078e0503c7a97e0059fec6f9d77f10e314d7c7aea81dac2a"
   license "GPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/koalaman/shellcheck.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "acad5720761e5d8173b0fa64ccc3ecc0a683cdf92ca75c25ecc64911a34363ed"
-    sha256 cellar: :any, arm64_golden_gate: "c25e9bf8d768c22363c476f333d5ba3c890255a057fcdb34b79d860712292359"
-    sha256 cellar: :any, arm64_tahoe:       "102f7f385855df8eabf5c9017b8d729a02a5ccca810aa23e3ae700a46226ab70"
-    sha256 cellar: :any, arm64_sequoia:     "7fda74bb60ad4ea2b2a7a6f75ed9d51457a0e238a6abb8c91ad7ce63f4d4d517"
-    sha256 cellar: :any, arm64_sonoma:      "d2ac9b6f5dbe2917337c850cf36693e9055acbe01d9f8470b351227f00c01c9f"
-    sha256 cellar: :any, sonoma:            "e6bd050611cc5d144bda375f77b047a8d5ac4546b35b5438a02a1f25269ce7e8"
-    sha256 cellar: :any, arm64_linux:       "681253c23aa52c9b6247583b0511ef073794139edf47bae138d148f59a192b79"
-    sha256 cellar: :any, x86_64_linux:      "84c28a6b4fd596e784c0d9a2ae24ee349c5499682faa017b969b58ea36ea43b7"
+    manifest_sha256 "8687410cf1da4f8c531f3ac9c68a9cfa99753cb1f41b5d74cad4bd882bd3c95f"
+    sha256 cellar: :any, arm64_golden_gate: "331c9a6569e280efe67a1af425c8d7fb2aad24d4a15ee2d485e640b3c9b7eef3"
+    sha256 cellar: :any, arm64_tahoe:       "f4bb7b15eea98c898c7d24c4b5fc5ae761051a78c19536329680098a0289a630"
+    sha256 cellar: :any, arm64_sequoia:     "13e470091ae07c804f7ac0dcfcea8045df825d06d3873f16ba1d654df48e4065"
+    sha256 cellar: :any, arm64_linux:       "87d8960b71213bb53c2bc2e6af1c8ec85594f1f3251ed8143cab5d55b51b77b7"
+    sha256 cellar: :any, x86_64_linux:      "7a4797d7b63302c66f30861ba87c3a084521a4e57fe3c6c5adcf4228c4bac8fd"
   end
 
   depends_on "cabal-install" => :build
