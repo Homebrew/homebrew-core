@@ -2,8 +2,8 @@ class Neatvi < Formula
   desc "Clone of ex/vi for editing bidirectional utf-8 text"
   homepage "https://repo.or.cz/neatvi.git"
   url "https://repo.or.cz/neatvi.git",
-      tag:      "20",
-      revision: "99f326adb10b40e53475beecec12e4a4eae92973"
+      tag:      "21",
+      revision: "c45f9d5898fb39cc6d6e7795f90b2e8a4e5840d8"
   license "ISC"
   head "https://repo.or.cz/neatvi.git", branch: "master"
 
