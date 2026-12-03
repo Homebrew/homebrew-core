@@ -1,14 +1,10 @@
 class ClangUml < Formula
   desc "Customizable automatic UML diagram generator for C++ based on Clang"
   homepage "https://github.com/bkryza/clang-uml"
+  url "https://github.com/bkryza/clang-uml/archive/refs/tags/0.7.0.tar.gz"
+  sha256 "791d8e8bafac701eb805ccc4e387f58f5b4ed94d172cd9d83ad8ef4691d20e2e"
   license "Apache-2.0"
-  revision 1
-
-  stable do
-    url "https://github.com/bkryza/clang-uml/archive/refs/tags/0.6.3.tar.gz"
-    sha256 "6bd077062761e18881b5d4a300993243c09730f0cda449a9920333db6e1fccdd"
-    depends_on "llvm@22" # TODO: switch to `depends_on "llvm"` in next release
-  end
+  head "https://github.com/bkryza/clang-uml.git", branch: "master"
 
   bottle do
     manifest_sha256 "a67d6515c0bdf071f02ee9c59e16b7b2c707c311498c4497290de1221648cfd3"
@@ -21,13 +17,9 @@ class ClangUml < Formula
     sha256 cellar: :any, x86_64_linux:      "fbd208536d3b5d16849d7ce2dcfbbf2e0b54033b3d5e3ba5b5c6b1edb82f1b86"
   end
 
-  head do
-    url "https://github.com/bkryza/clang-uml.git", branch: "master"
-    depends_on "llvm"
-  end
-
   depends_on "cmake" => [:build, :test]
   depends_on "pkgconf" => :build
+  depends_on "llvm"
   depends_on "yaml-cpp"
 
   def llvm
