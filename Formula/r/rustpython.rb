@@ -19,12 +19,13 @@ class Rustpython < Formula
   end
 
   bottle do
-    manifest_sha256 "3f82d926c4de81b964354052268cc1e34885a4bf2686a387f4bae670012f1e58"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "027b8d2ac35fc6044ce6a29208a751c28d4886f7f3ba8b1688175b27caaa246d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c023db1f504419fcf1b784d729f8d223fcd4a3aaf569d563b10d5712887cd6a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efc8dd046f37dbef10db87660808e3893792292e04d4f95088f65b53aa10aef8"
-    sha256 cellar: :any,                 arm64_linux:       "41643e1fddef82f23163068ebe0b5d1adea0161be04838266bc053d90c5b0689"
-    sha256 cellar: :any,                 x86_64_linux:      "dbd53494f3e85d61dfd47b0ef14e6ec31858d8ce1e2025a57d36917fe58e6109"
+    rebuild 1
+    manifest_sha256 "5636179983129e2397da3732e6c38c5477114531998f9467805ca394df0f95aa"
+    sha256 cellar: :any, arm64_golden_gate: "32b96826e4b146eb8da9087b901abb0b3de402cfccdc715033caf8594bfb9225"
+    sha256 cellar: :any, arm64_tahoe:       "d7c23a21ed6d900fce850871007411de6f0b16616d2e4617fd96266b7b276bef"
+    sha256 cellar: :any, arm64_sequoia:     "2650563342d31ece6064c9483d2cb5600c9531b76f7579e9ab9592c97c17f50c"
+    sha256 cellar: :any, arm64_linux:       "3c35053b50fa0da6a9cf00645f73679f6da5815b79a21ffd7e062c9eca02f083"
+    sha256 cellar: :any, x86_64_linux:      "056a0156d032e513535752f5329884da65dd2b4a347205053dca018e462a3f1f"
   end
 
   depends_on "pkgconf" => :build
