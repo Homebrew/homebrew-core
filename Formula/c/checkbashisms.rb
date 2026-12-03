@@ -1,8 +1,8 @@
 class Checkbashisms < Formula
   desc "Checks for bashisms in shell scripts"
   homepage "https://launchpad.net/ubuntu/+source/devscripts/"
-  url "https://deb.debian.org/debian/pool/main/d/devscripts/devscripts_2.26.17.tar.xz"
-  sha256 "a4a3d68d8950df21024238fcfe1f71342c7cb96d1de6f7e10595e94be83d066e"
+  url "https://deb.debian.org/debian/pool/main/d/devscripts/devscripts_2.26.18.tar.xz"
+  sha256 "d155c986ded158c93ad6cde9951d93330ed3cc66654599ce9a4780c7cdd197f1"
   license "GPL-2.0-or-later"
 
   livecheck do
