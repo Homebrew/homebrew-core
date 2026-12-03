@@ -1,8 +1,8 @@
 class Joern < Formula
   desc "Open-source code analysis platform based on code property graphs"
   homepage "https://joern.io/"
-  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.697.tar.gz"
-  sha256 "5d44fba50da452971d614e5f94018cc996230aa1252970966170b32bfa021620"
+  url "https://github.com/joernio/joern/archive/refs/tags/v4.0.699.tar.gz"
+  sha256 "ba857156aeea3bbd17e6dbe3010ba6efad8d540e613430ca8b38c91423a4ed01"
   license "Apache-2.0"
 
   livecheck do
