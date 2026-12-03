@@ -1,8 +1,8 @@
 class PopplerQt5 < Formula
   desc "PDF rendering library (based on the xpdf-3.0 code base)"
   homepage "https://poppler.freedesktop.org/"
-  url "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz"
-  sha256 "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb"
+  url "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz"
+  sha256 "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024"
   license any_of: ["GPL-2.0-only", "GPL-3.0-only"] # see README-XPDF
   compatibility_version 1
   head "https://gitlab.freedesktop.org/poppler/poppler.git", branch: "master"
@@ -12,12 +12,12 @@ class PopplerQt5 < Formula
   end
 
   bottle do
-    manifest_sha256 "3a6023c175355a2ae5e2ae15da78f59937a61494d18a3016f1d1507182334a50"
-    sha256 arm64_golden_gate: "0dd8c7299696e57082a9d1a658683387e1d169319ea7862568cbd2be58eb9962"
-    sha256 arm64_tahoe:       "b50865fc7a24cca785d631a1f90e323ae2ced9d3bf0c81501819681671c965d6"
-    sha256 arm64_sequoia:     "9995018eef291b5be4bb4b1f8eca9247bb36538925dc88ea6599e34d304352d6"
-    sha256 arm64_linux:       "7a78521a1f84b8cd4422ea0be143512df8d181cc7385a3574ff17be228b42871"
-    sha256 x86_64_linux:      "710d6e3f9472654af9b91059e35e82068b49efc88d3b45f3ff06dad6abcd46c2"
+    manifest_sha256 "3407acc8f9df3c3721189e448a9fe81faaa7ea16509c51e4f6660baa730f96c8"
+    sha256 arm64_golden_gate: "eb5c9bb7524754642e3c1358662c2977bb67a5c8cba9eb749c90c3cf6f585d08"
+    sha256 arm64_tahoe:       "0ec4bfb1770667ec1f16f9d02d7d2fa0419e5eca73953dafcc45076de53bf045"
+    sha256 arm64_sequoia:     "9dcb0f493aa2995442fb1630bcda69b19f7a7facd39c758728fa706cb7beb283"
+    sha256 arm64_linux:       "cd371785aed8cdf73758794db1ccadeb2bd1d697e3990dd64d9b90733d13e02a"
+    sha256 x86_64_linux:      "7ce21994e054df9ab500caf55cdb90f3e0e4e661d68a31cb3bf5d0ff6582755e"
   end
 
   keg_only "it conflicts with poppler"
