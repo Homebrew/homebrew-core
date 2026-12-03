@@ -15,13 +15,12 @@ class Openvino < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "3c499a5ce367febbadedc3c9104efa9254cc6863814fa0f975c2e8b9379a1cea"
-    sha256 cellar: :any, arm64_golden_gate: "bba2087a097ef23ec6a58e170801237b66f812b41f5488ab77351400e6d63bcf"
-    sha256 cellar: :any, arm64_tahoe:       "782dac2200a720cbec5d8c4574a28a1adf56997de8bb9db43b3f678d45f6e5d6"
-    sha256 cellar: :any, arm64_sequoia:     "b8d16f1e2d74a103bc21c41127bc841919f13b6b50e476950a74127e5685192b"
-    sha256               arm64_linux:       "665cbf2ff641a2303f075e0d0547f309b6b1b6c19b2222894b0fd75c8fca58ce"
-    sha256               x86_64_linux:      "9084b9d40121d38337fd3fa83519c2ba9e24bf51cfb8f44b3817a7d2df86c48a"
+    manifest_sha256 "a4a4dfd0115831235f4bdc3e7348f616d5b2a5262cd0af4e828bda7d1168f9af"
+    sha256 cellar: :any, arm64_golden_gate: "9ce948eecd7a2a2318c6e957d63338aaf570396eb8a039dd36adb990e687cb20"
+    sha256 cellar: :any, arm64_tahoe:       "5e22850280a2ecf81cdec78ad74da0adf78c41eb857d0f96f79c71bc47e29b07"
+    sha256 cellar: :any, arm64_sequoia:     "13878b091aab0ddcb62a38446a603e911aa67b50755c40f5311130866930fadb"
+    sha256               arm64_linux:       "71e5acfacafc58a1742a4e86a3161a790f23d9a06571a04b7d5dd81996352f26"
+    sha256               x86_64_linux:      "b3ae905d2a5fa5cb7a19d08e1a1c0ed8aa4160fe25f6d71526fa135af45220c5"
   end
 
   depends_on "cmake" => [:build, :test]
