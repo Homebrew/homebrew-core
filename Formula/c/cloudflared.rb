@@ -1,8 +1,8 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.11.2.tar.gz"
-  sha256 "e135894809a639d248f46636088ea8b659ed4d063be4873a541b2d9c2de36790"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.0.tar.gz"
+  sha256 "9fc06845ea8ca992ecdfb08874253a38020bb978693b4446822f8f004d19547f"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
