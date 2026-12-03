@@ -12,12 +12,12 @@ class StripeCli < Formula
   end
 
   bottle do
-    manifest_sha256 "1c514ec3f54c2f0ffd4fb1d197d07f38e38fbe38dfe59ba7154986f3737611ed"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9558f259c59df78d238e73ba6989e85c392fb7f35ae828fe8831c73cc99da3ac"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9558f259c59df78d238e73ba6989e85c392fb7f35ae828fe8831c73cc99da3ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9558f259c59df78d238e73ba6989e85c392fb7f35ae828fe8831c73cc99da3ac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5755f000ed1e000264f0a1d7c2839a5899765f5716444d52c32445b6dbc20262"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b991404bd114af3a1bd995fb67f21c0fb9b492db7b350e8b5684d4f5cd70fdce"
+    manifest_sha256 "0cac99ddd00f0755ec975e40e01bc470b035d4cb8b505b1aec0c4fe80e4c8fa8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "915d9aa56d70a1e5a168b6969e607214344ec631290981e7316cc32547603aad"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "915d9aa56d70a1e5a168b6969e607214344ec631290981e7316cc32547603aad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "915d9aa56d70a1e5a168b6969e607214344ec631290981e7316cc32547603aad"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b4f72ff1ecea108afb475aac595083e9963b643b1ec5f5dae31b3c8c503ac220"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fa01c4ab3ad29c3d4cf76d05736330eaadb0f6419451391aac9014576233e1ba"
   end
 
   depends_on "go" => :build
