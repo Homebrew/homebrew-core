@@ -1,8 +1,8 @@
 class Titus < Formula
   desc "High-performance secrets scanner"
   homepage "https://github.com/praetorian-inc/titus"
-  url "https://github.com/praetorian-inc/titus/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "00b22bc9896f36351259153989ef1a5d1061598e56dfb009097e5a5115742fd5"
+  url "https://github.com/praetorian-inc/titus/archive/refs/tags/v1.3.1.tar.gz"
+  sha256 "67aecf377180bcd3e60969e2e4f860950e67d62f7af148e3c18719b6f285d52f"
   license "Apache-2.0"
 
   bottle do
