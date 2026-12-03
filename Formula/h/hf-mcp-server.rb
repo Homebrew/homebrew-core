@@ -1,17 +1,17 @@
 class HfMcpServer < Formula
   desc "MCP Server for Hugging Face"
   homepage "https://github.com/evalstate/hf-mcp-server"
-  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.2.tgz"
-  sha256 "0bcc7093b3f0d21d92a27bb60d42a2056c599d9ddd2d0d3c32c417a1ce31d3b0"
+  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.3.tgz"
+  sha256 "157ea73ba3b8d3cd731d21e07e8ff68a9d5776e95913ca1d5bb8640ab4ea1c67"
   license "MIT"
 
   bottle do
-    manifest_sha256 "8a9fcf67ba68183aef0682cffb469ca7acc729f0432c461b6ba3346b84c5efbd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3854a5beffb64f842247a706c0830f312a2f7d17e9a812ea25d02f461396bf1d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3854a5beffb64f842247a706c0830f312a2f7d17e9a812ea25d02f461396bf1d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3854a5beffb64f842247a706c0830f312a2f7d17e9a812ea25d02f461396bf1d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d36f54def6d3fdbce646642dce0dc34c010f502b2b98596072a4cc3e7c5cb2fc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d36f54def6d3fdbce646642dce0dc34c010f502b2b98596072a4cc3e7c5cb2fc"
+    manifest_sha256 "451425bbb57b1ad72253e007f9757513b5ecb0bccd2434a0bf6db8fa8e81788a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e595714c04581f19f5f848ea4d6f9a8493fe1b72815e61ff414d250505ec0401"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e595714c04581f19f5f848ea4d6f9a8493fe1b72815e61ff414d250505ec0401"
   end
 
   depends_on "node"
