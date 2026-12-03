@@ -1,8 +1,8 @@
 class Cryptominisat < Formula
   desc "Advanced SAT solver"
   homepage "https://www.msoos.org/cryptominisat5/"
-  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.0.tar.gz"
-  sha256 "44b960a43c4eefc7f800ab5f3ec5c43f670c669e6bdec6a87b49138fedb0c34b"
+  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.1.tar.gz"
+  sha256 "4ab7054aa1821e34badd0954fc352110bed1403de34d23066fb61321f0e5315b"
   # Everything that's needed to run/build/install/link the system is MIT licensed. This allows
   # easy distribution and running of the system everywhere.
   license "MIT"
@@ -33,31 +33,33 @@ class Cryptominisat < Formula
 
   # Currently using revision in flake.lock
   resource "cadical" do
-    url "https://github.com/meelgroup/cadical/archive/818c9562f114b315a9246ced943b66b60b38e8fb.tar.gz"
-    version "818c9562f114b315a9246ced943b66b60b38e8fb"
-    sha256 "beaeb17a751db88d5384b35d65be82501d94cf60f758b768b59bfb2b437cb34b"
+    url "https://github.com/meelgroup/cadical/archive/c3fa517de47e7089cd80b491397cd333b1938302.tar.gz"
+    version "c3fa517de47e7089cd80b491397cd333b1938302"
+    sha256 "d780b28c82f631aae161ba47814dbceefb52270a1e6996c1b80caf8924b5f430"
 
     livecheck do
       url "https://raw.githubusercontent.com/msoos/cryptominisat/refs/tags/release/v#{LATEST_VERSION}/flake.lock"
       strategy :json do |json|
-        json.dig("nodes", "cadical", "locked", "rev")
+        json.dig("nodes", "meel-cadical", "locked", "rev")
       end
     end
   end
 
   # Currently using revision in flake.lock
   resource "cadiback" do
-    url "https://github.com/meelgroup/cadiback/archive/802e1f6d34b6e613828e591a8359298cd99e6429.tar.gz"
-    version "802e1f6d34b6e613828e591a8359298cd99e6429"
-    sha256 "e9b29931f4d8e12a18eb12b862054af462332cf747be174eb9f7bdfdf4658918"
+    url "https://github.com/meelgroup/cadiback/archive/a214a0e5ef5de1274489cefae5598662160768e4.tar.gz"
+    version "a214a0e5ef5de1274489cefae5598662160768e4"
+    sha256 "c4169e0701111eaf7667461dd7796f8b9d868dc3148abfbd325d033dcd7b93ce"
 
     livecheck do
       url "https://raw.githubusercontent.com/msoos/cryptominisat/refs/tags/release/v#{LATEST_VERSION}/flake.lock"
       strategy :json do |json|
-        json.dig("nodes", "cadiback", "locked", "rev")
+        json.dig("nodes", "meel-cadiback", "locked", "rev")
       end
     end
   end
+
+  deny_network_access!
 
   def install
     # fix audit failure with `lib/libcryptominisat5.5.7.dylib`
