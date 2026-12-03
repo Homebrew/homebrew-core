@@ -1,20 +1,19 @@
 class Trimmomatic < Formula
   desc "Flexible read trimming tool for Illumina NGS data"
   homepage "https://github.com/usadellab/Trimmomatic"
-  url "https://github.com/usadellab/Trimmomatic/archive/refs/tags/v0.41.tar.gz"
-  sha256 "ad4cd81f665a6b8b066fc9513cd4a13612fa98f06ada27988473248ee6110ad3"
+  url "https://github.com/usadellab/Trimmomatic/archive/refs/tags/v0.42.tar.gz"
+  sha256 "f113a8768dc5cc7704996189d830c8c778b3a74deb58418e3125d7cff66f16ac"
   license "GPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/usadellab/Trimmomatic.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4248f1a90af7ed8ab425532a42f350e3a4920c53276a1e20583db92fa9f27927"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8530f122c9b7b889fa38ebe80bef56c9400b2b557b95cfdffb5e88dd2f85bcc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8530f122c9b7b889fa38ebe80bef56c9400b2b557b95cfdffb5e88dd2f85bcc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8530f122c9b7b889fa38ebe80bef56c9400b2b557b95cfdffb5e88dd2f85bcc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca9d296a07cb43aab7038aa9c110589ed5669fb544445cf1caea992207a173b5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca9d296a07cb43aab7038aa9c110589ed5669fb544445cf1caea992207a173b5"
+    manifest_sha256 "54765afd1e4c68c8bd3b4d7bf9f652f49a07188116b714951e16d80bb8f4258b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10069b436696e2841e9a8ece91c5fc09f92f59c4a4767d8f5b2e357bfab51041"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10069b436696e2841e9a8ece91c5fc09f92f59c4a4767d8f5b2e357bfab51041"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10069b436696e2841e9a8ece91c5fc09f92f59c4a4767d8f5b2e357bfab51041"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "94bb3ab6900a777ad0f7c922ef0634121fe443bce4a45205310465d4c38a9e27"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "94bb3ab6900a777ad0f7c922ef0634121fe443bce4a45205310465d4c38a9e27"
   end
 
   depends_on "maven" => :build
