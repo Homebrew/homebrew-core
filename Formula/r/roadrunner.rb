@@ -1,8 +1,8 @@
 class Roadrunner < Formula
   desc "High-performance PHP application server, load-balancer and process manager"
   homepage "https://docs.roadrunner.dev/docs"
-  url "https://github.com/roadrunner-server/roadrunner/archive/refs/tags/v3.3.1.tar.gz"
-  sha256 "1931574ff51df646706d21cef68a7eebfe5d84534437663c53afcaf149f815ba"
+  url "https://github.com/roadrunner-server/roadrunner/archive/refs/tags/v3.3.2.tar.gz"
+  sha256 "f60534c2d804cdcdc169fc592d950d41da8a4bc1455f21f63f089176626eac90"
   license "MIT"
   version_scheme 1
   head "https://github.com/roadrunner-server/roadrunner.git", branch: "master"
