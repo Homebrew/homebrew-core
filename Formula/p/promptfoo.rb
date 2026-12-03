@@ -1,8 +1,8 @@
 class Promptfoo < Formula
   desc "Test your LLM app locally"
   homepage "https://promptfoo.dev/"
-  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.126.0.tgz"
-  sha256 "2dac1d087ced6e44e753c666952bdb2df9b456688bdc5a8fbfe6c1acf4159272"
+  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.127.0.tgz"
+  sha256 "369d1f9d06583e2763c8df8604a78110b5699c6f569859a995129bebdb45f7d9"
   license "MIT"
 
   bottle do
