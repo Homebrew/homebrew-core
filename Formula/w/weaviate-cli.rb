@@ -3,18 +3,17 @@ class WeaviateCli < Formula
 
   desc "Command-line interface for managing and interacting with Weaviate"
   homepage "https://pypi.org/project/weaviate-cli/"
-  url "https://files.pythonhosted.org/packages/a1/e8/4de5b5a3ebc1f1b20512159bda3c0379efe0f291eee2cbc876877ee560ba/weaviate_cli-3.4.2.tar.gz"
-  sha256 "eb4a3686a45d48bd2f8833af676b2f1c25effd43ef556ec28535b07fce44ce5c"
+  url "https://files.pythonhosted.org/packages/5f/08/ef2139784a0d3671be7ab9284c942aa49880eb1a43b49a160a8a444e98e8/weaviate_cli-3.4.3.tar.gz"
+  sha256 "0fee13211f4d36015b25d8e489d031074175daf4de6942a423b217eef72dceb8"
   license "BSD-3-Clause"
-  revision 2
 
   bottle do
-    manifest_sha256 "76c857a8584df41a2e96c0db1f76763c50c1f0a95c44e82ad60e5c650cadc481"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11eeee40c50a0965357b602e7c0161987fec500eedf0c43f4ed3eca01b0b3b50"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "199a6248ac4f2d317a79e752c7958168d79ae2b0868100da5938968c02d54459"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d056f1f80e579d1532b0ff111ab24b0e60b24d6bd63833399cc4d30bc40eec3e"
-    sha256 cellar: :any,                 arm64_linux:       "71e69dbdb9f683147eca27870bfec8008c52c0641fe72a7a91b6e280decc00b9"
-    sha256 cellar: :any,                 x86_64_linux:      "173d7cb72738969919f1a4eff1e4bfebe81a870dc7dd26f3256ecc3207348f3d"
+    manifest_sha256 "e838719b4bdd8cbe9cdfd5d7db227d9e737a3bea10fe93bd6d04543fadff48ec"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f004ad5a231970d089075f4d7207733604a36637985e5ac4817d3b0361ab213"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1a3de75bfefcde57f4b6ef0f74ac1810e068f5685d746064c5ebb95ee8dcf02"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "31dcd50a81c21c1c132bf34477b3c27a6f528cd9801c182fb02f84b95a375e57"
+    sha256 cellar: :any,                 arm64_linux:       "5caa2ac23e4bf6520c6af5275a39edb668533e0df1460d4eebf2f5de3f58e08d"
+    sha256 cellar: :any,                 x86_64_linux:      "d0e3f1f0f4aa95ceb3bc80fe16ad757a61d8c0af8fac2b2cfdbb2a4c48ee340f"
   end
 
   depends_on "cmake" => :build # contourpy
