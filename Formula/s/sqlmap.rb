@@ -3,15 +3,14 @@ class Sqlmap < Formula
 
   desc "Penetration testing for SQL injection and database servers"
   homepage "https://sqlmap.org"
-  url "https://github.com/sqlmapproject/sqlmap/archive/refs/tags/1.10.11.tar.gz"
-  sha256 "22a8dbd1b18b2249302029a3ed259a92adecc9103cc2fa4908aac0d3743e8ad0"
+  url "https://github.com/sqlmapproject/sqlmap/archive/refs/tags/1.10.12.tar.gz"
+  sha256 "7a05c99470b7cef521250d7b84b47e52155464555363d3b8cd2986420dbf04fb"
   license "GPL-2.0-or-later"
   head "https://github.com/sqlmapproject/sqlmap.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8e10397d9afa0231725f8f1e3bdee9252873bb8b381c5c4da01d9bec16385422"
-    sha256 cellar: :any_skip_relocation, all: "1bebfbf5f08ba60849c40869b4c7d72f1184e5e44f70c9da064def17a547d3ec"
+    manifest_sha256 "84b3d5351cb987815c468afb4f0e4e66b3c4492e190f20b3f9fbddbb0f11f59c"
+    sha256 cellar: :any_skip_relocation, all: "b8d85f4872088b8e9cbcc7b2cd633e823136734876eb04567b2aa9ae320586b5"
   end
 
   uses_from_macos "sqlite" => :test
