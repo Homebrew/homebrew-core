@@ -1,8 +1,8 @@
 class Sendme < Formula
   desc "Tool to send files and directories, based on iroh"
   homepage "https://iroh.computer/sendme"
-  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.1.tar.gz"
-  sha256 "c06c3c250bca80c9bcac4650c8e4eb8db6e0b28261bacebac1df0c93b674e62a"
+  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.2.tar.gz"
+  sha256 "f1ec240bf1849a148a379c1830daa5e9e2792b424516d001803fab7268821e63"
   license "MIT"
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
