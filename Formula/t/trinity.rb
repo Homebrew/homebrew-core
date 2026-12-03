@@ -34,7 +34,6 @@ class Trinity < Formula
   depends_on "trimmomatic"
 
   uses_from_macos "perl"
-  uses_from_macos "zlib"
 
   on_macos do
     depends_on "libomp"
