@@ -1,8 +1,8 @@
 class TwoMs < Formula
   desc "Detect secrets in files and communication platforms"
   homepage "https://github.com/Checkmarx/2ms"
-  url "https://github.com/Checkmarx/2ms/archive/refs/tags/v5.4.0.tar.gz"
-  sha256 "392938f0a55a0fcb30c537700d1b0ba37659d09bd52fac045d49e78248e17868"
+  url "https://github.com/Checkmarx/2ms/archive/refs/tags/v5.5.0.tar.gz"
+  sha256 "bad23605777320752dc96b73ea914dffa6cbe968ddcf4518287a5c4b35e75ed8"
   license "Apache-2.0"
   head "https://github.com/Checkmarx/2ms.git", branch: "master"
 
@@ -12,12 +12,12 @@ class TwoMs < Formula
   end
 
   bottle do
-    manifest_sha256 "6acf715bd5f74bc0fd402d3a35f543af3d8d8f6bda5b464fae37867bf4794a28"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9385bc47b9c98604fd59b5a323155a5eaaa84473f2205bb08027ca6ff2a42915"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a285c2a4bd7b242170c2394bbada5c79c3932fee9ae03fc327601abc9fd0b36"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49166d4b91f30db20cc9544dce3c7476e7e007becea9cab90efad0143a31d7a6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3d155aea0fcbd875f174b1b8500f289ebac3bc9550e67a6a2e16aca3740d3ff6"
-    sha256 cellar: :any,                 x86_64_linux:      "e58f3114e873abda8e22e1a51c3ec97c488b00e3cb1b6ab97f08c543ba822dba"
+    manifest_sha256 "cd9d46f998b18aeef076d333bb7d3cfa3976d078716129e1ada42846f01b19d9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "012ca37ed891e021495546a6505aec857ae3911c26fc0bab4c7126a40636b3b0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a154238707ecbd87800e1830fe05264dc9110e245dc2e66e9f1da8896fb83b7a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5c69a4c16c6ea8516d7a9e3e449d053ea1ecbfeb34dfa361f7c42950c6e2ee1c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "507e2005a0ddef06d4efeecf660be6fa29660d9d7f95512ff98f7356ca1ab23f"
+    sha256 cellar: :any,                 x86_64_linux:      "0c770203858b422542ff2a0d6a42fe2a5a83fcd45a6a46c6352dc267b45deb0d"
   end
 
   depends_on "go" => :build
