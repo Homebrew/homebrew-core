@@ -1,17 +1,17 @@
 class Ctrld < Formula
   desc "Highly configurable, multi-protocol DNS forwarding proxy"
   homepage "https://github.com/Control-D-Inc/ctrld"
-  url "https://github.com/Control-D-Inc/ctrld/archive/refs/tags/v1.5.11.tar.gz"
-  sha256 "2160a086b9113c5edb1df577390d7d4bc0a73b1ad856cc37483cef65889b63ba"
+  url "https://github.com/Control-D-Inc/ctrld/archive/refs/tags/v1.5.12.tar.gz"
+  sha256 "88eb433c154ec621b59baebf33a2c0b2f3eb4d7881c32cc1e428b679d01c3c7f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "73e9fc4670ea0e74881e3ecfd4854838da24456e12ccc23fcee2d096ff068950"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6767b9ef0c299fa0499d017032f477216a5d1600a69c86c792832882b21dc1e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6767b9ef0c299fa0499d017032f477216a5d1600a69c86c792832882b21dc1e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6767b9ef0c299fa0499d017032f477216a5d1600a69c86c792832882b21dc1e3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e4edebece93ea6ed1f8259eab792afb858fdd4a6a751f9a5bf2cb7d4b761eec3"
-    sha256 cellar: :any,                 x86_64_linux:      "2ad678b70d508067f20a0e2bc5b77d67868db51cc0ed9c7bdbd85c30d31c298e"
+    manifest_sha256 "9f92601f2f00ab5c8aa2f6d9ce95e0a71e02aa760d2dc8c717d916c4fa49d1b5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab4dfa2bb9ed9285e096ac6b8bf1fa39f7b4c466dbee936476ad298df07e403b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b2b599ede4a8abc2fb1a04236bd331607a3379262a0ee137721d6b7f1210e1d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "881190aa3c5dc63a950b57e00472b408d6dbbc34771283bd32a622589cbe8dc6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b1e1e08c7dfd43043698a2bebb99e98793dd1172bfbb335ff7f4a6a0a9fec47"
+    sha256 cellar: :any,                 x86_64_linux:      "185ce7ea968cd4cdfed6701bf95e68bf2c1a6f70e6fd422fa2d02d3199b3243a"
   end
 
   depends_on "go" => :build
