@@ -19,6 +19,8 @@ class WormScraper < Formula
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
@@ -27,7 +29,7 @@ class WormScraper < Formula
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
     node_modules = libexec/"lib/node_modules/worm-scraper/node_modules"
-    node_modules.glob("{bare-fs,bare-path,bare-url}/prebuilds/*")
+    node_modules.glob("bare-{buffer,fs,path,url}/prebuilds/*")
                 .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 
