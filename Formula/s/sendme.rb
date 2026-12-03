@@ -1,18 +1,18 @@
 class Sendme < Formula
   desc "Tool to send files and directories, based on iroh"
   homepage "https://iroh.computer/sendme"
-  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.1.tar.gz"
-  sha256 "c06c3c250bca80c9bcac4650c8e4eb8db6e0b28261bacebac1df0c93b674e62a"
+  url "https://github.com/n0-computer/sendme/archive/refs/tags/v0.37.2.tar.gz"
+  sha256 "f1ec240bf1849a148a379c1830daa5e9e2792b424516d001803fab7268821e63"
   license "MIT"
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ac242f48d6dd6054864dc3b299ced1740365ecf564b64057d2e049015f8232a3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21678494bdaf39fd55b9efb2ab077a5d918af3f1fcb5ad9067ba424d171c1859"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1536807fb47ddb8e2b9db05c7ba5554f0220a2428ee3e841c3c6f9549145bf3b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0b857fd675f7ba1dda75ce99cec2a5c97970712d5783293c381c1e9ab383403"
-    sha256 cellar: :any,                 arm64_linux:       "0871823b7cfe6bf51e424862101502f43e57e21718c8148a65fd44f5523bf9d7"
-    sha256 cellar: :any,                 x86_64_linux:      "de29cfe60c2c32b54e06df95282057d807e65be70754657f2e48a9848169c077"
+    manifest_sha256 "ab80edebe05d4b3517ce3e4c0a0182745c9a7b70e37425065a4c9fcf1e3ff5c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06ba58690c5047d6eb037665975d4a28a3c9ae67da396180b63b37bce18d861b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3959819877c68e52070707ba61f15f351b2fca173d2282241bdc20853e802e55"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e877ee745a35bafeedaecc467da29b28de384d0f6d9ca210c44c560e0509656"
+    sha256 cellar: :any,                 arm64_linux:       "d276a618f0b489defa157420c23a908284af5a8b92c528468a6cc8baefe6f186"
+    sha256 cellar: :any,                 x86_64_linux:      "352f759d0723de8339702a9b3c014eb9e4d3c17456500cf6f870ed03931ee1c6"
   end
 
   depends_on "rust" => :build
