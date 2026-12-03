@@ -1,18 +1,18 @@
 class DockerAgent < Formula
   desc "Agent Builder and Runtime by Docker Engineering"
   homepage "https://docker.github.io/docker-agent/"
-  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.168.1.tar.gz"
-  sha256 "5b7c94d01fd53d6022db7b8a37ddfb4dda23a4e205833e417a240f904ff1df7b"
+  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.169.0.tar.gz"
+  sha256 "8c7d5b93e0d456a588e1aaefef60641f7eba076b2c444a973a5cafbcfa9da48f"
   license "Apache-2.0"
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a77ecefe5f9bc1e6d782b2ee80999e839e20c5d69e99f99d08322f30d5ed2302"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64720d822a603a7fccc5efaeb3ca4cba12fc74a06d21658d017b56c0a75a6d60"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2beb3770811b01449076d2004f6179f64d864dd20b5a6d81f969a1b5567944d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad3fb9b9a94571d05d0de0e50b8830fcd70b9d8c6a54916500908b1495a31ecd"
-    sha256 cellar: :any,                 arm64_linux:       "31a79c297dc23df6992c849589ba4e62af9282fbc22025fe880f82dc442c5f97"
-    sha256 cellar: :any,                 x86_64_linux:      "c29b152b0758e2eadb241146d7ecba97a341c47a9e92db8e7ac52a0ff895c4e9"
+    manifest_sha256 "38cdacae24ce9f1d36a383b23a830a9227de032b981e8117fcb7ab007c9f45ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a1cb22e1e4ea82ac6b1eb930b71f7886b1c998ec46e73f47e6e350319f45655"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "25b8a61649846b129ccf445ff734c612dca7df61004dfdc159689d3a716f015f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11251f54ced7c328a28038a3c59bc9d9c0d694f5074a0cbed29129231542df87"
+    sha256 cellar: :any,                 arm64_linux:       "0f0b9aa8eb8f808e8f2cfc2f2ff7804362e3c9d384b5b9031c0c06c21f1a1dfb"
+    sha256 cellar: :any,                 x86_64_linux:      "bc1bef0c489b2855c97c9389fe1b4c49c49c03807a68a31accb5071d1317a3ff"
   end
 
   depends_on "go" => :build
