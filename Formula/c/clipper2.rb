@@ -1,10 +1,10 @@
 class Clipper2 < Formula
   desc "Polygon clipping and offsetting library"
   homepage "https://github.com/PolyClipping/Clipper2"
-  url "https://github.com/PolyClipping/Clipper2/releases/download/Clipper2_2.0.1/Clipper2_2.0.1.zip"
-  sha256 "63e893fc40c3453c9d14cbe98bc7647f16a9d5846ae25b513d8a1ed5b8421144"
+  url "https://github.com/PolyClipping/Clipper2/archive/refs/tags/Clipper2_3.0.0.tar.gz"
+  sha256 "034896ab4df4d89d925ef7c2a0acf17647f31987b7d3924df9d2dfe5f0a834ad"
   license "BSL-1.0"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/PolyClipping/Clipper2.git", branch: "main"
 
   livecheck do
@@ -13,14 +13,12 @@ class Clipper2 < Formula
   end
 
   bottle do
-    manifest_sha256 "c0a91b96d2ee1b5b7ae5ba554d72f514eb4e6541493613c53d80f30c5d6b0de7"
-    sha256 cellar: :any,                 arm64_golden_gate: "94f0f8adae6349c8779d815d658baa86aee088f4606343d193aa9396c2033c24"
-    sha256 cellar: :any,                 arm64_tahoe:       "644de3fa5088f0f37d9d1d1530567896fef82371eaf7cb848e8114c3ae4974ca"
-    sha256 cellar: :any,                 arm64_sequoia:     "fa455f826081f9afa0964f14d73f607d2fc9853404a15f26f2aa8c7b12650c34"
-    sha256 cellar: :any,                 arm64_sonoma:      "67363d807e6023dfbf747be4c4dc1a6499d64c581ed7ab7fe4b83edcd6d88975"
-    sha256 cellar: :any,                 sonoma:            "cf100e91f23707d6e3e0d6689699d728e7cdcd841d3e980086af70ae92b2dff7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ff4c9f1e061afb3bd3c4c9920b0dc76562cb21edb4dbd7ddcaa76e88a061047"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "61a77a2e151b24edfbb6e18bdb1f6b00d53ab552e40532f021490a02e0c1d9f1"
+    manifest_sha256 "5b4abc3e3afe3ba5425f9e2a39c3dd759cbe45c312e8c2cbd3e3a14041f0cdbc"
+    sha256 cellar: :any, arm64_golden_gate: "fb32201109421db5eb973276c8f300a99db0ba1268f3343d0618579b52c3acd2"
+    sha256 cellar: :any, arm64_tahoe:       "ca055f3774648c1badec09aa48ec3940e94cb176406de6eb2766c7942c93d7f7"
+    sha256 cellar: :any, arm64_sequoia:     "7985e6711530ac376064567e760595351a15f8003260aeb0f798a5b2ce507192"
+    sha256 cellar: :any, arm64_linux:       "ff26a431597f8bd2280355a61d9f094ac34ef63adb37b7b5c335466caa04aff6"
+    sha256 cellar: :any, x86_64_linux:      "3d22c9fcde076482ece934b05bced9d2668adf688902137a57a9edf10d8b84cf"
   end
 
   depends_on "cmake" => :build

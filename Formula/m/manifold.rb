@@ -4,14 +4,15 @@ class Manifold < Formula
   url "https://github.com/elalish/manifold/releases/download/v3.5.5/manifold-3.5.5.tar.gz"
   sha256 "5b5bb677e819a73a7b4ac96bbf95d35120b2fc324bb22446a6b717a30bca82c0"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    manifest_sha256 "04bc46ad1227fa89c6f7fbbb59bf1a75d49a228ef8f0b895e12fc550d6b2bcf6"
-    sha256 cellar: :any, arm64_golden_gate: "96463d4c0f291b6c43382cd7cbc78ab7809980b60fee687dccc84445bd66cb2f"
-    sha256 cellar: :any, arm64_tahoe:       "92cf4b4030030ec231dc82327bf9c12def686139f820fd498448caa0c4c71ed4"
-    sha256 cellar: :any, arm64_sequoia:     "9878b4fd166bd47ccdbe4ae74e53de229491d71eb7118eb37155c1a0d47ccfb0"
-    sha256 cellar: :any, arm64_linux:       "bf9c2499bd1016da38aaa81f91b9437184ccc543cbd4818238fa99a9e404996c"
-    sha256 cellar: :any, x86_64_linux:      "af65b5a750d0e3a5e41b6e9ba3409e274b544c2939a9c31911b64a853e2de901"
+    manifest_sha256 "fa0886bebbb8c1d885e0f6cbdeb685f6d5ef3bbaf703941333c15ca05a92465d"
+    sha256 cellar: :any, arm64_golden_gate: "7caebf6acbe95cce768cede617ef0003c818680110576cf8bea6b60416d26f2c"
+    sha256 cellar: :any, arm64_tahoe:       "cc540f9cc80fdae984bba5230027c1052e9d18928946bfcedbc183be3cdefecf"
+    sha256 cellar: :any, arm64_sequoia:     "2f05d47b4169655b89e4cd1da9dbdfb72dbe42356f75c8b588d6e3ee8890c4a6"
+    sha256 cellar: :any, arm64_linux:       "9f52f8542f0f7c4ee6f3c2b284f77b64128a5d5cbb7abcd46ce731c7b5147b72"
+    sha256 cellar: :any, x86_64_linux:      "06daef57aab819c3c6501ca70e3274906160b2c8d889c4eb27dad0c0ba531ea7"
   end
 
   depends_on "cmake" => :build
