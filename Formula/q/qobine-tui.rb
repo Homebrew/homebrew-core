@@ -1,10 +1,20 @@
 class QobineTui < Formula
   desc "Tui player for Qobuz"
   homepage "https://github.com/SofusA/qobine"
-  url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-01.tar.gz"
-  sha256 "88d5dccef9d38b4b465a0bf0a9090a493834a73fc3ca77f4cca6fd8128366d17"
   license "GPL-3.0-only"
   head "https://github.com/sofusa/qobine.git", branch: "main"
+
+  stable do
+    url "https://github.com/SofusA/qobine/archive/refs/tags/v2026-12-03.tar.gz"
+    sha256 "6f74b4731ff3f374c2a0521c31dc835f0beac74f1bd204f402fec5bc298455fb"
+
+    # Fix broken `Cargo.lock`
+    patch do
+      url "https://github.com/SofusA/qobine/commit/868a0e9bd3955a581bc6704afa685d4faf54aaa8.patch?full_index=1"
+      sha256 "f8eecf5383781036d9eee8c7111f09228b3be53bcd020633da09ed9f45d787c3"
+      type :backport
+    end
+  end
 
   livecheck do
     url :stable
