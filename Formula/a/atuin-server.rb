@@ -1,8 +1,8 @@
 class AtuinServer < Formula
   desc "Sync server for atuin - Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.25.1/source.tar.gz"
-  sha256 "ee4114ceada5d0acf000b306a1a1479ba6dd1f9fec69612f511a013ffa6fcd12"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.26.0/source.tar.gz"
+  sha256 "65e6519b521220976867d5dedd00b38ba1fdf6a5109ade08c4225d62b3ec344a"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
