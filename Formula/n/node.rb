@@ -22,6 +22,7 @@ class Node < Formula
     sha256 x86_64_linux:      "dff51fcf56b0dd6384ec20cde38e098327fe7e6cae56b208d88c30fb5699b140"
   end
 
+  depends_on "highway" => :build
   depends_on "pkgconf" => :build
   depends_on "python@3.15" => :build
   depends_on "rust" => :build
@@ -48,11 +49,9 @@ class Node < Formula
 
   on_macos do
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1699
-    depends_on "highway"
   end
 
   on_linux do
-    depends_on "highway" => :build
     depends_on "zlib-ng-compat"
   end
 
@@ -96,6 +95,9 @@ class Node < Formula
     if OS.linux? && Hardware::CPU.arm?
       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
     end
+    # Reduce overlinking to abseil to improve load performance
+    # Remove linkage to highway
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
 
     # Ensure Homebrew deps are used
     rm_r(["deps/icu-small", "deps/npm"])
