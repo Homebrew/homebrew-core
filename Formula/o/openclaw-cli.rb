@@ -6,12 +6,12 @@ class OpenclawCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ecbcc2e5764ac01b396e3ae0a3aa2f73f785e751eb791a121f4bfdc42f0ed1f0"
-    sha256               arm64_golden_gate: "14000882f60d2d4b1197ed04d0800fe96e5ad5f2bc324ff84e8f14a9c1748b3f"
-    sha256               arm64_tahoe:       "14000882f60d2d4b1197ed04d0800fe96e5ad5f2bc324ff84e8f14a9c1748b3f"
-    sha256               arm64_sequoia:     "14000882f60d2d4b1197ed04d0800fe96e5ad5f2bc324ff84e8f14a9c1748b3f"
-    sha256 cellar: :any, arm64_linux:       "a5244d298b703bede3e599ba8009d1fce46a582fe4bfbdd336e8241c58f0a294"
-    sha256 cellar: :any, x86_64_linux:      "49e45bd3b11ddbffcfa7506e00dd11e53df0f072b225634d63d84bea3cc647df"
+    manifest_sha256 "60c89be1ad49338526fde9f0b338ed54721f8fd6dd6c4ace18c2cb94b3943fc4"
+    sha256               arm64_golden_gate: "8048da61ee3a990150f492795e86409490108c6522dab417ef9398c04bb8128d"
+    sha256               arm64_tahoe:       "8048da61ee3a990150f492795e86409490108c6522dab417ef9398c04bb8128d"
+    sha256               arm64_sequoia:     "8048da61ee3a990150f492795e86409490108c6522dab417ef9398c04bb8128d"
+    sha256 cellar: :any, arm64_linux:       "a04e7c868de19731898852707c823cc25e23ac26275379dbbbc532283479815f"
+    sha256 cellar: :any, x86_64_linux:      "3a0bec25b6e8e472e7fedc2991271ef3a094375a2e97efbaf872f2e62de85782"
   end
 
   depends_on "node"
