@@ -1,20 +1,18 @@
 class Asak < Formula
   desc "Cross-platform audio recording/playback CLI tool with TUI"
   homepage "https://github.com/chaosprint/asak"
-  url "https://github.com/chaosprint/asak/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "d4df734e87b63cf20f7fa34e15853afa640620043871497d54f78a6818680dd6"
+  url "https://github.com/chaosprint/asak/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "6ae0b4fa884186c8de58d78e65d37c3d946611211ea768342b912c382baf6f24"
   license "MIT"
   head "https://github.com/chaosprint/asak.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2c393ad91ce139b4a8491352763906bf8856a7f33370c77a132b2f7be9260da9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f4105837149ad3736a13468fc6ed5d97c1586f0c44758cae8d61455c8ea45301"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ece34a9219e864c87ba8cb21d120dc79100df2bde873715f5fa45401b7af0548"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1aeb82e44bd338080df9218164db8ce26330b5f4c89269d45a8f16147757602f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "12c898a0f70d04045e16592e024ecfecaf95cdccab6955dbfcef95682db3402f"
-    sha256 cellar: :any_skip_relocation, sonoma:            "07a5c1fe0e9ffa353f3240484eabf614f041b8bd53884b9f7e6df15dd535d451"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "46d875061b821be6723665dd5774716325b901e54853b27c77683236581f456b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "366d64c0c14529791b97ae92dc89b3c5a2343c167874586aecb69054eadf184d"
+    manifest_sha256 "a9e1346424718fb48a0a4cb9756b69e01c9a9766302217e0179d0f8b78de352e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaeb73c4130672874bc11afb178f1243db313b6c7e8e0d6b64c0926578519fc4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33b74fd5f3dd1ff1df19a4aec35f4a9274085a591123dfa71725417ebe45e03a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60aaf418fb073f8855925b3960b26b38193a72f955c5cac2e296dba09f5edc63"
+    sha256 cellar: :any,                 arm64_linux:       "664027844e66735b2f1e7f35c3af75b424bed3ba55d0dd8510baad866902bfc8"
+    sha256 cellar: :any,                 x86_64_linux:      "03a3241a77148821551e92f16bb86f3ce42704dadd22e4206ad81701bbbbb2a7"
   end
 
   depends_on "pkgconf" => :build
