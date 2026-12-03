@@ -1,9 +1,9 @@
 class Tor < Formula
   desc "Anonymizing overlay network for TCP"
   homepage "https://www.torproject.org/"
-  url "https://dist.torproject.org/tor-0.4.9.17.tar.gz"
-  mirror "https://fossies.org/linux/misc/tor-0.4.9.17.tar.gz"
-  sha256 "ff372c41ee7013557fe5b7acd96c909950b27a7959c59fcb87c02591682fabe2"
+  url "https://dist.torproject.org/tor-0.4.9.18.tar.gz"
+  mirror "https://fossies.org/linux/misc/tor-0.4.9.18.tar.gz"
+  sha256 "d40321e3b9fadd8783e2c9d1606586592f2c65184b1c6e81d1fbe3fd586cdc59"
   # Complete list of licenses:
   # https://gitweb.torproject.org/tor.git/plain/LICENSE
   license all_of: [
@@ -20,12 +20,12 @@ class Tor < Formula
   end
 
   bottle do
-    manifest_sha256 "9531eff77a8aec7e2cfb184847ee288dff992a7beb1d7aed6cb0be5f251fb5b1"
-    sha256 arm64_golden_gate: "6a2c803b6dc0bfdf4596e9d7a53e9bafc5a46a1fe6a92deaa7e5f0de7dbeb9d2"
-    sha256 arm64_tahoe:       "fa68f18066ea0309400af8bd6e23a91fd0c5540c1ae16869e3756ad28eb94931"
-    sha256 arm64_sequoia:     "9364972fd66247bde591aa1d3207d07091d484a0aa30c9e887cbe074f18c783e"
-    sha256 arm64_linux:       "354b196ee42406b4b87a7eccf94e4248f54819c473daffac3f05a99cb1668290"
-    sha256 x86_64_linux:      "138432c430142b405833f102a1cff8d4dec83865e3064292e1a92d5c58114a5f"
+    manifest_sha256 "820b7d27129b17820818c51e33930bc252284430e7392430d320781ac29cd901"
+    sha256 arm64_golden_gate: "1880a36c6c4d3e439874fe931231d65cd6bc06f2deba64b4bea12e2ee04abfd6"
+    sha256 arm64_tahoe:       "8e2ddd39fb2ce86b017c071134191881140e9034f00c5b432eba61e0c4c5ab65"
+    sha256 arm64_sequoia:     "4a8580de3925a9eb0fa1d0ff6fae5ea4a9925298eb381b30cd8fe97e888ae995"
+    sha256 arm64_linux:       "6ae5f6dfa59272085c97d6287d0556e365b75bd404a9a38ee3f6a45f81951768"
+    sha256 x86_64_linux:      "c92f54c5ae61944186f25d6b5c8e0e50b4cf1514c2f4976055b4045c2864c77d"
   end
 
   depends_on "pkgconf" => :build
