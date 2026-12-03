@@ -12,12 +12,12 @@ class Pypy < Formula
   end
 
   bottle do
-    manifest_sha256 "ab5c341f66fda2337a61b2c7a3003f35539ef995de2e250f6ac1a5675226dff7"
-    sha256 cellar: :any, arm64_golden_gate: "196eb7f1a3e130475dae88642b1c84b51a7cd6955b1797a8e1e66ca3c5f7c78b"
-    sha256 cellar: :any, arm64_tahoe:       "56a32512e3776d848580010a25d7372d56db5f42285b17d923fc474bf648ee5f"
-    sha256 cellar: :any, arm64_sequoia:     "a4349b59f50bddebcca60f96bed3524b53451b281aefe41816bd1313001fc9c9"
-    sha256 cellar: :any, arm64_linux:       "c59dbccaf9c1fbae1334396afefb32ebd2f7671a07dac6da8d361e076757b6a9"
-    sha256 cellar: :any, x86_64_linux:      "5fb0a61b99e84ea7f7b196724f783818dede997a684e6fd58573b46561f85571"
+    manifest_sha256 "e090b855f584d95e58b9f1cda44bd384a5fc4782737a6c33b38ee9530e4b6d24"
+    sha256 cellar: :any, arm64_golden_gate: "12d9981d942e9dca158cd95627b194343746c737bccd8cd33af0681d0971e59a"
+    sha256 cellar: :any, arm64_tahoe:       "22dae05542312aae5fbf45236c554b0bf62ca6064ebd91908981ec55926dd91a"
+    sha256 cellar: :any, arm64_sequoia:     "0566adae1bc0b490bfc5fbef53abcf678d1017f0f2694ab79bb1e066da380b60"
+    sha256 cellar: :any, arm64_linux:       "6fe95941c4edd4e74d5ce932122029b641ba6b7c379ee37eb6e108e58ef0131c"
+    sha256 cellar: :any, x86_64_linux:      "0f6dfe1f0eb98b8e43d722d212b6407f95cd7026cb9d4a2d6b32679f2082b249"
   end
 
   deprecate! date: "2026-09-29", because: "is Python 2 and needs vulnerable versions of pip and setuptools"
