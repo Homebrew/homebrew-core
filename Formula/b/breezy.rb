@@ -3,19 +3,19 @@ class Breezy < Formula
 
   desc "Version control system implemented in Python with multi-format support"
   homepage "https://www.breezy-vcs.org/"
-  url "https://files.pythonhosted.org/packages/e4/31/8b72e0d4588dac3b0c09fb31844bddf51c512be445f733fa55c640c46fa5/breezy-3.3.25.tar.gz"
-  sha256 "01932bc4f7e4c15f6b57b208224e78490d3f4af777869aaeb877a965637c8095"
+  url "https://files.pythonhosted.org/packages/ab/12/9b9553863e02da1751fca5f84c151c202dc6f7380767c5cf62619313c3aa/breezy-3.3.26.tar.gz"
+  sha256 "754b07b62046ddd03925ee8b110155a9a55cca20c10c483583676527966c71e4"
   license "GPL-2.0-or-later"
   compatibility_version 1
   head "https://github.com/breezy-team/breezy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "06b488c7752f90c38c6392a5f143e7d6cd878b1e39dc0a64391099c9e97c3721"
-    sha256 cellar: :any, arm64_golden_gate: "5019b82bc91a7086f27e67f1ce5fdc4d5c6c9b75b0c379180b641219296d900d"
-    sha256 cellar: :any, arm64_tahoe:       "d9b2d5d6e28bddab37a363fb8578dd3f73cadb684f8828408142f8fa6e8d347e"
-    sha256 cellar: :any, arm64_sequoia:     "f76d6fd562d1d1c663b645aafafc6a62bb73b8d680fc970089539ba4f8273c64"
-    sha256 cellar: :any, arm64_linux:       "00109f3d97bc901d304111cfc6aee34a3dff5eedad6b5eb8b56a2f5122233005"
-    sha256 cellar: :any, x86_64_linux:      "eed3019539fed6524a80dbaf32c5d6cd30490542e5ae0d5684326a7565ddcf34"
+    manifest_sha256 "df9aec02d36deef3d968ac099b02c7bc942c5ab70f264daa323c4cbf8752aa6c"
+    sha256 cellar: :any, arm64_golden_gate: "be38c53fd004b973554b5e7126324877101cc140b0d65e9389a349ff9d8cd8c7"
+    sha256 cellar: :any, arm64_tahoe:       "b8d35dbe190aec28d40e7ff6fb7e8870ac3db858aa43df2a9e028335681aeffd"
+    sha256 cellar: :any, arm64_sequoia:     "c844ee436fc7077e47243789d91eb5bfe09b1e7acfe4ca45e3cc27fa3bde4235"
+    sha256 cellar: :any, arm64_linux:       "025a786b7bbcc888f54ba7a1b9ed4b7bf0f07888f58d04dc8bf7f9185b526f45"
+    sha256 cellar: :any, x86_64_linux:      "947163767111b99686106fc31f12bdc5f51f980509a54425f3439870d7f5a622"
   end
 
   depends_on "gettext" => :build
@@ -34,8 +34,8 @@ class Breezy < Formula
   end
 
   resource "dulwich" do
-    url "https://files.pythonhosted.org/packages/01/d1/01adf1db003374db4c2a70f7bae757ddfc39a33d9fb5ab765522b4d339e6/dulwich-1.2.21.tar.gz"
-    sha256 "5d3939f64883e6799614cab708ef4ee9ef415dd6dcad47527cdbb0eea43bf3a2"
+    url "https://files.pythonhosted.org/packages/cd/2f/4ca7c65c6f2f91df18982945a98216421bea467732d8ac8dffb150ec5e5f/dulwich-1.2.22.tar.gz"
+    sha256 "be6ec253943069b5393f7f8c21dcb3f2aea784329829c74fbcc39d98a99f3bb0"
   end
 
   resource "fastbencode" do
@@ -54,8 +54,8 @@ class Breezy < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "urllib3" do
