@@ -1,14 +1,14 @@
 class Slirp4netns < Formula
   desc "User-mode networking for unprivileged network namespaces"
   homepage "https://github.com/rootless-containers/slirp4netns"
-  url "https://github.com/rootless-containers/slirp4netns/archive/refs/tags/v1.3.7.tar.gz"
-  sha256 "79079c69149c9d7ec81f5f5a7e705951dc788bc5e300849e3adfef69f8232836"
+  url "https://github.com/rootless-containers/slirp4netns/archive/refs/tags/v1.3.8.tar.gz"
+  sha256 "f08d0ba25c93778b851fa846f9a452216dae094f5137b64dd5ab36c809f703d5"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "eb4ad8bf37e7aeb3373093e1836ca18d603fd1502a56bdf18a375b746ff0072a"
-    sha256 cellar: :any, arm64_linux:  "e8376b575e1c24235e61e51a32e8152482c3f23ca1baf799bfe52746a92a8112"
-    sha256 cellar: :any, x86_64_linux: "81189c095d21a8c56a669aae19748e8ad63b8ab1db973905e5a435d119f6aca7"
+    manifest_sha256 "134301e0fdc6c271693080f3b336223cf5aa07417c1349d63f715548405a8937"
+    sha256 cellar: :any, arm64_linux:  "8628a9619875acdd2a6380c08d77f84ae95801590cb8b6fc37e9ae857c59fae6"
+    sha256 cellar: :any, x86_64_linux: "840bdcbc56d6e9a3dfc9352ae159e04ca2fad21df2008cdb8a2a8c8b6570561c"
   end
 
   depends_on "autoconf" => :build
