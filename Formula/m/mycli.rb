@@ -8,12 +8,12 @@ class Mycli < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "996de870efec0765062205c2043e5b202f2beb2331057bd0e9c2c00c1ec1a158"
-    sha256 cellar: :any, arm64_golden_gate: "e134f41082e6627903e971918644002bfe2e607ad885d7ba44bd78eeac3a1ea2"
-    sha256 cellar: :any, arm64_tahoe:       "6506fa1e02f15a0537008eaa0a0bf608f8f9db1a3b8d607fdef76e8d28831e98"
-    sha256 cellar: :any, arm64_sequoia:     "89997f3edbd11985bc83e7de94643d7ea01c4f24a1e19a21f38d74aea388da2d"
-    sha256 cellar: :any, arm64_linux:       "8be422dad526a4b1d2a494697c2b1ee776b90e1b9059297a0f6f7338042cbe80"
-    sha256 cellar: :any, x86_64_linux:      "3cfaf6ce64dfe895eb92118dca6bd6160266c790ab522f9df82be5c036408fc9"
+    manifest_sha256 "30c4b58afb5a038a83c0e3091fe256d1e6569243224b6e7ff6047e63fc1b33b5"
+    sha256 cellar: :any, arm64_golden_gate: "bb39c21c954ccc50a6486f5f35d527153571b13a3eba927e1ee4238c2b724ef8"
+    sha256 cellar: :any, arm64_tahoe:       "2ad2d7b5166047b5984c474294d7cda315874071b75d0246e451c991330b7131"
+    sha256 cellar: :any, arm64_sequoia:     "37359c21b2d32c3844ed64f700c85a73c643dcd4f8b5c3c42c49a32636ccacf1"
+    sha256 cellar: :any, arm64_linux:       "9dd6e5857a9e243c744be898e385f5e5acc7e61494762f456b04579a7a4f195f"
+    sha256 cellar: :any, x86_64_linux:      "386b8b3c73c9a67c23aa66bfb287db1d49118f573ff690622a3fcaca870338f2"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
