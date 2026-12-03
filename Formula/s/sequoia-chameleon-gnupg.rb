@@ -7,13 +7,12 @@ class SequoiaChameleonGnupg < Formula
   head "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "48505fd194b3ef7d2c4b880a22977e056d7a64e6cff0498fab2ad17920da9120"
-    sha256 cellar: :any, arm64_golden_gate: "93af757aac95cca95f5a042304150b5e612136ec9b40792ea0c266f7bc8142a6"
-    sha256 cellar: :any, arm64_tahoe:       "c403c015707526a39bdc30b276e39b3f43e529cfbd2331666d2cb0dcb5af5577"
-    sha256 cellar: :any, arm64_sequoia:     "903fe6979be7521f9a3fc85fc09826112f6dce38f17bf0e2d5daf9d1eea0725d"
-    sha256 cellar: :any, arm64_linux:       "fe69399f6b62619ea10b49c548fbce34e02d1431f688a819e35ae35e5fbd1a3f"
-    sha256 cellar: :any, x86_64_linux:      "3979ab2c848f1acfe583bc76f213a5139f6857a453f9fd7ddd18da1ceb1a1280"
+    manifest_sha256 "32d085100e6564c1e11fc1ba7889529540b95326f8183868cb317666ca395456"
+    sha256 cellar: :any, arm64_golden_gate: "8a4f4eac5034eb999257459c35436851b7c08066d956283396432145443a0e0f"
+    sha256 cellar: :any, arm64_tahoe:       "f9fd76763c64445ce5af6acc9d3b7b2e8617209ebbc4995edd2685942e33de28"
+    sha256 cellar: :any, arm64_sequoia:     "11781e372b32df3ab21a2068a1d01dad3091acb08c80c883b72ef95edbae0d35"
+    sha256 cellar: :any, arm64_linux:       "1007e72cbf766873b420059131a8a3b8438b5b0e780b9ffc61f143cf98200680"
+    sha256 cellar: :any, x86_64_linux:      "1c2887182e5e7a0a8cf7e8796fbcdb70a3cdcb6d7966a86b0dce526b323631e4"
   end
 
   depends_on "capnp" => :build
