@@ -6,6 +6,15 @@ class Songrec < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/marin-m/SongRec.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "9dbd9ba9c7a4230399a471e54ee4493fec75502657fd237922e6545957996f45"
+    sha256 cellar: :any, arm64_golden_gate: "6b551cc3087ca821168e49be698cd680b0067232ee8eb7922035229a8ad40253"
+    sha256 cellar: :any, arm64_tahoe:       "f45a9a420a8f7386eb89434ed510493a9c31f4785e0e70e6f2f029f743ac6d42"
+    sha256 cellar: :any, arm64_sequoia:     "c22337e77ce33ecef425d6f372af7a8e2ca50d324d19a3f6d665afd0955e7260"
+    sha256 cellar: :any, arm64_linux:       "9777434f13527076b26d7b2355d39ea17482dedae0a5e4f9b02c27c49c2164f0"
+    sha256 cellar: :any, x86_64_linux:      "d2e8c456372013e099c4ffe84afbb26e676d5082dafed64d30dc6dae646dafa0"
+  end
+
   depends_on "appstream" => :build
   depends_on "blueprint-compiler" => :build
   depends_on "desktop-file-utils" => :build
