@@ -1,8 +1,8 @@
 class Libtcod < Formula
   desc "API for roguelike developers"
   homepage "https://github.com/libtcod/libtcod"
-  url "https://github.com/libtcod/libtcod/archive/refs/tags/2.3.3.tar.gz"
-  sha256 "e42d67c9afac51d4ff45a7c35fc25b216ccd6a23897cd4dd21a4b2e0e2337277"
+  url "https://github.com/libtcod/libtcod/archive/refs/tags/2.3.4.tar.gz"
+  sha256 "4e8553bd879e6a82519cffaa2b9cd3c11daf0db41edc67722cee5d53b6845313"
   license all_of: [
     "BSD-3-Clause",
     "Zlib", # src/vendor/lodepng.c
@@ -11,12 +11,12 @@ class Libtcod < Formula
   ]
 
   bottle do
-    manifest_sha256 "a9e3d3f54a9fa3c7a1fda88632716983276ddcc9707594fa4e57cd7379b3eff0"
-    sha256 cellar: :any, arm64_golden_gate: "9a33d37a211f886e81d8aa529a2bf810923f69d9c087900e021a53279556c1f2"
-    sha256 cellar: :any, arm64_tahoe:       "6935b14317a6447ba8ba1abff168d57496cf1231d41ad2835f9e69e38ade3bc2"
-    sha256 cellar: :any, arm64_sequoia:     "eaaf32bd1493e80316a77ff91e68ed92875625b8403fe280ba31ad84efd6bc56"
-    sha256 cellar: :any, arm64_linux:       "07a3622c048c13f73b109f04b18336f94b928f21abe905083486291490311ec2"
-    sha256 cellar: :any, x86_64_linux:      "d8e02aa078c5388312fc71e3a5977f533ee01673d652dbc6d81d2d582b8bdbb8"
+    manifest_sha256 "a11f9849ac7622773aff5e1a67d8f81304e5dccc267725e80b36325e7ad55710"
+    sha256 cellar: :any, arm64_golden_gate: "395eea533fc4d3de1db4ca4c7d20473120507b6311e95dd3ce714e6023b6dc18"
+    sha256 cellar: :any, arm64_tahoe:       "d47ae59d120ce91199e4f5515980f2176feea2f506986895c83e144b41e6e8f0"
+    sha256 cellar: :any, arm64_sequoia:     "a165d8bb8d83df0068fff71b21485181d2d6fd6213b783424046153979d987cc"
+    sha256 cellar: :any, arm64_linux:       "e643ebe88e3a1c079fe89094b34d30683a0d03cd387f42e8437326befae22cdd"
+    sha256 cellar: :any, x86_64_linux:      "360b2be4c98785ce43c27ce347a232ccafea12a22b42bb65ee932a955772d8ed"
   end
 
   depends_on "cmake" => :build
