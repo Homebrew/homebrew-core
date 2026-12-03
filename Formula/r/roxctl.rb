@@ -1,8 +1,8 @@
 class Roxctl < Formula
   desc "CLI for Stackrox"
   homepage "https://www.stackrox.io/"
-  url "https://github.com/stackrox/stackrox/archive/refs/tags/5.0.0.tar.gz"
-  sha256 "e0ec28133210c71b51aa3c8703b50c28b0bd427745d66851eff6f7c32ca61942"
+  url "https://github.com/stackrox/stackrox/archive/refs/tags/5.0.1.tar.gz"
+  sha256 "df332a7fd39adde13412f6e9f97cb12c20db6780ef68097b22abe7c7a6da144c"
   license "Apache-2.0"
   head "https://github.com/stackrox/stackrox.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Roxctl < Formula
   end
 
   bottle do
-    manifest_sha256 "9761fa2479231b9af9b40bc6f6072c49534798b79fca2e715a00fae243c21b87"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3cd54eebd61efcd3be5904bd34d7ac76187ad3dba2573236098be34055a39e03"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7459b80a91bbdb3eb69d1929ab6027d448df28811a8948278e1f885abc814b66"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0e397f7a3531000c8890a7176e299a22e5e86410872ee00d6d6332acdc44bb0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6528f5451c20a56eac9e5d78341010b20b858c88d1fa0e33e3836ce3535b2cd1"
-    sha256 cellar: :any,                 x86_64_linux:      "6604d31a57f87acd19b908c87c687d014cb5b85337d365c6119fc166bfed0d60"
+    manifest_sha256 "daac036f769e44aaf994edadadbf06a98bd1cf82ca505578239b946eeed617ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2933b3097b11e55afa6c7dcc59d0ddbce71a891603b669e2ade0f215cbe99959"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "03f683e433253cb292a4b233fd22348a26b78d278989bef80306ada982a62b44"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8c9ed9ede3459f61187bc3b7aa9729c4c729ee90fa326c13469075e478e7b3f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9f9eb0b8688ea4adb769effd4d198b08b14f3386de1772378f4e912c61d3da2b"
+    sha256 cellar: :any,                 x86_64_linux:      "cbfeacca991093b7a054fe470a89d5164244b9a291672581681ee87cc0e3a010"
   end
 
   depends_on "go" => :build
