@@ -7,12 +7,12 @@ class Skip < Formula
   head "https://github.com/skiptools/skip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4edca61cc5be092192cd6ace5ac5d88f8023094b4da45ed8064ac15663a5034c"
-    sha256 arm64_golden_gate: "330de528db24bec0418a5493ad206d6e51e4494a5ec783802584a5858ddeac15"
-    sha256 arm64_tahoe:       "b31560b8ccf199a8bdefe319c30117bbe495f1be41ba71a204cdcbedd9b6f1ec"
-    sha256 arm64_sequoia:     "7c3d7b4df7ff040b6166fc946997918fa1ebace0bc2bff29294414027b640328"
-    sha256 arm64_linux:       "7f894cbf155df29866ca660d6e291408bf1f4a2f338313493486f6f1fd17a6da"
-    sha256 x86_64_linux:      "d1b60a55eb40f294ad987b829b4ed65009762b6f66f814e49b130c10da8fe568"
+    manifest_sha256 "8e193a0a69f8fb9e425c75120eaad784e89be0029e3557826022d731d2b9df2d"
+    sha256 arm64_golden_gate: "400cbeca83f1e828a22e6051f65c429ab267e6910355179189ad8f5425c6a09a"
+    sha256 arm64_tahoe:       "42055308c0b88bc1da46ebbc646ad118a2c2682e83e44ff6fe064ac6b10e1b02"
+    sha256 arm64_sequoia:     "af17ebfb21fff42709820277b83b2c5fadb1e8aa2ad4dd64821caaacc874a172"
+    sha256 arm64_linux:       "a1856919971aac2cf5312112ab56840ba6dece6bb923069792b7bb5b66b8e640"
+    sha256 x86_64_linux:      "fd6214287e7ac26c870c630ff6d04ae467355822ce505f68a0cd3d38b78cb613"
   end
 
   depends_on "gradle"
