@@ -4,7 +4,7 @@ class Pdftoipe < Formula
   url "https://github.com/otfried/ipe-tools/archive/refs/tags/v7.3.1.2.tar.gz"
   sha256 "edb8f098c32f0ae626ac20ebdd0f2114fc1d1cc4d730a7abb648cfe9c131e40d"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "0587e0d86a4ea1c06de2e56d41666565dad31aee04865fa30675d6082b4109cb"
