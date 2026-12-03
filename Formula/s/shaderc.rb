@@ -5,14 +5,14 @@ class Shaderc < Formula
   compatibility_version 1
 
   stable do
-    url "https://github.com/google/shaderc/archive/refs/tags/v2026.4.tar.gz"
-    sha256 "f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947"
+    url "https://github.com/google/shaderc/archive/refs/tags/v2026.5.tar.gz"
+    sha256 "3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b"
 
     resource "glslang" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/glslang.git",
-          revision: "e1b562a8bed273a02f30b59b66a5d499793cede5"
-      version "e1b562a8bed273a02f30b59b66a5d499793cede5"
+          revision: "d1af4663be4afac702c852479b233a93272165b9"
+      version "d1af4663be4afac702c852479b233a93272165b9"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -23,8 +23,8 @@ class Shaderc < Formula
     resource "spirv-headers" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Headers.git",
-          revision: "04fd3caa1e8267e4d95c806cad901181728e1006"
-      version "04fd3caa1e8267e4d95c806cad901181728e1006"
+          revision: "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
+      version "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
@@ -35,8 +35,8 @@ class Shaderc < Formula
     resource "spirv-tools" do
       # https://github.com/google/shaderc/blob/DEPS
       url "https://github.com/KhronosGroup/SPIRV-Tools.git",
-          revision: "ef96ed763b43b59b33b31b362f09a02b729fa1c9"
-      version "ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+          revision: "bae21b0eccf2959ae63addd37723403a30eb1070"
+      version "bae21b0eccf2959ae63addd37723403a30eb1070"
 
       livecheck do
         url "https://raw.githubusercontent.com/google/shaderc/refs/tags/v#{LATEST_VERSION}/DEPS"
