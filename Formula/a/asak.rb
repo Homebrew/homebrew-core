@@ -1,8 +1,8 @@
 class Asak < Formula
   desc "Cross-platform audio recording/playback CLI tool with TUI"
   homepage "https://github.com/chaosprint/asak"
-  url "https://github.com/chaosprint/asak/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "6ae0b4fa884186c8de58d78e65d37c3d946611211ea768342b912c382baf6f24"
+  url "https://github.com/chaosprint/asak/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "ef9b0603c9901e497c78763cdb4ccb13a8c730d8a8496b4bbf3371569912e23e"
   license "MIT"
   head "https://github.com/chaosprint/asak.git", branch: "main"
 
@@ -39,8 +39,9 @@ class Asak < Formula
   end
 
   test do
-    output = shell_output("#{bin}/asak play 2>&1", 2)
-    assert_match "unexpected argument 'play' found", output
+    touch "play.wav"
+    output = shell_output("#{bin}/asak play.wav 2>&1", 1)
+    assert_match "no suitable format reader found", output
 
     assert_match version.to_s, shell_output("#{bin}/asak --version")
   end
