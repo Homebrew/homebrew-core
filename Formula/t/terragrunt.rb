@@ -14,12 +14,12 @@ class Terragrunt < Formula
   end
 
   bottle do
-    manifest_sha256 "f57fc0fc157ca7b412e4d82fac19e9c8b173b6ac690233c8f809388f582e4bb9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2e3170eb77ee77379ec28d0b710de4a9c26da838be9d2efb95f220825bebcf2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2e3170eb77ee77379ec28d0b710de4a9c26da838be9d2efb95f220825bebcf2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2e3170eb77ee77379ec28d0b710de4a9c26da838be9d2efb95f220825bebcf2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3037ab4be8410c53f7a520b5516bbe07ea8c4f21b6bddfecf2a8dfb7975d9849"
-    sha256 cellar: :any,                 x86_64_linux:      "58154ad515363e7809c101c3275c065ecb407c732f027ee2b2f05cb58cd72aa2"
+    manifest_sha256 "bd35a91272a04b4af0a964cee0a10758f3e272cd140e022d9d36e76e0cc8c635"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99f37080f947e1f44c1e602aaa3d28aa461982bfcd2bf3543c49bf99a03eedd7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99f37080f947e1f44c1e602aaa3d28aa461982bfcd2bf3543c49bf99a03eedd7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99f37080f947e1f44c1e602aaa3d28aa461982bfcd2bf3543c49bf99a03eedd7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fce766f0802b2be254b607497888f1f381dfc8eea9189599cc4c6ba09aafdb48"
+    sha256 cellar: :any,                 x86_64_linux:      "d8c1013af125fdbada83676a700efca42c8016692fc0f3a059b9ad8af7caac96"
   end
 
   depends_on "go" => :build
