@@ -1,9 +1,9 @@
 class Clojure < Formula
   desc "Dynamic, general-purpose programming language"
   homepage "https://clojure.org"
-  url "https://github.com/clojure/brew-install/releases/download/1.12.7.1681/clojure-tools-1.12.7.1681.tar.gz"
-  mirror "https://download.clojure.org/install/clojure-tools-1.12.7.1681.tar.gz"
-  sha256 "791c12b5f5a0986ae7456cc50f8db7715992ecc330273305846034ed1bacd6da"
+  url "https://github.com/clojure/brew-install/releases/download/1.12.8.1686/clojure-tools-1.12.8.1686.tar.gz"
+  mirror "https://download.clojure.org/install/clojure-tools-1.12.8.1686.tar.gz"
+  sha256 "0615476c9e4f36212169653b7023a9a9703133c32c98d386b187bfb0c8f8d059"
   license "EPL-1.0"
   version_scheme 1
   compatibility_version 1
