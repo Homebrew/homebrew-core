@@ -1,18 +1,18 @@
 class Subnetcalc < Formula
   desc "IPv4/IPv6 subnet calculator"
   homepage "https://www.nntb.no/~dreibh/subnetcalc/index.html"
-  url "https://github.com/dreibh/subnetcalc/archive/refs/tags/subnetcalc-2.7.6.tar.gz"
-  sha256 "a0b3adb6b32b0b571d64dcf164278686de7bd1cb52b38aa1849c7e6121109210"
+  url "https://github.com/dreibh/subnetcalc/archive/refs/tags/subnetcalc-2.7.7.tar.gz"
+  sha256 "232d6b89cd6a090d64c80d153e8b17004dc5739c1409e1732c8a6a1bfd6362e2"
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "366cafa86393c578ba80ad89831789d9a1352de830f22d3b6bac25d4284dc3af"
-    sha256 arm64_golden_gate: "cb4e5d074bdfd8a90aa6cc195e0a8778c419db7be28609279366eb3335eeca69"
-    sha256 arm64_tahoe:       "feed7f26d42db7eae0e740328cb32650ac97e3e9336224d8b6329459edaac4a2"
-    sha256 arm64_sequoia:     "9b95e93d27e44ef1aeadc8d165c4fcc1364f41c0609c294685802bf695ba017a"
-    sha256 arm64_linux:       "b6911cd49a1f38afc24172517ad3fff5d266f79e78ee9793b488180794288d33"
-    sha256 x86_64_linux:      "4814e0cc693f259f3b850f76e21ecf0d35354605110e38da87b3b31288970d56"
+    manifest_sha256 "54f384798159424f66a8b9dc15ee0773c4c6942fd4e866fbeb5adb65cfc47f39"
+    sha256 arm64_golden_gate: "85870dabf9b5501cd086d3733de312bece643a9b9d86ef648778dfce300a5bb7"
+    sha256 arm64_tahoe:       "03460cf8c721e966ab062aac6b668a52221429fe59472818b35a9c03991d2d1f"
+    sha256 arm64_sequoia:     "b98fd8b22e332a2c07b18ba489d0715abfdc41b5d3f550fd65374a2abbbee5d0"
+    sha256 arm64_linux:       "07f5051ac37ff2d771ee722b51e0dc00922577555e6e7917e8fb3fd866c17367"
+    sha256 x86_64_linux:      "707a465fa43c27e8b9122a3fd353304ee4ab6539600b993ab1f72f6f641e1c97"
   end
 
   depends_on "cmake" => :build
