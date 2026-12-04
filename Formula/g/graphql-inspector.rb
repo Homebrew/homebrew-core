@@ -1,13 +1,17 @@
 class GraphqlInspector < Formula
   desc "Validate schema, get schema change notifications, validate operations, and more"
   homepage "https://the-guild.dev/graphql/inspector"
-  url "https://registry.npmjs.org/@graphql-inspector/cli/-/cli-7.0.10.tgz"
-  sha256 "24a94675671c25c0618797669f9d11551917c542b5364986f4d9711c1fe134a3"
+  url "https://registry.npmjs.org/@graphql-inspector/cli/-/cli-7.0.11.tgz"
+  sha256 "61c8200f9c04fbf6f23f448ec84e7b57b8da14a82016ad03154e9f684cc4433a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7a62056c05b64f7b95a41e3c848b5783533001e022e94aa7fb9894b3d63d56c8"
-    sha256 cellar: :any_skip_relocation, all: "055b5a511a36de33515fb1f296bff5b24e41c621a3f08c27f870798f8f01aa37"
+    manifest_sha256 "72ff5c184e0267d6189a6c0cac34aaa961b9c29f8ebf721de5d5d83206c6e21e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5884e6c6c908d5d1eb3654fb9a3bb9c933e9767e4da142bfb8bc2de363c75fba"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
   end
 
   depends_on "node"
@@ -32,7 +36,7 @@ class GraphqlInspector < Formula
     GRAPHQL
 
     diff_output = shell_output("#{bin}/graphql-inspector diff oldSchema.graphql newSchema.graphql")
-    assert_match "Field world was added to object type Query", diff_output
+    assert_match "Object field Query.world was added", diff_output
     assert_match "No breaking changes detected", diff_output
 
     system bin/"graphql-inspector", "introspect", "oldSchema.graphql"
