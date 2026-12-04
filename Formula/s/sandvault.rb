@@ -1,8 +1,8 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://github.com/webcoyote/sandvault"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.44.0.tar.gz"
-  sha256 "ed0cd44b37785bc13a859961d42077bc37290f356d8eae23f121d81a935403ea"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.45.0.tar.gz"
+  sha256 "009e7fe88fbb095697b66cf1070adba98d48cd9d6dd7304f85b9ce9c8f5dc6d9"
   license "Apache-2.0"
 
   bottle do
