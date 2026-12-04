@@ -3,8 +3,8 @@ class TranslateToolkit < Formula
 
   desc "Toolkit for localization engineers"
   homepage "https://toolkit.translatehouse.org/"
-  url "https://files.pythonhosted.org/packages/b0/98/896f1931d2e8c04996f319024385633ffde2e0b7c72a10dfb1eb06a9ee2a/translate_toolkit-3.21.1.tar.gz"
-  sha256 "71295f511d13ae00554c2594d5cffb329c3a32b108919d817e32231fe60a671d"
+  url "https://files.pythonhosted.org/packages/fb/5d/c22c2dda81552539b7fb1a5e66e081b0d9cc9478d2321fb7879c9e695fad/translate_toolkit-3.21.2.tar.gz"
+  sha256 "4f6f4cd3caac40559fd1d4dc22d71ce52e27e03bcf5094d77947a8c8e4109d30"
   license "GPL-3.0-or-later"
   head "https://github.com/translate/translate.git", branch: "master"
 
