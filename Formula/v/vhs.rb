@@ -1,8 +1,8 @@
 class Vhs < Formula
   desc "Your CLI home video recorder"
   homepage "https://github.com/charmbracelet/vhs"
-  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "ba9fbcb40133d1734c580ccb6b0fcae9673bf51d227f00877ac581c56ad15b77"
+  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "96b1bc01eace8c6264172378be1dc3990fee555e013c5f7a1505018bc17dede5"
   license "MIT"
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
@@ -17,7 +17,6 @@ class Vhs < Formula
 
   depends_on "go" => :build
   depends_on "ffmpeg"
-  depends_on "ttyd"
 
   deny_network_access!
 
