@@ -8,9 +8,12 @@ class B2Tools < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5b9f18d76f3de282a607ed53ac2275c71cade4c466c57b588fd0cb256aa41a49"
-    sha256 cellar: :any_skip_relocation, all: "7a40a101c1ef3f2514137297ad64ac4a697caaa707df76e752e1e35c0f1b0b1d"
+    manifest_sha256 "55664bc01dd208be46078c82992dabe5b0ae4924f217a737aad0b2b00c0e9f85"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "382d6570b7c37b7acbe3735c4a6f1543c641226c5b8e9061c4d428d562bdcfb9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "382d6570b7c37b7acbe3735c4a6f1543c641226c5b8e9061c4d428d562bdcfb9"
   end
 
   depends_on "certifi"
