@@ -1,8 +1,8 @@
 class Sanity < Formula
   desc "Command-line interface for Sanity"
   homepage "https://www.sanity.io/"
-  url "https://registry.npmjs.org/@sanity/cli/-/cli-8.37.2.tgz"
-  sha256 "c6c8475b0a98cd133482e8d79f94710bfb7df3ce566467f4ffc7d8cbe1aea7ef"
+  url "https://registry.npmjs.org/@sanity/cli/-/cli-8.38.0.tgz"
+  sha256 "d804ad75c48884773c2cdef89b446e3fb954ed8412a4951524a8eb280b85703d"
   license "MIT"
 
   bottle do
