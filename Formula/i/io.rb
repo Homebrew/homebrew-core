@@ -1,8 +1,8 @@
 class Io < Formula
   desc "Small prototype-based programming language"
   homepage "http://iolanguage.com/"
-  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.03.tar.gz"
-  sha256 "63d326ca8ecc6e5858a332acfeab6ae50881153ea06e6dcffdd7ac24383e3890"
+  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.04.tar.gz"
+  sha256 "2a9b2c077b7c4caf475f16e6b392cc3a54d766aedbdd222bde4ded7fc005d1a9"
   license "BSD-3-Clause"
 
   bottle do
