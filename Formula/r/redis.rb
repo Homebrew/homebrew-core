@@ -22,12 +22,12 @@ class Redis < Formula
   end
 
   bottle do
-    manifest_sha256 "359b281af8785bee8472883be15a8aba43f6b7046bc60a2f12a92ab4526609ba"
-    sha256 cellar: :any, arm64_golden_gate: "490582c9a9634c7b6cab2d695d5813443412eac688ceed61c3c254b3c233d779"
-    sha256 cellar: :any, arm64_tahoe:       "140542d67ca7bca18590e1fbb0bc90cee541b4dad5f32a1e31a822707c01b643"
-    sha256 cellar: :any, arm64_sequoia:     "94a1a3da5058a7ef2ca0aeee04b422f61c7ba2a6915e6c94c071e505b01a1c11"
-    sha256 cellar: :any, arm64_linux:       "98ba461fa99ef56c4e3560098338d49f6be73e321f8ddf85b4b2bb3aa07dc5e3"
-    sha256 cellar: :any, x86_64_linux:      "f67ac5cec2ef46cc0208415af7621df80cfbd383951bd2c4af280ee20022997b"
+    manifest_sha256 "1117aa18e0a37a1793590d1c6b91d20ad478f2b79787c8ef328fda71a1ede2c9"
+    sha256 cellar: :any, arm64_golden_gate: "3f36229693647a629eeb4aec9a46bfb638c14cbd8f1823e4291ba13535ae6e62"
+    sha256 cellar: :any, arm64_tahoe:       "73013bd431b6043a9b037b69b0b72775f22c03bd6a8590202aa85cb850f62415"
+    sha256 cellar: :any, arm64_sequoia:     "a7851c7e39fa852a0e60cd16d9be7799bcbdb8a6dc7685517e7cf44123352e34"
+    sha256 cellar: :any, arm64_linux:       "51775d89f427d7f7ff7a19cef020c4eba7d2fa942d2e8c15385916ca56a13f89"
+    sha256 cellar: :any, x86_64_linux:      "348a814b4ed097ca57df5aad48b597635332d7d8673b16499b3773ad67be8702"
   end
 
   depends_on "autoconf" => :build
