@@ -6,6 +6,7 @@ class SyslogNg < Formula
   url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.0/syslog-ng-4.13.0.tar.gz"
   sha256 "e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+  revision 1
   head "https://github.com/syslog-ng/syslog-ng.git", branch: "develop"
 
   livecheck do
@@ -14,12 +15,12 @@ class SyslogNg < Formula
   end
 
   bottle do
-    manifest_sha256 "e3150d0b233b45706ef1a880826703061bf409a06b8201274f970d15b73c5b1d"
-    sha256 arm64_golden_gate: "e3fa684eee1c2bfa2d5f7b42f46628913751501575e68f3c83fc502fb34defe5"
-    sha256 arm64_tahoe:       "0c86160a2673577c1b3e65e5bb87dd0f6ba50c0c8ac57bf4dd9ce68e038c444e"
-    sha256 arm64_sequoia:     "bc7549e2cffd86b72e55e5b4aaf875f474b98e1751be27adeb6dd19c085c0631"
-    sha256 arm64_linux:       "81b7c1f5c4cbb2d188ffbef7ce9a0c58f62fdb8b6a5649d83b79aecb8c217f4e"
-    sha256 x86_64_linux:      "999c02f14d4e730606579130e1dc5fb32d8ab0dba2993af6083fd1c887d7db64"
+    manifest_sha256 "0dd49726b5948a486e3216bf8e91456b7bd8716f734f319f88e84017ccc24aa1"
+    sha256 arm64_golden_gate: "a56a778a4042de1b7820a276f0d541bd683e7c53fc79920d219aa47e5eb3122f"
+    sha256 arm64_tahoe:       "4be2fd11fdab0dd7eda8845a46e0099067b87ab2e63c105d8986578fb8245fa6"
+    sha256 arm64_sequoia:     "3a07ad556c3459149bfa77a02ad8cf4add9b64f839d51fd70b8e4f00b3dc23a2"
+    sha256 arm64_linux:       "a70c700fb70888b9e157c82c773336fc207622e5d8c011e862ad81595fd78c97"
+    sha256 x86_64_linux:      "0e3f598578a4955c8428e7b9a573383faec1ed4f42dedfc68b94dca84d4d318f"
   end
 
   depends_on "pkgconf" => :build
