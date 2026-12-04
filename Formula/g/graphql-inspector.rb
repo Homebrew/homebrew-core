@@ -6,8 +6,12 @@ class GraphqlInspector < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7a62056c05b64f7b95a41e3c848b5783533001e022e94aa7fb9894b3d63d56c8"
-    sha256 cellar: :any_skip_relocation, all: "055b5a511a36de33515fb1f296bff5b24e41c621a3f08c27f870798f8f01aa37"
+    manifest_sha256 "72ff5c184e0267d6189a6c0cac34aaa961b9c29f8ebf721de5d5d83206c6e21e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5884e6c6c908d5d1eb3654fb9a3bb9c933e9767e4da142bfb8bc2de363c75fba"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
   end
 
   depends_on "node"
