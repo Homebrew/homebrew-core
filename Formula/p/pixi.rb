@@ -1,8 +1,8 @@
 class Pixi < Formula
   desc "Package management made easy"
   homepage "https://pixi.sh"
-  url "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.85.0.tar.gz"
-  sha256 "e721f21c5e3c5cf6c608392a55b2d65c7d625052d77d233b67452deb35799bf2"
+  url "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.86.0.tar.gz"
+  sha256 "20bc6933bbf2cea1294ae82ba159493d91826c5c84aaf7dbcda2ce81def8ebc2"
   license "BSD-3-Clause"
   head "https://github.com/prefix-dev/pixi.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Pixi < Formula
   end
 
   bottle do
-    manifest_sha256 "89b80c93e3fb95283ea6cbd74edaae3c385c309ad63f6af9bba576e1b5053591"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3795906248b3508e9a0e89fd6a339f3eaba0b6f04d49774718d17f37f6bd4f69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ca915c686d14496869b66c6a0a4c912935aa82121a6ca20ea8d0b2acb78cf43"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7bc4b15c576b854933d54a6338d6fb653dcd277d27ac4a099eb09189b6bbc0e0"
-    sha256 cellar: :any,                 arm64_linux:       "04d3a87a366eb41d659b78b4f2359bc64a4e07b91623a34aacc55094624cabbf"
-    sha256 cellar: :any,                 x86_64_linux:      "c5f7407325721d44fe017df30d0d6cc5510080d2566dde10cf9e6c0d1647ff2a"
+    manifest_sha256 "426f31973606669bb8413515560e79c53a893901345bb9f67d4c8ed28493ff89"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2472638571d3cc31b6eee956d7cf94a2f0938fab44c821eaca93422258793fe7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5150386150eba9b3707a0d3c04666dd0178b3fda68d8e175acf62578c7ad10d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c5afd4df1054aaf8bb0806732e158375fb054253a3cb72beb681a1bb3c0ceaf"
+    sha256 cellar: :any,                 arm64_linux:       "6806c07c61b24c61504e40368b6bce587bbf787993a01308432ceeacfdd38799"
+    sha256 cellar: :any,                 x86_64_linux:      "d146f673118bb931f11605993be7aa9befdbaba8c7940981174eb2d89f2111af"
   end
 
   depends_on "cmake" => :build
