@@ -6,8 +6,8 @@ class Openspec < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f9def3091fc69795678bc26e83c21dc017cca8e3a46cdb14cbae3ae7d909d86a"
-    sha256 cellar: :any_skip_relocation, all: "d4ee6a7a6b15347a658032cecb12d94a948d651cd1fbf0c5f6faba87cde83972"
+    manifest_sha256 "f6c019bebc974df869a4e096a7b8e4157f3212046f5ae20d326e09dbbb2e44c2"
+    sha256 cellar: :any_skip_relocation, all: "7ff6fc1736dbbddf70e343687e86d59776a0779b603149598a766abb0bb0c92f"
   end
 
   depends_on "node"
