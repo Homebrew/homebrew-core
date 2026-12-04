@@ -2,17 +2,17 @@ class Ffmate < Formula
   desc "FFmpeg automation layer"
   homepage "https://docs.ffmate.io"
   url "https://github.com/welovemedia/ffmate.git",
-      tag:      "v2.1.1",
-      revision: "e28b0fbab7c16cb0e95e5c05e8c05c98910da9d2"
+      tag:      "v2.2.0",
+      revision: "1d2fcdf243fe0b763454cd148c63d8c3988c2ec7"
   license "AGPL-3.0-only"
 
   bottle do
-    manifest_sha256 "7a7c766204e6c1354e23c8f61bca90da3f0ce225621fecef25fac1a3c8d58aef"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c05808a09d4c1d29fcf1e70a6a8f3cdab07070a6503b16b8209c45e3f62baa7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "694078c893cbe70a68fc18656a286169f9f8e6f787d0619455805b9011f604d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2659f026a220fd368d9f90f1678755a496834e993b389d4353a46c6b1d69d90e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "13e4a237bb6f79d807def84947ae94f1bb796d44f0ec1c82a57b4a27f7dbf61f"
-    sha256 cellar: :any,                 x86_64_linux:      "be231df830ddced7358e3d838cce8a94a5905e59d82b175808f3d9e323a29031"
+    manifest_sha256 "618491d3ff0df4b1f3e8d90996d61f97279cd3f4cfefea7df2040f11def3f6a2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95637d62cb0c2555f1c24a293197f86c4ae86db5caadce53e770495c64d0c913"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f637cbe073d1c67fa9ca12f87f30f3394c55f65a7b5b39fe96e92edd1791f23b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5492c581699943327fe34d9ec5e16a088fa5d0035256b8ad156d4ae3a8dfd28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca352891685a50a677c7807bda454917ee645058a5db5f85eea6418405c04d2c"
+    sha256 cellar: :any,                 x86_64_linux:      "db4177387f0b4e7eecc62048c61b2b8dac264c3a0147364185207a46076fa28a"
   end
 
   depends_on "go" => :build
