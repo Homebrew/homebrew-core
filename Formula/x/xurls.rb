@@ -1,8 +1,8 @@
 class Xurls < Formula
   desc "Extract urls from text"
   homepage "https://github.com/mvdan/xurls"
-  url "https://github.com/mvdan/xurls/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "476d92a0416fee965f928180a950691b85dbb8d11efc3dc7f795ecc106c76075"
+  url "https://github.com/mvdan/xurls/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "d28561f09f78ff632e04ef606263098ff6bc445e1e7824b77a94501baf999ffc"
   license "BSD-3-Clause"
   head "https://github.com/mvdan/xurls.git", branch: "master"
 
