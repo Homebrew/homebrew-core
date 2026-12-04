@@ -6,8 +6,8 @@ class McpRemote < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3db5948b8049b602c643dd510be61d1e7af92c4c2511839f588227f9ad5fde59"
-    sha256 cellar: :any_skip_relocation, all: "570c9fe387065e7ce14b6fd7635615e3e0527c6ad8e67e0d1d3782f4e3f5a8bc"
+    manifest_sha256 "15d523dc931e125f651811f55b2a2658cf6373d052309928dada2a0196a9e49b"
+    sha256 cellar: :any_skip_relocation, all: "d99826c07eb122d4e3e860e0a69851345f96115417125db1fccb224e081f1307"
   end
 
   depends_on "node"
