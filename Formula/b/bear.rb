@@ -1,8 +1,8 @@
 class Bear < Formula
   desc "Generate compilation database for clang tooling"
   homepage "https://github.com/rizsotto/Bear"
-  url "https://github.com/rizsotto/Bear/archive/refs/tags/4.2.4.tar.gz"
-  sha256 "1a771dba88f9687e58b6c35537336bab7a26dc196b2d37f868c7a83a310ab959"
+  url "https://github.com/rizsotto/Bear/archive/refs/tags/4.3.0.tar.gz"
+  sha256 "9205e8418445e5f00bf78f34886ac19e7317200fb1a4a18275a772e0a4a8331d"
   license "GPL-3.0-or-later"
   head "https://github.com/rizsotto/Bear.git", branch: "master"
 
