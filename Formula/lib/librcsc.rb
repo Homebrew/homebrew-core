@@ -4,7 +4,7 @@ class Librcsc < Formula
   url "https://github.com/helios-base/librcsc/archive/refs/tags/rc2026.tar.gz"
   sha256 "876d2903eace3f46be3a91b184ccce96a7885c73903c0e73d52cf0df3d79b9d5"
   license "LGPL-3.0-or-later"
-  revision 5
+  revision 6
 
   bottle do
     manifest_sha256 "daaa2306b41462e67d929cf811784de4771d9095a86a9f424030c2c69ed1dedb"
