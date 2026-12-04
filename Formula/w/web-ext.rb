@@ -1,13 +1,13 @@
 class WebExt < Formula
   desc "Command-line tool to help build, run, and test web extensions"
   homepage "https://github.com/mozilla/web-ext"
-  url "https://registry.npmjs.org/web-ext/-/web-ext-10.8.0.tgz"
-  sha256 "8fa96813b3830c4f40984fd4111c1db39c9bb62b5b48252ec9fcaa20de2df203"
+  url "https://registry.npmjs.org/web-ext/-/web-ext-10.9.0.tgz"
+  sha256 "1b20ff17a9fac47ba5e92e619a37999b9869400971e237d447afcf97bd02c3e3"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "b64f6c1af01b3bc886adc0b3634621eb017e789ae4873c9d95a0446b0896d918"
-    sha256 cellar: :any_skip_relocation, all: "302817b590b2358c98653ba57cc878001bb739091111c6ad7a1b119e8c468282"
+    manifest_sha256 "63e7ae2b95efa8098ff6decb1a07fccbbf64a637faf6e238b0670b28c97562f6"
+    sha256 cellar: :any_skip_relocation, all: "aea09c7adf7ddbb0e0a73efa458a24557a490a98212b6621f6444e6f611667ac"
   end
 
   depends_on "node"
