@@ -1,8 +1,8 @@
 class Sofka < Formula
   desc "Kubernetes TUI, reimagined in Rust"
   homepage "https://github.com/nklmilojevic/sofka"
-  url "https://github.com/nklmilojevic/sofka/archive/refs/tags/v0.41.0.tar.gz"
-  sha256 "35e308102f4de56cfa496e4eb7f7d377ec5a62af60a588c3920c2baa7e1808a8"
+  url "https://github.com/nklmilojevic/sofka/archive/refs/tags/v0.42.0.tar.gz"
+  sha256 "8d7ab12f5f1307d7c6deabc7abf97a9f9dc2d93b838bc6fb954dec771a1342c2"
   license "Apache-2.0"
 
   bottle do
