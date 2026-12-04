@@ -3,21 +3,21 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/4c/c5/528b81f3a99ec987d511461fbff04e641141d8249fe3b931a3808b663530/bittensor-11.3.7.tar.gz"
-  sha256 "63d66aa82e5e34884b0b3328b86a83c17af96d1c3637480ce99927da1e9d3bd4"
+  url "https://files.pythonhosted.org/packages/61/ae/412e03547fb7fb801a9831ab18bbc66c9958ef6c96beeec94fe3739e0175/bittensor-11.3.8.tar.gz"
+  sha256 "d7047cae0f5852c836d340c9e50ba85ab4ed119086bc9958563e07a3f04c03f1"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4d0af76dd7abbc5d66093826b4275f491570a746ca9f0a8b3bcfd41a2b6ec28f"
-    sha256 cellar: :any, arm64_golden_gate: "bb88aa161a671a320d7ceae3e06f0ef4d6ff57d882d983b62a61e247261d3c93"
-    sha256 cellar: :any, arm64_tahoe:       "a1701333932850fc61b29424cfc0a911ba6b7c4f02426fa0a268c7232ad53368"
-    sha256 cellar: :any, arm64_sequoia:     "67126e024b396dd8bdab21ddfe56d5452839ffb7eb2f0ca01690b766e5a63bd2"
-    sha256 cellar: :any, arm64_linux:       "59b6b8da2b9aaf77febea8545e0e1b213a1148f3497e0991c9aba5e0be67619a"
-    sha256 cellar: :any, x86_64_linux:      "2a6a4235086fa331441deb81a79139ef56c923243394c67ff16007e8691c30d8"
+    manifest_sha256 "f1c2d11e9e2fa55b023065f1d8901d33390ed781265c5e29d745e4cc30863065"
+    sha256 cellar: :any, arm64_golden_gate: "ecc5d13a66db69a33aa78353be2949c911d44235983e07c12e064bf5052a4db4"
+    sha256 cellar: :any, arm64_tahoe:       "995dc0da459c12e73f1ce38ce02d667f3acb911a3f0164afe569acf6316dcb0c"
+    sha256 cellar: :any, arm64_sequoia:     "c8ef3f195d673b0987a3f3b3ab63529afe3d4eef5b08eec0e16d485de977374d"
+    sha256 cellar: :any, arm64_linux:       "bb154eb6f4ca6c1ccc7f524bcc5995beecda70946ffccd09a24265c4946acc61"
+    sha256 cellar: :any, x86_64_linux:      "c1415a8a92538377c3bf648e24b56e3388d55520cba10887f5575becee44aa2c"
   end
 
   depends_on "rust" => :build # for bittensor-core
-
+  depends_on "libyaml"
   depends_on "openssl@4"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
@@ -32,13 +32,13 @@ class Bittensor < Formula
   end
 
   resource "bitarray" do
-    url "https://files.pythonhosted.org/packages/2b/1f/7ba6857992322cca8f379a4858a864f1c05fd1c115e3b1b65000d28ce094/bitarray-3.12.4.tar.gz"
-    sha256 "1f8bdf27eea32ab5783e32d3df105bab429e8097adc95d6307635238cfb5d366"
+    url "https://files.pythonhosted.org/packages/a2/c5/e1afced8641a0cf4ecc0052f9d82d4c38393762ea6f6ac5f11badd210da7/bitarray-3.12.5.tar.gz"
+    sha256 "b0383158d7cbbf5268b5a1eec299c86333e8b0bb0e71cc9be808a75702942f61"
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/f0/d1/436a6f0356abd6194aab2d417702689d1fd0002e4aa7311e23e503a4f1c4/bittensor_core-0.1.14.tar.gz"
-    sha256 "a7b85e2ffc2818bd624c7c3938ea61de2d844bfd9be2f08c983b5499ce895c07"
+    url "https://files.pythonhosted.org/packages/76/ed/ef2864430a5a59e9af6539b0cd393b6e8d99ab2ab6febedc4e557472eba2/bittensor_core-0.1.15.tar.gz"
+    sha256 "f2020ff902212fc5b56ef7f05e65e9b0f809cd2ca292a8bf27ceb7d64a157e93"
   end
 
   resource "ckzg" do
@@ -121,14 +121,19 @@ class Bittensor < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
+  resource "pyyaml" do
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+  end
+
   resource "qrcode" do
     url "https://files.pythonhosted.org/packages/8f/b2/7fc2931bfae0af02d5f53b174e9cf701adbb35f39d69c2af63d4a39f81a9/qrcode-8.2.tar.gz"
     sha256 "35c3f2a4172b33136ab9f6b3ef1c00260dd2f66f858f24d88418a015f446506c"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
+    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
   end
 
   resource "rich" do
