@@ -7,8 +7,8 @@ class Prettier < Formula
   head "https://github.com/prettier/prettier.git", branch: "main"
 
   bottle do
-    manifest_sha256 "43328ef09fc5de58e1470b48e4cab5ae73fec20e3bf69b219c25c0ea8ae44bc6"
-    sha256 cellar: :any_skip_relocation, all: "cbc342df36f71ceb4232a65a1de0ea68434df52acfff370e36622fdce4ee79ea"
+    manifest_sha256 "b253d863cd871281c793003eb9ac26f66cf55c38abdd1bd8eaaa4e4b592d6aa6"
+    sha256 cellar: :any_skip_relocation, all: "5e8537ab81e0bfc9a82fc26c8ee31071c1f9d0afc5324f2539edcd702b13789a"
   end
 
   depends_on "node"
