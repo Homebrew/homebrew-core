@@ -4,6 +4,7 @@ class Groonga < Formula
   url "https://github.com/groonga/groonga/releases/download/v16.1.8/groonga-16.1.8.tar.gz"
   sha256 "1aa4266e548fbafd65d5e481b6e536755c9ef48c8f6b6ed7240192edd015a0cb"
   license "LGPL-2.1-or-later"
+  revision 1
   compatibility_version 1
   head "https://github.com/groonga/groonga.git", branch: "main"
 
