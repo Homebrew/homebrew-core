@@ -1,8 +1,8 @@
 class Citus < Formula
   desc "PostgreSQL-based distributed RDBMS"
   homepage "https://www.citusdata.com"
-  url "https://github.com/citusdata/citus/archive/refs/tags/v14.3.0.tar.gz"
-  sha256 "1d024dddcf448e553994b07d8def22d6db30dc27388560c98e602721eb6a63f6"
+  url "https://github.com/citusdata/citus/archive/refs/tags/v14.4.1.tar.gz"
+  sha256 "8ba4e9301cb90914ca9c9f1ef7fb6f8dfd0bb5cdd373eb9ce7f86d5d22625742"
   license "AGPL-3.0-only"
   head "https://github.com/citusdata/citus.git", branch: "main"
 
@@ -33,7 +33,7 @@ class Citus < Formula
   uses_from_macos "curl"
 
   def postgresqls
-    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
+    deps("postgresql").map(&:to_formula).sort_by(&:version)
   end
 
   allow_network_access! :test
@@ -55,6 +55,7 @@ class Citus < Formula
       mkdir "build-pg#{postgresql.version.major}" do
         system "../configure", *std_configure_args
         system "make", *libpq_args
+        ENV.deparallelize
         # Override the hardcoded install paths set by the PGXS makefiles.
         system "make", "install", "bindir=#{bin}",
                                   "datadir=#{share}/#{postgresql.name}",
