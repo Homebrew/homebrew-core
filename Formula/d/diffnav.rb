@@ -1,8 +1,8 @@
 class Diffnav < Formula
   desc "Git diff pager based on delta but with a file tree"
   homepage "https://github.com/dlvhdr/diffnav"
-  url "https://github.com/dlvhdr/diffnav/archive/refs/tags/v0.13.1.tar.gz"
-  sha256 "0276d21f3a4a2aa90b84c89fa2e7f08f7cecef1ddcf624103594ce93f959de2b"
+  url "https://github.com/dlvhdr/diffnav/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "a9e707b20be3b3d96a98cb9de018e181906cdbd4fe46de806b626368ca0ebfa2"
   license "MIT"
   head "https://github.com/dlvhdr/diffnav.git", branch: "main"
 
