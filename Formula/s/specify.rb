@@ -3,8 +3,8 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.7.tar.gz"
-  sha256 "3b2ee7f2ffed8074fd7dd984ef87c100f57d785f12cc219b0f75f2a26255541b"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.8.tar.gz"
+  sha256 "178924b275c6f21be3d18c7cee3cdaaa2b1ebd2b8a28ec248e1fa8bfb875e73f"
   license "MIT"
 
   bottle do
@@ -51,13 +51,13 @@ class Specify < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
-    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
+    url "https://files.pythonhosted.org/packages/7c/bb/5f89529f945a2d9c100694ba38b0f2629e80ebcd4eae1722ecd4f5005afa/httpcore2-2.17.1.tar.gz"
+    sha256 "5bc23de02364943da9b1171a554a25f2ff318fca4c8812c0d1bd42890e47e8b0"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
-    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
+    url "https://files.pythonhosted.org/packages/c3/06/10c186f8d1a72d7e025260ce5c2b2509e59a0d18e41813fc604018838c38/httpx2-2.17.1.tar.gz"
+    sha256 "8d5130ce59b9fd78e1ee0c5bee4fe738ada7968897580e1037b7f68aba064dd3"
   end
 
   resource "idna" do
