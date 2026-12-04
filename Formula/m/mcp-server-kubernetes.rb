@@ -6,12 +6,12 @@ class McpServerKubernetes < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6665860d8d65529c0a393a28c1cb69afae218fae1d4012d6556ef0b41ffa5031"
-    sha256 cellar: :any, arm64_golden_gate: "70b58d606616c637b4402cdb017a48a136514ea03907373706fc9d004f1763fa"
-    sha256 cellar: :any, arm64_tahoe:       "70b58d606616c637b4402cdb017a48a136514ea03907373706fc9d004f1763fa"
-    sha256 cellar: :any, arm64_sequoia:     "70b58d606616c637b4402cdb017a48a136514ea03907373706fc9d004f1763fa"
-    sha256 cellar: :any, arm64_linux:       "5b67a42032f6564e3a00e9c778b8b3424c5a2c02560c39344a9f5a12e59d3a9d"
-    sha256 cellar: :any, x86_64_linux:      "387ceb6f7b7a389fbffc99ea9ad91b36a28ff80476f32d94424506b11243e69f"
+    manifest_sha256 "aab560e3532a6dd29c68ff00a50d3d6e4e1396f4c7182549b115d4c8d5a79658"
+    sha256 cellar: :any, arm64_golden_gate: "e1eead8bcff0eeb9797e15f4348d9419f760be4bb81060b6227f21b91810e8d3"
+    sha256 cellar: :any, arm64_tahoe:       "e1eead8bcff0eeb9797e15f4348d9419f760be4bb81060b6227f21b91810e8d3"
+    sha256 cellar: :any, arm64_sequoia:     "e1eead8bcff0eeb9797e15f4348d9419f760be4bb81060b6227f21b91810e8d3"
+    sha256 cellar: :any, arm64_linux:       "f0c3d426cbcf0aaac8c6f3897efa3fc6da657432086490d03e170ec8b066dfbf"
+    sha256 cellar: :any, x86_64_linux:      "6af8e5470083c40c8c5346568076172155ff7a971429cedb4cb338fd6337a04b"
   end
 
   depends_on "node"
