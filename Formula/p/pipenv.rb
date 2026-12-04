@@ -3,8 +3,8 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/a1/e8/2fa75b38fe6612762c68f4e14ec1eaa48b75c7df9675155bc0e8a9617409/pipenv-2026.12.3.tar.gz"
-  sha256 "a65721b1b0ba735d3c0291638fdd9fd43c326a96d7655c25422955e60a6ed261"
+  url "https://files.pythonhosted.org/packages/bb/1c/291199255b8558b9c2828d72dc0686d45b28c252966be7cf1566609c84d1/pipenv-2026.12.4.tar.gz"
+  sha256 "0699d5c6c46cd453ee8882bff67b0929ebb388882ebbadd85004672bc66465f2"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
