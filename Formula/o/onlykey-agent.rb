@@ -3,18 +3,18 @@ class OnlykeyAgent < Formula
 
   desc "Middleware that lets you use OnlyKey as a hardware SSH/GPG device"
   homepage "https://docs.onlykey.io/onlykey-agent/"
-  url "https://files.pythonhosted.org/packages/d1/54/eb310a54f8ab2fedef0447b80e3492fa8bc760fc48ad1a9e9c9591b300e0/onlykey_agent-1.1.17.tar.gz"
-  sha256 "6aa688af259d7dde7a211d54cfcbcb795d9050adc280d5e31aa3cc0299f7f874"
+  url "https://files.pythonhosted.org/packages/06/f7/f6e2ff3859ca9b2efc93b0a07eb9b02e1132b73f501413d23306a756418b/onlykey_agent-1.1.18.tar.gz"
+  sha256 "358019cc89b15044f57416742d16bc6943cfe8d4bbdbf484c3c6607e60bde45d"
   license "LGPL-3.0-only"
-  revision 1
+  head "https://github.com/trustcrypto/onlykey-agent.git", branch: "master"
 
   bottle do
-    manifest_sha256 "207d2b067e3c19c4781024e921df1b87822b31967659b2c7c4481762fd607f5e"
-    sha256 cellar: :any, arm64_golden_gate: "8c20f89df4fb43e4d97df5d4511c4bd4b6e34cab549c0b81ef359115c82582dd"
-    sha256 cellar: :any, arm64_tahoe:       "c72d5c94726241b5a9d0c0b13ce403ec7bd090d48c32b6cbc30220d869913988"
-    sha256 cellar: :any, arm64_sequoia:     "8f5859c4b025e9e2ad8702aef5aeac49e802c5c51e195200aa4a7610b5aa2d97"
-    sha256 cellar: :any, arm64_linux:       "1ec624e5f941b1510f2d67437a1fbe062b68fd60e7d8be174b9874325bd502ad"
-    sha256 cellar: :any, x86_64_linux:      "8e1f01fa88f907e880b67fb3de2782c47f690fc1c0032d8c7efc6d88c26c16d2"
+    manifest_sha256 "d4cc99908b731148ae35b1317441c14c6d179a0554ad72be10f40f0d60ffb69c"
+    sha256 cellar: :any, arm64_golden_gate: "b556de764ec362f3fbbab966ff0a322a3fcbe9db60c9781c8a427f4bb056fb6a"
+    sha256 cellar: :any, arm64_tahoe:       "4b33e56f7e072f6461c010e5ff759456bc5869c4a8df841afd5973c76bdd261e"
+    sha256 cellar: :any, arm64_sequoia:     "6bd24b8b253ca5257d07706cd2b8b268a63f811c2a451e9c7ab5513ddbdfdca4"
+    sha256 cellar: :any, arm64_linux:       "7568d7445ac428a4796dda8ac2219b6825650ef14b2ba3f3c4750c0b43cdad3a"
+    sha256 cellar: :any, x86_64_linux:      "7eee63c679de7c775bc7b9b50d979c97a6b1db41ec84a290101581453bc3a60b"
   end
 
   depends_on "pkgconf" => :build
@@ -59,8 +59,8 @@ class OnlykeyAgent < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+    url "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz"
+    sha256 "8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
   end
 
   resource "ecdsa" do
@@ -89,8 +89,8 @@ class OnlykeyAgent < Formula
   end
 
   resource "lib-agent" do
-    url "https://files.pythonhosted.org/packages/1b/ed/3aceeb24c39fa67e1705c7be769d455bdb91b1164565b4f5d1ad56e25de7/lib_agent-1.0.9.tar.gz"
-    sha256 "e0237a1be4223fad089ebcd454cded965eec18491034bf03a005b85d25dd27ff"
+    url "https://files.pythonhosted.org/packages/d9/90/84554f077eeaab6aa18dc39f918928b67dc819271b68124c3b8bd91f266e/lib_agent-1.0.10.tar.gz"
+    sha256 "34a627964de5a7bf95d011473f18724ece61b587ca12c753cffa3bb2f9572255"
   end
 
   resource "lockfile" do
@@ -104,8 +104,8 @@ class OnlykeyAgent < Formula
   end
 
   resource "onlykey" do
-    url "https://files.pythonhosted.org/packages/a3/83/6da8532080f238c7c704fbe01e5622c1695e633bbe2b78351a80c307808c/onlykey-1.3.1.tar.gz"
-    sha256 "775d6002ad1d6b7001a456c959bf51c56b59c72f79b42917e8973265c28a8dee"
+    url "https://files.pythonhosted.org/packages/7c/4f/defba49c2a53ec519171e05b9f4a16dfbaf0d00ec803de5a45ff99816f25/onlykey-1.3.2.tar.gz"
+    sha256 "f597e3666085b7316c4a22650f84f351512055d7d60700e5f6c18bec2607401c"
   end
 
   resource "onlykey-solo-python" do
@@ -174,8 +174,8 @@ class OnlykeyAgent < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   def install
