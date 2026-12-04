@@ -1,18 +1,18 @@
 class Zapp < Formula
   desc "Flash ZSA keyboards from your terminal"
   homepage "https://github.com/zsa/zapp"
-  url "https://github.com/zsa/zapp/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "46f7414f8407ad9e4d63b44d2a80e508cbcc36253c77e50c447e3f48d25759a0"
+  url "https://github.com/zsa/zapp/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "11bff3b1c7bfabc87ae77a9115585ce71ccc3fe7cda540d0bfed1146c96567cc"
   license "MIT"
   head "https://github.com/zsa/zapp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "031dc9c3d3d885c7ba74261420dfa42eb6a9e53afccc381feb428b24d6272d2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "767cdb4116a76adb10a80ca357d809d548b02123da127303cfd448f51069216b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb57ce43a58a8ad9fb44ed59d4f924fd36bb636734a1a4d9dc28b5a64c1a3a3a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a7c530b2cb3b48e75c89d865f38f639a15f567d84ad56ae12ce9e71262802df"
-    sha256 cellar: :any,                 arm64_linux:       "d5afce1064f04a485c358045f9bb7014bed45e065b6e62d40a2c8ffdcf6c1f39"
-    sha256 cellar: :any,                 x86_64_linux:      "7bde3c298579df32202e94551e838115a1990558e1c75f27b607593b521294fb"
+    manifest_sha256 "a5490861c05e28b108a2eea81b308f6341b0b1b88b6afa228d33851e295fe653"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd9ca8a0a86df99b184401cd529175c15a8a53617453b4023a8977391f0f96c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51c26d90ae28f1ef0d79aced7f847d1f5a8de6d45a6f39a321ad559927345b74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73874052d0334a587e3eaa885c057952790b9bb30c93fe6831f69ee984b0134e"
+    sha256 cellar: :any,                 arm64_linux:       "7df95873316ec569b628d385899c5f330f8b45c40fc7a377f25d7e84626dc188"
+    sha256 cellar: :any,                 x86_64_linux:      "02f8fc1092f6ed0139e95763da472071a50d62848fb995624e3410ad12971f28"
   end
 
   depends_on "rust" => :build
