@@ -3,8 +3,8 @@ class Mackup < Formula
 
   desc "Keep your Mac's application settings in sync"
   homepage "https://github.com/lra/mackup"
-  url "https://files.pythonhosted.org/packages/b3/57/21289b0d607e0bef6942bb8debe62c83e93855d6e7bb64148f53205bac87/mackup-0.11.3.tar.gz"
-  sha256 "efb0d6e33abb4437cb3d382ae4255348ea7e5ea437a33d40ec03869b54bde381"
+  url "https://files.pythonhosted.org/packages/f4/37/3bd9762c3d373a44f8f893c7adeadbd03be713aeac5a973aa16c53f69830/mackup-0.11.4.tar.gz"
+  sha256 "aabdf31c42301051f4a3452e87b83d52e767e9b347e1b59869300b6df64d3cdb"
   license "GPL-3.0-or-later"
   head "https://github.com/lra/mackup.git", branch: "master"
 
