@@ -1,17 +1,17 @@
 class Proxelar < Formula
   desc "Man-in-the-Middle proxy for HTTP/HTTPS traffic"
   homepage "https://proxelar.micheletti.io"
-  url "https://github.com/emanuele-em/proxelar/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "d3ef73e58b51390d451cff33145af25d579a685d29900c3e77c4a0e4584f16e3"
+  url "https://github.com/emanuele-em/proxelar/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "7d4679ac9f23f5a12d2e9b63f224e97fdb4e2d11b844a7949ff1c6d757dd40d0"
   license "MIT"
 
   bottle do
-    manifest_sha256 "08e2d68e5447e98200da14b5dd2fb3214ccc2650b0bd93244f171d8138374cb9"
-    sha256 cellar: :any, arm64_golden_gate: "bc4349720b66d74b1608c675c133c44bed80df5172525f12a23c39a725309cd5"
-    sha256 cellar: :any, arm64_tahoe:       "d483db04d4cc04e96f4ad3348499ffc7ee7184c191facfd9430dc6df3b45c7a6"
-    sha256 cellar: :any, arm64_sequoia:     "1118d1a6696623ee3ba27a10327efa3e0eaf492e85a7b039074c851c6ab52b84"
-    sha256 cellar: :any, arm64_linux:       "413e3a11c266d2e0402be8d084bd4a5fd8886630298b2868c7f0f4172f9a815d"
-    sha256 cellar: :any, x86_64_linux:      "cdbcb6903d9f50030efe28f34edb19a84c35fe5c01757b9e6dad57367c384488"
+    manifest_sha256 "b41391f6480111d956a6a3943f63d7e3430bc125b2fbb02703c011a866a142f3"
+    sha256 cellar: :any, arm64_golden_gate: "3d2c8577f192083d7b09ae146983203ca340633736710e5fff2bbb4d590ac655"
+    sha256 cellar: :any, arm64_tahoe:       "2873c233030aab8fcb3d52df3ab2ffa22f131199fb30282b90774de01d12fa7a"
+    sha256 cellar: :any, arm64_sequoia:     "783f74dbb0c343e4011de450b6dd187c02c88c79183f3476adfa0a7b999d2660"
+    sha256 cellar: :any, arm64_linux:       "a271a03b602405e8664512324286c95d7e858b57b67f0df4b5182abc59a78f1d"
+    sha256 cellar: :any, x86_64_linux:      "d20922cfa614bcbfc8d199a070fb7666e5602c931114a2703da5261a99fe2016"
   end
 
   depends_on "cmake" => :build
