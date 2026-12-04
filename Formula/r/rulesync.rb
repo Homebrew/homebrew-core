@@ -1,17 +1,17 @@
 class Rulesync < Formula
   desc "Unified AI rules management CLI tool"
   homepage "https://github.com/dyoshikawa/rulesync"
-  url "https://registry.npmjs.org/rulesync/-/rulesync-43.18.2.tgz"
-  sha256 "2740180b2f433a8630e15f7019d5ea06084b1bc04c63bfb4240eb8d65797add8"
+  url "https://registry.npmjs.org/rulesync/-/rulesync-43.19.0.tgz"
+  sha256 "c9580ac2e4b394fe96683041a7bae2fc157794722a1ecfbe9cf5c08b203910c1"
   license "MIT"
 
   bottle do
-    manifest_sha256 "68255d1d3f60f5680fce1515a413e7563296b3389afb00d64942c1b9a31dab8d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93fc38659c040cb08877f9317dc8d9a2ce9c97bbe2838c7f5c3448328ecfb45e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93fc38659c040cb08877f9317dc8d9a2ce9c97bbe2838c7f5c3448328ecfb45e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93fc38659c040cb08877f9317dc8d9a2ce9c97bbe2838c7f5c3448328ecfb45e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ed5b0c7d433744ea9155ed1cf542c9505ca8d47095df5fa8719e23627ce6464"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8ed5b0c7d433744ea9155ed1cf542c9505ca8d47095df5fa8719e23627ce6464"
+    manifest_sha256 "344ec298bd0918972dc8f9d3d9734a6e6d3a50c1653573e445577d65648f86b1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98d7f694a9f965dd16efab4d1cd7ec5554a9cc09384b1f50ae2c44f83fc0bafe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98d7f694a9f965dd16efab4d1cd7ec5554a9cc09384b1f50ae2c44f83fc0bafe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98d7f694a9f965dd16efab4d1cd7ec5554a9cc09384b1f50ae2c44f83fc0bafe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e99cef3ef42895a8f494f5b991cd251b490ab596cd2c91bd0c9d68af3b53469b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e99cef3ef42895a8f494f5b991cd251b490ab596cd2c91bd0c9d68af3b53469b"
   end
 
   depends_on "node"
