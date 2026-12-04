@@ -1,8 +1,8 @@
 class SofiaSip < Formula
   desc "SIP User-Agent library"
   homepage "https://sofia-sip.sourceforge.net/"
-  url "https://github.com/freeswitch/sofia-sip/archive/refs/tags/v1.13.19.tar.gz"
-  sha256 "99389b574dfcff5775b260dd9ef1bdd2bcb5a42e655bd229d477e488e658064f"
+  url "https://github.com/freeswitch/sofia-sip/archive/refs/tags/v1.13.20.tar.gz"
+  sha256 "151d990e3e289825421fe1d75287b3f1c9be162bda448cb591b563c34b6a6096"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -29,14 +29,6 @@ class SofiaSip < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # Apply open PR to support OpenSSL 4
-  patch do
-    url "https://github.com/freeswitch/sofia-sip/commit/affb916edd78d041cfdfa16c72d7744eb734ceca.patch?full_index=1"
-    sha256 "1e38bbac3df2cd0a54b0f1239685bb4262872ae03eb1b55d96746d9decc9d3d0"
-    type :unofficial
-    resolves "https://github.com/freeswitch/sofia-sip/pull/337"
   end
 
   deny_network_access!
