@@ -1,17 +1,17 @@
 class CcConnect < Formula
   desc "Bridges local AI coding agents to messaging platforms"
   homepage "https://github.com/chenhg5/cc-connect"
-  url "https://github.com/chenhg5/cc-connect/archive/refs/tags/v1.5.4.tar.gz"
-  sha256 "f2098f7d61bf90c932221950a86d60fd68f9ab6cdab64430f619700bad348f8e"
+  url "https://github.com/chenhg5/cc-connect/archive/refs/tags/v1.5.5.tar.gz"
+  sha256 "22476dc35652cc0385186a62a2451ce910852ed9144c73b5fa174ee1559d3d08"
   license "MIT"
 
   bottle do
-    manifest_sha256 "38f7706b24fd7c44fe951294e1bf918033b5667d79f92a335d4f9c3884492cf5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "823907dcdb4963f2dd5c37ba6da2720ce131aae20a10c30c21d8e36aaa017c8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "823907dcdb4963f2dd5c37ba6da2720ce131aae20a10c30c21d8e36aaa017c8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "823907dcdb4963f2dd5c37ba6da2720ce131aae20a10c30c21d8e36aaa017c8e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "60560d5c0595eec05c806b20d08b7c6841589111145d2bf71918755f4b8d6713"
-    sha256 cellar: :any,                 x86_64_linux:      "54107d5e16639f567aad407c9ca908689800f1e969a1f0ba55184a9e35cca82f"
+    manifest_sha256 "5c9422a1ac680ecb3b44386f2bcba41408c4c9e42f88af6be88471f33eae5d8d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cc9db9ebea0098f13a6f011080361a1df51629a60177953875c781cd424d932"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cc9db9ebea0098f13a6f011080361a1df51629a60177953875c781cd424d932"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9cc9db9ebea0098f13a6f011080361a1df51629a60177953875c781cd424d932"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a54e431ab0c87ca3eff617554235c8aab0038f4b4b95796f730d24642817ee5"
+    sha256 cellar: :any,                 x86_64_linux:      "cfba0d060814eb4701daed96de3c752999238bde7bc0a9889fc1def378092421"
   end
 
   depends_on "go" => :build
