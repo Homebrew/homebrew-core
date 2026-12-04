@@ -5,6 +5,11 @@ class UnorderedDense < Formula
   sha256 "76748ef4b3386fa6df5afc3433984bcc37582de7bced8ffbf5f6de04252efb98"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "c7c469acfb6d40f062f4b16b2da320ffd9928ad4e2197a349e704f8dd10c68d3"
     sha256 cellar: :any_skip_relocation, all: "a42c93b54b4a28af2b73435f360c7143728a966afd96195030ee2bba58eecee7"
