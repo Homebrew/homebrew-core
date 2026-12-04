@@ -9,8 +9,8 @@ class Mackup < Formula
   head "https://github.com/lra/mackup.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d8d481dbeda091ba64160e54d83c269a74d1cbdbd97a41c317c15a3848a7fab5"
-    sha256 cellar: :any_skip_relocation, all: "df41d70b2de6ee88cbf92eb532a0874e81851117be4a1cd77ee5315eb251b6dc"
+    manifest_sha256 "bae3b2ef061b341a4c56b514748a15eecd85723f9082df1f26c9322eb207be98"
+    sha256 cellar: :any_skip_relocation, all: "6d0aae67c4ddb48abaab98139067e94bc54392d595771508a37844d6d6c86f8e"
   end
 
   depends_on "python@3.15"
