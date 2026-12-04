@@ -3,18 +3,18 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/55/3a/fbbf95c625ca97a51860c90817910a929c8a2cd73c6dad68567d5265379c/pipenv-2026.12.2.tar.gz"
-  sha256 "093a52a7eebbc19ff9c87f1180c66c9f464bed6c54ba9cff1a27ef1a46ecaf21"
+  url "https://files.pythonhosted.org/packages/a1/e8/2fa75b38fe6612762c68f4e14ec1eaa48b75c7df9675155bc0e8a9617409/pipenv-2026.12.3.tar.gz"
+  sha256 "a65721b1b0ba735d3c0291638fdd9fd43c326a96d7655c25422955e60a6ed261"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f9a87f588f6c6a96a074899dd29d1c9ced7d65deac8b81d461415b94cdfaaa1c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fad34020e5ae280728449cc9964e8fa656548ec20d2de7d0c077710b563878ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fad34020e5ae280728449cc9964e8fa656548ec20d2de7d0c077710b563878ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fad34020e5ae280728449cc9964e8fa656548ec20d2de7d0c077710b563878ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1b1c34acb25db9fcc294e9b22de98a1e105a3788655cbcf5d916c9c02495eb73"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1b1c34acb25db9fcc294e9b22de98a1e105a3788655cbcf5d916c9c02495eb73"
+    manifest_sha256 "dca131b07c820650b5d71a781b962378e60b7055ebbfd6bbfde2d0df8715b45f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c5e80885b2191332650db69ba55a779be8753becd3caf6db6ff2d986d098f30"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c5e80885b2191332650db69ba55a779be8753becd3caf6db6ff2d986d098f30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c5e80885b2191332650db69ba55a779be8753becd3caf6db6ff2d986d098f30"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e3164c9c38cf9bb0a768eaef6033249caacb9d61481b841525dbfff66cd4a99"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1e3164c9c38cf9bb0a768eaef6033249caacb9d61481b841525dbfff66cd4a99"
   end
 
   depends_on "certifi" => :no_linkage
