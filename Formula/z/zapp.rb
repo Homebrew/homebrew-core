@@ -1,8 +1,8 @@
 class Zapp < Formula
   desc "Flash ZSA keyboards from your terminal"
   homepage "https://github.com/zsa/zapp"
-  url "https://github.com/zsa/zapp/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "46f7414f8407ad9e4d63b44d2a80e508cbcc36253c77e50c447e3f48d25759a0"
+  url "https://github.com/zsa/zapp/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "11bff3b1c7bfabc87ae77a9115585ce71ccc3fe7cda540d0bfed1146c96567cc"
   license "MIT"
   head "https://github.com/zsa/zapp.git", branch: "main"
 
