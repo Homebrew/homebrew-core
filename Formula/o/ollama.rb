@@ -17,12 +17,12 @@ class Ollama < Formula
   end
 
   bottle do
-    manifest_sha256 "4d07a21907f887067fde6d34fe1409cbfc903f2dedf9c0219db9e24f09450ca6"
-    sha256 cellar: :any, arm64_golden_gate: "c6fbd486a894fa09ac2f5f6cae091a2ff396e3972d794d160177750fed829723"
-    sha256 cellar: :any, arm64_tahoe:       "02bf9bddd241527b299c576e3489b6ad5c9ed91ebdf2369c6a843b996c6061cc"
-    sha256 cellar: :any, arm64_sequoia:     "e0bab5000af46e23a3a96db3dd5fc837d34aa9fe7b9c6a67f0171fc9ff446ada"
-    sha256 cellar: :any, arm64_linux:       "2d95bb91a7cc7fc16cab4b97e12b97dae7a5d4edc3991d0e4250b3c7a32a5cd4"
-    sha256 cellar: :any, x86_64_linux:      "2b042b3b92b4062467f8d5583356ff85204a3062702452dd95d33fb20f8201ca"
+    manifest_sha256 "2c0692a1ff0d3f167ef237a864d59080227488ab5545a40a37e0d403364b6a00"
+    sha256 cellar: :any, arm64_golden_gate: "fced5b966732234c93571e66c7c982a9de04de5856a60ae98b71df22d21f299f"
+    sha256 cellar: :any, arm64_tahoe:       "4e824340eda656c8e001af262553e6bcd6511d6b827963a424904fbbca8e3d46"
+    sha256 cellar: :any, arm64_sequoia:     "1f380e80c975b18a10a27ed63ea80fe505d30b31425524e6bb2efddbc267b54b"
+    sha256 cellar: :any, arm64_linux:       "3c9dca28a7a19469708144763363aa0e94aacd542419e3ea67b9937dfa844a77"
+    sha256 cellar: :any, x86_64_linux:      "e8fe00f1844f359af47b0ae2c2f5cf0a5275dc89940b4a6b64eb1f6539e275e2"
   end
 
   depends_on "ccache" => :build
