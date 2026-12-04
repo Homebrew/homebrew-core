@@ -17,8 +17,8 @@ class Shellcheck < Formula
   end
 
   depends_on "cabal-install" => :build
-  depends_on "ghc" => :build
-  depends_on "pandoc" => :build
+  depends_on "ghc" => [:build, :no_linkage]
+  depends_on "pandoc" => [:build, :no_linkage]
   depends_on "gmp"
 
   uses_from_macos "libffi"
