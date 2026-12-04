@@ -1,8 +1,8 @@
 class Sonobuoy < Formula
   desc "Kubernetes component that generates reports on cluster conformance"
   homepage "https://sonobuoy.io/"
-  url "https://github.com/vmware-tanzu/sonobuoy/archive/refs/tags/v0.57.5.tar.gz"
-  sha256 "77eab0b152bbaf9836885630b92fa7ab3ca1e561b8db567d9401305a21f166a3"
+  url "https://github.com/vmware-tanzu/sonobuoy/archive/refs/tags/v0.57.6.tar.gz"
+  sha256 "f166bedb13d1a598b232dac5fe488abbbb8cc076b973660476612a00d4cec245"
   license "Apache-2.0"
 
   bottle do
