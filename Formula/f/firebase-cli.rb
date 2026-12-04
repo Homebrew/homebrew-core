@@ -1,8 +1,8 @@
 class FirebaseCli < Formula
   desc "Firebase command-line tools"
   homepage "https://firebase.google.com/docs/cli/"
-  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.38.0.tgz"
-  sha256 "2d92fa882cdc2682a386d2af5a1f2bc819cbe24dfc4beb1f4ca720daef3a08dd"
+  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.38.1.tgz"
+  sha256 "d2098c593cdbdd4afcb441b474a6c96a6b6a960830af73c2dff94ef471ec38ac"
   license "MIT"
 
   bottle do
