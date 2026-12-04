@@ -6,8 +6,8 @@ class N8nMcp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4a66846741e726bcf6a48d16b15275787157ca4a82bdcdae27a93ce2dd8cecfb"
-    sha256 cellar: :any_skip_relocation, all: "f20a3fb540e7cc345c666853a912c1430fd9b5f76f8fa58bec4c35e884f0ae25"
+    manifest_sha256 "8b453f2c56d598553b0bf4d4c9912b307e1de087e2199ef6117163e48035e0a3"
+    sha256 cellar: :any_skip_relocation, all: "6cc763b9879872580593e7ddebf7aea9c557da1ea7da464885a4328110736339"
   end
 
   depends_on "node"
