@@ -2,8 +2,8 @@ class Wasmer < Formula
   desc "Universal WebAssembly Runtime"
   homepage "https://wasmer.io"
   url "https://github.com/wasmerio/wasmer.git",
-    tag:      "v7.5.0",
-    revision: "82ff099e082da586b38af79986abbb8b677f8baf"
+    tag:      "v7.6.0",
+    revision: "5684dea91d0d2d70d13ba667b77dcb2ff5ea123c"
   license "MIT"
   head "https://github.com/wasmerio/wasmer.git", branch: "main"
 
