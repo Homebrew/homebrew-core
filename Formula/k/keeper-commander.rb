@@ -3,8 +3,8 @@ class KeeperCommander < Formula
 
   desc "Command-line and SDK interface to Keeper Password Manager"
   homepage "https://docs.keeper.io/en/privileged-access-manager/commander-cli/overview"
-  url "https://files.pythonhosted.org/packages/ee/a0/d116e9bee84896b7140b3c4577261a4d6748a67d9ab083d250a0f89071f3/keepercommander-18.1.11.tar.gz"
-  sha256 "f2da60ca2b668539090c4d40290f6f2016ef75d247029620c7b2b8e9de83117e"
+  url "https://files.pythonhosted.org/packages/07/27/e27b1eb77f950b23695e73a7730dcd4efb0f1933375311113b9d7780bfa4/keepercommander-18.1.12.tar.gz"
+  sha256 "db93635ca21ff9b65e9d182d40eb98255f57f3bf4a257088505875223a5993a9"
   license "MIT"
   head "https://github.com/Keeper-Security/Commander.git", branch: "master"
 
@@ -217,8 +217,8 @@ class KeeperCommander < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/7e/57/394a763c103e0edf87f0938dafcd918d53b4c011dfc5c8ae80f3b0452dbb/protobuf-5.29.6.tar.gz"
-    sha256 "da9ee6a5424b6b30fd5e45c5ea663aef540ca95f9ad99d1e887e819cdf9b8723"
+    url "https://files.pythonhosted.org/packages/66/70/e908e9c5e52ef7c3a6c7902c9dfbb34c7e29c25d2f81ade3856445fd5c94/protobuf-6.33.6.tar.gz"
+    sha256 "a6768d25248312c297558af96a9f9c929e8c4cee0659cb07e780731095f38135"
   end
 
   resource "psutil" do
