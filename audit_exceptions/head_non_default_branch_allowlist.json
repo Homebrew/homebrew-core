@@ -13,5 +13,6 @@
   "rtk": "develop",
   "stlink": "develop",
   "swiftformat": "develop",
+  "wasmer": "main",
   "xmrig": "dev"
 }
