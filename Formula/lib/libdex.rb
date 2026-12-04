@@ -1,8 +1,8 @@
 class Libdex < Formula
   desc "Future-based programming for GLib-based applications"
   homepage "https://gitlab.gnome.org/GNOME/libdex"
-  url "https://gitlab.gnome.org/GNOME/libdex/-/archive/1.2.0/libdex-1.2.0.tar.gz"
-  sha256 "0feb7f0f76938500800c28e32e5a655ab95bf042263639c5cc0f79446f15401d"
+  url "https://gitlab.gnome.org/GNOME/libdex/-/archive/1.2.1/libdex-1.2.1.tar.gz"
+  sha256 "9e74577d7293683df0fbebc135d2c2a00d76f04eca0a10cb464c6880e047134b"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/libdex.git", branch: "main"
@@ -16,12 +16,12 @@ class Libdex < Formula
   end
 
   bottle do
-    manifest_sha256 "7d0d687b9e8c0a7bfc4210c4ebdc0afc19f702c8d5ae232c605d3b7f70758188"
-    sha256 cellar: :any, arm64_golden_gate: "6d403716b8ff08c22e9d74d1e99258ce473f212f26d34d2ca75732e5682a0659"
-    sha256 cellar: :any, arm64_tahoe:       "7dd82413f48fe4c16e7d254d00910ef2c83cb712694c06242645f46494f8b286"
-    sha256 cellar: :any, arm64_sequoia:     "95db5c7aff4f53550fe217d7bc07cc3a44cce1eb2af010223cf76fd9c65b79a7"
-    sha256 cellar: :any, arm64_linux:       "ad86635a8d864f19314b3a51058e95dc49fd0e5b9b3bc7feee3ee25758d50a70"
-    sha256 cellar: :any, x86_64_linux:      "dd3ca608b122329b64aa406a33d14cd52009764472f0bf787f51f84fd13160ef"
+    manifest_sha256 "ef46abe44f6135c6bbb079625a7ca04ef6bbb68e522485d2a73d76c37d610f9a"
+    sha256 cellar: :any, arm64_golden_gate: "6d8fb6254c7d3dc1862519ff9c6cb35ba9f81edbbc3891d43d528870d23ba0cf"
+    sha256 cellar: :any, arm64_tahoe:       "694d3502c8b672418b1b01deae6dd1b0a6239a2fe1025c9923c8e5aeabca4ce4"
+    sha256 cellar: :any, arm64_sequoia:     "5186f89cbd5883cb190f968d0a427e6a162ef5faa64265b8ca9470008d8742b9"
+    sha256 cellar: :any, arm64_linux:       "45e27754c2d13c41c6d4fdcc457992bcc7fb1d488ef6cc2e09d96910abbc9ae2"
+    sha256 cellar: :any, x86_64_linux:      "a792c22349297fa1573daf4a1a1583d224d15639869300fe31b89bad4d42fcda"
   end
 
   depends_on "gobject-introspection" => :build
