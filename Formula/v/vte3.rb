@@ -1,10 +1,9 @@
 class Vte3 < Formula
   desc "Terminal emulator widget used by GNOME terminal"
   homepage "https://wiki.gnome.org/Apps/Terminal/VTE"
-  url "https://download.gnome.org/sources/vte/0.84/vte-0.84.1.tar.xz"
-  sha256 "aca1caa8478aebcdbb1d67897fb3511eb7601debae6810e16a15b6fa25f31ac8"
+  url "https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz"
+  sha256 "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
   license "LGPL-2.0-or-later"
-  revision 6
   compatibility_version 1
 
   bottle do
