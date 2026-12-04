@@ -1,8 +1,8 @@
 class Docfx < Formula
   desc "Tools for building and publishing API documentation for .NET projects"
   homepage "https://dotnet.github.io/docfx/"
-  url "https://github.com/dotnet/docfx/archive/refs/tags/v2.81.0.tar.gz"
-  sha256 "55b492cab70a7f883ea5e9a7a134a23d25d70e97153b61d1083ad6b5fa6e2d68"
+  url "https://github.com/dotnet/docfx/archive/refs/tags/v2.82.0.tar.gz"
+  sha256 "e7aa596c5fc0b5918cda1f427e6559e17aa2d3aa2e5d24af282011d0621ebef7"
   license "MIT"
 
   livecheck do
