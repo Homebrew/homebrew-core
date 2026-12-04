@@ -3,18 +3,18 @@ class Skillspector < Formula
 
   desc "Security scanner for AI agent skills"
   homepage "https://github.com/NVIDIA/SkillSpector"
-  url "https://github.com/NVIDIA/SkillSpector/archive/refs/tags/v2.13.8.tar.gz"
-  sha256 "ad1a39fc8fd76fd9367d3c8e6177881dee8a65ad1847272b8a72c06d8ed5ae64"
+  url "https://github.com/NVIDIA/SkillSpector/archive/refs/tags/v2.13.9.tar.gz"
+  sha256 "a0fed86c066b34deadb45066499c749fae0f740d0fe5e3d6226cbdcbc9bbc544"
   license "Apache-2.0"
   head "https://github.com/NVIDIA/SkillSpector.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6978e3e39128830d916e25b0db2616b8db2eb1a01dc3a5f84ca0c4bf4e3e8417"
-    sha256 cellar: :any, arm64_golden_gate: "86f1c14eca529455dc5533298f1915fbd96e3a7e9c386cd3b3a1a0446f93d97c"
-    sha256 cellar: :any, arm64_tahoe:       "381db81d71dd815b79ac6565115f168e954da4b292580b11c2e7deb74b727500"
-    sha256 cellar: :any, arm64_sequoia:     "e5cebbe655c9af3ded7bf5f4e030817e5f9f8f9d102c510e0f6c573085705d27"
-    sha256 cellar: :any, arm64_linux:       "e5b3a875c52f81b982719247caad8f94c16d636b6eb73df28e5017bfefff8917"
-    sha256 cellar: :any, x86_64_linux:      "c24326b2ffc40baaef8cae856c0dd2cbffd043beec76a2e937f2794d8c085364"
+    manifest_sha256 "90a28c6f7d5ba688ea4cae00976a308443510b9339557e570c3c41ad0c9ba8ee"
+    sha256 cellar: :any, arm64_golden_gate: "67cd970ba4b56f65dd75880a920a37c2b9a2f8b576e18076e5cb5116668185e0"
+    sha256 cellar: :any, arm64_tahoe:       "d91f0051374f5476fe8197523e2fa59c4f7fcd349e14e63d38dd44e7cace2f54"
+    sha256 cellar: :any, arm64_sequoia:     "318dd97b250cc50ba1a9ce69edc33dca90ab1d415b5ed837b1f5c45e6fe16016"
+    sha256 cellar: :any, arm64_linux:       "e4eee3914489e52988e1c0c7c6b3561d088fca7717ebe295c75d91200e9daab3"
+    sha256 cellar: :any, x86_64_linux:      "94a874047412fcf2e0a318095c80335db5647bed0c25d928bf68a7c7b5730c45"
   end
 
   depends_on "pkgconf" => :build
@@ -37,8 +37,8 @@ class Skillspector < Formula
   end
 
   resource "anthropic" do
-    url "https://files.pythonhosted.org/packages/cb/8f/8c846733586b5854c1370b19cf62e3420dde9622f2c1b7107a53100740bb/anthropic-2.15.0.tar.gz"
-    sha256 "fb9ae93fe9ff88ae495189ebbe5097837823d95444178ef31535527051f76fb4"
+    url "https://files.pythonhosted.org/packages/e1/59/01a1d6c753dad07b2f977e39002f6ada598f3b677dbfdc1f2c8606b5118a/anthropic-2.16.0.tar.gz"
+    sha256 "c6386ded247ae56db35e34a3d828229cf07847934f1cbdc7dbb696b2944b4510"
   end
 
   resource "anyio" do
@@ -47,13 +47,13 @@ class Skillspector < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/ee/ab/62702a42f93a3b27b20139748b563b9c5e9a84c0301422882ffb0c27bd32/boto3-1.44.16.tar.gz"
-    sha256 "dcc1302ec6bc70d7f9dd48be522e7bce1be998d1257720d1f7e8ca97d6bdea73"
+    url "https://files.pythonhosted.org/packages/32/20/88578d1af4a43f0f7af294b7acc5950659331389b0e80bff675f89672623/boto3-1.44.18.tar.gz"
+    sha256 "232b51762ec4dc19e3d309f06494b5107101fd487aac9a976f7dfab2a2277304"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/2e/fa/fac91f7eeb254fdbc9786d8594ac36a9165fd779624488d5d16d2b8ce17c/botocore-1.44.16.tar.gz"
-    sha256 "a3a74e509c939c9ccb4f9f21ac6492aece27700b41ff8eff7c82f49f9f7cff11"
+    url "https://files.pythonhosted.org/packages/02/4c/8b1727b2f2ca0de756e4c5c74093a6cf782658179891087af959737cd252/botocore-1.44.18.tar.gz"
+    sha256 "c78f0a2346b4700d77702530d04c1fed525ef0bb9723218eb8a7cfeae07b6b28"
   end
 
   resource "charset-normalizer" do
@@ -77,8 +77,8 @@ class Skillspector < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/35/0e/e8125c650f126f8703feabca892277f258af7c761fd93f7d51a404e56d75/google_auth-2.63.1.tar.gz"
-    sha256 "f69f387dba9abe536fec87483a749485f2ef0c81bfa79f609d9873e57054a1a5"
+    url "https://files.pythonhosted.org/packages/71/ad/e555c57b05c7797cefe088fbde63a13020ace81879b7bd7611c2864363b8/google_auth-2.63.2.tar.gz"
+    sha256 "e9617f32e8483af38e8b01391ad0757b82d4b6208622c029285dbc3b050141c4"
   end
 
   resource "h11" do
@@ -157,8 +157,8 @@ class Skillspector < Formula
   end
 
   resource "langgraph" do
-    url "https://files.pythonhosted.org/packages/dd/78/cfe1c6601ae7f6c95c29faae1f884b7eaa5eb1ae624d2d89f4b57ac91dfb/langgraph-1.2.24.tar.gz"
-    sha256 "86b0dd611b7201cb393da2de0e064029c1bef520f11a5e6ee04be53c2a815bc7"
+    url "https://files.pythonhosted.org/packages/ce/4a/50117deccec1d56aad4019c623b809083ea0c39aa45e43741e3c42d6d2a0/langgraph-1.2.25.tar.gz"
+    sha256 "7bc29df1258c46fb4d55dcfa0f9fb5aae4753741569ba8843ac74c1d21e1b119"
   end
 
   resource "langgraph-checkpoint" do
@@ -177,8 +177,8 @@ class Skillspector < Formula
   end
 
   resource "langsmith" do
-    url "https://files.pythonhosted.org/packages/03/46/3904adfe4d30a4f20a585650c394467755769f222d1933833146601ddb62/langsmith-0.16.3.tar.gz"
-    sha256 "d0e269f95686130670259929d00a99e5a1b94f660ba750098c9eab60b97a772a"
+    url "https://files.pythonhosted.org/packages/a8/25/a8c6bb6d8b8523cc86d2ab54ab8c467598ad4d0463e85636e1b6659eab71/langsmith-0.16.6.tar.gz"
+    sha256 "428b40a98cf1dabf35e5d5cd6269bf5fe7058a0bcb9d2af477e5d4f8f84636b6"
   end
 
   resource "markdown-it-py" do
@@ -192,13 +192,13 @@ class Skillspector < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/a2/f9/782171a4e15424c02df5de4bd1beb57363887065c3bc5b58b2086b8ae10f/openai-3.61.0.tar.gz"
-    sha256 "8a43220fd5c0325a2d1bd1dcfc5dd30898313cf6e889dfb57d5467fb000421d0"
+    url "https://files.pythonhosted.org/packages/a3/f9/8cd6cb229260dd80be128079f27c705ffe2e828cad446b73d3b72b3da942/openai-3.63.0.tar.gz"
+    sha256 "d97e2cc745641c855140205671aea7b5d262219764340916ee4d96b94c806ce4"
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
+    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
   end
 
   resource "orjson" do
@@ -269,6 +269,11 @@ class Skillspector < Formula
   resource "s3transfer" do
     url "https://files.pythonhosted.org/packages/49/c5/0a5ce655109cb96b8dfad36908a4e108d15f5dc2eff8fbc3146c4312e704/s3transfer-0.19.3.tar.gz"
     sha256 "8326acc3d056d7f7b8a37110c7d2aea41f67e83f6ae79cd3b5fbcca34c726406"
+  end
+
+  resource "semver" do
+    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
+    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
   end
 
   resource "shellingham" do
