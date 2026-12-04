@@ -33,6 +33,8 @@ class I686ElfGrub < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def target
     "i686-elf"
   end
@@ -58,6 +60,11 @@ class I686ElfGrub < Formula
   end
 
   test do
+    if OS.linux?
+      assert_match "--is-x86-multiboot", shell_output("#{bin}/#{target}-grub-file --help")
+      return # brew sandbox error: can't open `/': Permission denied.
+    end
+
     (testpath/"boot.c").write <<~C
       __asm__(
         ".align 4\\n"
