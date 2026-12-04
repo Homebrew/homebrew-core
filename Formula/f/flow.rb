@@ -1,8 +1,8 @@
 class Flow < Formula
   desc "Static type checker for JavaScript"
   homepage "https://flow.org/"
-  url "https://github.com/meta/flow/archive/refs/tags/v0.344.0.tar.gz"
-  sha256 "f592f41b5ba0d7f572f14bd2fe9eb31d02ce2c380571d43e4ec00b92b9b6ac19"
+  url "https://github.com/meta/flow/archive/refs/tags/v0.346.0.tar.gz"
+  sha256 "c849ee02a77de1cc3209ec1aa0ce441b875a3c386d7c3da620fd25daec4f0139"
   license "MIT"
   head "https://github.com/meta/flow.git", branch: "main"
 
