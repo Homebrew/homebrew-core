@@ -12,14 +12,12 @@ class Libsepol < Formula
   end
 
   bottle do
-    manifest_sha256 "17de66ad017f7c29110fb729c52a375e45e685da8faefd198d24b936fce93d20"
-    sha256 cellar: :any, arm64_golden_gate: "cb8805be0297b49ef4aae1eaa6a31285ef171810f40f025ee639fd30dbf1363b"
-    sha256 cellar: :any, arm64_tahoe:       "5ac2c0ebc7c086598a60b278d4d5fee2a9a4ca777458d56bac01e70cad1a1a6d"
-    sha256 cellar: :any, arm64_sequoia:     "a20b8bb3630860f9a4f767e2618197a45236e91be7dc215daee8374b55d2102d"
-    sha256 cellar: :any, arm64_sonoma:      "f8250e62eea04416711d611a79761f4fd43c6e9df90b1a6a6f8f184b824b5f1b"
-    sha256 cellar: :any, sonoma:            "3d1ba0dac3c2aaf2fbdf99de512dfdb75d775debb39f3196e4c100848b5621c1"
-    sha256 cellar: :any, arm64_linux:       "1edbd72b4c0b1494cbfc31379f05366bec73eb7100436a59c3f7aad352d25c6a"
-    sha256 cellar: :any, x86_64_linux:      "cb6027d6cc54aaf3d30a717c236836957a0439b9398783edd5c42885dabdfe0a"
+    manifest_sha256 "76aa9af90b86457ed4ba1af50d51abf344ee814e8910203707fbec57f713e391"
+    sha256 cellar: :any, arm64_golden_gate: "bed141bbebc8e3ba753f8e6f981a278b99afe34f6338ab497ff9754bcba12170"
+    sha256 cellar: :any, arm64_tahoe:       "bc5fc3681cc2566ff50156ae1e6938ba1a52531a7bb615210ce1fa5250d800d4"
+    sha256 cellar: :any, arm64_sequoia:     "bac7b838fa1544ad30e8e14a247b20df685e6088f2ac2c1226ea84334e884d1a"
+    sha256 cellar: :any, arm64_linux:       "d7f169b725fe3568ac28b3d30bb4382775eaf88782be37fcb5c8b7b33a9facb0"
+    sha256 cellar: :any, x86_64_linux:      "61e8d38fe2908bb2d002146a78b5db06f4f946e0bdf3c0fdb5c1942b40c1cadf"
   end
 
   depends_on "rpm2cpio" => :test
