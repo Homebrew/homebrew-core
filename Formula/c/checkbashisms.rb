@@ -11,8 +11,8 @@ class Checkbashisms < Formula
   end
 
   bottle do
-    manifest_sha256 "e777a5ccc2e2924731fc3bee3598a11710541e8547e087fa06e9f1810beecb4a"
-    sha256 cellar: :any_skip_relocation, all: "b982dffe5f667fa2214df25cb68009c933ece9b0e95d14c912d304e21df29b98"
+    manifest_sha256 "56010a48049f22242fd37c9e9355eb9180712ae0dec651f26605c5ef892b967f"
+    sha256 cellar: :any_skip_relocation, all: "8c2065480ceab130bf1fe63265cd08330bc4bce578800ddfef2b9a238b3d0566"
   end
 
   deny_network_access!
