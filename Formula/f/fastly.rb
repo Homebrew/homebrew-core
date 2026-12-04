@@ -1,18 +1,18 @@
 class Fastly < Formula
   desc "Build, deploy and configure Fastly services"
   homepage "https://www.fastly.com/documentation/reference/cli/"
-  url "https://github.com/fastly/cli/archive/refs/tags/v17.2.0.tar.gz"
-  sha256 "9814c0990a68142fbf2e50007eecdd17be368d0dee2b636ca060311a0af6067e"
+  url "https://github.com/fastly/cli/archive/refs/tags/v17.3.0.tar.gz"
+  sha256 "334975c317cbc0f5a847fbc43df8b662eb79014c13a9970c01a78877bb811a3f"
   license "Apache-2.0"
   head "https://github.com/fastly/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5e873230e2263202519c34b5ede18a3a97b30d350cb42be68891233b8232c35d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de8332030c88f1e9cdc3828f7fa8155bee764a5cbb5aefed11e1582227e6be2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de8332030c88f1e9cdc3828f7fa8155bee764a5cbb5aefed11e1582227e6be2c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de8332030c88f1e9cdc3828f7fa8155bee764a5cbb5aefed11e1582227e6be2c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "61bd4c302b42e275aadca298ab2ec63cdc7129a46b3ece548d28e20d1c7d3059"
-    sha256 cellar: :any,                 x86_64_linux:      "240bebe5f16ca2509f016cbc582b90df603a719c8c3682bce741c68a6d9e64bd"
+    manifest_sha256 "8e748e6ff8f4d47bc037f94293430cba24bb3232015ef860181fa593e5e792c6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5d8de634df84f33d755c4eeba9eefc03665ead73e35d514c678efe00fcfc0055"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d8de634df84f33d755c4eeba9eefc03665ead73e35d514c678efe00fcfc0055"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d8de634df84f33d755c4eeba9eefc03665ead73e35d514c678efe00fcfc0055"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b03322bb5ac283f8f7e94cf1aa96c796c3d9e9c3669dbed0ed65c2f6111443a"
+    sha256 cellar: :any,                 x86_64_linux:      "df172902f45d2d895a6ad9a4b59103443e7d5986e0e2a5888be09253c02330a1"
   end
 
   depends_on "go" => :build
