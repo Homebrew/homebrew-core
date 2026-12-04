@@ -1,8 +1,8 @@
 class Weaviate < Formula
   desc "Open-source vector database that stores both objects and vectors"
   homepage "https://weaviate.io/developers/weaviate/"
-  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.41.0.tar.gz"
-  sha256 "63c108f895a9bb999759680294dacabef78b6bf0b066416c7bee4c9bbdd98b6a"
+  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.41.1.tar.gz"
+  sha256 "8988781ae7418953ff80052e324ec9e5b2845d6b74f988cd681ad33bc25d3d49"
   license "BSD-3-Clause"
 
   livecheck do
