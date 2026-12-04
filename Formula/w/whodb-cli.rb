@@ -4,8 +4,8 @@ class WhodbCli < Formula
   license "Apache-2.0"
 
   stable do
-    url "https://github.com/clidey/whodb/archive/refs/tags/0.141.0.tar.gz"
-    sha256 "10f6c962c2dd05df0294fea66a6ff6f261da49c1a80d713099450424af07e523"
+    url "https://github.com/clidey/whodb/archive/refs/tags/0.142.0.tar.gz"
+    sha256 "5243a4fd7523a9a6ec03fa8fe293bb6029b6ff4cb05c3f992fe5ddebc0178f57"
 
     resource "baml" do
       url "https://github.com/BoundaryML/baml/archive/refs/tags/0.226.3.tar.gz"
