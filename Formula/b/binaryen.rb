@@ -1,8 +1,8 @@
 class Binaryen < Formula
   desc "Compiler infrastructure and toolchain library for WebAssembly"
   homepage "https://webassembly.org/"
-  url "https://github.com/WebAssembly/binaryen/archive/refs/tags/version_133.tar.gz"
-  sha256 "2f3e3d9edc56751499571da073a8a81943ca3fcbc08a945d2c619a7a1d4eb88b"
+  url "https://github.com/WebAssembly/binaryen/archive/refs/tags/version_134.tar.gz"
+  sha256 "009e0f68a5a9a688f56c78e0af1610b47cfb7439d7e2eee7791deb63c8eddbcd"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/WebAssembly/binaryen.git", branch: "main"
@@ -13,12 +13,12 @@ class Binaryen < Formula
   end
 
   bottle do
-    manifest_sha256 "441827574b9180ac1c3ccee480f060c2628f5d7004a5c07c654f17d7312322f2"
-    sha256 cellar: :any, arm64_golden_gate: "d98332fb7205da8d5f51cd41bad8b3c5390ced0aec627a49b63f6add4f54b711"
-    sha256 cellar: :any, arm64_tahoe:       "22c610b253130cd20d22055ed8af19b919683ae2a337b6a14010f8a2abe295e1"
-    sha256 cellar: :any, arm64_sequoia:     "2258f7ce1551dfaeb292ac27dce0340d07be96d66b6fe7eb0708194c923a4b7f"
-    sha256 cellar: :any, arm64_linux:       "faf309f60e3dd21428407fa26962b45ea726811003569367b11bc6cc9995f2a3"
-    sha256 cellar: :any, x86_64_linux:      "af2f77531dbf1624763c2e35ba9a0a5a07416c2fba1dc46bf10b14e6e8bccd25"
+    manifest_sha256 "87d6ef10eb9b9b581db5d9b22f5f87b4143c5a3dd2c8a1bed0196d392fcde869"
+    sha256 cellar: :any, arm64_golden_gate: "d2e517fddf20873cfbece21b33868a6453b6cbec4b6576919603ec84eafda4fe"
+    sha256 cellar: :any, arm64_tahoe:       "7bea0f280649767e3cfef1da0615bdf21f3dcc9a8ba5130abe024a5c7ce11eb7"
+    sha256 cellar: :any, arm64_sequoia:     "50a0db23ecdfc177c7ea8d3fc7a58400fd1e6335766481fc095bb9923862969b"
+    sha256 cellar: :any, arm64_linux:       "96f1d673df15fe38b6ab8afa6ade10f48331c21b6fa184d767ef3a6c2ff5f482"
+    sha256 cellar: :any, x86_64_linux:      "20417622eaaac66ed7b29385be8bc947b37f5845af007473d84322e4bc339efa"
   end
 
   depends_on "cmake" => :build
