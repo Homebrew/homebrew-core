@@ -1,8 +1,8 @@
 class Rhit < Formula
   desc "Nginx log explorer"
   homepage "https://dystroy.org/rhit/"
-  url "https://github.com/Canop/rhit/archive/refs/tags/v2.0.4.tar.gz"
-  sha256 "3fe31159d6c32c90ec210e13285ae2e82a2b2cecd677c7bcd55363e90cd6103d"
+  url "https://github.com/Canop/rhit/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "8142e59412b84459f578ea64f130fe4dfc9766a58efd5ce5b02189f3e77b98f1"
   license "MIT"
   head "https://github.com/Canop/rhit.git", branch: "main"
 
