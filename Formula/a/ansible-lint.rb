@@ -9,12 +9,12 @@ class AnsibleLint < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "6a0f537ec8622b2c0ea01b697ef76872954621da2911249695daa985f76a735d"
-    sha256 cellar: :any, arm64_golden_gate: "a0ab4a16aaba3829feccd36dc06a949790dcc71c6af11457792a25668f279c47"
-    sha256 cellar: :any, arm64_tahoe:       "1638d995652ebfb994a19640d0dd75e1f63b815d9c477796dd9463e0a77670ca"
-    sha256 cellar: :any, arm64_sequoia:     "2b78b53dbddea85a4516829823a936eeff9a1ee889469e18c75668cfd597fa97"
-    sha256 cellar: :any, arm64_linux:       "b70c9dba16fc882235473aecd7953b9b098da81a71234178c1f13c9707f0c650"
-    sha256 cellar: :any, x86_64_linux:      "a47be6889150fce5a255ef39461b1bc001331c1b9f9cf03b6d1eae753dd68d07"
+    manifest_sha256 "411cd9e53e684b97fd557229733323fb6081da3290d793ed83f8dbfce548d5e2"
+    sha256 cellar: :any, arm64_golden_gate: "bae2b60dc85f95195e3c8372c80a2131cd9be29ff5b1313f3e1bf5f3fba560eb"
+    sha256 cellar: :any, arm64_tahoe:       "41f6569af44e73ba671694573a4bcdefff1dd253ddb68c159381851c7088e0b5"
+    sha256 cellar: :any, arm64_sequoia:     "ffb06f3e7453ff7530714d81ed130ed64c9367a376d68438c63a7f358e6345af"
+    sha256 cellar: :any, arm64_linux:       "80d359fd5ae37ffce007bb04b745bdf2c9935c8b3f64d8f08b634d40f23b8f88"
+    sha256 cellar: :any, x86_64_linux:      "16a6c0bb113dc10dbf2821ef55ad4193b0ff5787bbcaf59e9484a355b7a2a2d8"
   end
 
   depends_on "pkgconf" => :build
