@@ -1,8 +1,8 @@
 class Jetty < Formula
   desc "Java servlet engine and webserver"
   homepage "https://jetty.org/"
-  url "https://search.maven.org/remotecontent?filepath=org/eclipse/jetty/jetty-home/12.1.15/jetty-home-12.1.15.tar.gz"
-  sha256 "dc2054089aab9495cca548ee67be491cd710023dacf9365870c93a88933c2a62"
+  url "https://search.maven.org/remotecontent?filepath=org/eclipse/jetty/jetty-home/12.1.16/jetty-home-12.1.16.tar.gz"
+  sha256 "e45d92f3fde69e9f049641c5d2684a780bfdbc7f6782802b425d12c1a3e16037"
   license any_of: ["Apache-2.0", "EPL-2.0"]
 
   livecheck do
