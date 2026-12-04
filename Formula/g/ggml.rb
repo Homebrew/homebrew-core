@@ -1,8 +1,8 @@
 class Ggml < Formula
   desc "Tensor library for machine learning"
   homepage "https://github.com/ggml-org/ggml"
-  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "ee3f83e4839e4be8201fd87019855d70713362b7b657d2fde283d95274a7b8b3"
+  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "ed0e3f032e719572b14b420f4c01b16ac3cc38e8164c2ed4e0f7ea126102db42"
   license "MIT"
   compatibility_version 2
   head "https://github.com/ggml-org/ggml.git", branch: "master"
@@ -42,8 +42,8 @@ class Ggml < Formula
 
   # Lengthy test so not worth installing. Shorter examples/tests haven't been ported to new DL backend
   resource "test-backend-ops.cpp", :test do
-    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.1.1/tests/test-backend-ops.cpp"
-    sha256 "1cc063005180538a13860ea2b90d6507bee6fcc989a19e8835bfcfa310e4877a"
+    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.2.0/tests/test-backend-ops.cpp"
+    sha256 "70372c64cc630f60c0edde15b2ebae11aed61a75128977456ce5d9a135f04149"
 
     livecheck do
       formula :parent
