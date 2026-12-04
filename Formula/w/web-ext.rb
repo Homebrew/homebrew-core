@@ -1,8 +1,8 @@
 class WebExt < Formula
   desc "Command-line tool to help build, run, and test web extensions"
   homepage "https://github.com/mozilla/web-ext"
-  url "https://registry.npmjs.org/web-ext/-/web-ext-10.8.0.tgz"
-  sha256 "8fa96813b3830c4f40984fd4111c1db39c9bb62b5b48252ec9fcaa20de2df203"
+  url "https://registry.npmjs.org/web-ext/-/web-ext-10.9.0.tgz"
+  sha256 "1b20ff17a9fac47ba5e92e619a37999b9869400971e237d447afcf97bd02c3e3"
   license "MPL-2.0"
 
   bottle do
