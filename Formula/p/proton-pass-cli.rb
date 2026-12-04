@@ -1,8 +1,8 @@
 class ProtonPassCli < Formula
   desc "Command-line interface for Proton Pass"
   homepage "https://protonpass.github.io/pass-cli/"
-  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.0.tar.gz"
-  sha256 "ca42434c2fb6825083e3952a0f90d2063a645ae6c25fbb5654b74a404e299d87"
+  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.1.tar.gz"
+  sha256 "9bceade49998684a89a8464f65272d764a81845923631dc5b63e5056b8d1d50d"
   license "GPL-3.0-or-later"
 
   bottle do
