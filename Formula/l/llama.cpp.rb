@@ -3,8 +3,8 @@ class LlamaCpp < Formula
   homepage "https://llama.app"
   # CMake uses Git to generate version information.
   url "https://github.com/ggml-org/llama.cpp.git",
-      tag:      "v1.1.0",
-      revision: "171527522610996f5f0acf12334e185156ca8f44"
+      tag:      "v1.1.1",
+      revision: "1579b02545274244eb159d204218d8dfab37baf0"
   license "MIT"
   version_scheme 1
   compatibility_version 2
