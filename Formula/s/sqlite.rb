@@ -37,6 +37,9 @@ class Sqlite < Formula
   deny_network_access!
 
   def install
+    # Remove unused zlib linkage from libsqlite
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
     # Default value of MAX_VARIABLE_NUMBER is 999 which is too low for many
     # applications. Set to 250000 (Same value used in Debian and Ubuntu).
     ENV.append "CPPFLAGS", %w[
@@ -57,6 +60,7 @@ class Sqlite < Formula
     ].join(" ")
 
     args = [
+      "--disable-static-shell",
       "--enable-readline",
       "--disable-editline",
       "--enable-session",
