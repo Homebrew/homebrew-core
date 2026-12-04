@@ -9,12 +9,12 @@ class SnowflakeCli < Formula
   head "https://github.com/snowflakedb/snowflake-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "31a7db1828d24fd94642a73cfab483c2b3fe83d91ed61ff4385ddb455a3a2b08"
-    sha256 cellar: :any, arm64_golden_gate: "84ae37e7ba05ccee4a8a0f3be091e99204abd622400d4d942037e920e72ddbff"
-    sha256 cellar: :any, arm64_tahoe:       "2af41e479afcee764e200b82e93e321f561265c9b24ecf3bf075d5a4e064c5ce"
-    sha256 cellar: :any, arm64_sequoia:     "b54fe26ce3feee792deab7832a79663a6ae268d3dead34a251c4ce30f22efe70"
-    sha256 cellar: :any, arm64_linux:       "572f49d3e1d4a9663fd8068296459a1830079088f0b0cff8f547cf93a7908b48"
-    sha256 cellar: :any, x86_64_linux:      "6ef37120268a20a209705f4bde19a0165f0c954ea127c929c01dd426de33e0e1"
+    manifest_sha256 "741913813684b496899bdc910f2cd521e1870356311ca769359f99a287962685"
+    sha256 cellar: :any, arm64_golden_gate: "0eb74651500fde1452ea50cce37cf3f1c6e2fd7bf7b78360c47577f26fa6fa1c"
+    sha256 cellar: :any, arm64_tahoe:       "3db6e750ff3490ff237ea72bbe4d2750298e783c98cf162be653e3a73a9fd8cd"
+    sha256 cellar: :any, arm64_sequoia:     "7cefaf6d3d64d97055434e92fa68107ad8c079c3582dca67e3700b76fbcf6fbc"
+    sha256 cellar: :any, arm64_linux:       "9854f04a4d75d27f07672d938088e894b6eb50c6711401a2f2e7b59c12cbd7fc"
+    sha256 cellar: :any, x86_64_linux:      "e0fbae8e8312134b169b84494dba50679aaa524f493448df38d0bed97ca8c4c8"
   end
 
   depends_on "protobuf" => :build
