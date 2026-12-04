@@ -3,20 +3,20 @@ class KeeperCommander < Formula
 
   desc "Command-line and SDK interface to Keeper Password Manager"
   homepage "https://docs.keeper.io/en/privileged-access-manager/commander-cli/overview"
-  url "https://files.pythonhosted.org/packages/ee/a0/d116e9bee84896b7140b3c4577261a4d6748a67d9ab083d250a0f89071f3/keepercommander-18.1.11.tar.gz"
-  sha256 "f2da60ca2b668539090c4d40290f6f2016ef75d247029620c7b2b8e9de83117e"
+  url "https://files.pythonhosted.org/packages/07/27/e27b1eb77f950b23695e73a7730dcd4efb0f1933375311113b9d7780bfa4/keepercommander-18.1.12.tar.gz"
+  sha256 "db93635ca21ff9b65e9d182d40eb98255f57f3bf4a257088505875223a5993a9"
   license "MIT"
   head "https://github.com/Keeper-Security/Commander.git", branch: "master"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "a288dcfbf4f945b6ce015d3eb487653772aaf8bb060839ce13483124650e1f97"
-    sha256 cellar: :any, arm64_golden_gate: "877846ebcf2afd9c18648d70d8e4b2f2f2e450cb77da8ad4ae257de5f35de9e1"
-    sha256 cellar: :any, arm64_tahoe:       "3dd9f841e83c8b53e5cc21fe3c9d8383f0ca32a96568d2727c57ab65a5fdf008"
-    sha256 cellar: :any, arm64_sequoia:     "28ed4e040f0915315275fa8502b2117844098ad941d83ab7b6a968247998e59a"
-    sha256 cellar: :any, arm64_linux:       "b3ea6bfbf26e731810016bd2ea02fa6646c19c2e2a4426de9d8c608129ef334d"
-    sha256 cellar: :any, x86_64_linux:      "09ad0841ddd416625d6d6a4a8f77f07072d53df92a64cbce5078431ad1ce9346"
+    manifest_sha256 "e6d458923e61a8e6c763dcb52cf493671335fa6d41d8f607d82e6413658a9702"
+    sha256 cellar: :any, arm64_golden_gate: "cbea35b61f0f20bdde7b84b9bb8e83ba38113d72b2be07d6a2439d7403d6ac9f"
+    sha256 cellar: :any, arm64_tahoe:       "3865ab474352370cee6be97c174582bd23f1f0b4f63c2b035d58737c79e3d680"
+    sha256 cellar: :any, arm64_sequoia:     "80ab7a79d8d41455180654a53c3a42ee8d643fd8a330e0c90d037b4d2b1d687c"
+    sha256 cellar: :any, arm64_linux:       "6080132ece464fb00333575f190d38e351428c121276f7cb01a73a9d0766b9fe"
+    sha256 cellar: :any, x86_64_linux:      "6313e1ae1a63613f5ddbc2c2492031cbb83aec6ef760114ee2f5ad593d0498a7"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -217,8 +217,8 @@ class KeeperCommander < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/7e/57/394a763c103e0edf87f0938dafcd918d53b4c011dfc5c8ae80f3b0452dbb/protobuf-5.29.6.tar.gz"
-    sha256 "da9ee6a5424b6b30fd5e45c5ea663aef540ca95f9ad99d1e887e819cdf9b8723"
+    url "https://files.pythonhosted.org/packages/66/70/e908e9c5e52ef7c3a6c7902c9dfbb34c7e29c25d2f81ade3856445fd5c94/protobuf-6.33.6.tar.gz"
+    sha256 "a6768d25248312c297558af96a9f9c929e8c4cee0659cb07e780731095f38135"
   end
 
   resource "psutil" do
