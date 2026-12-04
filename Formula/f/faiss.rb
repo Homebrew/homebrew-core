@@ -1,8 +1,8 @@
 class Faiss < Formula
   desc "Efficient similarity search and clustering of dense vectors"
   homepage "https://faiss.ai"
-  url "https://github.com/facebookresearch/faiss/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "4bef4f97e7e0a88c150f6c85897bdda411dd875522e7bf601ad27dfe6f55179d"
+  url "https://github.com/facebookresearch/faiss/archive/refs/tags/v1.16.1.tar.gz"
+  sha256 "a52b76b2648c129c0d771ec281d5e3c9ecb8e91ea27b4169ec6845e748557d6d"
   license "MIT"
   compatibility_version 1
 
