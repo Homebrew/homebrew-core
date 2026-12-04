@@ -3,18 +3,18 @@ class Dstack < Formula
 
   desc "ML workflow orchestration system designed for reproducibility and collaboration"
   homepage "https://dstack.ai/"
-  url "https://files.pythonhosted.org/packages/16/2f/25d46593aa9c6d2d4b7b7d896a50a4887affe85ce206428f114408d5b04e/dstack-0.22.9.tar.gz"
-  sha256 "094bbeff577858b72215ac48c720898dd9c4fb7fd0c369dbac403485d4adde17"
+  url "https://files.pythonhosted.org/packages/a4/5a/10b122f7a8eadd6ceb882085c3defd113d038b6e21f4c8d512e5e745f012/dstack-0.22.10.tar.gz"
+  sha256 "4428d29dbc30120c574444cc617bb1254731e5b86e571bbb09e3419de1eb38dd"
   license "MPL-2.0"
   head "https://github.com/dstackai/dstack.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a4606e01575f3913eef0fc26ec243e7d30d52ed06ea48d9a6c78b4fb14d1438c"
-    sha256 cellar: :any, arm64_golden_gate: "3a9d8de1d6075cc085e6a0cdff4fa4b325caa4c5ebf6a97961376b7d1a16fa66"
-    sha256 cellar: :any, arm64_tahoe:       "9552807eff4bdcf97c833ca5092b47d983084e39b46ba11ca1d87237b235b105"
-    sha256 cellar: :any, arm64_sequoia:     "0290fc1ab3bd07e32893d1653ab1a5b801102b83f0aee45362594eea1d951c08"
-    sha256 cellar: :any, arm64_linux:       "48e77c6f2e58cf7feee3fa5c8c1e7e7541c7e348bb152463840de6a6d87f614e"
-    sha256 cellar: :any, x86_64_linux:      "441f9b596ef3da9a0983b616b7374200277c0ddb204cd0e390cc69a9536efa12"
+    manifest_sha256 "318654ed393ca7bd3cd7b36f8792ea6f921bc22e7e341b4ae7a9d9abe6e01fad"
+    sha256 cellar: :any, arm64_golden_gate: "653326f797868729ca8bb49096d962b62b49240328f70b8b93cd86bd1fc8c6b6"
+    sha256 cellar: :any, arm64_tahoe:       "98579128413420b70308bb514afcd659617cae39e42b78e0f2db5542ba9569a3"
+    sha256 cellar: :any, arm64_sequoia:     "825365a9f772b71860ce7f8f971de5b59a269a3039ba96c39477feaa9523f03f"
+    sha256 cellar: :any, arm64_linux:       "90a941d6b3b5b5da706440460062053ff06fe3cc05dd2b6f49b097f194c23959"
+    sha256 cellar: :any, x86_64_linux:      "37e999848d05fe311207f4a39a31adb30cea3d1b9c1fd2bfd5378984e4e2997d"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -97,8 +97,8 @@ class Dstack < Formula
   end
 
   resource "azure-identity" do
-    url "https://files.pythonhosted.org/packages/cf/33/0b881d0093d64c965bb20fcf71b806c7097881b544a2a55d519cdcf3bab9/azure_identity-1.27.0.tar.gz"
-    sha256 "6a4c50e25e8e9a47b324a95ad024897e56cb3c6241e0094e93b126a2bf71edc5"
+    url "https://files.pythonhosted.org/packages/d9/39/c0fe0bf8ebcae3dfbd2490718a0a427b5c625f6b81dadad022c38a2f0cc7/azure_identity-1.27.1.tar.gz"
+    sha256 "27f2bab0b12b159128ea9d8c3b4afeb4b15254f042d8935f031f953b27454e23"
   end
 
   resource "azure-mgmt-authorization" do
@@ -137,23 +137,23 @@ class Dstack < Formula
   end
 
   resource "bcrypt" do
-    url "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz"
-    sha256 "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd"
+    url "https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz"
+    sha256 "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/00/96/e538b78f081041395c531cff509e505be16f1003fb4e4e87b33a2573dbec/boto3-1.44.12.tar.gz"
-    sha256 "7459cd7a476eef9a5a8044f5cd6b2dfa47cef0fcb74aefa951e154c5102b1199"
+    url "https://files.pythonhosted.org/packages/32/20/88578d1af4a43f0f7af294b7acc5950659331389b0e80bff675f89672623/boto3-1.44.18.tar.gz"
+    sha256 "232b51762ec4dc19e3d309f06494b5107101fd487aac9a976f7dfab2a2277304"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/c2/c1/8a229eab793d4ad48bdc5a04d6a2e6edd861c45c22e90d45c0337fcbf83a/botocore-1.44.12.tar.gz"
-    sha256 "5806bb66bf167fa3172f4ddf78b088db9b22653702537b19969d02d2c3301ee5"
+    url "https://files.pythonhosted.org/packages/02/4c/8b1727b2f2ca0de756e4c5c74093a6cf782658179891087af959737cd252/botocore-1.44.18.tar.gz"
+    sha256 "c78f0a2346b4700d77702530d04c1fed525ef0bb9723218eb8a7cfeae07b6b28"
   end
 
   resource "cachetools" do
-    url "https://files.pythonhosted.org/packages/de/4a/e1204e16df86b6381abdba73cde2e59cda5fbedb110400f335c5dd86fade/cachetools-8.0.3.tar.gz"
-    sha256 "79245d0d90464e29355f13658cd769e57d98ed06242d3c6fbd71796ca0938ef9"
+    url "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz"
+    sha256 "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
   end
 
   resource "charset-normalizer" do
@@ -177,13 +177,13 @@ class Dstack < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz"
-    sha256 "dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"
+    url "https://files.pythonhosted.org/packages/24/06/01d4248ce9aa478969328411e9028c04b07df549239f720457e0a3e8c7a7/fastapi-0.165.1.tar.gz"
+    sha256 "d8c10e536963d61a40379cc9e7e3dc677b4be27061aa4c8b5332dea7ec30c4a8"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
-    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
+    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
+    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
   end
 
   resource "gitdb" do
@@ -197,8 +197,8 @@ class Dstack < Formula
   end
 
   resource "google-api-core" do
-    url "https://files.pythonhosted.org/packages/72/ef/63d89cb580f3a42c51db53b3d151352aa61b9c87ea8cfdd8d24ee6caa09d/google_api_core-2.44.0.tar.gz"
-    sha256 "5ab9a396965c1227d7dea4581e562b7018aa2bca96d2de0be5eb70dc9c8ab3a1"
+    url "https://files.pythonhosted.org/packages/30/7f/de31caaf439e7a0936d8434157da0b8b73510ea6b06787a7a2ecb136491e/google_api_core-2.45.0.tar.gz"
+    sha256 "d965b90fc29e1f8cd84a6e4af2154fd008dd6d74b5fd322e02c6b858cfcac355"
   end
 
   resource "google-api-python-client" do
@@ -207,8 +207,8 @@ class Dstack < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/35/0e/e8125c650f126f8703feabca892277f258af7c761fd93f7d51a404e56d75/google_auth-2.63.1.tar.gz"
-    sha256 "f69f387dba9abe536fec87483a749485f2ef0c81bfa79f609d9873e57054a1a5"
+    url "https://files.pythonhosted.org/packages/71/ad/e555c57b05c7797cefe088fbde63a13020ace81879b7bd7611c2864363b8/google_auth-2.63.2.tar.gz"
+    sha256 "e9617f32e8483af38e8b01391ad0757b82d4b6208622c029285dbc3b050141c4"
   end
 
   resource "google-auth-httplib2" do
@@ -242,8 +242,8 @@ class Dstack < Formula
   end
 
   resource "google-cloud-logging" do
-    url "https://files.pythonhosted.org/packages/1d/e4/d3e9a809fc57ec1aa1aaf98e5da740e5b02d97070856c9d70f3f9cfb1c35/google_cloud_logging-3.17.1.tar.gz"
-    sha256 "24af44573642b4c3f0154d34511ddac89589824ee802ee743464022845322327"
+    url "https://files.pythonhosted.org/packages/30/04/b7fdd245af0ba6443e26667f87b2533ae21718665dcde5345728c40d8863/google_cloud_logging-3.17.2.tar.gz"
+    sha256 "523b940b52d5f2b884b5a18998168eadc0a02c0855a9be580f60d824d1ca1735"
   end
 
   resource "google-cloud-storage" do
@@ -272,8 +272,8 @@ class Dstack < Formula
   end
 
   resource "gpuhunt" do
-    url "https://files.pythonhosted.org/packages/7e/e1/8f9b34b470fe25d72606daa0545e3763c60694d4386109a270d908f23441/gpuhunt-0.1.36.tar.gz"
-    sha256 "2ca463cdb52aeb7ecb0066e2564da93c34fd74173e2e9b90332c0da00c12a749"
+    url "https://files.pythonhosted.org/packages/c9/b1/7ef7ed954c2f2214aadad3f8518c6248bfe7756407d29e1db37ceb524afd/gpuhunt-0.1.38.tar.gz"
+    sha256 "fa0ddda402c1e2fd61928b071741a53ffddab8dcf5d04617312794db07b7e507"
   end
 
   resource "greenlet" do
@@ -287,13 +287,13 @@ class Dstack < Formula
   end
 
   resource "grpcio" do
-    url "https://files.pythonhosted.org/packages/90/c7/37a4a43210ef2ecbf570a84e66c61c8a197db3c4057dc23b20263875f9af/grpcio-1.85.4.tar.gz"
-    sha256 "45c4efd77dbfbb92cfebe493518c7e2a97ef3f4da2673508f81214b7493d7cca"
+    url "https://files.pythonhosted.org/packages/77/64/2214f0af4d25a57e73a65cc98d6a0148a784aef0c6697030a7ac9f609ac6/grpcio-1.86.0.tar.gz"
+    sha256 "2abff0d9fc4ddf18b9cc5ad9c6464065eadd8166dbf752ca8321f69932173975"
   end
 
   resource "grpcio-status" do
-    url "https://files.pythonhosted.org/packages/53/66/ca69e9e5dc130c434df6c23b97692863a75df9b38b07b3ebbcc91297ab97/grpcio_status-1.85.4.tar.gz"
-    sha256 "146374bfd7ec75b34927cb0ca1e6253fa6cf0f7a0de276870f27c44651c7bdfd"
+    url "https://files.pythonhosted.org/packages/40/cd/82e028799f8e0b2ed686b164780cdbb65aab9669e2143e694db0a4b5180e/grpcio_status-1.86.0.tar.gz"
+    sha256 "a7d261bb492c9a27ba6b9e2eacaade019e7420b16c4bf8bf26ad1235e786bc60"
   end
 
   resource "h11" do
@@ -301,14 +301,9 @@ class Dstack < Formula
     sha256 "4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1"
   end
 
-  resource "httpcore" do
-    url "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz"
-    sha256 "6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8"
-  end
-
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
+    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
   end
 
   resource "httplib2" do
@@ -321,14 +316,9 @@ class Dstack < Formula
     sha256 "d484ebb7e3a3f3597b0f645fbd1b85633674ca808c1f5ba11c2caf7c66f5c8b6"
   end
 
-  resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
-  end
-
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
+    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
   end
 
   resource "idna" do
@@ -412,8 +402,8 @@ class Dstack < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
+    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
   end
 
   resource "packaging" do
@@ -531,11 +521,6 @@ class Dstack < Formula
     sha256 "b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9"
   end
 
-  resource "requests-unixsocket" do
-    url "https://files.pythonhosted.org/packages/22/80/44636b363e75af7f5e6ac0571137466fec66e47016179139d0019a453ab7/requests_unixsocket-0.4.1.tar.gz"
-    sha256 "b2596158c356ecee68d27ba469a52211230ac6fb0cde8b66afb19f0ed47a1995"
-  end
-
   resource "rich" do
     url "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
     sha256 "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
@@ -612,8 +597,8 @@ class Dstack < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
   resource "uvloop" do
