@@ -1,8 +1,8 @@
 class Algernon < Formula
   desc "Pure Go web server with Lua, Markdown, HTTP/2 and template support"
   homepage "https://algernon.roboticoverlords.org"
-  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "cab6c9014601b475bb81b88181e427d471236c705eaff44e4709281ada59bd70"
+  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.18.1.tar.gz"
+  sha256 "50e45432100774d2d039760dcea692c31ec327cde42650a1b50a59c890f8ed25"
   license "BSD-3-Clause"
   version_scheme 1
   head "https://github.com/xyproto/algernon.git", branch: "main"
