@@ -1,19 +1,17 @@
 class Sonobuoy < Formula
   desc "Kubernetes component that generates reports on cluster conformance"
   homepage "https://sonobuoy.io/"
-  url "https://github.com/vmware-tanzu/sonobuoy/archive/refs/tags/v0.57.5.tar.gz"
-  sha256 "77eab0b152bbaf9836885630b92fa7ab3ca1e561b8db567d9401305a21f166a3"
+  url "https://github.com/vmware-tanzu/sonobuoy/archive/refs/tags/v0.57.6.tar.gz"
+  sha256 "f166bedb13d1a598b232dac5fe488abbbb8cc076b973660476612a00d4cec245"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "cceafc473e9483e07e3c6f7dda23499a30f9dfaf467575e364155641802ed77c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6943e364ad93445132bb07dcefbb4e089d87686f06b8e8e3748d199b716aeb26"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7c10513bb921264169aef710eb983e686dd4e767199a2b0a49cb591bcecfdf3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7c10513bb921264169aef710eb983e686dd4e767199a2b0a49cb591bcecfdf3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a7c10513bb921264169aef710eb983e686dd4e767199a2b0a49cb591bcecfdf3"
-    sha256 cellar: :any_skip_relocation, sonoma:            "ddd081f74c99d87f5b1294108f4bf8144ece78ec27deef750a011eb6886426c4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "22e2cf9de49490a7d3c6baaf8190981c3b0769d491b06966c4536b78a786ec40"
-    sha256 cellar: :any,                 x86_64_linux:      "c167b3d95ca93752ad0f477b746a1ece1ec799951e3dce27446374239af409a5"
+    manifest_sha256 "306bec4cfea43d550b7f1ab5750268ebbb3f3433d4c7713630fcb9930ffb4e36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f21f61e9d481da3cb13d64bba72d448bef8836c848f1666b26a9c18cadc2e07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f21f61e9d481da3cb13d64bba72d448bef8836c848f1666b26a9c18cadc2e07"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f21f61e9d481da3cb13d64bba72d448bef8836c848f1666b26a9c18cadc2e07"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "285925087cb98a58c6f6f2543dee5ea66516487e55be49cac5d83e90ebed9ae9"
+    sha256 cellar: :any,                 x86_64_linux:      "245e55cdb3dede95b86a1eee8d09d6485b019e4ca33514f0b6549549425d478a"
   end
 
   depends_on "go" => :build
