@@ -1,8 +1,8 @@
 class Z3 < Formula
   desc "High-performance theorem prover"
   homepage "https://github.com/Z3Prover/z3"
-  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.4.1.tar.gz"
-  sha256 "6a9196fb64e0460640beee08b8e823f0d51371bd3c4db78d161af275463846ef"
+  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.4.2.tar.gz"
+  sha256 "3b9192890bf758a46744061bb05222112b21d61c97c7966f31451d6c4c4c7c71"
   license "MIT"
   compatibility_version 6
   head "https://github.com/Z3Prover/z3.git", branch: "master"
@@ -14,12 +14,12 @@ class Z3 < Formula
   end
 
   bottle do
-    manifest_sha256 "f01900be5ca8abbba52ef1b0f43975422ee9ad4939012cab0c070bc72844466f"
-    sha256 cellar: :any, arm64_golden_gate: "1bb351ad59044730ab9088dfaa9e64cc9f2370cd05f5fad97dd743ad2c1ba867"
-    sha256 cellar: :any, arm64_tahoe:       "0a1edb2cc2d6a9d6a0cab646e75f5ea8ce909f2ea80f0f38c96ab57ebd429a3d"
-    sha256 cellar: :any, arm64_sequoia:     "96f4f8878b2dca58c0e32cc5f5ba2d5a9996e00b66b11a33040764db66dcfae0"
-    sha256 cellar: :any, arm64_linux:       "38fb23d1bddbc367e2ffe7f7cb8ba5b5dcab284c84ce44f626e992fcb69f3de9"
-    sha256 cellar: :any, x86_64_linux:      "e217af632e357954bbf05507397d1b6134b783e27b8164134e11d32c595a955f"
+    manifest_sha256 "71654901961f613f3d3334d39277f366a06508fed85e21d730cdd4fc7bf70fc3"
+    sha256 cellar: :any, arm64_golden_gate: "48ca749de314acc1c8cea6347f8dc360ee0061709cb5d93bfe21b961c9bbde25"
+    sha256 cellar: :any, arm64_tahoe:       "4539d1f215fbe20c08d4c72c1e55d45d20bafbda49d767b043c41b865698b1c0"
+    sha256 cellar: :any, arm64_sequoia:     "79a9d16d04f25170a2fcd3713c74aff5f9528933c0341b20e3cb8ad5633b985a"
+    sha256 cellar: :any, arm64_linux:       "ec2a2c589a691e4f6fc3b3b528a58a632d7055372dea1222224f1db5f154b25a"
+    sha256 cellar: :any, x86_64_linux:      "b545dbefbe6ccd70786e08bbb872ccf906386584c5f8b47fc9d23ef78f1e8f11"
   end
 
   depends_on "cmake" => :build
