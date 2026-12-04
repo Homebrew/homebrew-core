@@ -1,8 +1,8 @@
 class TektoncdCli < Formula
   desc "CLI for interacting with TektonCD"
   homepage "https://github.com/tektoncd/cli"
-  url "https://github.com/tektoncd/cli/archive/refs/tags/v0.47.0.tar.gz"
-  sha256 "a0f2b0f0ca69504a57923c2048f799c8198c6e372566a8b90eb1af81384cbab9"
+  url "https://github.com/tektoncd/cli/archive/refs/tags/v0.47.1.tar.gz"
+  sha256 "2a5d2ff6160528759c2d021c1b6e2cb5c428980734f615c482dc2a93118492d9"
   license "Apache-2.0"
 
   livecheck do
