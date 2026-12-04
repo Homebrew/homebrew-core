@@ -1,8 +1,8 @@
 class Libphonenumber < Formula
   desc "C++ Phone Number library by Google"
   homepage "https://github.com/google/libphonenumber"
-  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.44.tar.gz"
-  sha256 "ed3f2dd91e95d9c865772b62e51133eb5c8ca20f5a15e5f4064b4cc67d199185"
+  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.45.tar.gz"
+  sha256 "8d852f586cf0288cc3fefae45301c9b97e50d6d4158882a021217ec9c344ab52"
   license "Apache-2.0"
 
   livecheck do
@@ -11,13 +11,12 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "cf3bc4d23923df1f49cfe24157e838516ab3e9867ff910247bb63cb61bd4b202"
-    sha256 cellar: :any, arm64_golden_gate: "24a01473333e43ac36fdb794f5c17c8fa5d5ed6f23d3df264f0e99e3969e0bb4"
-    sha256 cellar: :any, arm64_tahoe:       "f30f61ffcc95cee7cb6e865988afc1fae2939c1edf5caf683343ad84d33784d8"
-    sha256 cellar: :any, arm64_sequoia:     "e1aaf74a14a58ce6a5fca4ac99957255de16da2340eca7ee7c66a66be69f3854"
-    sha256 cellar: :any, arm64_linux:       "027c4022d048800b104b1620af814b278d5c1fa551bff88b0a27c1e413dcfd75"
-    sha256 cellar: :any, x86_64_linux:      "6403dd8e226f5db2dbb538929a20396d9643ce747529c5d8bf84dabf28ae2a3a"
+    manifest_sha256 "0e7e4dca985b570b2faf04429339b494901d6b78de4fd274cd60d152bbc37911"
+    sha256 cellar: :any, arm64_golden_gate: "a4e403cc78e303593b894e34b4685e637988ec8e22dec59bf80a38ddf413aaa2"
+    sha256 cellar: :any, arm64_tahoe:       "3bde6db435bf248139728793e8c488d1892eb65dc0459fcc5bc201b7f9a4cd2d"
+    sha256 cellar: :any, arm64_sequoia:     "359da3ed85b2a8291cc3fc7df08f3e8a0b1951b246c4b9619da0e10631bee57d"
+    sha256 cellar: :any, arm64_linux:       "296aff21c2913af0742514ff7cb46538326fcbe99a30606b1da0276c040d3b3f"
+    sha256 cellar: :any, x86_64_linux:      "564471f2d195885c8f02bcd632798173653deecaad06314820ad5b571ab7e4b5"
   end
 
   depends_on "cmake" => [:build, :test]
