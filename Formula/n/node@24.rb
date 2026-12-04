@@ -4,6 +4,7 @@ class NodeAT24 < Formula
   url "https://nodejs.org/dist/v24.23.0/node-v24.23.0.tar.xz"
   sha256 "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
