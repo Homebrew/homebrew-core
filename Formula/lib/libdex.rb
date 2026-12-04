@@ -1,8 +1,8 @@
 class Libdex < Formula
   desc "Future-based programming for GLib-based applications"
   homepage "https://gitlab.gnome.org/GNOME/libdex"
-  url "https://gitlab.gnome.org/GNOME/libdex/-/archive/1.2.0/libdex-1.2.0.tar.gz"
-  sha256 "0feb7f0f76938500800c28e32e5a655ab95bf042263639c5cc0f79446f15401d"
+  url "https://gitlab.gnome.org/GNOME/libdex/-/archive/1.2.1/libdex-1.2.1.tar.gz"
+  sha256 "9e74577d7293683df0fbebc135d2c2a00d76f04eca0a10cb464c6880e047134b"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/libdex.git", branch: "main"
