@@ -1,8 +1,8 @@
 class Chronograf < Formula
   desc "Open source monitoring and visualization UI for the TICK stack"
   homepage "https://docs.influxdata.com/chronograf/latest/"
-  url "https://github.com/influxdata/chronograf/archive/refs/tags/1.11.8.tar.gz"
-  sha256 "333178f5a93d13cd2e1041a1edc5f0c429b7f7d5969d3f71040b7184b7c47ba3"
+  url "https://github.com/influxdata/chronograf/archive/refs/tags/1.11.9.tar.gz"
+  sha256 "780b87c448bd7be9cd99344257ebb7df2351a1b0e4cee77812eb9a6cc6e5a9c7"
   license "AGPL-3.0-or-later"
   head "https://github.com/influxdata/chronograf.git", branch: "master"
 
