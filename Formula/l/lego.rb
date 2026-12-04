@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.8.2.tar.gz"
-  sha256 "ba36f64a4165241b8e07c496e2ad83d71c9e9d32a60766fc14ba17844036e5fd"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.9.0.tar.gz"
+  sha256 "1940e536196917abb6db90230655702a294d0210a4b84a642d0f13139de36433"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Lego < Formula
   end
 
   bottle do
-    manifest_sha256 "8dc1ca6c9f95190a005ed1ed5ecf01d25480e4379cee7bcb56d45df457bf4bf7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "803ece081fe9325426fb328566984c32b5717d698dd903a21e059695642bc3b7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "803ece081fe9325426fb328566984c32b5717d698dd903a21e059695642bc3b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "803ece081fe9325426fb328566984c32b5717d698dd903a21e059695642bc3b7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "31cab4ce5196f74803ba5a188303ee54d08c033f98c67ed20b65e56b9a087c5f"
-    sha256 cellar: :any,                 x86_64_linux:      "9c9c6a90a992424861ad8cc9f2c8c9eff09ad1eb2be5bef9635946d2a439a124"
+    manifest_sha256 "44747613ad961c93719f26e020f7baaf635b2453f704446dfaa1c51ed8293dcb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6126f19c50204d69506dfff3922bb50f04ee5d02df1017f211467de2e6ef0ab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b6126f19c50204d69506dfff3922bb50f04ee5d02df1017f211467de2e6ef0ab"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6126f19c50204d69506dfff3922bb50f04ee5d02df1017f211467de2e6ef0ab"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "089bae2bc8edd7879d59672a5f634242ccde362ff82da99c137501f807d76d01"
+    sha256 cellar: :any,                 x86_64_linux:      "2a9b25066493597a226ae7122f5aba051d1cc6b65140ca7879c4d7ad46e0a10a"
   end
 
   depends_on "go" => :build
