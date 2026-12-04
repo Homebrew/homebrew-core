@@ -2,8 +2,8 @@ class Apt < Formula
   desc "Advanced Package Tool"
   homepage "https://wiki.debian.org/Apt"
   # Using git tarball as Debian does not retain old versions at deb.debian.org
-  url "https://salsa.debian.org/apt-team/apt/-/archive/3.3.8/apt-3.3.8.tar.bz2"
-  sha256 "c61e7ae1117d6be89464a78e1f70bde5f181d086c50fe1df1f79b8f9ac12eb3d"
+  url "https://salsa.debian.org/apt-team/apt/-/archive/3.3.9/apt-3.3.9.tar.bz2"
+  sha256 "a48f3c3989d50bc130bf5045a715ebccc8a441f1e2f982ae0adf2380d21a7279"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -35,6 +35,7 @@ class Apt < Formula
   depends_on "berkeley-db@5" # keep berkeley-db < 6 to avoid AGPL-3.0 restrictions
   depends_on "bzip2"
   depends_on "dpkg"
+  depends_on "json-c"
   depends_on :linux
   depends_on "lz4"
   depends_on "openssl@4"
