@@ -2,10 +2,9 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.19",
-      revision: "8ae8acb81afba9c3c67adf08190964eb7d1207ef"
+      tag:      "v0.40.20",
+      revision: "6d9b5e76be094a2c85afe29a4da29bed4cc2b20b"
   license "MIT"
-  revision 1
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
 
@@ -18,12 +17,12 @@ class Ollama < Formula
   end
 
   bottle do
-    manifest_sha256 "06be5e39e7c7251251c44d39233e36bd5b61674697cd192fa70b404735f8d075"
-    sha256 cellar: :any, arm64_golden_gate: "865600856eff87956e0d0d20894d017e7662ff4a09f750c56d084a9b722a0992"
-    sha256 cellar: :any, arm64_tahoe:       "29f72a4d98857cf23f479989b58132a9b3a3010a8b01713b9be3472f74511a89"
-    sha256 cellar: :any, arm64_sequoia:     "bd1adc55fbcdc9af807c4acf10ea8fb1081f1f76aee96692d9691a64e7706828"
-    sha256 cellar: :any, arm64_linux:       "d999eb15ad5c54ca52bb204cb4b6331b1febb960b6b15352cc2eff0913c740f2"
-    sha256 cellar: :any, x86_64_linux:      "2b59b43a86e280e3d31b95063b2c08424cf6605971973ca87cd4f1c84d0eac55"
+    manifest_sha256 "4d07a21907f887067fde6d34fe1409cbfc903f2dedf9c0219db9e24f09450ca6"
+    sha256 cellar: :any, arm64_golden_gate: "c6fbd486a894fa09ac2f5f6cae091a2ff396e3972d794d160177750fed829723"
+    sha256 cellar: :any, arm64_tahoe:       "02bf9bddd241527b299c576e3489b6ad5c9ed91ebdf2369c6a843b996c6061cc"
+    sha256 cellar: :any, arm64_sequoia:     "e0bab5000af46e23a3a96db3dd5fc837d34aa9fe7b9c6a67f0171fc9ff446ada"
+    sha256 cellar: :any, arm64_linux:       "2d95bb91a7cc7fc16cab4b97e12b97dae7a5d4edc3991d0e4250b3c7a32a5cd4"
+    sha256 cellar: :any, x86_64_linux:      "2b042b3b92b4062467f8d5583356ff85204a3062702452dd95d33fb20f8201ca"
   end
 
   depends_on "ccache" => :build
@@ -49,8 +48,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12734",
-        revision: "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c"
+        tag:      "b12910",
+        revision: "6d0716cff4966cb587c758b1c1baec13ee950fcd"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
