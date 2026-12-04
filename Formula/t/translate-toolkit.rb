@@ -9,12 +9,12 @@ class TranslateToolkit < Formula
   head "https://github.com/translate/translate.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6c2e661d6c406b3099c4dd530aa23fcbb9786b4354d918cf79ea0ba9ec9da2e4"
-    sha256 cellar: :any, arm64_golden_gate: "e1b79b0e563102f835f4e978aa670662a452e01748a87d308a402cf41c69c249"
-    sha256 cellar: :any, arm64_tahoe:       "0a91e0212cb9900b2bc564176ebf3a9265302a80cc134fde85c5f550234e19e6"
-    sha256 cellar: :any, arm64_sequoia:     "af28670fe7551ca1f90db02cc3e41cd9aac549ba3a6d61bd93638caa6134e0d3"
-    sha256 cellar: :any, arm64_linux:       "ec1b87428e94082e14054c4a580463dfb62ab53029db1c9ea947080c9625cc2e"
-    sha256 cellar: :any, x86_64_linux:      "603527fea61ee98e29a167cd9247b4b68e596b820d4dcb439d2dc0838d8c5b3b"
+    manifest_sha256 "e71c161f213c92154e47aed2dfc916b3a2d063aa957293d0a0ae3e31108aa219"
+    sha256 cellar: :any, arm64_golden_gate: "82dcc8d36d13ba1c013a429225f6cc65bb95d93244e9795f0e4f035386ecb234"
+    sha256 cellar: :any, arm64_tahoe:       "94c3c3d22c878e2690d8ef97fac71468496c56e5a820c5433c36bc84d9f927e8"
+    sha256 cellar: :any, arm64_sequoia:     "480917494007d17b900619b58bb1668e43e83e2d8661c797f49790d59b756ea1"
+    sha256 cellar: :any, arm64_linux:       "aec179b761a3b69d6014df2a31116ca87782afcbf470a2201bf935437ec677de"
+    sha256 cellar: :any, x86_64_linux:      "a45a82123239e12a6f86596fa1bce4532e905e9abfbe4de5337abb5a868a433e"
   end
 
   depends_on "rust" => :build # for `unicode_segmentation_py`
