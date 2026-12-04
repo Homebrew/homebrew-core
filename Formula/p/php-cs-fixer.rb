@@ -1,14 +1,13 @@
 class PhpCsFixer < Formula
   desc "Tool to automatically fix PHP coding standards issues"
   homepage "https://cs.symfony.com/"
-  url "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v3.95.32/php-cs-fixer.phar"
-  sha256 "5c5358423ee19cc73e436da1bf0f0171bf3ce99efd2e323fe5e312795f7763b1"
+  url "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v3.95.33/php-cs-fixer.phar"
+  sha256 "b5250585d52f38ab769a53af0be737ae8723aaf67e2f195ebdbae8a086e7a5f0"
   license "MIT"
-  revision 1
 
   bottle do
-    manifest_sha256 "3ed03585487f064a34bdd0e3e1e7e4bd85125499a63e7565ea2f4a072f7bedd7"
-    sha256 cellar: :any_skip_relocation, all: "71de1d5f4c37a7ccc048d754cd376d5d1b81cd4b4b1d4cf9de4d2feee45c39ae"
+    manifest_sha256 "271edb558598af2de2d14e838f92d59a47428a9011e9ccc47ccbb66d2f09d33d"
+    sha256 cellar: :any_skip_relocation, all: "4618a45c171e401bef8cd712156fbc906bfd3f4c8b92d8e38e5535f6442d3cf7"
   end
 
   # TODO: switch to unversioned php
@@ -17,10 +16,11 @@ class PhpCsFixer < Formula
   deny_network_access!
 
   def install
+    php_bin = dep("php").opt_bin
     libexec.install "php-cs-fixer.phar"
 
     (bin/"php-cs-fixer").write <<~PHP
-      #!#{formula_opt_bin("php@8.5")}/php
+      #!#{php_bin}/php
       <?php require '#{libexec}/php-cs-fixer.phar';
     PHP
   end
