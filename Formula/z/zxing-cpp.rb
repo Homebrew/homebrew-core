@@ -6,6 +6,11 @@ class ZxingCpp < Formula
   license "Apache-2.0"
   head "https://github.com/zxing-cpp/zxing-cpp.git", branch: "master"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "ed759a0382bcb17a5826b21a7618ad6626d86d3f7250ab42aca90f3544960040"
     sha256 cellar: :any, arm64_golden_gate: "27a97b0484496a3fdd388d5f5d0e2f9ce31b3ca6ab51a2a4db3fccbead5ed979"
