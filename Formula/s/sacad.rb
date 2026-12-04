@@ -1,18 +1,18 @@
 class Sacad < Formula
   desc "Automatic cover art downloader"
   homepage "https://github.com/desbma/sacad"
-  url "https://github.com/desbma/sacad/archive/refs/tags/3.0.5.tar.gz"
-  sha256 "4d025914e24fe5b47c8a76f24c7b0931528e4d87df51723280bae2f501f51636"
+  url "https://github.com/desbma/sacad/archive/refs/tags/3.0.6.tar.gz"
+  sha256 "2be3b6cc118b8aaaca3fe8e5647b46dce4271aa90bace49b718a93be9f255ba9"
   license "MPL-2.0"
   head "https://github.com/desbma/sacad.git", branch: "master"
 
   bottle do
-    manifest_sha256 "70b3615930e4b0e63b99664490a8a2bdb3f0fa5f9d24a6ff3719edd22f3dbe80"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44b33c2fdcd19027c9feb6da67c83af8a716e1d401e3c2ae3ab315749819ff9e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ba33ac87c6e1c56a87685ec68e8a68a5c0e1735451c70136e2f996bfb88fc86"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a571a3b7f8dd7dbf2bd21d9f4edb5564fc21aa8b5ae0b925554658716756c080"
-    sha256 cellar: :any,                 arm64_linux:       "7ae86ae611df4fc809156bbb3f2f2ed67640d9c53bf8d7d68f58b8b7616cd051"
-    sha256 cellar: :any,                 x86_64_linux:      "6a91d53ac177247d94f19f080812fcf58a346b222b8448c56e2fac02261f5411"
+    manifest_sha256 "4d9111c8d871f3a39612921075704e7274ae9e638ca290179de57fd6ceea94f6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47cfab8b0d04d2ccdbc32849bb69a0fe71f38b7e1cc1da2aef3ec0fcd387555b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a517a3ebfed0e84250468ecf5e65b3fafbf13a4f2d621c360264eec0cd767a2c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d680a37ed73528a11619bf8f7d57c4ec7ab1dafb4ad8768b49286139564656e"
+    sha256 cellar: :any,                 arm64_linux:       "12c3837c23823dc88609422e0fbc3787ccee6f7d9e4b2b186a37e87544ed4f0a"
+    sha256 cellar: :any,                 x86_64_linux:      "89d5e742cfa2c2eb14fa7378192f15549bbb116acda2a1b1075694bd2a2e552b"
   end
 
   depends_on "rust" => :build
