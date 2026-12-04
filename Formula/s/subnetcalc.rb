@@ -7,12 +7,12 @@ class Subnetcalc < Formula
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "54f384798159424f66a8b9dc15ee0773c4c6942fd4e866fbeb5adb65cfc47f39"
-    sha256 arm64_golden_gate: "85870dabf9b5501cd086d3733de312bece643a9b9d86ef648778dfce300a5bb7"
-    sha256 arm64_tahoe:       "03460cf8c721e966ab062aac6b668a52221429fe59472818b35a9c03991d2d1f"
-    sha256 arm64_sequoia:     "b98fd8b22e332a2c07b18ba489d0715abfdc41b5d3f550fd65374a2abbbee5d0"
-    sha256 arm64_linux:       "07f5051ac37ff2d771ee722b51e0dc00922577555e6e7917e8fb3fd866c17367"
-    sha256 x86_64_linux:      "707a465fa43c27e8b9122a3fd353304ee4ab6539600b993ab1f72f6f641e1c97"
+    manifest_sha256 "116303778174bd3df48716b35cee1a7546af0eb9adbfe55f2baeccde6e47d3ca"
+    sha256 arm64_golden_gate: "4325b86699e1b23bc3bce3b85c143b5d2438662d5e15780641197dcb59cd3381"
+    sha256 arm64_tahoe:       "4e30b8f9a867bd5f175c347935865986c8b404ac6aaaf5efdf29010f037b3fca"
+    sha256 arm64_sequoia:     "4e35f9083e812a2ec8c7e0b1591aee0b4344c2c139dd4d2f13a60374343c933e"
+    sha256 arm64_linux:       "cbd0a43eed4bde60a617310aa11d4974aa07b8a681dfcd4e01ee474b4d2106b8"
+    sha256 x86_64_linux:      "1679c5793dedd2b9b414b92ece5bcfdc548bfc2cd363087a38feeced2516eafb"
   end
 
   depends_on "cmake" => :build
