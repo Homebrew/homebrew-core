@@ -1,8 +1,8 @@
 class GtkVnc < Formula
   desc "VNC viewer widget for GTK"
   homepage "https://gitlab.gnome.org/GNOME/gtk-vnc"
-  url "https://download.gnome.org/sources/gtk-vnc/1.6/gtk-vnc-1.6.0.tar.xz"
-  sha256 "0e1a1023f191a842e994e5d10053bbe0e76d5f5fb9ec2eb525e2f8fdea57347f"
+  url "https://download.gnome.org/sources/gtk-vnc/1.6/gtk-vnc-1.6.1.tar.xz"
+  sha256 "a9ebc78e6d662c71ace0acb950b0bfa096e2d37427f7d7f81aac2d2ce96f8da4"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
