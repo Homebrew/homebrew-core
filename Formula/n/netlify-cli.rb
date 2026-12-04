@@ -1,17 +1,17 @@
 class NetlifyCli < Formula
   desc "Netlify command-line tool"
   homepage "https://www.netlify.com/docs/cli"
-  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.22.0.tgz"
-  sha256 "3a0fe546d2f15205b95911780f5b5feb76979697b29070563ad7b5448eaf291f"
+  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.22.1.tgz"
+  sha256 "5247b594d3b2994aa8eeee0f29e5927534f42bca9240757ad68423b3c6dcf660"
   license "MIT"
 
   bottle do
-    manifest_sha256 "2aaa1ccbaab7560671cd64a0637ff2abf6eede56ffca92d05bbc3d3a0248e91c"
-    sha256 cellar: :any, arm64_golden_gate: "dcae63f91895e9cbed38678258a7a13057e253011a0b131b4e39e266dfb5d58f"
-    sha256 cellar: :any, arm64_tahoe:       "72d4c5be41b3bd341fb30c2122ddad6b046fda83082338401413b5628d015fe7"
-    sha256 cellar: :any, arm64_sequoia:     "600bfbbbd0c2346d9098914bfaa5c4fe928da52b5cb9e6dea900a015e65d6ad3"
-    sha256 cellar: :any, arm64_linux:       "ada9227c6d8a45c7be4215bb23be6a56b12c85160b114b668dd70ba70418c814"
-    sha256 cellar: :any, x86_64_linux:      "5b938a90dba4c62361013dc3d8cd2ab261a9fb73db59cf802e5c72e65f050ee8"
+    manifest_sha256 "b6b157cf0bb47fc9c19d59c5d94df3b030d613d682690fcc960d5e4d418ba571"
+    sha256 cellar: :any, arm64_golden_gate: "3e13d8c096c2c4f99bc960b351ca0186c207cf616e5b4bc70f224a49a59656fc"
+    sha256 cellar: :any, arm64_tahoe:       "ebba55d55194c9f54f03dbc74cf911104b4b3f43384e56ce5f00fb051552c738"
+    sha256 cellar: :any, arm64_sequoia:     "752c99d74de1180ef86e3da32ec83f3c85fb5d73b42cb72af1a3b831cf58df2b"
+    sha256 cellar: :any, arm64_linux:       "6d6d8945e5205981ec39e8b7d4f55ffd74cf4726bc4ce3c00f6923f138c689fd"
+    sha256 cellar: :any, x86_64_linux:      "54dcb7241d5d44fc4845d40baeb44d6936e42a461ef89c1d2cc4300117d7530a"
   end
 
   depends_on "pkgconf" => :build
