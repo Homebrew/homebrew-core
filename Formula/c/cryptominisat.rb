@@ -1,8 +1,8 @@
 class Cryptominisat < Formula
   desc "Advanced SAT solver"
   homepage "https://www.msoos.org/cryptominisat5/"
-  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.0.tar.gz"
-  sha256 "44b960a43c4eefc7f800ab5f3ec5c43f670c669e6bdec6a87b49138fedb0c34b"
+  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.1.tar.gz"
+  sha256 "4ab7054aa1821e34badd0954fc352110bed1403de34d23066fb61321f0e5315b"
   # Everything that's needed to run/build/install/link the system is MIT licensed. This allows
   # easy distribution and running of the system everywhere.
   license "MIT"
@@ -14,12 +14,12 @@ class Cryptominisat < Formula
   end
 
   bottle do
-    manifest_sha256 "d21126ee625be8a23a801447cea45de04b56cd11f9fc2be9b82a8a3beacddd1f"
-    sha256 cellar: :any, arm64_golden_gate: "0254439ef6fca7d293141eb0649f4e8eadfa3f1d5040d37e2bffed911c1a1767"
-    sha256 cellar: :any, arm64_tahoe:       "5f4b2fb751dbeb4d71bedcba41c795306af4e75a7c75f71d271ca0b6a49ba8e6"
-    sha256 cellar: :any, arm64_sequoia:     "a4c1ec409bdeba093c2f089c102accdd84c9723b2c0056fce7bd0b5b82c01fc4"
-    sha256 cellar: :any, arm64_linux:       "990d098ed30a7d7125993d8180af23c8dfb2e5ac295eef69f871723bcaef960d"
-    sha256 cellar: :any, x86_64_linux:      "604bedae01b51f2cda2152c8cbd624da46ddf9a20ebdc65f27a7e0e872eabe09"
+    manifest_sha256 "226c4dc2f879a30759a2547fd3553b8792a4d075e1e57c781fa4a8eafdda199d"
+    sha256 cellar: :any, arm64_golden_gate: "2f55e85119d46613481ccbb9280bb11b5dd30b6211985e0c7fdd71f787e1e95c"
+    sha256 cellar: :any, arm64_tahoe:       "d8c4130f8c482d8d2a5595801defaa4e7fd884dfc1e77679be0126b38a6487c5"
+    sha256 cellar: :any, arm64_sequoia:     "f470047ec3d381d98ac15d808787b219f621b32354699d58974e638faabf34e6"
+    sha256 cellar: :any, arm64_linux:       "51659635a1ad98e5d602ba59a622d594a06018673d898c98371fa48561e5a56d"
+    sha256 cellar: :any, x86_64_linux:      "1792fff31414464cb9523aef869104670bdba49b8ba20b6e20571386534b7ffa"
   end
 
   depends_on "cmake" => :build
@@ -33,31 +33,33 @@ class Cryptominisat < Formula
 
   # Currently using revision in flake.lock
   resource "cadical" do
-    url "https://github.com/meelgroup/cadical/archive/818c9562f114b315a9246ced943b66b60b38e8fb.tar.gz"
-    version "818c9562f114b315a9246ced943b66b60b38e8fb"
-    sha256 "beaeb17a751db88d5384b35d65be82501d94cf60f758b768b59bfb2b437cb34b"
+    url "https://github.com/meelgroup/cadical/archive/c3fa517de47e7089cd80b491397cd333b1938302.tar.gz"
+    version "c3fa517de47e7089cd80b491397cd333b1938302"
+    sha256 "d780b28c82f631aae161ba47814dbceefb52270a1e6996c1b80caf8924b5f430"
 
     livecheck do
       url "https://raw.githubusercontent.com/msoos/cryptominisat/refs/tags/release/v#{LATEST_VERSION}/flake.lock"
       strategy :json do |json|
-        json.dig("nodes", "cadical", "locked", "rev")
+        json.dig("nodes", "meel-cadical", "locked", "rev")
       end
     end
   end
 
   # Currently using revision in flake.lock
   resource "cadiback" do
-    url "https://github.com/meelgroup/cadiback/archive/802e1f6d34b6e613828e591a8359298cd99e6429.tar.gz"
-    version "802e1f6d34b6e613828e591a8359298cd99e6429"
-    sha256 "e9b29931f4d8e12a18eb12b862054af462332cf747be174eb9f7bdfdf4658918"
+    url "https://github.com/meelgroup/cadiback/archive/a214a0e5ef5de1274489cefae5598662160768e4.tar.gz"
+    version "a214a0e5ef5de1274489cefae5598662160768e4"
+    sha256 "c4169e0701111eaf7667461dd7796f8b9d868dc3148abfbd325d033dcd7b93ce"
 
     livecheck do
       url "https://raw.githubusercontent.com/msoos/cryptominisat/refs/tags/release/v#{LATEST_VERSION}/flake.lock"
       strategy :json do |json|
-        json.dig("nodes", "cadiback", "locked", "rev")
+        json.dig("nodes", "meel-cadiback", "locked", "rev")
       end
     end
   end
+
+  deny_network_access!
 
   def install
     # fix audit failure with `lib/libcryptominisat5.5.7.dylib`
