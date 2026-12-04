@@ -1,8 +1,8 @@
 class KamalProxy < Formula
   desc "Lightweight proxy server for Kamal"
   homepage "https://kamal-deploy.org/"
-  url "https://github.com/basecamp/kamal-proxy/archive/refs/tags/v0.10.3.tar.gz"
-  sha256 "ba763c06fd22e3ea4d7aaa26d8aac206727d266943fc3b444ff3d841d2074406"
+  url "https://github.com/basecamp/kamal-proxy/archive/refs/tags/v0.10.4.tar.gz"
+  sha256 "8cef2b9ecb09b5bebc924225efd71ce547e07d172009c7c7d111cca1f64d1654"
   license "MIT"
   head "https://github.com/basecamp/kamal-proxy.git", branch: "main"
 
