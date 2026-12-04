@@ -1,18 +1,18 @@
 class Diffnav < Formula
   desc "Git diff pager based on delta but with a file tree"
   homepage "https://github.com/dlvhdr/diffnav"
-  url "https://github.com/dlvhdr/diffnav/archive/refs/tags/v0.13.1.tar.gz"
-  sha256 "0276d21f3a4a2aa90b84c89fa2e7f08f7cecef1ddcf624103594ce93f959de2b"
+  url "https://github.com/dlvhdr/diffnav/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "a9e707b20be3b3d96a98cb9de018e181906cdbd4fe46de806b626368ca0ebfa2"
   license "MIT"
   head "https://github.com/dlvhdr/diffnav.git", branch: "main"
 
   bottle do
-    manifest_sha256 "75eae2e299fbc1937ea23ede21f95d9a84e8758d920f20aba695ad3cc8f1dec1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9740daad89efefff55e3ef19b0275d88500dda80e54af6f5cb674adf5196918b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9740daad89efefff55e3ef19b0275d88500dda80e54af6f5cb674adf5196918b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9740daad89efefff55e3ef19b0275d88500dda80e54af6f5cb674adf5196918b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "120a93dfdb444473de3de797112647400555dd75e969247ad4832da9372a7fab"
-    sha256 cellar: :any,                 x86_64_linux:      "2a08dec7502bb422cb6cb99d5442683b4ff57a2d7d6871b4da98769c90336f55"
+    manifest_sha256 "c82f522d4a6ca3d9c1948396033912bae08585b5c51fc6041f99a7258e11bbb2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd4e062db88b08f765900f9a0f1a5c905faa60ada414fb39f855ecfeb1ab9d2b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd4e062db88b08f765900f9a0f1a5c905faa60ada414fb39f855ecfeb1ab9d2b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd4e062db88b08f765900f9a0f1a5c905faa60ada414fb39f855ecfeb1ab9d2b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1902aa6c3b0fdcef0fa685be0cbeaf8a674b002178e56942662c2a24364ab97b"
+    sha256 cellar: :any,                 x86_64_linux:      "884d05d72860ad534997b46836f3917f77df17c7c1603971d2d1cf99ae08ff36"
   end
 
   depends_on "go" => :build
