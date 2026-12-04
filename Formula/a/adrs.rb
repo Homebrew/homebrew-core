@@ -1,8 +1,8 @@
 class Adrs < Formula
   desc "Architectural Decision Record tool in Rust"
   homepage "https://joshrotenberg.com/adrs/"
-  url "https://github.com/joshrotenberg/adrs/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "25490a7a205afd9a9c6b65c31011984a6594f8f7c8b61d28220903fcfd25ec24"
+  url "https://github.com/joshrotenberg/adrs/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "d84f96d907c5f53531d73e94df3b54f01bffb018402a8029421b4664ebbd4ae4"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/joshrotenberg/adrs.git", branch: "main"
 
