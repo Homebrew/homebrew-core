@@ -1,13 +1,13 @@
 class Context7Mcp < Formula
   desc "Up-to-date code documentation for LLMs and AI code editors"
   homepage "https://context7.com"
-  url "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.2.tgz"
-  sha256 "b1a087bdb8b0a99c6870f1660c2c0005a46045bd9e6aeca1705e55b9d6721ff2"
+  url "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.3.tgz"
+  sha256 "e338dba8f40c6f67a274c66ce5b4a1afb9dcea5da49a06cb106dc4d86f3fc360"
   license "MIT"
 
   bottle do
-    manifest_sha256 "bf7feef49d90db6d71b3b5fc03cb78041682d806f10f11a0677a68bd7d4b2df7"
-    sha256 cellar: :any_skip_relocation, all: "7c7bae29c6afc589b499326adf268d3d3c288aa0df1dc73961bc917a93abbf71"
+    manifest_sha256 "3b7d52a6cba61322d5385ea6c6496c4eebd3d58e5327e44734b0ec70d8411aca"
+    sha256 cellar: :any_skip_relocation, all: "c4ed03072fc6c63ebf9f0f3efebf63d93ebf72fce829d80c847f88d2127babc1"
   end
 
   depends_on "node"
