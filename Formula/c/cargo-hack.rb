@@ -1,8 +1,8 @@
 class CargoHack < Formula
   desc "Cargo subcommand to provide options for testing and continuous integration"
   homepage "https://github.com/taiki-e/cargo-hack"
-  url "https://static.crates.io/crates/cargo-hack/cargo-hack-0.6.46.crate"
-  sha256 "610b45cb5e6170800c3cf7cedc020af3b8008dc1596633761f75436aa38cd051"
+  url "https://static.crates.io/crates/cargo-hack/cargo-hack-0.6.47.crate"
+  sha256 "6d4efbb42fc68b98a6e71adc08945c55f9c2f1ed469cd935b4494f78967a17e8"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-hack.git", branch: "main"
 
