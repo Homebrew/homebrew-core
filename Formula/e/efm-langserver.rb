@@ -1,20 +1,18 @@
 class EfmLangserver < Formula
   desc "General purpose Language Server"
   homepage "https://github.com/mattn/efm-langserver"
-  url "https://github.com/mattn/efm-langserver/archive/refs/tags/v0.0.57.tar.gz"
-  sha256 "5a00742ab59c146514f652cc1d8cd34df1b0b1c692706261e4a97131f9cbe935"
+  url "https://github.com/mattn/efm-langserver/archive/refs/tags/v0.0.58.tar.gz"
+  sha256 "0e3c111ce6b2382703482c027439cc0a7df12f94acd0de2d087d323e9acd8049"
   license "MIT"
   head "https://github.com/mattn/efm-langserver.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4e44203b630e928f4ea71e9ad66eda2aab3dcee16bb7a86c923b1fb1d931bdfa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9eff93e305f832359b21cb72607aa530216fddf0ec903a394501962794513349"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50f2d3c5317f906f0192807134b7da4128d0d12a2fe69c211de71738b8621335"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50f2d3c5317f906f0192807134b7da4128d0d12a2fe69c211de71738b8621335"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "50f2d3c5317f906f0192807134b7da4128d0d12a2fe69c211de71738b8621335"
-    sha256 cellar: :any_skip_relocation, sonoma:            "bd0c15802dd89baa6491c0fbd774d95b022e220acda7fe2003ec227bce0db9c8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e4d9da4e82f10be21cce2b868aaabbe9174c06c38602ba855de66b766ee41b4e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8e22442ad63b6563049330d758fa196c66e70dfd6f538193a21c0f92bb8b194f"
+    manifest_sha256 "4cfcb7686dd30416cfb864eb96cf9ca64f37db82404449a116fd6d174515a329"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc8598164efb88063ad84574a8185d84e57a93968b38d13469769d335c28045b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc8598164efb88063ad84574a8185d84e57a93968b38d13469769d335c28045b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc8598164efb88063ad84574a8185d84e57a93968b38d13469769d335c28045b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f2dfd957a89f397731d6feceaa8c512bbee9b23cf0baf7bbf6fc072e3ece518e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "033e56f9fe235c6bf51a0cdbdf3c6d263f99803b00954735635d00700e12d931"
   end
 
   depends_on "go" => :build
