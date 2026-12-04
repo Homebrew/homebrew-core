@@ -3,8 +3,8 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/4c/c5/528b81f3a99ec987d511461fbff04e641141d8249fe3b931a3808b663530/bittensor-11.3.7.tar.gz"
-  sha256 "63d66aa82e5e34884b0b3328b86a83c17af96d1c3637480ce99927da1e9d3bd4"
+  url "https://files.pythonhosted.org/packages/61/ae/412e03547fb7fb801a9831ab18bbc66c9958ef6c96beeec94fe3739e0175/bittensor-11.3.8.tar.gz"
+  sha256 "d7047cae0f5852c836d340c9e50ba85ab4ed119086bc9958563e07a3f04c03f1"
   license "Apache-2.0"
 
   bottle do
@@ -17,7 +17,7 @@ class Bittensor < Formula
   end
 
   depends_on "rust" => :build # for bittensor-core
-
+  depends_on "libyaml"
   depends_on "openssl@4"
   depends_on "pydantic" => :no_linkage
   depends_on "python@3.15"
@@ -32,13 +32,13 @@ class Bittensor < Formula
   end
 
   resource "bitarray" do
-    url "https://files.pythonhosted.org/packages/2b/1f/7ba6857992322cca8f379a4858a864f1c05fd1c115e3b1b65000d28ce094/bitarray-3.12.4.tar.gz"
-    sha256 "1f8bdf27eea32ab5783e32d3df105bab429e8097adc95d6307635238cfb5d366"
+    url "https://files.pythonhosted.org/packages/a2/c5/e1afced8641a0cf4ecc0052f9d82d4c38393762ea6f6ac5f11badd210da7/bitarray-3.12.5.tar.gz"
+    sha256 "b0383158d7cbbf5268b5a1eec299c86333e8b0bb0e71cc9be808a75702942f61"
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/f0/d1/436a6f0356abd6194aab2d417702689d1fd0002e4aa7311e23e503a4f1c4/bittensor_core-0.1.14.tar.gz"
-    sha256 "a7b85e2ffc2818bd624c7c3938ea61de2d844bfd9be2f08c983b5499ce895c07"
+    url "https://files.pythonhosted.org/packages/76/ed/ef2864430a5a59e9af6539b0cd393b6e8d99ab2ab6febedc4e557472eba2/bittensor_core-0.1.15.tar.gz"
+    sha256 "f2020ff902212fc5b56ef7f05e65e9b0f809cd2ca292a8bf27ceb7d64a157e93"
   end
 
   resource "ckzg" do
@@ -121,14 +121,19 @@ class Bittensor < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
+  resource "pyyaml" do
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+  end
+
   resource "qrcode" do
     url "https://files.pythonhosted.org/packages/8f/b2/7fc2931bfae0af02d5f53b174e9cf701adbb35f39d69c2af63d4a39f81a9/qrcode-8.2.tar.gz"
     sha256 "35c3f2a4172b33136ab9f6b3ef1c00260dd2f66f858f24d88418a015f446506c"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
+    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
   end
 
   resource "rich" do
