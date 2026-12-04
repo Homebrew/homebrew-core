@@ -1,19 +1,19 @@
 class Regclient < Formula
   desc "Docker and OCI Registry Client in Go and tooling using those libraries"
   homepage "https://regclient.org/"
-  url "https://github.com/regclient/regclient/archive/refs/tags/v0.11.7.tar.gz"
-  sha256 "a648fcf3b5b81c55773f47f6d7401d1904675c32520a76159d960a9e8798badd"
+  url "https://github.com/regclient/regclient/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "5da3b423ad9f0d2389a6f59ac3c000907317bdc019b7e61fc1e1bacc3b3b25b1"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/regclient/regclient.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bc6585542555fe6a1a354096c83effea71632640cebfdf56486b40bfb66dfd1a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dfb3204f430873c6f5a7bcbbe605fadbdc26927139c2a1dbbcef5c53a3347487"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dfb3204f430873c6f5a7bcbbe605fadbdc26927139c2a1dbbcef5c53a3347487"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dfb3204f430873c6f5a7bcbbe605fadbdc26927139c2a1dbbcef5c53a3347487"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a0c47b606c25f98f79076a1ac81736a806502f0b95a72cc6891d191cb889bf4f"
-    sha256 cellar: :any,                 x86_64_linux:      "b8803ecebbd1a59d25144f8a44609e8052f687ae571c60f2b820102e9863acf2"
+    manifest_sha256 "c903dc02d62e0ee7ed332f7e5114ef8eb7377c7bd86cce39a70abdbc90804993"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7498f3882208fdb641f396d718baa38598261c517b490043a2d39fe9cd4f7d4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7498f3882208fdb641f396d718baa38598261c517b490043a2d39fe9cd4f7d4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7498f3882208fdb641f396d718baa38598261c517b490043a2d39fe9cd4f7d4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad6effeab701fe1857fb0bc62615841d74a75c6c5d2d57db1a189aa639b4df92"
+    sha256 cellar: :any,                 x86_64_linux:      "3b1410e7d248d5de6829cc8491bd97cf3e5595ac4f6287c8d337476ed91e4bf9"
   end
 
   depends_on "go" => :build
