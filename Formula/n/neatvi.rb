@@ -2,20 +2,18 @@ class Neatvi < Formula
   desc "Clone of ex/vi for editing bidirectional utf-8 text"
   homepage "https://repo.or.cz/neatvi.git"
   url "https://repo.or.cz/neatvi.git",
-      tag:      "20",
-      revision: "99f326adb10b40e53475beecec12e4a4eae92973"
+      tag:      "21",
+      revision: "c45f9d5898fb39cc6d6e7795f90b2e8a4e5840d8"
   license "ISC"
   head "https://repo.or.cz/neatvi.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7008b32569a402bc99e0241059eee8ef37ac51ab65f20b967a5082a376cc78d3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf7a6647d589b4f4def74bed5e946696947913e02e599445836f2f8dc0299039"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc4ac7d0c83a2fe1cfafd9b346ddb557bad8ae2c65b329c5f147d34081f0b075"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "524a5cac7a31d444d92130a946b7398e1730e7611d48947573cb6d370727deb5"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8930378e863751867482f026f641dbf2a0d95c93a8c4b02ced23ce4664be9f8d"
-    sha256 cellar: :any_skip_relocation, sonoma:            "4cbf739bf7f2f2b447d20670fde95fcdf027f47aa3de0d26bfa7e6044dda5a95"
-    sha256 cellar: :any,                 arm64_linux:       "90692aed7012e8022db467fd60480008f8fee6b6385a5f3e1caf3d9409213b14"
-    sha256 cellar: :any,                 x86_64_linux:      "6f3e8f637d679d17af31784187ccb646e5094d62c410a1f81f9e44c90410e3b4"
+    manifest_sha256 "ec3928157b52c7f2213554d75645d72f005d5549bb1bbbe39fa7b6c33449e1c2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6aaf7668d0eec16a01c2fda8b53d14eb84a3c7c4fc2e5e601c0fc89fc4ff50a9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "093a19fbc9af472d4847a0f85aadf91409801e3ea55140a4d37b4f1237fc6927"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8a67c8ee1f6d387d9dc720b3a8cb09f2ad035661e14e3c3be9384cc60f8a501"
+    sha256 cellar: :any,                 arm64_linux:       "fe683f257241e436f8dfbb5e1a89eb12fdd14b710fbc2026389a0a960d014b24"
+    sha256 cellar: :any,                 x86_64_linux:      "437805c447a28d4ee662cd9d15918f1c338b13b5ac4496122e341d823228d86c"
   end
 
   def install
