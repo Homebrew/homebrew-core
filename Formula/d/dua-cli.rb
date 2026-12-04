@@ -1,8 +1,8 @@
 class DuaCli < Formula
   desc "View disk space usage and delete unwanted data, fast"
   homepage "https://lib.rs/crates/dua-cli"
-  url "https://github.com/Byron/dua-cli/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "6ec2375fe0fbddacb464215a7029bbe9898c6b78ae182229660e3c3c729a6966"
+  url "https://github.com/Byron/dua-cli/archive/refs/tags/v3.1.1.tar.gz"
+  sha256 "772c589e0c7b016446b2261849d4b9d629197bd37193d2ca62935f145a54143a"
   license "MIT"
 
   livecheck do
