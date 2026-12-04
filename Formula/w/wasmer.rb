@@ -2,18 +2,18 @@ class Wasmer < Formula
   desc "Universal WebAssembly Runtime"
   homepage "https://wasmer.io"
   url "https://github.com/wasmerio/wasmer.git",
-    tag:      "v7.5.0",
-    revision: "82ff099e082da586b38af79986abbb8b677f8baf"
+    tag:      "v7.6.0",
+    revision: "5684dea91d0d2d70d13ba667b77dcb2ff5ea123c"
   license "MIT"
   head "https://github.com/wasmerio/wasmer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "769c5ce43a521891aeb2839e88192f12e74948af5a5f5cdadf51501edf1fe0bb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d1867c9c1f0e48c21de11d758636b45cf6e83bc9b51ff5054b3fe320d9eed8d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ee4ad5bf6368e2c8d7b4477447be3710e7c64f840f33ae5b5001464b52474bc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1753a7b257a88f08391dc99cdb16d91a97ffd815f79744acfdf231f8735c981"
-    sha256 cellar: :any,                 arm64_linux:       "9f8d63ab2f048f22e8274458b175658ca76235637a4ead60f7b5c3876438e178"
-    sha256 cellar: :any,                 x86_64_linux:      "571cb00d74f5849e50123c920426c86733334df7b2d0d9acfc95d9ff02205fed"
+    manifest_sha256 "ee4054ddfb740bab4786430ff02df9b262d3e081a69529871cfbe22b6190eacd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7cf4ca8a679b5adc397c5ce08375258dd5712ddd2a035e02e49621fa4fbc846"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1aeac60212fb071c49e660b469e5f97cb85a97920f845f800c6a92b5549c5e5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92b286eb74614c22a02496518fe5517ed6a8b3cc283cf6da29438228107afa3e"
+    sha256 cellar: :any,                 arm64_linux:       "39ef1c795b5104d26283beafbc5c76546f554e9a35f0949e47f07775c07eea94"
+    sha256 cellar: :any,                 x86_64_linux:      "126a9c036c147c30d26fbb18d477980c2155d3e27630b52c7528a634a810c322"
   end
 
   depends_on "cmake" => :build
