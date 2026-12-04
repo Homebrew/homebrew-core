@@ -3,8 +3,8 @@ class SigmaCli < Formula
 
   desc "CLI based on pySigma"
   homepage "https://github.com/SigmaHQ/sigma-cli"
-  url "https://files.pythonhosted.org/packages/2b/0a/b4b76935f814b4fefa948e022a5c7e69f0c03db095889ae9de6e0633ffaf/sigma_cli-4.1.0.tar.gz"
-  sha256 "4b655003852f43dd6dcb48f0f3cb1a714a2edeb0470921891ae2c3d640700fb2"
+  url "https://files.pythonhosted.org/packages/ad/5d/589ebcbcec92d9ad3686f711088d3a87a8d872de196b24be16544961d484/sigma_cli-4.1.1.tar.gz"
+  sha256 "021b1ac4b76d568926be0345d5743423cc7908b595d66c30f82d4e89d74b2bb2"
   license "LGPL-2.1-or-later"
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
@@ -89,8 +89,8 @@ class SigmaCli < Formula
   end
 
   resource "pysigma" do
-    url "https://files.pythonhosted.org/packages/d5/fb/e4a539136f87eeb4f103dff49a7eb55e83af75276c2d2d7d5a01020b31f9/pysigma-2.2.0.tar.gz"
-    sha256 "a17d88da6589473cca1d88009833935d078d2307545c14ab92747ee14ac67d60"
+    url "https://files.pythonhosted.org/packages/bb/dd/87741829eefda9ae981118bd46138b1d47b79e97978aff08bfb420ddf4db/pysigma-2.3.0.tar.gz"
+    sha256 "b7235336408cbfb21300076c6fa2c67e189e81782e8aebe9ce23c2028f749879"
   end
 
   resource "pysigma-backend-sqlite" do
@@ -119,8 +119,8 @@ class SigmaCli < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   def install
