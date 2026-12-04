@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.04.tar.gz"
-  sha256 "dc1d9ef722f72a41d2561823cc41f6ded4fcdbced76acd20b1fed4954b9e51f5"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.54.00.tar.gz"
+  sha256 "58d3a03d23cfbab8864bc2dfb53ef3b517db69fd640ce9ac33186536e65cf9d7"
   license "Apache-2.0"
 
   livecheck do
@@ -166,8 +166,8 @@ class Gam < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/f1/1e/9f7118ed552c65153408f5db62112d46ddeab3896c542e65faa3c485fa7c/modern_httplib2-1.32.1.post2.tar.gz"
-    sha256 "5916dd6ff3a638ba9eecf8a3b8979f76b48af3178a6001c5217c2c57b8026455"
+    url "https://files.pythonhosted.org/packages/76/69/d5b7ef0c721b33700ea39eed641ea9355e6a50f9d3560806672ff3dc64a8/modern_httplib2-1.32.1.post3.tar.gz"
+    sha256 "e198eb360ced700948fd9fdccdf0da8f1c5849fb14410669aad2beb72ae76796"
   end
 
   resource "more-itertools" do
