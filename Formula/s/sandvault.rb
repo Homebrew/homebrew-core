@@ -6,10 +6,11 @@ class Sandvault < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "5bf63c53a597ac71c77c36f5e58a627acdedc4a5d745f52ef4fa2551b37557f1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84d7f8b97eef45fc972081abf07e9070d04742e519a4c5db747df59efc2e2b9e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d1cee1f4c80309ec5e4b0622a463946ff8ebd0c0d2d2f64373a804a47856a6d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c423a7abc1404c73ccc1eee8c277ef81e551351fc012ec2d908c9d448361a3d"
+    rebuild 1
+    manifest_sha256 "dee9714fd7ea763436ebedc96536e25cd2b3506d86379fde1a66c5d77178fabb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c04e35471e8daa1973e7f6351314bbbc3f3ad7b719da3fdbe677a858e423693"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9924be67e228e7bb6292b9c6cdc1a760cde589c19b13e4b3b1979bf7a1ac228b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac06d6664118cea929ed67226c1174ca02e4d20bfef37a429370490bdb4ccde1"
   end
 
   depends_on :macos
@@ -42,26 +43,6 @@ class Sandvault < Formula
 
     libexec.install "guest", "helpers", "skills", "sv", "sv-clone", "sv-agentsview-setup", "sv-gh-token"
     bin.write_exec_script libexec/"sv", libexec/"sv-clone", libexec/"sv-agentsview-setup", libexec/"sv-gh-token"
-  end
-
-  def caveats
-    s = <<~EOS
-      Before `brew uninstall sandvault`, remove the sandbox accounts and
-      files that sv created outside the Homebrew prefix:
-        sv uninstall --all
-    EOS
-    on_arm do
-      s += <<~EOS
-
-        sv2 is a pre-release of sandvault 2, installed alongside sv on Macs
-        with Apple silicon. Intel Macs get sv only.
-        Before using it, and again whenever it says so after an upgrade, run:
-          sv2 install
-        Before `brew uninstall sandvault`, also run `sv2 uninstall` to remove
-        what `sv2 install` put outside the Homebrew prefix.
-      EOS
-    end
-    s
   end
 
   test do
