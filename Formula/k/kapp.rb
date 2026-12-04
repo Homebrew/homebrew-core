@@ -1,8 +1,8 @@
 class Kapp < Formula
   desc "CLI tool for Kubernetes users to group and manage bulk resources"
   homepage "https://carvel.dev/kapp/"
-  url "https://github.com/carvel-dev/kapp/archive/refs/tags/v0.66.2.tar.gz"
-  sha256 "8983b3f80312e65b97d909d426fea1536666e1012e174df0d83be114d59c01c7"
+  url "https://github.com/carvel-dev/kapp/archive/refs/tags/v0.66.3.tar.gz"
+  sha256 "f32d4564a3b0c6c52626b86370fcebfc2277b0c30eb3769d98af1ecd72336752"
   license "Apache-2.0"
   head "https://github.com/carvel-dev/kapp.git", branch: "develop"
 
