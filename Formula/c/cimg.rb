@@ -12,8 +12,8 @@ class Cimg < Formula
   end
 
   bottle do
-    manifest_sha256 "e5214a05dc6d9c77f3c2169acfc24493dfed7455ea879e8946065f542702ca01"
-    sha256 cellar: :any_skip_relocation, all: "8258a18825c6087e48761aed4fa09a73002c0f34a8a8ecfb3c2c900a1e252a09"
+    manifest_sha256 "df4e836dbb7b6bd07d590ee84a8d6ed205c650f486afa5b1a084945e324503b8"
+    sha256 cellar: :any_skip_relocation, all: "1f42cc8334bcbee79b01b857652df6e0fe0054e51319cb80dfa2590327256a21"
   end
 
   deny_network_access!
