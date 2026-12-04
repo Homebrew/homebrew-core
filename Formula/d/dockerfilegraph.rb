@@ -1,8 +1,8 @@
 class Dockerfilegraph < Formula
   desc "Visualize your multi-stage Dockerfiles"
   homepage "https://github.com/patrickhoefler/dockerfilegraph"
-  url "https://github.com/patrickhoefler/dockerfilegraph/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "7593483acf26aefb42b2bc9eeea1d42d2262732d4c88298d1dff78c52278c48f"
+  url "https://github.com/patrickhoefler/dockerfilegraph/archive/refs/tags/v0.21.1.tar.gz"
+  sha256 "01734253f29eacdd6a94247452e6997b7aa47fe5559f6d31f01f739e06c0dd1c"
   license "MIT"
   head "https://github.com/patrickhoefler/dockerfilegraph.git", branch: "main"
 
