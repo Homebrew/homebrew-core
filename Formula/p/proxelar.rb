@@ -1,8 +1,8 @@
 class Proxelar < Formula
   desc "Man-in-the-Middle proxy for HTTP/HTTPS traffic"
   homepage "https://proxelar.micheletti.io"
-  url "https://github.com/emanuele-em/proxelar/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "d3ef73e58b51390d451cff33145af25d579a685d29900c3e77c4a0e4584f16e3"
+  url "https://github.com/emanuele-em/proxelar/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "7d4679ac9f23f5a12d2e9b63f224e97fdb4e2d11b844a7949ff1c6d757dd40d0"
   license "MIT"
 
   bottle do
