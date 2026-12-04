@@ -1,19 +1,17 @@
 class Rmux < Formula
   desc "Terminal multiplexer with a tmux-style CLI and daemon runtime"
   homepage "https://rmux.io"
-  url "https://static.crates.io/crates/rmux/rmux-0.10.0.crate"
-  sha256 "116b669b1cf4f994f6296a3aa5b329e14c6af26390d12ac0741e2aa31481b630"
+  url "https://static.crates.io/crates/rmux/rmux-0.11.0.crate"
+  sha256 "a4a2adb4cf6cfcf925edd66c99ec3fedec9d10342261b25418cc4f0d7c670900"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "32a50e18c737138efbf03dde859fe5be8b0e0f57517b8b7fa6a3a5656f1c7929"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7745ad2e1c297097c35365c37ea8e948f0b3d5e55f8a4327211eee6d58fd4034"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e9047c0ddac0865a462f0438e3109f8fc1a84e8d7699686621a90b3dc496fbc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0acbcfa31d5c236eaf8f8bacbfae1df60dc09119f076cf34d74dfbc041d706a6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7e6110796dbdd7e961f2ce0ba9c8a770bd5ea4a1d19ced090a02e806b4556156"
-    sha256 cellar: :any_skip_relocation, sonoma:            "a7c2fe5be7f2c0394aa84dfda211962d6fca25a9c364119c71564e650d687ffd"
-    sha256 cellar: :any,                 arm64_linux:       "b20e8c622173ac28b7ed37303635f88dc7869e04bc68828d073274f6a07a6ad7"
-    sha256 cellar: :any,                 x86_64_linux:      "3cc47a2ae16c11c1a82040360c54d6857f56d69d808161d6d453abc7d52d63ba"
+    manifest_sha256 "583e02e5fa9c49526dd26cf04a65872ede424a00921b2b3247293a5353fc517f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4aa7d0f7d60a772a562ff43c4a9c07c0ef4d21549f6b594d09d15bc9031776cd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5774bf42c0e4e54f5ae5bf21ac0cc49f8c222afd700c4479f0cfe3365daadf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30472c9ba7cafa08c4e8f468a7b2c7d4377c722721385aa1295e6d42a5c7c2d9"
+    sha256 cellar: :any,                 arm64_linux:       "0abb5a840f7dc8108a5e0198b9e770bdeff1de02b24985f6bb43d6591b6da16f"
+    sha256 cellar: :any,                 x86_64_linux:      "bf26d253d59d2eec48273fee2cf8361ab48620c14b5854a3df88bf95d93892e0"
   end
 
   depends_on "rust" => :build
