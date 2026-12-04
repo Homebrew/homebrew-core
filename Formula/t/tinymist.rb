@@ -1,8 +1,8 @@
 class Tinymist < Formula
   desc "Services for Typst"
   homepage "https://myriad-dreamin.github.io/tinymist/"
-  url "https://github.com/Myriad-Dreamin/tinymist/archive/refs/tags/v0.15.12.tar.gz"
-  sha256 "bce3749b67a5cdf6cdb7a91168b73c91a56bd129a7bf66c747835d5e572078e7"
+  url "https://github.com/Myriad-Dreamin/tinymist/archive/refs/tags/v0.15.14.tar.gz"
+  sha256 "e6ed9d6482e73dac7a2c865ca4b1adc8e5e9d5249e23d5fd6fe0ef90bf48f852"
   license "Apache-2.0"
   head "https://github.com/Myriad-Dreamin/tinymist.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Tinymist < Formula
   end
 
   bottle do
-    manifest_sha256 "3d6a88a25ebd52ebf13c1f67bfcf6e737274aa19f18b789413a04d7cfeb83690"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da8c697ab00df754547d88cb1cbb02e6610e1e6091d47d52cdea8ac5a9a0aa7f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a87968a0d5b4bf51010f300dfeb6090a578595ea39b0a3cb0dd5b5a69e465f5b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e6ef452a873fdb55a1009d77fbebafe1bfe6776e0da911ac62c7d69edcd9e11"
-    sha256 cellar: :any,                 arm64_linux:       "b692cc7fc521d72ce389052d619438e6cdea9b43a768ddb6de5cbb1f1d490dd6"
-    sha256 cellar: :any,                 x86_64_linux:      "b75ab07399cf346af9ab689b24cd968fe40b1a495d170769a371c3ccb6dfdcb2"
+    manifest_sha256 "3bc3fd7a7fe805e2e26c3d2af5118d93f68379af8d1fca68c2740b5f3f1c3258"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eca2127682217b5ce94d64732af0071439d5bca02e2624d41e6051f8c43ab1fe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52f2ef1f4cf943a92f505e5aba1a153d22c4dc653098cb1a77558c5f29f0cd5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85934238a9aaff4ad57eb031a221b920f53aecefa3d111439b9e38afb00fbf42"
+    sha256 cellar: :any,                 arm64_linux:       "8f8cb015ccd55abdbd338015514877813512bcd09598363d91bc55d8c496b4bd"
+    sha256 cellar: :any,                 x86_64_linux:      "59f21bc141c909e33424d652af8e77614716bd50ad7f1facb9deda73634077cf"
   end
 
   depends_on "rust" => :build
