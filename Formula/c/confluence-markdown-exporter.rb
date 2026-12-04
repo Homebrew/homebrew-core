@@ -8,12 +8,12 @@ class ConfluenceMarkdownExporter < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b53b1b3d9414f138214d00380d7ff0c09f8426a29d350536e92c37b8096b029a"
-    sha256 cellar: :any, arm64_golden_gate: "9624d78d4e324ef01aa509c8434f9cb2b1d1cf55719485c96370ecd09dc31f97"
-    sha256 cellar: :any, arm64_tahoe:       "23fbd4950792ff284fc26d2cf6b9b461c94d6fe4b58d7eaf8aec7418a444b80e"
-    sha256 cellar: :any, arm64_sequoia:     "58f89c86c7bf6c8947b25e7c597609a3bce370fbc63a91545af75cb78a1443d1"
-    sha256 cellar: :any, arm64_linux:       "4f9ac4e499db8370e177c5d2df11aae1d23dfb6e6ad169d248ac963b4dfe3391"
-    sha256 cellar: :any, x86_64_linux:      "ab14326d31a168c2e26e7dccab9169d4aedab04e7a5b474f3a3c40a593b6609f"
+    manifest_sha256 "be498dfe304eb23b08940802181a3087779e495eb297e3126f618b743a3e51e9"
+    sha256 cellar: :any, arm64_golden_gate: "d59e73894f49bfad542d5b2b6d520e9bbafc952ab84c09fe8454130c37be8f3f"
+    sha256 cellar: :any, arm64_tahoe:       "99acd974a39e29e3a2d74ad1b47cc0e23260c27b39d2572ad8f085b93859c974"
+    sha256 cellar: :any, arm64_sequoia:     "d78e9002ec1ffeb82e575f5585b7d347b32bb11baeaefabdad8eafc7881ef947"
+    sha256 cellar: :any, arm64_linux:       "ab27b5b1bcee0d0647541cc3a983221a9ba7673a1194d1e3a254cd20d907fa2d"
+    sha256 cellar: :any, x86_64_linux:      "bebc979c0c255da508b0f312193b11e1a808ebc6c36fe90977432ed6b571f1d8"
   end
 
   depends_on "certifi" => :no_linkage
