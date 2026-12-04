@@ -1,8 +1,8 @@
 class Cozypkg < Formula
   desc "CLI for managing Cozystack packages"
   homepage "https://cozystack.io"
-  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.7.3.tar.gz"
-  sha256 "a227ac9b0d7998c105c92b72781f4e04cfcf6273293ef9c96232eb14074ad14e"
+  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.7.4.tar.gz"
+  sha256 "ac7a91952534a53c7ffc1c09ac9c69ccadcb5482612667d2786b80f114343c3b"
   license "Apache-2.0"
   head "https://github.com/cozystack/cozystack.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Cozypkg < Formula
   end
 
   bottle do
-    manifest_sha256 "4a75a69f0f8e3d92854eefa21ade49bf6214afdc6c929088532d5fd162931ca1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2dfd6a6a6864a19d752865f65d98c0c31ab01131ba3bd20a42733f710b26a78"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64661f245174294788e92e77b51edaf8661b7de1190eca8bac766668abbcf9ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1db42cf045acda6f638068d2dda8c4fc53798a5611f8a186624f7ba6216ec580"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9517347a3223de52b0838acb3ec20eb3667ad4e278129b375b8682bd2342891b"
-    sha256 cellar: :any,                 x86_64_linux:      "52b86f8b86179a9f99b2ee4f0b833c3cecb7025277e9474ea19ed2e7fa1c1195"
+    manifest_sha256 "99926fc449fb3b86517ea93d77a09d156256a4e8f7f7beb4bd5ade9211c6db0b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c25f2bffd9b1950b5d36cabd0cce1c4fab187619622ff50ee2038b719880a93a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53aa77a9d1e78db70597d9924849e02e94208ac06b72bece8502a4dcf8447106"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03cdfd80d74f5974913068023cd9d54999872390274eb304f3c2e5c41ffdea21"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "39a380960acb93a27543b45f021b28047e65e2417ae18c53547ef0d30b195e48"
+    sha256 cellar: :any,                 x86_64_linux:      "b968036dde6af60b81b4d63df4fec1d21b1fbf5c073a66bc01c1748b2458fdc7"
   end
 
   depends_on "go" => :build
