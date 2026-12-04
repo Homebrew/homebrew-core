@@ -9,12 +9,12 @@ class Yoke < Formula
   head "https://github.com/yokecd/yoke.git", branch: "main"
 
   bottle do
-    manifest_sha256 "57fa574b313056181c070476db98cb8dbaa1aa1aeeb345c03ee144f11522592c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51160ae3592fad5a39c86afecbe121fc1aff11e84b8613b6bb0fedf09676ea1d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73f1162caf4a23b83d0de87acae51a9263220ff166caaf484875e413e68de109"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a0d7e418fad467165307b36d12bc3e42700edaf8dc13b088eb40878ff6fb3150"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e8bb8524df0432c7aee71c20ab69f8b0cae2989ef6f60add816a857730f5e47"
-    sha256 cellar: :any,                 x86_64_linux:      "28184c0a37d6dfad3fb0c65348a78d0732a75c2053e2747990f344a3544f399e"
+    manifest_sha256 "fd7d2b94bd5185f8e15be74fbea2e6acf1f5ba2c3af6f91bd52fc101d7c9b4b0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91d6d36589fec89420a8e322a396ba595bb696ee7243a9a3db78fb83331d93a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ddbde6c91c43a46968528c50d381d7a8112aea792655675a53e15eb2217c2286"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5988238446b55da9db7964e35601cfdd85ca41e94c8132959ce04ba30e3bbedb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6cc058c1da27c4ed497a823958a16627ae5093eef1be19575060c7e75b3b0189"
+    sha256 cellar: :any,                 x86_64_linux:      "f451b63335236952ad60f6b968f0472c2a2487a7f262df5157eec4f4d2bb5013"
   end
 
   depends_on "go" => :build
