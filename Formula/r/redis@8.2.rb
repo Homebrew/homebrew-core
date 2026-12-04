@@ -1,8 +1,8 @@
 class RedisAT82 < Formula
   desc "Persistent key-value database, with built-in net interface"
   homepage "https://redis.io/"
-  url "https://download.redis.io/releases/redis-8.2.11.tar.gz"
-  sha256 "fba14b77c4bdcb2d5418b6741fc0cdaac4b78bc73eab9b2e5f3c255d597f16fa"
+  url "https://download.redis.io/releases/redis-8.2.12.tar.gz"
+  sha256 "f697480067cb8ca05fc3a54e586c6d1f9ada6efd66b33b47d3561af098ef9bb2"
   license all_of: [
     "AGPL-3.0-only",
     "BSD-2-Clause", # deps/jemalloc, deps/linenoise, src/lzf*
