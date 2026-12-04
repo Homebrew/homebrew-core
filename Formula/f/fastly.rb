@@ -1,8 +1,8 @@
 class Fastly < Formula
   desc "Build, deploy and configure Fastly services"
   homepage "https://www.fastly.com/documentation/reference/cli/"
-  url "https://github.com/fastly/cli/archive/refs/tags/v17.2.0.tar.gz"
-  sha256 "9814c0990a68142fbf2e50007eecdd17be368d0dee2b636ca060311a0af6067e"
+  url "https://github.com/fastly/cli/archive/refs/tags/v17.3.0.tar.gz"
+  sha256 "334975c317cbc0f5a847fbc43df8b662eb79014c13a9970c01a78877bb811a3f"
   license "Apache-2.0"
   head "https://github.com/fastly/cli.git", branch: "main"
 
