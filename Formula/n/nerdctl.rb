@@ -1,8 +1,8 @@
 class Nerdctl < Formula
   desc "ContaiNERD CTL - Docker-compatible CLI for containerd"
   homepage "https://github.com/containerd/nerdctl"
-  url "https://github.com/containerd/nerdctl/archive/refs/tags/v2.4.2.tar.gz"
-  sha256 "f73026262a1cab7b6a8f3df66da54dbe52268184359c41408468d9b75d3b41d8"
+  url "https://github.com/containerd/nerdctl/archive/refs/tags/v2.4.3.tar.gz"
+  sha256 "d832e73c2b58d72984d53265fe78a2825b3e99ef281435bd318ebc19942c2c4f"
   license "Apache-2.0"
   head "https://github.com/containerd/nerdctl.git", branch: "main"
 
