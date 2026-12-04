@@ -1,8 +1,8 @@
 class BackplaneCli < Formula
   desc "CLI for interacting with the OpenShift Backplane API"
   homepage "https://github.com/openshift/backplane-cli"
-  url "https://github.com/openshift/backplane-cli/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "d414d40975c0c1d9eb493b5b67363a867ec70b39cde611d53a5722f4f4731896"
+  url "https://github.com/openshift/backplane-cli/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "231d773fdb7d0e5d892c4108227cc388be6c84ab5fcabe9b1f10a52b231678b0"
   license "Apache-2.0"
   head "https://github.com/openshift/backplane-cli.git", branch: "main"
 
