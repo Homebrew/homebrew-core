@@ -1,8 +1,8 @@
 class Opencode < Formula
   desc "AI coding agent, built for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.4.tar.gz"
-  sha256 "2a4015c8328bc3c5a4139c78db4f826e572ee4e9c1ac51f6ac97fc00e72286e8"
+  url "https://github.com/anomalyco/opencode/archive/refs/tags/v2.4.5.tar.gz"
+  sha256 "053bcf461a4a9e9fdaa61a78e3b184689da1dbf91bded696b6dc29cd4843a20f"
   license "MIT"
 
   livecheck do
@@ -63,7 +63,7 @@ class Opencode < Formula
     system "cargo", "install", *std_cargo_args(path: "packages/process-daemon", root: buildpath/"opencode-pty")
 
     cd "packages/cli" do
-      system "bun", "--bun", "./script/build.ts", "--single", "--skip-install"
+      system "bun", "--bun", "./script/build.ts", "--single", "--skip-install", "--skip-ripgrep"
       bin.install Pathname.pwd.glob("dist/cli-*/bin/opencode").first
     end
 
