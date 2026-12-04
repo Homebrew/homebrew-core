@@ -1,10 +1,9 @@
 class Adios2 < Formula
   desc "Next generation of ADIOS developed in the Exascale Computing Program"
   homepage "https://adios2.readthedocs.io"
-  url "https://github.com/ornladios/ADIOS2/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "71edd8f721448311852122fca8d83ae497b43846e5bfcdfd275dc06bb7f3d0c5"
+  url "https://github.com/ornladios/ADIOS2/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "fd228dcab305ae2ec40787a2196da799b608a579b4d9cc623e35b7fdf81c9336"
   license "Apache-2.0"
-  revision 2
   head "https://github.com/ornladios/ADIOS2.git", branch: "master"
 
   livecheck do
@@ -13,14 +12,15 @@ class Adios2 < Formula
   end
 
   bottle do
-    manifest_sha256 "3c449f902513b167769956c4d2ec9eb17fb921e8042f507bb8f53a61a246b919"
-    sha256 cellar: :any, arm64_golden_gate: "88ceacce907560d13eef2864e34100b8d08b98f26766d28677731e611f7caf99"
-    sha256 cellar: :any, arm64_tahoe:       "f1cb508a9939ce64631c156eea6f3311cc4c92ecc15eda53d4f1b1592e839f30"
-    sha256 cellar: :any, arm64_sequoia:     "cb4409665a4ab4ae7fa0a591bd55145c2876fff872f6e1b0a44b9f66b74e38c3"
-    sha256 cellar: :any, arm64_linux:       "11e084f06858c647a7067aa0f29d5e9061cbbcfdd96403994143a9646bcd0395"
-    sha256 cellar: :any, x86_64_linux:      "0d8e0a6bc7bee7f941cc30707f8be8183102ff5df52a754a61d20343e3158d26"
+    manifest_sha256 "d81f0545476af52821911eb3c202c81f37d8ee4aec977d0908dbb437b229a799"
+    sha256 cellar: :any, arm64_golden_gate: "06220cff37d53daaff26f4a22bfa93d359cd6888369f23d7445af05da94b7a8e"
+    sha256 cellar: :any, arm64_tahoe:       "4f3e6d04abf733d45fd9e42a8584b07c5fd256418df5ca0598c1c63aed995323"
+    sha256 cellar: :any, arm64_sequoia:     "a7e67baa8f9b304e1ee36560a5b1fd377e07e82565e0adba3de0b9c11249c62d"
+    sha256 cellar: :any, arm64_linux:       "b4c02f727e18062b905f606a64ad6f9d4e641639cb0810a919e22ba4ac836de9"
+    sha256 cellar: :any, x86_64_linux:      "32c121bd6703f1461f0a0c004ce5db1c189a78ac6a30c5210d8d32288ad516ee"
   end
 
+  depends_on "cli11" => :build
   depends_on "cmake" => :build
   depends_on "nlohmann-json" => :build
   depends_on "pybind11" => :build
