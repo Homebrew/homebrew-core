@@ -7,12 +7,12 @@ class Chronograf < Formula
   head "https://github.com/influxdata/chronograf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8ea54468886d2689c8077e67bb72f1440fbe765df81d4f2a170b132263f75ee4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7771de68b772242acd9d12224c4f68b77d78c2ff271555e062461863e0154317"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62c8eeae9f1fa422608d9e95fa18806d02684f5cc0eefffa00642af7b964ebb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2397c5f694916b19a02d99326cdc6496f0b211240a370132de50d05a6493e5d"
-    sha256 cellar: :any,                 arm64_linux:       "3c65df97a9475fcb8de94cde4b5f6937dd85bb00cd0afdbb29048245d78d02ba"
-    sha256 cellar: :any,                 x86_64_linux:      "324260cfb8b416c3d485d86d51824ef8682b4547bb6d7ebf786581b216ccc823"
+    manifest_sha256 "ee3397d66aa05caf9040766818a74c46ff5be7f714a8aa967109f112bccbeb68"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bb96919434757304dd8fc9c2daa30d371e5ca96197ed368af659b17f0870604"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75e80c4c6f406d4f12d170310f4eb6c629154b45de557900e0246d0961277ce8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3b0a33ca91e2947cbcfb6ff9fa154b883f7a732cd5a64f7a448c2dc04746246"
+    sha256 cellar: :any,                 arm64_linux:       "f889c8f2370f1b62f88646fefd5a3581f8002ae024a8a503e4ad88e554d7ab8f"
+    sha256 cellar: :any,                 x86_64_linux:      "73300793d007264c2dedbf9b359433d6b32b14f4a520d8b1158603e627680a0e"
   end
 
   depends_on "go" => :build
