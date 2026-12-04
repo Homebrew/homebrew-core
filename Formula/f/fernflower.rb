@@ -12,8 +12,8 @@ class Fernflower < Formula
   end
 
   bottle do
-    manifest_sha256 "bd649e560d5e4cbdf77dd5bb741447dae18639aa81aa82f20c550d8df4191c94"
-    sha256 cellar: :any_skip_relocation, all: "d9f29a51927d8c875b71b2e97f636f4ef8bb888344ec60dba11902e6cd104440"
+    manifest_sha256 "26f8a4ed010ed7059e0c371df27860d8713238578aa030188051cab1620004c4"
+    sha256 cellar: :any_skip_relocation, all: "e61260b431d17bfe4f712eba70a848ea50ebd7f642bc3d72417133a0a6205379"
   end
 
   depends_on "openjdk"
