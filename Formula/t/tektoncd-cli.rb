@@ -1,8 +1,8 @@
 class TektoncdCli < Formula
   desc "CLI for interacting with TektonCD"
   homepage "https://github.com/tektoncd/cli"
-  url "https://github.com/tektoncd/cli/archive/refs/tags/v0.47.0.tar.gz"
-  sha256 "a0f2b0f0ca69504a57923c2048f799c8198c6e372566a8b90eb1af81384cbab9"
+  url "https://github.com/tektoncd/cli/archive/refs/tags/v0.47.1.tar.gz"
+  sha256 "2a5d2ff6160528759c2d021c1b6e2cb5c428980734f615c482dc2a93118492d9"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class TektoncdCli < Formula
   end
 
   bottle do
-    manifest_sha256 "b018af1e020e4c5fed717cde7ceef0d00f3c581f62e8dd29e7dca19f2a9e8b6c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55676c9b4551cff4c7626bba50fda0bed2f254f61bcbb66199576d1a0aad3b5a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97ed4aebcb5e450118c28fd04448c7ac7be98686c520af950afef0fee070b2e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "beab28e9eb6ee05168046b86f9647cc0c58ee0019e479b7e5408e7dfbb0fe2dc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "25d4ccd7277170cd69febb8b41a349a400cafbbcfee4f5cd6e32cfebebe7f3d0"
-    sha256 cellar: :any,                 x86_64_linux:      "a8cbf15958948fd092dbfa69aaf4705e819481825ea587683c969d3f8670776c"
+    manifest_sha256 "f576c5d5491234a5e7823b96faa9b09855ee87a1ec2194b2796b772577f7ca32"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71c535b428091bac084ae31c5e97b81574ef3426dc875a3c063a5a0069788483"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c403747cadc243569627fdf918656b7caa7a541424bc61f30cf1b9f2ef963f83"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf0815cfb053bbca4b5e5472e74ed502581b4dc52b98006c0bd3d8d710405980"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cfde2a6879f2dd7d2c2a8082b2db215334625e3b21dde00be467540d16acd656"
+    sha256 cellar: :any,                 x86_64_linux:      "ccaeeea46b4866704ac7f7dd962e7a1ca375eb6457b199298209a64ec1e391af"
   end
 
   depends_on "go" => :build
