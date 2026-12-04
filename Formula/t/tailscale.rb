@@ -2,8 +2,8 @@ class Tailscale < Formula
   desc "Easiest, most secure way to use WireGuard and 2FA"
   homepage "https://tailscale.com"
   url "https://github.com/tailscale/tailscale.git",
-      tag:      "v1.106.3",
-      revision: "7e9999a533f50c39f18919e1879bc48cd963036c"
+      tag:      "v1.106.4",
+      revision: "495fc46e0376ace00c2c941cafd9d43a7be01e73"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,12 +13,12 @@ class Tailscale < Formula
   end
 
   bottle do
-    manifest_sha256 "453470a373e18c8b8ccafa2631431234e40a2afa3253ae7688fbe5991c020a23"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a68ff914e2b8beb7de229de1ce2e151b3c41dfdbf8158fc17ecfbe696bb789db"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8b3dc0ddb60833248213be17c6cf4f669caa1b1e4a75c762936cb1b9b890732"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af569e4cb9f920f3ff463bc2a21c6b7eba4db951f59ce491ef5f3e66a00ba2b0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d73da70daf84d4226aeea1f1f70e029b20b1555ec83ef8577afc11ae9fd037c5"
-    sha256 cellar: :any,                 x86_64_linux:      "a823fff306aa3d99b247b33fffa61182e125521e860eee9abd4640f7746585eb"
+    manifest_sha256 "617207ef4fb3c75e97f50451c85d2f5060a5feb20a8a879ebae7151d00f0814d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5086f9a5c5ae0ff25112acd026bec99ad9d57d6603c4e10e684ee13e829ede6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "774b4c990c23aeb19b41291e9bca808a9154f3976fca233faca557556b9fe0f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f33782cd09d795f10599fe8d4b07a89a6e85c7d0582d019e9b7b1f44ffef4e5b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd519084bd86bd50f51c2fc5960a9c2c5a3cd81eee9d0a393e4f79a3d19f8e98"
+    sha256 cellar: :any,                 x86_64_linux:      "25c0f0061fd40c06c09bacab1963767a2bbccbac392ebfdab2295731545cd8c9"
   end
 
   depends_on "go" => :build
