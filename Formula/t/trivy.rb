@@ -1,19 +1,19 @@
 class Trivy < Formula
   desc "Vulnerability scanner for container images, file systems, and Git repos"
   homepage "https://trivy.dev/"
-  url "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.76.2.tar.gz"
-  sha256 "ea2670e94696508b12687e1f8ac35a6fe529893e351b7e38362c4a385ff2db9a"
+  url "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.77.0.tar.gz"
+  sha256 "88eea432e845c9737c1954e2169c28bf70a3d30743d3c99e4d7b13677b37612f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aquasecurity/trivy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e06243eef45645beffcea83a215e739c08fcf7c9287a892eba0106ef883e29d2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "12935aaaae4cd947954312b358e6b3c787246fbeb6f8d56ef342e4f10df44ad2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "976d8d64e7bb0e9a8083545c12e3faa7c2c742148c0d8125f02d85e005cb7e1d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e71be7a22ada103cd621248d7c4f6bfb43fe872f9993f9dd133ae8575e48c82"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f44ce3ace0c5d87fc69d4a2c9ddbdda67da81147b0fca66655c51526ee0188d"
-    sha256 cellar: :any,                 x86_64_linux:      "4f2fe3c062129231c4296835dda7c12f7b4eaa4ae94184bbcdbb6300fc6b05c1"
+    manifest_sha256 "ebbe219756cd1b64dab2ce7bafc4cdad1ca112d2d3297567f65915e508e4c928"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3fbd13663328bc1128451e63ccc20892e9c52a203d93c069d7f92380e8d1842f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b57dc8d8894b6855757033678b9e3a85198770a179cf5cf4d2c386d49cd766f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cdc0c408cb55aa49ff2bb8c4129e2ae4003b1432faee39d5daf6b75418d973f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f99e8d15a688014e226cc363ce973cf53f27049d11a8918c5b6aa4f199f2105"
+    sha256 cellar: :any,                 x86_64_linux:      "2158f5f3942e76a50eb0931395099c0a9c6822fe401c1db96de70c39ca1767c4"
   end
 
   depends_on "go" => :build
