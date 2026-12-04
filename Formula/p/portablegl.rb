@@ -2,8 +2,8 @@ class Portablegl < Formula
   desc "Implementation of OpenGL 3.x-ish in clean C"
   homepage "https://github.com/rswinkle/PortableGL"
   url "https://github.com/rswinkle/PortableGL.git",
-      tag:      "0.100.0",
-      revision: "63a55db75ab07619797a93ff9bf3909355d27950"
+      tag:      "0.101.0",
+      revision: "8dd9b247da2c8dae8b31e8a02833f56bb78a84b8"
   license "MIT"
   head "https://github.com/rswinkle/PortableGL.git", branch: "master"
 
@@ -16,6 +16,11 @@ class Portablegl < Formula
 
   def install
     include.install "portablegl.h"
+    if Hardware::CPU.arm?
+      # Remove incompatible `-m64` flags from Makefiles.
+      inreplace (buildpath/"testing").glob("*.make"),
+                /(?<!\w)-m64\b/, "", audit_result: false
+    end
     (pkgshare/"tests").install %w[glcommon media testing]
   end
 
@@ -26,8 +31,8 @@ class Portablegl < Formula
 
     cp_r Dir["#{pkgshare}/tests/*"], testpath
     cd "testing" do
-      system "make", "run_tests"
-      assert_match(/All \d+ tests passed/, shell_output("./run_tests"))
+      system "make", "run_tests", "config=release"
+      assert_match(/All \d+ tests run passed/, shell_output("./run_tests"))
     end
   end
 end
