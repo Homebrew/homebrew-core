@@ -1,18 +1,18 @@
 class Minizign < Formula
   desc "Minisign reimplemented in Zig"
   homepage "https://github.com/jedisct1/zig-minisign"
-  url "https://github.com/jedisct1/zig-minisign/archive/refs/tags/0.1.14.tar.gz"
-  sha256 "cda224ceb7d6adb25b99f313f89212e4f6272f41108c1e6eb2a6ea2a05cedc34"
+  url "https://github.com/jedisct1/zig-minisign/archive/refs/tags/0.2.0.tar.gz"
+  sha256 "beb5b4239c209bbe7634e0d2be2ed3d381751187b6f92176763d64444064fb68"
   license "ISC"
   head "https://github.com/jedisct1/zig-minisign.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0912fd5a9c1e9df3f7a35ee2a1544cfed69a06f53051471c60b6c656cd98e69b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e4f46ada73e31793e4bdee42e19dbfa9421ae0e1086e1b0f1c72bea42e0080d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34ac32cec571e5b5394abc6783d05bb72a6a7188ac3ce86b222d01e19aef100d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb1471156e1e04eb60aab7d544544fbb7fa55c3fad7eec69cbf6ddc98aafadaa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "be405b87bb94707b987a27c25befe70e6752339e1e9630db14cf06dbbfeb3541"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2c61ead0170fb9c84a746031bcdba735ce9e6d1b1add6e3bad1669449fdc3419"
+    manifest_sha256 "97cca2752b573ff2955d2c9fc2c53047b2e19fe5e8ebd203b9e9acc1a1c05ff2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75f1bbea92805515b49dbe57ee1e63a8eb82eebcbde8fedbd48d9d308e4d0731"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d4c9c64b58e833a8e8beb592199864aab4aba8c5484fd0496790c3295c2a26a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14297d676d0c9846cf12928f290581850e459a189626171bf15ddc64b63d6e44"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "627f42dda8cf22fc9afd5a678c465c2dda98074d4ccd21c9ff93838e2abdffd9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "712fd6cc313ee2dee8b4ab4afc80fa99522fc5f1417f1f41b5ad8ba17b08d137"
   end
 
   depends_on "zig" => :build
@@ -20,7 +20,7 @@ class Minizign < Formula
   deny_network_access!
 
   def fetch
-    system "zig", "build", "--fetch"
+    system "zig", "build", "--fetch=all"
   end
 
   def install
@@ -36,7 +36,7 @@ class Minizign < Formula
     # Create a test file and sign it
     (testpath/"test.txt").write "Out of the mountain of despair, a stone of hope."
     system bin/"minizign", "-S", "-s", "test.key", "-m", "test.txt"
-    assert_path_exists testpath/"test.txt.minisig"
+    assert_path_exists testpath/"test.txt.minisig2"
 
     # Verify the signature
     system bin/"minizign", "-V", "-p", "test.pub", "-m", "test.txt"
