@@ -12,14 +12,12 @@ class Ipbt < Formula
   end
 
   bottle do
-    manifest_sha256 "c66648dab630edd184b34e62a0dbcbcc6418507c8f70e69548fee71071597da9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "067c162547340c7d622f7220fa1926fc007aada142a8ae7d5a5d43771288149b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21d5de28b578d9bf806a56bd01182467bd2978fd69e47b51f10735f28c2b89ba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b7af1d0d8c081628109d55aa72560b68154b4d10f23dee791f152a237fdc565"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2e3d5b673fc202ac79d21019152ebe47e26c0558a33bcb2ce2a635d1124889dc"
-    sha256 cellar: :any_skip_relocation, sonoma:            "bdf1fa9fa0911eea396f3aa1f2258ace34feefef8b968a3043ba4d427c4e6858"
-    sha256 cellar: :any,                 arm64_linux:       "729b19d3141ebde1f08c3b98f8eefb68c8a9a9708208013d1f65dd2aeb5c0fbf"
-    sha256 cellar: :any,                 x86_64_linux:      "98981aa30643c7837c6cd87a6569723dd357dcaea8ea5bd4feacb25ffaf763c3"
+    manifest_sha256 "188daa249de414814dd182323aac8db4d5b402bfcf8de53352c71870979806f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97929dc8ae812d2132d70dc36b0d51b00cebcdce0849178dc3a40bbdfe7bf1b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a93a47ca5d6f2081803edb3fc0a0188a34bcd2707a8e646eac5aec2db8a864de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3cc46a84802847a2e403a55ec5fc25de5f37eb7aa0355125c6ca2c025638562"
+    sha256 cellar: :any,                 arm64_linux:       "1154399cae631d15f4ff1378910b4cd4d3d7d146bfc94160d8685ed9bbdcc6d9"
+    sha256 cellar: :any,                 x86_64_linux:      "4494c2dbae8b9681dfb941694ebf59d5b4092f9fe083370bcb262f71ecfac85c"
   end
 
   depends_on "cmake" => :build
