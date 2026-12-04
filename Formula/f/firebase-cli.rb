@@ -1,17 +1,17 @@
 class FirebaseCli < Formula
   desc "Firebase command-line tools"
   homepage "https://firebase.google.com/docs/cli/"
-  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.37.0.tgz"
-  sha256 "3917a60aa6f1878945265892ca7ebefe0f54d1c9b03ce8af043acf3d80d16e1d"
+  url "https://registry.npmjs.org/firebase-tools/-/firebase-tools-15.38.0.tgz"
+  sha256 "2d92fa882cdc2682a386d2af5a1f2bc819cbe24dfc4beb1f4ca720daef3a08dd"
   license "MIT"
 
   bottle do
-    manifest_sha256 "95d2f81c869b32b1abdbe8396ed91a020d2a28d47a9eb79ba8191882e5a3e38e"
-    sha256 cellar: :any, arm64_golden_gate: "22baae4e9abea98c54d7b6fc2bc4c3968b19a91d28f849a156153510db464aac"
-    sha256 cellar: :any, arm64_tahoe:       "22baae4e9abea98c54d7b6fc2bc4c3968b19a91d28f849a156153510db464aac"
-    sha256 cellar: :any, arm64_sequoia:     "22baae4e9abea98c54d7b6fc2bc4c3968b19a91d28f849a156153510db464aac"
-    sha256 cellar: :any, arm64_linux:       "7f7e8f0895e9e0996b66f21d0e8bbc6162ccbd7b7b309a6d1c4087db952d5bb9"
-    sha256 cellar: :any, x86_64_linux:      "51be5dab07c4d7f0a489570a9f295e598381d34e775bc59ecfc457485128f4ae"
+    manifest_sha256 "c708f8bf05b3468374341b786b0e54cef59c8da5064669a10be83f3dada646ec"
+    sha256 cellar: :any, arm64_golden_gate: "596748ff6e98a5384206195baed2e2520e874f775c16a08e71ce17e2ef877bd8"
+    sha256 cellar: :any, arm64_tahoe:       "596748ff6e98a5384206195baed2e2520e874f775c16a08e71ce17e2ef877bd8"
+    sha256 cellar: :any, arm64_sequoia:     "596748ff6e98a5384206195baed2e2520e874f775c16a08e71ce17e2ef877bd8"
+    sha256 cellar: :any, arm64_linux:       "1e5f964df17da9dbd5bb570338bde703536ab064f37e6b4c56c203b651065f0b"
+    sha256 cellar: :any, x86_64_linux:      "2ef7d766334ce130f99c74b97d31e0c2cd7f9662e74228bfe4caa2adaa62df6e"
   end
 
   depends_on "node"
