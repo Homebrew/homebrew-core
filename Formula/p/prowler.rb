@@ -3,18 +3,18 @@ class Prowler < Formula
 
   desc "Tool for cloud security assessments, audits, incident response, and more"
   homepage "https://prowler.com/"
-  url "https://files.pythonhosted.org/packages/bd/8e/e26d8a803dd6aca2f979e2f116fae37a7352b61ed8552524f7e871158c71/prowler-5.53.0.tar.gz"
-  sha256 "9dad64ea1d664f7fa7c47954e7c377a8695f0390432cee1b5b1b6b72bf587472"
+  url "https://files.pythonhosted.org/packages/13/c6/e91393a157aef22e08f41cba3572fd4a6a04789dd0456141fc8f0fa256cf/prowler-5.54.0.tar.gz"
+  sha256 "df8613e665ae2e7db4df65bd8f98d72ac777cb56855d72697ebf21af3443df74"
   license "Apache-2.0"
   head "https://github.com/prowler-cloud/prowler.git", branch: "master"
 
   bottle do
-    manifest_sha256 "53b4b5ccca6db7109134a8a82e1ec47b30b307ad3fcd302a5ebcadcfe1ee5f37"
-    sha256 cellar: :any, arm64_golden_gate: "91083a7c114a6aa87851e07162abd9dfc45160de722ece480f8b26a7ada39907"
-    sha256 cellar: :any, arm64_tahoe:       "647f0de17f46f141057891ea311fd9fcd48ea12e4a471bf8a3b322cf62e8f887"
-    sha256 cellar: :any, arm64_sequoia:     "63ff65bd23d7b396a4882b05ac327796073040bf002c4fa5d38c5cb6f20a61fd"
-    sha256 cellar: :any, arm64_linux:       "dcd268dd0b0532a927048779d469bfa9c519962e2dd9964ef5f797d766489400"
-    sha256 cellar: :any, x86_64_linux:      "9bf1a7b46ea501f975143a690085a40fd0f8253d361e8b0fb4434454ab1aed6f"
+    manifest_sha256 "e7c40f405234daf13c1fb9f96777f5e27e620ef8a76c5ad8a50df075276995c0"
+    sha256 cellar: :any, arm64_golden_gate: "0e34f63ebb409afcba723a9749fa3d24c594540e7863e9e602e57d96ef2811c0"
+    sha256 cellar: :any, arm64_tahoe:       "ef5e2db28772584866e851642fe936830d417355e10ab28c9cb82813dfc897d5"
+    sha256 cellar: :any, arm64_sequoia:     "e0645822192340ccf98fddf425604f325a1f941097b4e4f5de00764b1593d365"
+    sha256 cellar: :any, arm64_linux:       "5533bd99373e3f975650293ff16b7006820360d5d3b9565181d85d2f3474fb8e"
+    sha256 cellar: :any, x86_64_linux:      "f1a41bb8b3473a7c7f3f15bd03c76e16279c8f16a79a807c5b4239138a66f82c"
   end
 
   depends_on "cmake" => :build
@@ -530,8 +530,8 @@ class Prowler < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
-    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
+    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
+    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
   end
 
   resource "flask" do
@@ -545,8 +545,8 @@ class Prowler < Formula
   end
 
   resource "google-api-core" do
-    url "https://files.pythonhosted.org/packages/72/ef/63d89cb580f3a42c51db53b3d151352aa61b9c87ea8cfdd8d24ee6caa09d/google_api_core-2.44.0.tar.gz"
-    sha256 "5ab9a396965c1227d7dea4581e562b7018aa2bca96d2de0be5eb70dc9c8ab3a1"
+    url "https://files.pythonhosted.org/packages/30/7f/de31caaf439e7a0936d8434157da0b8b73510ea6b06787a7a2ecb136491e/google_api_core-2.45.0.tar.gz"
+    sha256 "d965b90fc29e1f8cd84a6e4af2154fd008dd6d74b5fd322e02c6b858cfcac355"
   end
 
   resource "google-api-python-client" do
@@ -555,8 +555,8 @@ class Prowler < Formula
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/35/0e/e8125c650f126f8703feabca892277f258af7c761fd93f7d51a404e56d75/google_auth-2.63.1.tar.gz"
-    sha256 "f69f387dba9abe536fec87483a749485f2ef0c81bfa79f609d9873e57054a1a5"
+    url "https://files.pythonhosted.org/packages/9d/70/964bb90b36c51c8f42f5a404c23ccf9644b963ad72412f7fa1750d899fb4/google_auth-2.63.3.tar.gz"
+    sha256 "88963208be0f9c55f54dd7901cbad9c99665be28ef8876a943a8fbaa4e540a4c"
   end
 
   resource "google-auth-httplib2" do
@@ -670,13 +670,13 @@ class Prowler < Formula
   end
 
   resource "iamdata" do
-    url "https://files.pythonhosted.org/packages/d8/5d/ccce31dea6e57a17093562a5ec42bf417614b2a7760a390fb16e53720889/iamdata-0.1.202611271.tar.gz"
-    sha256 "b7fb2553095a212fbd14b336f505a890aed3b30cbf072de49b19d82b611eb43f"
+    url "https://files.pythonhosted.org/packages/a4/30/3197457f68346b623ba07e77de8585dbbe4b990558f191c9633dc59b3983/iamdata-0.1.202612031.tar.gz"
+    sha256 "84433e7311364461b4a1a4c99105deb8b1549d0f6899b43ec88e252f0b2adf03"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "importlib-metadata" do
@@ -730,8 +730,8 @@ class Prowler < Formula
   end
 
   resource "jwcrypto" do
-    url "https://files.pythonhosted.org/packages/56/94/039f7ec559e6028a4136c9b11505495baf2d3b627c06e8af7f0e23b8bb12/jwcrypto-1.6.2.tar.gz"
-    sha256 "47f3a880a0321ceefaab3e24c7b79e8c661beeaa47bdedc2ce686e9d9e440d8f"
+    url "https://files.pythonhosted.org/packages/fd/fa/92e27bc1b178bd367c304ea0eb3be4228e1c2f2651ded39ae5d7a2d07957/jwcrypto-1.6.3.tar.gz"
+    sha256 "a1e7c6bfffc40c57e2994271834eed1ba87184b1c211a1c817a28ecc88b0f569"
   end
 
   resource "keystoneauth1" do
@@ -835,8 +835,8 @@ class Prowler < Formula
   end
 
   resource "narwhals" do
-    url "https://files.pythonhosted.org/packages/c4/20/e2cce41bfa17909205b39c8a4aa3ec730d87f1c4e77453efd3f5aaf50b81/narwhals-2.29.0.tar.gz"
-    sha256 "eb19c877d9a705300bcc9414499a07b32a52db703369414e57e474ca5fc63c42"
+    url "https://files.pythonhosted.org/packages/21/bd/32c2662552830d075410d310abde00955c1ade094f51e01ad250e15bc42f/narwhals-2.30.0.tar.gz"
+    sha256 "ccd50c05e38f94ced64b2b0835c606d91f28d08b186dbec35e0a43a11a091dd5"
   end
 
   resource "nest-asyncio" do
@@ -905,8 +905,8 @@ class Prowler < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "plotly" do
@@ -1005,8 +1005,8 @@ class Prowler < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
 
   resource "pyparsing" do
@@ -1225,13 +1225,13 @@ class Prowler < Formula
   end
 
   resource "xlsxwriter" do
-    url "https://files.pythonhosted.org/packages/c5/a7/2d344f4a7119f2bd2ef6c672f99af610c5f3e11b024846680d5895cf41f6/xlsxwriter-3.3.4.tar.gz"
-    sha256 "3512f4210622d4040e0f2882e2caf7263a3fd8be876704304314f0e275377fea"
+    url "https://files.pythonhosted.org/packages/bf/48/7f8ca4313f31fd49cd2461eb7e73cf5d18689a5f723f2eba15a32eadeb95/xlsxwriter-3.3.5.tar.gz"
+    sha256 "428f41ab403564b0c4572112aa1f6ff92bbe2a4a75eb2f18e4e631b8d3645808"
   end
 
   resource "xmltodict" do
-    url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
-    sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
+    url "https://files.pythonhosted.org/packages/86/6a/57bc16c832df331a7dd87d2bbd27ef177237fe09a47e1c73824fd05e9095/xmltodict-1.0.5.tar.gz"
+    sha256 "e5f147e905b9566c4b13d7e2fac0c86bf5d53e052103861488c3f19c561ccd08"
   end
 
   resource "yarl" do
