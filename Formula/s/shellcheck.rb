@@ -16,9 +16,9 @@ class Shellcheck < Formula
     sha256 cellar: :any, x86_64_linux:      "7a4797d7b63302c66f30861ba87c3a084521a4e57fe3c6c5adcf4228c4bac8fd"
   end
 
-  depends_on "cabal-install" => :build
-  depends_on "ghc" => :build
-  depends_on "pandoc" => :build
+  depends_on "cabal-install" => [:build, :no_linkage]
+  depends_on "ghc" => [:build, :no_linkage]
+  depends_on "pandoc" => [:build, :no_linkage]
   depends_on "gmp"
 
   uses_from_macos "libffi"
