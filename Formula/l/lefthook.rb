@@ -9,12 +9,12 @@ class Lefthook < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "511b0c07be8f461cb36165122966eaf92c8cc0798c071bf90c620674e8ab3e43"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb0cc5f55ca4d34828e165c389422e412cccffeae73eaa68c791ef75b9e0d7b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb0cc5f55ca4d34828e165c389422e412cccffeae73eaa68c791ef75b9e0d7b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb0cc5f55ca4d34828e165c389422e412cccffeae73eaa68c791ef75b9e0d7b6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb44012a3a767319f2642c18da8714ee6f4675c797f1b287e223b36491f313a3"
-    sha256 cellar: :any,                 x86_64_linux:      "a6b63b40e56faeb3ca5b72b75308b79c55ec338de83a9bb53971b03232c6d5c5"
+    manifest_sha256 "1e4980f58a8f0ea0ef42baf02dc4fc39be9cd17c8b31f6fbcca303848d3b6e81"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "079a097d82b6a116d4b973473b6d24e4165f2342e7b951016094e643b260c245"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "079a097d82b6a116d4b973473b6d24e4165f2342e7b951016094e643b260c245"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "079a097d82b6a116d4b973473b6d24e4165f2342e7b951016094e643b260c245"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e5a14f4a55e9589c9b42842a4022d2d3bfe460243b6b1d9eea282acf1bef3939"
+    sha256 cellar: :any,                 x86_64_linux:      "143cbc16199f6272f11c43c03230282284484eec87a76c9619a4fc4aa593e0c5"
   end
 
   depends_on "go" => :build
