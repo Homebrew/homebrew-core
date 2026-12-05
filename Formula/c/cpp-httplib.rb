@@ -7,8 +7,8 @@ class CppHttplib < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "741e9794df6ebc3200bba7da803661a38edff26320a68ed5c217e8f29d2c7037"
-    sha256 cellar: :any_skip_relocation, all: "3681d1a67716b30981eaf34ead634c69857df2f543cdaac882cff1580dca4c6c"
+    manifest_sha256 "432c144708120d27be3c7f2609894a12e851148ba9308935b5ffcafd36bc0514"
+    sha256 cellar: :any_skip_relocation, all: "3250025f31239dbc8a35f4a95c04985977c10d7bc70f4202981b2b5fe6822261"
   end
 
   depends_on "cmake" => :build
