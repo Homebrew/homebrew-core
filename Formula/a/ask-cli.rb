@@ -17,10 +17,14 @@ class AskCli < Formula
 
   depends_on "node"
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: false)
+  end
 
   def install
-    system "npm", "install", *std_npm_args
+    system "npm", "install", "--offline", *std_npm_args
     bin.write_exec_script libexec/"bin/ask"
 
     node_modules = libexec/"lib/node_modules/ask-cli/node_modules"
