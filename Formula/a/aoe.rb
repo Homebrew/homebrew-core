@@ -45,15 +45,6 @@ class Aoe < Formula
     end
   end
 
-  allow_network_access! :test
-
-  def fetch
-    cd "web" do
-      system "npm", "install", *std_npm_args(prefix: false)
-    end
-    system "cargo", "fetch", *std_cargo_fetch_args
-  end
-
   def install
     ENV["AWS_LC_SYS_USE_SYSTEM"] = "1" if OS.linux?
     ENV["LIBGIT2_NO_VENDOR"] = "1"
