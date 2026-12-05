@@ -1,18 +1,18 @@
 class Adrs < Formula
   desc "Architectural Decision Record tool in Rust"
   homepage "https://joshrotenberg.com/adrs/"
-  url "https://github.com/joshrotenberg/adrs/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "25490a7a205afd9a9c6b65c31011984a6594f8f7c8b61d28220903fcfd25ec24"
+  url "https://github.com/joshrotenberg/adrs/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "d84f96d907c5f53531d73e94df3b54f01bffb018402a8029421b4664ebbd4ae4"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/joshrotenberg/adrs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "da585dd4e39569c14962bac27af68fbf4c24845e30a06db3336b5cfa6192446f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "170183456bc2c7954d8bbc69e88103b9b7cee394dfaf74477fd9cfaf785f4d2f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70961f29588ff096b94de221c6f75c5e226e5bab5c0c53c7792022522edb778e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f876dc19293d4771888e5814c0a618e3a51ab0730c50e39737616c5684915e6"
-    sha256 cellar: :any,                 arm64_linux:       "bde4c1165336591332d41050e8e204c2c8637bd0d47107615721d177167a5157"
-    sha256 cellar: :any,                 x86_64_linux:      "a051d5b9003ae0a33dfd9166584f58f8d9b6b1d0a50ca65c306108283d3d0c7c"
+    manifest_sha256 "d49e2eec93d0e14b8d13c124624b9adae867af82aa4a6247e60bf9aad5833a59"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1946953f9fdcf2fe54391166cf27b5dfed5970b7d7739b12f110f92c60ccdc8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed364e55ff6c3b5b1b8c1c3eab1c2086c7a3e9c8931320397e275896022ba50b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "789325f8334c823ad2d5171ce06df19c8c33851ef09d66c627cf74230ab1e1db"
+    sha256 cellar: :any,                 arm64_linux:       "487af491569c331ab775363a4895905cb2ab831d6ada80c1fa8e229e888b5cc0"
+    sha256 cellar: :any,                 x86_64_linux:      "d847871a034c762afb9c91a062f896f2f7e82c5816cbe7116564e1ba37b4839c"
   end
 
   depends_on "rust" => :build
