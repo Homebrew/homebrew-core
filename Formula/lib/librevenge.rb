@@ -1,8 +1,8 @@
 class Librevenge < Formula
   desc "Base library for writing document import filters"
   homepage "https://sourceforge.net/p/libwpd/wiki/librevenge/"
-  url "https://downloads.sourceforge.net/project/libwpd/librevenge/librevenge-0.0.6/librevenge-0.0.6.tar.xz"
-  sha256 "19eacf5ce55d7fe6a990a45142589cdf7da0c7b68701797f133482cb44f189fa"
+  url "https://downloads.sourceforge.net/project/libwpd/librevenge/librevenge-0.0.7/librevenge-0.0.7.tar.xz"
+  sha256 "8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360"
   license any_of: ["LGPL-2.1-or-later", "MPL-2.0"]
   compatibility_version 1
 
@@ -12,14 +12,12 @@ class Librevenge < Formula
   end
 
   bottle do
-    manifest_sha256 "044eea780c9dab9385f736c3a472d5810e576049e40e75e7d1958d7ddf86d834"
-    sha256 cellar: :any, arm64_golden_gate: "844a6ed1d1df325c30c80f82104e3de956649b481f9a06676a388dc6ebf189b8"
-    sha256 cellar: :any, arm64_tahoe:       "3dbdc968c050662db2bb67f93c3f2f473d69679090c1b25f703284efd2c21987"
-    sha256 cellar: :any, arm64_sequoia:     "0eabe12945f58c1a8673416a79409b17b410b27e67636b99005209cb6fd6b35a"
-    sha256 cellar: :any, arm64_sonoma:      "276bd295f8b3079655366a652f886bd0fb275f6a348f1f89a9b286347e517bc5"
-    sha256 cellar: :any, sonoma:            "c089420efbf6a13e03387a35018f2237d4769b2daf45a97ad158678d1319885f"
-    sha256 cellar: :any, arm64_linux:       "4bafef5bb5011171c9e1361c422d876df40e50355f7b783176623a262ebf6ea2"
-    sha256 cellar: :any, x86_64_linux:      "340007b50b1a953ada4548c322ccd4896af6c7df749e697ac7e25e7c089f0771"
+    manifest_sha256 "79635973cb7cf6b54e4f1450d657cef7791f34147db0afb3a92412116a0d8a5a"
+    sha256 cellar: :any, arm64_golden_gate: "942aeaaacf235fc44289ab679714af36ed8c19568ee4f4be928324e554759ed9"
+    sha256 cellar: :any, arm64_tahoe:       "dab486186ab2968f7b930e308e7d12925d6dc9dbf492368be2c6498dd83a7374"
+    sha256 cellar: :any, arm64_sequoia:     "417eafb7d6500b9473b0af3f54743440fe834ec6a1a93a30c508db3e483810e1"
+    sha256 cellar: :any, arm64_linux:       "f95dbcf3925bfd3830a09c22a4f7a6bc2d17f9e86c4e4114a71827a44e736953"
+    sha256 cellar: :any, x86_64_linux:      "8b87b365db0d43e8043204cd561e23f5f0af1f235c5878d2edbf44ef8ab44753"
   end
 
   depends_on "boost" => :build
