@@ -1,8 +1,8 @@
 class LsHpack < Formula
   desc "HTTP/2 HPACK header compression library"
   homepage "https://github.com/litespeedtech/ls-hpack"
-  url "https://github.com/litespeedtech/ls-hpack/archive/refs/tags/v2.3.5.tar.gz"
-  sha256 "430a1a36029e0ae1c81eaa0b2356920f1e65fde1cdd722351c671ebe513b7a96"
+  url "https://github.com/litespeedtech/ls-hpack/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "2139dda7f4f45b6d4217ca8a2307104df05497a887a40fa6f4a6da65799c56ce"
   license "MIT"
 
   bottle do
