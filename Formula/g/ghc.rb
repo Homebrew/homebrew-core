@@ -4,7 +4,7 @@ class Ghc < Formula
   url "https://downloads.haskell.org/~ghc/9.14.1/ghc-9.14.1-src.tar.xz"
   sha256 "2a83779c9af86554a3289f2787a38d6aa83d00d136aa9f920361dd693c101e77"
   license "BSD-3-Clause"
-  compatibility_version 1
+  compatibility_version 2
   head "https://gitlab.haskell.org/ghc/ghc.git", branch: "master"
 
   livecheck do
@@ -136,10 +136,11 @@ class Ghc < Formula
     end
 
     system "./configure", "--prefix=#{prefix}", "--disable-numa", "--with-system-libffi", *args
+    # Skip profiled libraries: they are over half of the installed size and only used to profile Haskell programs
     hadrian_args = %W[
       -j#{ENV.make_jobs}
       --prefix=#{prefix}
-      --flavour=release
+      --flavour=release+no_profiled_libs
       --docs=no-haddocks
       --docs=no-sphinx-html
       --docs=no-sphinx-pdfs
