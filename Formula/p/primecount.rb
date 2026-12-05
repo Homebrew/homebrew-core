@@ -4,6 +4,7 @@ class Primecount < Formula
   url "https://github.com/kimwalisch/primecount/archive/refs/tags/v9.1.tar.gz"
   sha256 "3f0935f74933acaab2ca06e58f8af6cff2e7dc3cc221db0ff5ad6ad9c83f64b1"
   license "BSD-2-Clause"
+  revision 1
 
   bottle do
     rebuild 1
