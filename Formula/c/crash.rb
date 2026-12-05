@@ -23,6 +23,8 @@ class Crash < Formula
     sha256 "b3bf1efe50fb640224819f822835e3897c038ab5555049f2279a5b26171178bb"
   end
 
+  deny_network_access!
+
   def install
     doc.install resource("docs")
     libexec.install Dir["crash/*"]
