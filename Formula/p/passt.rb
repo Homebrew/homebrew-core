@@ -1,17 +1,17 @@
 class Passt < Formula
   desc "User-mode networking daemons for virtual machines and namespaces"
   homepage "https://passt.top/passt/about/"
-  url "https://passt.top/passt/snapshot/passt-2026_10_02.cba3570.tar.xz"
-  version "2026_10_02.cba3570"
-  sha256 "aa75616cc43925f0bd6c05bcfbbaecd77397c03d7bd23591b34ef535be5dfcdc"
+  url "https://passt.top/passt/snapshot/passt-2026_12_04.a39d958.tar.xz"
+  version "2026_12_04.a39d958"
+  sha256 "664e4c8dc7fddf7acc250685eeb39ab0fc4c9d4e3ea2ab135ec226f5d0864a50"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   compatibility_version 1
   head "git://passt.top/passt", branch: "master"
 
   bottle do
-    manifest_sha256 "db163a50518412ea28e13b2f4ecb82f67e103e20ac9cfa8f45ca3a4b87eb99de"
-    sha256 cellar: :any, arm64_linux:  "0f3261eaa8f35cdab1ca85fc862180986bd1fe7d01fbc25f663ab8cdd3cc1eba"
-    sha256 cellar: :any, x86_64_linux: "4c6a494b4e77366255d5475e10f9aec6fd9d021e2e1fbf24656750ca211fada4"
+    manifest_sha256 "3164811f4d0680306254f368b22e94bd1332d0e7985178fd8decc26cb509f21b"
+    sha256 cellar: :any, arm64_linux:  "84e903dc86f2a9dac1184f198f819200be13d0934d0f56255b8834cc1590d4ed"
+    sha256 cellar: :any, x86_64_linux: "0d5593538b8c3e9eb22297fd9075acb1d2124d87ca1630a1ee0318bdc474d9dd"
   end
 
   depends_on :linux
