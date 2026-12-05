@@ -6,6 +6,14 @@ class Croc < Formula
   license "MIT"
   head "https://github.com/schollz/croc.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "1972825b66e917ff4fc7d6006f36485d4b9b781180097eb5a0361d51a5cba01b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9d98646da8b0e1c148167b725b9e2104a1371f0b6f464dc112f8eacbd1d0469"
