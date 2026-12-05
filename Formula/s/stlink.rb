@@ -42,6 +42,17 @@ class Stlink < Formula
   end
 
   test do
-    assert_match "st-flash #{version}", shell_output("#{bin}/st-flash --debug reset 2>&1", 255)
+    assert_match version.to_s, shell_output("#{bin}/st-flash --version")
+
+    (testpath/"test.c").write <<~C
+      #include <chipid.h>
+
+      int main(int argc, char **argv) {
+        init_chipids(argv[1]);
+        return stlink_chipid_get_params(STM32_CHIPID_F1_MD) == NULL;
+      }
+    C
+    system ENV.cc, "test.c", "-I#{include}/stlink", "-L#{lib}", "-lstlink", "-o", "test"
+    system "./test", pkgshare/"config/chips"
   end
 end
