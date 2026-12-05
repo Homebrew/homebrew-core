@@ -2,8 +2,8 @@ class Kubie < Formula
   desc "Much more powerful alternative to kubectx and kubens"
   # Original homepage `https://blog.sbstp.ca/introducing-kubie` is down.
   homepage "https://sbstp.ca"
-  url "https://github.com/kubie-org/kubie/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "47a373e94a2b0a1d1ab6c2a36dec49774f605ffb19baad3b3b0f613cf1d9c1ab"
+  url "https://github.com/kubie-org/kubie/archive/refs/tags/v0.28.1.tar.gz"
+  sha256 "f278c64826cd26fe2731e77afc15799c85c79347d32d62a472d49637c32ed792"
   license "Zlib"
   head "https://github.com/kubie-org/kubie.git", branch: "master"
 
