@@ -7,6 +7,15 @@ class PydanticAiPax < Formula
   sha256 "8dda3c996101e85d067c0de3d61f89a6b8db6734fe86c44470261d9e94bea8c3"
   license "MIT"
 
+  bottle do
+    manifest_sha256 "4b85a82bc38efb648d6a66b340dfd9452f56e49decffc9bb518509c9f6988c5c"
+    sha256 cellar: :any, arm64_golden_gate: "ac4c522975e4d6b360ac008c45e54ba8cd096835eca97e7553eb0cce80e752d0"
+    sha256 cellar: :any, arm64_tahoe:       "5694f80eb76e5087ef01a604ef271e14e4cf2ea9b59db2a3038b6c673837822e"
+    sha256 cellar: :any, arm64_sequoia:     "f20b84c4c54b9a53a56bf34fa9177e3a18ca5b569d0969cff9deea272cd66393"
+    sha256 cellar: :any, arm64_linux:       "64329bd27340522247167afeddd74452fca63696a6a48e84b36f61ec8357733a"
+    sha256 cellar: :any, x86_64_linux:      "f9030b4c6ba7f1822a8a56e98d824e7aa4c563a53c23ec63ea4436792395ea13"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "certifi" => :no_linkage
