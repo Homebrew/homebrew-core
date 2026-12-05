@@ -1,8 +1,8 @@
 class Yaws < Formula
   desc "Webserver for dynamic content (written in Erlang)"
   homepage "https://erlyaws.github.io/"
-  url "https://github.com/erlyaws/yaws/archive/refs/tags/yaws-2.3.1.tar.gz"
-  sha256 "a65110377b007693c6ddccdb061a57c6bd5b5bad88b976d75d6213aaabc8f5c5"
+  url "https://github.com/erlyaws/yaws/archive/refs/tags/yaws-2.4.0.tar.gz"
+  sha256 "d83c0554956393425ebcdbb70134badf1e13cc1adcb5d9e9c7064427812270fc"
   license "BSD-3-Clause"
   head "https://github.com/erlyaws/yaws.git", branch: "master"
 
@@ -13,14 +13,12 @@ class Yaws < Formula
   end
 
   bottle do
-    manifest_sha256 "f25cec29213e38fbff5b0f677ed569d3bef9109d502505a84a43388383c1c9d5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f3d54f22f8e3bd39b373d53db77c1fd2006a7319d5119e6e68789dc0c61a5da4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0629320e62e14c5dbfed5c834bfa166dd1077cd5d0df943ba18d5d721c0b7cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cb3c87cc60dd5dacb0b6acc9cb7fe99ffd0ab073ec160fd373c91f2be09489d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "79a01410336e2eb53d37f2e1af63d0d09430ad29209a42e16e77f7615ee338ca"
-    sha256                               sonoma:            "de5689a0f5e8831bf8d79aaaaa02c7c20ef0eeed497c30d21773381235f7d071"
-    sha256 cellar: :any,                 arm64_linux:       "0047af968c92cda969bd782b0103eb07c95540cbc379d1be7ac53568294834f6"
-    sha256 cellar: :any,                 x86_64_linux:      "5cd1962303c9ed3937fa80bb578ec4cd637cdff756dde2d7235968f885080fd6"
+    manifest_sha256 "e30165c316f376ab7df30c5b5b34e848e2886d685ced604d50310c0857f861d9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e287c227fd920e14e8e4b627310a988bfad4e45c2ea37e2c74f15c99588c063a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eb791803a2a990fa15400e1b84f9dd98b683b7221a6ab7d9e0b5321538a206e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae19aa55026f7efe0bc074bbbdf2147aded4a3e5ebd62f5ca7f37f6f0d2a87d0"
+    sha256 cellar: :any,                 arm64_linux:       "db7ee6f397e172b06d2eb0198501df8e2fc6875b2cff0f02cc1dcc8861c03219"
+    sha256 cellar: :any,                 x86_64_linux:      "b946c79bda43f0943d0440a70f336de630e10a76be0d62ef8b41ce1cc5f5feb1"
   end
 
   depends_on "autoconf" => :build
