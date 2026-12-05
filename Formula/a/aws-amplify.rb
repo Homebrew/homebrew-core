@@ -1,8 +1,8 @@
 class AwsAmplify < Formula
   desc "Build full-stack web and mobile apps in hours. Easy to start, easy to scale"
   homepage "https://aws.amazon.com/amplify/"
-  url "https://registry.npmjs.org/@aws-amplify/cli-internal/-/cli-internal-14.6.1.tgz"
-  sha256 "c64a5d370cb8f19c76d6f77e6a813e10f79f28b706e97c7142c44be32cb05f2c"
+  url "https://registry.npmjs.org/@aws-amplify/cli-internal/-/cli-internal-14.7.0.tgz"
+  sha256 "81b667a485c031cd04929d5d5407dbbe713559caaa640076a3e6a0b61f0b049b"
   license "Apache-2.0"
 
   bottle do
