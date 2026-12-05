@@ -154,6 +154,8 @@ class Creduce < Formula
     resolves "https://github.com/csmith-project/creduce/pull/289"
   end
 
+  deny_network_access!
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
 

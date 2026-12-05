@@ -154,6 +154,8 @@ class Cruft < Formula
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # Turn on shell completions option
     inreplace "cruft/_cli.py", "add_completion=False", "add_completion=True"
