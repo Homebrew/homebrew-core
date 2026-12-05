@@ -1,8 +1,8 @@
 class Gogcli < Formula
   desc "Google Suite CLI"
   homepage "https://gogcli.sh"
-  url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.2.tar.gz"
-  sha256 "fdefc2d810c5d581536cdae8645b8870156ea710c7bde9bfc91220e5853d85b7"
+  url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.3.tar.gz"
+  sha256 "1d92a58b39d52d9aba8bfac5541c21389037d8136ce31f20ec1d6a92588bee67"
   license "MIT"
   head "https://github.com/openclaw/gogcli.git", branch: "main"
 
