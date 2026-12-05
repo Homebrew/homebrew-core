@@ -15,8 +15,8 @@ class ApacheFlink < Formula
   end
 
   bottle do
-    manifest_sha256 "e990fb0d0d7f59fadd1cf90f6d414ef5abed065233c90e242812d8993ecba4d4"
-    sha256 cellar: :any_skip_relocation, all: "984abe2f1ab48c877e0a26fdfbd5f85852fa1d3932b37517272e5483ea4c7687"
+    manifest_sha256 "ad23772f96d74f68dbe4bacfba027ba10d25e32541f52679c7aa708848486570"
+    sha256 cellar: :any_skip_relocation, all: "e001bfcaa59dff6e3c3063a8918db2cf20e3b4756c1a1db9f39e7bf1772c7290"
   end
 
   # Java 11, 17 (Default), and 21 are supported.
