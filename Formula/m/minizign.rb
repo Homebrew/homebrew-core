@@ -1,8 +1,8 @@
 class Minizign < Formula
   desc "Minisign reimplemented in Zig"
   homepage "https://github.com/jedisct1/zig-minisign"
-  url "https://github.com/jedisct1/zig-minisign/archive/refs/tags/0.2.0.tar.gz"
-  sha256 "beb5b4239c209bbe7634e0d2be2ed3d381751187b6f92176763d64444064fb68"
+  url "https://github.com/jedisct1/zig-minisign/archive/refs/tags/0.2.1.tar.gz"
+  sha256 "f61925b1510856243e4b16715892bd00152c5f9a1e55de0000a8c816b914b9b3"
   license "ISC"
   head "https://github.com/jedisct1/zig-minisign.git", branch: "main"
 
