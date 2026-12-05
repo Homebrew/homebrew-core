@@ -30,6 +30,8 @@ class Crun < Formula
   depends_on :linux
   depends_on "systemd"
 
+  deny_network_access!
+
   def install
     system "./autogen.sh" if build.head?
     system "./configure", *std_configure_args
