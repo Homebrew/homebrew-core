@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.53.04.tar.gz"
-  sha256 "dc1d9ef722f72a41d2561823cc41f6ded4fcdbced76acd20b1fed4954b9e51f5"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.54.00.tar.gz"
+  sha256 "58d3a03d23cfbab8864bc2dfb53ef3b517db69fd640ce9ac33186536e65cf9d7"
   license "Apache-2.0"
 
   livecheck do
@@ -14,12 +14,12 @@ class Gam < Formula
   end
 
   bottle do
-    manifest_sha256 "759175f45af3a519599c4dc6e733071b45fbfa32f419af5288f9f0e9e1d62936"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "672cb533879af8501eacb2f410ef4f2bf291600946a5975ac411b34340b75eaf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e43be7762db159be3bda5171b832b2ae01157d814f3ab248d4df25522aafb245"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c65e9d4031928640f394dc79c196d3378b9158091482fc8ec925fad7bc92359"
-    sha256 cellar: :any,                 arm64_linux:       "11635ef9b1b1485f39c1ec159a1fbd9f0f8809ac4a68b77cc919a56e85779421"
-    sha256 cellar: :any,                 x86_64_linux:      "8d8786ad6c0388b49708a28f38ef1cb0bd0587ff55db3d79369bb869d43626dc"
+    manifest_sha256 "270e7917450f67551bdedd92af93f5cafdaa770fa50174449d9ba1ee2fc49fff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24d53f254d4ecc19b676c95caaad16cf7226e9f951f5a915c8fcbfb279649737"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e566d184ff32fab224748d86b5bdadc84d278634b8eb6ac53b2cc483ab57552"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "abb676c1a8c8f23410a7fe211e06801128db00d772ebcb3978c5b70e382c7ef9"
+    sha256 cellar: :any,                 arm64_linux:       "b5aac91e90cc809ed8a6b945c26070b2889bc1aa884b3bc856019439b4e94873"
+    sha256 cellar: :any,                 x86_64_linux:      "771350f6fa9898b4c8f657185eee3a6015aacadf598a2de514ccb4e35a69f5d8"
   end
 
   depends_on "cmake" => :build # for pyscard
@@ -166,8 +166,8 @@ class Gam < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/f1/1e/9f7118ed552c65153408f5db62112d46ddeab3896c542e65faa3c485fa7c/modern_httplib2-1.32.1.post2.tar.gz"
-    sha256 "5916dd6ff3a638ba9eecf8a3b8979f76b48af3178a6001c5217c2c57b8026455"
+    url "https://files.pythonhosted.org/packages/76/69/d5b7ef0c721b33700ea39eed641ea9355e6a50f9d3560806672ff3dc64a8/modern_httplib2-1.32.1.post3.tar.gz"
+    sha256 "e198eb360ced700948fd9fdccdf0da8f1c5849fb14410669aad2beb72ae76796"
   end
 
   resource "more-itertools" do
