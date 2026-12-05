@@ -1,10 +1,10 @@
 class Primesieve < Formula
   desc "Fast C/C++ prime number generator"
   homepage "https://github.com/kimwalisch/primesieve"
-  url "https://github.com/kimwalisch/primesieve/archive/refs/tags/v12.18.tar.gz"
-  sha256 "be8ee102fc248ef0ba8b8a39a9599ca623dfa17bbd10762b4533137db9c8f1f0"
+  url "https://github.com/kimwalisch/primesieve/archive/refs/tags/v13.0.tar.gz"
+  sha256 "e671f2925cc30efbdee3849bb6a8dacfe6b3402955e307577590091f7dbf811d"
   license "BSD-2-Clause"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     manifest_sha256 "26f3e31b903cf64c3f516a5e7553f51586fbba34612bee62e50a8b02d5627c70"
@@ -18,6 +18,7 @@ class Primesieve < Formula
   depends_on "cmake" => :build
 
   deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
     system "cmake", "--build", "build"
