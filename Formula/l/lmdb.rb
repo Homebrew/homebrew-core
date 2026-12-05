@@ -1,8 +1,8 @@
 class Lmdb < Formula
   desc "Lightning memory-mapped database: key-value data store"
   homepage "https://www.symas.com/lmdb.php"
-  url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.3/openldap-LMDB_1.0.3.tar.bz2"
-  sha256 "015f482ba647e926fbddc9cea49ed59281229c12896cd18675484c36712b98bd"
+  url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.4/openldap-LMDB_1.0.4.tar.bz2"
+  sha256 "844c2417d258d4a525fa8072631e597366d819427d4f4a3ba949cba0b908fc3e"
   license "OLDAP-2.8"
   version_scheme 1
   compatibility_version 1
@@ -14,12 +14,12 @@ class Lmdb < Formula
   end
 
   bottle do
-    manifest_sha256 "9e6d3b42e3ee6f0ba385b7793c9a3649cbeb57360685857a07a4df5d516019c8"
-    sha256 cellar: :any, arm64_golden_gate: "5ffd1112c811d8aa88ddd40bcea8b52c52d0c3f55213e1fb7851955ddb18e198"
-    sha256 cellar: :any, arm64_tahoe:       "4c99379ddea7824a8242cb27f48eb88d5a153ed542e08f801f72350a21e4258b"
-    sha256 cellar: :any, arm64_sequoia:     "a8731d3aaab26dfe955286301f2aef058e210f91b4fbe6da82dbdcc8e389cf92"
-    sha256 cellar: :any, arm64_linux:       "c816dde43ebbb4e52758ba0c7a97ac627c5ca06f2330499e2a57621cbd509b16"
-    sha256 cellar: :any, x86_64_linux:      "7159ef8774e484ab2b96b89d247f227549e8f07df2dc87d38752dc476c164dbc"
+    manifest_sha256 "e05dbceb3b1499bd147adb622a75f355819c0c8aaed3d0d4cb84ec403bb05366"
+    sha256 cellar: :any, arm64_golden_gate: "ad0ca4903beec482644cd667eecc75f4bdd509a45093f49631856c28c7fa3a65"
+    sha256 cellar: :any, arm64_tahoe:       "3cdc7105a482e91ca92549fef002c40a021afe6c60e4f09414ad3f64fc0430c9"
+    sha256 cellar: :any, arm64_sequoia:     "4878a8057e2ec8d74aaad8b82a90e5caab03db9cd308c60af1601814b26d71fc"
+    sha256 cellar: :any, arm64_linux:       "ec2ba68b9d96b3c0e257b222ef2ff0c4b575b08af919d947745aff2801d1b3c1"
+    sha256 cellar: :any, x86_64_linux:      "3e757a532201c260b340692d720658395aa0193f11fb78ddebbf0cb88696704f"
   end
 
   depends_on "pkgconf" => :test
