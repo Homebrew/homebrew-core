@@ -1,8 +1,8 @@
 class Luau < Formula
   desc "Fast, safe, gradually typed embeddable scripting language derived from Lua"
   homepage "https://luau.org"
-  url "https://github.com/luau-lang/luau/archive/refs/tags/0.748.tar.gz"
-  sha256 "810b13d1480a7a2efa66fe356d7e551d2ba3548823a69a4df5a6597f2beb35e5"
+  url "https://github.com/luau-lang/luau/archive/refs/tags/0.749.tar.gz"
+  sha256 "ba0305786382ea428a79cf6db3a89fef7ae56e129e188cd7d0d791949c21f031"
   license "MIT"
   version_scheme 1
   head "https://github.com/luau-lang/luau.git", branch: "master"
@@ -13,12 +13,12 @@ class Luau < Formula
   end
 
   bottle do
-    manifest_sha256 "233066ac8d11defb9e593dde1c3077158d8b1cd94c61716652d67b097bb8312d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f34e4c091c3f92dbced9714dae2aa741e696ece83e707cbf45d491facc8e81d1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5d40835328dd45d465b1540efe4bdf58d8e3d73a592318b0fb2b4f62cdb6dfd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63e31660eeb5f1d30f9bf43159e777a0d5e9c425277f7211a1b4024fef2dce41"
-    sha256 cellar: :any,                 arm64_linux:       "b9c93cca96addd2e60a18ba6333cca9a66cf66f7fe1cd7ad62520ee198e7b141"
-    sha256 cellar: :any,                 x86_64_linux:      "e3e30d70741612b0dcaaf160b5b7ceb880a5a4d5b6bdb7aa610d473eba19d450"
+    manifest_sha256 "e7742c9db492283264d793b7ee50070d588a1e5cc8d0b38cff18177f4302039a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a6b764490f392eee80d89b92778d7e3a2261756981e4b47d25ab67aafc4339c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b61eec8f7847910d4e99398f7af9ce000bb0b6486a4db0ee33dcd710829b4c06"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df25824cfed449852d13f9c8189d083f827a5ae69ffb6646c9b73ada9c49ef09"
+    sha256 cellar: :any,                 arm64_linux:       "085658f262ac028110f7ef71d1eabcd415fb95fd230d94b12aba5ac5ed1483b4"
+    sha256 cellar: :any,                 x86_64_linux:      "aaf818f2727c3f5fe2d7d4af815d3e365717768164adc9c62d32eaaa39f3e2c4"
   end
 
   depends_on "cmake" => :build
