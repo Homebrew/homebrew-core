@@ -1,8 +1,8 @@
 class Blocky < Formula
   desc "Fast and lightweight DNS proxy as ad-blocker for local network"
   homepage "https://0xerr0r.github.io/blocky/"
-  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "1bdd2269625880233a554f4043aba6640c48683662aab62ab58d3e2ad4483eb6"
+  url "https://github.com/0xerr0r/blocky/archive/refs/tags/v0.38.0.tar.gz"
+  sha256 "0cfe92a06572bdd8cdd0c13e513b026ea0ca697768b7ed2ba9b0628359813f14"
   license "Apache-2.0"
   head "https://github.com/0xerr0r/blocky.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Blocky < Formula
   end
 
   bottle do
-    manifest_sha256 "5b8e0f308ca53c3e273be2bca731f9074c4d51e5464c5bda701fa044432c57f2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d3443f24e4b344f8c9b5bee340d65a96b262e5d36aaef75f4a05dd043ca4eae5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e44d1f39d7da635296aaba45093d4eb1cf2aab5298ffe25d0f4dbb315b63302f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "863cf0cbc155d7bfc5bd46de2429462556429b70b99c946ece7ba286c5cfcac1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4a2d455f278af8d3dc39cbb498183e6950ba404d7fafa73902adc661021e6ed9"
-    sha256 cellar: :any,                 x86_64_linux:      "420672079fbfa9563f0b57231a260c6d62d9a61f0f76d0ed719afac96bdb89df"
+    manifest_sha256 "c52ff64ef9b5ee9a8cdb449687a85e7662cf383042343d64454ff5ef23aa3668"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b38973486866b5a8f5bd4b8cfc316ff7ad1214d7010b2f5ce6f83d610e9f6f3e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47ccd2cfb2a1298285a3407a61544db5414ce1951ed62ad8c500ff303f7d1bbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0518245c392700c1b5b853f350539023bf3b1f75812e39d34dd9479928dbb6c3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "440c4c3db089b9b82118129bf73eac6f63b96de64fa1b1a0c5c63c226e54256b"
+    sha256 cellar: :any,                 x86_64_linux:      "04173d02f2dea0869d30be23343644fcebbb9a4083d6b7eefc1c195fe68aa7d0"
   end
 
   depends_on "go" => :build
