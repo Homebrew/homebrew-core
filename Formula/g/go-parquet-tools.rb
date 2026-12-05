@@ -1,18 +1,18 @@
 class GoParquetTools < Formula
   desc "Utility to deal with Parquet data"
   homepage "https://github.com/hangxie/parquet-tools"
-  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.58.3.tar.gz"
-  sha256 "a75b01479207a6db3260ea1c975f635311f8d5a90c0fa7710fb34859d8f8837a"
+  url "https://github.com/hangxie/parquet-tools/archive/refs/tags/v1.58.4.tar.gz"
+  sha256 "e415986ec5c80084a3170b26ae2f5ce4b713803fb71b3fe113d30fa3007d1357"
   license "BSD-3-Clause"
   head "https://github.com/hangxie/parquet-tools.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7582d3061dd680e659684d063c49fb175a4f7bda53d48c1eb6bb7ca649b800cb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4cb5820fbb4cfbfcd10d6205404b48ea038118a16caa499c8be207e3d5d7366d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cb5820fbb4cfbfcd10d6205404b48ea038118a16caa499c8be207e3d5d7366d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4cb5820fbb4cfbfcd10d6205404b48ea038118a16caa499c8be207e3d5d7366d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7695cabda9828e4cd945f13ac8c4d1784233738abd739dfaccd6795ce74eccb6"
-    sha256 cellar: :any,                 x86_64_linux:      "59680991e685923b88ba557ae04549d1bf0418030f487d88b13fb57c421b0a67"
+    manifest_sha256 "4a32a71637e5d9db3db0022241ffd94f956cfb9f196e1bb1b4dbad6abc3c7697"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0627a2e61541b059bd596866f1d23b2d09749009d9387b9d9f5ea6379f9af18d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0627a2e61541b059bd596866f1d23b2d09749009d9387b9d9f5ea6379f9af18d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0627a2e61541b059bd596866f1d23b2d09749009d9387b9d9f5ea6379f9af18d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d9ecba6ffda1149aa0e9c3dc25fc6f867143884f072ee2a7dd4ef10603a38b88"
+    sha256 cellar: :any,                 x86_64_linux:      "e91dbcda97c6bbe48bd87572fcbcfcaa006c532efc3236e7ea96ead834901e8c"
   end
 
   depends_on "go" => :build
