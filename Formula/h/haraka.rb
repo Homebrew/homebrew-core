@@ -1,13 +1,13 @@
 class Haraka < Formula
   desc "Fast, highly extensible, and event driven SMTP server"
   homepage "https://haraka.github.io/"
-  url "https://registry.npmjs.org/Haraka/-/Haraka-3.4.4.tgz"
-  sha256 "855a05407ecf2a0a017274e8eba81c1adf692e1fe164a3f1b701ab128b0b39b4"
+  url "https://registry.npmjs.org/Haraka/-/Haraka-3.5.0.tgz"
+  sha256 "b2da4bc1cdc62f3a3e7d4199efb1eed6cb3697e4d326e180768b0e0798a8be87"
   license "MIT"
 
   bottle do
-    manifest_sha256 "6a2b1a126e99de550d64b024f0c677027c9d230da22325843bd94c18bd4c5956"
-    sha256 cellar: :any_skip_relocation, all: "87a411e2f17c2dc6b64d107376be6c8edb2db861374365ef7c256e5eb9401a6c"
+    manifest_sha256 "3334a6dcf956d38a8bc45e50a59a3ff1ab1b2155c57e55e7f10b44a34bbbd8fe"
+    sha256 cellar: :any_skip_relocation, all: "014be2edbae9a25dc64abdb4cee955cb3a726c0ca7db7fe8ce4a2e66171ee6f3"
   end
 
   depends_on "node"
