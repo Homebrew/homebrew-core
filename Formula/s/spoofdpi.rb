@@ -1,8 +1,8 @@
 class Spoofdpi < Formula
   desc "Simple and fast anti-censorship tool written in Go"
   homepage "https://spoofdpi.dev"
-  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.6.1/spoofdpi-1.6.1.tar.gz"
-  sha256 "d222eb493d2499bcee31ef770ad5757c2e853d05e0d18a1a05665d669e77e36f"
+  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.7.0/spoofdpi-1.7.0.tar.gz"
+  sha256 "efcbb487d346b29f44869c63d038ab213e323e38b995f480ac5440c1b57b6977"
   license "Apache-2.0"
   head "https://github.com/xvzc/SpoofDPI.git", branch: "main"
 
