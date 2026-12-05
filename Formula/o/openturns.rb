@@ -4,6 +4,7 @@ class Openturns < Formula
   url "https://github.com/openturns/openturns/archive/refs/tags/v1.28.tar.gz"
   sha256 "8d81ed39004c06b7d5e628daca545a09e4f6b04f790ce33acd4146473b61e1fa"
   license "LGPL-3.0-or-later"
+  revision 1
   head "https://github.com/openturns/openturns.git", branch: "master"
 
   bottle do
