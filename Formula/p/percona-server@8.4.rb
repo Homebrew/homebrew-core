@@ -1,8 +1,8 @@
 class PerconaServerAT84 < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/source/tarball/percona-server-8.4.11-12.tar.gz"
-  sha256 "9cd754cec8f2494622edf5458a31348680ba1d4868c38b2312c5f0f28c257be1"
+  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
+  sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
 
   livecheck do
@@ -21,12 +21,12 @@ class PerconaServerAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "8df2dfa3ff4a52d0ee0701c0551b1223d744ba41e6f8618ef7242f7af7294ed7"
-    sha256 arm64_golden_gate: "add2efddb3585b052628be4e86939d88ad10bf66002fe9a4b63fe5636b4337f5"
-    sha256 arm64_tahoe:       "030dcc84c143d228b416ce00541e904ec7954d4021f44e4fa28ed99fc305fd36"
-    sha256 arm64_sequoia:     "41da6ecac6730a14b9e9f36dd46b0df6a76c09f05a8cec01e6995c1dea0e8c20"
-    sha256 arm64_linux:       "3260e698662ce1563e0ddd8780546c3808b1344343bf3efb08a3da9ddc0b248c"
-    sha256 x86_64_linux:      "27bde79b0ff1d8f56f90a5fd5073433e4b69c84b59b5d005b1054e78407b1c3b"
+    manifest_sha256 "337b20f5643c241ea0b37e6a2539431a96ff46dfc3a1b0f72c7aea0976eabd5a"
+    sha256 arm64_golden_gate: "6eb343771009e651982b51858239adc8977cd04ac073e1470033970d382d89c4"
+    sha256 arm64_tahoe:       "b75c2f4dec2c46252f80dd9c6c6a8c7acfe8b9c93bf43fb0dcea0e42ae406c9e"
+    sha256 arm64_sequoia:     "f32b7915d0824095b4e423de47aca8c1039b7869336d472bf6cd3103f30bad33"
+    sha256 arm64_linux:       "6fc40ce2be55c9688693885bcd45975ad6e7da214395e94b2504b44f030e340e"
+    sha256 x86_64_linux:      "c5592999afa5c16c45fccaa7d84215308ddb5209dacd1c36f66ca5581cd82030"
   end
 
   keg_only :versioned_formula
@@ -212,7 +212,12 @@ class PerconaServerAT84 < Formula
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
     pid = spawn(bin/"mysqld", *mysqld_args)
     begin
-      sleep 5
+      # Startup can take longer than 5 seconds on CI macOS VMs
+      60.times do
+        break if socket.exist?
+
+        sleep 1
+      end
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
