@@ -1,8 +1,8 @@
 class Sccache < Formula
   desc "Used as a compiler wrapper and avoids compilation when possible"
   homepage "https://github.com/mozilla/sccache"
-  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.20.1.tar.gz"
-  sha256 "1568b19b3e9bcf911986670dbf92264100974319ddde0b1ccaeecfa82b953632"
+  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "9c4e1b4f0da88a35b4018141d8331535b538a662027d8138b39d1f8099df7027"
   license "Apache-2.0"
   head "https://github.com/mozilla/sccache.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Sccache < Formula
   end
 
   bottle do
-    manifest_sha256 "248c32d373641f7e31ca5b1045354f0c8d02c97669be01d22576a3cdb9d76986"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a4d8386abba67e21607b310fb7ca27f6d0adfd10b1908439537c4137171caccb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8390e6e59cb5e237493f8feb76b323dc6f11ba841e344dce4d41c408b2b09c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e14de5a95969a95807d6b154e8dc63f7740d5d89dc113ae78568ddaf7e7dcbf9"
-    sha256 cellar: :any,                 arm64_linux:       "aed28b9da76df973a5c4485c4c8db23a5e17fdc3c58c56657b6a17b503cc86de"
-    sha256 cellar: :any,                 x86_64_linux:      "3aacba58c4a7f6f52cb9180eb7dd7fd27874ad439fc69d79d07857d2420444e1"
+    manifest_sha256 "286a9d2564206238d84560ba3aaa0da424d1b1ace46dc499e2d8cffcce47070e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d92be9bcd8e40763bfbb084136ca41c3a5c7895df2db2882cfeb775918fab92d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "adc6f057d117789a69d11c2499f6933022894aba921b8d740c735e2df845728a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3de147b02da621233ff502b4f6c7fbb789dedef1c186626d2fa1b4ad51de6a17"
+    sha256 cellar: :any,                 arm64_linux:       "04ec011cf8d36f97727d00a5b2a6b0d78040c9cd13480abc4a6979e013df6d2f"
+    sha256 cellar: :any,                 x86_64_linux:      "c950b443546442c9f8db8b12a0a50c7bcfbbb253f47f41562918a745070a8fa6"
   end
 
   depends_on "pkgconf" => :build
