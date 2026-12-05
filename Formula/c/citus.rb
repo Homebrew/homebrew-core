@@ -1,8 +1,8 @@
 class Citus < Formula
   desc "PostgreSQL-based distributed RDBMS"
   homepage "https://www.citusdata.com"
-  url "https://github.com/citusdata/citus/archive/refs/tags/v14.3.0.tar.gz"
-  sha256 "1d024dddcf448e553994b07d8def22d6db30dc27388560c98e602721eb6a63f6"
+  url "https://github.com/citusdata/citus/archive/refs/tags/v14.4.1.tar.gz"
+  sha256 "8ba4e9301cb90914ca9c9f1ef7fb6f8dfd0bb5cdd373eb9ce7f86d5d22625742"
   license "AGPL-3.0-only"
   head "https://github.com/citusdata/citus.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Citus < Formula
   end
 
   bottle do
-    manifest_sha256 "1e4ce11a807cf40da394629bf3c4f81cdf236fc39dc2dda5afff548aa466ae59"
-    sha256 cellar: :any, arm64_golden_gate: "ac819d8486fcf4ed4c4f1613fbcb81d2cd8ca671e83a7c6817ec3a2141af21fa"
-    sha256 cellar: :any, arm64_tahoe:       "1d67147c5193c45df3fd0a093991fdbe3db9bf6c12391e588b97cad453baab0e"
-    sha256 cellar: :any, arm64_sequoia:     "9af430e377cc19d6c71bbe03c000d15a63c77fe967c9e0e24a7d5d6ffefda26a"
-    sha256 cellar: :any, arm64_linux:       "1536fcd453b75224d2f112bdbb7093e08252c908cba21c5e00a1db1d695a9955"
-    sha256 cellar: :any, x86_64_linux:      "c30be7c7927a695633fcf592868e7846ff70c7430d99a52026e4eb1b074df20d"
+    manifest_sha256 "4bb7ab1fb6f80013d5e42760d7ef3eec16320610fd52a06362e6598d58ac80f7"
+    sha256 cellar: :any, arm64_golden_gate: "80651774bbd3804752ad557dc3a99d04df6bc12d40a6e9d73e8d6ccd092a54d2"
+    sha256 cellar: :any, arm64_tahoe:       "f02a438151e43cefb843b9ce85cc87120c65f364ba315eda6f942a56ec1c5be9"
+    sha256 cellar: :any, arm64_sequoia:     "2019bac886c7353aef0b81191d57d827a0d290eb694017f6c19e846caf4316a9"
+    sha256 cellar: :any, arm64_linux:       "2988e40df67a93089ee5abd5bcb2c5e575cf96a311b93ce71b7fabe18bd94509"
+    sha256 cellar: :any, x86_64_linux:      "b344e01fbaeb042712fce9c1312c57f543b4080c8f3b7b83ae8e73590cecfc86"
   end
 
   depends_on "postgresql@17" => [:build, :test]
@@ -33,7 +33,7 @@ class Citus < Formula
   uses_from_macos "curl"
 
   def postgresqls
-    deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
+    deps("postgresql").map(&:to_formula).sort_by(&:version)
   end
 
   allow_network_access! :test
@@ -55,6 +55,7 @@ class Citus < Formula
       mkdir "build-pg#{postgresql.version.major}" do
         system "../configure", *std_configure_args
         system "make", *libpq_args
+        ENV.deparallelize
         # Override the hardcoded install paths set by the PGXS makefiles.
         system "make", "install", "bindir=#{bin}",
                                   "datadir=#{share}/#{postgresql.name}",
