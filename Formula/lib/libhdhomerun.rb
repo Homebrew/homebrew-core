@@ -1,8 +1,8 @@
 class Libhdhomerun < Formula
   desc "C library for controlling SiliconDust HDHomeRun TV tuners"
   homepage "https://github.com/Silicondust/libhdhomerun"
-  url "https://download.silicondust.com/hdhomerun/libhdhomerun_20261107.tgz"
-  sha256 "a273f2267b32e8931a7b733d37a28367fa65ee5ce875036d0acd5b2948edc07d"
+  url "https://download.silicondust.com/hdhomerun/libhdhomerun_20261204.tgz"
+  sha256 "75882951e4be9f558ad43706f2818cf1e87ba4fb46b01b468f5401d6a3e1bc11"
   license "LGPL-2.1-or-later"
 
   livecheck do
