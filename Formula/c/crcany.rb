@@ -23,6 +23,8 @@ class Crcany < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "a8ef2be75d86b017a0d85c1abb309cec9bc01695c4ccf9ae9db2ce8fd2d04293"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "crcany"
