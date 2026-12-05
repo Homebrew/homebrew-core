@@ -12,12 +12,13 @@ class LivekitCli < Formula
   end
 
   bottle do
-    manifest_sha256 "8205f77d21b1a9ea215c23dc5a859cfb5866572d254de881107984d7e149657b"
-    sha256 cellar: :any, arm64_golden_gate: "fa16803aab79bbcca699697067481d348a8c122d7ce1dba166926bb3231443a5"
-    sha256 cellar: :any, arm64_tahoe:       "c6241360b976410052457618228c620b32df33570defe6b92fcc0e506a75c739"
-    sha256 cellar: :any, arm64_sequoia:     "e5a820718646d6cf3cb26820d35d4356de44b3dbf3053ae9b48fe1520e142dec"
-    sha256 cellar: :any, arm64_linux:       "6c5c332f30c8f7ba134d8c3200049f79f8aadb5ba72b4c83296846074237650a"
-    sha256 cellar: :any, x86_64_linux:      "6d233c76ef147466d97bd69171d40a697de69569837550039c1b383561f8c9e6"
+    rebuild 1
+    manifest_sha256 "172bdc30b5535e2f6906c502bb3483d223ecb25d85ba7c59e9e2115b8737deb3"
+    sha256 cellar: :any, arm64_golden_gate: "2379545a0b270b0528030fce20e4c2228f8d83f66adfb69ce051937f79668bcd"
+    sha256 cellar: :any, arm64_tahoe:       "b602593f89f6bc1ef69e769b27b03192711ef11735165f3dd2aae5b889683e19"
+    sha256 cellar: :any, arm64_sequoia:     "6238aebf56d701aa95f9086c65be580e3530008884487ac738075413ceb9a4fc"
+    sha256 cellar: :any, arm64_linux:       "0c01adaf2f56df96b3e204d61137ac5a614ccba68eaf297965802fedf7b965b2"
+    sha256 cellar: :any, x86_64_linux:      "43753b74549454ca3c435128a3641aa510e19f622088e0c5bd0048b8d60c3044"
   end
 
   depends_on "go" => :build
@@ -33,8 +34,6 @@ class LivekitCli < Formula
   def install
     ENV["CGO_ENABLED"] = "1"
     system "go", "build", *std_go_args(tags: "portaudio_system", output: bin/"lk"), "./cmd/lk"
-
-    bin.install_symlink "lk" => "livekit-cli"
 
     bash_completion.install "autocomplete/bash_autocomplete" => "lk"
     zsh_completion.install "autocomplete/zsh_autocomplete" => "_lk"
