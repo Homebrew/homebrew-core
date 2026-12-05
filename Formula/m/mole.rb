@@ -21,7 +21,7 @@ class Mole < Formula
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "272cc7d2bc98ba69b3be92baa8794150f705a532f061b7439957f1b598f37354"
   end
 
-  depends_on "go" => [:build, :no_linkage]
+  depends_on "go" => :build
   depends_on :macos
 
   deny_network_access!
