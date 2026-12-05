@@ -1,8 +1,8 @@
 class Evtx < Formula
   desc "Windows XML Event Log parser"
   homepage "https://github.com/omerbenamram/evtx"
-  url "https://github.com/omerbenamram/evtx/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "0b62f517a580f6afe30e9c6ad543e0e9d2763e47fc5d724a508526aa49e8c840"
+  url "https://github.com/omerbenamram/evtx/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "e5a970bfb5fc7bc1fd6ebfb08a01d16c23d80a75eacb9420b73c6b822cf0e2df"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/omerbenamram/evtx.git", branch: "master"
 
