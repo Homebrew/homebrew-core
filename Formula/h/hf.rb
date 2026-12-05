@@ -9,12 +9,12 @@ class Hf < Formula
   head "https://github.com/huggingface/huggingface_hub.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8d3d18d8f842e9cca02ce30cb821eec3ac605128ce8d4e8c85c70af17ba09e93"
-    sha256 cellar: :any, arm64_golden_gate: "bd1b76d6946cf27ad51643bf2bb3f6a62bf56899cc598f008719491cb8e3e75d"
-    sha256 cellar: :any, arm64_tahoe:       "a7be6e1f297eee8829e0aa301995c3ebe009f43d3282af36fb55973455a87aa0"
-    sha256 cellar: :any, arm64_sequoia:     "ef7db79552e9917b374818f5d61ff369343f17ffad9f99322d1583a86b5ef2f9"
-    sha256 cellar: :any, arm64_linux:       "d98dceb2fe3d81112e166ed25739e501be38d435b7ab8250ba9cc7e22662748c"
-    sha256 cellar: :any, x86_64_linux:      "23b022ae735436704b48276c11da94dff1aaf04700968b2bd5198b0d415407ed"
+    manifest_sha256 "16efdfb413b971569ee0585feeb9582d32946d77068bd13b353bfcd36b0ca412"
+    sha256 cellar: :any, arm64_golden_gate: "4c01e1fc5b3f71c3227e5bc052640a1a23469d93df9122dea5aa2753f8fe38f6"
+    sha256 cellar: :any, arm64_tahoe:       "c8bc3b023509ea62e70c487e944eae2302fed865fded93e27dbd029d94bc739c"
+    sha256 cellar: :any, arm64_sequoia:     "43e145ab193b10546a96b8850a733f41761b6ab66c0ddd07f812d9ee134f93da"
+    sha256 cellar: :any, arm64_linux:       "2c52dbb8e83df9c7f54e8ed05d4fe7ebb2e37755d4c779c932818b1079428ccc"
+    sha256 cellar: :any, x86_64_linux:      "ae662c8189a6ff3dbc8cb67cbfa082f2ef533e0f2720b7cf4dbaa8700ceaad49"
   end
 
   depends_on "pkgconf" => :build
