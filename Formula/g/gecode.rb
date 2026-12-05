@@ -1,10 +1,10 @@
 class Gecode < Formula
   desc "Toolkit for developing constraint-based systems and applications"
   homepage "https://www.gecode.dev/"
-  url "https://github.com/Gecode/gecode/archive/refs/tags/release-6.6.1.tar.gz"
-  sha256 "9bdfb27e5c23a8784fb04c9165e5ab768889bdf1f91624da51a932bba9f41bfe"
+  url "https://github.com/Gecode/gecode/archive/refs/tags/release-6.6.2.tar.gz"
+  sha256 "cd8ccbedbdfae964c9b61a8093409ac3746d300f782caaf9250b4161d8aa59d5"
   license "MIT"
-  compatibility_version 4
+  compatibility_version 5
 
   bottle do
     manifest_sha256 "bbc4fc2cadcceef121222aa93f6e56344929359a19c6455f7d71e9c998dfd957"
