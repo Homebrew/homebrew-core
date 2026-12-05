@@ -3,13 +3,13 @@ class Linecast < Formula
 
   desc "Weather, tides, the sun, the moon, and maps, drawn for the terminal"
   homepage "https://github.com/ashuttl/linecast"
-  url "https://files.pythonhosted.org/packages/d8/de/4eee771251721d89b6c877e63ac19fe6b6d6283ee1e14e75f4f06cfbc083/linecast-2.13.1.tar.gz"
-  sha256 "a52158533e2ebf65138d883fc44eaa55c1c7f0a37d40e99ce52af8b0b356a777"
+  url "https://files.pythonhosted.org/packages/61/11/070bc1e47a27585ad173a234ab5be65438e955bc7afdb11955df3062ebff/linecast-2.14.0.tar.gz"
+  sha256 "86123b8b07cfdc81fe067b7d5db64e7172a13750b57dbd8517941797956612b6"
   license "MIT"
 
   bottle do
-    manifest_sha256 "51593f4d07fc20e25c7e38767b13290de72adca298eeb8af7f728ef1f62cb505"
-    sha256 cellar: :any_skip_relocation, all: "ef72df130dafa38eb72733a8424ace2c2bdf7ec44a9ecad0adf5dd70ee1f2c6f"
+    manifest_sha256 "e1cd8a08612e4fd8414d8687b884c6d0ccea66391f00e99921434f17f03045a5"
+    sha256 cellar: :any_skip_relocation, all: "a31f89b4a02af9ea367436b498591821db983aa7a8dd1a1bf8ed1bff124c3219"
   end
 
   depends_on "python@3.15"
