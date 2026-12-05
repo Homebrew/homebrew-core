@@ -6,12 +6,12 @@ class HfMcpServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "451425bbb57b1ad72253e007f9757513b5ecb0bccd2434a0bf6db8fa8e81788a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e595714c04581f19f5f848ea4d6f9a8493fe1b72815e61ff414d250505ec0401"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e595714c04581f19f5f848ea4d6f9a8493fe1b72815e61ff414d250505ec0401"
+    manifest_sha256 "5f50a68267e55dd47568cacbad4e4a21d2993d1f2e4c1742ec5337431360c33b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea42108be6bd72ca2846a70a73adc4c385eb0c4f387c06b4a9b24a0dd2f15d7c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea42108be6bd72ca2846a70a73adc4c385eb0c4f387c06b4a9b24a0dd2f15d7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea42108be6bd72ca2846a70a73adc4c385eb0c4f387c06b4a9b24a0dd2f15d7c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb797f173336238c84988a0d853069dd47b93d4f9fb8229f9cab32e677680526"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eb797f173336238c84988a0d853069dd47b93d4f9fb8229f9cab32e677680526"
   end
 
   depends_on "node"
