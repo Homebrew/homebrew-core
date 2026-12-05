@@ -14,6 +14,8 @@ class Csshx < Formula
     sha256 cellar: :any_skip_relocation, all: "b8bdc972870bbf205b870ecd86251a2975d517f0da679aecdc0299b9472ef338"
   end
 
+  deny_network_access!
+
   def install
     bin.install "csshX"
   end
