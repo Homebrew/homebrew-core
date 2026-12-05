@@ -12,10 +12,14 @@ class ActionsUp < Formula
 
   depends_on "node"
 
-  deny_network_access! :postinstall
+  allow_network_access! :test
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: false)
+  end
 
   def install
-    system "npm", "install", *std_npm_args
+    system "npm", "install", "--offline", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
   end
 
