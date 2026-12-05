@@ -39,6 +39,7 @@ class DfuUtil < Formula
     system "./autogen.sh" if build.head?
     system "./configure", *std_configure_args
     system "make", "install"
+    (lib/"udev/rules.d").install "doc/60-dfuse.rules" if OS.linux?
   end
 
   test do
