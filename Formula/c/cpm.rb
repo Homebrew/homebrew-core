@@ -169,6 +169,8 @@ class Cpm < Formula
     sha256 "8df87a10c14c8e909c5b47c5701e4b8187d519e5251e87c80709b02bb33efdd7"
   end
 
+  allow_network_access! :test
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
 
@@ -184,26 +186,32 @@ class Cpm < Formula
       r.stage do
         next if build_pl.include? r.name
 
-        system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}"
+        system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}",
+                                      "INSTALLMAN1DIR=none",
+                                      "INSTALLMAN3DIR=none",
+                                      "NO_PACKLIST=1",
+                                      "NO_PERLLOCAL=1"
         system "make", "install"
       end
     end
 
     build_pl.each do |name|
       resource(name).stage do
-        system "perl", "Build.PL", "--install_base", libexec
+        system "perl", "Build.PL", "--create_packlist=0",
+                                   "--install_base", libexec,
+                                   "--install_path", "libdoc=none"
         system "./Build"
         system "./Build", "install"
       end
     end
 
-    system "perl", "Build.PL", "--install_base", libexec
+    system "perl", "Build.PL", "--create_packlist=0",
+                               "--install_base", libexec,
+                               "--install_path", "bindoc=#{man1}",
+                               "--install_path", "libdoc=#{man3}"
     system "./Build"
     system "./Build", "install"
-
     (bin/"cpm").write_env_script("#{libexec}/bin/cpm", PERL5LIB: ENV["PERL5LIB"])
-    man1.install_symlink libexec/"man/man1/cpm.1"
-    man3.install_symlink Dir[libexec/"man/man3/App::cpm*"].reject { |f| File.empty?(f) }
   end
 
   test do
