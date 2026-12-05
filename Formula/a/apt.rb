@@ -13,9 +13,9 @@ class Apt < Formula
   end
 
   bottle do
-    manifest_sha256 "1175277f626d826824563e30beefb59811a0bc680f529c100a2511585ef6d98f"
-    sha256 arm64_linux:  "a38552f18278f1dc10f6e1e16f3b9377898bdbd8f88798849eae5452e6f72cdb"
-    sha256 x86_64_linux: "f4c938beacdbf3f2e082c903f29552a86ac4b3346bb17a514e7d34be8c67f8d5"
+    manifest_sha256 "8b8676367631380147eaa1ed01ae65b275380b72c80356f136cc2ac2ec9d2f93"
+    sha256 arm64_linux:  "f0e9f6c521772d0bbdcb861ce9e59a0247079a762660ac1ca2a77cdd979861ac"
+    sha256 x86_64_linux: "42b104dd0c3da35309109903e34cfc29b432461f68ea11ee1cf778eacb09481d"
   end
 
   keg_only "it conflicts with system apt"
