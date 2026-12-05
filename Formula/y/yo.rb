@@ -1,8 +1,8 @@
 class Yo < Formula
   desc "CLI tool for running Yeoman generators"
   homepage "https://yeoman.io"
-  url "https://registry.npmjs.org/yo/-/yo-7.0.1.tgz"
-  sha256 "466f653547a99ae4cf0de84beac13b8a882804f56718d81df3a2327343bbf7f4"
+  url "https://registry.npmjs.org/yo/-/yo-8.0.0.tgz"
+  sha256 "528386eb7b2a49536ad74b9c96cabf69a58641d36c61c018de5e96f93b47a298"
   license "BSD-2-Clause"
   head "https://github.com/yeoman/yo.git", branch: "main"
 
