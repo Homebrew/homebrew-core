@@ -4,16 +4,16 @@ class Minizinc < Formula
   url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.11.0.tar.gz"
   sha256 "9c88aa270864d78c4f39437533796f5bf60bf71bec78f02685742b2c44aeba26"
   license "MPL-2.0"
-  revision 1
+  revision 2
   head "https://github.com/MiniZinc/libminizinc.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "cf30bdd94f164d4eae4c7aa557034b38743a67cf32701d70e3052ea5112a2b2c"
-    sha256 arm64_golden_gate: "2113a431192b4e1c142472a1ac7b668f83569f8e4cf145c04ff5a5f0ea198489"
-    sha256 arm64_tahoe:       "66d9dc7982479c46c7976694cafd1ce33e136295793cf065f41aa331523dbdf2"
-    sha256 arm64_sequoia:     "892a2be39bc381bf0e8610a502c56b1fa1b3b827a63dc2ad1c35cc67157ae47e"
-    sha256 arm64_linux:       "7ebdf661a44160f4bc351d71f631f0862c6c12c9d6094a654cae6714bf87d24e"
-    sha256 x86_64_linux:      "17a4fa65d9c2538a717ebc5428f0a315f92aba5bc19e5e2ae16ca60c6ec05d02"
+    manifest_sha256 "c57556cfb004663fc53063177f15b0f2a071ea6c7932fee2490f30fae83e94d3"
+    sha256 arm64_golden_gate: "c9155ddcf2785388c8b1cc0c8745cd0a30302bcf1edadb150c077fb50a0a0338"
+    sha256 arm64_tahoe:       "56f1c994aad11a86bfd28074b01b10deb5056ea068d14ac9ea1eb2cea5c5cf52"
+    sha256 arm64_sequoia:     "b4383b921937daa92cc8f41d713d6e7d78f945814ba4eda43de02024cb1e9e08"
+    sha256 arm64_linux:       "b93c40304cf34af62cbc3e51682eeabbab6140f3c53c1acf8d277ea33575a1e5"
+    sha256 x86_64_linux:      "8c1fb589dc4dc4333d557aadade11ace26cd6d6df05cec1e0e8974168a85c51f"
   end
 
   depends_on "cmake" => :build
