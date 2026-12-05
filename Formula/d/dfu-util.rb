@@ -4,6 +4,7 @@ class DfuUtil < Formula
   url "https://downloads.sourceforge.net/project/dfu-util/dfu-util-0.11.tar.gz"
   sha256 "b4b53ba21a82ef7e3d4c47df2952adf5fa494f499b6b0b57c58c5d04ae8ff19e"
   license "GPL-2.0-or-later"
+  revision 1
 
   bottle do
     manifest_sha256 "f8e894616e985e1099a9e0d0fe14a5c6d0035b3eb916c584e2b1c82c972dbfe0"
@@ -39,11 +40,13 @@ class DfuUtil < Formula
     system "./autogen.sh" if build.head?
     system "./configure", *std_configure_args
     system "make", "install"
+    (lib/"udev/rules.d").install "doc/60-dfuse.rules" if OS.linux?
   end
 
   test do
     system bin/"dfu-util", "-V"
     system bin/"dfu-prefix", "-V"
     system bin/"dfu-suffix", "-V"
+    assert_path_exists lib/"udev/rules.d/60-dfuse.rules" if OS.linux?
   end
 end
