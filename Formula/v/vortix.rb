@@ -1,8 +1,8 @@
 class Vortix < Formula
   desc "Terminal UI for WireGuard and OpenVPN with live telemetry and leak guarding"
   homepage "https://github.com/Harry-kp/vortix"
-  url "https://github.com/Harry-kp/vortix/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "a3efecbbb882ba2f985f9dd7d29accf5e9c521be7cfb1bf8bee18707897ed691"
+  url "https://github.com/Harry-kp/vortix/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "f9a88c50e3e393387f93fad9f3aeacea0df3cf5317dbfdffc9259e5593b882c9"
   license "MIT"
   head "https://github.com/Harry-kp/vortix.git", branch: "main"
 
