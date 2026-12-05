@@ -4,7 +4,7 @@ class Wuppiefuzz < Formula
   url "https://github.com/TNO-S3/WuppieFuzz/releases/download/v1.8.1/source.tar.gz"
   sha256 "2b16baf2344f23cbcbbcdb3f1546c838c99ea76634c691d3cace2e6542014d38"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "9dcb5a03c45f0792f16bbb9a752a8b85f89a651ed6f9e2a4427d7f5823e29633"
