@@ -1,17 +1,17 @@
 class Sofka < Formula
   desc "Kubernetes TUI, reimagined in Rust"
   homepage "https://github.com/nklmilojevic/sofka"
-  url "https://github.com/nklmilojevic/sofka/archive/refs/tags/v0.42.0.tar.gz"
-  sha256 "8d7ab12f5f1307d7c6deabc7abf97a9f9dc2d93b838bc6fb954dec771a1342c2"
+  url "https://github.com/nklmilojevic/sofka/archive/refs/tags/v0.42.1.tar.gz"
+  sha256 "73bd48ed314d14b9ecc7663b3c68fb7628a21999cf1da2b5a1b06534adfa6307"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8692ae65d41b4476b466934e6021548240d446a8a79d59946948e1ccbdbad166"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "401991026fde262d52f17a9ced931ac9bd57bca33fc650eb94a976a422b68f56"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "25a07f4cf1bd713187c350da1b71ef21a604e5849b183d02c5130a557597e656"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9bb2bfa3c901431ee9c7de68ad9e897eedc5a5bf4aa0300e470805a607c255c"
-    sha256 cellar: :any,                 arm64_linux:       "ade0370aaf97248e242ec34924097cd27efb51434df265d2edc46e777570c8e5"
-    sha256 cellar: :any,                 x86_64_linux:      "71c145cc404e267ba05dd0006cb8ffa49a177dd0b1e1a918992bf00a86251f73"
+    manifest_sha256 "4e70120de42d139bd667cb7a3512a32bfd9c2367f46ed57fb325529e42d9fd03"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ee8c9d0d8f3e95c49ef35acd3fbdf657224709e222889932500186002f74301"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0347e903cc0915d6c6938150c5d57eb276389e9a8d2c586295351f7c4fe6c1ea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f71415cc1cc1895371beb338de635ece6b99c9f41a849040d877c82489ae49f6"
+    sha256 cellar: :any,                 arm64_linux:       "3909044639ebadd79eaa642e4ecf66b52f83559435b98293f59ccc257b4ef1cc"
+    sha256 cellar: :any,                 x86_64_linux:      "329054ae223b838a2a3eef838dceddf488dbdd7d9376cd27db0106a872c7bc34"
   end
 
   depends_on "rust" => :build
