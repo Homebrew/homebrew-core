@@ -1,8 +1,8 @@
 class NagaCli < Formula
   desc "Shader translation command-line tool"
   homepage "https://wgpu.rs/"
-  url "https://static.crates.io/crates/naga-cli/naga-cli-30.0.2.crate"
-  sha256 "473dda3f32f3e73239cc348210f8ad88e52995749f0a7c0ce14093039534b140"
+  url "https://static.crates.io/crates/naga-cli/naga-cli-31.0.0.crate"
+  sha256 "8d38f4b15db390a9f38544e2c64cbb2f3cdb188f6944213f256c9f1be2b1100a"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/gfx-rs/wgpu.git", branch: "trunk"
 
@@ -50,7 +50,7 @@ class NagaCli < Formula
     system bin/"naga", test_wgsl, test_out_wgsl, test_out_frag, test_out_metal, test_out_hlsl, test_out_dot,
            "--profile", "es310", "--entry-point", "derivatives"
     assert_equal <<~WGSL, test_out_wgsl.read
-      @fragment#{" "}
+      @fragment
       fn derivatives(@builtin(position) foo: vec4<f32>) -> @location(0) vec4<f32> {
           let x = dpdx(foo);
           let y = dpdy(foo);
@@ -105,7 +105,7 @@ class NagaCli < Formula
 
       float4 derivatives(FragmentInput_derivatives fragmentinput_derivatives) : SV_Target0
       {
-          float4 foo = fragmentinput_derivatives.foo_1;
+          float4 foo = float4(fragmentinput_derivatives.foo_1.xyz, 1.0 / fragmentinput_derivatives.foo_1.w);
           float4 x = ddx(foo);
           float4 y = ddy(foo);
           float4 z = fwidth(foo);
