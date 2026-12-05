@@ -1,8 +1,8 @@
 class M1ddc < Formula
   desc "Control external displays (USB-C/DisplayPort Alt Mode) using DDC/CI on M1 Macs"
   homepage "https://github.com/waydabber/m1ddc"
-  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.3.tar.gz"
-  sha256 "9e4581dc2b3b6b4b1bcd3c8fca5ca45b6bb217a609349bd352751212c0de21e8"
+  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "180f9d922fb41e5cf8334ab7902232110c4a31006094425393bbfbb7647d038b"
   license "MIT"
   head "https://github.com/waydabber/m1ddc.git", branch: "main"
 
