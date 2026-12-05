@@ -43,7 +43,6 @@ class Teleport < Formula
   depends_on "libfido2"
 
   conflicts_with "etsh", because: "both install `tsh` binaries"
-  conflicts_with "tctl", because: "both install `tctl` binaries"
 
   resource "wasm-bindgen" do
     url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.122.crate"
