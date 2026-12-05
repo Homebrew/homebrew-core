@@ -1,8 +1,8 @@
 class Shadcn < Formula
   desc "CLI for adding components to your project"
   homepage "https://ui.shadcn.com"
-  url "https://registry.npmjs.org/shadcn/-/shadcn-4.24.0.tgz"
-  sha256 "aeeb47d4ed8e71b1ea155852a97d8073ab3465b8d3cd6b331331e87e9fb13f73"
+  url "https://registry.npmjs.org/shadcn/-/shadcn-4.24.1.tgz"
+  sha256 "bde8515cf0a1c5f3127075f9d54ec880d66390764aa99ef6f6c8ece9ceaf80fd"
   license "MIT"
 
   bottle do
