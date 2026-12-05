@@ -8,12 +8,12 @@ class SstpClient < Formula
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d3780488abd0f2e99bf719782e33040ee359ce173f9cc7367910bb1dc0ea4394"
-    sha256 arm64_golden_gate: "4eee3d36b131fe0e40ea50de49deab2d679afb6b10a920dc853a3863f432996f"
-    sha256 arm64_tahoe:       "6e3051de8c12c66ef804f62ed0a41bd3ed39238b26583079fdffd0801667dd4f"
-    sha256 arm64_sequoia:     "a2888685823ef9d57a79d9bd9c7433cad2c4c4d7386117245ce1149bcfef5b9f"
-    sha256 arm64_linux:       "5622bc3d6c01ca002f6cafb7896b7f6bea34ac2d7b475c4482ce2495bee3a629"
-    sha256 x86_64_linux:      "e1efeefe8a8a227f5493cdd097e34fa1f946d8acb0569632718150b96a7a05f3"
+    manifest_sha256 "f6d792eeee6c562c9e42c5cb299d42a1195b148bc0f9314f9fadc6eb1d757ae1"
+    sha256 arm64_golden_gate: "d0ca7c034be6cd380f69474c56b7e5a2530d61c298de5b99eecceab17b4ffe1c"
+    sha256 arm64_tahoe:       "7324921d3d16ae500c016fdff80b1a5326b7a51e34586ec218d838f9599442ea"
+    sha256 arm64_sequoia:     "fc105a785239b796f7ca8f8f325ddd7a480ec38a2c6de46d058cacfd1d21e43d"
+    sha256 arm64_linux:       "4c529b5e755f868fd8c2a68c3620f2f180cb20400c1ba5c056f0e4cc380e511b"
+    sha256 x86_64_linux:      "e749f5682ef2e51153010b1908d927738eb5d0a7ee6b4163be0c3bb8f0660ebf"
   end
 
   depends_on "pkgconf" => :build
