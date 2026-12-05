@@ -1,8 +1,8 @@
 class AwsIamAuthenticator < Formula
   desc "Use AWS IAM credentials to authenticate to Kubernetes"
   homepage "https://github.com/kubernetes-sigs/aws-iam-authenticator"
-  url "https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/refs/tags/v0.7.24.tar.gz"
-  sha256 "388d274decebfe44dcea09e00bb3d11d97feb9b6f3fed5f069452a9c6df05754"
+  url "https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/refs/tags/v0.7.25.tar.gz"
+  sha256 "13d9efbf2ec0662127805cb0a1b1ec8fae0df8895e8c173277bc0a559fd518d1"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/aws-iam-authenticator.git", branch: "master"
 
@@ -16,12 +16,12 @@ class AwsIamAuthenticator < Formula
   end
 
   bottle do
-    manifest_sha256 "ae09e7302f3312b093b27614008049963c2156e1bba9d1425581070c3f360c84"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75ae15d50b6c4d41d993ff0431aa43a7f4a05b80ec9a11a1fe657f024c60984d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b01e322a4fa25e1c12d3829f3fdac435eb38b56eef2c2cc5ac3e8d9365557295"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "822e7574ca90f40a35574309a1c9721360d5e9d5be7ca0d8e7090bb709d9d608"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "66cb1f11fda974993f28d83af7fc85abc987e7f2696e761e00f965293a5a9a5d"
-    sha256 cellar: :any,                 x86_64_linux:      "c2a2d2e9fd6dcfe58c996f8306adda54b89a58d9401c6448060cd2e4cd7acc63"
+    manifest_sha256 "9a8c8f793f85f20bede1539430a8b487521b538a7b1d2958a1feb98c40e8d7b3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99d92ef9c5b585053efe36e6c9b344b1d83c3812db38bcb1a04aa8efc9f35b44"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95048e7833066b8fd97bf1f53d28897313ecbf2a1e5f2b0539a0f33973a7e23d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6eaec6bf97e4308d1a157b65a106257409d9ac1d77d3a99c7cd151669be579f1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a5a492df93640b3b7999e6145c7c8f51ab2f989711a9b203408e433b6fa739f2"
+    sha256 cellar: :any,                 x86_64_linux:      "a5f641cfc531737ea027e421f218c60db1eb47131762dc1c721f47f71ea14e0b"
   end
 
   depends_on "go" => :build
