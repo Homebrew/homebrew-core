@@ -1,8 +1,8 @@
 class Oarfish < Formula
   desc "Long read RNA-seq quantification"
   homepage "https://github.com/COMBINE-lab/oarfish"
-  url "https://static.crates.io/crates/oarfish/oarfish-0.13.0.crate"
-  sha256 "9395a23b206f9bd5e6c3eda72208641c58ce76f97f10cc42f4a9554d623e280c"
+  url "https://static.crates.io/crates/oarfish/oarfish-0.14.0.crate"
+  sha256 "6fbf6103bafc175b3ab26237ba65b251ec7c25fbf641982a5baa2c34e63e5b14"
   license "BSD-3-Clause"
   head "https://github.com/COMBINE-lab/oarfish.git", branch: "main"
 
