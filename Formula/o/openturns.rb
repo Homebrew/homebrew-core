@@ -4,15 +4,16 @@ class Openturns < Formula
   url "https://github.com/openturns/openturns/archive/refs/tags/v1.28.tar.gz"
   sha256 "8d81ed39004c06b7d5e628daca545a09e4f6b04f790ce33acd4146473b61e1fa"
   license "LGPL-3.0-or-later"
+  revision 1
   head "https://github.com/openturns/openturns.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a1b2f2975bea9fab623b9b2fec923f8f3f3659bca80f7a71548defe13652d87f"
-    sha256 arm64_golden_gate: "2b7d69d31b131a7a9dacb8c689e1320cd4351665f4a122a034edfe22f26708c8"
-    sha256 arm64_tahoe:       "ba4fa215dba6f8ed923bc3e2ef276a908283afb63793ee2c573d391f62b38e4c"
-    sha256 arm64_sequoia:     "3a2951fc5f3652e0da6a30441b7fbfd2cac5e48b9dc67a4ec87b0a9812dc18f0"
-    sha256 arm64_linux:       "dc48cb8647a189be6bfc50bf133f1b476ee2e3bf4c0ba7dac41a7909015802a2"
-    sha256 x86_64_linux:      "a5cc22c2b0275992dcf99246eadf9a72deb2ed1c9b96f31aa0ed929c37abbd9d"
+    manifest_sha256 "b15c2b1a4df4cf5ba32bc9d5346ec29eb8a71cee2b1afa04537f6d330f190b1c"
+    sha256 arm64_golden_gate: "0ffee060b3afd1532b361a773c2c91d60280c71d1c73d5f90346d18eef83e81b"
+    sha256 arm64_tahoe:       "17a15089d910c575ceb34661c9e11a5cfb84179b68329998abe5a3ca8ee11f16"
+    sha256 arm64_sequoia:     "0f96ce26d9d39faa1ec79b91bcd92fb461fd3fc1fa79e4be8337eadc51308012"
+    sha256 arm64_linux:       "eb3f8708109f4d01220253a42032e77509ba8220388da5aa7df9ada3e8d081e2"
+    sha256 x86_64_linux:      "a0359e9d3957d36bb2fb999023618928bc2a5aa70a5aef1f104693de0161d84a"
   end
 
   depends_on "boost" => :build
