@@ -3,8 +3,8 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/04/a7/4dab95f500033eb1f52a88dc8f860f7fffbda860ae0e15cfcf040c19b930/schemathesis-4.34.4.tar.gz"
-  sha256 "b719f7b44048ba0b0baa28bc0cb957cfff64d41d90dd3fcf8b31f2f93438a3a6"
+  url "https://files.pythonhosted.org/packages/04/d8/2947bf8b233c17ec8aa18f4e492d9659af6cc9b2c13e20afd4ceb4d49d57/schemathesis-4.35.0.tar.gz"
+  sha256 "2797124fea4160f6695254c93d1b51a03028f583ef6fa890892d96e443b71121"
   license "MIT"
 
   bottle do
@@ -52,8 +52,8 @@ class Schemathesis < Formula
   end
 
   resource "hypothesis" do
-    url "https://files.pythonhosted.org/packages/78/e6/f12705fe58b1c0d8be728cfa5a57cfc08a0f7c530a70bef499d4dc687b98/hypothesis-6.170.19.tar.gz"
-    sha256 "ec002eb0acb9130dd1233b7390f6361a5ed76073bf750f2690faaee678968c57"
+    url "https://files.pythonhosted.org/packages/02/5b/a544e631b08387fc86f2bc4ba5664d08a9a16e62ef1a4db7e37b440ddd63/hypothesis-6.170.28.tar.gz"
+    sha256 "4569588ccbb9d30218c1674a4fa4e0060fb5ef4a975b9a3787f1b4686ebb6682"
   end
 
   resource "hypothesis-graphql" do
@@ -62,8 +62,8 @@ class Schemathesis < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "iniconfig" do
@@ -72,8 +72,8 @@ class Schemathesis < Formula
   end
 
   resource "jsonschema-rs" do
-    url "https://files.pythonhosted.org/packages/ae/6c/c744cf85d5c39b1a6144c71c8a16d611445a0a43a31acb2256881982197b/jsonschema_rs-0.63.2.tar.gz"
-    sha256 "958257f484816ac0c22fc1a2b7bf5e19f17247b687b7e90191114995960e9768"
+    url "https://files.pythonhosted.org/packages/f9/68/d0d4473e875a27271161cbb0830f1c0b87ceb6edf17121988e107f29cd48/jsonschema_rs-0.64.1.tar.gz"
+    sha256 "3ee6284aea1d8b85092d6ef93a678f4de6e0d6d2ab7fc22ac9e44ef7d6b8a62a"
   end
 
   resource "markdown-it-py" do
