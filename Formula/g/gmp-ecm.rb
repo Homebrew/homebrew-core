@@ -4,6 +4,7 @@ class GmpEcm < Formula
   url "https://gitlab.inria.fr/zimmerma/ecm/-/archive/git-7.0.7/ecm-git-7.0.7.tar.gz"
   sha256 "cfc1c0745694e7b24a8a373d8e854f8ab42cff177dbd98beba3b093e3858ca8a"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
+  revision 1
   head "https://gitlab.inria.fr/zimmerma/ecm.git", branch: "master"
 
   bottle do
