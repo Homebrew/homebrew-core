@@ -23,6 +23,12 @@ class CreateApi < Formula
 
   uses_from_macos "swift"
 
+  allow_network_access! :test
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", *std_swift_args
     bin.install ".build/release/create-api"
