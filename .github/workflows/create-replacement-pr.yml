@@ -185,6 +185,7 @@ jobs:
             "$PR"
 
       - name: Generate build provenance
+        id: attest
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: '${{ steps.pr-pull.outputs.bottle_path }}/*.tar.gz'
@@ -200,6 +201,7 @@ jobs:
           HOMEBREW_GIT_COMMITTER_NAME: BrewTestBot
           HOMEBREW_GIT_COMMITTER_EMAIL: 1589480+BrewTestBot@users.noreply.github.com
           REPO_PATH: ${{ steps.set-up-homebrew.outputs.repository-path }}
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
           WARN_ON_UPLOAD_FAILURE_FLAG: ${{ case(inputs.warn_on_upload_failure, '--warn-on-upload-failure', '') }}
         run: |
           git -C "$REPO_PATH" fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
@@ -209,6 +211,7 @@ jobs:
           brew pr-upload \
             --debug \
             --root-url="https://ghcr.io/v2/homebrew/core" \
+            --attestation-bundle="$ATTESTATION_BUNDLE" \
             ${WARN_ON_UPLOAD_FAILURE_FLAG:+"${WARN_ON_UPLOAD_FAILURE_FLAG}"}
 
 

@@ -177,6 +177,7 @@ jobs:
           signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
 
       - name: Generate build provenance
+        id: attest
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: ${{ env.BOTTLES_DIR }}/*.tar.gz
@@ -195,9 +196,11 @@ jobs:
           HOMEBREW_GIT_COMMITTER_NAME: BrewTestBot
           HOMEBREW_GIT_COMMITTER_EMAIL: 1589480+BrewTestBot@users.noreply.github.com
           HOMEBREW_CORE_PATH: ${{steps.set-up-homebrew.outputs.repository-path}}
+          ATTESTATION_BUNDLE: ${{steps.attest.outputs.bundle-path}}
         working-directory: ${{ env.BOTTLES_DIR }}
         run: |
-          brew pr-upload --verbose --keep-old --root-url="https://ghcr.io/v2/homebrew/core"
+          brew pr-upload --verbose --keep-old --root-url="https://ghcr.io/v2/homebrew/core" \
+            --attestation-bundle="$ATTESTATION_BUNDLE"
           echo "title=$(git -C "$HOMEBREW_CORE_PATH" log -1 --format='%s' "$BOTTLE_BRANCH")" >> "$GITHUB_OUTPUT"
           echo "head_sha=$(git -C "$HOMEBREW_CORE_PATH" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
