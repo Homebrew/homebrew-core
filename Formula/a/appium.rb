@@ -13,12 +13,14 @@ class Appium < Formula
 
   depends_on "node"
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: false)
+  end
 
   def install
-    ENV["APPIUM_SKIP_CHROMEDRIVER_INSTALL"] = "1"
-
-    system "npm", "install", *std_npm_args
+    system "npm", "install", "--offline", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
 
     node_modules = libexec/"lib/node_modules/appium/node_modules"
