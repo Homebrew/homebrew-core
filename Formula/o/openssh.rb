@@ -159,8 +159,9 @@ class Openssh < Formula
     assert_match "OpenSSH_", shell_output("#{bin}/ssh -V 2>&1")
 
     port = free_port
-    spawn sbin/"sshd", "-D", "-p", port.to_s
-    sleep 2
-    assert_match "sshd", shell_output("lsof -i :#{port}")
+    with_test_process(sbin/"sshd", "-D", "-p", port.to_s) do
+      sleep 2
+      assert_match "sshd", shell_output("lsof -i :#{port}")
+    end
   end
 end
