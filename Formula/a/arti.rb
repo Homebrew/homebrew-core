@@ -6,6 +6,15 @@ class Arti < Formula
   license any_of: ["Apache-2.0", "MIT"]
   head "https://gitlab.torproject.org/tpo/core/arti.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "32e20bbaf2c235d9094864049c258bb716bac4fc3fc590a9516e1baa3625c6c5"
+    sha256 cellar: :any, arm64_golden_gate: "512c66e105199560bc56674f41351892bf99937b193d5d45772e5dd30c8b23d9"
+    sha256 cellar: :any, arm64_tahoe:       "4b5d889f3d579e5fd049d99eacf1bb768f4b3d2be275fc1310c8830bd454873e"
+    sha256 cellar: :any, arm64_sequoia:     "8bc10caf7a6c6419ed4331aa2cc3e7e5a2cd5b6d2863cf68587958696c8b7d89"
+    sha256 cellar: :any, arm64_linux:       "3abfd20b03006bab1bd27b5becd7d56eb6131e7b39450c02b443553f1a241da9"
+    sha256 cellar: :any, x86_64_linux:      "27c4b0b127d81f5709e2423ad123984957e053d7aa69b34ae548b158e1d87735"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "xz"
