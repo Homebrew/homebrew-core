@@ -2,8 +2,8 @@ class Kubie < Formula
   desc "Much more powerful alternative to kubectx and kubens"
   # Original homepage `https://blog.sbstp.ca/introducing-kubie` is down.
   homepage "https://sbstp.ca"
-  url "https://github.com/kubie-org/kubie/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "47a373e94a2b0a1d1ab6c2a36dec49774f605ffb19baad3b3b0f613cf1d9c1ab"
+  url "https://github.com/kubie-org/kubie/archive/refs/tags/v0.28.1.tar.gz"
+  sha256 "f278c64826cd26fe2731e77afc15799c85c79347d32d62a472d49637c32ed792"
   license "Zlib"
   head "https://github.com/kubie-org/kubie.git", branch: "master"
 
@@ -13,14 +13,12 @@ class Kubie < Formula
   end
 
   bottle do
-    manifest_sha256 "18fb034cdd76b79f946118b77b72919fcd57b8bc187474d3428f8f84c2c49f51"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6450b618d0e253fd034db97310310b7b7968fc149c84dc5d57c2c61922bcab92"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f48e54b33fb6aff7eea15eb358b54c7a0eef4f9b3ec307e36a18ec60ef0b3e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd80f2a8010421fa7615df7ccb06cff66f5c399ceb040710c182edf4e99a0063"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f6b4833ef4a2538ca3212c06c554f934cce97f1006850abd39dc555985594b73"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e325e06857109c334d5377bb1437605a5b7a46663a4fbf38ae164146dd4f72a8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "628af080a6d7ad60420130420a7919a592ac0ab35296651a43fe67f280bfdd57"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1052e0f82f6eaab84f2a385f03182e2c074fc012a711f9228bb0e290ac2cec6f"
+    manifest_sha256 "fecf234f3ffd81f98a467c03c69ed86e85244aa6d0f62f37a688ce04498a1412"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7220d51fdd72c7459d981e8fe3249acdb02a2ccac329f94a53e757e4599df2ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "13dc174ea662393453963713fed28d32bb896de9219427c77b42993cd118fa4d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f034ae22e3e5804328d6c09bee1c5a6142f90a26b38cceb58bd0911d2776fa61"
+    sha256 cellar: :any,                 arm64_linux:       "b24849943a84f50fa7cd490b425831421a1a1b283490b16f241e088390a50786"
+    sha256 cellar: :any,                 x86_64_linux:      "148f01d6b0a1360e483939dc5e34fc41efff7d6fcc747dbcf24e37661322b9bb"
   end
 
   depends_on "rust" => :build
