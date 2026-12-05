@@ -53,7 +53,7 @@ class Nfd2nfc < Formula
       mode = "recursive"
     TOML
 
-    spawn bin/"nfd2nfc-watcher" do |watcher_pid|
+    with_test_process(bin/"nfd2nfc-watcher") do
       sleep 2
 
       # NFD name: Korean "가" decomposed (ᄀ + ᅡ)
@@ -70,9 +70,6 @@ class Nfd2nfc < Formula
       (ignore_dir/nfd_name).write("test")
       sleep 1
       assert_path_exists ignore_dir/nfd_name
-    ensure
-      Process.kill("TERM", watcher_pid)
-      Process.wait(watcher_pid)
     end
 
     # 3. TUI Config tab test
