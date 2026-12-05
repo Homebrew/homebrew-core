@@ -8,8 +8,8 @@ class GlobusCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "29761dba6b86388dd4b402553e4d33a94c7161c940254d62757410cad696e5cd"
-    sha256 cellar: :any_skip_relocation, all: "89ca8b216e03917813554bbda7b4e3d27ae22e6a7fee9478d9a61beb06d4a939"
+    manifest_sha256 "efd8b7fe701c1778e63ea831243ba494e88b83bbd5ba036bfee0cde977fd6910"
+    sha256 cellar: :any_skip_relocation, all: "41211ab866b15f39d16f8e69e00fb09c5980c4b9bb88de94ff56cf25a35f1519"
   end
 
   depends_on "certifi"
