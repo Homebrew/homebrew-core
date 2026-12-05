@@ -1,18 +1,18 @@
 class Nx < Formula
   desc "Smart, Fast and Extensible Build System"
   homepage "https://nx.dev"
-  url "https://registry.npmjs.org/nx/-/nx-24.1.0.tgz"
-  sha256 "9d6a88c36ccae7aad4ddb295f44ce062792ceabb2cc36cc824715ede98544f5b"
+  url "https://registry.npmjs.org/nx/-/nx-24.1.1.tgz"
+  sha256 "7167f90e881990a4cf0ffe898e29937d43b1f0e0b69af0d2455f35a89aab2a40"
   license "MIT"
   version_scheme 1
 
   bottle do
-    manifest_sha256 "f203398345d3c7f8be2dffcca7ddef6d6eb555d1403261e3be8466fa2766957b"
-    sha256 cellar: :any,                 arm64_golden_gate: "cfbc54e3f1d18a31df896b1449526f62a428d9b9a39998bdb241d6c06ba19891"
-    sha256 cellar: :any,                 arm64_tahoe:       "cfbc54e3f1d18a31df896b1449526f62a428d9b9a39998bdb241d6c06ba19891"
-    sha256 cellar: :any,                 arm64_sequoia:     "cfbc54e3f1d18a31df896b1449526f62a428d9b9a39998bdb241d6c06ba19891"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "44ee583d1e960b63d909172711d011a91347ed00913b8f56b5adff678918fb9e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "791fcbc375c80631acb01940db0edae20a6c3dd819d0be71213dbcb812f0ded8"
+    manifest_sha256 "ccf8dd2953beb9481106b7b41afe05905c0ae75be6ff730b95b415d074208728"
+    sha256 cellar: :any,                 arm64_golden_gate: "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
+    sha256 cellar: :any,                 arm64_tahoe:       "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
+    sha256 cellar: :any,                 arm64_sequoia:     "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9ddcbe066cbb31257d70829e9a72ac12acb81d933c19457010c2115aaf979ae7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "48735a362ef6bff366d5161d2e6906887dc0f0c8b03e5d88e840669e3f30ed23"
   end
 
   depends_on "node"
