@@ -9,9 +9,9 @@ class Passt < Formula
   head "git://passt.top/passt", branch: "master"
 
   bottle do
-    manifest_sha256 "db163a50518412ea28e13b2f4ecb82f67e103e20ac9cfa8f45ca3a4b87eb99de"
-    sha256 cellar: :any, arm64_linux:  "0f3261eaa8f35cdab1ca85fc862180986bd1fe7d01fbc25f663ab8cdd3cc1eba"
-    sha256 cellar: :any, x86_64_linux: "4c6a494b4e77366255d5475e10f9aec6fd9d021e2e1fbf24656750ca211fada4"
+    manifest_sha256 "3164811f4d0680306254f368b22e94bd1332d0e7985178fd8decc26cb509f21b"
+    sha256 cellar: :any, arm64_linux:  "84e903dc86f2a9dac1184f198f819200be13d0934d0f56255b8834cc1590d4ed"
+    sha256 cellar: :any, x86_64_linux: "0d5593538b8c3e9eb22297fd9075acb1d2124d87ca1630a1ee0318bdc474d9dd"
   end
 
   depends_on :linux
