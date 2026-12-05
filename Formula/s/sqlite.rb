@@ -18,12 +18,13 @@ class Sqlite < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "1d6f2c346a8f32cf370107eb38479cb43d217e5fb31550fe741b810bc3f0333a"
-    sha256 cellar: :any, arm64_golden_gate: "3c8be00f5e80568f00ff389c40e2a738949b08e199935a4538d2f5d054ef4457"
-    sha256 cellar: :any, arm64_tahoe:       "813f7e1a708d256259a07a0aa113d1d62bad4909d04e7ad24296900b60d18d6a"
-    sha256 cellar: :any, arm64_sequoia:     "38bdb30f8e13a07cdcd86233de9ab4d8db29f2b81cb08c15c202ecea6835ab2f"
-    sha256 cellar: :any, arm64_linux:       "5b011ca14e5e52141cc8eb358171ca7c3a20eec06fc5eb3955114ef0b0551e22"
-    sha256 cellar: :any, x86_64_linux:      "8783ecd3f534390d2cb8733f0c21d6a9e7ae85802226ee4a891bedd8654271b7"
+    rebuild 1
+    manifest_sha256 "0c4591315cebaeb3c6b843a65a4801297a2d28a60f6fe2f77e4b0c4142948e05"
+    sha256 cellar: :any, arm64_golden_gate: "bdb409d92f3f3676b9eb082e06fd699f3e2ecab00d0f0728d77cb898afa5a18e"
+    sha256 cellar: :any, arm64_tahoe:       "58d002589fa7704cdd0a962f2d6569cc3685c1c9ce5e91a465429b5e45f521b4"
+    sha256 cellar: :any, arm64_sequoia:     "fc35a547433ca408eec60cd969b0d7675669b9c01c7e1260fc90060571fafeac"
+    sha256 cellar: :any, arm64_linux:       "d10f4d5d20625272d44f1a962550b4cfddeffadde1eed503f8c3d2f2064122ef"
+    sha256 cellar: :any, x86_64_linux:      "d89991c94f235a5b4721f857843d0efc425ce5c4d74fb7239873998584a87e7d"
   end
 
   keg_only :provided_by_macos
@@ -37,6 +38,9 @@ class Sqlite < Formula
   deny_network_access!
 
   def install
+    # Remove unused zlib linkage from libsqlite
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
     # Default value of MAX_VARIABLE_NUMBER is 999 which is too low for many
     # applications. Set to 250000 (Same value used in Debian and Ubuntu).
     ENV.append "CPPFLAGS", %w[
@@ -57,6 +61,7 @@ class Sqlite < Formula
     ].join(" ")
 
     args = [
+      "--disable-static-shell",
       "--enable-readline",
       "--disable-editline",
       "--enable-session",
