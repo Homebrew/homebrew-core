@@ -37,13 +37,9 @@ class Moco < Formula
     JSON
 
     port = free_port
-    pid = spawn bin/"moco", "http", "-p", port.to_s, "-c", testpath/"config.json"
-    begin
+    with_test_process(bin/"moco", "http", "-p", port.to_s, "-c", testpath/"config.json") do
       sleep 10
       assert_match "Hello, Moco", shell_output("curl -s http://127.0.0.1:#{port}")
-    ensure
-      Process.kill "SIGTERM", pid
-      Process.wait pid
     end
   end
 end

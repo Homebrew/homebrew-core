@@ -171,12 +171,8 @@ class McpProxy < Formula
       asyncio.run(asyncio.wait_for(main(), timeout=15))
     PYTHON
 
-    pid = spawn libexec/"bin/python", testpath/"server.py"
-    begin
+    with_test_process(libexec/"bin/python", testpath/"server.py") do
       system libexec/"bin/python", testpath/"client.py"
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end
