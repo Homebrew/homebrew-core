@@ -27,6 +27,8 @@ class Cppp < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "afb41f54440bb5ee1dc17adb0729f4577dbe156e2c63548becd5d0cc5abd2691"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "cppp"
