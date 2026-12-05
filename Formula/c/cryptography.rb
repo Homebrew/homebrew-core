@@ -8,12 +8,12 @@ class Cryptography < Formula
   head "https://github.com/pyca/cryptography.git", branch: "main"
 
   bottle do
-    manifest_sha256 "961e46ed859727966fb04354c52716266c34ac38a84c76d24c72d2993061a5ec"
-    sha256 cellar: :any, arm64_golden_gate: "febd08d47b5538973cd969f60e0a032beeb1d8ee8832d2096e568bf8df65b3a1"
-    sha256 cellar: :any, arm64_tahoe:       "5cf537c89a2d6e1dd4e88de89431faa57b812558fb03fcb476af04e6edf9c4f5"
-    sha256 cellar: :any, arm64_sequoia:     "793bfe5f115e3e690d1f582e3d2934feb470ed330883ba2a2b6009bad9f848a9"
-    sha256 cellar: :any, arm64_linux:       "4d438e5956a1f243ce61e47902fac6a89ea60447e6fd8f986eb88b74d2ff7b48"
-    sha256 cellar: :any, x86_64_linux:      "14f245692e8e3ecde75a5618adfdde98ae7d4e3732654c5289f592ab51764f73"
+    manifest_sha256 "9cfc90cf8eb13424bc61287c504426cde84ed2a3036fb0bda3136374792d741e"
+    sha256 cellar: :any, arm64_golden_gate: "dab6682fe32b2e76107606f477756670c992b2e40b35add068a0fd23f42cdf87"
+    sha256 cellar: :any, arm64_tahoe:       "5a2593a7ec136f6d932bff15dba7559486441afc65663cc2dc7579acec7a4ec6"
+    sha256 cellar: :any, arm64_sequoia:     "49445f9c6fc21f5eea9cb1e3b65b7711e569ec90a8ac342a9b8bdc5c7d21421d"
+    sha256 cellar: :any, arm64_linux:       "9770c4419c40f7707c6d2180665f018b2a9a35b570a6410924b7d6cd68e2d599"
+    sha256 cellar: :any, x86_64_linux:      "3e0a1cd100881efbae446e9845e6180b9dca7136c7b5eb0214c7b8f5e522eb5c"
   end
 
   depends_on "maturin" => :build
