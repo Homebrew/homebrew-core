@@ -1,8 +1,8 @@
 class Ryelang < Formula
   desc "Rye is a homoiconic programming language focused on fluid expressions"
   homepage "https://ryelang.org/"
-  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.85.tar.gz"
-  sha256 "a5a34c4f6ef6b2a1665c469d1d22817e3d37eae2c2e6c4a7ebd75d5ee9811967"
+  url "https://github.com/refaktor/rye/archive/refs/tags/v0.2.86.tar.gz"
+  sha256 "bec72edbf712511be054c2a0b7579d54ea9c1a5ba580e40f10b4f675d580d857"
   license "BSD-3-Clause"
   head "https://github.com/refaktor/rye.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Ryelang < Formula
   end
 
   bottle do
-    manifest_sha256 "34384037b4c97318abf09946485f282f7072e419625f5aaff20c35d57871fbb4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3f68019a16c7625063091c18ef52a628bb452b70a915743374d03b19ef7bab68"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "12d3a5142e7cbae2b93d1ee2e88fbdba48fa5c94de719a070b2d8fbcc04ecc9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "819fc547b038558b1033e31d98965102182decba6acf3ab78100ca85e01a8820"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b969857930bdea5b46565a465e78a5cee6350c27c08d6b55b5b24ca1d9c79c9c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dd6aa8410a872df139dddf6499f4634669c5c9779bbbbfe521d1c50340221b97"
+    manifest_sha256 "f02facced01b51534be888c4bbcfd19039a579eca71e0a7706f991e8c5a207f9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f72b17e79c799343360cf926d35ade29ae98f35ef99cd28473525d55c21c631b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbde554a5f943563cc876f16eb53da4586ac49ca607c68ec137660481a4f5223"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd49bbce0759b84f1c0bd29c7c054f194123041c1cedc62ca20ee128296731b8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ecd1354b5ef17ffcde89a8f331071d0a9fda71831212c43c32600fecc95fd3ad"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2ada61226cb05cf17df98c6fb04bb2b21702b75611a699418c6dae764a37c0a8"
   end
 
   depends_on "go" => :build
