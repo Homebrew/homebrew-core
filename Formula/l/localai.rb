@@ -1,8 +1,8 @@
 class Localai < Formula
   desc "OpenAI alternative"
   homepage "https://localai.io"
-  url "https://github.com/mudler/LocalAI/releases/download/v5.1.1/LocalAI-v5.1.1-source.tar.gz"
-  sha256 "72068477cb598e4ea80be42bf21af1b6c5977912d01806f02551a75ccecaae53"
+  url "https://github.com/mudler/LocalAI/releases/download/v5.2.0/LocalAI-v5.2.0-source.tar.gz"
+  sha256 "70a69b7b03bb3176bff1e763363215905f0272a9ad762e2b0bc8280164add0f8"
   license "MIT"
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
