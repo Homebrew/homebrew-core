@@ -1,8 +1,8 @@
 class Lisette < Formula
   desc "Language inspired by Rust that compiles to Go"
   homepage "https://lisette.run"
-  url "https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.13.1.tar.gz"
-  sha256 "87a479e2bb6c70da7cc9321bfd48a41cf85bab9c052a60ecba1633cb92fe8b45"
+  url "https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.13.2.tar.gz"
+  sha256 "331ebfca7e27f00df831d364d5be2083570ed6cbb876942d7e9b1c92de145dcb"
   license "MIT"
   head "https://github.com/ivov/lisette.git", branch: "main"
 
