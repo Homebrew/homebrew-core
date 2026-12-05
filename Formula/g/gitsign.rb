@@ -6,6 +6,14 @@ class Gitsign < Formula
   license "Apache-2.0"
   head "https://github.com/sigstore/gitsign.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "9fed2a3eacf5012bf6f38fe0cc51ba1a1aab7f018d7a70998af1894832123fcd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "541ab7e2bc2745da306de99d48600f74c4142f2d31b7f02f6644c57e2de2fc3d"
