@@ -3,18 +3,18 @@ class SigmaCli < Formula
 
   desc "CLI based on pySigma"
   homepage "https://github.com/SigmaHQ/sigma-cli"
-  url "https://files.pythonhosted.org/packages/2b/0a/b4b76935f814b4fefa948e022a5c7e69f0c03db095889ae9de6e0633ffaf/sigma_cli-4.1.0.tar.gz"
-  sha256 "4b655003852f43dd6dcb48f0f3cb1a714a2edeb0470921891ae2c3d640700fb2"
+  url "https://files.pythonhosted.org/packages/ad/5d/589ebcbcec92d9ad3686f711088d3a87a8d872de196b24be16544961d484/sigma_cli-4.1.1.tar.gz"
+  sha256 "021b1ac4b76d568926be0345d5743423cc7908b595d66c30f82d4e89d74b2bb2"
   license "LGPL-2.1-or-later"
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "634974bc3d3eec21e7de606674623f2282e5e9b2e1dcf6b03efe6323ae3e09f6"
-    sha256 cellar: :any, arm64_golden_gate: "14682cad25da5a4ffdf8a0bdada239dd5f7f7344de5a601980c6e1b7659a72b9"
-    sha256 cellar: :any, arm64_tahoe:       "555ef10eae274476d3a8d24f9aedf6d2f3dd995b85c9082d3d2c46755a7f10c2"
-    sha256 cellar: :any, arm64_sequoia:     "448a052d09df8eba64123371b72e99018c514667495927a9e304f97aba28caf4"
-    sha256 cellar: :any, arm64_linux:       "e86ea4478da6f5bf17d229f1d53a2d4a0772af1811b2ae89eaf6153c23ef1e52"
-    sha256 cellar: :any, x86_64_linux:      "0231b28572217361a0c6b8c45df82bcce65ba644559aeb43cbeeb5cf83a89e0c"
+    manifest_sha256 "0fe47d8f30e13beed43e677432916787cc746408ad0f26e797df857a3eca9597"
+    sha256 cellar: :any, arm64_golden_gate: "f9a9308f61fa963526d2890a43387e2cda183efb40882e9401d20d742af1f182"
+    sha256 cellar: :any, arm64_tahoe:       "7bc0ebbddceb1789c676d39d28372fc185a1fe0d7acf472f7a5164ec7b507ed3"
+    sha256 cellar: :any, arm64_sequoia:     "692027246357cf1a9c37df9536d415da218a776846db072d28fd7296046928a7"
+    sha256 cellar: :any, arm64_linux:       "ac6acb95d44ce4552e8a991373897713790912650cb9a405f1f5252e97c9c4a9"
+    sha256 cellar: :any, x86_64_linux:      "fcdbbbb59f504c71176aaf1ef629d650fb4f15811db68344ab466f00af8ef024"
   end
 
   depends_on "pybind11" => :build # for `google-re2`
@@ -89,8 +89,8 @@ class SigmaCli < Formula
   end
 
   resource "pysigma" do
-    url "https://files.pythonhosted.org/packages/d5/fb/e4a539136f87eeb4f103dff49a7eb55e83af75276c2d2d7d5a01020b31f9/pysigma-2.2.0.tar.gz"
-    sha256 "a17d88da6589473cca1d88009833935d078d2307545c14ab92747ee14ac67d60"
+    url "https://files.pythonhosted.org/packages/bb/dd/87741829eefda9ae981118bd46138b1d47b79e97978aff08bfb420ddf4db/pysigma-2.3.0.tar.gz"
+    sha256 "b7235336408cbfb21300076c6fa2c67e189e81782e8aebe9ce23c2028f749879"
   end
 
   resource "pysigma-backend-sqlite" do
@@ -119,8 +119,8 @@ class SigmaCli < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   def install
