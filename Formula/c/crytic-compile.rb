@@ -71,6 +71,8 @@ class CryticCompile < Formula
     sha256 "2f165f629882d0250d03a56cb67a84e9741375349195915a04385b0666394478"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
