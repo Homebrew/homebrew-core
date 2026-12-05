@@ -1,8 +1,8 @@
 class Rumdl < Formula
   desc "Markdown Linter and Formatter written in Rust"
   homepage "https://github.com/rvben/rumdl"
-  url "https://github.com/rvben/rumdl/archive/refs/tags/v0.3.10.tar.gz"
-  sha256 "3794a92e182970505528cbdbac0a172a4d293cb6c1483fdc9c7f6efb7795594d"
+  url "https://github.com/rvben/rumdl/archive/refs/tags/v0.3.11.tar.gz"
+  sha256 "b3199ecffb8d3126bff89c7ac18674db4e306e14bfb12d8a205b19dd4d5b6d72"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Rumdl < Formula
   end
 
   bottle do
-    manifest_sha256 "c6f9abbdd3ddda2081fa153260b4ce971bd7ed55095b8687d621e6e5a0b336dd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebde642316c91a8c472a0c1a8bfd9b3c230314c02ce98ef2049c184292ab5ea0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74e2c983e1363cb7e49ce98b2e83cb80b9316381173c9ee85654adae81d2c857"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58dcc67d0dffd80080daedcf3bdff63874a254908ae438da9b34569e9d1a4b71"
-    sha256 cellar: :any,                 arm64_linux:       "2517e54a77ecea5eadddeaa63938fd4578869ac22a6d07b19a7c2ea6deb769a7"
-    sha256 cellar: :any,                 x86_64_linux:      "bd0fd5e57be9bc2ee758c67ee872f4543b5971754667ac9913655bed7f00268d"
+    manifest_sha256 "8abd808e3fbf0b29a3db2e9f4d038e9b496c3dcdb94a9a8639f199cbf689ac8f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1cebe456b61a9d6123a8460dac7134ec82b683e2e168c7b656f97bf5c06b5cb3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c271b815555c9f50c1da86f6401615d66bcdeb355159d351721070274472934e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "307bb86db5d56dc2a056cc4d8ebc88e3ef7b4a4c1678d3ebfe210589910345ee"
+    sha256 cellar: :any,                 arm64_linux:       "ca9e22ecfc84f06e1309724c42b88cf75e00f6917136829a1afa2fea5c0223d4"
+    sha256 cellar: :any,                 x86_64_linux:      "fbeb2376193a903c458a7bdb493fc76ac99e8a8399d6ec04bc4fdb6f689104b8"
   end
 
   depends_on "rust" => :build
