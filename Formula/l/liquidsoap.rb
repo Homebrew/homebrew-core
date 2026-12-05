@@ -5,8 +5,8 @@ class Liquidsoap < Formula
   head "https://github.com/savonet/liquidsoap.git", branch: "main"
 
   stable do
-    url "https://github.com/savonet/liquidsoap-release-assets/releases/download/v2.4.6/liquidsoap-2.4.6.tar.gz"
-    sha256 "a88da89382147d5d5923426e07b24b15197a5aaf8424ecf6fc58034d6c6839c2"
+    url "https://github.com/savonet/liquidsoap-release-assets/releases/download/v2.4.7/liquidsoap-2.4.7.tar.gz"
+    sha256 "886a5fdc796b56147a0ee580611577d295fe6b182774b1b994d8245ccc1c4b0e"
 
     # Remove bytes compat library reference (part of stdlib since OCaml 4.07)
     patch do
@@ -23,12 +23,12 @@ class Liquidsoap < Formula
   end
 
   bottle do
-    manifest_sha256 "eaabbf3e82df098d7be460069db9bf780cd7f67cd9db3a7936042eb9853a7dc3"
-    sha256 arm64_golden_gate: "8da59f128f2acbd15f8ef3fc35bb428d9b7f768872076b8be9e628c4e8f3d77c"
-    sha256 arm64_tahoe:       "c70998fb9ff3c2b969f60965d041dfd6fd89501b7be979ad4df5940756409323"
-    sha256 arm64_sequoia:     "117f18b6eade5c588742d639188758c6863bd4cf8f5b8def453c71c0af48474a"
-    sha256 arm64_linux:       "3e10060cb61360ec71c5670d67cecbf0fb60681a8a555dd5e3b1744f133b6c5d"
-    sha256 x86_64_linux:      "40c92d79c6bb594efd4aafcab60d552156364655f287b2429eedfc741ba242be"
+    manifest_sha256 "3dff4e4a59eae8a46a98e09d9c398cd1168ebb1eceee8c6a94de24dc70ec288f"
+    sha256 arm64_golden_gate: "baf8712fcea43c9bf3e382f66cc8c65fc40a0a04beca1f16deeac0b7f5041ace"
+    sha256 arm64_tahoe:       "6f2b0221d8245ba7505767a715b416c0237e6c1d18b5f1856825da855981e5b8"
+    sha256 arm64_sequoia:     "e665788de5b2fdc2bac6ef60cafe554cc73599b70e16c6b299bccf8e7fec4670"
+    sha256 arm64_linux:       "194bd23174e8e09bbc71c568ce224fe9fae0027701dc6a729be57569d3e1bc4a"
+    sha256 x86_64_linux:      "fc1a1a90b852f0d252c78e9e1b86a90b4f609fcb08e3cf31bc6c09cb21df9abc"
   end
 
   depends_on "ocaml" => :build
