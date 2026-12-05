@@ -15,12 +15,12 @@ class Spoofdpi < Formula
   end
 
   bottle do
-    manifest_sha256 "929404c4deb21f0f1580b9d6498ea3bf9c213bb5a10855a8a69f4b33f9d0e5c0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dcf2fc083a4efe942255b5f4b2f214607136da0577cdfb4ec52c7672a19077a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c7ba0bd4a94ae4c5baffac847ffc87a2a41eef45482b64bf03a1b2c10325fe9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c87bddfb467d5d38a55e27cae446ccc08294db8a0329e05e8e2fba7b2b3f76ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5703f13c24a8cfc8fef37404371d7550acffe70fbcc87d80561dfacd07d4df8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4deaeae33c940161d66b58d136d2ac8dfaf4604984889d6ff3f71e7f760dfbda"
+    manifest_sha256 "cc38764176b395a9283fac09bade7333bebb9bdae5d3e61175d12f4f468e8772"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30a015eb385d57f8fb07a55320edf87142cd243c15b0e3bbe9dbf295fd13de02"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "861a4e852caa89799e7e870b8f0dd35de97a640efbc943a4d4748d1ea292c5c2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db5a2deab726b475fb28e3ddde67dff15f84749b9baffbfde47f49656ff40622"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "924153a0cab0fe1d965186b55b51f8149ad4941685e2d790b09f0a4cc889574b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2bdf54a5ac554b7ec4b5915106e59583f5b02e5fad32ad530fd752171cbbb4ac"
   end
 
   depends_on "go" => :build
