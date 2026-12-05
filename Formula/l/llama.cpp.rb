@@ -3,8 +3,8 @@ class LlamaCpp < Formula
   homepage "https://llama.app"
   # CMake uses Git to generate version information.
   url "https://github.com/ggml-org/llama.cpp.git",
-      tag:      "v1.1.0",
-      revision: "171527522610996f5f0acf12334e185156ca8f44"
+      tag:      "v1.1.1",
+      revision: "1579b02545274244eb159d204218d8dfab37baf0"
   license "MIT"
   version_scheme 1
   compatibility_version 2
@@ -16,12 +16,12 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "244cbb998d636f6f5132625b64262bfb4972634d30cb0b7c4a61904100a9e985"
-    sha256 cellar: :any, arm64_golden_gate: "1d1affb8441ab4280d31de8a8a59c41d1fd04105a3545a24e934b202e67c5ecc"
-    sha256 cellar: :any, arm64_tahoe:       "82568a466bc10bbbb65e920d8ed5c158b085d912d88f761f3f333317446a137e"
-    sha256 cellar: :any, arm64_sequoia:     "b8f276158ee703b8c396889d06ec1b68e591ce61ab9f87a248ed450dbe5bc8b2"
-    sha256 cellar: :any, arm64_linux:       "a0482a9cd028f322deb7dca14abfe08e76b602f14b4f008e6cd0837dd4351e91"
-    sha256 cellar: :any, x86_64_linux:      "a1c36d62450f2891b2942bdd091a68bdb8d880cb605a83c77d75459460c1017a"
+    manifest_sha256 "92394d39e1fa59c0728c1e1a1e0ecfa8e540b8ab1a9be01ee2e803ddec9ba6b6"
+    sha256 cellar: :any, arm64_golden_gate: "82fc5fa43ae525ce334580ad71743c01996b52cc5d8ab94e2e8cd03099bb7506"
+    sha256 cellar: :any, arm64_tahoe:       "cb6992b50d4f772e94ce8a05a901842f7ed78660aaa9073f6412bff63f791df1"
+    sha256 cellar: :any, arm64_sequoia:     "cf4828e3eab24210df3c9488330e8b4e1b2f59c09d8665c15017d9acf632253f"
+    sha256 cellar: :any, arm64_linux:       "8dcf2878cb69242bd1bf44eb6aa376e84919d9db70d771a0691dac4e3127666e"
+    sha256 cellar: :any, x86_64_linux:      "b2914989a2a486cc2e5b0b5282f66b52a486654261e6f1974dd896616373f676"
   end
 
   depends_on "cmake" => [:build, :test]
