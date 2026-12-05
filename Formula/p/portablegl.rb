@@ -8,8 +8,12 @@ class Portablegl < Formula
   head "https://github.com/rswinkle/PortableGL.git", branch: "master"
 
   bottle do
-    manifest_sha256 "42398596e5c8e7c24d5e83e8e0be44cccbdeb6d5e5abddd240f967b84b7c6d1b"
-    sha256 cellar: :any_skip_relocation, all: "93cc376fab3fc5dbc505e3bce5dea8056a50e37880282a63433498410cac015a"
+    manifest_sha256 "528ab9004183f3cb98a01d29c195b0071a9055535fd8148897b901edc184201b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eb62f5ee530d15919727cd5f782552841e32494bbff41e8b5b38cf3d85991d0c"
   end
 
   depends_on "sdl2-compat" => :test
