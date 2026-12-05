@@ -2,8 +2,8 @@ class Vlang < Formula
   desc "V programming language"
   homepage "https://vlang.io"
   # NOTE: Keep this in sync with V compiler below when updating
-  url "https://github.com/vlang/v/archive/refs/tags/0.5.2.tar.gz"
-  sha256 "1a05f646fba9516ec6307979b282d0cc5327075bef268d40c0ca7d0b887e4f52"
+  url "https://github.com/vlang/v/archive/refs/tags/0.5.3.tar.gz"
+  sha256 "16e8d42bc560657c90729b2cc88f403a5d0361ad8c217343261c8f900953c02a"
   license "MIT"
 
   livecheck do
