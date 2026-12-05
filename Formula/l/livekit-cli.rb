@@ -34,8 +34,6 @@ class LivekitCli < Formula
     ENV["CGO_ENABLED"] = "1"
     system "go", "build", *std_go_args(tags: "portaudio_system", output: bin/"lk"), "./cmd/lk"
 
-    bin.install_symlink "lk" => "livekit-cli"
-
     bash_completion.install "autocomplete/bash_autocomplete" => "lk"
     zsh_completion.install "autocomplete/zsh_autocomplete" => "_lk"
     generate_completions_from_executable(bin/"lk", "generate-fish-completion",
