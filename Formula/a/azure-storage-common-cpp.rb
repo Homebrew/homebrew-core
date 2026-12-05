@@ -4,7 +4,7 @@ class AzureStorageCommonCpp < Formula
   url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-common_12.15.0.tar.gz"
   sha256 "23a10c84418f6d8c07858277f3b8e7c7344008f1ab9eacabdc485fb0744903e5"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,12 +13,12 @@ class AzureStorageCommonCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "39b9d27b4549c18e52322116260560b81a71e8576988f12fde00ddb693cc333c"
-    sha256 cellar: :any, arm64_golden_gate: "ee1f9ed0ce8e806de4e0bde1e60cf28296ac9b211369cbff843170859d154ca1"
-    sha256 cellar: :any, arm64_tahoe:       "7428638c7d38903793b71671ed2e140b4a632bc9ab7ed7ffad82acdd46741298"
-    sha256 cellar: :any, arm64_sequoia:     "53413259ed5b38e9c0d78b73a83ea2904c3eb39fe20cb93aa8094eac7331d1de"
-    sha256 cellar: :any, arm64_linux:       "08d585a80c652a38803b13d95f76d942621d579ce42846ec6a19e2032fd04303"
-    sha256 cellar: :any, x86_64_linux:      "0f1650f49d7e0b0fcee3b7f827bf6e3b82f40d30b5e958b8a67474036dc5a9bc"
+    manifest_sha256 "63041ab28de829a9f434a220fa24d557c512a4a16b81c21bc4e6cb1879bf23af"
+    sha256 cellar: :any, arm64_golden_gate: "b6b0431fecaf3a382d990adee28d69e4996849ae8839c5aadca9d6e2ffd3b997"
+    sha256 cellar: :any, arm64_tahoe:       "8c85ae486b41bce23a8e0ab7c4bfb1d75c5d45d655c1ce98184ab45f3e778c0a"
+    sha256 cellar: :any, arm64_sequoia:     "a2f0309e2cc074329a8ed86e3cdcaca79c3e5adb099e5415231e47e83e75c002"
+    sha256 cellar: :any, arm64_linux:       "a0b0e888e5ae50a1bd64403d79af6fb3e5d2d1dd3c332dd08499239a6571da73"
+    sha256 cellar: :any, x86_64_linux:      "76c09a8b5876b854d256aa76df71ce3f9773ed1e82301154a328bb35f77a838f"
   end
 
   depends_on "cmake" => :build

@@ -4,6 +4,7 @@ class AzureStorageBlobsCpp < Formula
   url "https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-blobs_12.19.1.tar.gz"
   sha256 "2f7af311f5c21b3eaf797d3184b50ac741652e534b3b3d0346a4bb88427c6d06"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,12 +12,12 @@ class AzureStorageBlobsCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "a294015fce08af70e6713d1fb4db1ca4d8d8f4e153c23a2e8cae04258c70a810"
-    sha256 cellar: :any, arm64_golden_gate: "ed45a9d119d79c047bef23b195b26a9b0255ffe2c8c95af47f6ce26b71dcec99"
-    sha256 cellar: :any, arm64_tahoe:       "c1e51cc60ca8da830bc84c388af32f569450bd4bf8d445774c3f9b94ec7be9ef"
-    sha256 cellar: :any, arm64_sequoia:     "8c0a14240cdea8bdf090ccbd6a8c652751323530940892817969f2922ee248e9"
-    sha256 cellar: :any, arm64_linux:       "3140220cc4bf7d14d7e8c7adfc9ab819a83eea27d0e7ad47136e0ec4dbd0b68e"
-    sha256 cellar: :any, x86_64_linux:      "355b2b15130adefa764a655510ef551b5cbb9216fb23535d77e31a9ce11fc62f"
+    manifest_sha256 "e0b872f412a76e6f066461d5c4fc252511d914f4ddaf484697433676fe17bfb0"
+    sha256 cellar: :any, arm64_golden_gate: "0fabcc228a842632f21264871ddba432a283d28fcf074d5ce70fbce85dd935f7"
+    sha256 cellar: :any, arm64_tahoe:       "a7ad6489caf8ee88209c8e47bd71788443f9e5b0cd146753d90f216df1053a13"
+    sha256 cellar: :any, arm64_sequoia:     "c0e0c58a8def77f6123c181db33b64501636be7fbd44d31bf5cd846cda7019ce"
+    sha256 cellar: :any, arm64_linux:       "d9d85c1f7bfeaee87293c3c66b4fd3616f7a5e3d22c91865f0d64960ac9b6de9"
+    sha256 cellar: :any, x86_64_linux:      "f60bd9db55003d748b3a03b7372cfb1f35ba6dd404f1398700c302e1a06318d4"
   end
 
   depends_on "cmake" => :build
