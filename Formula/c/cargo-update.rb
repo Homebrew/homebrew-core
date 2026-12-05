@@ -1,10 +1,9 @@
 class CargoUpdate < Formula
   desc "Cargo subcommand for checking and applying updates to installed executables"
   homepage "https://github.com/nabijaczleweli/cargo-update"
-  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.1.tar.gz"
-  sha256 "570d009f6ddd83d54ea478b63f369e08617feddb7119a9cb1d5c6a050d213c28"
+  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.6.tar.gz"
+  sha256 "960d21389111e404073eb7ca049a45c8867dbe867fe7a29a8f6c7c3b88907642"
   license "MIT"
-  revision 1
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
