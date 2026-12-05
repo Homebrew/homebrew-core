@@ -1,20 +1,17 @@
 class Notcurses < Formula
   desc "Blingful character graphics/TUI library"
   homepage "https://nick-black.com/dankwiki/index.php/Notcurses"
-  url "https://github.com/dankamongmen/notcurses/archive/refs/tags/v3.0.17.tar.gz"
-  sha256 "b0fbe824984fe25b5a16770dbd00b85d44db5d09cc35bd881b95335d0db53128"
+  url "https://github.com/dankamongmen/notcurses/archive/refs/tags/v3.0.18.tar.gz"
+  sha256 "229c6ee7448019c1a4b277df2c47ec0bf3a2ea18bde4f91d96232fc9387a4ea1"
   license "Apache-2.0"
-  revision 1
 
   bottle do
-    manifest_sha256 "10ea7d8156f1cfd28b446bb2609a91f5449c74185bd27bae9a87469431f41058"
-    sha256 arm64_golden_gate: "1805b35927a23108423ad9daa3fa14c22b1aa0c1b92c65d19446e9c30ad79ce3"
-    sha256 arm64_tahoe:       "72fa1bc62c690ea45bd73aa85b4069bf985df296feca92939af58d66e0d5c275"
-    sha256 arm64_sequoia:     "ae331c32f083fa9c66efc7bb2e36a0aa6441a46abee5b39a27745a79b03810ae"
-    sha256 arm64_sonoma:      "547beec7e3f5d061f7e0992e0f9da8879b4ed4f16feb8bc5bf58f499dcbf3d5e"
-    sha256 sonoma:            "93dd544af9a892d6110c4bba3cae824e0b12c4b00cd526d47916a99b62e98e98"
-    sha256 arm64_linux:       "a475788ca97139fa95fc2a0ab167b678661423809b89e3b048a213418b3efd49"
-    sha256 x86_64_linux:      "fe48008efcea988d1cf546d99e67b0970f45ab4eedff226081a7cd1e81ba6e25"
+    manifest_sha256 "3096a2f3cdb8761dfd5231d1c7e4bd5c218756f2f7ad0aeccb5b805d98ed4f1c"
+    sha256 arm64_golden_gate: "381273091edcdb5ca166763c000fc4e05677850df16557f0becebb1d358f20fa"
+    sha256 arm64_tahoe:       "f0170e62c030c0fa543ad37a9184a548e556dfee8efbc99446957fce171222a2"
+    sha256 arm64_sequoia:     "a60640a1108331c4d2a1dc3c95a1d5473b8491c67266221147596c8794f869b2"
+    sha256 arm64_linux:       "84aca83b0de358f9210cfdedad8e66ba3d73cf00ff982f7f867489a72baacc37"
+    sha256 x86_64_linux:      "d8b593702ca46a4a15281fea718863b7fe96bc720fdc905768c20db1e97a1a6c"
   end
 
   depends_on "cmake" => :build
