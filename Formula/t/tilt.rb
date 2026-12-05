@@ -2,20 +2,20 @@ class Tilt < Formula
   desc "Define your dev environment as code. For microservice apps on Kubernetes"
   homepage "https://tilt.dev/"
   url "https://github.com/tilt-dev/tilt.git",
-      tag:      "v0.37.9",
-      revision: "800e855f43393d0a19e654f3a2eeae127c050fe1"
+      tag:      "v0.38.0",
+      revision: "56d5c6be58a630cee75c8ab96429b280e3b00aa4"
   license "Apache-2.0"
   head "https://github.com/tilt-dev/tilt.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "8ec8a8119511a438491f7d2465bc2c5463fa09251d05d9d4b07e4bef9b7ba069"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8338b34e637cf7fc31cd77fdbd137355858bb4cab6609321ef7b2401e79c0cd5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0579763d3c7469bbb83988c5960e3f7264c677fabd4091b793696f4dbeee3c1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "685a528600fe6dea18566d4eb21035f052dbb8d528517f38230d7bbbc66288cd"
-    sha256 cellar: :any,                 arm64_linux:       "e2f6f52109402c55e073578f8a175786676d58b92f8d4491530739b118ae2729"
-    sha256 cellar: :any,                 x86_64_linux:      "08d5a200e1fd23ad7fe6ae932aad569ad2c1af446968aa1902a43582d2d2e678"
+    manifest_sha256 "a53080e1ac31d32948aa098c590ffa1d420ea38432082827982d84c22ec73b63"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0002de66572d0b5883193314c30382adf9808db6ebcf15cfbc23363a41e42b8b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74382fbf7396a8a08257dd144c9e380f9ee0a8b74604a26eaa8d0da7c7084409"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "068a703995bac27751f84961ffcbaeecd25544f0ee7310e00a5ef0bfe4b486f2"
+    sha256 cellar: :any,                 arm64_linux:       "1c37f43c30cea57de3602d7cd7ba583c5706d85b7a7eacf7e7d708f18ea60675"
+    sha256 cellar: :any,                 x86_64_linux:      "8eda1111fadbea9ecce552f43fc5deae988377527ab2c57b698726b74bd3a861"
   end
 
   depends_on "corepack" => :build # for newer yarn
