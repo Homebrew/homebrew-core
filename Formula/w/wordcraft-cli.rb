@@ -12,12 +12,12 @@ class WordcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "81a57dff90a0f37bac0b5824a6337cdedb344ac7ecf5944c3716b732ff91c30b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b200e9a522fd8c89cf9b02f859258c5192d8751c77752019b524f83ae3ee05c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ada7dd767cbf04a15c6882dd11dfddd23ad865032844b8bc8fb24b9a1a197609"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "986683fa8cf59bf9792e90f528917525a06a94b2de6093602c234754f643705f"
-    sha256 cellar: :any,                 arm64_linux:       "6d2b6b5f81f731ee19feffb24930cb954b564733dbc3bdc8b1037dabfe11e2c1"
-    sha256 cellar: :any,                 x86_64_linux:      "e3f1bc1ccfa1a33002c8b90184d17528b8a6703ca407563b38a923be72b2a852"
+    manifest_sha256 "38b634421db8e88de89ac76da5e0cf4ab25e562536b29fc5eaeb8b471b25672e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72cf083c81358e3d63822cf1e738f5264afe5deeb05b9dc89abeed677d725fd2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a648b6f62aa8c06a587de8a404f38b1331c405cc1489a75428d28c0ebcd084de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19865352588f98d8eeb118978e14c9b6c9aff22951765f0048e60879e1883155"
+    sha256 cellar: :any,                 arm64_linux:       "adbde5eb35fa6e12017402fae8e6f7573f00a6b2d878b885e175b91a288f7d86"
+    sha256 cellar: :any,                 x86_64_linux:      "984f1642ffb763c8cfb699d13611061ac467eb82c7c7a07da21484172da67f19"
   end
 
   depends_on "rust" => :build
