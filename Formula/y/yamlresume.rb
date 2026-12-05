@@ -6,12 +6,12 @@ class Yamlresume < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b01cf5613f4ad8e858cde74cc300765c944597e44b1ab8b05ad5353f07fa4dba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5dc46b0d50e0532ff8cfcd5ce9b9f6d06901db3b4cc5c21766f63cff9657f24"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37c78cf20053c6122013d912dea6e82141d2afe870dd1f22878c0076ffa6d79f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f89217bf46648a5900632ac1749d25ba5e2b16f1211b5bca5cd4ea72593d7c8f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0f5916937990bd1beb68500a08c69b8e3ef66e9ef444865e5876d3b5fe223809"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0f5916937990bd1beb68500a08c69b8e3ef66e9ef444865e5876d3b5fe223809"
+    manifest_sha256 "bb517277f0d146b4fdc9bd6045d52e029faa8451db72fa7a2f9c90fdbb232b88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd0ce9e1a6938c1fa9562f1b3c77b1fb3c75d36294f1455f8304da224f5adba7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbb45b910fa55721d2bcf1fef7256c0911b6e89ef662faeb2fe3ad87c959f6e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45edada50dd05d443315de8abde04b3dae24728c928a764947e1fa94d9432788"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "01b536d570e54e48ab0692d120a44201a9475c65f2d1dcb5a6d85e98450a0b29"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "01b536d570e54e48ab0692d120a44201a9475c65f2d1dcb5a6d85e98450a0b29"
   end
 
   depends_on "node"
