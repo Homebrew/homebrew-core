@@ -1,18 +1,18 @@
 class Vortix < Formula
   desc "Terminal UI for WireGuard and OpenVPN with live telemetry and leak guarding"
   homepage "https://github.com/Harry-kp/vortix"
-  url "https://github.com/Harry-kp/vortix/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "a3efecbbb882ba2f985f9dd7d29accf5e9c521be7cfb1bf8bee18707897ed691"
+  url "https://github.com/Harry-kp/vortix/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "f9a88c50e3e393387f93fad9f3aeacea0df3cf5317dbfdffc9259e5593b882c9"
   license "MIT"
   head "https://github.com/Harry-kp/vortix.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fc11740b0c181dbcab662ebe0bd9ed6acf9babcc44c2f857b2da93eecd665acb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8746c1c445b6d22d01fce78774d6cfb4de0aa10ed95882a3a52459ce9ec7daa4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a1e0a77d175b22f861f77a6559c5b858b5d4d95fa8d946693008eb2a0a736509"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b28da956f6eae908df95c37d03cab92a938fa5d1fb7dbba691c7134f601ec1e1"
-    sha256 cellar: :any,                 arm64_linux:       "f1759ca5780d4ef97fe9e1462bbbfb98606fe1136f8734c9da8e3618aa0a7656"
-    sha256 cellar: :any,                 x86_64_linux:      "90c6c97306132d80bedbd3522affa880b29c475214a21e29d175a9d2a4e70f88"
+    manifest_sha256 "bd12ec7324cd015fe107744f450ba055376270a59421aa9b65d1bca01c5700d1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f4973bedf898b9d5f8ddc7354880d5d79819a8dc2273b859d9fd60eb8249183d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b852b59f7b847f1603f7a6dc9c2567e5e0931148fafeafb8b5bf05423daccb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6fae673c984de1a25ea14893c7f851cd5392b7cf10a20277c722fa5bae19e37"
+    sha256 cellar: :any,                 arm64_linux:       "1199d32162bc572aaf44d7579e6e5bf92ac889dc58d57d4c1ee0e26eb9bf4d85"
+    sha256 cellar: :any,                 x86_64_linux:      "ae6a195faee3af4602f286696da5f0c8b1680554d20be93ef124c5086e03b1c8"
   end
 
   depends_on "rust" => :build
