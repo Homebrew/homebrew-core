@@ -1,8 +1,8 @@
 class Swc < Formula
   desc "Super-fast Rust-based JavaScript/TypeScript compiler"
   homepage "https://swc.rs"
-  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.22.tar.gz"
-  sha256 "11e82b947cd2e819dd988c740c5c3f3409cfcaaaec3ab686374774355b912aa6"
+  url "https://github.com/swc-project/swc/archive/refs/tags/v1.16.30.tar.gz"
+  sha256 "2172d230894423328867d04af3b2075c8b9a49e1ab5fc4f9714d19c67cf05e62"
   license "Apache-2.0"
   head "https://github.com/swc-project/swc.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Swc < Formula
   end
 
   bottle do
-    manifest_sha256 "0be51554a43a2f538cb659b2035c06636bbb4efff956c663bc7e88c74c0b7040"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "880b642a2d5551ce8fe04b9fe5e0c68a12d57837da3ac3573ac208802d6b64d6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d14da8ab8c45c3b44f3bd85b12725abc600ebae80a79f81e510555a45576b6b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "949e55c79a6b8daabe6d232343b7be6223a89dacb458559b298d56b8321731c7"
-    sha256 cellar: :any,                 arm64_linux:       "6e66825c99b954f75a2fb75158a1ae27ee49e39f5c949640d0364de7dbea191f"
-    sha256 cellar: :any,                 x86_64_linux:      "33b62aa9e9041575562f6f7a840efd86fd200d14453e04add717a03410567085"
+    manifest_sha256 "85235ec471a10c42b4d2f42a6a2f9c97ebe2b05b42e8669b500c341809c3ae20"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b5e79740b32637bc68fb033dec30b1404f7b9e1c632692f79d7e9faf39a7e7a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4fdc382f9a5b9805d4620e5fc064a6d0303484fc5e4914a6b0477f6258c45be2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2686631c1313828b460bdba6c62541ca924c13052c19def7388b0c29cd83f468"
+    sha256 cellar: :any,                 arm64_linux:       "3baaa21cc9608dbf05b2c5e4753124bfc4acd92a3b6121894e6b0f750cfc0349"
+    sha256 cellar: :any,                 x86_64_linux:      "6e0d0194fec772b40954b87adb2eb5868e8d8f17d2adb25d6861b0a821477457"
   end
 
   depends_on "rust" => :build
