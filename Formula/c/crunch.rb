@@ -23,6 +23,8 @@ class Crunch < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "2da41fe3124d8d6fbfd6df0fa1eefd803b2fee839332cdce61b9c8a1e15e977d"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "LFS=-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
 
