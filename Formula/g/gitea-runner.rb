@@ -1,17 +1,17 @@
 class GiteaRunner < Formula
   desc "Official Actions runner for Gitea"
   homepage "https://gitea.com/gitea/runner"
-  url "https://gitea.com/gitea/runner/archive/v6.1.0.tar.gz"
-  sha256 "b44cc601dfdc12393aa8af42c886b5761af71d1d91a43a87d1380f5df24e3031"
+  url "https://gitea.com/gitea/runner/archive/v6.2.0.tar.gz"
+  sha256 "50376d8028984331ad18f56fb07ce50d9ec6a302774683a784467375d5aa2a3b"
   license "MIT"
 
   bottle do
-    manifest_sha256 "0d8b85ea434dce6a6c02c3afae0e3865bfe6b76bf9fcd3b5eb7725940e1deaf9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "407fc5516bd10b62bd3485984e90fd5a2487ea6f3d50f9b5a3c73bcf3c7cbd8c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2515a844877480dc09e66f4be81c23b461f4cab939bc1a9ef4673961b21ea10a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12cf843c8fc1122c702d29a013b72da8707b2668a026dbbad826a55d48735225"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a263157ab5c55e995965e7a4d093ba90ca36fa11b750e7612f5ddb8a8de094f"
-    sha256 cellar: :any,                 x86_64_linux:      "0a4deaa64654fb1e1cce583d75bd01be84892fb34be8362db66db33885af3cff"
+    manifest_sha256 "426fca9cf64dd6ff62ca9abf86448cae6154c42fb9dc0e074f14c6cf37590300"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e4b06dbadbf00158ddfff504fa33a03ac23ef0fcf2b11dfce461bd90b6f87e6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "549e09a9be7fd890fed5b798debadcf9360c899ec28e594201fcacb376e24647"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d833c1b507345571872742952d6383ec4b19d4b18aa4601a3122b2114ab90e6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f29ee79b6e8c1d75b1d535677205d78d0ec244be4a63fd5412e5361972b8ef6e"
+    sha256 cellar: :any,                 x86_64_linux:      "41113117ea1ab889a81e14cafa5c8a7a9b9a91e34cea59e6cedafff15bd5c872"
   end
 
   depends_on "go" => :build
