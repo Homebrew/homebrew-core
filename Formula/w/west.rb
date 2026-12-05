@@ -76,7 +76,7 @@ class West < Formula
             path: test-project
       YAML
       system bin/"west", "init", "-l", testpath/"west/test-project"
-      assert_path_exists testpath/"west/.west"
+      system bin/"west", "manifest", "--validate"
     end
   end
 end
