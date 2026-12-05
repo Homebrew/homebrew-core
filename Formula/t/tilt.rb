@@ -2,8 +2,8 @@ class Tilt < Formula
   desc "Define your dev environment as code. For microservice apps on Kubernetes"
   homepage "https://tilt.dev/"
   url "https://github.com/tilt-dev/tilt.git",
-      tag:      "v0.37.9",
-      revision: "800e855f43393d0a19e654f3a2eeae127c050fe1"
+      tag:      "v0.38.0",
+      revision: "56d5c6be58a630cee75c8ab96429b280e3b00aa4"
   license "Apache-2.0"
   head "https://github.com/tilt-dev/tilt.git", branch: "master"
 
