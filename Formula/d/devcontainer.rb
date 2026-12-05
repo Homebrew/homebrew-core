@@ -6,8 +6,8 @@ class Devcontainer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6ee58d12077411727566f7f6e2889c48c3f1ed8c52c60046215ebdb177f9af5b"
-    sha256 cellar: :any_skip_relocation, all: "110fe0f978a9bd419774a3d087e3fcd1d77b4b4b20ec1e368ca2a0f84f2cdd26"
+    manifest_sha256 "a46c4f46031d3cf1a22219f997f1573dc7f59f250363b623e6759dd6c45bcd9e"
+    sha256 cellar: :any_skip_relocation, all: "710042ed99636188149f13948e7d4bea78c5bb3e531339f5d7161a150a150879"
   end
 
   depends_on "node"
