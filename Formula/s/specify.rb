@@ -3,17 +3,17 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.7.tar.gz"
-  sha256 "3b2ee7f2ffed8074fd7dd984ef87c100f57d785f12cc219b0f75f2a26255541b"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.8.tar.gz"
+  sha256 "178924b275c6f21be3d18c7cee3cdaaa2b1ebd2b8a28ec248e1fa8bfb875e73f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "ef8bd8858cf727555dbe86d50c7091c83272ce863d95cca1f45a2d82ae9ba3e6"
-    sha256 cellar: :any, arm64_golden_gate: "08f41c485930bcc6006c6cae57b65c9c74a141f24dd59bf586bb8a2bf730f330"
-    sha256 cellar: :any, arm64_tahoe:       "061d4c0c94ac498527816d2aada3a7d380e28129d560ba0c6f6c9d12502d00c3"
-    sha256 cellar: :any, arm64_sequoia:     "acf34ccca9fcfd9c821a7c84b0f7d943969350196036ac1f63bbb8d071b15f86"
-    sha256 cellar: :any, arm64_linux:       "d9c8ebe24861379722f84ae9360edf78de763faad2d6b4127f14575a11cff442"
-    sha256 cellar: :any, x86_64_linux:      "5a8bc9083df74508232eaf10dd4c42525537300dec7a9f1b907515d2daa66563"
+    manifest_sha256 "9174bb5695ee04d087b23c4bfb0c3655bb32e454180579d14f797277bad59eac"
+    sha256 cellar: :any, arm64_golden_gate: "5f0854311fb1ac619210043fde4098316f16d1e90f7e99e5877d43ca6d6ec2dd"
+    sha256 cellar: :any, arm64_tahoe:       "99be87beb264ed3df90feed4ae9e0c866596be6cf99ea87205028a04e918526c"
+    sha256 cellar: :any, arm64_sequoia:     "f1264db600e06e1a013c7c040ad3fa5d163b6bc658f19801a3086203d9814fb6"
+    sha256 cellar: :any, arm64_linux:       "b606deffd78cb46b985250ca65c9ac28bd4c18c9318d749d4e8ca83fa61501f1"
+    sha256 cellar: :any, x86_64_linux:      "1310f5952b6a9c46bc595d646ba5ac87db18b190d191a99eac3ae383d99e218f"
   end
 
   depends_on "certifi" => :no_linkage
@@ -51,13 +51,13 @@ class Specify < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
-    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
+    url "https://files.pythonhosted.org/packages/7c/bb/5f89529f945a2d9c100694ba38b0f2629e80ebcd4eae1722ecd4f5005afa/httpcore2-2.17.1.tar.gz"
+    sha256 "5bc23de02364943da9b1171a554a25f2ff318fca4c8812c0d1bd42890e47e8b0"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
-    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
+    url "https://files.pythonhosted.org/packages/c3/06/10c186f8d1a72d7e025260ce5c2b2509e59a0d18e41813fc604018838c38/httpx2-2.17.1.tar.gz"
+    sha256 "8d5130ce59b9fd78e1ee0c5bee4fe738ada7968897580e1037b7f68aba064dd3"
   end
 
   resource "idna" do
