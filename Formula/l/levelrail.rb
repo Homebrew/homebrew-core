@@ -7,12 +7,13 @@ class Levelrail < Formula
   head "https://github.com/glincker/levelrail.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d3e4bf7c84b776a0b257d60ad527e199e90de0d7734dd5f18fe1a8ff3298e849"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3157110482f8145c73117f81456b3b507ef18235af750cb9b4578088e0c5c897"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3157110482f8145c73117f81456b3b507ef18235af750cb9b4578088e0c5c897"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3157110482f8145c73117f81456b3b507ef18235af750cb9b4578088e0c5c897"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9394db2cfbf688de852c75eed427e0c835927ef3a27b3d79faab2e7e4278c042"
-    sha256 cellar: :any,                 x86_64_linux:      "64588d3cb7db99d4cf6acc1b032424eb246df64e3753c0fd800952c793d7fc9d"
+    rebuild 1
+    manifest_sha256 "58bd9a63434074308369342268ec1bc30d71550ae8ebe6d0f2043be1df989c88"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b54c11b4e8b2baa1bbd5177d58544c25ede8ff22e5bfd35ea7b56de06512b2f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1b54c11b4e8b2baa1bbd5177d58544c25ede8ff22e5bfd35ea7b56de06512b2f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b54c11b4e8b2baa1bbd5177d58544c25ede8ff22e5bfd35ea7b56de06512b2f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "668331a32cbfd5421bd30898149dc8be1ece82325b076391558d383b2bb9c214"
+    sha256 cellar: :any,                 x86_64_linux:      "07173eed06b1452fb763e80bbb21423e4f16322cb44c7d5d8ea9eeaf325695aa"
   end
 
   depends_on "go" => :build
@@ -24,12 +25,14 @@ class Levelrail < Formula
   end
 
   def install
-    ldflags = "-X github.com/GLINCKER/levelrail/internal/version.Version=v#{version}"
+    ldflags = "-X github.com/glincker/levelrail/internal/version.Version=v#{version}"
     system "go", "build", *std_go_args(output: bin/"levelrail-cli", ldflags:), "./cmd/levelrail-cli"
     generate_completions_from_executable(bin/"levelrail-cli", "completion")
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/levelrail-cli version")
+
     (testpath/"compose.yaml").write <<~YAML
       services:
         web:
