@@ -12,6 +12,8 @@ class Cspell < Formula
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     # Skip linking cspell-esm binary, which is identical to cspell.

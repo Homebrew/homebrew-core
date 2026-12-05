@@ -109,6 +109,8 @@ class Csvkit < Formula
     sha256 "08b5e25de58f21ce71dc7db3b3b8106c1fa776f3024c54e45b45b374e89234c9"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

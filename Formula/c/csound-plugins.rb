@@ -34,6 +34,8 @@ class CsoundPlugins < Formula
     resolves "https://github.com/csound/plugins/pull/12"
   end
 
+  deny_network_access!
+
   def install
     # Must match the plugin search path compiled into `csound`
     csound_version = Formula["csound"].version.major_minor
