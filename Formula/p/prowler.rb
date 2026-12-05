@@ -9,12 +9,12 @@ class Prowler < Formula
   head "https://github.com/prowler-cloud/prowler.git", branch: "master"
 
   bottle do
-    manifest_sha256 "53b4b5ccca6db7109134a8a82e1ec47b30b307ad3fcd302a5ebcadcfe1ee5f37"
-    sha256 cellar: :any, arm64_golden_gate: "91083a7c114a6aa87851e07162abd9dfc45160de722ece480f8b26a7ada39907"
-    sha256 cellar: :any, arm64_tahoe:       "647f0de17f46f141057891ea311fd9fcd48ea12e4a471bf8a3b322cf62e8f887"
-    sha256 cellar: :any, arm64_sequoia:     "63ff65bd23d7b396a4882b05ac327796073040bf002c4fa5d38c5cb6f20a61fd"
-    sha256 cellar: :any, arm64_linux:       "dcd268dd0b0532a927048779d469bfa9c519962e2dd9964ef5f797d766489400"
-    sha256 cellar: :any, x86_64_linux:      "9bf1a7b46ea501f975143a690085a40fd0f8253d361e8b0fb4434454ab1aed6f"
+    manifest_sha256 "e7c40f405234daf13c1fb9f96777f5e27e620ef8a76c5ad8a50df075276995c0"
+    sha256 cellar: :any, arm64_golden_gate: "0e34f63ebb409afcba723a9749fa3d24c594540e7863e9e602e57d96ef2811c0"
+    sha256 cellar: :any, arm64_tahoe:       "ef5e2db28772584866e851642fe936830d417355e10ab28c9cb82813dfc897d5"
+    sha256 cellar: :any, arm64_sequoia:     "e0645822192340ccf98fddf425604f325a1f941097b4e4f5de00764b1593d365"
+    sha256 cellar: :any, arm64_linux:       "5533bd99373e3f975650293ff16b7006820360d5d3b9565181d85d2f3474fb8e"
+    sha256 cellar: :any, x86_64_linux:      "f1a41bb8b3473a7c7f3f15bd03c76e16279c8f16a79a807c5b4239138a66f82c"
   end
 
   depends_on "cmake" => :build
