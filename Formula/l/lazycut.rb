@@ -1,8 +1,8 @@
 class Lazycut < Formula
   desc "Terminal-based video trimming TUI"
   homepage "https://github.com/ozemin/lazycut"
-  url "https://github.com/ozemin/lazycut/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "ca435f59c1d16e71b9917f36f731887eba001d8a06813f02d1785306e92578c5"
+  url "https://github.com/ozemin/lazycut/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "e5c3c408c8a4730f856715a047e60227c2672a63e5856d05499b46d787f05a48"
   license "MIT"
 
   bottle do
