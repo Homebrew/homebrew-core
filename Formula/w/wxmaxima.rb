@@ -12,12 +12,12 @@ class Wxmaxima < Formula
   end
 
   bottle do
-    manifest_sha256 "168a24052b8223f73ee8a90ab0ed7d0321cb49baab7de31f70db28846bc1a44e"
-    sha256 arm64_golden_gate: "2abd7a2e0ed1660cd92a2ad44b9aff1b7613fd6dbceeb41345a58e9022286cf8"
-    sha256 arm64_tahoe:       "c45d6e4433850ed3378da18d8ebabc0db4c87fadd7d861afdb85224da2b6abe8"
-    sha256 arm64_sequoia:     "39161c42d8015ad2bacf4fb342c37a0308b5c2222c67477f63b4090ae7713d83"
-    sha256 arm64_linux:       "fca82ecdcc2f4100e4a74395d65955a9033bc98a84c4626af480cc48b49674b5"
-    sha256 x86_64_linux:      "e90de197e91139da291c8654230caa1d0e1c94c27696f8a776670b2cbe046c1d"
+    manifest_sha256 "372e4558ce845794151eabbc909396ffdf96fc33a425131b99e43cd3453b9f7f"
+    sha256 arm64_golden_gate: "0cd8d3eab1a02758375334b65849ac626264b22cc200f64cdafce1b5d45ef95d"
+    sha256 arm64_tahoe:       "5585a5a801544b50a9334f13cfb43c70f4711e73695d47ee9cdfd1b0cf089c89"
+    sha256 arm64_sequoia:     "30038517ffc35e58712fc33e3809e597f94adb68f7f90bb2990d2e86226b4989"
+    sha256 arm64_linux:       "bdc84eae53a695f086c2b61515cb8643c30085235bfddba774bb83fc7a0773a0"
+    sha256 x86_64_linux:      "603a3ddb51bc1a949fbc0169ac7b93406e20a657e1d5dfbaf0814e790612d54f"
   end
 
   depends_on "cmake" => :build
