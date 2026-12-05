@@ -20,13 +20,12 @@ class Libsepol < Formula
     sha256 cellar: :any, x86_64_linux:      "61e8d38fe2908bb2d002146a78b5db06f4f946e0bdf3c0fdb5c1942b40c1cadf"
   end
 
-  depends_on "rpm2cpio" => :test
-
   uses_from_macos "flex" => :build
-  uses_from_macos "cpio" => :test
+  uses_from_macos "libarchive" => :test
 
   on_macos do
     depends_on "coreutils" => :build # for GNU ln
+    depends_on "zstd" => :test
   end
 
   resource "homebrew-example-policy", :test do
@@ -43,7 +42,7 @@ class Libsepol < Formula
   test do
     resource("homebrew-example-policy").stage testpath
 
-    pipe_output("cpio -idm", shell_output("rpm2cpio selinux-policy-targeted-42.8-1.fc44.noarch.rpm"))
+    system "bsdtar", "-xf", "selinux-policy-targeted-42.8-1.fc44.noarch.rpm"
     policy = "etc/selinux/targeted/policy/policy.35"
     context = "system_u:object_r:httpd_sys_content_t:s0"
     output = shell_output("#{bin}/chkcon #{policy} #{context}")
