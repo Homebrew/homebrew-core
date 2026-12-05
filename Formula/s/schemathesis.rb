@@ -8,12 +8,12 @@ class Schemathesis < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "d6463c7b3e12b956eb709b075f567b5d967c7133a8ee5e9686af5d4695ebc0ff"
-    sha256 cellar: :any, arm64_golden_gate: "71a754fdb9bdc17a8c469a033ece5c36154f66a01420a11bee6e5dd65b89475d"
-    sha256 cellar: :any, arm64_tahoe:       "f34e6500b97321c073fdd1eb83a4b6b07402e51decf0415f369464f87479fe49"
-    sha256 cellar: :any, arm64_sequoia:     "c405f4c56375fca8fb0036624efce9c7c709e48cc3809b360192978ed3fa32c8"
-    sha256 cellar: :any, arm64_linux:       "58609a292000b781f35aedf6e1b487e4c2f84135f5050d9a51d57426196bf877"
-    sha256 cellar: :any, x86_64_linux:      "0114dc4efc7ccd3ff925e9aedefefebc84cb2180ff922375bd7c73414d8a1139"
+    manifest_sha256 "8539ae2bed1cd834a79f95951ec47ecbf48e537a85892ba1d991ff9a9cd26c76"
+    sha256 cellar: :any, arm64_golden_gate: "c3af9bdb821d2b9eb8cf7790d52a2c77004f30fb03ce4f06383661a591164126"
+    sha256 cellar: :any, arm64_tahoe:       "ca4c8ab85e829c1e544f06fc52c4472f997586e0a8273ae79f73f2bab7a0eb0f"
+    sha256 cellar: :any, arm64_sequoia:     "81cbcb06e42ba3784d12fa62c7d34e9ebe3efa8741f17f933866dff00e0d25d0"
+    sha256 cellar: :any, arm64_linux:       "dfce4114a8a3695e64ebb9e4b7c8b90359f3a55b3ea532f09e9bcd0a6d437f84"
+    sha256 cellar: :any, x86_64_linux:      "f8b6fef29f4f7c886167da929e95f17572cb41a1e1895805483815461b710403"
   end
 
   depends_on "rust" => :build # for jsonschema-rs
