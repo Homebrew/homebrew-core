@@ -1,8 +1,8 @@
 class Jhipster < Formula
   desc "Generate, develop and deploy Spring Boot + Angular/React applications"
   homepage "https://www.jhipster.tech/"
-  url "https://registry.npmjs.org/generator-jhipster/-/generator-jhipster-9.4.0.tgz"
-  sha256 "ffa9b891ea8ed25feeff7447b7f774e9b5d30fcf5c19084fb6973670f1f00002"
+  url "https://registry.npmjs.org/generator-jhipster/-/generator-jhipster-9.5.0.tgz"
+  sha256 "64dcdae805fe39194b735f9dc14a5f4f8094a4e15c2d9d8c63bcd3619efb6fae"
   license "Apache-2.0"
 
   bottle do
