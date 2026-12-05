@@ -27,6 +27,13 @@ class Cryptography < Formula
 
   pypi_packages exclude_packages: ["cffi", "pycparser"]
 
+  deny_network_access!
+
+  def fetch
+    # Maturin needs all targets fetched
+    system "cargo", "fetch", "--locked"
+  end
+
   def install
     # TODO: Avoid building multiple times as binaries are already built in limited API mode
     python3_interpreters.each do |python3|
