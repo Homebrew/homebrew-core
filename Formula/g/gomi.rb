@@ -1,8 +1,8 @@
 class Gomi < Formula
   desc "Functions like rm but with the ability to restore files"
   homepage "https://gomi.dev"
-  url "https://github.com/babarot/gomi/archive/refs/tags/v1.13.0.tar.gz"
-  sha256 "64eb6d0c52652a015e0de24255c5b83d11cf505e8deb3b12d90773812603e854"
+  url "https://github.com/babarot/gomi/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "e1e8f28db030a7b9b81a78e57838336699142138e354c32a754d0f49177e6e0b"
   license "MIT"
   head "https://github.com/babarot/gomi.git", branch: "main"
 
