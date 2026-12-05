@@ -12,12 +12,12 @@ class Jupyterlab < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "0ece029315f472c8d405bafa691ce826bb1a6ba8d3eafca153ad95f535810e2d"
-    sha256 cellar: :any, arm64_golden_gate: "0d2de54e6c19a0fb8cb884d4d23f1f926edd72a3a368aecd4bf341134985052e"
-    sha256 cellar: :any, arm64_tahoe:       "61b98378583838c9eb187e3538fd72557d8aaa62d5d01360fe8e7bfb5b016d2e"
-    sha256 cellar: :any, arm64_sequoia:     "5133acacbc8629d94dddeee96ab68e8c9db3a509fe78caf80612c34942451056"
-    sha256 cellar: :any, arm64_linux:       "8bbc29901e7c40627c858ecdbe713492011a0ac7cdd9186ca8789a806223217a"
-    sha256 cellar: :any, x86_64_linux:      "b4156303afd1ba1c4c53cc66391d7f5369788af99f9c42fa8623072aa7ee27d4"
+    manifest_sha256 "158d09a40f0ac06cb6eafec78d67ba8114babcb8a59b641fb65353e9c3fa48bd"
+    sha256 cellar: :any, arm64_golden_gate: "f36110f56fbbbd27ba2feea061d3be4a38214772ba6df5aa35be979b9a0c3213"
+    sha256 cellar: :any, arm64_tahoe:       "7c014a899a63759309949b12de18d3ddf95ee7769bce8cfa8e503847cbe8cc22"
+    sha256 cellar: :any, arm64_sequoia:     "32be875ac2c799f237c93d4d0099a5ed9c6f8caafedf75044b9b494f5df3eaa2"
+    sha256 cellar: :any, arm64_linux:       "0a109ddefc1489c723286599c821c54b31db737e4b12ecf2af155c682ad2c337"
+    sha256 cellar: :any, x86_64_linux:      "6c3898518c3968bef13a7336b7e2978f79f605f87de95135df96584c9dfc9ac2"
   end
 
   depends_on "cmake" => :build # for ipykernel
