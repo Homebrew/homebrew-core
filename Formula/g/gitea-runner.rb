@@ -1,8 +1,8 @@
 class GiteaRunner < Formula
   desc "Official Actions runner for Gitea"
   homepage "https://gitea.com/gitea/runner"
-  url "https://gitea.com/gitea/runner/archive/v6.1.0.tar.gz"
-  sha256 "b44cc601dfdc12393aa8af42c886b5761af71d1d91a43a87d1380f5df24e3031"
+  url "https://gitea.com/gitea/runner/archive/v6.2.0.tar.gz"
+  sha256 "50376d8028984331ad18f56fb07ce50d9ec6a302774683a784467375d5aa2a3b"
   license "MIT"
 
   bottle do
