@@ -1,8 +1,8 @@
 class DuaCli < Formula
   desc "View disk space usage and delete unwanted data, fast"
   homepage "https://lib.rs/crates/dua-cli"
-  url "https://github.com/Byron/dua-cli/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "6ec2375fe0fbddacb464215a7029bbe9898c6b78ae182229660e3c3c729a6966"
+  url "https://github.com/Byron/dua-cli/archive/refs/tags/v3.1.1.tar.gz"
+  sha256 "772c589e0c7b016446b2261849d4b9d629197bd37193d2ca62935f145a54143a"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class DuaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "230b3d6b5284bcb2e3022fe5930c9ded72ff8a3120a7407ead316e85323bad14"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "647833e11d26aef973838e85879abfcf2829e74a452054358949e01083117f84"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7899db0f48d20df798fd1c6627f21cbd3d36ca1ee736bfe2b4e610a0439731d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfac79212d97db67be3e6c60a05f193a5c6d3f25294f9f16280e99af355c0c79"
-    sha256 cellar: :any,                 arm64_linux:       "7d5f72de0aaefd9c691c1f1f36460ffd2e26f47dfe5688a23c556193934d46a8"
-    sha256 cellar: :any,                 x86_64_linux:      "1e6bafc98662b5bbd7b1a9d3a99a1901b464a1d4440a6a20aa9380d9ebe3ba11"
+    manifest_sha256 "7190cb295b85730ac6ae9d9e092faf690d0dcce4bcfdb46fb6d0d0106f189c63"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2acc4ded2a922622a5c435b5e532ef0470b7038eed96c10c93ce7637e3a87df"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fd5d63431861d5007dfee2ceb21e7b6c9cc784fa7e3e6b08038cbf6ae94bf62"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba41b3e939c0f1885e7d13689c2d6a2618cb8646b6cca62b190271bd76f60174"
+    sha256 cellar: :any,                 arm64_linux:       "a7d38ef0cf6617b1bb4f9400ce31f5359d3d6cab2316e4b23963a92a9530aeff"
+    sha256 cellar: :any,                 x86_64_linux:      "3065767715205243f5540885405c9461f95e8f696f09cf6712aa9e1722682f41"
   end
 
   depends_on "rust" => :build
