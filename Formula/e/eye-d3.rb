@@ -10,9 +10,8 @@ class EyeD3 < Formula
   head "https://github.com/nicfit/eyeD3.git", branch: "0.9.x"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f88aed1bbb505543ca28f991962eace1c8c5b778b663845b91c8dcaf990cf27c"
-    sha256 cellar: :any_skip_relocation, all: "142ba7fcb3a819564420acfff7c4c0eca80fab07ab32a5bc2d78cf699a2fe9d3"
+    manifest_sha256 "1c353ca3d117981ba64bf436f7f9406886f4c2a7efb372e2c46cb3d8c89d6d60"
+    sha256 cellar: :any_skip_relocation, all: "5ca0d384b813fc981808985bca8d35b30420875205027f53cb99cfcafac978ba"
   end
 
   depends_on "python@3.15"
