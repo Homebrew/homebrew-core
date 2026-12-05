@@ -7,12 +7,12 @@ class Getparty < Formula
   head "https://github.com/vbauerster/getparty.git", branch: "master"
 
   bottle do
-    manifest_sha256 "163b33bf60f2cacb68d1c208e5bd5b3b2b71bd72522fc8240e8cf771bf8dc406"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6b34e0b877ff9b98aeeee28d37f1bea8f578b215d2653b91e75e143fa679d28"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6b34e0b877ff9b98aeeee28d37f1bea8f578b215d2653b91e75e143fa679d28"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6b34e0b877ff9b98aeeee28d37f1bea8f578b215d2653b91e75e143fa679d28"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca8a29610f13a0b04a48fdc606ed8d3e5055ddf2f0ff03e8953b9f93a0a9ff34"
-    sha256 cellar: :any,                 x86_64_linux:      "fcc291a97e45d13072c12566927ad680876e4d77acbf504115d414fea512a9cc"
+    manifest_sha256 "a37a1a91575faee0170488432062408c9a352f11a501aaadabff758c76fa5266"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e1f709ffdbbb731f918e14a70ad58aa6364d3551687f8b2b7fc6eb36f984d4c3"
+    sha256 cellar: :any,                 x86_64_linux:      "6df460ddfe99eeb5b2507d08fa5bd9929f5c5a16001a8117bef7563b22df7638"
   end
 
   depends_on "go" => :build
