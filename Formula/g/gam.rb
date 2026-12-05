@@ -14,12 +14,12 @@ class Gam < Formula
   end
 
   bottle do
-    manifest_sha256 "759175f45af3a519599c4dc6e733071b45fbfa32f419af5288f9f0e9e1d62936"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "672cb533879af8501eacb2f410ef4f2bf291600946a5975ac411b34340b75eaf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e43be7762db159be3bda5171b832b2ae01157d814f3ab248d4df25522aafb245"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c65e9d4031928640f394dc79c196d3378b9158091482fc8ec925fad7bc92359"
-    sha256 cellar: :any,                 arm64_linux:       "11635ef9b1b1485f39c1ec159a1fbd9f0f8809ac4a68b77cc919a56e85779421"
-    sha256 cellar: :any,                 x86_64_linux:      "8d8786ad6c0388b49708a28f38ef1cb0bd0587ff55db3d79369bb869d43626dc"
+    manifest_sha256 "270e7917450f67551bdedd92af93f5cafdaa770fa50174449d9ba1ee2fc49fff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24d53f254d4ecc19b676c95caaad16cf7226e9f951f5a915c8fcbfb279649737"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e566d184ff32fab224748d86b5bdadc84d278634b8eb6ac53b2cc483ab57552"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "abb676c1a8c8f23410a7fe211e06801128db00d772ebcb3978c5b70e382c7ef9"
+    sha256 cellar: :any,                 arm64_linux:       "b5aac91e90cc809ed8a6b945c26070b2889bc1aa884b3bc856019439b4e94873"
+    sha256 cellar: :any,                 x86_64_linux:      "771350f6fa9898b4c8f657185eee3a6015aacadf598a2de514ccb4e35a69f5d8"
   end
 
   depends_on "cmake" => :build # for pyscard
