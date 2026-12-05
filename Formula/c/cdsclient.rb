@@ -25,6 +25,9 @@ class Cdsclient < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "244a0d04795c89d1e51cdd4b671bf438c0698bb1177555122403cfa4c071079d"
   end
 
+  deprecate! date: "2026-12-05", because: :unreachable
+  disable! date: "2027-06-05", because: :unreachable
+
   allow_network_access! :test
 
   def install
