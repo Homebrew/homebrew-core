@@ -1,8 +1,8 @@
 class Biosig < Formula
   desc "Tools for biomedical signal processing and data conversion"
   homepage "https://biosig.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.4.src.tar.xz"
-  sha256 "9551f85ad8fd25d2e55e3c988f3dd7d025fde80e4e10e2e2f123123dd71e9e46"
+  url "https://downloads.sourceforge.net/project/biosig/BioSig%20for%20C_C%2B%2B/src/biosig-4.0.5.src.tar.xz"
+  sha256 "ff3467c823df711602ad79a556b8d00620e0bbd571fe498afb6a2624a279f640"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -44,7 +44,8 @@ class Biosig < Formula
     args = OS.mac? ? ["LD=$(CXX)", "SHAREDLIB=-shared"] : []
 
     system "./configure", "--disable-silent-rules", *std_configure_args
-    system "make", *args
+    # Skip the default `biosig4octave` tarball target, which fails to remove the no longer shipped `mexSOPEN.cpp`
+    system "make", "lib", "tools", *args
     ENV.deparallelize if OS.mac? && MacOS.version >= :sonoma
     system "make", "install", *args
   end
