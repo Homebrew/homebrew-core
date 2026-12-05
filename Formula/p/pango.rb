@@ -1,8 +1,8 @@
 class Pango < Formula
   desc "Framework for layout and rendering of i18n text"
   homepage "https://www.gtk.org/docs/architecture/pango"
-  url "https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz"
-  sha256 "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a"
+  url "https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz"
+  sha256 "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
   license "LGPL-2.0-or-later"
   compatibility_version 1
   head "https://gitlab.gnome.org/GNOME/pango.git", branch: "main"
@@ -16,13 +16,12 @@ class Pango < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9c36a5befce5dabda050c71a08134f4fe0369fc1a66973b6d5bce76eca41ea46"
-    sha256 cellar: :any, arm64_golden_gate: "99d7073e54a0a36b77d730b06103a232e88a8aab7d5fab8005fe3ccc248429c0"
-    sha256 cellar: :any, arm64_tahoe:       "9e58508e6ae06c08ab7cfe5fac5cb8b0899cfb7c1f24fbc6363d030319ff1780"
-    sha256 cellar: :any, arm64_sequoia:     "4fa58f7090be47c43b3d7411aa961bd0a67cf84850554f08eb7b0a41cab0b0e9"
-    sha256 cellar: :any, arm64_linux:       "18795525e3dadb306dc5625cfcbd75f78d2321f0c63a90ade06f69a1e197d609"
-    sha256 cellar: :any, x86_64_linux:      "29de9540633d5eff78b7cc37b5c40bad05ddeef1f50ceb7de8c762691f5a3a5e"
+    manifest_sha256 "91529cf81688900739fac8fc1568c44d192b283dcc437228af24f0d6567062b0"
+    sha256 cellar: :any, arm64_golden_gate: "328b2d13d4e94cea284d3e12316ae1385043858fb3b2507f02ec1e5c0b59d0b1"
+    sha256 cellar: :any, arm64_tahoe:       "5124177192af189175c2b684da72d2060f3838fc39a56f8ad80e9e779b6c0c5d"
+    sha256 cellar: :any, arm64_sequoia:     "378c657ca01cb935941b9f93e8346f6291d4af1f0ae7f556d0a6f826d8fbb866"
+    sha256 cellar: :any, arm64_linux:       "8e19c57e7911f017887fdc8e4190a556ef07e4d5118e79e9d4ad34affbb6440a"
+    sha256 cellar: :any, x86_64_linux:      "3425cfb0ac9f9c3b2fc099da03762dc8e539259767535edfb12ad2f9bf7674d5"
   end
 
   depends_on "gobject-introspection" => :build
