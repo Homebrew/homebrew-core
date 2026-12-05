@@ -6,8 +6,13 @@ class Cadubi < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4b5115b8919e185ed73a85bcffd8e83b7b9406e348583ffb83cd971e9032a3a9"
-    sha256 cellar: :any_skip_relocation, all: "9c2832e6449cf5fd7ebbadd2427732b242633ba5ad041046e94e80da63e963e6"
+    rebuild 1
+    manifest_sha256 "5325501ba08228ab183f8d6b33cff9a630378d879f46731db5620a409137cd69"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c9e733f0c86421334e37f5a9abdb0a7daca4baa1eef29eaebfd82700358c5ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c9e733f0c86421334e37f5a9abdb0a7daca4baa1eef29eaebfd82700358c5ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c9e733f0c86421334e37f5a9abdb0a7daca4baa1eef29eaebfd82700358c5ac"
+    sha256 cellar: :any,                 arm64_linux:       "ff1e863b0c9d9462fbab5b390780a9923fd9b08d2855be2d3b12815f16902a13"
+    sha256 cellar: :any,                 x86_64_linux:      "ab263233e1e036f39b22b9a1e231f2950d6df0a6833aaac3af4d0c62b255b075"
   end
 
   uses_from_macos "perl"
