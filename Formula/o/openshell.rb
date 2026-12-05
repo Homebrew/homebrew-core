@@ -4,6 +4,7 @@ class Openshell < Formula
   url "https://github.com/NVIDIA/OpenShell/archive/refs/tags/v0.1.11.tar.gz"
   sha256 "350edee6f3dcef4da264b3e71d95191264d9dc980d448a4e45d3fb4522983617"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/NVIDIA/OpenShell.git", branch: "main"
 
   livecheck do
