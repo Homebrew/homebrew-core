@@ -1,8 +1,8 @@
 class Kubetail < Formula
   desc "Logging tool for Kubernetes with a real-time web dashboard"
   homepage "https://www.kubetail.com/"
-  url "https://github.com/kubetail-org/kubetail/archive/refs/tags/cli/v0.18.2.tar.gz"
-  sha256 "07e3162f58acffc25fb7bb880936a4901272180198480859ad4930a21c0c840d"
+  url "https://github.com/kubetail-org/kubetail/archive/refs/tags/cli/v0.18.3.tar.gz"
+  sha256 "5381adffd8f92b51144885ac738b72f552fbf209f81450a05212213be6526f1d"
   license "Apache-2.0"
   head "https://github.com/kubetail-org/kubetail.git", branch: "main"
 
@@ -27,15 +27,19 @@ class Kubetail < Formula
   deny_network_access!
 
   def fetch
-    system "pnpm", "with", "current", "--dir", "dashboard-ui", "fetch", "--ignore-scripts"
-    cd "modules" do
+    system "pnpm", "with", "current", "--dir", "apps/web", "fetch", "--ignore-scripts"
+    cd "cli" do
       system "go", "mod", "download"
     end
   end
 
   def install
-    inreplace "Makefile", "pnpm install && pnpm build",
-                           "pnpm --offline with current install --frozen-lockfile && pnpm with current build"
+    inreplace "Makefile" do |s|
+      s.gsub! "pnpm install --frozen-lockfile",
+              "pnpm --offline with current install --frozen-lockfile"
+      s.gsub! "pnpm build",
+              "pnpm with current build"
+    end
     system "make", "build", "VERSION=#{version}"
     bin.install "bin/kubetail"
     generate_completions_from_executable(bin/"kubetail", shell_parameter_format: :cobra)
