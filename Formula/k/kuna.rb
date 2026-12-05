@@ -11,12 +11,12 @@ class Kuna < Formula
   end
 
   bottle do
-    manifest_sha256 "486ad05257692ac53c22ded4bedf82774c0cf7b59884a633b13b172085702bfd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b5314b907dc4f9bb16d96490233e0e3d26ee2dc30f14b5a44d5312c7ff9d0d8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "168cafa3c4c2b95d4d4edcf2b04dc0e7be1f0fea74a2daa0adb3cbb53acccc11"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "459af7bd3a2cf81fe07d09aee98d86d8e0886cd2fc817b2cde770703ce362e6d"
-    sha256 cellar: :any,                 arm64_linux:       "92df40b5281e1b20aba5462329bad6461bb59cec82f834cec0a63fa4a1fb8c13"
-    sha256 cellar: :any,                 x86_64_linux:      "7c3b1e5d9b8a8d1061e9d530c54dd34279cc5e3938096747a5d13b0951ed931f"
+    manifest_sha256 "d51aed9bbdc21f2f82510db12aafdb44e2835bad83f4cea947cac121f6e76369"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99ad02d388901010e4db824182152343aca2a96bd3386260d8b94f573162636e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f56341fb926fbfe02b4304f0be6319a40ed541ca314d957271885af415bf971b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e67104e94e997b731042ca490106e9f72426cad759c0201b165d1b8d2e63f7e2"
+    sha256 cellar: :any,                 arm64_linux:       "2bea34d5d95352f8563ecdec2193fb5bd30eaddd5cfd770002785be139dc3afb"
+    sha256 cellar: :any,                 x86_64_linux:      "c5a23bd8994789be58567d1c37926f84f3a67e3c272dacb00ab8e7a0bce14221"
   end
 
   depends_on "rust" => :build
