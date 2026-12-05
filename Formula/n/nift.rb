@@ -11,12 +11,12 @@ class Nift < Formula
   end
 
   bottle do
-    manifest_sha256 "c5f5f3ddbda8f92340b3bed06e4f619a5a1dcb381948c2d8fd467f7b11b30293"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c637828ac075b284da3a44e49d96732652d9f3763eacadeee137ccf6edea3dae"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eda0edbe84048db4e7c6751b23a4166c3ffabb9681e47447aedf96f1e3d9c149"
-    sha256 cellar: :any,                 arm64_sequoia:     "e0552aea8f5e1d30fd7cc9ae2b64d7ebc213623a65940020dc8a8aa652424819"
-    sha256 cellar: :any,                 arm64_linux:       "5592086e298322ca99b59b2e747e50ab788833ffcc28144648c9187edb68bcee"
-    sha256 cellar: :any,                 x86_64_linux:      "fa97eee937ba78bb6be439fa2f0037485590c4ad724347c020b73b30e2ff5d6e"
+    manifest_sha256 "314bbd02ecbcffbdacae467cdebb800c2654fcaee4ad7cb3c37e9019e3f43d24"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da204ee2d203fa2a882cf531e6af196f654fae1113adeeeca06b817f986baac5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2a81e0e9a451e74d844a7b317998047cc76db5942167bee71979ea17659ed5d"
+    sha256 cellar: :any,                 arm64_sequoia:     "9487545d81101503099ecda686dc42cd941a0580a894f6141ba1614819769968"
+    sha256 cellar: :any,                 arm64_linux:       "62a74aaa4ca3a9e81596a8f633c01aa51772602bb8b196ea8890835c2505af85"
+    sha256 cellar: :any,                 x86_64_linux:      "79cfa56ab173bb9bb8926f27480b33cddeb8e33f8681975491ae488e2b4747be"
   end
 
   uses_from_macos "python" => :build
