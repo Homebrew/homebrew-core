@@ -12,12 +12,12 @@ class BlockGooseCli < Formula
   end
 
   bottle do
-    manifest_sha256 "1a14226cb409be6ae1c3d320e66938919f74c8aa0da0dd99d4b6c2147cec1f41"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7786bd0baf63df5f08200167e99e3ad5f6d9cddad078f5c0af0b625e05189f00"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "120cc174024378eb31f3d2b407e7cba9a47d5d2f6556435514f02e189d1c4240"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99b41395f634b3e66494c3b8b95e8fb2da361b4c97738de0ccfc4d54308f0c68"
-    sha256 cellar: :any,                 arm64_linux:       "d1ecc0be8a52ca80da2c4a10e1dedf5f0822bb444b52bf108b3c6216645ed499"
-    sha256 cellar: :any,                 x86_64_linux:      "81db203f20d8667052e9c877052f3f0553abb7e3bf37df2094e303a86265d453"
+    manifest_sha256 "adefb8b4eb38b4b1a21d2f30bad590e82ecd2daf6e3e213338a4a351550c5be3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71c749165969df7e4a359db7c6aa0e1e0063917d93252a6bf3dee213a796a68d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3111b2b54b3c87faa881056eab46aba0cacddbc7b043b916ce0803502803baf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e616c53158e8c9803115d8950104cc06a52f2909807a08c55bbd20c51d7b9ac"
+    sha256 cellar: :any,                 arm64_linux:       "3822e94bd766a81f852f952e0be370d3e536e1386b29bec073f98bd668fb0814"
+    sha256 cellar: :any,                 x86_64_linux:      "4f8dc0ba4b98e6953b9177df7ccb17be1062993fc63401df6d7844507cdf42d3"
   end
 
   depends_on "cmake" => :build
