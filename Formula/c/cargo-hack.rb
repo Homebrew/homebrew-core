@@ -1,19 +1,18 @@
 class CargoHack < Formula
   desc "Cargo subcommand to provide options for testing and continuous integration"
   homepage "https://github.com/taiki-e/cargo-hack"
-  url "https://static.crates.io/crates/cargo-hack/cargo-hack-0.6.46.crate"
-  sha256 "610b45cb5e6170800c3cf7cedc020af3b8008dc1596633761f75436aa38cd051"
+  url "https://static.crates.io/crates/cargo-hack/cargo-hack-0.6.47.crate"
+  sha256 "6d4efbb42fc68b98a6e71adc08945c55f9c2f1ed469cd935b4494f78967a17e8"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/taiki-e/cargo-hack.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a0d5746f2fa5bcab29c6a98251a1bc16f1e1e72ba7a602af5ee14126f6b780d5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4832ba24b16b7ba02004adf2dca0a8906111b83dd45487cb9423b73cb70d3de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08c833bcfd850546eaa9ab41ba0808aa8943b1df7ba7f313dcc324c19c656b29"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5369b22798c58c87944f6ca3ed3d6523e706f1d2f9b1efbab4ce938230c95b21"
-    sha256 cellar: :any,                 arm64_linux:       "0a9a21ff368a1ff64d8c3f9ed354dcbb247f144d545c75381adacb377f108223"
-    sha256 cellar: :any,                 x86_64_linux:      "a3493e79bd6f6589179b9554be8a8b0f534d2104311fb020288f1545abff679b"
+    manifest_sha256 "6d6903a583e47902cb746e518f2343d0a7f17efa7c2edd81906b806d604d3dd1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68e2646cb1a96c74cdefdd4a4e2e730725e179c32e28dd1f76c93ff9aa74d27c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc0df840cc737747dd7624a0ed5690130dc177f286a2dd42bc0f6f04bbb66f47"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ff981e814cb90205a241ac132b79360c40f05ea58a3d1a51a84644fc28f053f"
+    sha256 cellar: :any,                 arm64_linux:       "f49505843fe32e8d9fc7d69392d33a38a2d4106b92ed3afe1eec5c674c7198bc"
+    sha256 cellar: :any,                 x86_64_linux:      "71aed99f6390035ec1ec96be40cab2c0ad3b4765c8eb2df52cfc58eb657d292d"
   end
 
   depends_on "rust" => :build
