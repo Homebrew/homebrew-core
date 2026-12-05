@@ -63,20 +63,19 @@ class Nrpe < Formula
     cp etc/"nrpe.cfg", testpath
     inreplace "nrpe.cfg", /^server_port=5666$/, "server_port=#{port}"
 
-    pid = spawn bin/"nrpe", "-n", "-c", testpath/"nrpe.cfg", "-d"
-    sleep 2
+    with_test_process(bin/"nrpe", "-n", "-c", testpath/"nrpe.cfg", "-d", signal: "SIGINT") do
+      sleep 2
 
-    begin
-      Timeout.timeout(1) do
-        TCPSocket.new("localhost", port).close
+      begin
+        Timeout.timeout(1) do
+          TCPSocket.new("localhost", port).close
+        end
+        pid_nrpe = shell_output("pgrep nrpe").to_i
+      rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Timeout::Error
+        flunk "nrpe did not start"
+      ensure
+        Process.kill("SIGINT", pid_nrpe) if pid_nrpe
       end
-      pid_nrpe = shell_output("pgrep nrpe").to_i
-    rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Timeout::Error
-      flunk "nrpe did not start"
-    ensure
-      Process.kill("SIGINT", pid_nrpe) if pid_nrpe
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end
