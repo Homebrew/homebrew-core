@@ -5,6 +5,11 @@ class Kuna < Formula
   sha256 "52ec6acb760fc19764d207623572bd26d5df53909e404184956a7bd26559027c"
   license "Apache-2.0"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "486ad05257692ac53c22ded4bedf82774c0cf7b59884a633b13b172085702bfd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b5314b907dc4f9bb16d96490233e0e3d26ee2dc30f14b5a44d5312c7ff9d0d8"
