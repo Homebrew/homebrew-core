@@ -7,12 +7,12 @@ class Mq < Formula
   head "https://github.com/harehare/mq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1a07d68040fddfd8507d3238f1933e5d667d338cdd2371e8b0bcc15b0c4efd5b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c86617e7f379e4669b32c8156b9338def1eebc5c8fbe9cd1cd7231f10a96c7f7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "456a42dd0a12a8d8d37afe5cd0fda575ac8ccf3ff69ea33b037632c57af46c57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4235809daee421f4f37de8fa8a19f47099a3136daca37e80fb0ea4027cbde5e1"
-    sha256 cellar: :any,                 arm64_linux:       "c86b34ab3e1f0e559087401684a9e412ed731131d3f9924b333bfc2d3520e771"
-    sha256 cellar: :any,                 x86_64_linux:      "58386ba55b4b54b2206a24f0e7206fd0d3017772d4e4a4372f118f9facd44be9"
+    manifest_sha256 "c9aae1b0d5c28791d953d0edad839e3b0f9cfea8e70b509824960b45cefbaa4a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da457e38339e72e542be108739e8c0a3c351c14ec828fd53e39196088d276afd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b3b14489c9957569ada9ca1b2fca0419b4f6f0c09b645871d41fe6d0864eabd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e276447679d669d6df7ed67ffe177f6cee7747e5f509797e38b6988000994915"
+    sha256 cellar: :any,                 arm64_linux:       "5eea43e5f8ba7e45dd467b851460ef0d9c168e004a684db8690304545c36e3c1"
+    sha256 cellar: :any,                 x86_64_linux:      "0310c9f169198a8ab2680cd8fd0b838daa7d20f15b89376fdf8e8d5c66f37d5a"
   end
 
   depends_on "rust" => :build
