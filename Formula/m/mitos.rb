@@ -1,8 +1,8 @@
 class Mitos < Formula
   desc "Fast and minimal text editor"
   homepage "https://mitos.computer"
-  url "https://github.com/mitos-editor/mitos/releases/download/v0.2.1/mitos-v0.2.1-source.tar.xz"
-  sha256 "c8723ee283415ed6de8d6daf8cc0086a5d15582b1b16b9499e8c63e653988bc8"
+  url "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-source.tar.xz"
+  sha256 "7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be"
   license "MPL-2.0"
   head "https://github.com/mitos-editor/mitos.git", branch: "main"
 
@@ -52,7 +52,7 @@ class Mitos < Formula
     assert_match "Mitos terminal application", shell_output("#{bin}/ms --help")
 
     health = shell_output("#{bin}/ms --health rust")
-    assert_match(/Tree-sitter parser:.*✓/, health)
-    assert_match(/Highlight queries:.*✓/, health)
+    assert_match(/parser.*loaded/, health)
+    assert_match(/Highlight.*queries.*found/, health)
   end
 end
