@@ -16,7 +16,7 @@ class Shfmt < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "52ad862164ace81ad756ba6cf326f2b691945e414135e694f1f1b33323eac8b0"
   end
 
-  depends_on "go" => [:build, :no_linkage]
+  depends_on "go" => :build
   depends_on "scdoc" => :build
 
   deny_network_access!
