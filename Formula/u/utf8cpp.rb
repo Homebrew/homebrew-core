@@ -1,8 +1,8 @@
 class Utf8cpp < Formula
   desc "UTF-8 with C++ in a Portable Way"
   homepage "https://github.com/nemtrif/utfcpp"
-  url "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "42c36e1ef1307b1186996e4644f9999970e26325670b99019f3408bf0d3c952a"
+  url "https://github.com/nemtrif/utfcpp/archive/refs/tags/v5.0.1.tar.gz"
+  sha256 "e9f2bf7fa5f6a0729cbdb9084658951a05016962c223924b956b1f0f1f607942"
   license "BSL-1.0"
   version_scheme 1
   compatibility_version 1
