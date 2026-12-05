@@ -38,6 +38,8 @@ class Cspice < Formula
   conflicts_with "enscript", because: "both install `states` binaries"
   conflicts_with "pwntools", because: "both install `version` binaries"
 
+  deny_network_access!
+
   def install
     # Use brewed csh on Linux because it is not installed in CI.
     unless OS.mac?
