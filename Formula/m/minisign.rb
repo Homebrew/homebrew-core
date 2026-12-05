@@ -1,8 +1,8 @@
 class Minisign < Formula
   desc "Sign files & verify signatures. Works with signify in OpenBSD"
   homepage "https://jedisct1.github.io/minisign/"
-  url "https://github.com/jedisct1/minisign/archive/refs/tags/0.12.tar.gz"
-  sha256 "796dce1376f9bcb1a19ece729c075c47054364355fe0c0c1ebe5104d508c7db0"
+  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.0.tar.gz"
+  sha256 "32d44d4b093a10ee428e2fe2180e01368cb4cf23e287651c2995ecc12706cdfb"
   license "ISC"
 
   bottle do
@@ -50,11 +50,10 @@ class Minisign < Formula
       w.close
       Process.wait(pid)
     end
-    assert_path_exists testpath/"minisign.pub"
-    assert_path_exists testpath/".minisign/minisign.key"
+    assert_path_exists testpath/"minisign2.pub"
 
     PTY.spawn(bin/"minisign", "-Sm", "homebrew.txt") do |r, w, pid|
-      refute_nil r.expect("Password: ", timeout), "Expected password input"
+      refute_nil r.expect("Password (#{testpath}/.minisign/minisign2.key)", timeout), "Expected password input"
       w.write "Homebrew\n"
       r.read
     rescue Errno::EIO
@@ -64,6 +63,6 @@ class Minisign < Formula
       w.close
       Process.wait(pid)
     end
-    assert_path_exists testpath/"homebrew.txt.minisig"
+    assert_path_exists testpath/"homebrew.txt.minisig2"
   end
 end
