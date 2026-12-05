@@ -1,8 +1,8 @@
 class Conduit < Formula
   desc "Streams data between data stores. Kafka Connect replacement. No JVM required"
   homepage "https://conduitio.github.io/"
-  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "4c1d4e556a404efbde124cc827ce874ddd2d4ca55cfe22f5734ffc19042ca730"
+  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.22.1.tar.gz"
+  sha256 "dec02a6d3e8d9a1a08072f7d0d7d2a0f4a6f055736ee7a12a6177ff1993d734f"
   license "Apache-2.0"
   head "https://github.com/ConduitIO/conduit.git", branch: "main"
 
