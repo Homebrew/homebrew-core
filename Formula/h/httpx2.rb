@@ -8,8 +8,8 @@ class Httpx2 < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "5e0f3d68f7c3f006ea83287363c409b4c5e2bda2477f5d7952d88167c4c494f6"
-    sha256 cellar: :any_skip_relocation, all: "00b4ead670e33385dd9ebccfbf2bf86cc9ef42fdb512dae17e64d0b5bba613af"
+    manifest_sha256 "f7086080cc25f7b131fda622c4e119813a8842fd9d29922b03549addb5c3a8de"
+    sha256 cellar: :any_skip_relocation, all: "9dfdb2d5075df8cd3ac35b063ae8c2ef60b8e0bb8e33711788f593537c22cc46"
   end
 
   depends_on "python@3.15"
