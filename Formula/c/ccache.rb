@@ -32,7 +32,7 @@ class Ccache < Formula
   depends_on "zstd"
 
   on_macos do
-    depends_on "llvm" => [:build, :no_linkage] if DevelopmentTools.clang_build_version <= 1400
+    depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1400
   end
 
   on_linux do
