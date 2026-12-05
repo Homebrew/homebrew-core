@@ -1,19 +1,17 @@
 class LsHpack < Formula
   desc "HTTP/2 HPACK header compression library"
   homepage "https://github.com/litespeedtech/ls-hpack"
-  url "https://github.com/litespeedtech/ls-hpack/archive/refs/tags/v2.3.5.tar.gz"
-  sha256 "430a1a36029e0ae1c81eaa0b2356920f1e65fde1cdd722351c671ebe513b7a96"
+  url "https://github.com/litespeedtech/ls-hpack/archive/refs/tags/v2.4.0.tar.gz"
+  sha256 "2139dda7f4f45b6d4217ca8a2307104df05497a887a40fa6f4a6da65799c56ce"
   license "MIT"
 
   bottle do
-    manifest_sha256 "24e221fff850f80c9c14eaf702c7b729d4e94f35dd0fe40f882339899d8ca047"
-    sha256 cellar: :any,                 arm64_golden_gate: "64837ad3bd3c7480dc21f3cf34e7a6d6ee28c1c9519795fa2c6bf7f1baaa2298"
-    sha256 cellar: :any,                 arm64_tahoe:       "1e9c54570dbe137cbebfb5d7fb4ac142305e907baac4b3143601bf9377963589"
-    sha256 cellar: :any,                 arm64_sequoia:     "2210697f2a76087a665c87ce4c7d1f61a0cabc7c6629a3a533dfbe2a5437241f"
-    sha256 cellar: :any,                 arm64_sonoma:      "0828958f22dfcf643cd04d89e4722252ba5ec1f5cbce07ebc617b9d06500ce20"
-    sha256 cellar: :any,                 sonoma:            "0db67bc747169d4d1cbd5ca392087a999bc1d685174d884f969fc218be5c1051"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b4647ce2255e0b71bb050c04d4d6c54907fdc13440005a1e8867b76074f420a9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a62bc271fe85f47c2bfdd282938e0b531f325731780ef93bb381d49377600f8f"
+    manifest_sha256 "9e0c921799649cf1b730f047aa8e7b241cbb5c9958912d295444535a559b8f59"
+    sha256 cellar: :any, arm64_golden_gate: "b61824263191d0c5807ed36c7cd735c4d5561e685d1d8c2d85e8ac2214454e95"
+    sha256 cellar: :any, arm64_tahoe:       "aad03d86a64f6fea82b7bc3d82a4ec57b5761d428c31bb0758f5b2298fdc328f"
+    sha256 cellar: :any, arm64_sequoia:     "046ea4a0ac59f613fbfdc91caac4f283c4c027aa2e2196baaec9388187f70adf"
+    sha256 cellar: :any, arm64_linux:       "f4bd1aae4b925fbe4d0a72308bf44eb6a887e65cf0e581e6f8cb112276b5f029"
+    sha256 cellar: :any, x86_64_linux:      "8afa89800af507c6cb9dedd8142553e0737de67f5bf1b075384d5b19a4298231"
   end
 
   depends_on "cmake" => :build
