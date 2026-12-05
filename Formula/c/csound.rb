@@ -55,6 +55,8 @@ class Csound < Formula
   # https://github.com/csound/csound/pull/3555
   patch :DATA
 
+  deny_network_access!
+
   def install
     rpaths = [rpath]
     rpaths << rpath(target: frameworks) if OS.mac?
