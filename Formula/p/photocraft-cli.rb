@@ -1,8 +1,8 @@
 class PhotocraftCli < Formula
   desc "Headless PhotoCraft engine to convert, inspect and batch-edit images"
   homepage "https://getartcraft.com/apps/photocraft"
-  url "https://github.com/storytold/photocraft/archive/refs/tags/v0.23.1.tar.gz"
-  sha256 "66786e5b1e88bff0a1f04ab5073be50faa7e65b3cdebcbd679e1837ff52a82c6"
+  url "https://github.com/storytold/photocraft/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "273c6b5ca1323f9f3637edd5e4321c60dc9c480fb86b50756bf82de5660793a7"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/photocraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class PhotocraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "c50ccc4b4ada1c32d00a0e39d216a9661447ec168d977a3034d7e1b9a4c304cf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "336ce07304dbd2d0aaa476f4874b546e210b3ac8390035544c403f0c30400f5d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "baa0925451b02065313f5b74adc4bf9bf1cf09837062dff070df5fc37589e69d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63772af98b484543c7272d2f7713b4cb9556e1dc76b775dde2df19445746e11d"
-    sha256 cellar: :any,                 arm64_linux:       "b4d4f4115a10f1f3278e0a3cffe9c9aa89104db02ef992f688e6b7b5dea87d27"
-    sha256 cellar: :any,                 x86_64_linux:      "39556b6289875cee0447b82ea04824ccf3892d42992a3fb28fded71f9b41cdd6"
+    manifest_sha256 "031172be58b052b1443f12439d99ab65986f1d6ec1a03802f6f14aeb51c2aa58"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "977459b5e1cb7dc4c4d3a84f38e90f1ba4ae89f9ca83caba6b99a7c62381b53c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a315f6da6daa9a9fe5d4258b8b06594eac0e973760b66306f07d4a82f3d1c645"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "379053a42dcc6c74ac92f945f49220b8927628b1d405fc605c80d0c5fb997075"
+    sha256 cellar: :any,                 arm64_linux:       "38e31477aba8d74c74ff6f8e09b108a7fffdfc8c85b2ae88bbb6bfb79923aa61"
+    sha256 cellar: :any,                 x86_64_linux:      "008c588ef176fbe92271225e2c0e1eb4238b3891be7ff3110144d1d7f660b173"
   end
 
   depends_on "rust" => :build
