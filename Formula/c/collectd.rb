@@ -1,20 +1,10 @@
 class Collectd < Formula
   desc "Statistics collection and monitoring daemon"
   homepage "https://collectd.org/"
+  url "https://github.com/collectd/collectd/releases/download/collectd-6.1.3/collectd-6.1.3.tar.bz2"
+  sha256 "83ca9cde235002acccee04a41365567837fb8567ea993993b00de5978cb737c5"
   license "MIT"
-  revision 11
   compatibility_version 1
-
-  stable do
-    url "https://storage.googleapis.com/collectd-tarballs/collectd-5.12.0.tar.bz2"
-    sha256 "5bae043042c19c31f77eb8464e56a01a5454e0b39fa07cf7ad0f1bfc9c3a09d6"
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      file "Patches/libtool/configure-big_sur.diff"
-      type :unofficial
-    end
-  end
 
   livecheck do
     url "https://www.collectd.org/download.html"
@@ -44,7 +34,6 @@ class Collectd < Formula
   depends_on "libtool"
   depends_on "net-snmp"
   depends_on "protobuf-c"
-  depends_on "riemann-client"
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
@@ -66,7 +55,6 @@ class Collectd < Formula
     args = %W[
       --localstatedir=#{var}
       --disable-java
-      --enable-write_riemann
     ]
     args << "--with-perl-bindings=PREFIX=#{prefix} INSTALLSITEMAN3DIR=#{man3}" if OS.linux?
 
