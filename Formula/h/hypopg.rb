@@ -1,10 +1,9 @@
 class Hypopg < Formula
   desc "Hypothetical Indexes for PostgreSQL"
   homepage "https://github.com/HypoPG/hypopg"
-  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.5.tar.gz"
-  sha256 "9d1981af0c55ac75ab4e2648e0050ee626c1af4c68b24259e3c744ff5211ce49"
+  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.6.tar.gz"
+  sha256 "29501c5815c6adfd6f63a08c00ecb61ae04d9355053e72b51b1acae5a9513a3e"
   license "PostgreSQL"
-  revision 1
 
   livecheck do
     url :stable
