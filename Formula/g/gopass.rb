@@ -1,8 +1,8 @@
 class Gopass < Formula
   desc "Slightly more awesome Standard Unix Password Manager for Teams"
   homepage "https://www.gopass.pw/"
-  url "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5.tar.gz"
-  sha256 "b5f335af9a52af3844eb04ae2a983d36e126da5199c66c83705fc95b0b1dd967"
+  url "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6.tar.gz"
+  sha256 "78cf9ccfadfa220a7526fe1c2ea0504e186ab9337c5ca7d3a9da1d0765daa6a1"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gopasspw/gopass.git", branch: "master"
