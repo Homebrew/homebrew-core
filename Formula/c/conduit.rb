@@ -1,8 +1,8 @@
 class Conduit < Formula
   desc "Streams data between data stores. Kafka Connect replacement. No JVM required"
   homepage "https://conduitio.github.io/"
-  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.22.1.tar.gz"
-  sha256 "dec02a6d3e8d9a1a08072f7d0d7d2a0f4a6f055736ee7a12a6177ff1993d734f"
+  url "https://github.com/ConduitIO/conduit/archive/refs/tags/v0.22.2.tar.gz"
+  sha256 "be01ec15dc8ff4de2c41ef233e854317277fd42d8edc077ad8d8f876c6e16877"
   license "Apache-2.0"
   head "https://github.com/ConduitIO/conduit.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Conduit < Formula
   end
 
   bottle do
-    manifest_sha256 "1bbfe966172bc6f7b8e2853f06f92d78fcbfa2500fef0a2aea539029915cf142"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d916e59a7942f9690b3eeed23628efbdda02e4c0c07c86478479ab01774f58f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e87e9d5edb9a629db0c355c38193957c18c7b8b2c38926ca4d8e92d329330329"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09b20dac93f5d765714a8d456387f7178c7f41a92311b82f8819db684b5fd159"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d60acc9e8ee59992e642c4e2a5ef43ec3417b17a84eee07420400c49e3b87efd"
-    sha256 cellar: :any,                 x86_64_linux:      "18d8a8913a235b54d1be8d501474c5a826d3e7ac9ba59774aadab17d2a009bcb"
+    manifest_sha256 "5a0be3007f78d031366c1b73253cf3be28fcf105a88f098167958d977e78fa65"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d68850d3335881f2c48c0dda73f5a6d6263732c5f83811d79c2a98396b0d35b1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7b4370b28f8a0aa99cf6aa6110736b7138adb02d4c3c1b819e047c8faa1fccb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "919a2dc83bf36a0976022cc8be3034c4fb9ab0d79089e71b2bc18ca2c8f1f7be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3e6d70dadaad22218decf6a49bd0875f70a71e3b2658719bf08a375310447322"
+    sha256 cellar: :any,                 x86_64_linux:      "c31bfc73e68b72d67af4ff957ba4097ee49de073af6cb5e431cf7b1291fb06c4"
   end
 
   depends_on "go" => :build
