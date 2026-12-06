@@ -1,16 +1,16 @@
 class M1ddc < Formula
   desc "Control external displays (USB-C/DisplayPort Alt Mode) using DDC/CI on M1 Macs"
   homepage "https://github.com/waydabber/m1ddc"
-  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.3.tar.gz"
-  sha256 "9e4581dc2b3b6b4b1bcd3c8fca5ca45b6bb217a609349bd352751212c0de21e8"
+  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "180f9d922fb41e5cf8334ab7902232110c4a31006094425393bbfbb7647d038b"
   license "MIT"
   head "https://github.com/waydabber/m1ddc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c0be968a5788ab8eec3fc9fb16ef25b39040ba4df7dad0682cf36ac234c03b4d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f203efb2d8b0b3b3187a7fdfe9334e85e3b3be094459308c31cebd878e59b185"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5755f7891e4d2c3f6d9f9b257c4e08178c762d88778356434a80c05535c31085"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6067f0eba98aa7f2261f1af069d3c39ba6ecbd44adad4e7470e758ad07b855b6"
+    manifest_sha256 "8278f82db70431652d1e7e0a6c141782e825cd61394630c2f4b1d097788721e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c3942c00014d573408a5118ad7a54997ed16f034b8abd8a3105aa4193d881b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c63f1d81b017555698fe488a7d7899eaadc8db51b4a135a4bee4ab95a75ac459"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4eb8628e29bab322d6cbc2c73a9f1de90f0cd2b0fe099ad1585fcf2eb8966809"
   end
 
   depends_on arch: :arm64
