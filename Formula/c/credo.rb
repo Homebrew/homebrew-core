@@ -18,12 +18,16 @@ class Credo < Formula
 
   depends_on "elixir"
 
+  deny_network_access!
+
+  def fetch
+    system "mix", "deps.get", "--only", "prod"
+  end
+
   def install
     ENV["MIX_ENV"] = "prod"
-    ENV["MIX_HOME"] = buildpath/".mix"
-    ENV["HEX_HOME"] = buildpath/".hex"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
 
-    system "mix", "deps.get", "--only", "prod"
     system "mix", "compile"
     system "mix", "escript.build"
 
