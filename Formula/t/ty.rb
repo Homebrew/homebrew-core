@@ -1,18 +1,18 @@
 class Ty < Formula
   desc "Extremely fast Python type checker, written in Rust"
   homepage "https://docs.astral.sh/ty/"
-  url "https://files.pythonhosted.org/packages/69/81/565588d19a3733a3e4a37905ea493deae5eb1b5dca004eecb50ee9eb6f25/ty-1.1.0.tar.gz"
-  sha256 "d40e412870628ed0c30db26730a35e0034df10cae6e57a91b955fd431217aead"
+  url "https://files.pythonhosted.org/packages/71/9e/a903fa1846395c643f101398bdb73b4efbee5f7480c3333c45f8f2236de9/ty-1.2.0.tar.gz"
+  sha256 "d61897ac30eb93be3e5bf70a3f51f96a07e0fedfd500a39eae50d578e8a92b16"
   license "MIT"
   head "https://github.com/astral-sh/ty.git", branch: "main"
 
   bottle do
-    manifest_sha256 "221c53ec143e9755c9cf49a2a66cc4f14c60d6792f7e60e7ccee3859f89a0fd3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "87fa60728290fd742e2c5693426dfde83fca14fc9a914ddfabf781fb96fa2ada"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7428c24853eee8c49eced0cdbfc6b58d1898d15ac4945c359c1a3bf73427ad8c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa020ed2fa01bd5a2cc2d1b5eb317ba1019c0f9301899b661d89482aefd1b823"
-    sha256 cellar: :any,                 arm64_linux:       "7566796cf08d6345745fe2180fa219191d26f0c38f10ecbe148cad7ffa7622b2"
-    sha256 cellar: :any,                 x86_64_linux:      "9120c926fd88bae0eb1ebdf718baafe80c546277bdb96148ce7752bfcbd2587a"
+    manifest_sha256 "2e74cff334ee2b657025e8d90e62a18965ba9a00f1c3309ef7c8a809e26ebf50"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d899aad3d8c42a30a81eab8deb3833221d2798781392a47aef485718c08181ab"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5db2e37b56ab40bb15e825385c24894a85b1444275497bade3e40164373666f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b841777a3a79d949543542ace519dc1ed825450a62c62825daea2999ee975690"
+    sha256 cellar: :any,                 arm64_linux:       "44a5c91f5ed83d8001f6dedca71c021e3fa8d9ef30dca178b4d63c9e5ad9203a"
+    sha256 cellar: :any,                 x86_64_linux:      "a5b0b0d133a7c1b260ae6b296fdedf96d43825642acb5e62d08efa2ffdceec2a"
   end
 
   depends_on "rust" => :build
