@@ -1,8 +1,8 @@
 class Geni < Formula
   desc "Standalone database migration tool"
   homepage "https://github.com/emilpriver/geni"
-  url "https://github.com/emilpriver/geni/archive/refs/tags/v1.3.3.tar.gz"
-  sha256 "4b12e63bf71e283381d923f108f1a48e52fe7e16ffcb21a082d2deb89e74e023"
+  url "https://github.com/emilpriver/geni/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "2a57169850dded856604ff39f58e935b8678cc59b4d29be116a53557dc040d4a"
   license "MIT"
 
   bottle do
