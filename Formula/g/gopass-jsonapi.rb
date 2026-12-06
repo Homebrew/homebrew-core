@@ -1,18 +1,18 @@
 class GopassJsonapi < Formula
   desc "Gopass Browser Bindings"
   homepage "https://github.com/gopasspw/gopass-jsonapi"
-  url "https://github.com/gopasspw/gopass-jsonapi/archive/refs/tags/v1.17.5.tar.gz"
-  sha256 "1c04aa5497c8597a4caa689387ee4e625575ad3db82a1ff89f9d57f75eac1c0a"
+  url "https://github.com/gopasspw/gopass-jsonapi/archive/refs/tags/v1.17.6.tar.gz"
+  sha256 "b699f9c2f6dc2f65f0eb9423928c9199a3bb383f353937bbc75d23edb4aa474c"
   license "MIT"
   head "https://github.com/gopasspw/gopass-jsonapi.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bb91bc6e9c8004c8cd50d5e0d5ef68089150b749d043e0a702b05ca75e5c2e6d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "201bf2f309db0ee1f2bfbd744d6adb42d689263a482d7524127fd3907134e0f6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aee8453bd9b1ef5c7e6116ee0b15923d7b8eae66da20583634b529c9b9fce1a4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e922206f6044877e6409ed780b4eb4522db4ca2a4565bb24f3986e779235d0a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "63c9a10073b972b2655eba80222bfc2b75dd7eece29a87f96c26228e9d2477e5"
-    sha256 cellar: :any,                 x86_64_linux:      "acf4eb62a092f079253cdcde78f6efc172fd0594586a167c6b56547eac0d725d"
+    manifest_sha256 "ad46fa6f0feb51e95b0e75890a8b1121de719ffb314cbbfec892dbdbd4f3aac2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c20f9f920ed95630716688db5c16480c3542dad0ef95b7b1848303734b622a09"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44d8ae76635e3be6844e39c9001e06bc7729649244a43d6e8fd9c543e45b2827"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a6135d74e93a421b26af206a3615a9f97224c11bf911bef8fe8cabe512b0afc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f390161e9d5da2d20bae22c29d62e0d54d9063bc79ad202fbe8d988d6d2ef06e"
+    sha256 cellar: :any,                 x86_64_linux:      "7920ef9446ec70c991196306423b4206a4e00162bdd514490ca594b3279f80f8"
   end
 
   depends_on "go" => :build
