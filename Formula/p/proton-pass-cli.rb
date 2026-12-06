@@ -42,13 +42,9 @@ class ProtonPassCli < Formula
     # Most operations require an authenticated session or keyring access.
     ENV["PROTON_PASS_KEY_PROVIDER"] = "fs"
     output_log = testpath/"output.log"
-    pid = spawn bin/"pass-cli", "login", [:out, :err] => output_log.to_s
-    sleep 5
-    assert_match "Waiting for authentication to complete", output_log.read
-  ensure
-    if pid
-      Process.kill "TERM", pid
-      Process.wait pid
+    with_test_process(bin/"pass-cli", "login", [:out, :err] => output_log.to_s) do
+      sleep 5
+      assert_match "Waiting for authentication to complete", output_log.read
     end
   end
 end
