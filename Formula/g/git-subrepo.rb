@@ -17,6 +17,9 @@ class GitSubrepo < Formula
     sha256 cellar: :any_skip_relocation, all: "2b36a28dabe54ae8570223cf276739f8692c3ca72b28e96fcd2f74a819a46736"
   end
 
+  deprecate! date: "2026-12-06", because: :checksum_mismatch
+  disable! date: "2027-12-06", because: :checksum_mismatch
+
   depends_on "bash"
 
   on_macos do
