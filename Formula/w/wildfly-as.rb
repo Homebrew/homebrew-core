@@ -75,6 +75,9 @@ class WildflyAs < Formula
     end
   end
 
+  # netty enforce-tools fails during build even after `mvn dependency:go-offline`
+  allow_network_access! [:build, :test]
+
   def build_artemis_native
     libdir = buildpath/"modules/system/layers/base/org/apache/activemq/artemis/journal/main/lib"
     on_macos do
