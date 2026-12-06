@@ -2,8 +2,8 @@ class Goreleaser < Formula
   desc "Deliver Go binaries as fast and easily as possible"
   homepage "https://goreleaser.com/"
   url "https://github.com/goreleaser/goreleaser.git",
-      tag:      "v2.20.4",
-      revision: "b642cc30205254c46a1caed3d24668acfef3a3e0"
+      tag:      "v2.20.5",
+      revision: "1ec3e871b52d9b0783d55e07d05f456a6b461755"
   license "MIT"
   head "https://github.com/goreleaser/goreleaser.git", branch: "main"
 
