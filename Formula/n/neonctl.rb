@@ -6,12 +6,12 @@ class Neonctl < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "cd7727832de6200af880b51f2d6698b17527fa9c7fcccb095fb0d9dd8b83a1cf"
-    sha256 cellar: :any,                 arm64_golden_gate: "7cad5f4ce7d2a17b6d0a01135ddb140bef5820858f80bac7bd12dbd9b0554f20"
-    sha256 cellar: :any,                 arm64_tahoe:       "7cad5f4ce7d2a17b6d0a01135ddb140bef5820858f80bac7bd12dbd9b0554f20"
-    sha256 cellar: :any,                 arm64_sequoia:     "7cad5f4ce7d2a17b6d0a01135ddb140bef5820858f80bac7bd12dbd9b0554f20"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "681b594e1fb66753dfd1c4ed61cca3b96cf57252b93c85f608c56f476c940344"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "28005d3147962ab101a2f48499b1549099ebdbd99a06def17e447c6a964d145d"
+    manifest_sha256 "20773be20eb1b67468e05c603266f875438e2d00773f15f890c09b30f996d0b3"
+    sha256 cellar: :any,                 arm64_golden_gate: "dd30b07e21bce8ec61149eb67be1fa6c86fc986f1ed1a4b58bf91034f46d665a"
+    sha256 cellar: :any,                 arm64_tahoe:       "dd30b07e21bce8ec61149eb67be1fa6c86fc986f1ed1a4b58bf91034f46d665a"
+    sha256 cellar: :any,                 arm64_sequoia:     "dd30b07e21bce8ec61149eb67be1fa6c86fc986f1ed1a4b58bf91034f46d665a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e9c69b956251b6249c5d939f6cfa4cd38a87810170b92aae4e0f7f4344b2fd5d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6e0c3e3fdd12e46fcc124baefe631abc121e704f973b71be9298cf74403c7e13"
   end
 
   depends_on "esbuild" # replaces the bundled copy
