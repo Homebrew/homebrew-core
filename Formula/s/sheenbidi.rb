@@ -1,8 +1,8 @@
 class Sheenbidi < Formula
   desc "Fast and stable implementation of the Unicode Bidirectional Algorithm"
   homepage "https://github.com/Tehreer/SheenBidi"
-  url "https://github.com/Tehreer/SheenBidi/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "86c56014034739ba39a24c23eb00323b0bf6f737354f665786015fca842af786"
+  url "https://github.com/Tehreer/SheenBidi/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "623545ee563622f60e87a8bdb9c4ae708d979416dcaad10d497ac06c5cd5dac1"
   license "Apache-2.0"
 
   bottle do
