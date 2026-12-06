@@ -1,8 +1,8 @@
 class Lisette < Formula
   desc "Language inspired by Rust that compiles to Go"
   homepage "https://lisette.run"
-  url "https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.13.1.tar.gz"
-  sha256 "87a479e2bb6c70da7cc9321bfd48a41cf85bab9c052a60ecba1633cb92fe8b45"
+  url "https://github.com/ivov/lisette/archive/refs/tags/lisette-v0.13.2.tar.gz"
+  sha256 "331ebfca7e27f00df831d364d5be2083570ed6cbb876942d7e9b1c92de145dcb"
   license "MIT"
   head "https://github.com/ivov/lisette.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Lisette < Formula
   end
 
   bottle do
-    manifest_sha256 "1a722482fb44cde5478bf21e081afd3f0f6242b9d128b74db1e324de1e2a8093"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d69a449e1dae49ce8a4cef64debd0ed8ccab9db77ccb6dcd08c7d2e69f819af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61453a0ea15805fb6bd7c7587b469db8008d1fb57c52413943277067af28d4f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ce2934b9810bf086903efcdea44a8d7252af646e7491d9a9cc1aaea8d5fbbcb3"
-    sha256 cellar: :any,                 arm64_linux:       "c362211f041d0b7754d59d31a32257fd276c2d0e299e0208a8300a2949b3f89b"
-    sha256 cellar: :any,                 x86_64_linux:      "69157927d5664081fe00afca4700815767e3fe77678ec491ab9b84afef4e8d07"
+    manifest_sha256 "668b7ce61d14a725049790a211b4ebd56dc99722e4a2e95e823407b588a2211b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3726522777461baeed98766a733baecb067246647c3377b00b684e35c143840d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac9e6cc7fa68621bdb873f81e9fc1fa077c1d46fcb0ce5d619a61ce23f228973"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "302c386d45d7cae8b25ce68adf08c83ccb46827514b23cef1b688f21c80657ad"
+    sha256 cellar: :any,                 arm64_linux:       "546132c7a2856a289168af111a7c041b96a9e7fcdd03fc7a3f0468593faf4384"
+    sha256 cellar: :any,                 x86_64_linux:      "00c25be4a12d57ac8b8cae7a4930b1fe3eaf928c42da9d39ef23e63086b1a10c"
   end
 
   depends_on "rust" => :build
