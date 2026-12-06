@@ -10,13 +10,12 @@ class PreCommit < Formula
   head "https://github.com/pre-commit/pre-commit.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a8e4eee67b6082ee2a567953d5647b4699f798770bec424c4ae55ff63384122c"
-    sha256 cellar: :any, arm64_golden_gate: "30b05af7806195b8a424d967d934488078812b5c2f0d1edb2d4f79d02ef4fcc2"
-    sha256 cellar: :any, arm64_tahoe:       "e3b0a2e53a13db0e2936387330b0520946d4d7e496033eaf419cdd5a3c503691"
-    sha256 cellar: :any, arm64_sequoia:     "48a3d76cad39723858f06144bed43ae0eb2399d253665906b6b8f74d284997bf"
-    sha256 cellar: :any, arm64_linux:       "f0a583a4c58ba2ff6798850260d1a7a445b40280291ea307becf85a69172661e"
-    sha256 cellar: :any, x86_64_linux:      "52e26653db585e80f93de5e2c1417e8a32d1cdb5df93dd87a5c160a673d817a9"
+    manifest_sha256 "847091d387ee81e2fe82f4ffe9b6dd5614e4074fbb21d695c78ffb7afd5bd5f0"
+    sha256 cellar: :any, arm64_golden_gate: "cb2c591a19d0a828ff506b4ba1a02a894014c45280e163a84b27b664f67d5115"
+    sha256 cellar: :any, arm64_tahoe:       "664f5ca6c68181405b57f47e4465215def4d15e5a18b1fe7b8452cb99d0cca56"
+    sha256 cellar: :any, arm64_sequoia:     "b591ce7f87d2b6ae1929ebe70f1742d6c3e84ae2137237f39324189e000f2020"
+    sha256 cellar: :any, arm64_linux:       "b903ff859659a677e35c8bd704a5dd6260d7a589a3305c3bc0110d30b036ffe9"
+    sha256 cellar: :any, x86_64_linux:      "0e928e2ae41b3730cb8b9f220054267c009266d8acfccce46ea8eac4bd5d797e"
   end
 
   depends_on "libyaml"
