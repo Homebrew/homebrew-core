@@ -1,8 +1,8 @@
 class Amy < Formula
   desc "Nostr client from the Amethyst project"
   homepage "https://github.com/vitorpamplona/amethyst"
-  url "https://github.com/vitorpamplona/amethyst/releases/download/v1.21.0/amy-1.21.0-jvm.tar.gz"
-  sha256 "541e2a4c21ac439032f65a5e5c6c5fdff3b872176e1c1ab21acdc5894aab4779"
+  url "https://github.com/vitorpamplona/amethyst/releases/download/v1.22.0/amy-1.22.0-jvm.tar.gz"
+  sha256 "d71e5099a8583ddd79872bd5357c4577426ac9e3621edf27a086209d06ac9013"
   license "MIT"
 
   bottle do
