@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-4.1.tar.bz2"
-  sha256 "3f4a2c6ac201dc03eaf4b2ca2591376f2d9531e0b6d1407a554c48a965cfdb39"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.2.tar.bz2"
+  sha256 "8d22734505f7dba923ead9fd8d27b032190e64243206ff95bce727e5909377d5"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -67,8 +67,8 @@ class GraphTool < Formula
                 extra_packages: "zstandard"
 
   resource "zstandard" do
-    url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
-    sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+    url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
+    sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
 
   def install
