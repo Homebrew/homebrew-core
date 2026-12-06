@@ -1,8 +1,8 @@
 class AgentDeck < Formula
   desc "Terminal command center for AI coding agents"
   homepage "https://github.com/asheshgoplani/agent-deck"
-  url "https://github.com/asheshgoplani/agent-deck/archive/refs/tags/v1.16.42.tar.gz"
-  sha256 "483c0cda0887695359c67525ce808292f3eca57731cce3b962f3a51ad3117471"
+  url "https://github.com/asheshgoplani/agent-deck/archive/refs/tags/v1.16.43.tar.gz"
+  sha256 "3d08571f0ce36005d2f13bc3b18f3a4b2fdd82f9fa31adcd5706b65508afbf14"
   license "MIT"
   head "https://github.com/asheshgoplani/agent-deck.git", branch: "main"
 
@@ -12,12 +12,12 @@ class AgentDeck < Formula
   end
 
   bottle do
-    manifest_sha256 "642a129a5246ec8654021ea668134fdad9f44c2b3714ba07f339c97152a2a282"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "65e56d08b0e03749941eec1464aab68cd6e68c897e59687d6ca887f328ae5639"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65e56d08b0e03749941eec1464aab68cd6e68c897e59687d6ca887f328ae5639"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65e56d08b0e03749941eec1464aab68cd6e68c897e59687d6ca887f328ae5639"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d2547296a50e3006bfc813aa59ea84cb2e175ccbf0c6362548c7a408c8c07c59"
-    sha256 cellar: :any,                 x86_64_linux:      "c954dc9a953af2da9cd2f25f2b237dea38dbc03dacebc3b8843b6887ea1e4e79"
+    manifest_sha256 "479daaddff056b984d6ddf17829da5b70bd95e353813b4219dbd08d03c840346"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "57e6d982a9d97038f325c4eacb89482d5e9c54adbcdbded79356e90cd726e36e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57e6d982a9d97038f325c4eacb89482d5e9c54adbcdbded79356e90cd726e36e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57e6d982a9d97038f325c4eacb89482d5e9c54adbcdbded79356e90cd726e36e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c86d2f3c6623463c3f3a3ecea9ca252cfcdc836f0e300a2cb7e32c8f6bc6eaae"
+    sha256 cellar: :any,                 x86_64_linux:      "2e353be36db724dbcf622f74816ae5dc7337c2bb642a5f89b059faad6a7155c1"
   end
 
   depends_on "go" => :build
