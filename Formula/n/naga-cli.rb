@@ -1,8 +1,8 @@
 class NagaCli < Formula
   desc "Shader translation command-line tool"
   homepage "https://wgpu.rs/"
-  url "https://static.crates.io/crates/naga-cli/naga-cli-31.0.0.crate"
-  sha256 "8d38f4b15db390a9f38544e2c64cbb2f3cdb188f6944213f256c9f1be2b1100a"
+  url "https://static.crates.io/crates/naga-cli/naga-cli-31.0.1.crate"
+  sha256 "ed47d7828abc152e46ce1d3f82384aa32e4ff1fc1d497455bb7edd93bf7011b0"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/gfx-rs/wgpu.git", branch: "trunk"
 
