@@ -4,6 +4,7 @@ class Esbmc < Formula
   url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.8.tar.gz"
   sha256 "c1b2b89f5c5701a551cfe41a953dec00ba35cc5e1f916f4049cfeab79a2ba7d1"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
   livecheck do
@@ -12,13 +13,12 @@ class Esbmc < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d85a27044d5a6b704a67f111da130465c9e216a459ac6b249e60ef96dd3f72cd"
-    sha256 cellar: :any, arm64_golden_gate: "a148f83267aab2ddf3c2a46efce82fc0c6a68ceb3eb37af811e08a0619065a9b"
-    sha256 cellar: :any, arm64_tahoe:       "22766a8471e637c48b29737b019769343d6e9ecf43d04f8d153d47e009ff3fc1"
-    sha256 cellar: :any, arm64_sequoia:     "4a07f477a6b51c8f3157d339dc909a52ac4577326e931d32e95f289a48d4b678"
-    sha256 cellar: :any, arm64_linux:       "d9197c25b6edaa4b065b013c569e79c91379734d9243661749167a23c43f21cc"
-    sha256 cellar: :any, x86_64_linux:      "bebbfa9605932b0a70446a5e6b7b87ef70803527aa027f9a015ddca80af0123e"
+    manifest_sha256 "14f9f5ca99c7d1626c26b596d18da0830d9166c05c95160d834dddebb5c3a236"
+    sha256 cellar: :any, arm64_golden_gate: "4644da6a229d1c03532d8075d2a3b922b002fda79b8a0a4ae1c01017f5f3b451"
+    sha256 cellar: :any, arm64_tahoe:       "ab07ba66447e6ec9180696c0fc2937dce55c42b3c66d8983037b889ba94f82b0"
+    sha256 cellar: :any, arm64_sequoia:     "d513dbf809d2bde568fde3ed961cf2beaf98b7cbef21e37920c70750c9aae652"
+    sha256 cellar: :any, arm64_linux:       "ab79592b8e13d2bb27ff7189497a5b19b646d6d159a9e26e96c2feb5d3e7dd42"
+    sha256 cellar: :any, x86_64_linux:      "c02707848c133961ac4d8a31af6d71a14862dd0ec2ed171d5f936e9717c49814"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1

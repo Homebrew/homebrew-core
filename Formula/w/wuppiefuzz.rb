@@ -4,15 +4,15 @@ class Wuppiefuzz < Formula
   url "https://github.com/TNO-S3/WuppieFuzz/releases/download/v1.8.1/source.tar.gz"
   sha256 "2b16baf2344f23cbcbbcdb3f1546c838c99ea76634c691d3cace2e6542014d38"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
-    manifest_sha256 "9dcb5a03c45f0792f16bbb9a752a8b85f89a651ed6f9e2a4427d7f5823e29633"
-    sha256 cellar: :any, arm64_golden_gate: "001d5857aec873a9f3cb372eceb02abf3d3b6f3813c13e9be7ef8919a88e0563"
-    sha256 cellar: :any, arm64_tahoe:       "31219042a09597715868dbc9705eb7c36c5e42525b52ffdb40e9e47f6bb196b5"
-    sha256 cellar: :any, arm64_sequoia:     "37d9c1d0b9ed3629e849e193a4aca603e2645ea69dd4fd4c90018079bdd56629"
-    sha256 cellar: :any, arm64_linux:       "0ae1bb3d601ca427be43b3c57afbc6c405cec90a958f81bf6aa883192f76377c"
-    sha256 cellar: :any, x86_64_linux:      "7f280993fb25f08acebd4c9467abbd60d779ffd5170ae93d81825da9b68c64c0"
+    manifest_sha256 "2342498a7b61810c637a5c1faeca8e1e846c91954454b76a62c0f95b7625bc92"
+    sha256 cellar: :any, arm64_golden_gate: "96c55153d46f1d950aaab93d213fe81e1ba84a63bf8bde74853df7e2e8bd4b53"
+    sha256 cellar: :any, arm64_tahoe:       "826a4b1b7939662a2af8559e5a1b589c9026e4243a6e8fbaac395fd5e6ee5bf4"
+    sha256 cellar: :any, arm64_sequoia:     "0e4f7c9f4fb7f31389a437af71ec8cda2f2affa4cc79bcd56235d9e8e4062054"
+    sha256 cellar: :any, arm64_linux:       "f22285903ecf8ef0eb9f659f89318ca415c6861a396d3c55a75bd5894e53d52c"
+    sha256 cellar: :any, x86_64_linux:      "e2dbeac2713953daf58057f3ba9a10c3f78ea5f8d6a7a3df99a3c4971b4405c5"
   end
 
   depends_on "cmake" => :build

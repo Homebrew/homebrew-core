@@ -4,6 +4,7 @@ class Openshell < Formula
   url "https://github.com/NVIDIA/OpenShell/archive/refs/tags/v0.1.11.tar.gz"
   sha256 "350edee6f3dcef4da264b3e71d95191264d9dc980d448a4e45d3fb4522983617"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/NVIDIA/OpenShell.git", branch: "main"
 
   livecheck do
@@ -12,12 +13,12 @@ class Openshell < Formula
   end
 
   bottle do
-    manifest_sha256 "d500d45c3f0445656dab79400a6933bb61b8584e6665a8c634b61f5d96524cee"
-    sha256 cellar: :any, arm64_golden_gate: "2d750a6039d4eb591cda4b9ccc4a8abb6353e69ce1022547230d5d518b30af48"
-    sha256 cellar: :any, arm64_tahoe:       "e22a1c2e175cf7db24d636e93736a661de56683b6f473c413ef407fac57551f5"
-    sha256 cellar: :any, arm64_sequoia:     "921eb2ae104320071e27424d1999a354d44d3199da13295d8f6b283f28346393"
-    sha256 cellar: :any, arm64_linux:       "10a0fa0ab1930aaab3c532ed295fdf1355586e0341b0c919f2268cc64e4cbcaf"
-    sha256 cellar: :any, x86_64_linux:      "39949bd3fce16c846e3db61015c0ac318d2ebc9f144f90c505e4a553e344224a"
+    manifest_sha256 "350f7139d26cc034146a34b0182e68af61f9bc61b8290a65723f8a4121399640"
+    sha256 cellar: :any, arm64_golden_gate: "1b6efdbd549f285e89ca339573b6c659483d8ffd34d0f2651035f93ff75fd228"
+    sha256 cellar: :any, arm64_tahoe:       "0876e5d23032e5f18e4dedc165f8787d67bfb262cff22c036b99ccfee314a6c7"
+    sha256 cellar: :any, arm64_sequoia:     "b72816782817978e1b3c4ea1943ac10336e1a2e35abe592c39f7103b3f4ee25a"
+    sha256 cellar: :any, arm64_linux:       "22a2db866d2ee967b73531f81951848d34bec173aefe7984746f99de2007d00c"
+    sha256 cellar: :any, x86_64_linux:      "7fe0f6d1a83381b591ea78922e73539c57c93622e9ec3c0845f778ae9ee4737c"
   end
 
   depends_on "pkgconf" => :build

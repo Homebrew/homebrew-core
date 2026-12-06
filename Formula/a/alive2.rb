@@ -2,7 +2,7 @@ class Alive2 < Formula
   desc "Automatic verification of LLVM optimizations"
   homepage "https://github.com/AliveToolkit/alive2"
   license "MIT"
-  revision 10
+  revision 11
   head "https://github.com/AliveToolkit/alive2.git", branch: "master"
 
   stable do
@@ -28,12 +28,12 @@ class Alive2 < Formula
   end
 
   bottle do
-    manifest_sha256 "a699ef0dadb107adbe1244c25b53c823f437fa4f822ed8b3eda650d7dad2714e"
-    sha256 cellar: :any, arm64_golden_gate: "1ff6da5ad21b86037084db096094c9bba7976ba156f7798dbde41f0c7c362f0b"
-    sha256 cellar: :any, arm64_tahoe:       "750e40a60024d8491991703f308caa55b63cb62f47526040fcdaef22d33bd094"
-    sha256 cellar: :any, arm64_sequoia:     "b7a11e7e4d9a91f3b8cadb300aa5be3546b689d36c71bf32b95a392738786bd2"
-    sha256 cellar: :any, arm64_linux:       "562b4d9d83e22a54725ff1219e69b015eaa7857dbcf0f743cd1af2d02fb0da20"
-    sha256 cellar: :any, x86_64_linux:      "ab320f041bc940d834d1455517a2d72df14b72d30f04dcff2da7555df48df834"
+    manifest_sha256 "841932c41fe8a2b200ae314a5681be8bd198a023f1ff17c9106f4ad57a181dc3"
+    sha256 cellar: :any, arm64_golden_gate: "06f9d69f98930c3bf0d2bb9d5c3ea3adbda0b7e66aa9de44ecdda7e3db0f6ef7"
+    sha256 cellar: :any, arm64_tahoe:       "81ec8a38475c2de7b2403ee0c57e804efd8109c77dcf9f55a94a1ff9747e563f"
+    sha256 cellar: :any, arm64_sequoia:     "9660f9abb3a09268cbc957a0d2c4f0c22cee8b920fc0a00633ab3d285f020761"
+    sha256 cellar: :any, arm64_linux:       "fc435d817d80bda343a3a0fb8d37aa66e20c190fc5d851accf4247063b765da8"
+    sha256 cellar: :any, x86_64_linux:      "54420aafcd96fac0ab17e0b43bef456fba8fc1efe0a0a751509b5ac0af562a06"
   end
 
   depends_on "cmake" => :build
