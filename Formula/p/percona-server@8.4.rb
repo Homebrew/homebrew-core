@@ -210,8 +210,7 @@ class PerconaServerAT84 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       # Startup can take longer than 5 seconds on CI macOS VMs
       60.times do
         break if socket.exist?
@@ -222,7 +221,6 @@ class PerconaServerAT84 < Formula
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end
