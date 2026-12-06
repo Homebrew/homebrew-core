@@ -9,12 +9,12 @@ class Sail < Formula
   revision 5
 
   bottle do
-    manifest_sha256 "fbf33339cebf38bbc2ea84bd3694430dfdcd8191ce8ac0b271db37b36f786173"
-    sha256 cellar: :any, arm64_golden_gate: "eaa8be2f39900040a5f880ba7bd34a9b12e63fc625705ee5ac238d9df4f17321"
-    sha256 cellar: :any, arm64_tahoe:       "2c3262e029123976d44d6272e9b990a8f97e9c1d6159c6ad2dbc32467d0babbe"
-    sha256 cellar: :any, arm64_sequoia:     "7dfff695ea5060dffdb7bcbae43b782ac5c288dca16dcc41f1da384f0ab0fb5a"
-    sha256 cellar: :any, arm64_linux:       "4fdad04dbf6504128b59aaa9a94c92fb0d8448f0ad0b0f9190069824c6301c98"
-    sha256 cellar: :any, x86_64_linux:      "95bf4dbc5324a3601cc679782f91b906f5d647ae79efae629b519e99e43f305d"
+    manifest_sha256 "2b8ef18d8901d2e7e8c180959a157e248c5be5f342be86f60c9904257b8ac28b"
+    sha256 cellar: :any, arm64_golden_gate: "0c13fd1209fe88520c3a9d247d0e21894253489a92b9c4be21397c0a5afbbe30"
+    sha256 cellar: :any, arm64_tahoe:       "0306e4f1622cdef16a07cf786a6e0fbb3715aede43d1fdba228cd69953d563ab"
+    sha256 cellar: :any, arm64_sequoia:     "9a1abd5a232fad1fc377474ac2b20a08e6bdc5fa02e2bb30fe7601d01adb2fe9"
+    sha256 cellar: :any, arm64_linux:       "d4d1828aaf21bfca77c30239240f3b0dc6bb5afa69aa0814131b75cb0083d8e7"
+    sha256 cellar: :any, x86_64_linux:      "a17b8e03e99e0cc04c5613718c87b7e2eee36a1854eea2239a1b5ffa72eb6001"
   end
 
   # `pkgconf` and `rust` are for bcrypt
