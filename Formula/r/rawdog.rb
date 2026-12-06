@@ -11,12 +11,12 @@ class Rawdog < Formula
   head "https://github.com/granawkins/rawdog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "02df9df0695d507c507a45b8e49b9b11c23a766ead10923d0652145d81ff3337"
-    sha256 cellar: :any, arm64_golden_gate: "a985f4f9c4219e46fee0b8a24ea518c30de85ab6a41be75644059a76a0aa33ef"
-    sha256 cellar: :any, arm64_tahoe:       "b5657965aa35899427d825f30c2221c111f5d98fd7c4ccadc01ddfdd910d5a5a"
-    sha256 cellar: :any, arm64_sequoia:     "e27ee138fd725d4d2359cbe734632ebf5c08eafbbb7489924d34583f45add458"
-    sha256 cellar: :any, arm64_linux:       "d2028597911c923c8d387d27586b032a016df4c431962aaccf2ea9a1ac083300"
-    sha256 cellar: :any, x86_64_linux:      "5a70edbdac16973e30c8a8c9039911c8c6179cc3c65b0b3496ce3693bda68574"
+    manifest_sha256 "50c0ee4200ea462fa4b779ce34061e3a3b4f760dddb3ea2ec86f4a2aaa7d0bdb"
+    sha256 cellar: :any, arm64_golden_gate: "a7ad9be61030f728c1424e1cf829a8f8f2e4cc0b4b9250a03096b3140aaf8f46"
+    sha256 cellar: :any, arm64_tahoe:       "aaff5346da8d588210d770169190de3971a982c120c48e71410c2ee3f8408716"
+    sha256 cellar: :any, arm64_sequoia:     "9e4121515fbdaa509dad5e295d51bc7f90c3dd87eacde83c5779006ac9b387c9"
+    sha256 cellar: :any, arm64_linux:       "f0f9630809441c4bb4698a056c03b25dd93a43f2bc77a3964f9b7418b6a74dca"
+    sha256 cellar: :any, x86_64_linux:      "94ac26e8b6f24af58a8fd3341affd2f59ec3a2f2732e5275e81fde988085b5cb"
   end
 
   depends_on "pkgconf" => :build
