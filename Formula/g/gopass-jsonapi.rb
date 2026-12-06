@@ -1,8 +1,8 @@
 class GopassJsonapi < Formula
   desc "Gopass Browser Bindings"
   homepage "https://github.com/gopasspw/gopass-jsonapi"
-  url "https://github.com/gopasspw/gopass-jsonapi/archive/refs/tags/v1.17.5.tar.gz"
-  sha256 "1c04aa5497c8597a4caa689387ee4e625575ad3db82a1ff89f9d57f75eac1c0a"
+  url "https://github.com/gopasspw/gopass-jsonapi/archive/refs/tags/v1.17.6.tar.gz"
+  sha256 "b699f9c2f6dc2f65f0eb9423928c9199a3bb383f353937bbc75d23edb4aa474c"
   license "MIT"
   head "https://github.com/gopasspw/gopass-jsonapi.git", branch: "master"
 
