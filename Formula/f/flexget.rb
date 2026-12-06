@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/45/c3/e7756024e64a8f62032a54bc15ba8d8a02c67d2b3c05d06f77b30fc2809b/flexget-3.22.16.tar.gz"
-  sha256 "8df50e6e05c0674cdf53f2211ff057e27dc07f9913e95b47648e7fdae1fdbd78"
+  url "https://files.pythonhosted.org/packages/4d/22/19ac64c53b5f9b09e7c1bce62653cdbf651a7169d1d1c456b29ed91d6ed5/flexget-3.22.17.tar.gz"
+  sha256 "bb79dcf4421c6f083623cdd6d968f927b88aad31a03367dbff4f153c62fcd67b"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4ca05fd7988bbf733a3012d9584b31037e2e8fc48a110e3627efbf99604e0c36"
-    sha256 cellar: :any, arm64_golden_gate: "e4439ad6af5d284258c73e6144e9a73b3d076fa2be5d2479a01ff7c5f4dd17e4"
-    sha256 cellar: :any, arm64_tahoe:       "2af78614cdc181cbac8e51f26c8e5986968295bae084fdd1fcb5555f5f1f2c6c"
-    sha256 cellar: :any, arm64_sequoia:     "2fbc3d4a2b6b3ee674d4fd0f7e1ae610031c308fad27703ac76508e80f591add"
-    sha256 cellar: :any, arm64_linux:       "6745c6394452a7f4991108099d477c3c6ede5774171ff7340e2e8b7b80daa5c2"
-    sha256 cellar: :any, x86_64_linux:      "1212ca7defa4d29ed00c20bb83e0b105978799f1e75686a6d6f588f786374062"
+    manifest_sha256 "3297f573e0d065ada839d3da3def3fd7e0b30f096b7a1debd213ca2fd256f9f1"
+    sha256 cellar: :any, arm64_golden_gate: "d5870f0d3f9c43d232eff1625e5718533096a8d062af46e37aed5be0ce7b100a"
+    sha256 cellar: :any, arm64_tahoe:       "df0d78fe9f59235669a7d0d43eb3f70a4ae5bc28118cac5a55623bfbe118e31f"
+    sha256 cellar: :any, arm64_sequoia:     "fd6f43db849ab0b2cbf10e7807eb8f49e2ccf09f8dd591538ff9c0ef8fceea79"
+    sha256 cellar: :any, arm64_linux:       "1419db3760fa7c50fcf6c3523fed6e69d1a31d536c68390ca2a6bedc370b365f"
+    sha256 cellar: :any, x86_64_linux:      "d023b07afdbceda42e00c4148c0d2b603a50e1d6baac5b83c0e3091f371a2bc9"
   end
 
   depends_on "rust" => :build
@@ -345,13 +345,13 @@ class Flexget < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz"
-    sha256 "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "sqlalchemy" do
-    url "https://files.pythonhosted.org/packages/3f/69/b87a540f6888ebc1f63a6e6138e8dc0827331a9be7c5eb15e3bd40a76281/sqlalchemy-2.1.9.tar.gz"
-    sha256 "d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28"
+    url "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+    sha256 "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
   end
 
   resource "tempora" do
