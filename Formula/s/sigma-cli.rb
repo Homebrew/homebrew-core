@@ -3,8 +3,8 @@ class SigmaCli < Formula
 
   desc "CLI based on pySigma"
   homepage "https://github.com/SigmaHQ/sigma-cli"
-  url "https://files.pythonhosted.org/packages/ad/5d/589ebcbcec92d9ad3686f711088d3a87a8d872de196b24be16544961d484/sigma_cli-4.1.1.tar.gz"
-  sha256 "021b1ac4b76d568926be0345d5743423cc7908b595d66c30f82d4e89d74b2bb2"
+  url "https://files.pythonhosted.org/packages/cc/c6/2b99fa4d978fa955e082e5549e4c4f76bafe7e137e981dda8c79b3595892/sigma_cli-4.1.2.tar.gz"
+  sha256 "141d79a0814b5744e1794c350e2bb06111ff95b5e5109ab4b18e8c40a2b85bf9"
   license "LGPL-2.1-or-later"
   head "https://github.com/SigmaHQ/sigma-cli.git", branch: "main"
 
@@ -54,8 +54,8 @@ class SigmaCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jinja2" do
@@ -89,8 +89,8 @@ class SigmaCli < Formula
   end
 
   resource "pysigma" do
-    url "https://files.pythonhosted.org/packages/bb/dd/87741829eefda9ae981118bd46138b1d47b79e97978aff08bfb420ddf4db/pysigma-2.3.0.tar.gz"
-    sha256 "b7235336408cbfb21300076c6fa2c67e189e81782e8aebe9ce23c2028f749879"
+    url "https://files.pythonhosted.org/packages/ef/36/239e84acfbcdc9dba73ace9e6bc4e99d57e885af440430b49ff9bb5e3833/pysigma-2.4.0.tar.gz"
+    sha256 "70ba4976d8664090a2b1787edab4a41a9213d8d2d09ffa7bdc2a9212a40b636f"
   end
 
   resource "pysigma-backend-sqlite" do
