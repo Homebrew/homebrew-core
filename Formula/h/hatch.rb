@@ -9,12 +9,12 @@ class Hatch < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "498ea7e326e517cf9eb94ce09962def49c4de5f077e8991cd1c0bdf970ae18fb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c75f078051bbb4536ee22e0f30da4ef75609a4d8f45a08fed281e519f16162f6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c75f078051bbb4536ee22e0f30da4ef75609a4d8f45a08fed281e519f16162f6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c75f078051bbb4536ee22e0f30da4ef75609a4d8f45a08fed281e519f16162f6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eaafa7bbd23009ea25e3f8e72368b20296d0db2210614b99d38baca661aba2a6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eaafa7bbd23009ea25e3f8e72368b20296d0db2210614b99d38baca661aba2a6"
+    manifest_sha256 "dd5a31a7a188e9d70627ca85bac3f3de04a3c3e08c546e0f3b6c763ab2f2c88c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a8177e8083ad440e7081bcd1259521013a85869c34b01120c1b1ced652073bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a8177e8083ad440e7081bcd1259521013a85869c34b01120c1b1ced652073bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a8177e8083ad440e7081bcd1259521013a85869c34b01120c1b1ced652073bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f0af3a16e37ca2ad4d09a830d650c082dcb1dee31c2001042e050e2f8977803e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f0af3a16e37ca2ad4d09a830d650c082dcb1dee31c2001042e050e2f8977803e"
   end
 
   depends_on "certifi" => :no_linkage
