@@ -1,18 +1,18 @@
 class Sdns < Formula
   desc "Privacy important, fast, recursive dns resolver server with dnssec support"
   homepage "https://sdns.dev/"
-  url "https://github.com/semihalev/sdns/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "63ee0d598681965afd09b9010d1594840bc7bedf1c4386af73ac30a57eb018b5"
+  url "https://github.com/semihalev/sdns/archive/refs/tags/v1.9.2.tar.gz"
+  sha256 "12e04c7d8e7e7511e3f89a33df32687cff1d33d39f9065244fe78a3f08b7032c"
   license "MIT"
   head "https://github.com/semihalev/sdns.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4c73358714381f7afb94a1e95a0fad8d058f22e1ad36c455971998f3360bd29f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7738036d0e31b30ae9957bfdbef64eebf1b1c3ff1c1d86946976a7c0d4e737b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3401e556e8a796cf9f63e3f164b5b0311a7f0f97f39af856e4a72e3965ff257a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dbd0604a691265ea9d0026e28fb5ec06ae2aa4cfc15f69810368d84f1125521"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a492f3fdb31095e3d9feba86f7bad70801e6c13594b300e77616d3e45138188"
-    sha256 cellar: :any,                 x86_64_linux:      "0f2cd33734ff8239365ed68a5fa774cc098effc1ebef804a40c1c727ef123152"
+    manifest_sha256 "17d087a39e503a3689e162979056c26bf869b9f5cf8cd44ded83a02ef725d880"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b199faeb4979cbfd3e635719cbf0cdb2cc777d4a84fad212797621b41a2a157"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9745ea56bd53e1f97e20d86dbaedd71bb0c5cfed3f2ea9d1e974203438b0591a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "530505d885f60b9dfd0b6a913c6efd415e6e76d3e7e00e0d9a9af85ba6cfe2cf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6580b8261aadb80074267fbb8b6123e5fc7ced52b5eb8d32ce5e02c0a1a9dce2"
+    sha256 cellar: :any,                 x86_64_linux:      "d303c0a7f6d11c7b51702d1cdad4593ee6c29b911fc75961560e2ae44c105303"
   end
 
   depends_on "go" => :build
