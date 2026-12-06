@@ -12,7 +12,7 @@ class CaCertificates < Formula
   end
 
   bottle do
-    manifest_sha256 "a43bd5610e5fbcebc2f40dff0b1ecde91c8b143f9af7b622dce48cb4ca6ef4fc"
+    manifest_sha256 "5d8582d72223c74d488d07e5b952a04ef38a726d832700827951fd8d8ece7d5d"
     sha256 cellar: :any_skip_relocation, all: "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
   end
 
