@@ -70,6 +70,8 @@ class Webkitgtk < Formula
   depends_on "wpebackend-fdo"
   depends_on "zlib-ng-compat"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DPORT=GTK
