@@ -1,19 +1,18 @@
 class Levelrail < Formula
   desc "Command-line client for the Levelrail self-hosted deployment platform"
   homepage "https://levelrail.com"
-  url "https://github.com/glincker/levelrail/archive/refs/tags/v1.5.20.tar.gz"
-  sha256 "b4941f1fb547aee815a01e1e7e820ecc66ea603f903315d253b28cf901c7d7e6"
+  url "https://github.com/glincker/levelrail/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "2f5d447053cfdc0587a4ce764154bd5b51829543a2db5ffea7d7caad3fe5b6cf"
   license "Apache-2.0"
   head "https://github.com/glincker/levelrail.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "58bd9a63434074308369342268ec1bc30d71550ae8ebe6d0f2043be1df989c88"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b54c11b4e8b2baa1bbd5177d58544c25ede8ff22e5bfd35ea7b56de06512b2f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1b54c11b4e8b2baa1bbd5177d58544c25ede8ff22e5bfd35ea7b56de06512b2f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b54c11b4e8b2baa1bbd5177d58544c25ede8ff22e5bfd35ea7b56de06512b2f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "668331a32cbfd5421bd30898149dc8be1ece82325b076391558d383b2bb9c214"
-    sha256 cellar: :any,                 x86_64_linux:      "07173eed06b1452fb763e80bbb21423e4f16322cb44c7d5d8ea9eeaf325695aa"
+    manifest_sha256 "f142a714a7135b2b160ff44b6438b7120fa6a541eff88a9d7b06ceb2b11aa6fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a9308467aa20f94c03c64b371723f2d8d58ce0e3bee374d4580714efb808c5c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a9308467aa20f94c03c64b371723f2d8d58ce0e3bee374d4580714efb808c5c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a9308467aa20f94c03c64b371723f2d8d58ce0e3bee374d4580714efb808c5c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "df41c77c7e1cfa527d8608eec636ae00c8fe1abbee4cb466c3714f08235257a2"
+    sha256 cellar: :any,                 x86_64_linux:      "b80f6fe9f23d9f433ff2eb1288a26aa8cca8e1b7c3619f1853dc18e54ff13370"
   end
 
   depends_on "go" => :build
