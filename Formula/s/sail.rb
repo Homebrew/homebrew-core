@@ -6,15 +6,15 @@ class Sail < Formula
   url "https://files.pythonhosted.org/packages/1c/64/2af3a1a9dfa005dc91a22535a29071e9255efeacf7e61dbefee920d01571/sailed_io-0.10.9.tar.gz"
   sha256 "cae38b97fada34a7681872661342c82b317d877eab882830c59610734eb53bdf"
   license "GPL-3.0-only"
-  revision 4
+  revision 5
 
   bottle do
-    manifest_sha256 "fbf33339cebf38bbc2ea84bd3694430dfdcd8191ce8ac0b271db37b36f786173"
-    sha256 cellar: :any, arm64_golden_gate: "eaa8be2f39900040a5f880ba7bd34a9b12e63fc625705ee5ac238d9df4f17321"
-    sha256 cellar: :any, arm64_tahoe:       "2c3262e029123976d44d6272e9b990a8f97e9c1d6159c6ad2dbc32467d0babbe"
-    sha256 cellar: :any, arm64_sequoia:     "7dfff695ea5060dffdb7bcbae43b782ac5c288dca16dcc41f1da384f0ab0fb5a"
-    sha256 cellar: :any, arm64_linux:       "4fdad04dbf6504128b59aaa9a94c92fb0d8448f0ad0b0f9190069824c6301c98"
-    sha256 cellar: :any, x86_64_linux:      "95bf4dbc5324a3601cc679782f91b906f5d647ae79efae629b519e99e43f305d"
+    manifest_sha256 "2b8ef18d8901d2e7e8c180959a157e248c5be5f342be86f60c9904257b8ac28b"
+    sha256 cellar: :any, arm64_golden_gate: "0c13fd1209fe88520c3a9d247d0e21894253489a92b9c4be21397c0a5afbbe30"
+    sha256 cellar: :any, arm64_tahoe:       "0306e4f1622cdef16a07cf786a6e0fbb3715aede43d1fdba228cd69953d563ab"
+    sha256 cellar: :any, arm64_sequoia:     "9a1abd5a232fad1fc377474ac2b20a08e6bdc5fa02e2bb30fe7601d01adb2fe9"
+    sha256 cellar: :any, arm64_linux:       "d4d1828aaf21bfca77c30239240f3b0dc6bb5afa69aa0814131b75cb0083d8e7"
+    sha256 cellar: :any, x86_64_linux:      "a17b8e03e99e0cc04c5613718c87b7e2eee36a1854eea2239a1b5ffa72eb6001"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -31,13 +31,13 @@ class Sail < Formula
   # `pyyaml` package is manually updated to support Python 3.14
 
   resource "bcrypt" do
-    url "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz"
-    sha256 "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd"
+    url "https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz"
+    sha256 "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -51,8 +51,8 @@ class Sail < Formula
   end
 
   resource "deprecated" do
-    url "https://files.pythonhosted.org/packages/f7/9c/16649913bf14c73e0a9453782e148362ff2657067deff6aa9c7ebcddcc31/deprecated-3.0.0.tar.gz"
-    sha256 "16850204d3a1e6bb0acd06bff48d96e8b0a0d25d1c52f71705405a0f4894192d"
+    url "https://files.pythonhosted.org/packages/61/46/f6958cdfa8a801fc845e981a8a958dba2e74a386b026a8fd5cae58423f1f/deprecated-3.0.1.tar.gz"
+    sha256 "2f5a9fecc9961e26462846cf1e57f73a612b1d0b79c27dceeed8de647beadcee"
   end
 
   resource "fabric" do
@@ -61,13 +61,13 @@ class Sail < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
-    sha256 "c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "invoke" do
@@ -136,8 +136,8 @@ class Sail < Formula
   end
 
   resource "wrapt" do
-    url "https://files.pythonhosted.org/packages/04/22/89e2f3bdae5cb34e0cab0cd86d7172dbf418de4b46c9b17b9c7a560dfa44/wrapt-2.5.1.tar.gz"
-    sha256 "f595bb0185aab3e9dc31950c95d914f56ea8278810c3b928f3426e12ed6d27bc"
+    url "https://files.pythonhosted.org/packages/9c/b0/f752d19e1e83ab8bd64aeccfde32ff086aee3ef08520f7340b69a8d0a4d2/wrapt-2.5.2.tar.gz"
+    sha256 "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
   end
 
   def install
