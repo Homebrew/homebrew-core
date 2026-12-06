@@ -1,8 +1,8 @@
 class Paneru < Formula
   desc "Sliding, tiling window manager for MacOS"
   homepage "https://github.com/karinushka/paneru"
-  url "https://github.com/karinushka/paneru/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "ffa53f23244f6eb2d3a9d9df38b877dc95c73ad158d52606f965d8c6c0fead6d"
+  url "https://github.com/karinushka/paneru/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "89a23cb54e425f4d47b1a618d1d1f5671be932724b003fcdf3ccab9b01c6bbff"
   license "MIT"
   head "https://github.com/karinushka/paneru.git", branch: "main"
 
