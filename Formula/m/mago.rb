@@ -1,17 +1,17 @@
 class Mago < Formula
   desc "Toolchain for PHP to help developers write better code"
   homepage "https://github.com/carthage-software/mago"
-  url "https://github.com/carthage-software/mago/releases/download/1.64.0/source-code.tar.gz"
-  sha256 "786e207e81715a222fb530a8bcd91f7540386c6d43e1cfd2c26f9fc86782816b"
+  url "https://github.com/carthage-software/mago/releases/download/1.65.0/source-code.tar.gz"
+  sha256 "19f65aaa846e7bed73e46b20427054d400553c9d739cee8731a6784e4dc70bee"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "f5e6dc23ea41131f94c6251e26742036f49b95af07eb0dd85e5824ca62a60f86"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f3cec83d05a2d9754b51f10e3f654dfaca0f9568a4c1abb18dd5a451267b634"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "274f4a21ecf55b0066bba1aa6b0d766bb34f408311b7441bc176037128989f3c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34e961d6761373f141b4f12f311ebfb0db1ecea11d9d77dc632199f29a0e393b"
-    sha256 cellar: :any,                 arm64_linux:       "5d0ee82dae66830a383289d9197a145a0ac12a669335813600eef9963a9011ff"
-    sha256 cellar: :any,                 x86_64_linux:      "db7ab71dc2dc155e20cdc5778678f265990312bac459332d8efa6dcab8e6ca96"
+    manifest_sha256 "c1335da1a9fd4d753e6125a67982717fa6e7b8ed5ac9b318ed5e50ca86b3671c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e943f52916606fab2398ac7c345a1248d0c47780242ca08ad6fef5cab90036f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a7bd8541a6ba5eebd6f75ceb7f19dc979a971caaf3fc7bb9c2228748a8ee7bb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "332d7ce4addbd41454dce2a8e7809081285a0c77c6f5b9e45379d07f4e5a671b"
+    sha256 cellar: :any,                 arm64_linux:       "f014abe5db1e811fc94a7bee81dfb7fca66b81a43affc401b46ce168816eb333"
+    sha256 cellar: :any,                 x86_64_linux:      "2efb87d207d07976ab9a350c465ff1bd3223fc804a5f28825f2fe531de26cc97"
   end
 
   depends_on "pkgconf" => :build
