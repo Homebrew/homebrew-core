@@ -1,8 +1,8 @@
 class Rustledger < Formula
   desc "Fast, pure Rust implementation of Beancount double-entry accounting"
   homepage "https://rustledger.github.io"
-  url "https://github.com/rustledger/rustledger/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "0624377cf985722ae367747d586931e746a4c7c09bb962474cf73320d6e5d1ff"
+  url "https://github.com/rustledger/rustledger/archive/refs/tags/v0.25.0.tar.gz"
+  sha256 "b6c0de19c9a3963a1811dab5668d50e69b35dd1828041dc050f93bc17e25f962"
   license "GPL-3.0-only"
   head "https://github.com/rustledger/rustledger.git", branch: "main"
 
@@ -12,13 +12,12 @@ class Rustledger < Formula
   end
 
   bottle do
-    manifest_sha256 "489cae9ddf85733aa973f38961a4678e1042afe6c877555b32f0a609faf6afda"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "287059acd34fa77c273cee93ee75feba15971b8fd5f4ec7bdb6558d983f3403f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbf41449d4c19c284b9ed9563b8ff15d354c845687d9014212ac55c9051805c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6fe3f56942efce0cbdab8eed26cc1aacffc1adabb3226bc6a9ed8115bdc0b8f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7d78c2062cbe66136dd97c8a87fca29ecc02ec7775dc33e7232da27500c760dd"
-    sha256 cellar: :any,                 arm64_linux:       "f6c94a5f90da5e657d6b29c85e9304109754e263d08a76b4703c224c2480a264"
-    sha256 cellar: :any,                 x86_64_linux:      "d28bc29f428de15419451df9b4eafe602f1729f31cef1904a885d8b16a5d3fd4"
+    manifest_sha256 "b955c9eb845e7eae458e77f37a65b526dcbc97f67567f0e077430a6841073e9b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95a640a3531584d33f0305719cc4377515b9e9bf8850795177d7962df809a88c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4672e50134a823747e4205b2a753d160a7fd79aaf36f7ffdc287fb13cb742cb5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fed19807aa1ab20ec9d88ec1f10f32a65e41a77b22e56a0d3681d5bb67cd5abd"
+    sha256 cellar: :any,                 arm64_linux:       "5b678dbf23500616c95a6fa9101b7f69d2a7b982edc1436ac354bf7aa06dd742"
+    sha256 cellar: :any,                 x86_64_linux:      "748db0a9c877035530f900bd9cf43f392d2fe36ef597484dc9ee0fed1ac96335"
   end
 
   depends_on "rust" => :build
