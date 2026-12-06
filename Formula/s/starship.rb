@@ -1,8 +1,8 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/archive/refs/tags/v1.27.0.tar.gz"
-  sha256 "f1887ffa88a7ba437d2932501794047e28d03387996f7d1c364631c053cffc44"
+  url "https://github.com/starship/starship/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "e9446b85b4cccba158637bbd2b1106d80a85b129f5f3b86605993963174271be"
   license "ISC"
   head "https://github.com/starship/starship.git", branch: "main"
 
