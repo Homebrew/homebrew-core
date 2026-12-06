@@ -1,8 +1,8 @@
 class Helmfile < Formula
   desc "Deploy Kubernetes Helm Charts"
   homepage "https://github.com/helmfile/helmfile"
-  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.6.tar.gz"
-  sha256 "b0aaa99fff72cae82517355a9bf49223ee58f962612825de87034ae04f708109"
+  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.7.tar.gz"
+  sha256 "8aa4c73f64b791857fa41070627eba520439d4708128590acc43b472cad5957a"
   license "MIT"
   version_scheme 1
   head "https://github.com/helmfile/helmfile.git", branch: "main"
