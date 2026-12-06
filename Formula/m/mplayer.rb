@@ -18,7 +18,7 @@ class Mplayer < Formula
   end
 
   livecheck do
-    url "https://mplayerhq.hu/MPlayer/releases/"
+    url "https://mplayerhq.hu/design7/dload.html"
     regex(/href=.*?MPlayer[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
