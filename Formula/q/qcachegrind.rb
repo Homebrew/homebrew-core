@@ -70,8 +70,7 @@ class Qcachegrind < Formula
 
     ENV["QT_QPA_PLATFORM"] = "offscreen"
     ENV["XDG_CONFIG_HOME"] = testpath/".config"
-    pid = spawn bin/"qcachegrind", testpath/"callgrind.out.1"
-    begin
+    with_test_process(bin/"qcachegrind", testpath/"callgrind.out.1") do |pid|
       if OS.linux?
         # A successfully loaded profile is added to the recent files list
         conf = testpath/".config/kde.org/QCachegrind.conf"
@@ -85,9 +84,6 @@ class Qcachegrind < Formula
         sleep 5
       end
       assert_nil Process.wait(pid, Process::WNOHANG), "qcachegrind exited unexpectedly"
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end
