@@ -1,8 +1,8 @@
 class Ser2net < Formula
   desc "Allow network connections to serial ports"
   homepage "https://ser2net.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/ser2net/ser2net/ser2net-4.6.8.tar.gz"
-  sha256 "e651adcc4cc0d0ceaa36e5997dab9ea7f8aea732b4c87ba6018d2dcc88fbe8e3"
+  url "https://downloads.sourceforge.net/project/ser2net/ser2net/ser2net-4.6.9.tar.gz"
+  sha256 "fe1db70e9d4d1ee425eba01634c6ad3c381968595e32fb6e3ebce15dd1616ccb"
   license "GPL-2.0-only"
 
   livecheck do
@@ -11,14 +11,12 @@ class Ser2net < Formula
   end
 
   bottle do
-    manifest_sha256 "f9f5eaad59f54d9a4d3ce91ab4405ffa86257ac67f4d4709f6607b648ad43bc4"
-    sha256               arm64_golden_gate: "f45e38099aa5e6fae3a521292aa11a45ade31c1b1d17131b8265f732b6b25ffd"
-    sha256               arm64_tahoe:       "3c214f961d732a82ac62fe977dde82c7912de54d826b1e23990fc035572f4e02"
-    sha256               arm64_sequoia:     "fd7227618e0430537da799a8e4dae00cd08c880aba27dfaf727f5df16d6faf39"
-    sha256               arm64_sonoma:      "9850a09ea9910b84cb9879ab4b7df9d77ca1e76b4315a7d863ea6ea8c303cf02"
-    sha256 cellar: :any, sonoma:            "ba8e0b026ac4be7f8e6db552172841afda4d5f4d14e75bc513b42d5ac97dd883"
-    sha256               arm64_linux:       "bbe0fa0064edb0b44ecec3d77ef667880961eadd37b10183f0f7b3d309b3622b"
-    sha256               x86_64_linux:      "29357f49e5e690898ace616231506a8dbfa9972d2f60385d67767f2170a371cc"
+    manifest_sha256 "dbaec6d07417a577d629a534debc90c7b2ccb1f4c706d5229e5df621ddefcc00"
+    sha256 arm64_golden_gate: "48f60b6b808e8e770d11131221954c7a6197b766e91408719ea686406f36d4fb"
+    sha256 arm64_tahoe:       "f5b9233f0165176d998d68304a7f2425d3c2d1c326cd2894f69e9aee2a8fee6a"
+    sha256 arm64_sequoia:     "a028f6f6b524d4b273d2e4065cd164768dccbaf64bfbad97cdb99e8a5977853c"
+    sha256 arm64_linux:       "a2b21a3261f4128b4dc776485b156d698627871914d2b88f0aa01e363ee09560"
+    sha256 x86_64_linux:      "ffa23bcdc51a27da4a86d8bc4d38a02cd9787300c4f0a9784e1d64108a4a4d70"
   end
 
   depends_on "gensio"
