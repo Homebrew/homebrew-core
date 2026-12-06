@@ -15,6 +15,7 @@ class Libyang < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "pcre2"
 
   deny_network_access!
