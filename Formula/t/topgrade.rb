@@ -1,8 +1,8 @@
 class Topgrade < Formula
   desc "Upgrade all the things"
   homepage "https://github.com/topgrade-rs/topgrade"
-  url "https://github.com/topgrade-rs/topgrade/archive/refs/tags/v17.17.0.tar.gz"
-  sha256 "098028f8ce381142d52aab7823c2a7d1ee208c11ae53bbc8b0bfc587d9813643"
+  url "https://github.com/topgrade-rs/topgrade/archive/refs/tags/v18.0.0.tar.gz"
+  sha256 "402d297a44b72b7d55e095df159386ece843751ff60168e141d839679c1de11e"
   license "GPL-3.0-or-later"
   head "https://github.com/topgrade-rs/topgrade.git", branch: "main"
 
