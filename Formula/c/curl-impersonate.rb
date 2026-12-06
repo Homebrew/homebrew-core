@@ -18,12 +18,12 @@ class CurlImpersonate < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e66e9b31637e197758299ef3d39151d8813be3359acfa28e545ac161bee2a6ec"
-    sha256 arm64_golden_gate: "2e397b3bae033e30842b0cceaa42e9337f8e8f58e402c7eead7051c44c3172ad"
-    sha256 arm64_tahoe:       "0e80ac56c682697caef5aa9b39fa8380966e3c5844dac6717a6757f2664c7fc5"
-    sha256 arm64_sequoia:     "6e59ea6cd09393b5418d784483a45472a27942ed31e547a6be79d7b097c09f57"
-    sha256 arm64_linux:       "e725a623b9cb56628c690249d74a0e5b240244bf9426e29839a4f01d28290e70"
-    sha256 x86_64_linux:      "a28307fd38a9443a79ffb5f26fa179c187c979c9bf07d92979947f2b196b3ee8"
+    manifest_sha256 "2c4ab3f812478201c13d8dd34ee9ac2dd278917b232f2696b1b1379f7121a2a8"
+    sha256 arm64_golden_gate: "36c2bd82b3c1f5a819c20fb4b04cd8dd6f2649f6d47205d2ff27bc65a40785c9"
+    sha256 arm64_tahoe:       "d404defc26843271b7988b23d3d1fd8ae02d14db5711235b425b0dbbcdbb39b1"
+    sha256 arm64_sequoia:     "bb902a46e86733cf81d12893deedc34a61c4a79e29ab25356640a8b79883782a"
+    sha256 arm64_linux:       "fc04892a42bac2b60ca76f1e45fb29a50db7d7dad0f0d5898ecfe311bc08bd29"
+    sha256 x86_64_linux:      "4b1b87d702473fb61a2a2b9209047fce3bb52bbb817cc37b396a59358c535c42"
   end
 
   depends_on "cmake" => :build
