@@ -1,19 +1,19 @@
 class Helmfile < Formula
   desc "Deploy Kubernetes Helm Charts"
   homepage "https://github.com/helmfile/helmfile"
-  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.6.tar.gz"
-  sha256 "b0aaa99fff72cae82517355a9bf49223ee58f962612825de87034ae04f708109"
+  url "https://github.com/helmfile/helmfile/archive/refs/tags/v1.8.7.tar.gz"
+  sha256 "8aa4c73f64b791857fa41070627eba520439d4708128590acc43b472cad5957a"
   license "MIT"
   version_scheme 1
   head "https://github.com/helmfile/helmfile.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cd7e1c065a402a6462c932b027df8a4f61c704225379aa33b3f14e81f3fae987"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4ba1756522b6e42ebaedada6653b410185621ab5abab4878478a5af25726a8d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "071a5bdfc021354aae8d9c8783ace4961c41d37879edb561d684dc36d5fd9180"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e4e9bb9bc8804f0718eeccbf4c86724a2feeb5da4374e439a0ff4c5f383200c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "808bebaf86aacd3195d9448e7f9315dfc215a425e5f5c872027445a0bceee424"
-    sha256 cellar: :any,                 x86_64_linux:      "8aae3af876d916a1199dd9b417578383be02bc1203dfb9bd53459e5aa6ad58aa"
+    manifest_sha256 "36acda66502d4c9c991ed22edb9b37ee8e1a8285572635dd64f98cd20836c960"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "824cfaaed5cef62d9690bfebc200c2b4dcd139c64a25c977a2fa0a1e50275b4e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "babdd2b89d92a80d3f346172b056400863633358d3ccaf0853c26247603bc18a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e810cc9eb517d33293b5eb969a5dca1c839fb427630d0f57dfbce8ab409c939c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "763fc093cc11fd3ecb8689287d648f4641b6ca0af970c8dddc5e75e85729af42"
+    sha256 cellar: :any,                 x86_64_linux:      "a19b9325d10d3add603699dcf1f94e5c060c31f632de9fa1c324539cb127aa78"
   end
 
   depends_on "go" => :build
