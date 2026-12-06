@@ -25,6 +25,7 @@ class Ejabberd < Formula
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
+  depends_on "rebar3" => :build
   depends_on "elixir"
   depends_on "erlang"
   depends_on "gd"
@@ -44,19 +45,17 @@ class Ejabberd < Formula
 
   conflicts_with "couchdb", because: "both install `jiffy` lib"
 
-  def install
-    ENV["TARGET_DIR"] = ENV["DESTDIR"] = "#{lib}/ejabberd/erlang/lib/ejabberd-#{version}"
-    ENV["MAN_DIR"] = man
-    ENV["SBIN_DIR"] = sbin
+  allow_network_access! :test
+
+  def fetch
     openssl = dep("openssl")
     ENV.append_to_cflags "-I#{openssl.opt_include}"
     ENV.append "LDFLAGS", "-L#{openssl.opt_lib}"
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
 
     args = %W[
-      --prefix=#{prefix}
       --sysconfdir=#{etc}
       --localstatedir=#{var}
-      --disable-debug
       --enable-pgsql
       --enable-mysql
       --enable-odbc
@@ -64,20 +63,34 @@ class Ejabberd < Formula
       --enable-system-deps
     ]
 
+    # Configure the build in fetch so the conditional dependencies are resolved.
+    # Also use libexec to avoid potentially conflicting copies of Erlang packages
     system "./autogen.sh"
-    system "./configure", *args
+    system "./configure", *args, *std_configure_args(libdir: libexec)
 
     # 26.03 Makefile runs `invites-deps` targets in parallel, which can race
     # on bootstrap zip extraction in non-interactive environments.
     ENV.deparallelize
 
+    system "make", "deps"
+    cd "deps/epam" do
+      system "rebar3", "get-deps"
+    end
+    cd "deps/xmpp" do
+      system "rebar3", "get-deps"
+    end
+  end
+
+  def install
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
+    # Makefile isn't written for parallel jobs and reduce risk after disabling Mix concurrency lock
+    ENV.deparallelize
+
     # Makefile asks `elixir` for this and gets a versioned Cellar path, which breaks on every Elixir bump
     elixir_libdir = "ELIXIR_LIBDIR_RAW=#{formula_opt_prefix("elixir")}/lib/elixir/lib"
 
-    # Set CPP to work around cpp shim issue:
-    # https://github.com/Homebrew/brew/issues/5153
-    system "make", "CPP=#{ENV.cc} -E", elixir_libdir
-
+    system "make", elixir_libdir
     system "make", "install", elixir_libdir
 
     (etc/"ejabberd").mkpath
