@@ -1,8 +1,8 @@
 class Changie < Formula
   desc "Automated changelog tool for preparing releases"
   homepage "https://changie.dev/"
-  url "https://github.com/miniscruff/changie/archive/refs/tags/v1.26.0.tar.gz"
-  sha256 "dec4619b681ad0ad0a9e7b57c196fcaade2705fb086d1f2bbef13a5d2b33ed43"
+  url "https://github.com/miniscruff/changie/archive/refs/tags/v1.27.0.tar.gz"
+  sha256 "bfce6851a4d58da8b15c4a7b68dbad49772275701978afaa6332efdf84712add"
   license "MIT"
   head "https://github.com/miniscruff/changie.git", branch: "main"
 
