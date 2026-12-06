@@ -1,8 +1,8 @@
 class Nexttrace < Formula
   desc "Open source visual route tracking CLI tool"
   homepage "https://www.nxtrace.org/"
-  url "https://github.com/nxtrace/NTrace-core/archive/refs/tags/v1.7.6.tar.gz"
-  sha256 "4956737ace65a2ae7623e291287c258493016f481fae96699c693f3c3fdd5e27"
+  url "https://github.com/nxtrace/NTrace-core/archive/refs/tags/v1.7.7.tar.gz"
+  sha256 "64991e2dec33a55b8e88446189b2427180372bf3d5195415db65f1d5ccc8eacb"
   license "GPL-3.0-only"
   head "https://github.com/nxtrace/NTrace-core.git", branch: "main"
 
