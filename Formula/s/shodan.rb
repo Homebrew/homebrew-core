@@ -6,12 +6,16 @@ class Shodan < Formula
   url "https://files.pythonhosted.org/packages/c5/06/c6dcc975a1e7d89bc764fd271da8138b318e18080b48e7f1acd2ab63df28/shodan-1.31.0.tar.gz"
   sha256 "c73275386ea02390e196c35c660706a28dd4d537c5a21eb387ab6236fac251f6"
   license "MIT"
-  revision 12
+  revision 13
   head "https://github.com/achillean/shodan-python.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1b52002d919d606fc6b42a1185b69f13d054ad85aeeb6d1172f97f602acd37ec"
-    sha256 cellar: :any_skip_relocation, all: "356b8c9d818059bc14cb57266a82f815ce5a9e705c2d160ee020d6626b74fc19"
+    manifest_sha256 "6df6be563638696316bf08f83babbb63bb6572978e97617cd9824bfafffb9c9f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "063602d5ce40604a09307a41c82f94e1c2a3c26409187f1becd4943970406602"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "063602d5ce40604a09307a41c82f94e1c2a3c26409187f1becd4943970406602"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "063602d5ce40604a09307a41c82f94e1c2a3c26409187f1becd4943970406602"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a9ff545a95b6b54e76700419f19eae0d4e70898095fdcec239bd479752fe8a0e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a9ff545a95b6b54e76700419f19eae0d4e70898095fdcec239bd479752fe8a0e"
   end
 
   depends_on "certifi" => :no_linkage
@@ -20,13 +24,13 @@ class Shodan < Formula
   pypi_packages exclude_packages: "certifi"
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
-    url "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz"
-    sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
 
   resource "click-plugins" do
@@ -40,13 +44,13 @@ class Shodan < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
-    sha256 "c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "requests" do
@@ -70,8 +74,8 @@ class Shodan < Formula
   end
 
   resource "xlsxwriter" do
-    url "https://files.pythonhosted.org/packages/93/f2/98b45e52bc0330256bd4bb039cc44b28f838ad85602ce4f358f355d501bb/xlsxwriter-3.3.0.tar.gz"
-    sha256 "0a6bf2e4dcec8b29dd9b86d1e622132134c48bb6fd10f925fdfb229f0447199a"
+    url "https://files.pythonhosted.org/packages/bf/48/7f8ca4313f31fd49cd2461eb7e73cf5d18689a5f723f2eba15a32eadeb95/xlsxwriter-3.3.5.tar.gz"
+    sha256 "428f41ab403564b0c4572112aa1f6ff92bbe2a4a75eb2f18e4e631b8d3645808"
   end
 
   # Drop setuptools dep
