@@ -38,8 +38,7 @@ class Pueue < Formula
   end
 
   test do
-    pid = spawn bin/"pueued"
-    begin
+    with_test_process(bin/"pueued") do
       sleep 2
       mkdir testpath/"Library/Preferences" # For macOS
       mkdir testpath/".config" # For Linux
@@ -52,9 +51,6 @@ class Pueue < Formula
 
       output = shell_output("#{bin}/pueue status")
       assert_match "(1 parallel): running", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
 
     assert_match "pueued #{version}", shell_output("#{bin}/pueued --version")

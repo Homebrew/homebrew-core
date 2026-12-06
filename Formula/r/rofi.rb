@@ -48,17 +48,15 @@ class Rofi < Formula
 
   test do
     IO.pipe do |read_io, write_io|
-      xvfb_pid = spawn(formula_opt_bin("xorg-server")/"Xvfb",
-                       "-displayfd", write_io.fileno.to_s, "-nolisten", "unix", "-listen", "tcp",
-                       write_io => write_io)
-      write_io.close
-      ENV["DISPLAY"] = "127.0.0.1:#{read_io.gets.strip}"
+      with_test_process(formula_opt_bin("xorg-server")/"Xvfb",
+                        "-displayfd", write_io.fileno.to_s, "-nolisten", "unix", "-listen", "tcp",
+                        write_io => write_io) do
+        write_io.close
+        ENV["DISPLAY"] = "127.0.0.1:#{read_io.gets.strip}"
 
-      output = pipe_output("#{bin}/rofi -no-config -dmenu -filter brew -dump", "homebrew\nother\nbrew test\n")
-      assert_equal "homebrew\nbrew test\n", output
-    ensure
-      Process.kill("TERM", xvfb_pid)
-      Process.wait(xvfb_pid)
+        output = pipe_output("#{bin}/rofi -no-config -dmenu -filter brew -dump", "homebrew\nother\nbrew test\n")
+        assert_equal "homebrew\nbrew test\n", output
+      end
     end
   end
 end

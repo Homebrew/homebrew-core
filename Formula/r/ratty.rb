@@ -40,15 +40,11 @@ class Ratty < Formula
     # No logs on Linux
     return if OS.linux?
 
-    begin
-      output_log = testpath/"output.log"
-      pid = spawn bin/"ratty", [:out, :err] => output_log.to_s
+    output_log = testpath/"output.log"
+    with_test_process(bin/"ratty", [:out, :err] => output_log.to_s) do
       sleep 1
       expected = Hardware::CPU.arm? ? "Apple Paravirtual device" : "Unable to find a GPU"
       assert_match expected, output_log.read
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

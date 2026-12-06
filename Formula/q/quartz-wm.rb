@@ -50,9 +50,12 @@ class QuartzWm < Formula
   end
 
   test do
-    spawn formula_opt_bin("xorg-server")/"Xvfb", ":1"
-    ENV["DISPLAY"] = ":1"
-    sleep 10
-    spawn bin/"quartz-wm"
+    with_test_process(formula_opt_bin("xorg-server")/"Xvfb", ":1") do
+      ENV["DISPLAY"] = ":1"
+      sleep 10
+      with_test_process(bin/"quartz-wm") do
+        sleep 2
+      end
+    end
   end
 end

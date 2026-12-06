@@ -68,9 +68,8 @@ class Recoverpy < Formula
   end
 
   test do
-    pid = spawn bin/"recoverpy"
-    sleep 2
-  ensure
-    Process.kill("TERM", pid)
+    with_test_process(bin/"recoverpy") do
+      sleep 2
+    end
   end
 end
