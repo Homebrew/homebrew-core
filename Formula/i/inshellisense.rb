@@ -1,17 +1,17 @@
 class Inshellisense < Formula
   desc "IDE style command-line auto complete"
   homepage "https://github.com/microsoft/inshellisense"
-  url "https://registry.npmjs.org/@microsoft/inshellisense/-/inshellisense-0.1.0.tgz"
-  sha256 "60bcadcf98084e73e8ec40f566afe524aa7601363d88f72b08bd20c363065d8a"
+  url "https://registry.npmjs.org/@microsoft/inshellisense/-/inshellisense-0.1.1.tgz"
+  sha256 "31ba5fde034a7540fc80b6ed83bc07be87d36808f59118bde1759f87eac3913b"
   license "MIT"
 
   bottle do
-    manifest_sha256 "3d1022387e126fb5cfbf0465409070836b0b36a7ac4941c91f129d6c401ad8c9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d271335967351d5ced28094811a7934304a825f920ef911c21bd92a22ab7ade"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d271335967351d5ced28094811a7934304a825f920ef911c21bd92a22ab7ade"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d271335967351d5ced28094811a7934304a825f920ef911c21bd92a22ab7ade"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae151d3c4de4241580f2472516e3ae0ccc67b0f9c0855219fe42410454408938"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "84c934e9024a34aa9bd4633779dc5631340444b337a2ceb83aa0f626d3a37f6c"
+    manifest_sha256 "c9ad9626083710901404f27c428531f130360be2d52bcb84cb770075de1c5dc7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e84fe14e59e102f20761de649144aef5a3c577312d283e9f9664dc0e4bd5799e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e84fe14e59e102f20761de649144aef5a3c577312d283e9f9664dc0e4bd5799e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e84fe14e59e102f20761de649144aef5a3c577312d283e9f9664dc0e4bd5799e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "49b8f948e8d803ede6cfee4de1b540bf2671ce05b9cbcd11153b3292509922c4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "05775543adcf014300b3b539c1255e6ee3a21699b4aa46ef2b16c16f6cf22742"
   end
 
   depends_on "node"
