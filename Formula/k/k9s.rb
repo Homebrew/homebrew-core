@@ -2,8 +2,8 @@ class K9s < Formula
   desc "Kubernetes CLI To Manage Your Clusters In Style!"
   homepage "https://k9scli.io/"
   url "https://github.com/derailed/k9s.git",
-      tag:      "v0.51.0",
-      revision: "558caafe7ba067467de46b320cc22ef11fef9c34"
+      tag:      "v0.60.0",
+      revision: "04f008ac9822ce10cac1483a45e372ae75a6208d"
   license "Apache-2.0"
   head "https://github.com/derailed/k9s.git", branch: "master"
 
@@ -13,14 +13,12 @@ class K9s < Formula
   end
 
   bottle do
-    manifest_sha256 "1a9d8664c5e7865a6711d26cdc399d3e6956f74125e575ff8da43a3c300f7901"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2447bdc35f9ab7103be963a17b7f414ebea0df757da02e2f8073e05091d9f880"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15fffdcadce29edb0b3b8ea6042dea1e49f3697d2d9b93be135487f9c7d8ea39"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a168ca99bcb4cf901567a62c6b0c575394743733bd9c57771cfa4c992e97c81f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "8a3bd6f4dc0a8bbf63dccf5134766dd39bb020ca957bb6d02757b281171c6eb7"
-    sha256 cellar: :any_skip_relocation, sonoma:            "779126e1675719eb42a8318079bfcd7a70bc7ae694dd4ad9a9b95c5817500306"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "74602c41d374584e93afd24db2349db909fd9255c0327540d427ae9ebde04149"
-    sha256 cellar: :any,                 x86_64_linux:      "a2bd1f6f58940a035e5a5090cc261365106e78449f099661a4b7a87f491fd4a6"
+    manifest_sha256 "4a3d6760c9eb021952f64fc016409d0f4fb3f525eed29cdcbf4b4b81b19a6447"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35890e4aa8243b26ff2135be446120c12890ba4944eb7c9d7c0e7a327937d5b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ef8c942de3a799b8f0a44cab8f32992506ca57fbdbf7577259a50700f78c2b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c420e9a4f3b018244b6752c91c5998c7c3179d6394368614107366954fddb1e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "233370f0c45414889e2836573ee81fed8a9d92786ff0db012cd24ef44586b1d3"
+    sha256 cellar: :any,                 x86_64_linux:      "fe64bd728cc2576c6d02c359fb16aa7b6499f5b4c6b4343e7a0eb7b5dc21eabb"
   end
 
   depends_on "go" => :build
