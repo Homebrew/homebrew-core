@@ -12,12 +12,12 @@ class PhotocraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "031172be58b052b1443f12439d99ab65986f1d6ec1a03802f6f14aeb51c2aa58"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "977459b5e1cb7dc4c4d3a84f38e90f1ba4ae89f9ca83caba6b99a7c62381b53c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a315f6da6daa9a9fe5d4258b8b06594eac0e973760b66306f07d4a82f3d1c645"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "379053a42dcc6c74ac92f945f49220b8927628b1d405fc605c80d0c5fb997075"
-    sha256 cellar: :any,                 arm64_linux:       "38e31477aba8d74c74ff6f8e09b108a7fffdfc8c85b2ae88bbb6bfb79923aa61"
-    sha256 cellar: :any,                 x86_64_linux:      "008c588ef176fbe92271225e2c0e1eb4238b3891be7ff3110144d1d7f660b173"
+    manifest_sha256 "128cc540e47cc480aaa062c0e6d78228ee44fd15ea2e472e2600fccb1101ca2e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a648207e35cc9b034fe6b983914d4115a4e6e2b32d187cff18b031e5aa3e89c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97e6ed068bce856621240a1a4645625ca5b32424deefadbae690f3b59418e80e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2278da65bcaf99691576533dbdee4d0de002e3aa14af30803219e7504bd2ef8"
+    sha256 cellar: :any,                 arm64_linux:       "763ae0a9dd977dd2fd2e169b431912e5ecaab36b3f330b271c41f788ec9b1a47"
+    sha256 cellar: :any,                 x86_64_linux:      "046896085fb95279aa033d956a3e4ca3f08910ad99170c51fe0d9dfabcabf62b"
   end
 
   depends_on "rust" => :build
