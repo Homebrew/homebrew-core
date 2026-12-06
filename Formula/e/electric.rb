@@ -22,6 +22,7 @@ class Electric < Formula
 
   depends_on "elixir" => :build
   depends_on "erlang" => :build
+  depends_on "rebar3" => :build
   depends_on "postgresql@19" => :test
   depends_on "openssl@4"
 
@@ -31,12 +32,27 @@ class Electric < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    ENV["MIX_ENV"] = "prod"
+  allow_network_access! :test
+
+  def fetch
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
     ENV["MIX_TARGET"] = "application"
 
     cd "packages/sync-service" do
-      system "mix", "deps.get"
+      system "mix", "deps.get", "--only", "prod"
+    end
+    cd "packages/sync-service/deps/esqlite" do
+      system "rebar3", "get-deps"
+    end
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
+    ENV["MIX_TARGET"] = "application"
+
+    cd "packages/sync-service" do
       system "mix", "compile"
       system "mix", "release", "--path", libexec
       bin.write_exec_script libexec.glob("bin/*")
