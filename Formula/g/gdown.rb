@@ -10,12 +10,12 @@ class Gdown < Formula
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7a78c11dd0a9fe6aaf20660c602be263e1aba2f01f0883b2c69eccc2491737b7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bb32da450666386a6130c1cecc0abe3269cdd92d1e5739b5b54a21dd72aab98"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bb32da450666386a6130c1cecc0abe3269cdd92d1e5739b5b54a21dd72aab98"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2bb32da450666386a6130c1cecc0abe3269cdd92d1e5739b5b54a21dd72aab98"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "88bf6f2397b6287a277db9c9ef8324dc0051431a7c9d2a75a0e16cef9a808aa9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88bf6f2397b6287a277db9c9ef8324dc0051431a7c9d2a75a0e16cef9a808aa9"
+    manifest_sha256 "11a68901a1dac9ec20e18edc204604a04c328a2ee1a8a33fed92035820bab18d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "428b844c0b374a05395293161c1fedbb426780510e388f70d60d6492b36f4085"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "428b844c0b374a05395293161c1fedbb426780510e388f70d60d6492b36f4085"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "428b844c0b374a05395293161c1fedbb426780510e388f70d60d6492b36f4085"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "66da1fd7e9c2ee2344b303ffe27e2c753b3d51c48ad2dc888469dc693ba33e15"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "66da1fd7e9c2ee2344b303ffe27e2c753b3d51c48ad2dc888469dc693ba33e15"
   end
 
   depends_on "certifi"
