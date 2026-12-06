@@ -2,19 +2,18 @@ class Genometools < Formula
   desc "Versatile open source genome analysis software"
   homepage "https://genometools.org/"
   # genometools does not have source code on par with their binary dist on their website
-  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.6.tar.gz"
-  sha256 "cc5d92c44708a4566a07650bbe7e9009fb602262548427814c04d3a7043d26e9"
+  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.7.tar.gz"
+  sha256 "30bca6111dc6f2d3c4bf334419aa31c0a24e5b83db0fb09ab74c6021bb848314"
   license "ISC"
   head "https://github.com/genometools/genometools.git", branch: "master"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "39193bb9e5114f4fefc679d10c21cea6e6065c69e775722de69748e903cce60a"
-    sha256 cellar: :any, arm64_golden_gate: "49a0d0c8d0718c9183129c5875cdcdba4eb9d4966570bd76af5c23f76a15e0b7"
-    sha256 cellar: :any, arm64_tahoe:       "05632d53beda8b77c23b66e677fd9eda9895e8f953f12757db1985d1a575feab"
-    sha256 cellar: :any, arm64_sequoia:     "1bef1866c00bf15d61215426a0bdfe8de571c3a628979c3481dc637e0d4ea84c"
-    sha256 cellar: :any, arm64_linux:       "f7f197e6520bd311c3388e1a16498065885054f0d84ab7a735d0b00703379c6f"
-    sha256 cellar: :any, x86_64_linux:      "8d4050090629131be86cc516a70e2a388c8cbbb91d8188bef20b9d4877bceab1"
+    manifest_sha256 "696507263fc0662511bddeaae30ec7efa83a288effd4fa0511d4fa961c161c33"
+    sha256 cellar: :any, arm64_golden_gate: "97faf46bd8257ca9ab977b2fcd32bed16972dc3a5ae7cc6c647385df5d154ddc"
+    sha256 cellar: :any, arm64_tahoe:       "9236b163b2d2881ebb8710d44f9a686f6dcf5bc7307cc10cede97af9bab2f8fa"
+    sha256 cellar: :any, arm64_sequoia:     "9efd744ba122199ca073fa60d4db29aa709f79584528f87df757bd56cac31901"
+    sha256 cellar: :any, arm64_linux:       "ce6f290d926b8d8cdf20f26271082dc97f250809ed7d0820a553bbeadbc0a090"
+    sha256 cellar: :any, x86_64_linux:      "307ae30b5555e8207cbf88fbcb3a6f7ee84844396e38d9f552452ba9b944a753"
   end
 
   depends_on "pkgconf" => :build
