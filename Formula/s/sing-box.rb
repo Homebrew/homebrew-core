@@ -1,18 +1,18 @@
 class SingBox < Formula
   desc "Universal proxy platform"
   homepage "https://sing-box.sagernet.org"
-  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.7.tar.gz"
-  sha256 "f8f226d3facdb90f93e6b1d5a134e5cdb495a201e92a35a5e30386c4eadd12be"
+  url "https://github.com/SagerNet/sing-box/archive/refs/tags/v1.14.8.tar.gz"
+  sha256 "253d963ad2a3faca734a0fdb83eaa4fcb56b904617f2da40a52a1b05123a03b2"
   license "GPL-3.0-or-later"
   head "https://github.com/SagerNet/sing-box.git", branch: "testing"
 
   bottle do
-    manifest_sha256 "a58a1a39b6e7a49cd33311a9907c171903f16c8c7f334cb6bb94d3aba8a03391"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32ea49e508f5d5875cf1f6d396a4635f59e745bbb7ceecafc1f4d2acaa70277d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb4e7c9018c5b461057c33c28dd6c936f4d4b6fc8dc09a061d704320705995b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f0413f1763f65d0a2dbe231119b9b258d328274e560536562ee00e03d5e0a5b"
-    sha256 cellar: :any,                 arm64_linux:       "36b7eb47d863eb6e8b03d2bb130a736a9a6526baaa4c5ef4e76f0cd64ab92005"
-    sha256 cellar: :any,                 x86_64_linux:      "1e020d9f636055f0d77a86e88f9abe4f918e446ede8f4230411bc766c9730175"
+    manifest_sha256 "fb4e967a64ced747795a8d96cc42eb319c7db31ed9089f56b956f8ebbeeaa32e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f52d3f4ff04929049bc258aa2a91feb580ccd8f53e38247410112ea515a1f5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7e7ffd37e1ee2b5455614f294d1f448850996f26831f31759a6e789c1183011a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "695d58b7de72f1817f8967d4d5a3d821683af7f48615e295c3ccf0f1d1a504a5"
+    sha256 cellar: :any,                 arm64_linux:       "4f3e12620007957766dd63cc949f32732c761f96f608725e5f7f65325dd3ec04"
+    sha256 cellar: :any,                 x86_64_linux:      "441aff2384e6299440195a367b412d60bc29b7a4358c2f6d450d47f2e58c0569"
   end
 
   # TODO: unpin go@1.26 when sing-box supports go 1.27
