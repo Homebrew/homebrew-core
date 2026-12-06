@@ -6,12 +6,12 @@ class TrzszSsh < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "79d46c2b2ceddfa9ee5941b9adc063238f217e3e1210a2fb6d18257cc16d4a5b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6534901c33779a98847d5ff76145ef5abcd142109b20b1b031ef281481fb9417"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6534901c33779a98847d5ff76145ef5abcd142109b20b1b031ef281481fb9417"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6534901c33779a98847d5ff76145ef5abcd142109b20b1b031ef281481fb9417"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f1f6be5cdcb9eb92e2928063a899660d19aa638fc824ac38353f51be021a639d"
-    sha256 cellar: :any,                 x86_64_linux:      "4b47fabc6d406e90e1b54c40e24f7477fa147249466abf1a1ebd10c85d9bc59c"
+    manifest_sha256 "fa45ba2678fdea04365c102a45a90d1aad0a50727f82485f36372d99c2dfabbf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd85e56bbea2b4f064fed4fae9772927194375851023cfe99633cc27f8426626"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "797e495faf3724d7c9e0ab96f653f4575fbf7d0642ca41f741a05492b21061d8"
+    sha256 cellar: :any,                 x86_64_linux:      "958da2434f449f9c52c7a8f17298d33c5a80a3d1b5505e796100bb0dd5cf6033"
   end
 
   depends_on "go" => :build
