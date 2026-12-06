@@ -2,8 +2,8 @@ class Genometools < Formula
   desc "Versatile open source genome analysis software"
   homepage "https://genometools.org/"
   # genometools does not have source code on par with their binary dist on their website
-  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.6.tar.gz"
-  sha256 "cc5d92c44708a4566a07650bbe7e9009fb602262548427814c04d3a7043d26e9"
+  url "https://github.com/genometools/genometools/archive/refs/tags/v1.6.7.tar.gz"
+  sha256 "30bca6111dc6f2d3c4bf334419aa31c0a24e5b83db0fb09ab74c6021bb848314"
   license "ISC"
   head "https://github.com/genometools/genometools.git", branch: "master"
 
