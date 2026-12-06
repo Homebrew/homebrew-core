@@ -60,17 +60,15 @@ class Pc6001vx < Formula
 
     user_config_dir = testpath/".pc6001vx4"
     user_config_dir.mkpath
-    pid = spawn bin/"PC6001VX"
-    # the config tree is written on startup; Intel Macs need well over a minute,
-    # so allow plenty of time but stop waiting as soon as it appears
-    120.times do
-      break if (user_config_dir/"rom").exist?
+    with_test_process(bin/"PC6001VX") do
+      # the config tree is written on startup; Intel Macs need well over a minute,
+      # so allow plenty of time but stop waiting as soon as it appears
+      120.times do
+        break if (user_config_dir/"rom").exist?
 
-      sleep 1
+        sleep 1
+      end
+      assert_path_exists user_config_dir/"rom", "User config directory should exist"
     end
-    assert_path_exists user_config_dir/"rom", "User config directory should exist"
-  ensure
-    Process.kill("TERM", pid)
-    Process.wait(pid)
   end
 end

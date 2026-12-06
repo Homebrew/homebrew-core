@@ -73,13 +73,16 @@ class Ntopng < Formula
   test do
     valkey_port = free_port
     valkey_bin = formula_opt_bin("valkey")
-    spawn valkey_bin/"valkey-server", "--port", valkey_port.to_s
-    sleep 10
+    with_test_process(valkey_bin/"valkey-server", "--port", valkey_port.to_s) do
+      sleep 10
 
-    mkdir testpath/"ntopng"
-    spawn bin/"ntopng", "-i", test_fixtures("test.pcap"), "-d", testpath/"ntopng", "-r", "localhost:#{valkey_port}"
-    sleep 30
+      mkdir testpath/"ntopng"
+      with_test_process(bin/"ntopng", "-i", test_fixtures("test.pcap"), "-d", testpath/"ntopng",
+                        "-r", "localhost:#{valkey_port}") do
+        sleep 30
 
-    assert_match "list", shell_output("#{valkey_bin}/valkey-cli -p #{valkey_port} TYPE ntopng.trace")
+        assert_match "list", shell_output("#{valkey_bin}/valkey-cli -p #{valkey_port} TYPE ntopng.trace")
+      end
+    end
   end
 end

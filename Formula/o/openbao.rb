@@ -76,13 +76,12 @@ class Openbao < Formula
     ENV["VAULT_DEV_LISTEN_ADDRESS"] = addr
     ENV["VAULT_ADDR"] = "http://#{addr}"
 
-    pid = spawn bin/"bao", "server", "-dev"
-    sleep 5
-    system bin/"bao", "status"
+    with_test_process(bin/"bao", "server", "-dev") do
+      sleep 5
+      system bin/"bao", "status"
 
-    # Check the ui was properly embedded
-    assert_match "User-agent", shell_output("curl #{addr}/robots.txt")
-  ensure
-    Process.kill("TERM", pid)
+      # Check the ui was properly embedded
+      assert_match "User-agent", shell_output("curl #{addr}/robots.txt")
+    end
   end
 end

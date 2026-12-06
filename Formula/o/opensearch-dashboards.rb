@@ -81,40 +81,34 @@ class OpensearchDashboards < Formula
     os_port = free_port
     (testpath/"data").mkdir
     (testpath/"logs").mkdir
-    os_pid = spawn formula_opt_bin("opensearch")/"opensearch", "-Ehttp.port=#{os_port}",
-                                                               "-Epath.data=#{testpath}/data",
-                                                               "-Epath.logs=#{testpath}/logs"
+    with_test_process(formula_opt_bin("opensearch")/"opensearch", "-Ehttp.port=#{os_port}",
+                      "-Epath.data=#{testpath}/data", "-Epath.logs=#{testpath}/logs") do
+      (testpath/"config.yml").write <<~YAML
+        server.host: "127.0.0.1"
+        path.data: #{testpath}/data
+        opensearch.hosts: ["http://127.0.0.1:#{os_port}"]
+      YAML
 
-    (testpath/"config.yml").write <<~YAML
-      server.host: "127.0.0.1"
-      path.data: #{testpath}/data
-      opensearch.hosts: ["http://127.0.0.1:#{os_port}"]
-    YAML
+      osd_port = free_port
+      with_test_process(bin/"opensearch-dashboards", "-p", osd_port.to_s, "-c", testpath/"config.yml") do
+        output = nil
 
-    osd_port = free_port
-    osd_pid = spawn bin/"opensearch-dashboards", "-p", osd_port.to_s, "-c", testpath/"config.yml"
+        max_attempts = 100
+        attempt = 0
 
-    output = nil
+        loop do
+          attempt += 1
+          break if attempt > max_attempts
 
-    max_attempts = 100
-    attempt = 0
+          sleep 3
 
-    loop do
-      attempt += 1
-      break if attempt > max_attempts
+          output = Utils.popen_read("curl", "--location", "--silent", "127.0.0.1:#{osd_port}")
+          break if output.present? && output != "OpenSearch Dashboards server is not ready yet"
+        end
 
-      sleep 3
-
-      output = Utils.popen_read("curl", "--location", "--silent", "127.0.0.1:#{osd_port}")
-      break if output.present? && output != "OpenSearch Dashboards server is not ready yet"
+        assert_includes output, "<title>OpenSearch Dashboards</title>"
+      end
     end
-
-    assert_includes output, "<title>OpenSearch Dashboards</title>"
-  ensure
-    Process.kill("TERM", osd_pid)
-    Process.wait(osd_pid)
-    Process.kill("TERM", os_pid)
-    Process.wait(os_pid)
   end
 end
 
