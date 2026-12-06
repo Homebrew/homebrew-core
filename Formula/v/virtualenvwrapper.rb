@@ -9,12 +9,12 @@ class Virtualenvwrapper < Formula
   revision 6
 
   bottle do
-    manifest_sha256 "9f8110cc59d0749d945f90fdd398356f11d072861dddcd54fdf74c32311c143a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d76065757e7c0321d0a397663da7590d74e2617d499e7fa6e97640315c7778c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d76065757e7c0321d0a397663da7590d74e2617d499e7fa6e97640315c7778c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d76065757e7c0321d0a397663da7590d74e2617d499e7fa6e97640315c7778c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "867d19699d413f573a50e000414556633f2dc2530e9acf8a322a93f1c9e399d9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "867d19699d413f573a50e000414556633f2dc2530e9acf8a322a93f1c9e399d9"
+    manifest_sha256 "a05c30bd44865beab331b3677206d1bc64dfc745685a2ca1ace03e005d28d83c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f0e7fbed9bf2a2b0bf32bdb10014bcc603742b130a89306934b8a3283d53d44"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f0e7fbed9bf2a2b0bf32bdb10014bcc603742b130a89306934b8a3283d53d44"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0f0e7fbed9bf2a2b0bf32bdb10014bcc603742b130a89306934b8a3283d53d44"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ff404aff386dffb26d8a819dfdd1b78d71bbb4c80b30b4af40c49411818478b2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff404aff386dffb26d8a819dfdd1b78d71bbb4c80b30b4af40c49411818478b2"
   end
 
   depends_on "python@3.15"
