@@ -15,12 +15,13 @@ class Ejabberd < Formula
   end
 
   bottle do
-    manifest_sha256 "c8295300a22545b8685e09cc6e889cbfe1e02de794709a2388864bac9c7205a1"
-    sha256 cellar: :any, arm64_golden_gate: "66b8495dea8063935e5bca3c2b30084455a35212c1fe51011f7bc1aebe7351c7"
-    sha256 cellar: :any, arm64_tahoe:       "e07909261f40164522b2bf1a94b9cfe41c83e9ebf5e1f59627b3b2eefed90329"
-    sha256 cellar: :any, arm64_sequoia:     "7362cc0b5087e94cebe20a4756af5e314603cc663a73b60332d00a57830751d2"
-    sha256 cellar: :any, arm64_linux:       "80d5d135529694ca90a6dae948151884fbd7d22dfd93a707ac45690345d2b734"
-    sha256 cellar: :any, x86_64_linux:      "0ccb4d1beb39ad5dabd1b932bc7d4514ed8765760238c29fefd64a82ac6aeec3"
+    rebuild 1
+    manifest_sha256 "55ff03a7474128f837ea6b1342985e4a1226b8cee5222fc560808d2fa5a3aaa1"
+    sha256 cellar: :any, arm64_golden_gate: "b87da71b6087fc4d6e0f14529d5e2ace6e084bce4b2034eb53f9768055feaea0"
+    sha256 cellar: :any, arm64_tahoe:       "f443eaca963223e2bb4a4e2606ef1d6dae495bd8fcbaa1422221f92a0c073af8"
+    sha256 cellar: :any, arm64_sequoia:     "5e503a2872ac7ba226147af4f6cf59d9ee268715090535f61c5b2d29f8a84b8d"
+    sha256 cellar: :any, arm64_linux:       "18d250117501102ce3024f68afa15db5c2f393d5a6aa430ba9878785846f4f41"
+    sha256 cellar: :any, x86_64_linux:      "753d24b45df736f9e4787bae75aadd9d608f13b14142dc54ac4cd1c5d0aa82c4"
   end
 
   depends_on "autoconf" => :build
