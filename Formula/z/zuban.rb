@@ -1,8 +1,8 @@
 class Zuban < Formula
   desc "Python language server and type checker, written in Rust"
   homepage "https://zubanls.com/"
-  url "https://github.com/zubanls/zuban/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "68ce3e0802e98d63f516a850eea987f43222988977bf597156ada414d442b093"
+  url "https://github.com/zubanls/zuban/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "6e4a95cdb22d1653cffc6f9ae38f287edfc190f2cc9a0f994539efb17b1b0ced"
   license "AGPL-3.0-only"
   head "https://github.com/zubanls/zuban.git", branch: "master"
 
