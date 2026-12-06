@@ -1,8 +1,8 @@
 class Mitos < Formula
   desc "Fast and minimal text editor"
   homepage "https://mitos.computer"
-  url "https://github.com/mitos-editor/mitos/releases/download/v0.2.1/mitos-v0.2.1-source.tar.xz"
-  sha256 "c8723ee283415ed6de8d6daf8cc0086a5d15582b1b16b9499e8c63e653988bc8"
+  url "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-source.tar.xz"
+  sha256 "7f9d5fc64bc3a1ed7843353ea930dd6b1032485b4f75d6f10304963107e7d1be"
   license "MPL-2.0"
   head "https://github.com/mitos-editor/mitos.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Mitos < Formula
   end
 
   bottle do
-    manifest_sha256 "112e323c60ee4ce11b2481e437a6eedbce89f3e977934567091443655b7dab83"
-    sha256 cellar: :any, arm64_golden_gate: "3402adea5362dd2f7ebd78394b54e5eb541055387fbcea005d33b60f5ad1aad7"
-    sha256 cellar: :any, arm64_tahoe:       "b021481b5a1362a63f7f6fb4988486ad805c8368b69f9902d19f368f83747be2"
-    sha256 cellar: :any, arm64_sequoia:     "d0166f8b1ff770f3c7ccd7f51b21df5fcfa1bc5388fb1e5dbf9aff79020c8e97"
-    sha256 cellar: :any, arm64_linux:       "b3b548c60cdccadf57b7c597ffc9f8d3ddfe5dc5e94049a3fcb0e93f59ef559b"
-    sha256 cellar: :any, x86_64_linux:      "972fda41dc6fcd95d4f8109341f28eeafaf8fc68e188bca7fbc36253a6499da3"
+    manifest_sha256 "9c2888be282680ef4f2b4418c5074a5815488d40662c13a87f8bc44a534e2f2e"
+    sha256 cellar: :any, arm64_golden_gate: "d80d6ef20b760ab31e4fabbd224279db1a4775219f29416f24b4306ea73eebe9"
+    sha256 cellar: :any, arm64_tahoe:       "ff818352289ed7e1b790424e2dd19feeb9aca6237ce328ce51c6d0ba4d439928"
+    sha256 cellar: :any, arm64_sequoia:     "c062440a31a38567273a945916a77a9c96138ec7491ad9970c039ed6fb672911"
+    sha256 cellar: :any, arm64_linux:       "cc08c32a0c3829dbb9446c38f50426c12d9c2c530a5a1a0c3b7934b80983e623"
+    sha256 cellar: :any, x86_64_linux:      "45cc44ee2c89af11edcd2dae2a4224d32ad6f7cec6b39ae76069f7ccd24de884"
   end
 
   depends_on "rust" => :build
@@ -52,7 +52,7 @@ class Mitos < Formula
     assert_match "Mitos terminal application", shell_output("#{bin}/ms --help")
 
     health = shell_output("#{bin}/ms --health rust")
-    assert_match(/Tree-sitter parser:.*✓/, health)
-    assert_match(/Highlight queries:.*✓/, health)
+    assert_match(/parser.*loaded/, health)
+    assert_match(/Highlight.*queries.*found/, health)
   end
 end
