@@ -1,14 +1,10 @@
 class WasmBindgen < Formula
   desc "Facilitating high-level interactions between Wasm modules and JavaScript"
   homepage "https://wasm-bindgen.github.io/wasm-bindgen/"
-  url "https://github.com/wasm-bindgen/wasm-bindgen/archive/refs/tags/0.2.130.tar.gz"
-  sha256 "d4adfbf05d68171bacfe07fef38e7de98e97aa51e06e53937e2786202d34c35b"
+  url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.130.crate"
+  sha256 "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
   license any_of: ["Apache-2.0", "MIT"]
-
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
+  head "https://github.com/wasm-bindgen/wasm-bindgen.git", branch: "main"
 
   bottle do
     manifest_sha256 "cf1854fc11f6224db2a7bc2ccd6e481603abfc4ab13c507520e4b6fdd48ca136"
@@ -23,8 +19,16 @@ class WasmBindgen < Formula
   depends_on "node" => :test
   depends_on "rustup" => :test
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "generate-lockfile" if build.head?
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/cli")
+    path = build.head? ? "crates/cli" : "."
+    system "cargo", "install", *std_cargo_args(path:)
   end
 
   test do
