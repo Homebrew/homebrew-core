@@ -1,18 +1,18 @@
 class Miller < Formula
   desc "Like sed, awk, cut, join & sort for name-indexed data such as CSV"
   homepage "https://github.com/johnkerl/miller"
-  url "https://github.com/johnkerl/miller/releases/download/v6.23.1/miller-6.23.1.tar.gz"
-  sha256 "2c0ff011198f5a5a18bfa5b12d0858116bf1d4c20c3c905a2b829f18d19c0989"
+  url "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0.tar.gz"
+  sha256 "708dccaf6f4772f497888e2a1646fa337231aeaf0f922e6a5d7faf78bd504b60"
   license "BSD-2-Clause"
   head "https://github.com/johnkerl/miller.git", branch: "main"
 
   bottle do
-    manifest_sha256 "be20c22cbbb528638265433f91c0a3666ab33e2189dba255d1c481af14ba6d17"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68102d60d63dd6811693128cae95162833af3a7b4eff7b709bd787b3a99b71a3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c39a519197b9dea5b789a1015dfbf8777ef35320a5b64c6b11744828ed3ee69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11c432706affa62713242070175d388358ecaaa45611f082b573c27314093edc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b4ef8d23afc70745d17f233d1f69acabd4503a7fdeb0ed28f766c8cf300d8c76"
-    sha256 cellar: :any,                 x86_64_linux:      "459fb5466c9a266e734f082d47682f1e610f2eb241c54ef8f3d868c293dfb16c"
+    manifest_sha256 "e406fb62b1b564cb9ce05ac5885a7ad3170cd2cd6154cf5574950107e9f62345"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26b52d13203396fc2ee3a600dbdb391bf4b2aff5d42d9555028c338be6c83560"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b34b60bbc6d514f706235b074e32ec81dc688e1dbf53bbb261ebfda34263e57a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b870425dd244c593bd192ad1924ee20ecc9aed23267e976b8e6918403c0355e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "491aa13304a3f46c1f8e99d8abf95f5d3b58f832f77003244f700c2016cfd99a"
+    sha256 cellar: :any,                 x86_64_linux:      "5fadfda70fd2cc149bf290b7adf6c22208c6208aebba24d96261c7bec4d71fa4"
   end
 
   depends_on "go" => :build
