@@ -62,6 +62,10 @@ class VitePlus < Formula
     end
   end
 
+  # FIXME: fspy build downloads prebuilds for oils-for-unix and uutils-coreutils
+  # https://github.com/voidzero-dev/vite-task/blob/main/crates/fspy/build.rs
+  allow_network_access! [:build, :test]
+
   def install
     resource("rolldown").stage buildpath/"rolldown"
     resource("vite").stage buildpath/"vite"
