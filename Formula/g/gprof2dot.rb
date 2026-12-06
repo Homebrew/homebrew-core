@@ -9,9 +9,8 @@ class Gprof2dot < Formula
   head "https://github.com/jrfonseca/gprof2dot.git", branch: "main"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "2288020e3ffb7863e44360552791ff3e892dface5c9c111f517e3519b870814a"
-    sha256 cellar: :any_skip_relocation, all: "622db685b7875f54dca12bea87b9c86cfb9addf6e1bc1460d94a5899385a9c9f"
+    manifest_sha256 "27105880402271cc99972319933bb309e637ba904c1e08b57cde734a1e9c727c"
+    sha256 cellar: :any_skip_relocation, all: "87f510b8728162cc20f184dc46b220e10b452736ec3ff632d0172f3e9531a259"
   end
 
   depends_on "graphviz"
