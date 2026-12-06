@@ -111,17 +111,15 @@ class Prestodb < Formula
     cp libexec/"etc/config.properties", config
     inreplace config, "8080", port.to_s
     output_log = testpath/"output.log"
-    server = spawn(bin/"presto-server", "--verbose", "--data-dir", testpath, "--config", config, "run",
-                   [:out, :err] => output_log.to_s)
-    sleep 60
-    if OS.mac?
-      # Server doesn't properly start up in macOS sandbox so just check if initial startup logs show up
-      assert_match "com.facebook.presto.server.PrestoServer", output_log.read
-    else
-      assert_match '"active"', shell_output("#{bin}/presto --debug --server localhost:#{port} --execute '#{query}'")
+    with_test_process(bin/"presto-server", "--verbose", "--data-dir", testpath, "--config", config, "run",
+                      [:out, :err] => output_log.to_s) do
+      sleep 60
+      if OS.mac?
+        # Server doesn't properly start up in macOS sandbox so just check if initial startup logs show up
+        assert_match "com.facebook.presto.server.PrestoServer", output_log.read
+      else
+        assert_match '"active"', shell_output("#{bin}/presto --debug --server localhost:#{port} --execute '#{query}'")
+      end
     end
-  ensure
-    Process.kill("TERM", server)
-    Process.wait server
   end
 end
