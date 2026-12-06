@@ -1,8 +1,8 @@
 class Jackett < Formula
   desc "API Support for your favorite torrent trackers"
   homepage "https://github.com/Jackett/Jackett"
-  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.25.97.tar.gz"
-  sha256 "a9073c476ebca34c44e8be2e5abc2f6f71886fc6cf6ffc889de5995bfc048ba4"
+  url "https://github.com/Jackett/Jackett/archive/refs/tags/v0.25.103.tar.gz"
+  sha256 "6bf0b07064c4b2fbd9d58c292d1db1823faae323db2c201da070e76b4fc4f05c"
   license "GPL-2.0-only"
   head "https://github.com/Jackett/Jackett.git", branch: "master"
 
