@@ -1,8 +1,8 @@
 class Emscripten < Formula
   desc "LLVM bytecode to JavaScript compiler"
   homepage "https://emscripten.org/"
-  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.1.tar.gz"
-  sha256 "fa756c14b5006d8d11d5a09ac916df6ee8b7b4f519e27cad6b28070a59901304"
+  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.2.tar.gz"
+  sha256 "52bd4a7334168d6a9414960a87f712d65e15a228769606c4dc804615c4325249"
   license all_of: [
     "Apache-2.0", # binaryen
     "Apache-2.0" => { with: "LLVM-exception" }, # llvm
@@ -16,13 +16,12 @@ class Emscripten < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8c226858b9617a1871e5dac3bc77bcbd93ff2d3001f38f5b2088d9e1d8cee9be"
-    sha256 cellar: :any, arm64_golden_gate: "d95cf871272cd696abcc40ff1c4d1e0f8a6c6c2c5d86e5ce293e01b4ea742a4a"
-    sha256 cellar: :any, arm64_tahoe:       "1dc32601f36ec9e04d3c397cf111c83bd526c9a75f3952c729a63685111755c4"
-    sha256 cellar: :any, arm64_sequoia:     "21cbaeb8da35cdcdd8fa850efe94422033b330292166233caa4616a1f3d3bf13"
-    sha256 cellar: :any, arm64_linux:       "fe358f2dfa075e4312e17f8430fec5649c2cc19b72b08c770e739e6f045c4256"
-    sha256 cellar: :any, x86_64_linux:      "5a8911af85026127baaa97a21a97a23665a650779bea3c50f8fc5626b5ff9103"
+    manifest_sha256 "600c02fb97f5150c382b43a3aee5a0f839d5e1d45f6ede23711481629d48d9f5"
+    sha256 cellar: :any, arm64_golden_gate: "40056774972f8737f29ad1e3272fac4a6ef4335cd43ae676e572cf6820b40c81"
+    sha256 cellar: :any, arm64_tahoe:       "85fd362d51a18a9c2d48ba11eae7b7a27f76a44417b8fe7beb0327965074dd24"
+    sha256 cellar: :any, arm64_sequoia:     "f5dc856d6b385cfef2d2dfacb1e58975e791aff3a3e9bc9039d78a05a09c7eea"
+    sha256 cellar: :any, arm64_linux:       "196181fcd0233615cb108247d10bd85345ed553d4fb2d1bda67b4e547add7295"
+    sha256 cellar: :any, x86_64_linux:      "ff7a9d1228d833c423ecc4c4d38f6e3575af1c1ec6a1bed43b51667955b0d00d"
   end
 
   depends_on "cmake" => :build
@@ -42,9 +41,9 @@ class Emscripten < Formula
   # https://chromium.googlesource.com/emscripten-releases/+/<commit>/DEPS
   # Then use the listed binaryen_revision for the revision below.
   resource "binaryen" do
-    url "https://github.com/WebAssembly/binaryen/archive/e7a4b90f3c638d57dc5a9bf5b49a9a0342278af4.tar.gz"
-    version "e7a4b90f3c638d57dc5a9bf5b49a9a0342278af4"
-    sha256 "98705ca9218e620cd1bb6fcd838ada2eb6b37db4864cc7991b4e8ac8cc5528fc"
+    url "https://github.com/WebAssembly/binaryen/archive/33cc6e97e5e5af2e60536f7191d0cea41411917c.tar.gz"
+    version "33cc6e97e5e5af2e60536f7191d0cea41411917c"
+    sha256 "a364113610abccc28da3d32546812858aa0cd1399191e949e1be058c95d7b4e7"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
@@ -68,9 +67,9 @@ class Emscripten < Formula
   # See binaryen resource above for instructions on how to update this.
   # Then use the listed llvm_project_revision for the tarball below.
   resource "llvm" do
-    url "https://github.com/llvm/llvm-project/archive/d361f7b3f5946f69f9e9e54fb28feac5da45d7d0.tar.gz"
-    version "d361f7b3f5946f69f9e9e54fb28feac5da45d7d0"
-    sha256 "f9f3f349913aee3df17e8a1d34224db679e560a18266dbcffc4dd9402e01557a"
+    url "https://github.com/llvm/llvm-project/archive/fb48f35ece1e70ab2bdfac1e6273fafabefda2bf.tar.gz"
+    version "fb48f35ece1e70ab2bdfac1e6273fafabefda2bf"
+    sha256 "734eb52b917a06aaabaec23b28a2d4912c58b2dd221c9720d6e557ee783ab8d1"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
@@ -87,6 +86,14 @@ class Emscripten < Formula
         match[1]
       end
     end
+  end
+
+  # Expect binaryen 134 from the pinned revision to avoid the version-check warning
+  patch do
+    url "https://github.com/emscripten-core/emscripten/commit/c463efd9a832f249cae0d8a585014431e19146f1.patch?full_index=1"
+    sha256 "e2dd40ad6d6097938dd6c40fd3ac5f5b2f033cb3f2a3e1f9541c701ad2dac8f3"
+    type :backport
+    resolves "https://github.com/emscripten-core/emscripten/issues/28568"
   end
 
   deny_network_access!
