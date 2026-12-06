@@ -1,8 +1,8 @@
 class Corepack < Formula
   desc "Package acting as bridge between Node projects and their package managers"
   homepage "https://github.com/nodejs/corepack"
-  url "https://registry.npmjs.org/corepack/-/corepack-0.36.0.tgz"
-  sha256 "9128cfe26aee0c99f4fc68c15c6b8b12309a68be0de2c012cdfea2a463cb722f"
+  url "https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"
+  sha256 "6d6d915f2ff791d251248003ba839842735be525adec278f7058755c51f5ef60"
   license "MIT"
   compatibility_version 1
 
