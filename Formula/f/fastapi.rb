@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/24/06/01d4248ce9aa478969328411e9028c04b07df549239f720457e0a3e8c7a7/fastapi-0.165.1.tar.gz"
-  sha256 "d8c10e536963d61a40379cc9e7e3dc677b4be27061aa4c8b5332dea7ec30c4a8"
+  url "https://files.pythonhosted.org/packages/a4/c9/de721ad29209ed50c8a364d119462c02ff49e53c9116f31586f2b8443766/fastapi-0.165.2.tar.gz"
+  sha256 "ffafd88c235d7b710f37f4192ad1cb66ec893ca58dc4af7df7d40914ea703f16"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a5e88f6b780b2f40244979d6099a7bc714d70d94a973ffc116190b6fab6e46a8"
-    sha256 cellar: :any, arm64_golden_gate: "1664051d35a5272329f032ee82ddf8958baed88b2467c79dd4a8b1b76046e42a"
-    sha256 cellar: :any, arm64_tahoe:       "7fdbef39c2f3838ef8299f808186c80b40fd41e449e6fbfdd35c77375ae405d9"
-    sha256 cellar: :any, arm64_sequoia:     "b240d0715ddae6956713ea310c89511a7118f43c8d1e830d49704739a6adebf6"
-    sha256 cellar: :any, arm64_linux:       "728ac606893d8d3b545997b28ae1fefd2993ac7a772b0e74702192a1ef7b990f"
-    sha256 cellar: :any, x86_64_linux:      "32b455a91ef7a593207476dc40a73758f2f16fe7b6d1b537bb5cdf6952a8b5fd"
+    manifest_sha256 "16a09b5fab7157637f9738e1590feb8025a695987454d1c4d1baa633abb93f25"
+    sha256 cellar: :any, arm64_golden_gate: "5e9f6af8a1e298d1497f1a1afb1064e26926a6fa49b56277ecd22518579881f9"
+    sha256 cellar: :any, arm64_tahoe:       "f0dae82ae1945a74ac0e5c17ddc59bd9a0387563f8effd038e3285b233fecfd5"
+    sha256 cellar: :any, arm64_sequoia:     "a1e09f2b8c4049a80e87c41a34645e312673faa8471f1651d339c647a5e22fb1"
+    sha256 cellar: :any, arm64_linux:       "6777135ebc768e0c569ec38147e902d2a9d70e6ec4f2d261211c26ec9c6ff764"
+    sha256 cellar: :any, x86_64_linux:      "116fadb7a0fe99196195ed99743127b1bc04d5093b73a54806ec012466480fbc"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -71,8 +71,8 @@ class Fastapi < Formula
   end
 
   resource "fastapi-cloud-cli" do
-    url "https://files.pythonhosted.org/packages/e7/18/11358885bc3bf115e6fe6895212295d730a55da9b8aa89d8ffda17caeb58/fastapi_cloud_cli-0.28.1.tar.gz"
-    sha256 "c25b20b09b90a9f00afa46614c87d155efc69b89bb6ca500070d347e8350056a"
+    url "https://files.pythonhosted.org/packages/45/60/63e3f051d805ed9978dfb043ec8453303cfc23b8d3a0ac29b46679e3d3ec/fastapi_cloud_cli-0.29.0.tar.gz"
+    sha256 "d6e0318a1bbc80b414687dc930e7740b180341e89e108aa9a52b7cddddb92f64"
   end
 
   resource "fastar" do
@@ -96,8 +96,8 @@ class Fastapi < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
-    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
+    url "https://files.pythonhosted.org/packages/05/38/48d4836fd8711f0ab56f33a4018dcd1a3bea4ba783780c8750f4c2ecbd62/httpcore2-2.18.0.tar.gz"
+    sha256 "b1214ec379c7f96d8c7c587fb4d7fe13489c399899705c2f2d99a1a1051d3e18"
   end
 
   resource "httptools" do
@@ -111,13 +111,13 @@ class Fastapi < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
-    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
+    url "https://files.pythonhosted.org/packages/4b/4d/9ed9d75337432185bb42e00b615ad6054db6a9e09157533cce0cc71ce824/httpx2-2.18.0.tar.gz"
+    sha256 "a979cb9e0b67d5de238b5abb039f5342c2501fd2d09772843947ebe7bc699601"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jinja2" do
@@ -141,43 +141,43 @@ class Fastapi < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
-    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
+    url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
+    sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
   end
 
   resource "opentelemetry-exporter-http-transport" do
-    url "https://files.pythonhosted.org/packages/6d/82/be8b655d5eab8c0a221ec1d6609709b4805f731715b40a31ed408bad3725/opentelemetry_exporter_http_transport-0.66b3.tar.gz"
-    sha256 "1db30107f4d09d3bec11b00136f476123b4905ae4a7dc2aa2e20c1c30270c67f"
+    url "https://files.pythonhosted.org/packages/6d/5c/e30fb963046b21ae262c50f7260798ed96c4b038d82911c3615f127a4840/opentelemetry_exporter_http_transport-0.67b1.tar.gz"
+    sha256 "2e55ea4688b72b235959863f049d086028cf07adbcae7b7f92921bba19080645"
   end
 
   resource "opentelemetry-exporter-otlp-common" do
-    url "https://files.pythonhosted.org/packages/84/90/20bf0798a0b94cd5d0d8a118708c13516062d8063a6ae1e6457cc53a5136/opentelemetry_exporter_otlp_common-0.66b3.tar.gz"
-    sha256 "c63d3f4a7721c7df7753437ff85d8ea17d30e3b3274e15292dee99caa70531b1"
+    url "https://files.pythonhosted.org/packages/cb/e6/ce2dccabd4ae43a1ad70b8b16d7fb2545caad25eb139e145d31505d435a0/opentelemetry_exporter_otlp_common-0.67b1.tar.gz"
+    sha256 "86e3687eccce3a4c6adc4c499050c51c8f88c8b8bb4708373500ed7a8df947fb"
   end
 
   resource "opentelemetry-exporter-otlp-proto-common" do
-    url "https://files.pythonhosted.org/packages/66/e2/27db5595d1592b44cca9d3390d8ff2f13623dafd1f5699280de65ab4a866/opentelemetry_exporter_otlp_proto_common-1.45.3.tar.gz"
-    sha256 "5ddb45dd134ed63078f04f687de87959d20f8933248530f607b5e2d6fc6530c7"
+    url "https://files.pythonhosted.org/packages/4b/cd/45da1ba26eb0e895d13c3289d6c1d629b785327d508207fa4032bdae65c7/opentelemetry_exporter_otlp_proto_common-1.46.1.tar.gz"
+    sha256 "5f41c35139e0979c1eb5268cebdb4beed84fbd53f957c966a886f77b28669d95"
   end
 
   resource "opentelemetry-exporter-otlp-proto-http" do
-    url "https://files.pythonhosted.org/packages/c5/b7/7faeef67a788520ff783ba10c02d405f84df4737fde3281ca35f3a08f364/opentelemetry_exporter_otlp_proto_http-1.45.3.tar.gz"
-    sha256 "d1d2a4eacd8c68de8c884ec90c6980e69c8dd206b9bf0c82356adee47e26f936"
+    url "https://files.pythonhosted.org/packages/01/f0/bbd2763496c87d2be2929d6c638a956798be1bcb42dfc896a892069e0540/opentelemetry_exporter_otlp_proto_http-1.46.1.tar.gz"
+    sha256 "3f568c0942f0ed12f9b51a416722d0d562830b4a387102ed64fb2b216023f957"
   end
 
   resource "opentelemetry-proto" do
-    url "https://files.pythonhosted.org/packages/74/9c/f96bc1249dbdeaed15775ce793293b6849d46fe0b361ee100fae8e163eef/opentelemetry_proto-1.45.3.tar.gz"
-    sha256 "5dcb9235a521ad06cdcf0931aa4c2bd51e620967925b567311a92180b79c9b49"
+    url "https://files.pythonhosted.org/packages/a4/5b/d928384858444ab124ad6da394a2f430832cd28071bbb917835095afae24/opentelemetry_proto-1.46.1.tar.gz"
+    sha256 "a7548cab4c5211b75ca87f8cc8a49dff19d2f70785fd7074833604401e5b4234"
   end
 
   resource "opentelemetry-sdk" do
-    url "https://files.pythonhosted.org/packages/66/32/64ec6a9efb1a4ddfc66b6029df2f88fd3801bd87cd0d8b2600575f8880fe/opentelemetry_sdk-1.45.3.tar.gz"
-    sha256 "59c446f0e5468b6b009abc6b256514a19fab8f1e57c876b21f7576392979c37e"
+    url "https://files.pythonhosted.org/packages/e0/0a/0c5c8d473771f76c4a4926f27438a68a020a08197fea1170ffde9a418dde/opentelemetry_sdk-1.46.1.tar.gz"
+    sha256 "11de3f580ca275c8b7e57429c74edb5cea129f5d23222055380be67a683940ce"
   end
 
   resource "opentelemetry-semantic-conventions" do
-    url "https://files.pythonhosted.org/packages/d2/ff/08876dfc061b409df59330f31bdb1e22d274d75507ef29f0b2c867297ba9/opentelemetry_semantic_conventions-0.66b3.tar.gz"
-    sha256 "4577d01d9310ac84eba75eee1a5d8ed8ba98c5381606b5eed8d463a095971fb1"
+    url "https://files.pythonhosted.org/packages/5d/e3/0ca58e5de2e369d4291772ec05cb7e1693dc1348e0639a4244c0d0409b15/opentelemetry_semantic_conventions-0.67b1.tar.gz"
+    sha256 "5df8882bf844fb44d1a8e9be1ac71264fbb8a810e3a88bc677677f486c8e6208"
   end
 
   resource "protobuf" do
