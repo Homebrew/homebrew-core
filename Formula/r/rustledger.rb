@@ -1,8 +1,8 @@
 class Rustledger < Formula
   desc "Fast, pure Rust implementation of Beancount double-entry accounting"
   homepage "https://rustledger.github.io"
-  url "https://github.com/rustledger/rustledger/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "0624377cf985722ae367747d586931e746a4c7c09bb962474cf73320d6e5d1ff"
+  url "https://github.com/rustledger/rustledger/archive/refs/tags/v0.25.0.tar.gz"
+  sha256 "b6c0de19c9a3963a1811dab5668d50e69b35dd1828041dc050f93bc17e25f962"
   license "GPL-3.0-only"
   head "https://github.com/rustledger/rustledger.git", branch: "main"
 
