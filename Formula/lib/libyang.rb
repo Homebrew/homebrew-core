@@ -4,6 +4,7 @@ class Libyang < Formula
   url "https://github.com/CESNET/libyang/archive/refs/tags/v6.4.13.tar.gz"
   sha256 "bf78a437225027ce9e20d2c449b7853204d7fd450bb00fb01e83339145561a86"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
     manifest_sha256 "f34d9ed4e6a32989ba5cdae020e518e3512204bbc70b99d35d279bbbc738bfda"
@@ -15,6 +16,7 @@ class Libyang < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "pcre2"
 
   deny_network_access!
