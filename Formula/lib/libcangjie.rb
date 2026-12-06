@@ -5,6 +5,15 @@ class Libcangjie < Formula
   sha256 "644c4f58bc1c62472cc909ed13feba613a9bacac122078dcf30ebc394d0554da"
   license "LGPL-3.0-or-later"
 
+  bottle do
+    manifest_sha256 "02e730a0c0dc0284d6302c29bd569edc71f0bb6edc7c919fada2e2be25151099"
+    sha256 arm64_golden_gate: "c8cce8b23d3393ea5c5a2ab2d2ab8f62939ecadea2d802afeb8aa6d1d18883a4"
+    sha256 arm64_tahoe:       "5465e3837234e23cac77ec257f7d2a906408c6bfc07f5a15fad041e4c3de634a"
+    sha256 arm64_sequoia:     "e2c013676907badd03da247ad7b6a0d3b7379fcce6ae9ef6e03d6cf212e5ecc4"
+    sha256 arm64_linux:       "5fad3c2ee35688395d7fbb9018a363c78660f3b50e1837e24c4ac9998be12265"
+    sha256 x86_64_linux:      "1ce8e4c5e594b77ee18059aea79b5d4948e4f3bd1d8d480ad973d799c20441c3"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]
