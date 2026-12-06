@@ -10,12 +10,12 @@ class Virtualfish < Formula
   head "https://github.com/justinmayer/virtualfish.git", branch: "main"
 
   bottle do
-    manifest_sha256 "88b350db81e5ff69166801796d5cbca95ee5afafc640854e562395b5aded0b60"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9f24f5626391a07c6cdf35fc471bc931d83f6fc7dc8b37ca8ceab897889682bd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d9dfb64fdd9cf60820dfdace9c35390be32f70a8221af2f9f094e0a5f9940955"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c67a02f6cbce9e7e9cdef5af38f4d37a254d2f6aa83f7ef0253b408ed64ab318"
-    sha256 cellar: :any,                 arm64_linux:       "70b40d2ebdb6b2e9a8dd36376482e17f36bf9b7d23c84bbd16625557b42cbeb3"
-    sha256 cellar: :any,                 x86_64_linux:      "8411e7ae03390d333135a0d27dab660f6a73f3340b4b03848d4c7d687d91ea68"
+    manifest_sha256 "406e4d57f2a8def4a85b0067c9b4c136ec1a208ecca51a8dbaab3a62b1d26551"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9c600b460bf8b4db268d38722130cfe2d0b54f665cd24fa940eb2630728e3d85"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9e1abcadc28dc30618174ec29bb6875a8ced901eba80057bb36b09dc2d5166e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c855107344f7c56805c569dc64a140b63c56979e25842ec7ae240eaf3fb3ba04"
+    sha256 cellar: :any,                 arm64_linux:       "e332f90392915ebe895825b093c5eb8f446994b037cd3ae24baa45f2e129bdd5"
+    sha256 cellar: :any,                 x86_64_linux:      "803bed17b5fab7c97e39385fee415db27b337598f56243ec310133a1eef969db"
   end
 
   depends_on "fish"
