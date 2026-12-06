@@ -1,8 +1,8 @@
 class Darcs < Formula
   desc "Distributed version control system that tracks changes, via Haskell"
   homepage "https://darcs.net/"
-  url "https://hackage.haskell.org/package/darcs-2.18.5/darcs-2.18.5.tar.gz"
-  sha256 "e310692989e313191824f532a26c5eae712217444214266503d5eb5867f951ab"
+  url "https://hackage.haskell.org/package/darcs-2.18.6/darcs-2.18.6.tar.gz"
+  sha256 "138948b8ab4f2823fcf82695e06bdea90bdd15d47a2f225ac76f378c217b31b7"
   license "GPL-2.0-or-later"
 
   bottle do
@@ -28,25 +28,19 @@ class Darcs < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # Backport fixes for newer GHC[^1] and Cabal[^2]. Darcs uses a different
-  # patch file format and cannot be applied with the external patch DSL.
-  #
-  # * darcs diff --hash 32646b190e019de21a103e950c4eccdd66f7eadc
-  # * darcs diff --hash 50d9b0b402a896c83aa7929a50a0e0449838600f
-  # * darcs diff --hash 8da98f5de14034aa79a2860212fa34e99585e188
-  #
-  # [^1]: https://bugs.darcs.net/patch2422
-  # [^2]: https://bugs.darcs.net/patch2426
-  patch :DATA
+  deny_network_access!
 
-  def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell,hashable:ghc-bignum"]
-    # The solver otherwise picks `constraints` 0.13, which fails to parse `forall` with GHC 9.14
-    args << "--constraint=constraints>=0.14"
+  def fetch
+    # Workaround to build serialise with GHC 9.14, https://github.com/well-typed/cborg/issues/386
+    # Also help resolver pick newer aeson for MonadFail fixes
+    system "cabal", "v2-configure", "--allow-newer=base", "--constraint=aeson>=1.4.4.0"
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
@@ -60,50 +54,3 @@ class Darcs < Formula
     assert_equal "hello homebrew!", (testpath/"my_repo_clone/foo").read
   end
 end
-
-__END__
-diff -rN -u old-darcs.net/darcs.cabal new-darcs.net/darcs.cabal
---- old-darcs.net/darcs.cabal	2025-01-05 10:09:26
-+++ new-darcs.net/darcs.cabal	2025-01-05 10:09:26
-@@ -123,7 +123,7 @@
- -- ----------------------------------------------------------------------
-
- custom-setup
--    setup-depends: base      >= 4.10 && < 4.20,
-+    setup-depends: base      >= 4.10 && < 4.21,
-                    Cabal     >= 2.4 && < 3.11,
-                    process   >= 1.2.3.0 && < 1.7,
-                    filepath  >= 1.4.1 && < 1.5.0.0,
-@@ -412,7 +412,7 @@
-     else
-       build-depends:  unix >= 2.7.1.0 && < 2.9
-
--    build-depends:    base              >= 4.10 && < 4.20,
-+    build-depends:    base              >= 4.10 && < 4.21,
-                       safe              >= 0.3.20 && < 0.4,
-                       stm               >= 2.1 && < 2.6,
-                       binary            >= 0.5 && < 0.11,
-diff -rN -u old-darcs.net/Setup.hs new-darcs.net/Setup.hs
---- old-darcs.net/Setup.hs	2025-01-05 10:24:34
-+++ new-darcs.net/Setup.hs	2025-01-05 10:24:34
-@@ -8,7 +8,7 @@
- import Distribution.Package ( packageVersion )
- import Distribution.Version( Version )
- import Distribution.Simple.LocalBuildInfo
--         ( LocalBuildInfo(..), absoluteInstallDirs )
-+         ( LocalBuildInfo(..), absoluteInstallDirs, buildDir )
- import Distribution.Simple.InstallDirs (mandir, CopyDest (NoCopyDest))
- import Distribution.Simple.Setup
-     (buildVerbosity, copyDest, copyVerbosity, fromFlag,
-diff -rN -u old-darcs.net/darcs.cabal new-darcs.net/darcs.cabal
---- old-darcs.net/darcs.cabal	2025-01-05 10:24:34
-+++ new-darcs.net/darcs.cabal	2025-01-05 10:24:34
-@@ -124,7 +124,7 @@
-
- custom-setup
-     setup-depends: base      >= 4.10 && < 4.21,
--                   Cabal     >= 2.4 && < 3.11,
-+                   Cabal     >= 2.4 && < 3.13,
-                    process   >= 1.2.3.0 && < 1.7,
-                    filepath  >= 1.4.1 && < 1.5.0.0,
-                    directory >= 1.2.7 && < 1.4
