@@ -6,6 +6,15 @@ class AlloydbAuthProxy < Formula
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "633bdac526acb8a827e158cefaa4d24b67307eb1b79e9dc9be4e6e13cfbad5b6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af190350baf6bf3c552a86020e48585f5b99f71445e17f585915814c996c78b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2417467ba4897d429e92cb63f928b0aa169320de07ff0021f182a63f0c87fe5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b94fd6ba178082c4716d1fbb037a2cefcdc132ea322f24d65edc845adce7f8e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b70ee16622ee6393bb9cb53736da545bb2c7b2a70e0cead8978adae646d478a6"
+    sha256 cellar: :any,                 x86_64_linux:      "61725cd130627d97b0279d2e0b5a467611f5e8f40c3511469da7a6ae2a4bed9d"
+  end
+
   depends_on "go" => :build
 
   allow_network_access! :test
