@@ -1,8 +1,8 @@
 class Lbdb < Formula
   desc "Little brother's database for the mutt mail reader"
   homepage "https://www.spinnaker.de/lbdb/"
-  url "https://www.spinnaker.de/lbdb/download/lbdb-0.57.tar.gz"
-  sha256 "212fe2e40df5ed3e5496bc5e821e4b0683a6c9523b8885e7e87b634bcf923a88"
+  url "https://www.spinnaker.de/lbdb/download/lbdb-0.58.tar.gz"
+  sha256 "cdcdb9790c6a97a688d54c070857f8966c9ed0c904f45803c78a60c85d8b2150"
   license "GPL-2.0-or-later"
 
   livecheck do
