@@ -1,8 +1,8 @@
 class Sylph < Formula
   desc "Ultrafast taxonomic profiling and genome querying for metagenomic samples"
   homepage "https://github.com/bluenote-1577/sylph"
-  url "https://github.com/bluenote-1577/sylph/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "dd4ba47906be7f3502b6bec88fa212ba5340b1eefced0192052ef0da82ca3a2d"
+  url "https://github.com/bluenote-1577/sylph/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "41216e57324f299910b0ed2999960f80ca4016d33a0c7b3be4c57069dd31715e"
   license "MIT"
 
   bottle do
