@@ -1,8 +1,8 @@
 class Ser2net < Formula
   desc "Allow network connections to serial ports"
   homepage "https://ser2net.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/ser2net/ser2net/ser2net-4.6.8.tar.gz"
-  sha256 "e651adcc4cc0d0ceaa36e5997dab9ea7f8aea732b4c87ba6018d2dcc88fbe8e3"
+  url "https://downloads.sourceforge.net/project/ser2net/ser2net/ser2net-4.6.9.tar.gz"
+  sha256 "fe1db70e9d4d1ee425eba01634c6ad3c381968595e32fb6e3ebce15dd1616ccb"
   license "GPL-2.0-only"
 
   livecheck do
