@@ -1,20 +1,10 @@
 class Collectd < Formula
   desc "Statistics collection and monitoring daemon"
   homepage "https://collectd.org/"
+  url "https://github.com/collectd/collectd/releases/download/collectd-6.1.3/collectd-6.1.3.tar.bz2"
+  sha256 "83ca9cde235002acccee04a41365567837fb8567ea993993b00de5978cb737c5"
   license "MIT"
-  revision 11
   compatibility_version 1
-
-  stable do
-    url "https://storage.googleapis.com/collectd-tarballs/collectd-5.12.0.tar.bz2"
-    sha256 "5bae043042c19c31f77eb8464e56a01a5454e0b39fa07cf7ad0f1bfc9c3a09d6"
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      file "Patches/libtool/configure-big_sur.diff"
-      type :unofficial
-    end
-  end
 
   livecheck do
     url "https://www.collectd.org/download.html"
@@ -22,14 +12,12 @@ class Collectd < Formula
   end
 
   bottle do
-    manifest_sha256 "cbfb370381557eb557b71bdc08c20c8c1f4cbc556f3d5ae644701dff7f14e04b"
-    sha256 arm64_golden_gate: "44f49a58d3a6954467bb86b35369cced485fff64644bd06f8f293094c7b5a744"
-    sha256 arm64_tahoe:       "324dda8ec5aa63c4d4b84b36f6858321e63f31c03e46cf692bf6bce2173df4cd"
-    sha256 arm64_sequoia:     "7aea2380df608747796f5f7c3aac79ee6c36a301f07beb4ff25db121119a7311"
-    sha256 arm64_sonoma:      "4d93f8eb7f727cfaab7784fb1d94c5efb9763447c29d1f9662a9558859dfb74a"
-    sha256 sonoma:            "315359880ba2c73615ce322d5a56074e72179c75c694b1ad31ef0f2d0d653e46"
-    sha256 arm64_linux:       "3c3fce87eece6ded5ece1b4cf1a377e42df47015287218f88df213c5b299d32d"
-    sha256 x86_64_linux:      "6c17fdeb04fee0e5b58e8b08a2c3586f427c1952dfe95f981ae3cf95ce935d27"
+    manifest_sha256 "3a4a63cb2aea5dd4611bb6edbdb11f55923286d2deb69222f03a14a6ae564adc"
+    sha256 arm64_golden_gate: "be1154c7b754257af015f494090a66b056a9b72ef523cb69fb680aa9ccc99fa5"
+    sha256 arm64_tahoe:       "37d7e80749f63d387865a6d879c76eb05eb6a2a09a097361b0afc1566119c1bb"
+    sha256 arm64_sequoia:     "038d5d5303dae8d566280a8121b3aa2200ce3bdf9eb1c7cae34256eb969ba6e7"
+    sha256 arm64_linux:       "7b5a350fb3e87cbd051bc5398858e44da690c5682b8d1f694333251f5a38e23c"
+    sha256 x86_64_linux:      "59aedf2fb2968bd8b74593c5748377d0b5e57e0ecd3b8be313b087eb41a6d3e2"
   end
 
   head do
@@ -44,7 +32,6 @@ class Collectd < Formula
   depends_on "libtool"
   depends_on "net-snmp"
   depends_on "protobuf-c"
-  depends_on "riemann-client"
 
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
@@ -66,7 +53,6 @@ class Collectd < Formula
     args = %W[
       --localstatedir=#{var}
       --disable-java
-      --enable-write_riemann
     ]
     args << "--with-perl-bindings=PREFIX=#{prefix} INSTALLSITEMAN3DIR=#{man3}" if OS.linux?
 
