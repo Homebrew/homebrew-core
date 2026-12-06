@@ -2,8 +2,8 @@ class K9s < Formula
   desc "Kubernetes CLI To Manage Your Clusters In Style!"
   homepage "https://k9scli.io/"
   url "https://github.com/derailed/k9s.git",
-      tag:      "v0.51.0",
-      revision: "558caafe7ba067467de46b320cc22ef11fef9c34"
+      tag:      "v0.60.0",
+      revision: "04f008ac9822ce10cac1483a45e372ae75a6208d"
   license "Apache-2.0"
   head "https://github.com/derailed/k9s.git", branch: "master"
 
