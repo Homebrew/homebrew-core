@@ -1,8 +1,8 @@
 class ImagemagickAT6 < Formula
   desc "Tools and libraries to manipulate images in many formats"
   homepage "https://legacy.imagemagick.org/"
-  url "https://github.com/ImageMagick/ImageMagick6/releases/download/6.9.13-61/ImageMagick-6.9.13-61.tar.xz"
-  sha256 "13726dce63da3cf44011fac16181b66985e561100d0723630710f10bed84fe89"
+  url "https://github.com/ImageMagick/ImageMagick6/releases/download/6.9.13-62/ImageMagick-6.9.13-62.tar.xz"
+  sha256 "ecf8ede75df21cdfbde34037b43e0c794542a85fb55faa3307522189cc5713cf"
   license "ImageMagick"
   head "https://github.com/imagemagick/imagemagick6.git", branch: "main"
 
