@@ -10,12 +10,12 @@ class PipAudit < Formula
   version_scheme 1
 
   bottle do
-    manifest_sha256 "b081c13758dc78d198c526fb94c819ff17a275e25923442516047e661b734f95"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb4947c5743fc8e1d8d9ec7c0fbc2e6074fc1f0f01309d7156951ebf2879d152"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e056634e7d9e79b38a5fe8e3ea79a44a76a4ec4ebaa25a9151b7eba4ef722cd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ab906ba2a0b4c449f21775b54224561d180367973859f28e88c7988e3248280"
-    sha256 cellar: :any,                 arm64_linux:       "31838258b00f67191fddf2db8060f1dc5a6befb0440f7c653ea7c3d935111f74"
-    sha256 cellar: :any,                 x86_64_linux:      "8728e9883543f616b87cdcb04136a5b68d3dd782d40df912ea6740d8945de918"
+    manifest_sha256 "55a429146de5df7ffebbb7c6c1fa11631ddc9f0d925752cd6406acdbc7ea423e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eceb61ad83a4caefae595608b8eefd73d67c97b37f47172c6e9da9d1fe50755b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45b7e2051f5df41f8d90023773ffd5b436b137650d492477ddecbf58f75fce56"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4af4328e8ce4f910ee894172f9e9de6c659c1ebee26af7356aadd6e7affaa4d7"
+    sha256 cellar: :any,                 arm64_linux:       "ae925e3b57cae6616f0e221ba74637d55dd770258e5b3fa0aefb61adb4519849"
+    sha256 cellar: :any,                 x86_64_linux:      "f5a8c1acb90b471e70a7ed107ab67cb82fd6a21e9d070ac5ee1a005095024b63"
   end
 
   depends_on "rust" => :build
