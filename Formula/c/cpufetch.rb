@@ -21,6 +21,8 @@ class Cpufetch < Formula
   # https://github.com/Dr-Noob/cpufetch/issues/375
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "cpufetch"

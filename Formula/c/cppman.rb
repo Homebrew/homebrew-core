@@ -83,6 +83,8 @@ class Cppman < Formula
     sha256 "b36a1c245f2d304965eb4e0a82848379241dc04b865afcc4aab16748587e1923"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
     # NOTE: Excluding bash completion which uses GNU xargs so has issues on macOS

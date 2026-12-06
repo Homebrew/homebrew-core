@@ -13,6 +13,8 @@ class Cqlkit < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install %w[bin lib]
     rm(Dir["#{libexec}/bin/*.bat"])

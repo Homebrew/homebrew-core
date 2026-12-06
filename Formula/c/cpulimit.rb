@@ -32,6 +32,8 @@ class Cpulimit < Formula
     resolves "https://github.com/opsengine/cpulimit/pull/109"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "src/cpulimit"

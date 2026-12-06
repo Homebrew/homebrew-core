@@ -26,6 +26,8 @@ class Cpi < Formula
 
   uses_from_macos "llvm"
 
+  deny_network_access!
+
   def install
     system "qmake", "CONFIG+=release", "target.path=#{bin}"
     system "make"
