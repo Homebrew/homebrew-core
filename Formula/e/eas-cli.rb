@@ -1,13 +1,13 @@
 class EasCli < Formula
   desc "Command-line tool for working with Expo Application Services"
   homepage "https://docs.expo.dev/eas/"
-  url "https://registry.npmjs.org/eas-cli/-/eas-cli-28.0.0.tgz"
-  sha256 "9d372dc4c623360e6c2342653eef8327e8f7ee14dad497e504418d2e30198aa8"
+  url "https://registry.npmjs.org/eas-cli/-/eas-cli-28.1.0.tgz"
+  sha256 "3289fb966daae77d06e7b9ca1a6b7fd0abb2073459ffa170c417cfbe6aceac3f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "e47247ad45b06d11a204c6796cd3b276d8e516978cc7a9f27d9a6f01fccae749"
-    sha256 cellar: :any_skip_relocation, all: "a6aad31de5e7f0836f8b6dc1f4eb93e7fe331b02a026d86626fba132c32ece3f"
+    manifest_sha256 "4d0e8ed9786b45a148070106b3a109b894962ca5564e46c52d66768a55d4c331"
+    sha256 cellar: :any_skip_relocation, all: "93854331c45724b48b75e4a81cc257e2842e8335304120b1e95c55184b534c9a"
   end
 
   depends_on "node"
