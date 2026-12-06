@@ -1,20 +1,18 @@
 class GoAir < Formula
   desc "Live reload for Go apps"
   homepage "https://github.com/air-verse/air"
-  url "https://github.com/air-verse/air/archive/refs/tags/v1.67.4.tar.gz"
-  sha256 "d74de50458f4f2cd744bb08a1acf84dbbcc99138ea0682176568f9a381a81887"
+  url "https://github.com/air-verse/air/archive/refs/tags/v1.67.5.tar.gz"
+  sha256 "c7d8fdd7e6c0e5f4ec0ca8dc25d7887656d4df64cef38b6b05b0ae958cfed9ba"
   license "GPL-3.0-or-later"
   head "https://github.com/air-verse/air.git", branch: "master"
 
   bottle do
-    manifest_sha256 "929c943d6b20d9e387975ff5360208359eee18e5097c9a84c1622b6efef55e60"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49cd4e9d3b72b0eab631f17205278ab2a5f793a3c2f9c93af527586ff08a2e3a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "298a3377feaa535b41040e524c813958f6374016ca91996c7711ed10413c8f34"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "298a3377feaa535b41040e524c813958f6374016ca91996c7711ed10413c8f34"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "298a3377feaa535b41040e524c813958f6374016ca91996c7711ed10413c8f34"
-    sha256 cellar: :any_skip_relocation, sonoma:            "7f7fec5d7f85a7911971bd04fd566948733d63ffe2b1e3dfdaa1b27d7e8635df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b540d379aac2dee69fbe145d141a6a3d81d33ae9692b552a949122e35d5cab41"
-    sha256 cellar: :any,                 x86_64_linux:      "6dff62d5f79265ed34c9f1cd4a5033f38766bf1887c0ba5721edbb5bc5354056"
+    manifest_sha256 "705ee6c3adefa97cbc2c6a7a3c1e6d63307d7b21d663a688b7b44bebf5af0de5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "16ab5fdfbd061a4e8afa9cccf0c925b6c811fd0cd7cf75bbbad49b0dd3cc8387"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "16ab5fdfbd061a4e8afa9cccf0c925b6c811fd0cd7cf75bbbad49b0dd3cc8387"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "16ab5fdfbd061a4e8afa9cccf0c925b6c811fd0cd7cf75bbbad49b0dd3cc8387"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4b89a7208a80b646407ba9cc69c09137adfa2be92d79658e8b3126a4491e7970"
+    sha256 cellar: :any,                 x86_64_linux:      "a23abf191c85b25608504f1715fa6127e543d79fe66969317577219bcc792f3e"
   end
 
   depends_on "go"
