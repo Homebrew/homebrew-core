@@ -10,8 +10,12 @@ class Shodan < Formula
   head "https://github.com/achillean/shodan-python.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1b52002d919d606fc6b42a1185b69f13d054ad85aeeb6d1172f97f602acd37ec"
-    sha256 cellar: :any_skip_relocation, all: "356b8c9d818059bc14cb57266a82f815ce5a9e705c2d160ee020d6626b74fc19"
+    manifest_sha256 "6df6be563638696316bf08f83babbb63bb6572978e97617cd9824bfafffb9c9f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "063602d5ce40604a09307a41c82f94e1c2a3c26409187f1becd4943970406602"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "063602d5ce40604a09307a41c82f94e1c2a3c26409187f1becd4943970406602"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "063602d5ce40604a09307a41c82f94e1c2a3c26409187f1becd4943970406602"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a9ff545a95b6b54e76700419f19eae0d4e70898095fdcec239bd479752fe8a0e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a9ff545a95b6b54e76700419f19eae0d4e70898095fdcec239bd479752fe8a0e"
   end
 
   depends_on "certifi" => :no_linkage
