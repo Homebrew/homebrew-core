@@ -8,12 +8,12 @@ class Ocrmypdf < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "d876859802ab3854b017283d62d23ca78abd73be1df8b89259f82372d27427da"
-    sha256 cellar: :any, arm64_golden_gate: "a689160823c5aa389ad74e5c2beafe59cdcab39307435257874494c7702cae46"
-    sha256 cellar: :any, arm64_tahoe:       "e9501293341597ced1f0c43239f9ff50e4ff406ad4eb726581425f0847a37d43"
-    sha256 cellar: :any, arm64_sequoia:     "d9392365ab284f1b8435fec5f4087504d9e2f903558af7031271ebae94491d8d"
-    sha256 cellar: :any, arm64_linux:       "b2400cdac0f15a2f1ca1411eeb258cbb24210cca183e59c130eadb633349b569"
-    sha256 cellar: :any, x86_64_linux:      "a9d594a8954eeb7ae155e2ee8ee4ddb464eccf68afe85572d698a964b5bc333a"
+    manifest_sha256 "d237c5c29239430c37e3514ad2426ffe6d6bc8ef33514cd13d83d7d65c5ff1cf"
+    sha256 cellar: :any, arm64_golden_gate: "27eb78ef2d4f55fb2f6f1160193a04ffd3dd4b51f9656d99ebcfc10119f97c18"
+    sha256 cellar: :any, arm64_tahoe:       "b8eeacf38cba84de708d6c4d261e496194420e43c43a9ac47815c1c6c4668c6d"
+    sha256 cellar: :any, arm64_sequoia:     "d0b770a514345be47e2eb99c5ee57be66e9b7a7129eb298662ffaa6011f7725f"
+    sha256 cellar: :any, arm64_linux:       "1d95f59d224ac0f4a68b49393762b1ae7874cc8cc08c07881187d2dfa8b63b70"
+    sha256 cellar: :any, x86_64_linux:      "4e4f30399193644a52007902d3efd5877c1eaf4ca530749ea3e36423789d16e0"
   end
 
   depends_on "cmake" => :build # for pikepdf
