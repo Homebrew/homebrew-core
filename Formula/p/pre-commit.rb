@@ -6,17 +6,16 @@ class PreCommit < Formula
   url "https://files.pythonhosted.org/packages/3a/c3/6965c2690ddce885ec75121572d065a5b94c5a5d8d3e657927ecda9fd715/pre_commit-4.7.0.tar.gz"
   sha256 "1f3deee12b914c8fa184bd2b5953391c2e4f36763e403d4a23dc9983fa7c6e86"
   license "MIT"
-  revision 2
+  revision 3
   head "https://github.com/pre-commit/pre-commit.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a8e4eee67b6082ee2a567953d5647b4699f798770bec424c4ae55ff63384122c"
-    sha256 cellar: :any, arm64_golden_gate: "30b05af7806195b8a424d967d934488078812b5c2f0d1edb2d4f79d02ef4fcc2"
-    sha256 cellar: :any, arm64_tahoe:       "e3b0a2e53a13db0e2936387330b0520946d4d7e496033eaf419cdd5a3c503691"
-    sha256 cellar: :any, arm64_sequoia:     "48a3d76cad39723858f06144bed43ae0eb2399d253665906b6b8f74d284997bf"
-    sha256 cellar: :any, arm64_linux:       "f0a583a4c58ba2ff6798850260d1a7a445b40280291ea307becf85a69172661e"
-    sha256 cellar: :any, x86_64_linux:      "52e26653db585e80f93de5e2c1417e8a32d1cdb5df93dd87a5c160a673d817a9"
+    manifest_sha256 "847091d387ee81e2fe82f4ffe9b6dd5614e4074fbb21d695c78ffb7afd5bd5f0"
+    sha256 cellar: :any, arm64_golden_gate: "cb2c591a19d0a828ff506b4ba1a02a894014c45280e163a84b27b664f67d5115"
+    sha256 cellar: :any, arm64_tahoe:       "664f5ca6c68181405b57f47e4465215def4d15e5a18b1fe7b8452cb99d0cca56"
+    sha256 cellar: :any, arm64_sequoia:     "b591ce7f87d2b6ae1929ebe70f1742d6c3e84ae2137237f39324189e000f2020"
+    sha256 cellar: :any, arm64_linux:       "b903ff859659a677e35c8bd704a5dd6260d7a589a3305c3bc0110d30b036ffe9"
+    sha256 cellar: :any, x86_64_linux:      "0e928e2ae41b3730cb8b9f220054267c009266d8acfccce46ea8eac4bd5d797e"
   end
 
   depends_on "libyaml"
@@ -33,8 +32,8 @@ class PreCommit < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
-    sha256 "c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "identify" do
@@ -48,28 +47,28 @@ class PreCommit < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/58/e6/d0abbb256b44e6a05748c6942511ff67db8dbb068de0c35b24bf1b395b09/platformdirs-4.13.5.tar.gz"
-    sha256 "05831adf87d392760f4b5c3a0a95579ab5a10b18b9b9bd43680dcb47544788a0"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/f3/ee/cf608372c88ce2c136ee13c69ab6f667dbc0d0c1176af188b4ddc8853e66/python_discovery-1.6.4.tar.gz"
-    sha256 "bc70d31f0ec5de11eda13d4d64c16e24b3506a65984684f2b6c98cb83b2ea9df"
+    url "https://files.pythonhosted.org/packages/ff/70/524200ff00d059fc41c264af018c275bbd7619ddf01698655acc50e989ee/python_discovery-1.9.10.tar.gz"
+    sha256 "048422aae4cada8777488c9925f653e6831130016fa0809d6e07fa2c87df5dd1"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/70/aa/bff50daee0488e16d611258a9b6c5a1d0c9e128f8ca424e9f4e1c0444ef2/virtualenv-21.14.13.tar.gz"
-    sha256 "de5307ba4b9a0001d9c8ea02832d38f63ca432880f416c1bface61c4323fd905"
+    url "https://files.pythonhosted.org/packages/9e/6c/e31a792707522130d4952a6a02c685514a31aee339bb88537badb39b021b/virtualenv-21.16.0.tar.gz"
+    sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
   end
 
   def install
