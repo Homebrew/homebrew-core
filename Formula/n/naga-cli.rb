@@ -7,12 +7,12 @@ class NagaCli < Formula
   head "https://github.com/gfx-rs/wgpu.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "3a71f3aeb00fe26f2a506be9bd61b26faf1d8b0dab4aeb6c29eceb83f027219d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4d6e19c3626b2a12b4145be426b58df256c10a65281c627f4635fcd358cb45e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a76a80079970aea321661673075ffb9346fe427ff4625092967860ce1ac4ad8a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a163763107818fadde3cfde62f0b936cf90e3272e7e1ecec6da8581b097fae3b"
-    sha256 cellar: :any,                 arm64_linux:       "aebbc2f5450cac86eacd1da0aef429e00ec11af64c6bf680e31d4afd73aa7a31"
-    sha256 cellar: :any,                 x86_64_linux:      "62c7444368394e1cd475c81825cb697d5406cea66b3638baae7bd0a391b4887b"
+    manifest_sha256 "c96933c7851c10907de24f13afe83f84f27a51dbbb7b50069a8971dad4d5d7e4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e099102e7dcef20e7499de13ea394533dd2a0c39dcae60e81c843b3b4909e8c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e89f4ce361f61fd11c2be367b595b3a6cb4c3c9f9b23d715b9c6fc9f20ec234"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf116856ba2b62dc391953dda3f1c18f53aac0261747d3ee2f7d8e30912b6821"
+    sha256 cellar: :any,                 arm64_linux:       "5b5fdef24fc2d2e70301fd2688b7df660bc48e50cabbeddf51263b075bb9eaf9"
+    sha256 cellar: :any,                 x86_64_linux:      "610aba08dc850f0e1767e928a948cbbe0c111a38210a0c34d73001798801e9f2"
   end
 
   depends_on "rust" => :build
