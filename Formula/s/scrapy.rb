@@ -10,12 +10,12 @@ class Scrapy < Formula
   head "https://github.com/scrapy/scrapy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ab300b5526fcd3727ae321f6ee5a8750c15ff1b8ad124c68375d0ff061704dbe"
-    sha256 cellar: :any, arm64_golden_gate: "d9bead151f0936a17afcc4d19c6b604f69ee2e0ba440bc2a21f4fc33990973a7"
-    sha256 cellar: :any, arm64_tahoe:       "155d557dc4014edb39503a486abe243998ffd6c3c9a7bfcf415a36cc61ee8518"
-    sha256 cellar: :any, arm64_sequoia:     "43475d21a3cb67499dbe53f9abaebc636d3088428a040d97b1662712d68a5bf4"
-    sha256 cellar: :any, arm64_linux:       "24469c482c73e8b17c6b58000aadf9ac189f74e4e8f890c38a05d49272662ff6"
-    sha256 cellar: :any, x86_64_linux:      "e3d34302b6332625153c500147f4ad828c7c0074263760a7740608f4c6bf86cc"
+    manifest_sha256 "1f7593d80993ebbf8924fee915d1849be53832a31c1686153234b477f6b792d0"
+    sha256 cellar: :any, arm64_golden_gate: "76dd101a6d2874dc0a021f256ba015df7af7a6f92d1b5c048c3518a73b4330f1"
+    sha256 cellar: :any, arm64_tahoe:       "ee40eb8256b592deba1b9eb2eb7c12537d05f64e2657fb13516b6ad71afb89cf"
+    sha256 cellar: :any, arm64_sequoia:     "7c6b0e2ec7abff7ac526855f214e424588f516ced3ba5516d2ccc1d3b442fa2c"
+    sha256 cellar: :any, arm64_linux:       "23a80aa158b837e2b0c72c3f1042bcda00bea08426ab892150ed79f79727e19b"
+    sha256 cellar: :any, x86_64_linux:      "afa2172ad54512071249ec01433950dd0c4c143e6d5c8b1d20b51e2e209da2e4"
   end
 
   depends_on "cmake" => :build # for pycares
