@@ -13,7 +13,7 @@ class Lispkit < Formula
 
   # FoundationModels `Transcript.Attachment.data` is new in the macOS 27.2 SDK
   depends_on xcode: ["27.2", :build]
-  depends_on :macos
+  depends_on macos: :tahoe # Xcode 27.2 requires macOS 26.6+
 
   def install
     system "swift", "build", *std_swift_args
