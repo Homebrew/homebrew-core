@@ -1,20 +1,18 @@
 class Gensio < Formula
   desc "Stream I/O Library"
   homepage "https://github.com/cminyard/gensio"
-  url "https://github.com/cminyard/gensio/releases/download/v3.0.4/gensio-3.0.4.tar.gz"
-  sha256 "e28c24fc5d9f3cb90005bc008fec8bb8eedce503753024ab650bed0ac250cbe3"
+  url "https://github.com/cminyard/gensio/releases/download/v3.0.5/gensio-3.0.5.tar.gz"
+  sha256 "8e25f62e7fe3873daad8f81dd9a3e2a73dc6fb5337e17716b57f3bc3323d999e"
   license all_of: ["LGPL-2.1-only", "GPL-2.0-only", "Apache-2.0"]
-  revision 2
   compatibility_version 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d21a7d55f9bda78b5feff08f8100b7b64b4130df4f7d9e96ccbcab7264c2daa0"
-    sha256 arm64_golden_gate: "060ca9f89e9d2deaf99e760862a2126681eb6ec47442b36ddf32a5b35312583f"
-    sha256 arm64_tahoe:       "a5c3a8ab7365409caf6f4dcff3502026bf14e282d9481632a41e8f39895515d7"
-    sha256 arm64_sequoia:     "b564a7a57d9f33c88a38986d60946fcf615f86b2d574179e4e497f9a8f07f40d"
-    sha256 arm64_linux:       "9f2bb6bb84500d9e09b0bdfcd35b19ade960da515cb8c7ae79424e7e89654c89"
-    sha256 x86_64_linux:      "bbd5f2a8eca323b5f842a7c2fa0ee925b441f50787daa146783d4a5aaea69492"
+    manifest_sha256 "c47131621d2e0880fa5194b3c865079ef0adc2132246a4dc0757fa127cee1227"
+    sha256 arm64_golden_gate: "bd0527aff30e5a4e1343330e1680f1ba4931702e702ea256750ca6cab78c7b8f"
+    sha256 arm64_tahoe:       "f872347d278c0f6879c3560a3a3714e49b7ce67dd22c8bff9ae887b88315a8c3"
+    sha256 arm64_sequoia:     "6abb3b3a4c2a6c9bd7694e3bbfbb2e970fdd44c456acf2b9500281c5479e4b9c"
+    sha256 arm64_linux:       "1263a0836c145a6962d14164c5c3aff06fc5a8b88ae8de7a65d962af54fa5b33"
+    sha256 x86_64_linux:      "8e1dc3eb8d6991a8a394378e1afe9957ba7443a30b6d0ac22232ca9d25f2b35d"
   end
 
   depends_on "go" => :build
