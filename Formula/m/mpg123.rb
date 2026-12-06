@@ -5,6 +5,7 @@ class Mpg123 < Formula
   mirror "https://downloads.sourceforge.net/project/mpg123/mpg123/1.34.1/mpg123-1.34.1.tar.bz2"
   sha256 "e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad"
   license "LGPL-2.1-only"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -20,6 +21,11 @@ class Mpg123 < Formula
     sha256 arm64_linux:       "a20baa2e52f56a4aa591999957ca2b06c7b56a1b233cc7e849a29985f56fd0a8"
     sha256 x86_64_linux:      "92eccd6444578f8feb90ffa5c62e601045a601a7cb2287712bb6101f6399e2a6"
   end
+
+  # Skip the thread-unsafe SIGILL NEON probe when the compiler already targets NEON (all Homebrew ARM builds).
+  # Fixed upstream in svn r5639 and r5640, due in 1.33.8; remove this patch with that release.
+  # Upstream bug: https://sourceforge.net/p/mpg123/bugs/394/
+  patch :DATA
 
   deny_network_access!
 
@@ -43,5 +49,22 @@ class Mpg123 < Formula
 
   test do
     system bin/"mpg123", "--test", test_fixtures("test.mp3")
+    assert_match "generic_dither", shell_output("#{bin}/mpg123 --list-cpu")
   end
 end
+
+__END__
+--- a/src/libmpg123/getcpuflags_arm.c
++++ b/src/libmpg123/getcpuflags_arm.c
+@@ -36,7 +36,10 @@
+ 
+ unsigned int INT123_getcpuflags(struct cpuflags* cf)
+ {
+-#ifndef _M_ARM
++#if defined(__ARM_NEON)
++	// The compiler may emit NEON anywhere, so it must be present. The SIGILL probe below is not thread-safe.
++	cf->has_neon = 1;
++#elif !defined(_M_ARM)
+ 	struct sigaction act, act_old;
+ 	act.sa_handler = mpg123_arm_catch_sigill;
+ 	act.sa_flags = SA_RESTART;
