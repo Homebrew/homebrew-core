@@ -1,18 +1,18 @@
 class Minizign < Formula
   desc "Minisign reimplemented in Zig"
   homepage "https://github.com/jedisct1/zig-minisign"
-  url "https://github.com/jedisct1/zig-minisign/archive/refs/tags/0.2.0.tar.gz"
-  sha256 "beb5b4239c209bbe7634e0d2be2ed3d381751187b6f92176763d64444064fb68"
+  url "https://github.com/jedisct1/zig-minisign/archive/refs/tags/0.2.1.tar.gz"
+  sha256 "f61925b1510856243e4b16715892bd00152c5f9a1e55de0000a8c816b914b9b3"
   license "ISC"
   head "https://github.com/jedisct1/zig-minisign.git", branch: "main"
 
   bottle do
-    manifest_sha256 "97cca2752b573ff2955d2c9fc2c53047b2e19fe5e8ebd203b9e9acc1a1c05ff2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75f1bbea92805515b49dbe57ee1e63a8eb82eebcbde8fedbd48d9d308e4d0731"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d4c9c64b58e833a8e8beb592199864aab4aba8c5484fd0496790c3295c2a26a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14297d676d0c9846cf12928f290581850e459a189626171bf15ddc64b63d6e44"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "627f42dda8cf22fc9afd5a678c465c2dda98074d4ccd21c9ff93838e2abdffd9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "712fd6cc313ee2dee8b4ab4afc80fa99522fc5f1417f1f41b5ad8ba17b08d137"
+    manifest_sha256 "7ebb8ddd1d4343fc82a7be8d3a062f77c4edbbd92f0697f791a9aa68d759d26c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c0cf6ee25f73ea5c56b27e72b86dd81e512a5d87d251be3452a85a0d89b159"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "38e06ff7c552f2daa29159650f15415865f0de520c8d23567bbcb3eee1a3a56e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0948a0117d7b360feab794b1a7ae8fe2a767801fbcfad6b7b241a3fa251afd91"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ff1a1c69a91a00fe493ac8d648ef39ffd5c1e94694f5dd1214f425b29bb3d2a7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e0c38ea2740709993771931e9ec40347a3620a9bfcb8242c10de973a24e21439"
   end
 
   depends_on "zig" => :build
