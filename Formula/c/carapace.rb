@@ -1,8 +1,8 @@
 class Carapace < Formula
   desc "Multi-shell multi-command argument completer"
   homepage "https://carapace.sh"
-  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.5.tar.gz"
-  sha256 "e301baf4c1921d22da98e01813dadb7c1c6db435120c3e9db5b4e209e307d5dd"
+  url "https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.6.tar.gz"
+  sha256 "0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d"
   license "MIT"
   head "https://github.com/carapace-sh/carapace-bin.git", branch: "master"
 
