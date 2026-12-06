@@ -1,8 +1,8 @@
 class Kuna < Formula
   desc "Agent-first decompiler for analyzing native binaries"
   homepage "https://github.com/Noelo-Lab/kuna"
-  url "https://github.com/Noelo-Lab/kuna/archive/refs/tags/v1.1015.tar.gz"
-  sha256 "a57245c8a2dc863e9e558f7fa507a07228b1d887c291ad5d2d2076b91915fb3c"
+  url "https://github.com/Noelo-Lab/kuna/archive/refs/tags/v1.1016.tar.gz"
+  sha256 "1e6252e1cfcd366d7b204977be935d01c8496071cb1166e02044ec4b3c2c5e91"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Kuna < Formula
   end
 
   bottle do
-    manifest_sha256 "d51aed9bbdc21f2f82510db12aafdb44e2835bad83f4cea947cac121f6e76369"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99ad02d388901010e4db824182152343aca2a96bd3386260d8b94f573162636e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f56341fb926fbfe02b4304f0be6319a40ed541ca314d957271885af415bf971b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e67104e94e997b731042ca490106e9f72426cad759c0201b165d1b8d2e63f7e2"
-    sha256 cellar: :any,                 arm64_linux:       "2bea34d5d95352f8563ecdec2193fb5bd30eaddd5cfd770002785be139dc3afb"
-    sha256 cellar: :any,                 x86_64_linux:      "c5a23bd8994789be58567d1c37926f84f3a67e3c272dacb00ab8e7a0bce14221"
+    manifest_sha256 "d305358f95ce511e42ed7dc4cde56b3191220f848c9fc4c2df4b3d6108bc0e85"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "712123a030d4316ed8ee65cba55c0b210272780b3236d0f494306bc3b25fe0c2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9005dec5a27ec194a07383e47fc235f8e2786c4d6a3231910344d3d382455fa7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34074a9a6bcc0d6f988d5d2eb27cb514776b15962a5d9de6deb9ab1dba5d5fff"
+    sha256 cellar: :any,                 arm64_linux:       "377e1800fa15271f5abfa7ddf9a2a151e3f7e92d11d8609b661829905659fdad"
+    sha256 cellar: :any,                 x86_64_linux:      "9dbae24f1a6398e5e19631058809ec067c43a7209c2cd8b46849200e46b10439"
   end
 
   depends_on "rust" => :build
