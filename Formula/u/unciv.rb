@@ -1,8 +1,8 @@
 class Unciv < Formula
   desc "Open-source Android/Desktop remake of Civ V"
   homepage "https://github.com/yairm210/Unciv"
-  url "https://github.com/yairm210/Unciv/releases/download/5.0.5/Unciv.jar"
-  sha256 "9367dcfcce5c836d757c621641cb850087c0aef47e27fbb97a0840cf6c75215a"
+  url "https://github.com/yairm210/Unciv/releases/download/5.0.6/Unciv.jar"
+  sha256 "e47a2e51a377cc2cc65ca4bc34dcf1d5145d7c8b096ec8801e8936464b86a66d"
   license "MPL-2.0"
 
   livecheck do
