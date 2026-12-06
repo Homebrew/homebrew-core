@@ -6,15 +6,16 @@ class Gdown < Formula
   url "https://files.pythonhosted.org/packages/59/f4/230085dfb665cb944c73848de4bddc5dbc99c1573e18fb897863adedacaa/gdown-6.5.2.tar.gz"
   sha256 "d372ee7e19fb521eccdc3fa9c77b38ce0591d86b83edb7b151835417afeb162f"
   license "MIT"
+  revision 1
   head "https://github.com/wkentaro/gdown.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7a78c11dd0a9fe6aaf20660c602be263e1aba2f01f0883b2c69eccc2491737b7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bb32da450666386a6130c1cecc0abe3269cdd92d1e5739b5b54a21dd72aab98"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bb32da450666386a6130c1cecc0abe3269cdd92d1e5739b5b54a21dd72aab98"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2bb32da450666386a6130c1cecc0abe3269cdd92d1e5739b5b54a21dd72aab98"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "88bf6f2397b6287a277db9c9ef8324dc0051431a7c9d2a75a0e16cef9a808aa9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88bf6f2397b6287a277db9c9ef8324dc0051431a7c9d2a75a0e16cef9a808aa9"
+    manifest_sha256 "11a68901a1dac9ec20e18edc204604a04c328a2ee1a8a33fed92035820bab18d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "428b844c0b374a05395293161c1fedbb426780510e388f70d60d6492b36f4085"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "428b844c0b374a05395293161c1fedbb426780510e388f70d60d6492b36f4085"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "428b844c0b374a05395293161c1fedbb426780510e388f70d60d6492b36f4085"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "66da1fd7e9c2ee2344b303ffe27e2c753b3d51c48ad2dc888469dc693ba33e15"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "66da1fd7e9c2ee2344b303ffe27e2c753b3d51c48ad2dc888469dc693ba33e15"
   end
 
   depends_on "certifi"
@@ -28,18 +29,18 @@ class Gdown < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/52/aa/8ccff8da9a27e089727fcffd3c5b61708383217e47eb1e1b8af37b1dd166/filelock-4.2.12.tar.gz"
-    sha256 "7e7da24d3ac39268b0f156e56870001de44886318f092f9d851e692f7114d6dd"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "pysocks" do
@@ -53,8 +54,8 @@ class Gdown < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/1f/52/ee5646b65d98a252e807ccc37725363942372a4113072e0bce7ed22f8b84/soupsieve-4.1.1.tar.gz"
-    sha256 "b296bd2d2f65b1a78149f3d7bf6736a147d2c9e2dfbde0e4404639d748a02e03"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "tqdm" do
