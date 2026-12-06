@@ -1,8 +1,8 @@
 class Mani < Formula
   desc "CLI tool to help you manage repositories"
   homepage "https://manicli.com"
-  url "https://github.com/alajmo/mani/archive/refs/tags/v0.35.0.tar.gz"
-  sha256 "fa4eacc0a0b1aa7131f81310e4109bc1d4edb59f2a9af1fac052ffcd43b0f8ae"
+  url "https://github.com/alajmo/mani/archive/refs/tags/v0.35.1.tar.gz"
+  sha256 "0530a2a00cd2aa67e6e7c248dee3d029c2a7669a1fc2bd6a935d32b62f914094"
   license "MIT"
   head "https://github.com/alajmo/mani.git", branch: "main"
 
