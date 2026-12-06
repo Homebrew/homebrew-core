@@ -1,18 +1,18 @@
 class Oarfish < Formula
   desc "Long read RNA-seq quantification"
   homepage "https://github.com/COMBINE-lab/oarfish"
-  url "https://static.crates.io/crates/oarfish/oarfish-0.13.0.crate"
-  sha256 "9395a23b206f9bd5e6c3eda72208641c58ce76f97f10cc42f4a9554d623e280c"
+  url "https://static.crates.io/crates/oarfish/oarfish-0.14.0.crate"
+  sha256 "6fbf6103bafc175b3ab26237ba65b251ec7c25fbf641982a5baa2c34e63e5b14"
   license "BSD-3-Clause"
   head "https://github.com/COMBINE-lab/oarfish.git", branch: "main"
 
   bottle do
-    manifest_sha256 "59ace7fcbbfbe1218e9a85a86c7155bd40120fc8c1656ca1734d9af9b8816b2c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b33adb595d5d6d4f4d8c0c383946ef4a1fca7f63865c254949b1d41a1066d39c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "543199a1bdb47683f17b928b46c826a0fa570ecd762168a5b31b74a2ab47c8b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2de7f9d2a4980e58dbc978278bae2e8c922010ce6540c5675eeb740d44a375e"
-    sha256 cellar: :any,                 arm64_linux:       "0d997e4b6338c9175f17b7bb402c3bf8e5047c018512dedd34c5625a6d2f6946"
-    sha256 cellar: :any,                 x86_64_linux:      "f0628b2696754fe386519d38f5518dfbee8cf128ef824657fcb432643a45d9c0"
+    manifest_sha256 "d3292630eebb65b0fad669e16ef2c6db1a17d7d10c984facad79d6d04ba54902"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "589c49ad1f7e95492f4cf03cb94ee6169b67183f25bc766474b5020878c926f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d7d121aa5d9b0d96f3501af3b04d34a0690c28db7377d311c224475716ff397e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3431821384e1049c4555000ba2886817d7bebacbfb83873fe3478a0ba4b3b2f"
+    sha256 cellar: :any,                 arm64_linux:       "90b671a758e807f275a118aab0a3ae31727f108183579a43cbe119016508e380"
+    sha256 cellar: :any,                 x86_64_linux:      "92d3f2d9538e5ce165ea8eb2aa5c61482c3046fa5fe3063294823b80504b112e"
   end
 
   depends_on "rust" => :build
