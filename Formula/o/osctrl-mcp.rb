@@ -1,18 +1,18 @@
 class OsctrlMcp < Formula
   desc "Fast and efficient osquery management"
   homepage "https://docs.osctrl.net/components/osctrl-mcp/"
-  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "4b10ac68bf33c6bd8239485871a46517ba8c26362a605f836c1619deeeb814a8"
+  url "https://github.com/jmpsec/osctrl/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "7221d5d8cbf54ab056384d7ee0cd1cfc95ef3421905ffc2b8079a426e5bad061"
   license "MIT"
   head "https://github.com/jmpsec/osctrl.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "b0a0f7a599ad9e26ed136c5e58838647a31637b9c6d5cfdff0fa47a95804d021"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "efdea31ee8b3aa4cc45ca6e125b991486b9da4d17817fbf741fc37a6f59199ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a11d403df92f70d109183f77a6a8186f316a2ea325de4957e2af53a2ea908cd1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5c92daed58859f8bf52649845749f71ef64ebf91225d9e3689c33fce87fa361c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "120f7cc53bd80172aee1364fdd119b650330fba76bded7b4b2e1ad3a8f5f92a2"
-    sha256 cellar: :any,                 x86_64_linux:      "83b6359db884deeec6036449d8e2d808fd43887690eb721e0b96feb95d831c08"
+    manifest_sha256 "fb0e0ebd151aaa2785d4b37d02fad870c91faf65a8ad466236a4e962a505a140"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a44c2a413f0569f0774f5bca19cead55848b895b522b184111df677ec5962301"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7bb2dc36d4f62213a8c7ae0c166e2f6edf3559fec4d0ecf8901915108add4e35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3bf9ae77f7c4a1c67cc6c6063e3a18ca9547fd748aa2b3379851abc291b0409e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1b8c6791a7dab22fdb3eab2bad9553f64b776f96cbc2f6ccf1cb97bcef114a13"
+    sha256 cellar: :any,                 x86_64_linux:      "a36d9bcc776e7bdd9e0981413f491112e3417ff346a274c9420215cc8c64226f"
   end
 
   depends_on "go" => :build
