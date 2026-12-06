@@ -82,11 +82,7 @@ class Crystal < Formula
     end
   end
 
-  # Check version in `shard.lock` in shards repo.
-  resource "molinillo" do
-    url "https://github.com/crystal-lang/crystal-molinillo/archive/refs/tags/v0.2.0.tar.gz"
-    sha256 "e231cf2411a6a11a1538983c7fb52b19e650acc3338bd3cdf6fdb13d6463861a"
-  end
+  deny_network_access!
 
   def install
     non_keg_only_runtime_deps = deps.filter_map { |dep| dep.to_formula unless dep.build? }
@@ -129,15 +125,6 @@ class Crystal < Formula
 
     # Build shards (with recently built crystal)
     resource("shards").stage do
-      require "yaml"
-
-      shard_lock = YAML.load_file("shard.lock")
-      required_molinillo_version = shard_lock.dig("shards", "molinillo", "version")
-      available_molinillo_version = resource("molinillo").version.to_s
-      odie "`molinillo` resource is outdated!" if required_molinillo_version != available_molinillo_version
-
-      resource("molinillo").stage "lib/molinillo"
-
       shards_build_opts = release_flags + [
         "CRYSTAL=#{buildpath}/bin/crystal",
         "SHARDS=false",
