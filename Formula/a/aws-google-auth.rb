@@ -10,12 +10,12 @@ class AwsGoogleAuth < Formula
   head "https://github.com/cevoaustralia/aws-google-auth.git", branch: "master"
 
   bottle do
-    manifest_sha256 "13179fca8955545cadd8f88f6d43dc256767be36edd9c093e3f40c1da5411dac"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7f6873a41fdf74f84104038b1446ed3b9123c21259c772dcd6c62b7f416016e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b8a08b70f1bf217ac2b6dd67a50e26b4a4d08fae5a2a546ae1c2eddf7aa0239"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2317181db14c0b54e80f7b71544efc8f9405abe8ad00a4a87d2080fb6fe5f7d"
-    sha256 cellar: :any,                 arm64_linux:       "7643ab890e76f9668132d26b38a118ca74cd44eb6091ccacb0eb572f1478bd87"
-    sha256 cellar: :any,                 x86_64_linux:      "d88c963a59d567b6e85b1581eab4902959d670b563f8e77158ae8fa5b3011148"
+    manifest_sha256 "12b8669384f1ebd136c5eca58b4fb2348c1ae6d8b19232a447298d2a8ed9b604"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72d2d2d093ec11d5a4f8a5d86f23fdf06202747df1c3062fd1c0b11057320177"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d59720c818822ebca0f00d945b0f1e06775b3e0ba120415a3af165c01843ec72"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4dadf067096079d11887523334b1e089aacfb70d0aa562d580f0c4370e055771"
+    sha256 cellar: :any,                 arm64_linux:       "f5576abaf1d1c90b24edd7f513a3f3256a446d363c8037c087f601fbb66814de"
+    sha256 cellar: :any,                 x86_64_linux:      "53025b03cd164e2b868d3fe8ce202f12abae187b55f0be2277d5bb7ea01af341"
   end
 
   depends_on "certifi" => :no_linkage
