@@ -1,10 +1,9 @@
 class Hypopg < Formula
   desc "Hypothetical Indexes for PostgreSQL"
   homepage "https://github.com/HypoPG/hypopg"
-  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.5.tar.gz"
-  sha256 "9d1981af0c55ac75ab4e2648e0050ee626c1af4c68b24259e3c744ff5211ce49"
+  url "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.6.tar.gz"
+  sha256 "29501c5815c6adfd6f63a08c00ecb61ae04d9355053e72b51b1acae5a9513a3e"
   license "PostgreSQL"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +11,12 @@ class Hypopg < Formula
   end
 
   bottle do
-    manifest_sha256 "6d61b609b9786dcf9d858475b662a618743c303143486617925fdf208e57ea01"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7addde8847558483ca1e4726f435214ca1216b42145a9a18b4560b404e3ac001"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51d5f98bd5a5b2aaa944a7921bb3207fae0762bc0f6e1fd0c6003e6e4be59143"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ead524bcaa28c67523f4eb8c3d3e4d37bd4a1e262d5bf447dbb56b366e5879f4"
-    sha256 cellar: :any,                 arm64_linux:       "feec2c3a54b46618f7f93ac8500e40ea1573c3c45376e599bdcd4080e8e41691"
-    sha256 cellar: :any,                 x86_64_linux:      "da9fa072739eeaa04a6bb0d0a7111c7ce886b81866693cac6cb1a5f5fe29ae6b"
+    manifest_sha256 "a2b155ea81ab3e1b263725502357b20f4cf6f27c8052d1b19d62db99c8c1456c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff2c7efff600be6ca88ce2e1e7a8c9dee6d5eb0d6b6f94abfb91dbac7a98abe7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "338aa4e8638bc25cd8fcab1994f781e030678c295d316c4ce3278db1e897303d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ebe6b03e5355f2521d8149f85ac020eef01f6bd2815fcb0e0da5924ef070830"
+    sha256 cellar: :any,                 arm64_linux:       "1e88a6ba8405bef8307c8b5969c27d12f3247c29c17acf76d85bf192ec461249"
+    sha256 cellar: :any,                 x86_64_linux:      "0d309034abced2d3ec9268d8464a8f985b27b31d239a5631f4b90b4eed529ec7"
   end
 
   depends_on "postgresql@18" => [:build, :test]
