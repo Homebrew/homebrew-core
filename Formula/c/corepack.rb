@@ -1,14 +1,14 @@
 class Corepack < Formula
   desc "Package acting as bridge between Node projects and their package managers"
   homepage "https://github.com/nodejs/corepack"
-  url "https://registry.npmjs.org/corepack/-/corepack-0.36.0.tgz"
-  sha256 "9128cfe26aee0c99f4fc68c15c6b8b12309a68be0de2c012cdfea2a463cb722f"
+  url "https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"
+  sha256 "6d6d915f2ff791d251248003ba839842735be525adec278f7058755c51f5ef60"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "6269ffae3b0bf63ea3b66474e615fa8f74fe87b6abfde8332eac7eaf8245d6ef"
-    sha256 cellar: :any_skip_relocation, all: "713a97356e9f4b8da721b2323a65f62221da917a7c79322119d7532b47c63544"
+    manifest_sha256 "3cc03e03b33a160da5c0cd7fa085cd534d7162e186ede260eaaf0c4270716ca2"
+    sha256 cellar: :any_skip_relocation, all: "cec9aea3eb2227e60b480e540ecbf2b2961a2a92de284aa7cce9ded8244967d0"
   end
 
   depends_on "node"
