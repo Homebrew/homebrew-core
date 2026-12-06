@@ -10,12 +10,12 @@ class Theharvester < Formula
   head "https://github.com/laramies/theHarvester.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b37ba781938a0e50dff2041ee8d833994ed3baa3a5616e771e04685e32922b7c"
-    sha256 cellar: :any, arm64_golden_gate: "526101602fb2e26ca49d430ee3a737502bbb994f4d3337b652f246fe9045762b"
-    sha256 cellar: :any, arm64_tahoe:       "6775dfd7e760c21b098150e71eebae33eea8e8fc466fb991900ca2fb352e20fa"
-    sha256 cellar: :any, arm64_sequoia:     "174ecbe2643e0f6377a790407f2d4e8f3be24198911ec6071ac7e3574f9d6b4c"
-    sha256 cellar: :any, arm64_linux:       "2679692bdda341b47db89cecac86bb495e23ec9b13b84aeffe6c4888b0ea7576"
-    sha256 cellar: :any, x86_64_linux:      "939c5c699d178396711b617b73aa3976550674f6893bac84105834ada929db58"
+    manifest_sha256 "ad91812d2eb8e81961bd76aeed682698bbc5afa333f98fcfd69fd842df8b1839"
+    sha256 cellar: :any, arm64_golden_gate: "4bf61dfe76f238329b970d40a2017c28e7286ac35b2eda29f304ad8a4a6e685d"
+    sha256 cellar: :any, arm64_tahoe:       "b1a60941503164a8b3a03792291aa0b8d12c18e3f83555ee03a3e0fa039a1e3e"
+    sha256 cellar: :any, arm64_sequoia:     "7456feab232f3fb44370a5be289f59273b4ba604e47e3231c64957e8ea139ecf"
+    sha256 cellar: :any, arm64_linux:       "0ee1b66776e028df3058488045ba9e185caf2342ec2cc01504ddbe3bf998d8f1"
+    sha256 cellar: :any, x86_64_linux:      "951d9a63d68c76536f6b54058f95ef2f8a66620d506aa3d2e9cbfc34ffd4f759"
   end
 
   depends_on "cmake" => :build
