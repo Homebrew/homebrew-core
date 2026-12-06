@@ -6,12 +6,12 @@ class Netwatch < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4d9cb923fffa5fde821637a8c982d2e8a4308a167691097648d5fc9bcd7dcb9b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fae472db687621401b4365b661f4c82f7037f88a02cf1262eebd5b31af8d26d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a363d01292a820fde274b51e55523b411b920c22c41df28c98986b88d831082"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b49eaff8254fe16f5e73d7d17d995381a03c9df4faf2eb72a4b8cece38d5b8d"
-    sha256 cellar: :any,                 arm64_linux:       "0b21089cc8036193d0d30c91cee90359c1b9ad625cb07510eb49a2a562f321cd"
-    sha256 cellar: :any,                 x86_64_linux:      "9a0eaa02af1ebd8668d374d99a5e3370c7b8d1b86a12f719cd60fbdedef7f612"
+    manifest_sha256 "71e862672ce6e8b17746c0fc5b8530309efe1d4355f069b90eb0a15355932566"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4079eb374f6e3414dbb63acbdad24f53031db250f15c9d93c83c787242b9a532"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4f86ed81ee6e12af46bbfdefe06f5c4ef924c6bd6cfc56177e1ce0d45e009e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e20baa89174d4d445475c206d8587d861b993325228c365040a7851a0f29d8dc"
+    sha256 cellar: :any,                 arm64_linux:       "1603861397244a2b5a5f4b6f261f4ff90f77ea05533c86b3dd4def2933c24a92"
+    sha256 cellar: :any,                 x86_64_linux:      "e1da37072391bdf1640cb6b9b084091567fb4e2a28a3a49bec1f8612e7e7637b"
   end
 
   depends_on "rust" => :build
