@@ -1,8 +1,8 @@
 class Emscripten < Formula
   desc "LLVM bytecode to JavaScript compiler"
   homepage "https://emscripten.org/"
-  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.1.tar.gz"
-  sha256 "fa756c14b5006d8d11d5a09ac916df6ee8b7b4f519e27cad6b28070a59901304"
+  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.2.tar.gz"
+  sha256 "52bd4a7334168d6a9414960a87f712d65e15a228769606c4dc804615c4325249"
   license all_of: [
     "Apache-2.0", # binaryen
     "Apache-2.0" => { with: "LLVM-exception" }, # llvm
@@ -42,9 +42,9 @@ class Emscripten < Formula
   # https://chromium.googlesource.com/emscripten-releases/+/<commit>/DEPS
   # Then use the listed binaryen_revision for the revision below.
   resource "binaryen" do
-    url "https://github.com/WebAssembly/binaryen/archive/e7a4b90f3c638d57dc5a9bf5b49a9a0342278af4.tar.gz"
-    version "e7a4b90f3c638d57dc5a9bf5b49a9a0342278af4"
-    sha256 "98705ca9218e620cd1bb6fcd838ada2eb6b37db4864cc7991b4e8ac8cc5528fc"
+    url "https://github.com/WebAssembly/binaryen/archive/33cc6e97e5e5af2e60536f7191d0cea41411917c.tar.gz"
+    version "33cc6e97e5e5af2e60536f7191d0cea41411917c"
+    sha256 "a364113610abccc28da3d32546812858aa0cd1399191e949e1be058c95d7b4e7"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
@@ -68,9 +68,9 @@ class Emscripten < Formula
   # See binaryen resource above for instructions on how to update this.
   # Then use the listed llvm_project_revision for the tarball below.
   resource "llvm" do
-    url "https://github.com/llvm/llvm-project/archive/d361f7b3f5946f69f9e9e54fb28feac5da45d7d0.tar.gz"
-    version "d361f7b3f5946f69f9e9e54fb28feac5da45d7d0"
-    sha256 "f9f3f349913aee3df17e8a1d34224db679e560a18266dbcffc4dd9402e01557a"
+    url "https://github.com/llvm/llvm-project/archive/fb48f35ece1e70ab2bdfac1e6273fafabefda2bf.tar.gz"
+    version "fb48f35ece1e70ab2bdfac1e6273fafabefda2bf"
+    sha256 "734eb52b917a06aaabaec23b28a2d4912c58b2dd221c9720d6e557ee783ab8d1"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
@@ -87,6 +87,14 @@ class Emscripten < Formula
         match[1]
       end
     end
+  end
+
+  # Expect binaryen 134 from the pinned revision to avoid the version-check warning
+  patch do
+    url "https://github.com/emscripten-core/emscripten/commit/c463efd9a832f249cae0d8a585014431e19146f1.patch?full_index=1"
+    sha256 "e2dd40ad6d6097938dd6c40fd3ac5f5b2f033cb3f2a3e1f9541c701ad2dac8f3"
+    type :backport
+    resolves "https://github.com/emscripten-core/emscripten/issues/28568"
   end
 
   deny_network_access!
