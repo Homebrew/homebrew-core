@@ -1,8 +1,8 @@
 class Evnx < Formula
   desc "Comprehensive CLI tool for managing .env files"
   homepage "https://evnx.dev"
-  url "https://github.com/urwithajit9/evnx/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "7cabb4c51997ace31f9b39c4eba24e8cc7c34801e7d98f41097f88b6ba864d17"
+  url "https://github.com/urwithajit9/evnx/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "a548b295abafff461950d647d245ba98ede2ae47e80cb2390afa2c4e1c308bf2"
   license "MIT"
 
   bottle do
