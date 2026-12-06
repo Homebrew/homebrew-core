@@ -1,8 +1,8 @@
 class Termframe < Formula
   desc "Terminal output SVG screenshot tool"
   homepage "https://github.com/pamburus/termframe"
-  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "5a1f1d18e9d1a8998c0808bad826655a88670dd64c10298a83406d16a8adbb47"
+  url "https://github.com/pamburus/termframe/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "c5c27a4f509b9facb8aca761585f00705daa509e1487a0bb511bbf4851f8e315"
   license "MIT"
   head "https://github.com/pamburus/termframe.git", branch: "main"
 
