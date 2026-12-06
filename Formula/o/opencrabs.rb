@@ -1,8 +1,8 @@
 class Opencrabs < Formula
   desc "Autonomous, self-improving AI agent in a single Rust binary"
   homepage "https://opencrabs.com"
-  url "https://github.com/opencrabs/opencrabs/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "8d30b8eded77d4d329c253994c2bb5ec1f266ad970929dea744fad9a44524cce"
+  url "https://github.com/opencrabs/opencrabs/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "3606db6b5a9f90640782e55de5bb0541f704a317fda612d1e53c1dec32d2f881"
   license "MIT"
   head "https://github.com/opencrabs/opencrabs.git", branch: "main"
 
