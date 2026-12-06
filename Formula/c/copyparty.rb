@@ -8,12 +8,12 @@ class Copyparty < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "02fb12c96ba7f4d1a108caf32527d20820d38b265145aa3ed3d32a8737348e3b"
-    sha256 cellar: :any, arm64_golden_gate: "5be11ab53a1d5b824c1c92da1088cb2b98d7766ee7a9afac797c7531a763a0ad"
-    sha256 cellar: :any, arm64_tahoe:       "ba83a85f41d894d567ad60a0e8f0f72decc4050f50b02a49d5bf79d7ffb42aaa"
-    sha256 cellar: :any, arm64_sequoia:     "f05a711e7245891e62da93cef82385f4bf5bbb5628afe49f04bcefc2b429aebd"
-    sha256 cellar: :any, arm64_linux:       "e19792ec593d16733a05f3b744d2828fd11a21245630a0ca7b278bb5b7bb0fb0"
-    sha256 cellar: :any, x86_64_linux:      "5197d33ecd0446fc8bb06b0aff963fea194f2fdd498eb01dd9d5729c7ab49eed"
+    manifest_sha256 "ccdbb10e0d8eca15150932e4ef61c0b96aac21ded5ee9910b8da42bffa09fe21"
+    sha256 cellar: :any, arm64_golden_gate: "f5541562c900b36fc75b03150b415f532d26c96676ace3c384f374df8374d279"
+    sha256 cellar: :any, arm64_tahoe:       "0506a9b49b783c21ed0ea3a325e94abbee3811022f0e9a44987ce413b90bff8f"
+    sha256 cellar: :any, arm64_sequoia:     "2bc8830b23ca97b19ce085d1fa506596c1d20466c68a8ba08f263b4ba4648007"
+    sha256 cellar: :any, arm64_linux:       "efadb507405b03aa1ab6191ddcced35b1a74071379ed87a2712aedcdf08279f5"
+    sha256 cellar: :any, x86_64_linux:      "aea611f62c9fb8698870a5b6d167e6d4b56d75716acb9f9e8488a2fc76669629"
   end
 
   # `pkgconf` and `rust` are for bcrypt
