@@ -1,6 +1,6 @@
 name: Mirror bottle attestations
 
-run-name: Mirror bottle attestations${{ inputs.formulae && format(' for {0}', inputs.formulae) || '' }}${{ case(inputs.publish, '', ' (dry run)') }}
+run-name: Mirror bottle attestations${{ inputs.formulae && format(' for {0}', inputs.formulae) || '' }}${{ case(!inputs.publish, ' (dry run)', '') }}
 
 on:
   push:
