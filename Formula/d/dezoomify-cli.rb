@@ -1,8 +1,8 @@
 class DezoomifyCli < Formula
   desc "Download zoomable images from museum websites, image galleries, and map viewers"
   homepage "https://dezoomify.ophir.dev"
-  url "https://github.com/dezoomify/dezoomify/archive/refs/tags/26.12.5.tar.gz"
-  sha256 "7baff45fdf616d2fcc742affa259a3072ebb4f3551151e82ca1a7acd0eb49f57"
+  url "https://github.com/dezoomify/dezoomify/archive/refs/tags/26.12.6.tar.gz"
+  sha256 "9442e584fccd94318f8193c9c60cc3c17e4e33f80097fd20efed061a3b16718d"
   license "GPL-3.0-or-later"
   head "https://github.com/dezoomify/dezoomify.git", branch: "main"
 
