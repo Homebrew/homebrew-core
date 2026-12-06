@@ -1,15 +1,11 @@
 class Webfs < Formula
   desc "HTTP server for purely static content"
-  homepage "https://linux.bytesex.org/misc/webfs.html"
-  url "https://www.kraxel.org/releases/webfs/webfs-1.21.tar.gz"
+  homepage "https://web.archive.org/web/20261112093213/https://linux.bytesex.org/misc/webfs.html"
+  url "https://web.archive.org/web/20261112093213/https://www.kraxel.org/releases/webfs/webfs-1.21.tar.gz"
+  mirror "https://distfiles.macports.org/webfs/webfs-1.21.tar.gz"
   sha256 "98c1cb93473df08e166e848e549f86402e94a2f727366925b1c54ab31064a62a"
   license "GPL-2.0-or-later"
   revision 2
-
-  livecheck do
-    url "https://www.kraxel.org/releases/webfs/"
-    regex(/href=.*?webfs[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
 
   bottle do
     manifest_sha256 "541445e4dcca10487466eeb134a27e6d71ca963d54f756365139ef2b0d678867"
@@ -22,6 +18,9 @@ class Webfs < Formula
     sha256               x86_64_linux:      "b92029c45a57cfd2461a4ebab150aef802b581d4a95971df5c122a2369c8359c"
   end
 
+  deprecate! date: "2026-12-06", because: :unmaintained
+  disable! date: "2027-06-06", because: :unmaintained
+
   depends_on "httpd" => :build
   depends_on "openssl@4"
 
@@ -29,6 +28,8 @@ class Webfs < Formula
     file "Patches/webfs/patch-ls.c"
     type :unofficial
   end
+
+  allow_network_access! :test
 
   def install
     ENV["prefix"]=prefix
