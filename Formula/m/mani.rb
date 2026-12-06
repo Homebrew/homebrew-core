@@ -1,18 +1,18 @@
 class Mani < Formula
   desc "CLI tool to help you manage repositories"
   homepage "https://manicli.com"
-  url "https://github.com/alajmo/mani/archive/refs/tags/v0.33.0.tar.gz"
-  sha256 "570b3f912aa20607c7b1d09cebed9ce92097a53582affa0b15d839892f53e40f"
+  url "https://github.com/alajmo/mani/archive/refs/tags/v0.34.0.tar.gz"
+  sha256 "71f801fb9b8325a4d2d146f8de64c6c8e29bdb6894ad37d1f0d2d27f3e2a804d"
   license "MIT"
   head "https://github.com/alajmo/mani.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3323774df4c6a8cfbd95cd4d1abb235bf77d7a59340d55e233b1dee547c7db46"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1bdd7a4fdbcfb8d872a0200242626677b97bdc63798b1461558e45a98ae047aa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1bdd7a4fdbcfb8d872a0200242626677b97bdc63798b1461558e45a98ae047aa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1bdd7a4fdbcfb8d872a0200242626677b97bdc63798b1461558e45a98ae047aa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "66096d20e066399c9ea988bffe1d8bf438fa4caee7188727ab9a3c56539d05cb"
-    sha256 cellar: :any,                 x86_64_linux:      "cdc7e344992af40bedd0f4d253dd843c5d6b2b7f93d3151d990f20898bf999e3"
+    manifest_sha256 "fefccf7f8a14a34a7349390a65a5fe602d3841e37e093f5be03b6ed97f3a1317"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf02a896540ddef3391e5cefa08b7b4a4edcb0e8121fd765f8831883725c96dd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf02a896540ddef3391e5cefa08b7b4a4edcb0e8121fd765f8831883725c96dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf02a896540ddef3391e5cefa08b7b4a4edcb0e8121fd765f8831883725c96dd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4f398482b94f5d917a4e2cf3d2bc6970c9e562cc4eeda5988e0c8b1ac312c083"
+    sha256 cellar: :any,                 x86_64_linux:      "0d2c88ecdb640e557a21ea1c7c524b068df9fae36ecd01664b5097797eda8d72"
   end
 
   depends_on "go" => :build
