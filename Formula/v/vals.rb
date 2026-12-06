@@ -1,8 +1,8 @@
 class Vals < Formula
   desc "Helm-like configuration values loader with support for various sources"
   homepage "https://github.com/helmfile/vals"
-  url "https://github.com/helmfile/vals/archive/refs/tags/v0.52.0.tar.gz"
-  sha256 "815e5582f37c45de3750f57636416fe61fc1ab795804043b19249e5f4af2369d"
+  url "https://github.com/helmfile/vals/archive/refs/tags/v0.53.0.tar.gz"
+  sha256 "bb97d5c021ce02940f5f05f3f732532e6d7819ec05bc8a189ff0ed3d3a55188f"
   license "Apache-2.0"
   head "https://github.com/helmfile/vals.git", branch: "main"
 
