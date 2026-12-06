@@ -1,8 +1,8 @@
 class PcscLite < Formula
   desc "Middleware to access a smart card using SCard API"
   homepage "https://pcsclite.apdu.fr/"
-  url "https://pcsclite.apdu.fr/files/pcsc-lite-2.5.4.tar.xz"
-  sha256 "23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078"
+  url "https://pcsclite.apdu.fr/files/pcsc-lite-2.5.5.tar.xz"
+  sha256 "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
   license all_of: [
     "BSD-3-Clause",
     "BSD-2-Clause",     # src/auth.*
