@@ -1,8 +1,8 @@
 class Libplctag < Formula
   desc "Portable and simple API for accessing AB PLC data over Ethernet"
   homepage "https://github.com/libplctag/libplctag"
-  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.2.tar.gz"
-  sha256 "09057d893a418e10c977267fe57a0195a4b8a4d7e512acc2d9ccef0314823056"
+  url "https://github.com/libplctag/libplctag/archive/refs/tags/v2.7.3.tar.gz"
+  sha256 "e7d4b6571c1e71ab64daecb933a053feb3f898a5397b80e72363b9dc90e7aae4"
   license any_of: ["LGPL-2.0-or-later", "MPL-2.0"]
 
   livecheck do
@@ -22,15 +22,8 @@ class Libplctag < Formula
 
   depends_on "cmake" => :build
 
-  # Backport "ab_server: scope CIP_SRV_UNCONNECTED_SEND case body"
-  patch do
-    url "https://github.com/libplctag/libplctag/commit/b19081bc35bd93893b343091add7d638ee3fe532.patch?full_index=1"
-    sha256 "7b84abb42b4ba7b72b2b391f471acc56719481b590634cd1afd0576e7d1e1432"
-    type :backport
-    resolves "https://github.com/libplctag/libplctag/pull/618"
-  end
-
   deny_network_access!
+
   def install
     # Vendored libyafl uses MAP_ANONYMOUS which requires _GNU_SOURCE on Linux
     ENV.append "CFLAGS", "-D_GNU_SOURCE" if OS.linux?
