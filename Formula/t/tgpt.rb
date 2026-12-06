@@ -1,8 +1,8 @@
 class Tgpt < Formula
   desc "AI Chatbots in terminal without needing API keys"
   homepage "https://github.com/aandrew-me/tgpt"
-  url "https://github.com/aandrew-me/tgpt/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "1c679a67b6cef8f05f0fb432ae9e005a9dd4550905d299b96fad807c3436e17b"
+  url "https://github.com/aandrew-me/tgpt/archive/refs/tags/v2.17.0.tar.gz"
+  sha256 "babeb74ba164ed9014fddf8503588b3f9750d53990b9f6253dc17a3789e21f7b"
   license "GPL-3.0-only"
   head "https://github.com/aandrew-me/tgpt.git", branch: "main"
 
