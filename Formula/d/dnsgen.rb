@@ -10,8 +10,12 @@ class Dnsgen < Formula
   head "https://github.com/AlephNullSK/dnsgen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "510049e28ddc756e84d02d15d7aa67836d51059b2e7e58b32d21c1f8c5364259"
-    sha256 cellar: :any_skip_relocation, all: "07f62ed73ce607d4763414a7c335e9e8c0e2471bba4547df87d60f612afec702"
+    manifest_sha256 "48a75028bffe5d52bea36f6b939a0a4612e834ac5e61e2be9f1eac67045d55b9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "907e6bf735082e42945ea4d984f2ca027403c3b1a5282d9625e05592fbf4b0f3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "907e6bf735082e42945ea4d984f2ca027403c3b1a5282d9625e05592fbf4b0f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "907e6bf735082e42945ea4d984f2ca027403c3b1a5282d9625e05592fbf4b0f3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "381f6f27bdca822fa8a3fe256fe579f20d612aa7bcb5945065a198fbc8e6d472"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "381f6f27bdca822fa8a3fe256fe579f20d612aa7bcb5945065a198fbc8e6d472"
   end
 
   depends_on "certifi"
