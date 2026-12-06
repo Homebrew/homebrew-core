@@ -2,8 +2,8 @@ class Helm < Formula
   desc "Kubernetes package manager"
   homepage "https://helm.sh/"
   url "https://github.com/helm/helm.git",
-      tag:      "v4.3.2",
-      revision: "8346aaa55e7161f7c547212d0a87f01367976727"
+      tag:      "v4.3.3",
+      revision: "cd79a8946f4c14b5c153fe988f14d0b2fe32f11c"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/helm/helm.git", branch: "main"
