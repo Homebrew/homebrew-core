@@ -7,12 +7,9 @@ class Cpm < Formula
   head "https://github.com/skaji/cpm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3e3cacb37510f7719ad3c80d659b288c75b8e6ad428bca8b656967c47b25d6c3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c8d1b2d795a1871cb40d4fa7c6b07134c4b637296d91b2cdf9649327dab116d2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8d1b2d795a1871cb40d4fa7c6b07134c4b637296d91b2cdf9649327dab116d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8d1b2d795a1871cb40d4fa7c6b07134c4b637296d91b2cdf9649327dab116d2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "98bfd86cc915d9498ea9c95771027adeca2bc158c41cf1332b780ff44d7ce6ff"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e2eb2c81f8b8fdf3103d3f60671b03aec7076ca53a041b6795feddf97c7fa95f"
+    rebuild 1
+    manifest_sha256 "23c17a1d805489bb1f7c1c5e7bfa969b9bf4bf355984dbd5d6ae84857e5ea99d"
+    sha256 cellar: :any_skip_relocation, all: "63abd5e0e20e2f9bddf53ac0d0031b166d118c1f14ecdf402cf75fec9026b0c7"
   end
 
   depends_on "perl"
