@@ -6,16 +6,15 @@ class Nox < Formula
   url "https://files.pythonhosted.org/packages/8c/ae/44b519e4074993256fa713a56d97a9e50e2afe0452e8486eaf41e235171f/nox-2026.10.20.tar.gz"
   sha256 "5da57c009c3dfdd762c068d9079b17966ec967a9eb02cd8ebcf016a946eaf67f"
   license "Apache-2.0"
-  revision 1
+  revision 2
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f67d3adb115a8d1a823bd2c96a075122bbc224eaf61bc5c46af9c6aa99c06424"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1afafa63b7966c3cebbd3c7dead3f79ee24bc0616f968e6a3c6ab306c9faef36"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1afafa63b7966c3cebbd3c7dead3f79ee24bc0616f968e6a3c6ab306c9faef36"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1afafa63b7966c3cebbd3c7dead3f79ee24bc0616f968e6a3c6ab306c9faef36"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3ee065604e8ab0e23f9c35de48b475dd814d2da37881335a8c3794837d27db7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b3ee065604e8ab0e23f9c35de48b475dd814d2da37881335a8c3794837d27db7"
+    manifest_sha256 "4b1aa58d94fe60bc02feb6b63a774576e224a6a95c73f5e869add5c6875fab99"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a795290838962b2a95496985d7faa9f1f341f1963820317cede7323903465835"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a795290838962b2a95496985d7faa9f1f341f1963820317cede7323903465835"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a795290838962b2a95496985d7faa9f1f341f1963820317cede7323903465835"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e49d5bcfa5a2014359448530e432d376241c1e700e34c1652d63f69dc2ca4fe1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e49d5bcfa5a2014359448530e432d376241c1e700e34c1652d63f69dc2ca4fe1"
   end
 
   depends_on "certifi" => :no_linkage
@@ -49,33 +48,33 @@ class Nox < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
-    sha256 "c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "humanize" do
-    url "https://files.pythonhosted.org/packages/0a/ea/13a1ef3c12d12662905801495283530251918b70d62d368f1d2e0272c70d/humanize-4.16.0.tar.gz"
-    sha256 "7dc2244a2f84a4bfb1d36c37bac80cd78e35cdc5c119206d87b018e1445f3a3f"
+    url "https://files.pythonhosted.org/packages/d0/a7/5391f6db94bf16289ca63ce2632eef2eba7b9991e701016ac66f04539d47/humanize-4.17.0.tar.gz"
+    sha256 "1d6a36c453dbfbb3f0b34601d2e0b4ce5d48d780305cd45714843f0068fde6ac"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/58/e6/d0abbb256b44e6a05748c6942511ff67db8dbb068de0c35b24bf1b395b09/platformdirs-4.13.5.tar.gz"
-    sha256 "05831adf87d392760f4b5c3a0a95579ab5a10b18b9b9bd43680dcb47544788a0"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "python-discovery" do
-    url "https://files.pythonhosted.org/packages/f3/ee/cf608372c88ce2c136ee13c69ab6f667dbc0d0c1176af188b4ddc8853e66/python_discovery-1.6.4.tar.gz"
-    sha256 "bc70d31f0ec5de11eda13d4d64c16e24b3506a65984684f2b6c98cb83b2ea9df"
+    url "https://files.pythonhosted.org/packages/ff/70/524200ff00d059fc41c264af018c275bbd7619ddf01698655acc50e989ee/python_discovery-1.9.10.tar.gz"
+    sha256 "048422aae4cada8777488c9925f653e6831130016fa0809d6e07fa2c87df5dd1"
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/70/aa/bff50daee0488e16d611258a9b6c5a1d0c9e128f8ca424e9f4e1c0444ef2/virtualenv-21.14.13.tar.gz"
-    sha256 "de5307ba4b9a0001d9c8ea02832d38f63ca432880f416c1bface61c4323fd905"
+    url "https://files.pythonhosted.org/packages/9e/6c/e31a792707522130d4952a6a02c685514a31aee339bb88537badb39b021b/virtualenv-21.16.0.tar.gz"
+    sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
   end
 
   def install
