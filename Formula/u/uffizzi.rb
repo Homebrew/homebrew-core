@@ -6,15 +6,13 @@ class Uffizzi < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "96aeb973d591edfa552b1cc9fc3f2a647d651b6b7a0f29a3cf5f8280600e4a16"
-    sha256 cellar: :any,                 arm64_tahoe:   "8360ffc4b2af6e03c6ae6167c9b9aacfcf53fe48372421e73053da6324b909bf"
-    sha256 cellar: :any,                 arm64_sequoia: "48623cb8888180c827dacca11e41f476d88ac681de19db5e5343db6b059e4e17"
-    sha256 cellar: :any,                 arm64_sonoma:  "f05055a86f37b464e742f14d1e1c2f195cc29e369581eaa3ae1317c78f7b5d78"
-    sha256 cellar: :any,                 arm64_ventura: "286c16729f6c52967267775e4aa023f2d4629adb9b1e9c2ff2e1fdbf200db412"
-    sha256 cellar: :any,                 sonoma:        "1d422ffd54445d9e404fcd73233cdee005808dbd33121a8f2ebbc0d686dec999"
-    sha256 cellar: :any,                 ventura:       "9a7695c432c05597c5cdbce5cbe84573d782b5c5ee3dcbc9181048da49d88a06"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "15fe59302710ebe347b090a31cba8e5ed24b40b34db36d2b96d79d201e520910"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "d976bbe6deb261da05d0e050400ff12e5fd9a8f5462925c15e8ac856756e3332"
+    rebuild 1
+    manifest_sha256 "349bc96596a617b5fd1df19b5442456d477369b58da77db86413a72d3a311ee7"
+    sha256 cellar: :any, arm64_golden_gate: "8faf659b5a369d325d68b4e90e392a392b69b2855aa05a2e9dd8dcb776584f70"
+    sha256 cellar: :any, arm64_tahoe:       "fb5fe8dce860eaf4a0280b3113df303e1a74ca051cab6f5a913305dbcff84fe4"
+    sha256 cellar: :any, arm64_sequoia:     "42bf69c806126017b26dbdcef95d1a2381d1c07e4630d40c63d6bafd3175bb5f"
+    sha256 cellar: :any, arm64_linux:       "a6bdbed756c584fc9ee7c8cb568aedd91c1fc18709eb2a1b65a017aa7fd2f27f"
+    sha256 cellar: :any, x86_64_linux:      "750d270b269587ff13952c70df5e4a37d6b2b0fc373273133c5adcd1e27288c8"
   end
 
   # Gemfile pulls in incompatible versions of some dependencies. Upstream seems inactive.
