@@ -1,9 +1,10 @@
 class Rmpc < Formula
   desc "Terminal based Media Player Client with album art support"
   homepage "https://mierak.github.io/rmpc/"
-  url "https://github.com/mierak/rmpc/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "930019066228d18e9530a8c0d77f10e231ab5efbbbca73b331efcd6fbb47557d"
+  url "https://github.com/mierak/rmpc/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "6e77b98b3e0f95b88d4eb51b3e952cd5f4497bf2dbdd4ea4c615aca7d3fc969c"
   license "BSD-3-Clause"
+  head "https://github.com/mierak/rmpc.git", branch: "master"
 
   bottle do
     manifest_sha256 "0836d5c463bbe67a5b63276f49658fb148142a1e32f8f250d323f2c506283d00"
@@ -25,7 +26,7 @@ class Rmpc < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args
+    system "cargo", "install", *std_cargo_args(path: "rmpc")
   end
 
   test do
