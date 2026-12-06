@@ -8,8 +8,8 @@ class Utf8cpp < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "b874f3fff2586ff5270cf3298b116dd2ba2e1c61da6162602e459162fedafd94"
-    sha256 cellar: :any_skip_relocation, all: "6c905c42482c85254be51d84768c382c5a5a200e326447e3bbbebe9e7c8f5c50"
+    manifest_sha256 "8e1aa99ef3d56e5f7582530e6f1d56453d9b8f44323cefc8a68017c00384b90a"
+    sha256 cellar: :any_skip_relocation, all: "f64444fb1d01e7ca8c9e24c96b86986c28f47ec1bd8342ab36126705c8ed3e27"
   end
 
   depends_on "cmake" => [:build, :test]
