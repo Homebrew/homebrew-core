@@ -7,14 +7,12 @@ class Changie < Formula
   head "https://github.com/miniscruff/changie.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2e479885fb6c747e23d7ba2da9dc103bf749a2881ee298516db823535f67ca4d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31c9ec96b426581b004f0465d19965cf3cab339ba3d18ae9fdcef135f88e276b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ff2164bf3c8a8222a5122d67d99af61eac481fececfaef7b51367e6e0caca536"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff2164bf3c8a8222a5122d67d99af61eac481fececfaef7b51367e6e0caca536"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ff2164bf3c8a8222a5122d67d99af61eac481fececfaef7b51367e6e0caca536"
-    sha256 cellar: :any_skip_relocation, sonoma:            "4aa70971e65f4b6c17d88e679c478834c55cc6cfef87e38b1d995ec11500decc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6fe119dd8abade06f5ceb04ba930c8892e348b464e667eccd5430f064aeb85ec"
-    sha256 cellar: :any,                 x86_64_linux:      "cefe93b2d268178474b1711b40a61ed85d7ba2c74df9fe8c4b47e966132dec0d"
+    manifest_sha256 "ff6035d3b5554f8607de162d2f78ade10462f8a7ba165d10b29a25cfe93de540"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b60ac2c251f970047b2b5294343fd6de5779108c08f41db01a2128a9b30feb8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b60ac2c251f970047b2b5294343fd6de5779108c08f41db01a2128a9b30feb8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6b60ac2c251f970047b2b5294343fd6de5779108c08f41db01a2128a9b30feb8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f97a38e55f6c7ac513cbc44cb9da66964c8cf7feba0c2d060fd02690fd369e9c"
+    sha256 cellar: :any,                 x86_64_linux:      "1e0f2a7c7a10708ca74620309e7aaa1865830d242c35297df368ea9d24c99883"
   end
 
   depends_on "go" => :build
