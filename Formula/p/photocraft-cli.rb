@@ -1,8 +1,8 @@
 class PhotocraftCli < Formula
   desc "Headless PhotoCraft engine to convert, inspect and batch-edit images"
   homepage "https://getartcraft.com/apps/photocraft"
-  url "https://github.com/storytold/photocraft/archive/refs/tags/v0.24.1.tar.gz"
-  sha256 "025da6a95a42e464fbe6807ed94c6d3787a738d1e44f46176bd8b5e3542295c8"
+  url "https://github.com/storytold/photocraft/archive/refs/tags/v0.24.2.tar.gz"
+  sha256 "80049bb557843d9bc0b14ffefec55c0e4438c3d0739e9c7857344d28f5ff4fc2"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/photocraft.git", branch: "main"
 
