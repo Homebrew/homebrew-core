@@ -1,8 +1,8 @@
 class Noodle < Formula
   desc "Terminal REST client with file-based collections"
   homepage "https://noodlerest.dev"
-  url "https://github.com/noodle-rest/noodle/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "e9f1e86c6da4b5d13a00e77ee4c94b47e0c0e955bbb6a1290137fadfac6776aa"
+  url "https://github.com/noodle-rest/noodle/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "4728425c381eeb0b173d2c26ddca1a096ac547f4060c33be2da176d169fabc5e"
   license "Apache-2.0"
 
   bottle do
