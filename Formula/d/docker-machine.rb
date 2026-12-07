@@ -14,12 +14,12 @@ class DockerMachine < Formula
   end
 
   bottle do
-    manifest_sha256 "bae9b8db53c274da7b434907c26a2e8eced5aae96f707436e4a93484e3afb3d3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3766499751c70767a51333ecfc6ba5d6c827016c7ee34ef00987a0741f5bdd97"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3766499751c70767a51333ecfc6ba5d6c827016c7ee34ef00987a0741f5bdd97"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3766499751c70767a51333ecfc6ba5d6c827016c7ee34ef00987a0741f5bdd97"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4c8e9ad0668ce316b051bc55cf36710ed70b65a83982f913b242a6afcbe1befb"
-    sha256 cellar: :any,                 x86_64_linux:      "63ffcf3efb2e9b79a3202543da265bc52eef1bae3c2d8ad8d51a6129e5852632"
+    manifest_sha256 "b015fdb2344be82019185f37aa1ad18fcd6acde4ecac44eddd3aadf339c41c21"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbe17a276b81ade2fb0773c96d2131b6a4cf35b8033c829f2c39171a62470f46"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbe17a276b81ade2fb0773c96d2131b6a4cf35b8033c829f2c39171a62470f46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbe17a276b81ade2fb0773c96d2131b6a4cf35b8033c829f2c39171a62470f46"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47756dc59162fd15de8949a21074c3951a3aba95077d97c1b864938304a2fbc5"
+    sha256 cellar: :any,                 x86_64_linux:      "bd7ec570194350230233e58e54819d1915fb0def7c76c73b30a06d09095a7595"
   end
 
   # After Docker ended support for original docker-machine[^1], we have used
