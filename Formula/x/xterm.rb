@@ -13,12 +13,12 @@ class Xterm < Formula
   end
 
   bottle do
-    manifest_sha256 "ce2e2ae6a23ed9b47c65f2d2721b7089fa47da7c67d7aecb914807f24db43230"
-    sha256 arm64_golden_gate: "944b10b64d04e397f768d744be7efb1639133eda23232db83b8271bb5e585cfd"
-    sha256 arm64_tahoe:       "eeb25b33dd6d7466095d9cc3b58fe8215f8b50abe9ad219d650be0a956c58157"
-    sha256 arm64_sequoia:     "8cd383e0b19e53a311f7855ff8abc060f2a7dfc06f8bbb39c26982cabcf3a778"
-    sha256 arm64_linux:       "d95bb63d38d86e899098ce62e53685979c28fab6201b0ac79a5554933d0c1866"
-    sha256 x86_64_linux:      "d879838031d2c149358d231bafed75e4ece073f4d7170612c8dd4a12c7d0956c"
+    manifest_sha256 "3329d826488036eba5287dd4fe0b2c921d2c60bbe15d66ec688f3a430b8f6dd0"
+    sha256 arm64_golden_gate: "06bf78079c92ab37a758ca20b6a2832e00637cc8f32359757e39d126f9b758df"
+    sha256 arm64_tahoe:       "65be2e6fbccb22a22337c2e49c6442828dbdd20b451290fc1b75cd2d0680131d"
+    sha256 arm64_sequoia:     "d9c21e314ac3af8b376016e4c1f0288918229c390e1764928ff4c2fc4819a93e"
+    sha256 arm64_linux:       "4593b3c546e4c24eef682917232cc02ea1ef85f914ae5dc2478a1513132c7ad3"
+    sha256 x86_64_linux:      "254ed411e47f06e435c9928a8d66d1ebae9e3b619ed3357b7ad4d233b42ef122"
   end
 
   depends_on "pkgconf" => :build
