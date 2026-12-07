@@ -1,8 +1,8 @@
 class Meilisearch < Formula
   desc "Ultra relevant, instant and typo-tolerant full-text search API"
   homepage "https://docs.meilisearch.com/"
-  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.59.0.tar.gz"
-  sha256 "633cd85f5148ab23fa69f4855db23a20c2f7e810f11a821543636ec85231773f"
+  url "https://github.com/meilisearch/meilisearch/archive/refs/tags/v1.60.0.tar.gz"
+  sha256 "52b76a01559f6fb518c6c7f8b37699e2958559cb8fbfd029c7dfb4f8d10e13b7"
   license "MIT"
   head "https://github.com/meilisearch/meilisearch.git", branch: "main"
 
