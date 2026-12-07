@@ -6,12 +6,12 @@ class Labctl < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f3f48047fbee5167dd81386b3c1cfd3f665ea990eb35f540d25b4fe240b7dec5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2abaa24263b90172486d84f614e7d394b9ca0fe0f0da76eea56be0491dc85fd2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2abaa24263b90172486d84f614e7d394b9ca0fe0f0da76eea56be0491dc85fd2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2abaa24263b90172486d84f614e7d394b9ca0fe0f0da76eea56be0491dc85fd2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca4b59019f8477fdafd8e43ba22fd10b33452f62fe013b938f681c1b70178347"
-    sha256 cellar: :any,                 x86_64_linux:      "da91ecb81c93f4ea0bfd4b72a7ba9359d396bf0e4cb3f8c323ab7602707e2e34"
+    manifest_sha256 "e554e90cd765222247b4106c02b058392bd3e0dc6c7af0e24ded65c8ac88620c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9461a2fe1df802168ba4ca1d902eb5f6187ace3974011d4bc60c033c2f189ec0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9461a2fe1df802168ba4ca1d902eb5f6187ace3974011d4bc60c033c2f189ec0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9461a2fe1df802168ba4ca1d902eb5f6187ace3974011d4bc60c033c2f189ec0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "db99c59b210c91daba4ba2fcd88a6f5bd807b84dffada3e1ad3f4392c71caf3f"
+    sha256 cellar: :any,                 x86_64_linux:      "e1a69f85a66bed922baa85f85da49d86c0cb1fbfcc24e7a7ba91b13de50edfe8"
   end
 
   depends_on "go" => :build
