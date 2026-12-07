@@ -6,20 +6,13 @@ class FastqTools < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "5c7add23e00271c0b53493bfce146f98b2b8ce844095cb3eab42c0d1a2ceb54a"
-    sha256 cellar: :any,                 arm64_golden_gate: "91c84044c3fc97320f60c80532ed16641edeb8c77c1892d8963261ab4e874c74"
-    sha256 cellar: :any,                 arm64_tahoe:       "f57dd1230850ef71d77be3507a7b7067f4d0a22eb574fffc98c1f5fe1a62bbe4"
-    sha256 cellar: :any,                 arm64_sequoia:     "676774cb2b0ed5421d985f2e97120b61d9b0e376b21ca90415bf6e25ba98407a"
-    sha256 cellar: :any,                 arm64_sonoma:      "f790be169a1f463a9e0dcc3993d4d7d5071da117bb1b370777af61212bb42bdd"
-    sha256 cellar: :any,                 arm64_ventura:     "edcf84aaac94da45c90a5a300ad484b6e958cd59878970d8a60dd679e0f89949"
-    sha256 cellar: :any,                 arm64_monterey:    "8580b8ff6e5de04a060b60b5251d01fad27a25c8c4e1b1afdc9534e9ae445cdc"
-    sha256 cellar: :any,                 arm64_big_sur:     "ac48791014e14979ad786e59178d0b468510d02f5d51a86608b388adad4405f1"
-    sha256 cellar: :any,                 sonoma:            "4e0e4080fa409044a22ab8aa950634cc040b66e17cdc7019409a2b559738709a"
-    sha256 cellar: :any,                 ventura:           "a69e35ad7cc93c6481de5b86c4482200ce80e417472c77ae1eae5d0bf98c22ab"
-    sha256 cellar: :any,                 monterey:          "0ead212cb078edbf77f9e58d4186dd4aac103fadd8291c6bc328312cf6383b4c"
-    sha256 cellar: :any,                 big_sur:           "18f3e795ec5c2c182bfc995ce662816cf17ccbd719fef30937f5456d28bbccc5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6705cf6567e0d7c7f8fcb8af52cfc0bd8dcf62b6ad61339ed00433fbeb2f16d5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "abd98e72c698e16a077443d29259f946f7ac36c6e5f5a6e172be5466c4cbf2cd"
+    rebuild 1
+    manifest_sha256 "0271e8840a8454892422d3a3e999f147228b850e6a188da417accd696191ccea"
+    sha256 cellar: :any, arm64_golden_gate: "24776b7f0614c8f9ad91b25c8ca825a46c736bf19ebeef2b680f6cc92a762cc9"
+    sha256 cellar: :any, arm64_tahoe:       "cfdae5b71e10d04a6d2e0907a1178cf88ec0cbb50ef130b35bc4fe1681b5e89f"
+    sha256 cellar: :any, arm64_sequoia:     "5f599b722319fe01cf1e0c1f1868c3b4c92a47ce20d1f3a3132bf091611b701c"
+    sha256 cellar: :any, arm64_linux:       "da44906748091fa0425a83233d79d61b77e69aaa0351cafa46fb93a102a2766a"
+    sha256 cellar: :any, x86_64_linux:      "113110c42521f3f21d90d1f5bfa230227106f46ad0d7a8bb3e5aad53822add7e"
   end
 
   # Last release on 2020-10-30 and needs EOL `pcre`
