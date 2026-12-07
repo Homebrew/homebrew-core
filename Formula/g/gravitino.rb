@@ -1,8 +1,8 @@
 class Gravitino < Formula
   desc "High-performance, geo-distributed, and federated metadata lake"
   homepage "https://gravitino.apache.org"
-  url "https://github.com/apache/gravitino/releases/download/v1.3.1/gravitino-1.3.1-src.tar.gz"
-  sha256 "d9f4abda3d8397cc38cc116c86c796fc634eb15c040dcafa286b3c02455331a2"
+  url "https://github.com/apache/gravitino/releases/download/v2.0.0/gravitino-2.0.0-src.tar.gz"
+  sha256 "e95ea5f999a5137ef06cb0d1d84f3f96dedf3d6eec0bd7e4ed8cb4d4d21bf836"
   license "Apache-2.0"
 
   livecheck do
@@ -25,7 +25,7 @@ class Gravitino < Formula
 
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("17")
-    system "gradle", "compileDistribution", "-x", "test"
+    system "gradle", "compileDistribution", "-x", "test", "-x", "check"
 
     (buildpath/"distribution/package/conf/gravitino.conf").write <<~CONF, mode: "a+"
       gravitino.entity.store.relational.storagePath = #{var}/gravitino
