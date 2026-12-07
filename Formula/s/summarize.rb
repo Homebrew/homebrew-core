@@ -7,8 +7,8 @@ class Summarize < Formula
   head "https://github.com/steipete/summarize.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f3250d560217bdd9a486e1c456a05780ea86584e770e70bbf2d3cd523e1ff1d6"
-    sha256 cellar: :any_skip_relocation, all: "cfc810e27cc16150dc30f45f2c720fe6726f5db41908c820779eddf171b8d752"
+    manifest_sha256 "a62da61289932a99236f1513f8787f6fe1508af23ed0f7dd33fe9e1dbc9d1799"
+    sha256 cellar: :any_skip_relocation, all: "edb6a87e9133aa4b6a51103a7db21117e9ddca825f7ce6cb72915297e2c7e945"
   end
 
   depends_on "ffmpeg"
