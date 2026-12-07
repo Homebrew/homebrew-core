@@ -1,19 +1,19 @@
 class Juju < Formula
   desc "DevOps management tool"
   homepage "https://canonical.com/juju"
-  url "https://github.com/juju/juju/archive/refs/tags/v4.0.16.tar.gz"
-  sha256 "d01fdd2778628b99d6c920d523efdfb6271a98e9ff32311fd953bcd59b901691"
+  url "https://github.com/juju/juju/archive/refs/tags/v4.0.17.tar.gz"
+  sha256 "5c8a25ca966ae5d50b9d67f66bd35ebd761b6cb233305e97bded1e9865677ada"
   license "AGPL-3.0-only"
   version_scheme 1
   head "https://github.com/juju/juju.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bde7889bb9c18973b8375f9df372f0a8cdd3db1447bc3774e26633653b658bc0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ae6f03d11bff0adea61a37a092f405c3dfa48af05216efd418881edf2931b53"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5d766c7697c7cd664652eaad08730746700d7cecac030e791c896a58c5105a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "84b23fb82243756e3da22620f05267f756dc7265382116f6bd18af4370fe2c36"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2ee40e84630ecb98f7ae6f13fbed7c9df6561ea80ad2a0c24997b5a92eb0b7f3"
-    sha256 cellar: :any,                 x86_64_linux:      "8790befcc7228ecbfc67010043fc15d0ad227cf15f54a9b87a365901b99baa96"
+    manifest_sha256 "fceb790df0dd9c4337f6b3217c170e6ab9dd74e759b72d9f02647a0179766ef0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bca0aee25a51eaaf42834148e634e61912b7271c3c93d2d45eb8b876a288d8d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f21cddbb231a9cdf0917ea4537415a0fe12591fb3b64870865ca33bcdc2f100"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c88972267cc8adf9b124dc34fa90436b3e9dbb2240cb04fbadb4f4462cf6ef6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c133f4d2a9a0c15fd220fb607dddc300deaab48a1e57317cd9b089d5a8b1d559"
+    sha256 cellar: :any,                 x86_64_linux:      "1af021fbad8b726501555cfa7c5e9c7565b89caa960dd57c75f82305de88e458"
   end
 
   depends_on "go" => :build
