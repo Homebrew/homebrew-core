@@ -1,9 +1,9 @@
 class DockerMachine < Formula
   desc "Create Docker hosts locally and on cloud providers"
   homepage "https://docs.gitlab.com/runner/executors/docker_machine.html"
-  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.68/docker-machine-v0.16.2-gitlab.68.tar.bz2"
-  version "0.16.2-gitlab.68"
-  sha256 "5073ecbd7e6eb3d0a0fee349c63113f03ed25e982d2c924cc1aae088c9827d02"
+  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.69/docker-machine-v0.16.2-gitlab.69.tar.bz2"
+  version "0.16.2-gitlab.69"
+  sha256 "eb623f6b2264e61f781614a84c4463b1e5915407a7f49deadd61007f8f7c0da3"
   license "Apache-2.0"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/ci-cd/docker-machine.git", branch: "main"
@@ -14,12 +14,12 @@ class DockerMachine < Formula
   end
 
   bottle do
-    manifest_sha256 "bae9b8db53c274da7b434907c26a2e8eced5aae96f707436e4a93484e3afb3d3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3766499751c70767a51333ecfc6ba5d6c827016c7ee34ef00987a0741f5bdd97"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3766499751c70767a51333ecfc6ba5d6c827016c7ee34ef00987a0741f5bdd97"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3766499751c70767a51333ecfc6ba5d6c827016c7ee34ef00987a0741f5bdd97"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4c8e9ad0668ce316b051bc55cf36710ed70b65a83982f913b242a6afcbe1befb"
-    sha256 cellar: :any,                 x86_64_linux:      "63ffcf3efb2e9b79a3202543da265bc52eef1bae3c2d8ad8d51a6129e5852632"
+    manifest_sha256 "b015fdb2344be82019185f37aa1ad18fcd6acde4ecac44eddd3aadf339c41c21"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbe17a276b81ade2fb0773c96d2131b6a4cf35b8033c829f2c39171a62470f46"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbe17a276b81ade2fb0773c96d2131b6a4cf35b8033c829f2c39171a62470f46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbe17a276b81ade2fb0773c96d2131b6a4cf35b8033c829f2c39171a62470f46"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "47756dc59162fd15de8949a21074c3951a3aba95077d97c1b864938304a2fbc5"
+    sha256 cellar: :any,                 x86_64_linux:      "bd7ec570194350230233e58e54819d1915fb0def7c76c73b30a06d09095a7595"
   end
 
   # After Docker ended support for original docker-machine[^1], we have used
