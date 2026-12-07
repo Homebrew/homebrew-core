@@ -1,10 +1,9 @@
 class Cpdf < Formula
   desc "PDF Command-line Tools"
   homepage "https://github.com/johnwhitington/cpdf-source"
-  url "https://github.com/johnwhitington/cpdf-source/archive/refs/tags/v2.9.3.tar.gz"
-  sha256 "21f33258f29458a31bd6dc6a0a327adb4b3d6db08fb278523412bc721df87d20"
+  url "https://github.com/johnwhitington/cpdf-source/archive/refs/tags/v2.9.4.tar.gz"
+  sha256 "36a218cc5c2117b02d7315855c028f65dcca4f40befa9e65685bdeeeaa577424"
   license "AGPL-3.0-only"
-  revision 1
 
   bottle do
     manifest_sha256 "37a3c723863ce42d83acf7f70657c145b69ae3d2abc8fec27cd56f1fc12a42a0"
