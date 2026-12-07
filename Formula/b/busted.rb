@@ -23,8 +23,70 @@ class Busted < Formula
 
   uses_from_macos "unzip" => :build
 
+  resource "lua_cliargs" do
+    url "https://luarocks.org/lua_cliargs-3.0.2-1.src.rock"
+    sha256 "a2dfbd3f0236eaf4b0421dbd06a631d92b550335eb263b7283e1161a6e90d92e"
+  end
+
+  resource "luasystem" do
+    url "https://luarocks.org/luasystem-0.7.1-1.src.rock"
+    sha256 "8c117ec62b223333d8494c5dd2158bffb972ac7cf501ac8d0eb0e856211383ed"
+  end
+
+  resource "dkjson" do
+    url "https://luarocks.org/dkjson-2.11-1.src.rock"
+    sha256 "ddf3444076d3cf9a63dd797e56cbcf764e0d121de8456bc23a7d7acb4dcb1506"
+  end
+
+  resource "say" do
+    url "https://luarocks.org/say-1.4.1-3.src.rock"
+    sha256 "90a1c0253ec38d6628007eef0b424d0707d0f3e0442fce478a627111eb02bb07"
+  end
+
+  resource "luassert" do
+    url "https://luarocks.org/luassert-1.9.0-1.src.rock"
+    sha256 "146a7b2ec8e0cadf7dbca6dc993debcd2090e0e4fdf5c632d9f4ec20670357dd"
+  end
+
+  resource "lua-term" do
+    url "https://github.com/hoelzro/lua-term/archive/refs/tags/0.08.tar.gz"
+    sha256 "8ff94f390ea9d98c734699373ca3b0ce500d651b2ab1cb8d7d2336fc5b79cded"
+  end
+
+  resource "luafilesystem" do
+    url "https://luarocks.org/luafilesystem-1.9.0-1.src.rock"
+    sha256 "3de68d619f6ad95a27f4728814375447d921305194b7050dee6199057c31282f"
+  end
+
+  resource "penlight" do
+    url "https://luarocks.org/penlight-1.15.0-1.src.rock"
+    sha256 "ba138b8bbc916f42adb5b876c48d254114f416e8867902f8c34fea2788140973"
+  end
+
+  resource "mediator_lua" do
+    url "https://github.com/Olivine-Labs/mediator_lua/archive/refs/tags/v1.1.2-0.tar.gz"
+    sha256 "faf5859fd2081be4e9e4fb8873a2dc65f7eff3fd93d6dd14da65f8e123fcff9b"
+  end
+
+  deny_network_access!
+
   def install
-    system "luarocks", "make", "--tree=#{libexec}", "--local", "--lua-dir=#{formula_opt_prefix("lua")}"
+    args = %W[
+      --tree=#{libexec}
+      --lua-dir=#{formula_opt_prefix("lua")}
+    ]
+
+    resources.each do |r|
+      r.stage do
+        if r.url.end_with?(".rock")
+          system "luarocks", "build", *args, Dir["*.rock"].first
+        else
+          system "luarocks", "make", *args
+        end
+      end
+    end
+
+    system "luarocks", "make", *args
     bin.install_symlink libexec.glob("bin/*")
   end
 
