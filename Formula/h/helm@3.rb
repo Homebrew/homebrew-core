@@ -2,8 +2,8 @@ class HelmAT3 < Formula
   desc "Kubernetes package manager"
   homepage "https://helm.sh/"
   url "https://github.com/helm/helm.git",
-      tag:      "v3.22.1",
-      revision: "d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3"
+      tag:      "v3.22.2",
+      revision: "408a02119ceab973b89c93f17bd2b00400dc9ae5"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class HelmAT3 < Formula
   end
 
   bottle do
-    manifest_sha256 "e944a1f97ea7cd399476bc2c95d408140e8a8c4fea161e9d2f7a15132c627b3c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9c46c273263e43c5cb3502cf39cdf8af6706daa33bd4cdd0a97b34d6a109fca"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4256323bc6143e2593bbb794cf852736f23b0a9b53e22b2f0843625a27619f3b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "837ca4f9c9dc2f6a75764403dd7e5028d6067bdaf9706fff68e77321fab97ac6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "64fc0c0613e091a7eca078ce76e4191f612fc6697b4f70a98359923ac11e3636"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "83da0d582c811f39f24d8d30ca80b000586727c4088de8c855ded85ee2b2538e"
+    manifest_sha256 "f154a42a56bc34e6dedfe856035342ba3510acd6e7f939a64a9f1d1c4dcda56c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af44901a4bbd902ce538127bd364f3d850b9b4c69380079a147ac19b1519d0a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af447102c37545cf85cee86e13d3f0bc31d5c5fa95d30c977deaf65424a8c71c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5eacb53e46d6011e3b8559abbdfeaad95f1c5be6963aa60c5d3a88cc0008b0c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c282c5fe201a9833d168431e90ce6ecc4a4782d55c3f8b7c2b14fd531adcab53"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "92cdb21bff716af041b37125ca77edff53b7ce8bedb765d6841a1be026685200"
   end
 
   keg_only :versioned_formula
