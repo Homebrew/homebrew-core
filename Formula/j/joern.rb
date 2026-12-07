@@ -12,12 +12,12 @@ class Joern < Formula
   end
 
   bottle do
-    manifest_sha256 "3d4a24375fbe3343ad611d898234395824f2b38eedb4665da94b8e9f64039747"
-    sha256                               arm64_golden_gate: "cc7b7af2d57bc02b0a3db01d587ef12163e9f05174233d5162f70ec49b34cc52"
-    sha256                               arm64_tahoe:       "2569c618ff4b417048c27ca6a2406283b82f4875bf20fdbb513b707d80f403b9"
-    sha256                               arm64_sequoia:     "25ed0118bebc513647aa5d7bcdfe60d8be2f1f4e897fb0751fc2adb69680025e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb89318bc5db9c762d8456090fd5f5dd1ee15dd9fe9a0ab856dffd8bcbebb046"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "83be9f77bff699d4ed46f68a6088a559581c1fe0141065a55e3662f396ced49c"
+    manifest_sha256 "003937c5cf1721f8b078b818704308d22fd474a65f815f7037bd0347a7abdc57"
+    sha256                               arm64_golden_gate: "f017af0b84a6e4c0dadfc1106cf6234e1eb5c8f3a644f41bd45992fa8884cf60"
+    sha256                               arm64_tahoe:       "0a88d76c5546f1037d1158374be2c765ef38c9e9474a09a8ac6e77a8e53d14bc"
+    sha256                               arm64_sequoia:     "03f73aedfa04a937b50e555ab3d2f3f9e9ed2897864ee84c4e023a86bfcc7f03"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7197add03a6b346c1b4885a2f0277577565b837ca5faf8747205eac2143a55f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8127d6306fb7491a4b5b548b76094721f5a3d0387920d90af1db3be6f7542551"
   end
 
   depends_on "sbt" => :build
