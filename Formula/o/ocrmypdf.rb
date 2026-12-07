@@ -3,17 +3,17 @@ class Ocrmypdf < Formula
 
   desc "Adds an OCR text layer to scanned PDF files"
   homepage "https://ocrmypdf.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/eb/9d/2b7788bb7c41134130fa3e451892babca3745ee1ba529523a9ab64016d08/ocrmypdf-17.15.0.tar.gz"
-  sha256 "360d656e496e37530f3fc42ec46e8589e01c5fff87bfc20db46c8fa659efefe0"
+  url "https://files.pythonhosted.org/packages/4d/98/f879434e6da569c1a7d006f1e66d1ceea3bebe917a87f8bafcfcbf1b5ab5/ocrmypdf-17.15.1.tar.gz"
+  sha256 "fc3cd70ef14bd4b555cd96debb2aabebb657b0b46067f447c2165f6d0a3ebd18"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "d237c5c29239430c37e3514ad2426ffe6d6bc8ef33514cd13d83d7d65c5ff1cf"
-    sha256 cellar: :any, arm64_golden_gate: "27eb78ef2d4f55fb2f6f1160193a04ffd3dd4b51f9656d99ebcfc10119f97c18"
-    sha256 cellar: :any, arm64_tahoe:       "b8eeacf38cba84de708d6c4d261e496194420e43c43a9ac47815c1c6c4668c6d"
-    sha256 cellar: :any, arm64_sequoia:     "d0b770a514345be47e2eb99c5ee57be66e9b7a7129eb298662ffaa6011f7725f"
-    sha256 cellar: :any, arm64_linux:       "1d95f59d224ac0f4a68b49393762b1ae7874cc8cc08c07881187d2dfa8b63b70"
-    sha256 cellar: :any, x86_64_linux:      "4e4f30399193644a52007902d3efd5877c1eaf4ca530749ea3e36423789d16e0"
+    manifest_sha256 "a1d16aa798f97ec223082cd2a64f4a7514d3c5e962d3b865c129cd7f7319a60c"
+    sha256 cellar: :any, arm64_golden_gate: "56fccb35e04028076f587257c31d644c6c73d9e4c4da29b7e054b023cc4cab15"
+    sha256 cellar: :any, arm64_tahoe:       "5eab1c4930f0374400e85f401b5ebe8341fa3a161050169b1047bc7213370cd9"
+    sha256 cellar: :any, arm64_sequoia:     "c432a75359d49ce4c24a95c0dc36d55674b054c0da59f06f3bde49e7d8e4a759"
+    sha256 cellar: :any, arm64_linux:       "8d86efb4267b346aab0bbf60c211b4cc4da1f5fc824c696b50a91192ff4f9259"
+    sha256 cellar: :any, x86_64_linux:      "8b18e135e8e4d53eb26f0cb911166f9abca4fb665877eb34d35cae56bd7b1fc7"
   end
 
   depends_on "cmake" => :build # for pikepdf
@@ -102,8 +102,8 @@ class Ocrmypdf < Formula
   end
 
   resource "pikepdf" do
-    url "https://files.pythonhosted.org/packages/53/72/c24b3ec06ffee46759d35dbcb4e0db1bdf6107cd81d7f19affbaa0c1d0f6/pikepdf-10.18.3.tar.gz"
-    sha256 "c62ffdbbbfe8739272fe1158e9f13c403acb53e468425a479fc925781c11f63a"
+    url "https://files.pythonhosted.org/packages/07/49/7956d9efa9eba169257e507abdaa2822fcc0c81348a52bc06a576eb808b3/pikepdf-10.18.4.tar.gz"
+    sha256 "897b3644dc7931f9575fb98489a5f1c225e23be4862d88db95b9f1fc252f985e"
   end
 
   resource "pluggy" do
