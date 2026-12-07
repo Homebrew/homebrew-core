@@ -11,12 +11,19 @@ class Kapitsa < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "cpp-httplib" => :build
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
   deny_network_access!
 
   def install
+    # Use Homebrew's cpp-httplib instead of the bundled 0.18.3
+    rm "third_party/httplib/httplib.h"
+    ln_s formula_opt_include("cpp-httplib")/"httplib.h", "third_party/httplib/httplib.h"
+    # cpp-httplib renamed set_url_encode to set_path_encode
+    inreplace "src/server/route.cpp", "set_url_encode", "set_path_encode"
+
     ENV.O3
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build", "--target", "kapitsa", "systemone"
@@ -29,7 +36,7 @@ class Kapitsa < Formula
   end
 
   service do
-    run [opt_bin/"kapitsa", "serve"]
+    run [opt_bin/"kapitsa", "serve", "--private"]
     keep_alive successful_exit: false
     log_path var/"log/kapitsa.log"
     error_log_path var/"log/kapitsa.log"
