@@ -1,8 +1,8 @@
 class WordcraftCli < Formula
   desc "Headless WordCraft CLI and MCP server to convert, inspect and script documents"
   homepage "https://getartcraft.com/apps/wordcraft"
-  url "https://github.com/storytold/wordcraft/archive/refs/tags/v0.20.1.tar.gz"
-  sha256 "591acb9da7bda62b7f1027d2489676c7244a677371da760581b861ecf57cc143"
+  url "https://github.com/storytold/wordcraft/archive/refs/tags/v0.20.2.tar.gz"
+  sha256 "c4fd52e7851ebf6f3bd892033ea7fcfda9a2d6b0b10f2061e33110eed93e423c"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/wordcraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class WordcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "38b634421db8e88de89ac76da5e0cf4ab25e562536b29fc5eaeb8b471b25672e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72cf083c81358e3d63822cf1e738f5264afe5deeb05b9dc89abeed677d725fd2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a648b6f62aa8c06a587de8a404f38b1331c405cc1489a75428d28c0ebcd084de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19865352588f98d8eeb118978e14c9b6c9aff22951765f0048e60879e1883155"
-    sha256 cellar: :any,                 arm64_linux:       "adbde5eb35fa6e12017402fae8e6f7573f00a6b2d878b885e175b91a288f7d86"
-    sha256 cellar: :any,                 x86_64_linux:      "984f1642ffb763c8cfb699d13611061ac467eb82c7c7a07da21484172da67f19"
+    manifest_sha256 "32a512a028e45f7cb909168bbace9e4048da9ad0240a7eb16062f645c291c32e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "abd1570b3c1fbbc7852e6c9df0ccf22a9ae506469f4d2c1dfca653312bdc262d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96a307fcd33064531fbed6b97a93e210f5981dfb057b3977a9a9d4439ea3756e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c732c3394ac285d382aa6beb4f074f97473c45f9b4605c20dffa1ce18d4d6b28"
+    sha256 cellar: :any,                 arm64_linux:       "e26fcb34a5b75d4daa5962090453a8774a676cdbb57f67886424af3243c7951c"
+    sha256 cellar: :any,                 x86_64_linux:      "2e1c2d817afca14b1e24e61f8e2c5ee4b5b0ba72867388b5e22840edac68e9bd"
   end
 
   depends_on "rust" => :build
