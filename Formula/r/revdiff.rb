@@ -6,6 +6,15 @@ class Revdiff < Formula
   license "MIT"
   head "https://github.com/umputun/revdiff.git", branch: "master"
 
+  bottle do
+    manifest_sha256 "a885dd0fd8a08ab6a29616e244303e13f1ab741c64006705825613632e4a577c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6dfcb482fa288758de0f49e2a71f98d1d8dc3139382c8bf6731b3e0830f6fd87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6dfcb482fa288758de0f49e2a71f98d1d8dc3139382c8bf6731b3e0830f6fd87"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6dfcb482fa288758de0f49e2a71f98d1d8dc3139382c8bf6731b3e0830f6fd87"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b64485c74f79d1089c51271d3e677011473400d87a088c94621cf883da9358ca"
+    sha256 cellar: :any,                 x86_64_linux:      "b860cbb02e41dfb45c7f17a20ef37ec5e6580e9d984aae097e8b846ac21ddac2"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
