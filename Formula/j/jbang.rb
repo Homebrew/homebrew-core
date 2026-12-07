@@ -11,8 +11,8 @@ class Jbang < Formula
   end
 
   bottle do
-    manifest_sha256 "02378715adaf8d2deb32ec0f2664848f499cdd53e21ea86952477884bfda0353"
-    sha256 cellar: :any_skip_relocation, all: "4b1f231522acfe3ff7be65fe8bca8feadde1e5a5694112e1a1e8e9cd53b11e61"
+    manifest_sha256 "989c4498d762e43eb46773036565b31a90456c1c45cc3563dcf90335500a09bd"
+    sha256 cellar: :any_skip_relocation, all: "c2809c8e7c7c7dbfaf60220cd3328672b9017624a41a860aac273feb2ad52ed9"
   end
 
   depends_on "openjdk"
