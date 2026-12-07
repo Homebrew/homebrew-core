@@ -1,8 +1,8 @@
 class Logstash < Formula
   desc "Tool for managing events and logs"
   homepage "https://www.elastic.co/products/logstash"
-  url "https://github.com/elastic/logstash/archive/refs/tags/v9.5.7.tar.gz"
-  sha256 "fc052c9b5c2482770adfc1817c64f5811f6ce05ecccac5b8f2edf6d854163bc3"
+  url "https://github.com/elastic/logstash/archive/refs/tags/v9.6.0.tar.gz"
+  sha256 "ce24c276c17440e77d0942819a3bd1692050d7ba3aa37d7edae96282d8a73728"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/elastic/logstash.git", branch: "main"
@@ -13,12 +13,12 @@ class Logstash < Formula
   end
 
   bottle do
-    manifest_sha256 "6e0dcd447d1ffa30e3d4fbac51accb367d0779de9332d1c1b761741d6fc754c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09162aa085f0d699c657e51c156e18daa79e0b0e3aa2af9abbfbd4e42838bc95"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "390f999835fdf2c6537cd9850762d9b015f0154583b8fbf6915b50c4cc53ad26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a34a97c4c7ec6600d01e3704fce2edc4f178661364ec71b7ab87b5f745f34121"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0d0b250651778e89596fd9a021bc984cf7f05959a451e9d5303e652fc9789d3d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2b48bdb14eddbfabb4eb88df7a2d7db53a1a0dad2aa73e809444a42c4bfb5a51"
+    manifest_sha256 "aeddfd06b974af3048359ffc49c336c60dca531767de39b13f1ad383451f2275"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "136640471d8d9e4256da3cd15bc636c4f0b162788f5b55bcdbe3ebb4a640a6bb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee39134c081cadc1fa424e1b914458f74d107d9dcc5e3f8564e587ba112012c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e81bd7cbbf515dc1b16a57be025a5e595de183552b3b98227eaf7dfe5ac69c5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1ab7215166f9cbfc1520dcccb7a544ebcf6bffd91246f213895add4a3c662774"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d4bfc73b63b51ccf2639b6d2449d558d95f659f83f523dfb5ed590b528402010"
   end
 
   depends_on "gradle@8" => :build # gradle 9 support issue, https://github.com/elastic/logstash/issues/16641
