@@ -1,9 +1,9 @@
 class Xterm < Formula
   desc "Terminal emulator for the X Window System"
   homepage "https://invisible-island.net/xterm/"
-  url "https://invisible-mirror.net/archives/xterm/xterm-413.tgz"
-  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_413.orig.tar.gz"
-  sha256 "c7f6b6dd9aeab68e8cf23f152b10a39d36629c8e81b501703980242644de086e"
+  url "https://invisible-mirror.net/archives/xterm/xterm-414.tgz"
+  mirror "https://deb.debian.org/debian/pool/main/x/xterm/xterm_414.orig.tar.gz"
+  sha256 "1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4"
   license all_of: ["X11", "HPND"]
   compatibility_version 1
 
