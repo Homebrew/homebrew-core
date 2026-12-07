@@ -1,19 +1,17 @@
 class Hadolint < Formula
   desc "Smarter Dockerfile linter to validate best practices"
   homepage "https://github.com/hadolint/hadolint"
-  url "https://hackage.haskell.org/package/hadolint-2.15.1/hadolint-2.15.1.tar.gz"
-  sha256 "53a210184be82bd273fb298c0887a84e7d6c1d08fcdfc376373235c0c786bb27"
+  url "https://hackage.haskell.org/package/hadolint-2.16.1/hadolint-2.16.1.tar.gz"
+  sha256 "a42f0887d8a739fd9ac9cb78955a05f90eb6552dd5593adaed4dde1d41a8e2af"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "24d4c4146ac47d9d08142aca8712a4845bd5969afe967233ffc793ea620719f2"
-    sha256 cellar: :any, arm64_golden_gate: "3801b8730805db20066e8fb3e581570b8c457f71382d5aef7433f46d76b1b2c9"
-    sha256 cellar: :any, arm64_tahoe:       "3b56bd5bd4962f8a11044ebb2390b47461cc9765f7b5e92ad62b659f610775dd"
-    sha256 cellar: :any, arm64_sequoia:     "2c0d588da3ac20ef9345530a5d7b2aa686eb70366003b63b711e63ea88386938"
-    sha256 cellar: :any, arm64_sonoma:      "2de6097337f7d48284171c12a894ae1d8d8e3da4c282dbf6af9951dd76c6fdd0"
-    sha256 cellar: :any, sonoma:            "5a5d793e42cbca60bda0ffa7fbcee10e343c57b676ba76665cc1ace7b5e093e7"
-    sha256 cellar: :any, arm64_linux:       "a6f89c0126308b57ec5938a283c19452e30fd45c3f55aaca10571acc9b7be61f"
-    sha256 cellar: :any, x86_64_linux:      "6a9e2ad0f9989876218cd38738b1350105fb1a35fc74495647521f5331fe82e5"
+    manifest_sha256 "2a76217308ff662adbfaf3572a0950d09795402af6833f1f3865b2286d985f31"
+    sha256 cellar: :any, arm64_golden_gate: "9abc5b19ad47c068d4227e801568715f9766ae0535b39556f333e4af461739b5"
+    sha256 cellar: :any, arm64_tahoe:       "87865668240290ad78ea28f1b0be3aae3c13c8d3d7c66f49802780b7024f09dd"
+    sha256 cellar: :any, arm64_sequoia:     "d6fd385a1e72bb501d4f53acc84aec56110d78780332e8aa991e7869e61392c1"
+    sha256 cellar: :any, arm64_linux:       "c9ce142dd1d6cfe60754f4ee4e5cb20eca690b535c7ed5d2bad6d338cb9978cf"
+    sha256 cellar: :any, x86_64_linux:      "30171078895a4c4fc19a16c5652a96cac5404efd5cd390bf4f23f0707abc40ce"
   end
 
   depends_on "cabal-install" => :build
