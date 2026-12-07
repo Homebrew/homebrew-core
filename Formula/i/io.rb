@@ -1,17 +1,17 @@
 class Io < Formula
   desc "Small prototype-based programming language"
   homepage "http://iolanguage.com/"
-  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.04.tar.gz"
-  sha256 "2a9b2c077b7c4caf475f16e6b392cc3a54d766aedbdd222bde4ded7fc005d1a9"
+  url "https://github.com/IoLanguage/io/archive/refs/tags/2026.12.07.tar.gz"
+  sha256 "b3c5cd35d03e8e8f571a421491055bcddce11ef055cf92cd836451b906934ffd"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "bf1a7d7d0f6c9e3d6f1a56f19f1ae052a7495261c75f87c52a30203fd9a1d157"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24af80b99e91b9a441ec2a801c8e2469eb5e61e46d539d9ac8568b16b034407e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24af80b99e91b9a441ec2a801c8e2469eb5e61e46d539d9ac8568b16b034407e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24af80b99e91b9a441ec2a801c8e2469eb5e61e46d539d9ac8568b16b034407e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3c88ba9f52a7ff15d5198034526009fbd09e073ea572df819cfcabb00ffa1cb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b3c88ba9f52a7ff15d5198034526009fbd09e073ea572df819cfcabb00ffa1cb"
+    manifest_sha256 "9645721ceed4aa7202030436c59790bda39e6931e4d238c7dd70fd5a3c174e85"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "397bba6f0fd648106b41320a0da234579b02bf910966c811f8329391a9a137f0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "397bba6f0fd648106b41320a0da234579b02bf910966c811f8329391a9a137f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "397bba6f0fd648106b41320a0da234579b02bf910966c811f8329391a9a137f0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3aad723007048dbeed8180b4a15dae3bde3e13a6268c26aec25b318c1dbb93ee"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3aad723007048dbeed8180b4a15dae3bde3e13a6268c26aec25b318c1dbb93ee"
   end
 
   depends_on "lld" => :build
