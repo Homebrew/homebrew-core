@@ -1,8 +1,8 @@
 class Tfswitch < Formula
   desc "Command-line tool to switch between Terraform versions"
   homepage "https://tfswitch.warrensbox.com"
-  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "9cc776761add1d3a07f55db5ae0e53834341ec7b1ae8ec2dfa4e748907350761"
+  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.21.0.tar.gz"
+  sha256 "d439d200b2ba3c2477da073a1de6e8103efb8740cdab9d7eb0ec5c70dc697a56"
   license "MIT"
   head "https://github.com/warrensbox/terraform-switcher.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Tfswitch < Formula
   end
 
   bottle do
-    manifest_sha256 "af1f360aa2b75ae006b6253472c12462a9346a5ea7eb41d5f5ca1fb938cc49c0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06217960f63d5f3288ddad26fa7953f942ee693c3d8889a2547e1f8e67a7d30f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "06217960f63d5f3288ddad26fa7953f942ee693c3d8889a2547e1f8e67a7d30f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06217960f63d5f3288ddad26fa7953f942ee693c3d8889a2547e1f8e67a7d30f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8518581935fc8ba45c4a6fd15bc6ab86ccb81ba83d6557e54b47d0293f609798"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c60c8a1f653d3a397836fc6e4720011245d929d5974d6bd8cf706277ca9d8b20"
+    manifest_sha256 "d3585d6829aaf242ed26880e8419f2e820c3fd02275bacd4505269f676e91451"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "979430fc9af800b465ae15a026decfe418a4162dea89d83faa45148b52df37b0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "979430fc9af800b465ae15a026decfe418a4162dea89d83faa45148b52df37b0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "979430fc9af800b465ae15a026decfe418a4162dea89d83faa45148b52df37b0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b3e914535587b8986db1dcfab0d988dc44eee8fc24df6a888cbfbfd09b9bf79"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "414c022bf60956fb072cc036de67a42d427532f9380a19c1cc2ba6f631e5fa09"
   end
 
   depends_on "go" => :build
