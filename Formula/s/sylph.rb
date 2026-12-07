@@ -6,12 +6,12 @@ class Sylph < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7e8c772bf2b428e94b518ad24ab5103d1140ebe527473e08611c05231f8594b6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce1cc43a16a406426cde777ee7abfde0553d6c5c8a6461d9bf0bd55b6e6dedc7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e016ca805181652ca6d8eb424163bb2f5ef69615353c4684cf4ed3040672b07"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75192d460f8261a3e40c5343827037c0774704f7020ce2ecc954ecb4419d968b"
-    sha256 cellar: :any,                 arm64_linux:       "ca22476a188aa5c44dfbdb757e2f285a2c20c36ee748cb58d332208ca390d54c"
-    sha256 cellar: :any,                 x86_64_linux:      "9c34a2aa31a97052880507dc2590d76447cd96a3fa1f64f51680ce085c049057"
+    manifest_sha256 "57ee4074e4e02e3c7b6d4066939d2097be4141ded27dabc876d2948cb1a2d7f2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef66d364a7cac14533307288286aa1cab09d827ae23cfe20a7b8e7779fa6cb7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfae85f0877628ca38706e6abf2748d36cb260d3924e1cbf2c36e2ccb29e6a97"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6224d7f424be70986164e227b301aa8df1d7a246d6e2767bd64e0177e37f074"
+    sha256 cellar: :any,                 arm64_linux:       "0b83f2559d4e2235501508bfd080872045b861828b8fa583f2f78bccb6c34487"
+    sha256 cellar: :any,                 x86_64_linux:      "d7526daea620e23aeee5f968cb5f31da20513650ddca9a3756bf3f9af90edb69"
   end
 
   depends_on "cmake" => :build
