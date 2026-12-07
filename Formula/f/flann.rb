@@ -4,7 +4,7 @@ class Flann < Formula
   url "https://github.com/flann-lib/flann/archive/refs/tags/1.9.2.tar.gz"
   sha256 "e26829bb0017f317d9cc45ab83ddcb8b16d75ada1ae07157006c1e7d601c8824"
   license "BSD-3-Clause"
-  revision 4
+  revision 5
   compatibility_version 1
 
   bottle do
@@ -31,6 +31,10 @@ class Flann < Formula
   allow_network_access! :test
 
   def install
+    # Fix a CMake list separator (";") in the `Libs` line of `flann.pc`.
+    # Upstream is inactive: https://github.com/flann-lib/flann/pull/480
+    inreplace "cmake/flann.pc.in", "@LZ4_STATIC_LDFLAGS@", "-L#{formula_opt_lib("lz4")} -llz4"
+
     args = %W[
       -DBUILD_PYTHON_BINDINGS=OFF
       -DBUILD_MATLAB_BINDINGS=OFF
