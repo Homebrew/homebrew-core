@@ -7,12 +7,12 @@ class ClaudeCarbon < Formula
   head "https://github.com/gwittebolle/claude-carbon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "84c45fa7b058a185a5429f23d88da7d9cfc8a6aee340f6524ba8853c43e28bd0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "997671349271278db692cfa4cb5597a94ad9c210c630e94f6631f899c93efb1b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "997671349271278db692cfa4cb5597a94ad9c210c630e94f6631f899c93efb1b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "997671349271278db692cfa4cb5597a94ad9c210c630e94f6631f899c93efb1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "36b8f5f4feac651e28422158a0d62cd01627d1c1dd276f957b740ae2fd78e4af"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "36b8f5f4feac651e28422158a0d62cd01627d1c1dd276f957b740ae2fd78e4af"
+    manifest_sha256 "78f14082f91d14a660294e714417e3543658500d2c50dec95f27f0176fe10456"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "757e72a21842268212e33a499b9b63dab859ff46a5a6d1c19a3e928e169526c0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "757e72a21842268212e33a499b9b63dab859ff46a5a6d1c19a3e928e169526c0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "757e72a21842268212e33a499b9b63dab859ff46a5a6d1c19a3e928e169526c0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "97e099a09d3d9fae0c9fac062ce5395d4633e55919eefc542d32a0ce79e2fb31"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "97e099a09d3d9fae0c9fac062ce5395d4633e55919eefc542d32a0ce79e2fb31"
   end
 
   uses_from_macos "jq", since: :sequoia
