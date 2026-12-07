@@ -6,8 +6,8 @@ class EasCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a8f5ea929a440fb915f4fe1500f6cbbaa65afa137db379f437e0b8f4bb228250"
-    sha256 cellar: :any_skip_relocation, all: "39956cb4c0b37e66960fa6bbbc43ec830ce8fbd5f12e2fdb7e060e661ca5409c"
+    manifest_sha256 "ef46b4ef5e1664616edf6dd3400a4ae40940c17fdccb128469c9478c8d165a50"
+    sha256 cellar: :any_skip_relocation, all: "9d672daa15902bbc7e8ed94dae6d8bb793a787d6869490ede8430d6f3732a90a"
   end
 
   depends_on "node"
