@@ -1,8 +1,8 @@
 class Kfr < Formula
   desc "Fast, modern C++ DSP framework"
   homepage "https://www.kfrlib.com/"
-  url "https://github.com/kfrlib/kfr/archive/refs/tags/7.2.0.tar.gz"
-  sha256 "4f1603d5b6e609c25d25cff58fe7154a371583fd6d379615b342e44223be0763"
+  url "https://github.com/kfrlib/kfr/archive/refs/tags/7.3.0.tar.gz"
+  sha256 "4341bb0876816869a4d590ddcc9a21f5100510760f27c969a27fdf20a4afbd1f"
   license "GPL-2.0-or-later"
 
   bottle do
@@ -33,7 +33,9 @@ class Kfr < Formula
   def install
     args = ["-DKFR_USE_BOOST=ON"]
     # C API requires some clang extensions.
-    args << "-DKFR_ENABLE_CAPI_BUILD=ON" if ENV.compiler == :clang
+    if ENV.compiler == :clang
+      args += ["-DKFR_ENABLE_CAPI_BUILD=ON", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"]
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
