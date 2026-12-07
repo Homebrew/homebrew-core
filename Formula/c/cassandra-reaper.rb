@@ -1,8 +1,8 @@
 class CassandraReaper < Formula
   desc "Management interface for Cassandra"
   homepage "https://cassandra-reaper.io/"
-  url "https://github.com/thelastpickle/cassandra-reaper/releases/download/5.1.0/cassandra-reaper-5.1.0-release.tar.gz"
-  sha256 "47c7e4dd76f4d4e604facd2dcbb0aebf1cab693d5efec1ec6ed4b036dc6fb6b4"
+  url "https://github.com/thelastpickle/cassandra-reaper/releases/download/5.2.0/cassandra-reaper-5.2.0-release.tar.gz"
+  sha256 "c3d705bb28e03794480ef4e5b0324541019b734193e335fcd2aa69e99fcac9c7"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class CassandraReaper < Formula
   end
 
   bottle do
-    manifest_sha256 "51f0cca45c393ef32b3c46c9dd9407b09adae70ec3b19da319384f6f8404fa79"
-    sha256 cellar: :any_skip_relocation, all: "7f8183db22df001b6d0a1c27f744688e54bce60b2e8f1cdfdeae1e1d2dd43279"
+    manifest_sha256 "766efbef9184e1b4056fcbc4ba8d324133b128af9b389440b130ce6af57162cd"
+    sha256 cellar: :any_skip_relocation, all: "8e22711eb77bc06027391e02801b3ade6c401cba38f72776e635f8d00f24c106"
   end
 
   depends_on "openjdk"
