@@ -1,8 +1,8 @@
 class Jbang < Formula
   desc "Tool to create, edit and run self-contained source-only Java programs"
   homepage "https://jbang.dev/"
-  url "https://github.com/jbangdev/jbang/releases/download/v0.144.0/jbang-0.144.0.zip"
-  sha256 "ca9127317a02fc5e75a41aec27e7aa5904a0b13d2e284d75d28b85c745c1b6a3"
+  url "https://github.com/jbangdev/jbang/releases/download/v0.145.0/jbang-0.145.0.zip"
+  sha256 "c3f279d43b9054c8a64d56b1fb64ddc68aced6c0b3989a1c2ae9792f617a3557"
   license "MIT"
 
   livecheck do
