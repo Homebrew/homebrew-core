@@ -1,8 +1,8 @@
 class Comtrya < Formula
   desc "Configuration and dotfile management tool"
   homepage "https://comtrya.dev"
-  url "https://github.com/comtrya/comtrya/archive/refs/tags/v0.9.2.tar.gz"
-  sha256 "7bbd6ac04314e2dd541d8104908a2e8991a7489daab5563d01d28a3e48c08350"
+  url "https://github.com/comtrya/comtrya/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "b2a7cc1b599a63bd9d47c518290019ed9529dc571763910a27e3bd1f73e80c79"
   license "MIT"
   head "https://github.com/comtrya/comtrya.git", branch: "main"
 
@@ -18,9 +18,6 @@ class Comtrya < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "feefd9e00ca885fbb8b67fa3ad298ff77d90beb29f458780ed4f2e50e7882795"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "7e52d28d153e028d22f1e74375a63f0bd43281bd6370f65cbe0d35305e79c4c2"
   end
-
-  deprecate! date: "2026-07-09", because: :unmaintained
-  disable! date: "2027-07-09", because: :unmaintained
 
   depends_on "rust" => :build
 
