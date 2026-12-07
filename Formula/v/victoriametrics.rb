@@ -1,8 +1,8 @@
 class Victoriametrics < Formula
   desc "Cost-effective and scalable monitoring solution and time series database"
   homepage "https://victoriametrics.com/"
-  url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.157.0.tar.gz"
-  sha256 "6d07d13a2ffce44e49fb6ddce61f04aa304c7b3d5b8128b098a9e6e04e3e9ef0"
+  url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.158.0.tar.gz"
+  sha256 "92be3f8f08b3ac98345cfe3af4bec9e884a6155260c3f239479f3cd1097de0fe"
   license "Apache-2.0"
 
   # There are tags like `pmm-6401-v1.89.1` in the upstream repo. They don't
