@@ -1,8 +1,8 @@
 class Skylighting < Formula
   desc "Flexible syntax highlighter using KDE XML syntax descriptions"
   homepage "https://github.com/jgm/skylighting"
-  url "https://hackage.haskell.org/package/skylighting-0.15.0.1/skylighting-0.15.0.1.tar.gz"
-  sha256 "b84691c7e2e619e0f98e28a3f468bb7a57c68293efe9d6c66174f4123b8d570e"
+  url "https://hackage.haskell.org/package/skylighting-0.16/skylighting-0.16.tar.gz"
+  sha256 "0458471f36de228f9e23759db8f10dccde8a8c9a400ae52239855d65b38a00dd"
   license "GPL-2.0-only"
 
   bottle do
