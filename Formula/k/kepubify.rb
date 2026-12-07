@@ -1,8 +1,8 @@
 class Kepubify < Formula
   desc "Convert ebooks from epub to kepub"
   homepage "https://pgaskin.net/kepubify/"
-  url "https://github.com/pgaskin/kepubify/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "bd8053d3927440a9bd54022bbda697b937ab0365e55ad70b73c998233e57c030"
+  url "https://github.com/pgaskin/kepubify/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "e5475851a9ebff090e56b9a41ec4c65fbb279d1c88775cb289a86fd07a5104fc"
   license "MIT"
   head "https://github.com/pgaskin/kepubify.git", branch: "master"
 
