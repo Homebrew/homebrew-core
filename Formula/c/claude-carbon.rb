@@ -6,6 +6,15 @@ class ClaudeCarbon < Formula
   license "MIT"
   head "https://github.com/gwittebolle/claude-carbon.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "84c45fa7b058a185a5429f23d88da7d9cfc8a6aee340f6524ba8853c43e28bd0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "997671349271278db692cfa4cb5597a94ad9c210c630e94f6631f899c93efb1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "997671349271278db692cfa4cb5597a94ad9c210c630e94f6631f899c93efb1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "997671349271278db692cfa4cb5597a94ad9c210c630e94f6631f899c93efb1b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "36b8f5f4feac651e28422158a0d62cd01627d1c1dd276f957b740ae2fd78e4af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "36b8f5f4feac651e28422158a0d62cd01627d1c1dd276f957b740ae2fd78e4af"
+  end
+
   uses_from_macos "jq", since: :sequoia
   uses_from_macos "sqlite"
 
