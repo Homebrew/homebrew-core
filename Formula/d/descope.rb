@@ -1,8 +1,8 @@
 class Descope < Formula
   desc "Command-line utility for performing common tasks on Descope projects"
   homepage "https://www.descope.com"
-  url "https://github.com/descope/descopecli/archive/refs/tags/v0.8.18.tar.gz"
-  sha256 "41c3af732258df9b8e5f786c4c73dfc0a9c5b16911904ae6d5800454da7eb36b"
+  url "https://github.com/descope/descopecli/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "639297309521c669cac1b8f34d5cf50fadcbc44acb97a5aea9d5fdeb3beb89ee"
   license "MIT"
   head "https://github.com/descope/descopecli.git", branch: "main"
 
