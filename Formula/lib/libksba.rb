@@ -1,8 +1,8 @@
 class Libksba < Formula
   desc "X.509 and CMS library"
   homepage "https://www.gnupg.org/related_software/libksba/"
-  url "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.1.tar.bz2"
-  sha256 "9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b"
+  url "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2"
+  sha256 "c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122"
   license any_of: ["LGPL-3.0-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
 
