@@ -1,8 +1,8 @@
 class Martin < Formula
   desc "Blazing fast tile server, tile generation, and mbtiles tooling"
   homepage "https://martin.maplibre.org"
-  url "https://github.com/maplibre/martin/archive/refs/tags/martin-v2.0.0.tar.gz"
-  sha256 "f1db204f2428bf035368ae5f48635b482b3c809e6c6b522e19e0fa8d9d620845"
+  url "https://github.com/maplibre/martin/archive/refs/tags/martin-v2.1.0.tar.gz"
+  sha256 "41e42622c690ef411080faeeb5d9e6a3c85dbbfcafa520ad27e6e6b26d7a3724"
   license any_of: ["Apache-2.0", "MIT"]
 
   # There can be a notable gap between when a version is tagged and a
