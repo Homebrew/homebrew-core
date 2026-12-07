@@ -1,8 +1,8 @@
 class VectorcraftCli < Formula
   desc "Headless VectorCraft CLI and MCP server to convert, inspect and script artwork"
   homepage "https://getartcraft.com/apps/vectorcraft"
-  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.2.tar.gz"
-  sha256 "058613ea676a1c231dff060f94641caaf0d042fc6e176124f141e55da07abe72"
+  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.3.tar.gz"
+  sha256 "deadcf72ba3dff6a95de5d9b84e5198df0ad9e678b304b0608a8db9cb386d066"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/vectorcraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class VectorcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "8572455ce304e53b48c72b2e4eea9463e96707391718c7a30fdf3e1cbc89f605"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8323b370378d21715dfd20ee9b69dfadba260cff6cd7f7f869e23875270c49ce"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca379b534c84a4488e67abd0424411dc5f302a68ada9d3cd4c5a0dbca24bc6ce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2184fd8ed105ce4688f7e69f64e400af05070911f2be45a66ff1e54185e31e4"
-    sha256 cellar: :any,                 arm64_linux:       "ee59453aae8c165697fe50280d04559261dc8a7f49b8c94c090a9e0f805e9939"
-    sha256 cellar: :any,                 x86_64_linux:      "f2ee8f0e5fe023cf32e8812edfa6586ca1c494e50ce9d6aff5f1adbfbb76f9f3"
+    manifest_sha256 "16c03033a738a01d0f114d7d4bbb6a206c5dc36c9927f236e4fa4474d65956d4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a39e818679cb4cf09269ed2f91b51b7f3d683a482d2e07b7b1bc81c17187bdd8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b3768709b6e26255145a4095fea85d5c6c4e38682dc8b36bdafa62dbea8d940"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d7074b2b1c43601b5987b1d5a5852eb55dce31b991dc75c28eaec5c145c47ee"
+    sha256 cellar: :any,                 arm64_linux:       "ca88e096fd69bcf0defae1e5bb9fc7d35bdea0109b5ad901b2e78e6332c3f601"
+    sha256 cellar: :any,                 x86_64_linux:      "de1a128469cbd50324c077669ccdfeaaa6097dda495b30960e73d441c77207bb"
   end
 
   depends_on "rust" => :build
@@ -41,7 +41,7 @@ class VectorcraftCli < Formula
            "--export", "test.vectorcraft"
     info = JSON.parse(shell_output("#{bin}/vectorcraft-cli info test.vectorcraft"))
     assert_equal [0, 0, 64, 48], info["artboards"].first["rect"]
-    assert_equal({ "Layer" => 1, "Path" => 1, "Rectangle" => 1 }, info["kinds"])
+    assert_equal({ "Layer" => 1, "Rectangle" => 1, "Star" => 1 }, info["kinds"])
 
     system bin/"vectorcraft-cli", "convert", "test.vectorcraft", "test.svg"
     assert_match '<rect x="4" y="4" width="24" height="16"', (testpath/"test.svg").read
