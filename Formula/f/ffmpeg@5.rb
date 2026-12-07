@@ -1,13 +1,12 @@
 class FfmpegAT5 < Formula
   desc "Play, record, convert, and stream audio and video"
   homepage "https://ffmpeg.org/"
-  url "https://ffmpeg.org/releases/ffmpeg-5.1.10.tar.xz"
-  sha256 "392306d6fc45dab0e9e0ea55381e071842e83a2fb31d320aeda40477a7766293"
+  url "https://ffmpeg.org/releases/ffmpeg-5.1.11.tar.xz"
+  sha256 "e64f1d22416723f672da97db6f962d04e778f1826e46992d7ae10314d09ec999"
   # None of these parts are used by default, you have to explicitly pass `--enable-gpl`
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
-  revision 2
 
   livecheck do
     url "https://ffmpeg.org/download.html"
@@ -94,20 +93,6 @@ class FfmpegAT5 < Formula
 
   on_intel do
     depends_on "nasm" => :build
-  end
-
-  # Backport support for svt-av1 3.x
-  patch do
-    url "https://github.com/FFmpeg/FFmpeg/commit/d1ed5c06e3edc5f2b5f3664c80121fa55b0baa95.patch?full_index=1"
-    sha256 "0eb23ab90c0e5904590731dd3b81c86a4127785bc2b367267d77723990fb94a2"
-    type :backport
-  end
-
-  # Backport support for svt-av1 4.x
-  patch do
-    url "https://github.com/FFmpeg/FFmpeg/commit/a5d4c398b411a00ac09d8fe3b66117222323844c.patch?full_index=1"
-    sha256 "19bae44a05aa7adbdabfe7479ee2f20e6ed6ad1f4b8adee6f646edba12d47030"
-    type :backport
   end
 
   def install
