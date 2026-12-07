@@ -6,8 +6,8 @@ class Haraka < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3334a6dcf956d38a8bc45e50a59a3ff1ab1b2155c57e55e7f10b44a34bbbd8fe"
-    sha256 cellar: :any_skip_relocation, all: "014be2edbae9a25dc64abdb4cee955cb3a726c0ca7db7fe8ce4a2e66171ee6f3"
+    manifest_sha256 "e706afadddf3cc6e4223f09c1426551ed3c71f4918881446a8e36ff8293580fd"
+    sha256 cellar: :any_skip_relocation, all: "2c8ebba3cdf9a4faae519506889fe1de9f7fdff7d94fe30945efba92c636fb6a"
   end
 
   depends_on "node"
