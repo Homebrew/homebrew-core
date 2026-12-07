@@ -27,9 +27,14 @@ class Bcoin < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Use Homebrew's `node` headers so `node-gyp` does not download them.
+    ENV["npm_config_nodedir"] = formula_opt_prefix("node")
 
     node_modules = libexec/"lib/node_modules/bcoin/node_modules"
     cd node_modules/"bcrypto" do
