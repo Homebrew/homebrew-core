@@ -1,8 +1,8 @@
 class Triangle < Formula
   desc "Convert images to computer generated art using Delaunay triangulation"
   homepage "https://github.com/esimov/triangle"
-  url "https://github.com/esimov/triangle/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "071ba2a39b62e7914a233af74e7935ddb7a875bc2a5f193cd43862da65b1c516"
+  url "https://github.com/esimov/triangle/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "b06e908410d6ca05150bf1790ffa636c52549c64f6854f6b4163c16a9c020da9"
   license "MIT"
 
   bottle do
