@@ -1,8 +1,8 @@
 class Vfox < Formula
   desc "Version manager with support for Java, Node.js, Flutter, .NET & more"
   homepage "https://vfox.dev/"
-  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "0ebd9ebd3e2c49f286cde749664b67665849360e193b2f78633223ffe57e5f54"
+  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "c4fff681a533705b3bbf7f3a4423b57db66c8efdf5f7ff6f2567186fb99dbae5"
   license "Apache-2.0"
   head "https://github.com/version-fox/vfox.git", branch: "main"
 
