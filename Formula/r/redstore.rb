@@ -11,20 +11,13 @@ class Redstore < Formula
   end
 
   bottle do
-    manifest_sha256 "63724ffde8cdab56f65562cedd498f0b409567d17d5b57c0e45f9cb5fb9fac0d"
-    sha256 cellar: :any,                 arm64_golden_gate: "ef80672e4711ba56e9a53c1b300c261ba0f865f9f499ddfe16466e0f8cc8bb1c"
-    sha256 cellar: :any,                 arm64_tahoe:       "b4f7cfae26c26edf74952a959d8e56b8058ee755bd4384a18089257af330623a"
-    sha256 cellar: :any,                 arm64_sequoia:     "722eb9bb530ade0f251ce260bc4f0dc3b519b164e86d2c3792d6559edfd1f01e"
-    sha256 cellar: :any,                 arm64_sonoma:      "17d341618995c10bb92327af09bc2af0fb295fc798fb229b5813db72e912f639"
-    sha256 cellar: :any,                 arm64_ventura:     "55306289261abde9b677d1906bb58420dc0bd3a52b775c3257ccb80c5ba04cdb"
-    sha256 cellar: :any,                 arm64_monterey:    "6043b778fa8d393eb0505eca982e0f2dcba99354aa3c6bba9d1042de6425bac7"
-    sha256 cellar: :any,                 arm64_big_sur:     "03952d80ba4b35e0a1a7a85a9ae9fe56e9e31bd6e2797729c28ffee377ee2fcf"
-    sha256 cellar: :any,                 sonoma:            "12fca2f939d2fe399dcff87f87ac6a2d0dc4448d4d2d2577faa5182681dd0e4d"
-    sha256 cellar: :any,                 ventura:           "840637ec24ca832cad462cfbe3fa6f8693ccf86c5e74edeeccab5e12a3573633"
-    sha256 cellar: :any,                 monterey:          "1ae97b18f1cb08f3872712accb48942d7c992a76f4dddae0b7a6566d22f40ec5"
-    sha256 cellar: :any,                 big_sur:           "fa44b96b71ff73060973893222eb264f18c54f8c64ebb73c903eef2e544868ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "67a498c2f25e82a164b7d5191d8824ca398c2ad7f774eb6971de1855a7712122"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f459a58381dd6067d033bb20eb4101af9136f5260796bd2daee07cf6365c3bde"
+    rebuild 1
+    manifest_sha256 "73840aac3bd29e84c18a5642e14d616662c75e27efd584213603e86e75ccbe0d"
+    sha256 cellar: :any, arm64_golden_gate: "41955e3b7691542aacab9edf4f06fa9700df1c2d7b744c42b749765611e15dd9"
+    sha256 cellar: :any, arm64_tahoe:       "6fb55f6264de6f2b5836d996f29e82c363736ac316c11266ed9ce7aef99aa4ea"
+    sha256 cellar: :any, arm64_sequoia:     "18b7383e083d510b295bf4d900cbac2b5f4b6cdd3c2cb9e9cb345937c3a2329c"
+    sha256 cellar: :any, arm64_linux:       "68fdc72da2658f6893e0a2ee8dd18adecaec7198b8d18b3fb5ac7a78e6dd7389"
+    sha256 cellar: :any, x86_64_linux:      "b8107ed44fa923b6997664288dccf2b7ac910537ea01914aab6f259a3ff558b7"
   end
 
   depends_on "pkgconf" => :build
