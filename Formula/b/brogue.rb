@@ -1,20 +1,18 @@
 class Brogue < Formula
   desc "Roguelike game"
   homepage "https://sites.google.com/site/broguegame/"
-  url "https://github.com/tmewett/BrogueCE/archive/refs/tags/v1.15.1.tar.gz"
-  sha256 "2abc186c5327342cb9ad7e45d41096ab10797d5ba76dcac843824ac2a0bfb3ac"
+  url "https://github.com/tmewett/BrogueCE/archive/refs/tags/v1.16.tar.gz"
+  sha256 "344ba39fb36277008672a4f4278fdfbee2aa5c40b354f2f609c1ae30c25e3608"
   license "AGPL-3.0-or-later"
   head "https://github.com/tmewett/BrogueCE.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0585a46e4b1fd7bfd26a971f8d9b34ead7ce7ff716e4cd464d2e4799c36a1025"
-    sha256 arm64_golden_gate: "1fff33b966a31b82937a34252a8442c4e9ca6d51ff602076dcdf56d1326092d9"
-    sha256 arm64_tahoe:       "2858206ccd294ed6b8c3ac136a96c5f5af9815835fba94b10f2378dbff0ce44f"
-    sha256 arm64_sequoia:     "dcf0b0db0bc9e3e8627f87ca35244787bbd89fe093b05327424f8655f598ab6a"
-    sha256 arm64_sonoma:      "47cdc97af85e8b775cb5b62e3e8e7ef61a4059a19d3ec063b5eb36bb22384d59"
-    sha256 sonoma:            "42ecd5fdcc6935a1fe4baad309b35a45d777ab9b59d134a47980c934f5800494"
-    sha256 arm64_linux:       "996c52eb84ffc7f2e92894ab0a12f9946cc0ff78ace6aec0b0a5926329f4c3a8"
-    sha256 x86_64_linux:      "55d19558ca6df95ac0ec02fa3c43160c4e20926948dfa9bfe0b1827c7ca53957"
+    manifest_sha256 "8e0ed7725c9d95479e740752d31d508a8289bfa132c654506277a7217d2b22f5"
+    sha256 arm64_golden_gate: "3a839a84b63fabafffe6f3612dd84792837cfcae50a4447caa744722759e48e6"
+    sha256 arm64_tahoe:       "95e859f07b27077c8d6cc5fb9753e9c57731f8775edebbd3993c39b18a20d318"
+    sha256 arm64_sequoia:     "5a28ebde225c504d680c7002e8dc8c5532b1462c4d6fb7ce0234bd55fa3cc2f5"
+    sha256 arm64_linux:       "95d59ce64509964f0e2ce8f1c674e202626ff27e170451b478b87d96e4d0cbee"
+    sha256 x86_64_linux:      "da235d4af17c2ca16ea7ecfb20458095c9c913b7355025137e9176b3555ffbe0"
   end
 
   depends_on "sdl2-compat"
