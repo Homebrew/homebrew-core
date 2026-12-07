@@ -1,8 +1,8 @@
 class Woxi < Formula
   desc "Interpreter for a subset of the Wolfram Language"
   homepage "https://github.com/ad-si/Woxi"
-  url "https://github.com/ad-si/Woxi/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "f66f6897873fe8b2cb77864f9bab9cbdeb28195169c0db3e97060eba3f38c57d"
+  url "https://github.com/ad-si/Woxi/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "5cbc325ee5b464208c678da30e81338b1d4b083665cd10c7c5dc22ebad45d9c4"
   license "AGPL-3.0-or-later"
   head "https://github.com/ad-si/Woxi.git", branch: "main"
 
