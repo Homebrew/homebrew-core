@@ -1,21 +1,19 @@
 class Libxkbcommon < Formula
   desc "Keyboard handling library"
   homepage "https://xkbcommon.org/"
-  url "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz"
-  sha256 "acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528"
+  url "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.3.tar.gz"
+  sha256 "b50339154ec5351fe985cfa874cd3367e1e656b2688a1f23f3ed856fbb94d6f2"
   license "MIT"
   compatibility_version 1
   head "https://github.com/xkbcommon/libxkbcommon.git", branch: "master"
 
   bottle do
-    manifest_sha256 "dbff207cd323917577c143bc5aaaaf697054f440871068f8c1920a80bfe5747d"
-    sha256 arm64_golden_gate: "12d12eeac781b5f9e7632fadbeb96654982b03793ea5e95e2d3b18c76bcc4076"
-    sha256 arm64_tahoe:       "d68379f747f66e0041a1e787cd5681c44072ce5b86a2b6b1169f9e24b34eae8c"
-    sha256 arm64_sequoia:     "116a194f20417a009de9a754345472ec0bd3dbadac4281a02b3018a47986a4a4"
-    sha256 arm64_sonoma:      "83909c4b3699b68e9032db0cb5255405b9b440dda27f4952b348c76fe8601dfe"
-    sha256 sonoma:            "a5450a37c0e57d632a1de6af3f9dd137ab963de65b1e78348ab2c1e21b0e2fa7"
-    sha256 arm64_linux:       "c7072e3f64685c1c0607cc972955f58c4869d75815a670fe582d45b3684337a6"
-    sha256 x86_64_linux:      "b4d6c4be7f5c5c638cab5429f7b3bc7f11a809059c42e073b55e097b33202da3"
+    manifest_sha256 "2636da7ee6f81767e56f436986879122fd49d86102dc4101e58659fff1b8eb2d"
+    sha256 arm64_golden_gate: "ee438d6dcaf55eb67c8d4bd379cb7cad5cb69a4472a561b465ab992aaba587e1"
+    sha256 arm64_tahoe:       "259dd6f36eef265f514cbcf75f5759d1fe0202fe0c65c02d08cebe2b27e33c09"
+    sha256 arm64_sequoia:     "6d7bf393a69e213042eb2ee97c09745a7ea9a13681101b031412999ecf15bcb3"
+    sha256 arm64_linux:       "1761fa8baf4e67d52701fbf129e67583e7e0376a00b0ea55b7c241919b0b4b0f"
+    sha256 x86_64_linux:      "b24596eaf9a29275712c1d0b8676f7e87f152325656dd37afd79bf01595f815a"
   end
 
   depends_on "bison" => :build
