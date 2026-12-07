@@ -11,9 +11,8 @@ class BashCompletionAT2 < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "198ef45d34708fb34b2a1a6e4adfb7a0e08397933cf9dc26c2e5b76ca6e2b189"
-    sha256 cellar: :any_skip_relocation, all: "5a5826537a22fd92a5214effe1d41f98343e3d87ac2fc0b9d5ff029462501643"
+    manifest_sha256 "2732c51868e93551682e95ffe708e122abcba01c9e036000b1811e79cf539492"
+    sha256 cellar: :any_skip_relocation, all: "95c711a655471245bda97630c670fa5311aa8be6ced0b808cc509687f0f0ba2b"
   end
 
   head do
