@@ -6,15 +6,12 @@ class Darcs < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "19abf8825f6dc4027b8898860901a9882bf59e7bdb257f6b260f026974c8fa73"
-    sha256 cellar: :any, arm64_golden_gate: "d20671a904d62e1da5f4e79ead1652d06ee82afb92c955bfdda9ab609d2fe7f8"
-    sha256 cellar: :any, arm64_tahoe:       "15d6477c7276b36495d448682824d46e22025f40fbc2c06db2b6555b3474e41c"
-    sha256 cellar: :any, arm64_sequoia:     "f6e5bd3f5eeab927c43ca8b9c4a5ec1823f27ba058aaa31d66b355a365a16b19"
-    sha256 cellar: :any, arm64_sonoma:      "fde15e80ef3f49467e062af834e7d9af58b67f5fe7bd0bb6bc808da699aeb947"
-    sha256 cellar: :any, sonoma:            "e3c905d43578cb3e607548eaae2ad32879138bcab5be52bf91a20b1413796a55"
-    sha256 cellar: :any, arm64_linux:       "1c21d68b8e4f654c0567ba5b256aaec16bbd69c6d485b11ca2c031213b909675"
-    sha256 cellar: :any, x86_64_linux:      "f8b364ca09894409de33e8c24f85546676a0cdec52f05c8ee76f90399ea305f4"
+    manifest_sha256 "7ecca4dba7688c5ee952de05325daed49e28af5eed6a6144fcea68a07f36b24f"
+    sha256 cellar: :any, arm64_golden_gate: "ee649a41090af9718ffaa533332fc2afe5bd51d0dbace8f112168ffddaf64757"
+    sha256 cellar: :any, arm64_tahoe:       "94bd12bae37891dd07f7ada31cf7f9165bd170aef6d7a1a90b0ab4e4dac9159f"
+    sha256 cellar: :any, arm64_sequoia:     "d242047a60fba731639dd9404c9f5b03a50d4a5a3f23cf5bcdc307d0ff908dc0"
+    sha256 cellar: :any, arm64_linux:       "16033e80b46705ca3978ce831f75913df6b8fb12de64fe60af3724d9e684b3e2"
+    sha256 cellar: :any, x86_64_linux:      "151eeab5b5e0a95ce6704e6f7cac3aadb667b9ac22d3f61e8088be204cf96873"
   end
 
   depends_on "cabal-install" => :build
