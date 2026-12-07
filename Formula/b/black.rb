@@ -9,12 +9,12 @@ class Black < Formula
   head "https://github.com/psf/black.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1264d599520d32b655dab026dd706d11f23741292318a4c4d36d7a84b332417c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b389df385ac8a95cf64da540360440cbb0fe7c5343bfaf8a866dcaf1f4d125ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95cf0e42ea32e15238d7de7ab14774da6db374984f7f1f806628ce32035d23cb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "049cac47655fbde1c946e9f1ef097b5aead749e0354b67f35b3f4e8d8e37df77"
-    sha256 cellar: :any,                 arm64_linux:       "e492acbb1d2eaedfa28e0b8221d768cb3a6b0141e7a29698e06e7d11f0a39db5"
-    sha256 cellar: :any,                 x86_64_linux:      "ffeabc52ecc743ae19689861e4e0935e5b63a2c769a98deeebf8c6ccc58fd65f"
+    manifest_sha256 "f99897951d546fe5505d322fcc3304887371f9ca943cd65f66e653713ab4af2d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66442de4cf62be78b666c6e11fd50a6613974aa773185fb78d54d51625e51b8b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed9cbaf60ef0d0c803fbcd534b6df6c4e0ba7012f37eeddac4139d916271a11a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2590495ea3e6f176c4547dc02b80ecbcae6dc1171cb7833eb92444ef8e9a9b07"
+    sha256 cellar: :any,                 arm64_linux:       "d5577d1c7553afafb66bb23f7d085cfac58ef731b2bfdabdab14cdb5bc3ef184"
+    sha256 cellar: :any,                 x86_64_linux:      "1e00cbde6fb0c7d8aef070ef1a46ee53b4c31fc59eef858e8254c29a0f23234f"
   end
 
   depends_on "rust" => :build # pytokens -> mypy -> ast-serialize
