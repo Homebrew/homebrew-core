@@ -1,10 +1,16 @@
 class Envoy < Formula
   desc "Cloud-native high-performance edge/middle/service proxy"
-  homepage "https://www.envoyproxy.io/index.html"
-  url "https://github.com/envoyproxy/envoy/archive/refs/tags/v1.40.2.tar.gz"
-  sha256 "5238e7c8accea26de78c89169945fd47478555852e4e1ae043ab7d13575ffa81"
+  homepage "https://www.envoyproxy.io/"
   license "Apache-2.0"
-  head "https://github.com/envoyproxy/envoy.git", branch: "main"
+
+  stable do
+    url "https://github.com/envoyproxy/envoy/archive/refs/tags/v1.40.2.tar.gz"
+    sha256 "5238e7c8accea26de78c89169945fd47478555852e4e1ae043ab7d13575ffa81"
+
+    # TODO: Switch to Bazel 9 on 1.41.0
+    # https://github.com/envoyproxy/envoy/commit/4f5e668583bd7430181e29893b9578519245c44d
+    depends_on "bazel@8" => :build
+  end
 
   livecheck do
     url :stable
@@ -20,7 +26,12 @@ class Envoy < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "fe89cec8a2c2234f3601dd541854384edc1bfa38985acad78784c1ae77f0073d"
   end
 
-  depends_on "bazel@8" => :build
+  head do
+    url "https://github.com/envoyproxy/envoy.git", branch: "main"
+
+    depends_on "bazel" => :build
+  end
+
   depends_on "cmake" => :build
   depends_on "go" => :build
   depends_on "ninja" => :build
@@ -69,13 +80,10 @@ class Envoy < Formula
     # can pick GNU ld from PATH and fail to link against Envoy's configured sysroot/toolchain
     env_path = (ENV["PATH"].split(":") - [Superenv.shims_path.to_s, formula_opt_bin("binutils").to_s]).join(":")
 
-    bazel_args = %W[--output_user_root=#{buildpath}/user_root]
     args = %W[
       --compilation_mode=opt
       --curses=no
-      --noincompatible_strict_action_env
       --verbose_failures
-      --action_env=CMAKE_POLICY_VERSION_MINIMUM=3.5
       --action_env=PATH=#{env_path}
       --host_action_env=PATH=#{env_path}
       --jobs=#{ENV.make_jobs}
@@ -108,7 +116,7 @@ class Envoy < Formula
     # Write the commit in SOURCE_VERSION. See tools/github/write_current_source_version.py
     (buildpath/"SOURCE_VERSION").write Utils::Git.get_tar_commit_id(cached_download) if build.stable?
 
-    system "bazel", *bazel_args, "build", *args, "//source/exe:envoy-static.stripped"
+    system "bazel", "build", *args, "//source/exe:envoy-static.stripped"
     bin.install "bazel-bin/source/exe/envoy-static.stripped" => "envoy"
     # Copy the configs directory to the pkgshare directory.
     pkgshare.install "configs"
