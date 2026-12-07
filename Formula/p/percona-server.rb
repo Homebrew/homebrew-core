@@ -1,8 +1,8 @@
 class PerconaServer < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/source/tarball/percona-server-9.7.2-3.tar.gz"
-  sha256 "df8dee9cdcfbb57c65aae864e6878aec43bf841c28b5c1fba60a12237351a053"
+  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/source/tarball/percona-server-9.7.4-4.tar.gz"
+  sha256 "ff701158fdc707697f5af43865bcbfb9679dd5e5802c84d086e9adf0f2d13741"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -22,12 +22,12 @@ class PerconaServer < Formula
   end
 
   bottle do
-    manifest_sha256 "927c57e57fa52ddea44aaeda5a7511da8048339375722b0e60e2395173c0cbb2"
-    sha256 arm64_golden_gate: "ae0b47be8e9d412638196a528c6dd4d5eb4e08bcdba5c720d589b6582177e87c"
-    sha256 arm64_tahoe:       "9566af6e35a5cc63a3f77b9d51839c378cb3499fc972e31405d7d05b5fb776f1"
-    sha256 arm64_sequoia:     "008c4b37d4438429890b6bfce865c65eb8c8077d86b280530d3208a33b445ae0"
-    sha256 arm64_linux:       "0b6251e0a59c5301a227c25cfa1db0ffeaafa1869c078595c98c39ddc0567422"
-    sha256 x86_64_linux:      "99b048a80b3190dce683d21571c294314766fbf90f978824604f255f9a346555"
+    manifest_sha256 "d271dc2a0e4a333967aff976045f0891d22bcbbf91b34664b4bb3411643fb1b6"
+    sha256 arm64_golden_gate: "21efe1ec2478e108130c906b5336b214e47a54d4b1267a23c20f09c52a5a5ee9"
+    sha256 arm64_tahoe:       "9ed8565f305a814bf1c03e9cb7e29aeffbb22abc7c201c07ae203e0a1d2e985f"
+    sha256 arm64_sequoia:     "7716e61230b3aa26d3d2d47c928a1c5eb3ff706afdbfc549925cb5742ce92cae"
+    sha256 arm64_linux:       "c36604a6eea5a7667eb65651cf2ba5a30ca84a857afa237601b0cedd3eff5354"
+    sha256 x86_64_linux:      "52260cd6c7f0972f414d6a92c040c3c6d5a54d9bfb3538892cdee5894a8e9f63"
   end
 
   depends_on "bison" => :build
