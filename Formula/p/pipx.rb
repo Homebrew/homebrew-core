@@ -3,18 +3,18 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/78/30/aaa440f5c8e4ded99cb6ad6d65415fdcca427a486c1bd867a44b4118ccc3/pipx-1.19.2.tar.gz"
-  sha256 "dad00de58d824001ad9951e42066ff2d65cf44a67073097fa39c5848258d75dc"
+  url "https://files.pythonhosted.org/packages/4a/98/8e7c16b15d98eacce6e6d392a843d12ed65fb41c57c31695111066ef4c25/pipx-1.19.3.tar.gz"
+  sha256 "7cbc441470ae08e8b57c119539fd37f850be38969daab7d71553bddda2eb7fc1"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "35239b7ac6d60e7ee44bb221c33fceb54385b19840ec19c89c62635ab97fde71"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e7b706e572fd58ea89510a9d1aac913fdce3ec002da3cea6256705fce420453"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e7b706e572fd58ea89510a9d1aac913fdce3ec002da3cea6256705fce420453"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3e7b706e572fd58ea89510a9d1aac913fdce3ec002da3cea6256705fce420453"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b6e92fa02df4d7ef05b1979ed8c7883cbe3b81094b8e59721b7acf6981ee8b16"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b6e92fa02df4d7ef05b1979ed8c7883cbe3b81094b8e59721b7acf6981ee8b16"
+    manifest_sha256 "44456e3822985e7788ac717076c9285c0e8308430c2c23e55d800a333c5146eb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f96c82ade5d610496f765d808fbd37515b58582d13aa45ac921e52c7bfdac890"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f96c82ade5d610496f765d808fbd37515b58582d13aa45ac921e52c7bfdac890"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f96c82ade5d610496f765d808fbd37515b58582d13aa45ac921e52c7bfdac890"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a851dc2418c68852861475f13e195d74a51c09b70a0c40ee38943a6f68afcf9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2a851dc2418c68852861475f13e195d74a51c09b70a0c40ee38943a6f68afcf9"
   end
 
   depends_on "python@3.15"
@@ -30,8 +30,8 @@ class Pipx < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
-    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "packaging" do
