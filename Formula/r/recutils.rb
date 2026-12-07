@@ -7,20 +7,13 @@ class Recutils < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "e96a180ad4c8414e0bc674ea680d650b94bb58e7935036bcbeb6f593f81e59fa"
-    sha256 cellar: :any, arm64_golden_gate: "c8cb8ff909e5ab868a75612db3565b95c2a8853e779b33d1bfedd18a863b7e9f"
-    sha256 cellar: :any, arm64_tahoe:       "1195eef57e411f91d204f23655150667170fdc64242f0503b7e376deb112768a"
-    sha256 cellar: :any, arm64_sequoia:     "f1c4d50014f990bf82b005678e5e50d0437c4832db83e80094e0fcfbad824078"
-    sha256 cellar: :any, arm64_sonoma:      "229e25a458f74f9b9e1229b08dd839a18f7e06cede1aaecc890b645f645c80e1"
-    sha256 cellar: :any, arm64_ventura:     "6556b10f353cbae8cc5d69cc48cb0662eaf85060794e0d29ae25950dbe02749e"
-    sha256 cellar: :any, arm64_monterey:    "09a875626acf4c73036fc8048bf3e0e5bb7beff7fd60e1e96faa1b1d92888638"
-    sha256 cellar: :any, arm64_big_sur:     "c2da94eb14db7fdd4f6376cd3d6546ff8cebddd64f4290fe265161f21d3fdff8"
-    sha256 cellar: :any, sonoma:            "06f73515dcef0f167c03853cfaf8e08966cb677ce575b03484f63c69adb182e0"
-    sha256 cellar: :any, ventura:           "50252c2587e2e32f0513c9cc71fd49c5786400f6c0d6e95891da4b43a0f873fa"
-    sha256 cellar: :any, monterey:          "feac0920394addceefb8a23fc38a7406fed04b71bde433d14dfa703b852c5089"
-    sha256 cellar: :any, big_sur:           "8bd10813a8870b76fdac43c99062d3449bd4275ae54af0410c85c69ba3f9ab08"
-    sha256               arm64_linux:       "57f094907d4b5a4075731cb05a68fb1dd726dc245c914cc695bab138c1362596"
-    sha256               x86_64_linux:      "09224d89dd80efca59a618cb2b966ad1a2a1847d992bc27c014fe997db0148af"
+    rebuild 1
+    manifest_sha256 "e7b144ba6138c713e57eed468d091bc7d17a447ce7aa54ba205f5b9f58f372bf"
+    sha256 cellar: :any, arm64_golden_gate: "3fa012f616ffd044f68247e149d143f54497444e7ae24c2f08337d56c1b9850d"
+    sha256 cellar: :any, arm64_tahoe:       "9781b706614300a962f85904927e648be871a7ae6ee39d422753fb09106d3efa"
+    sha256 cellar: :any, arm64_sequoia:     "0be5d48369b7d7e74157d7c05b03b20898c6ec27a78e0f2583d5eed84c642f12"
+    sha256               arm64_linux:       "2e49f0359f6dacdea6a1764f01c8c5e19d5ee6b0117fb679da7b1f6679660b6c"
+    sha256               x86_64_linux:      "fa79e62a829a4b9b9f9ae0eff7819b5db7c20b1b9f6bb25c914c77c952493ffb"
   end
 
   on_linux do
