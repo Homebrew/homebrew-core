@@ -2,20 +2,20 @@ class Filebeat < Formula
   desc "File harvester to ship log files to Elasticsearch or Logstash"
   homepage "https://www.elastic.co/products/beats/filebeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.7",
-      revision: "9455ccba703306aae4ed36b86a03976c963c0186"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   # Outside of the "x-pack" folder, source code in a given file is licensed
   # under the Apache License Version 2.0
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c0c5a0deab9efc9587962c5dbd58fa9ecd70c2aca3985cef608c6f77e586dc4e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9fe48766a390bc16dcbe7ec7bd28321f97531e79ed46ddac222ec2c10424b6da"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ab5cc999964091d6f6b4708b3103f55b78cb41e9b2c485c3b0259872da3d48b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c70561ff4f2aad838e0a2fe9a8ecbe63975229904f6faecbf2fdcaef3b94e1df"
-    sha256 cellar: :any,                 arm64_linux:       "c442e5f3b86e9ad56d40cbb023cfd153cc10d85d6bec4bd16e103cfcd952c24d"
-    sha256 cellar: :any,                 x86_64_linux:      "9e8d2ebb5422a3a4b9fc871b45ed736ecd8616eb63ea3658471e1992beef019b"
+    manifest_sha256 "0f541ae4ebe207d9a4754e9c81be8b7b375469d1e9b581cfcbcca25ee1865cce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7ed63d13273f45e8dc064c09ff7fc3d6fe4f1a3179183db39182240542a946c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d1996a70ea2cf99712f1d285e2bfe57aa4cc45dd2f11434a28d4ccf48511c24"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c20afda8d119171ff1c9f356c29b6e957b57deab2201c76f0003d09a48b4fefb"
+    sha256 cellar: :any,                 arm64_linux:       "a4bcf8d3cf96dc7df4c85aa2f26505e309135bf8d33f49493af21106614d2576"
+    sha256 cellar: :any,                 x86_64_linux:      "31402afde6beccf08077db36784c68892a2a842848e4feb18e1dbb62d02db6e2"
   end
 
   depends_on "go" => :build
