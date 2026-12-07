@@ -1,10 +1,9 @@
 class Geeqie < Formula
   desc "Lightweight Gtk+ based image viewer"
   homepage "https://www.geeqie.org/"
-  url "https://github.com/BestImageViewer/geeqie/releases/download/v3.4/geeqie-3.4.tar.xz"
-  sha256 "11da7a988ffae5c531f011d1efc10f8bb700fd26dc5bec6d175e7722ea6658cc"
+  url "https://github.com/BestImageViewer/geeqie/releases/download/v3.5/geeqie-3.5.tar.xz"
+  sha256 "18c30998df3815abe534693b0499aa83ca668abb233e249ec287e025745a0cd4"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +11,12 @@ class Geeqie < Formula
   end
 
   bottle do
-    manifest_sha256 "39a12efa448a0daf2b61351443a030e59370c8ff42fa81b400a74bd6ceaa1558"
-    sha256 cellar: :any, arm64_golden_gate: "238590476bfe0a6baa3a1a0b22f6811ce9c811112e535edfb910bfe79130cc3e"
-    sha256 cellar: :any, arm64_tahoe:       "17d82b27303c633784b7b48941db0271d200e8fbfc602b3f77a8a5ad05f5d071"
-    sha256 cellar: :any, arm64_sequoia:     "943783dff7759d5850da33085535d8e31dca4c742f146eac28c52d67b85cab86"
-    sha256 cellar: :any, arm64_linux:       "844ebc4b4c4a4b5691d6905ad36eebeb5495fcbea02812f71285484aaf4280e1"
-    sha256 cellar: :any, x86_64_linux:      "44a226d3e183056797a236d8c2cf5be531618685f2278c1f59eff4b223bdda7f"
+    manifest_sha256 "1e849530c02d7057582c9e816b8e5229dcc3675e190d03b93526d86c237ddde0"
+    sha256 cellar: :any, arm64_golden_gate: "26b927df1d886b0412d2f88db39e9334d634a5b310cf2f156316203805b5c465"
+    sha256 cellar: :any, arm64_tahoe:       "5a9ac2bc3224e61e81cdce752ff46028a8c2f1709eb7ac1ead19eb65e0f097e6"
+    sha256 cellar: :any, arm64_sequoia:     "406f1a4e46be398427547f2029feffed0d9e7ad55cb9882d29366738624eadd9"
+    sha256 cellar: :any, arm64_linux:       "18f9aa25c34f93bf3e8e7134574e01f43b75f482bca8abbd853ec30c58a74d26"
+    sha256 cellar: :any, x86_64_linux:      "54add2d996c2c3f9a74d3adb3c4298cdcf25e9a545ea0c586ecac3c5d7f98985"
   end
 
   depends_on "gettext" => :build
