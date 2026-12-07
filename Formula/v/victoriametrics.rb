@@ -1,8 +1,8 @@
 class Victoriametrics < Formula
   desc "Cost-effective and scalable monitoring solution and time series database"
   homepage "https://victoriametrics.com/"
-  url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.157.0.tar.gz"
-  sha256 "6d07d13a2ffce44e49fb6ddce61f04aa304c7b3d5b8128b098a9e6e04e3e9ef0"
+  url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.158.0.tar.gz"
+  sha256 "92be3f8f08b3ac98345cfe3af4bec9e884a6155260c3f239479f3cd1097de0fe"
   license "Apache-2.0"
 
   # There are tags like `pmm-6401-v1.89.1` in the upstream repo. They don't
@@ -14,12 +14,12 @@ class Victoriametrics < Formula
   end
 
   bottle do
-    manifest_sha256 "1c0150e019d90616bf69bf8056c937066d5f74fc04df213411c946aa4b9e4099"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "74ebb09070f697adee55691004107c2a70b0553b1d89b8b00370bf025847bc68"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02076c32f598dab322b869f1e856c2beab9c17d60deb18de29124ab4096467d6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e06e7e7b7207364cf9ac6410702682691812c08bf77968f704439c935e3c69f0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d4c1b535d867e5c91f53406ec8f350d3be591fd41c66ccf88abe10531bf556fc"
-    sha256 cellar: :any,                 x86_64_linux:      "a756b362fad6ef005c2efb0f0581fffc6e3d9e919a3426b0d1619c0f87d4f2b0"
+    manifest_sha256 "da11664f7a2dcf6574710da15eb14a69588260b6b257a7f969bdc60307be8665"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0c336c68e539108e6c9282f72eb4fd373f770ae4e7a33873ef05315aa8ca446"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca0e7a90e314f49c4ea98614454797d414b990e87252a7f959c6e0e2dcb3c240"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c31e0a8bf10906f9a3277681615fc4ef6d44d933f5d997e2eea9021226ceb69"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5abc90306da92fd955d297995c1816bfe5cdf052e3782232da446281602468f5"
+    sha256 cellar: :any,                 x86_64_linux:      "240b9038bdd4a20975d6ac940589d884cee08cc00912a63c18bc80e8382d102f"
   end
 
   depends_on "go" => :build
