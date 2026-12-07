@@ -1,8 +1,8 @@
 class Brogue < Formula
   desc "Roguelike game"
   homepage "https://sites.google.com/site/broguegame/"
-  url "https://github.com/tmewett/BrogueCE/archive/refs/tags/v1.15.1.tar.gz"
-  sha256 "2abc186c5327342cb9ad7e45d41096ab10797d5ba76dcac843824ac2a0bfb3ac"
+  url "https://github.com/tmewett/BrogueCE/archive/refs/tags/v1.16.tar.gz"
+  sha256 "344ba39fb36277008672a4f4278fdfbee2aa5c40b354f2f609c1ae30c25e3608"
   license "AGPL-3.0-or-later"
   head "https://github.com/tmewett/BrogueCE.git", branch: "master"
 
