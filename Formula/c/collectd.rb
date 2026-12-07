@@ -12,12 +12,12 @@ class Collectd < Formula
   end
 
   bottle do
-    manifest_sha256 "71d18def992451f3b7dde2b3e6cdf030cf1ec3e27c32d777a1117324d3b09078"
-    sha256 arm64_golden_gate: "3877d6a66e24d8ad46d58869fe8848fc5b81fcbd6dcd84abb16822bb14285b30"
-    sha256 arm64_tahoe:       "ef19e7d597c9b9afbfcf36b0a93360403adc1fd7da9abbb67b5367bddae16d65"
-    sha256 arm64_sequoia:     "75053ec69bf52f791d2249787ed734bf329aad932715c8219fa04b980cadb6f5"
-    sha256 arm64_linux:       "567f5089f919a766ae37e9e6cd0ae594308119319369c8b8b47f80d3779770d4"
-    sha256 x86_64_linux:      "13533eff4cff6054197204c2b8ea30df4db64c5cee56ccca7a1e05978390243b"
+    manifest_sha256 "91d4d7f73e32e485bbefa3b677d97a98c7eb0a77b520e8ebce345cd2ea084e01"
+    sha256 arm64_golden_gate: "a619bb256e3de8f100f64014f7f9a226d762032fc7af255611915145436118de"
+    sha256 arm64_tahoe:       "2392f90541e27da919431194ee02772e82602fc3c55da956d967bf6d8b70b4d0"
+    sha256 arm64_sequoia:     "53c6522dbaf411fd5fc95e092b02ad516b9a483dc339bc29fefbb53cb16a92e3"
+    sha256 arm64_linux:       "c71c3d680f1e1e920781cee3bc43dfbbd4899467c0e2d70e6712c619511bb277"
+    sha256 x86_64_linux:      "fb5c0be93f85d3fa9899b81885f233dd3fd726fd9a6e5a3d93fd47673f6e3acb"
   end
 
   head do
