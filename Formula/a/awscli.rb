@@ -3,19 +3,19 @@ class Awscli < Formula
 
   desc "Official Amazon AWS command-line interface"
   homepage "https://aws.amazon.com/cli/"
-  url "https://github.com/aws/aws-cli/archive/refs/tags/2.43.3.tar.gz"
-  sha256 "d399e24202dd3c7d4035f1e3b169c30d75badef2ac235fe61d6cebd09d5d1567"
+  url "https://github.com/aws/aws-cli/archive/refs/tags/2.43.4.tar.gz"
+  sha256 "21a72e269c8f5d7d590cb6bb143d394172b4bd113452406a4a894b3c07a855a5"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aws/aws-cli.git", branch: "v2"
 
   bottle do
-    manifest_sha256 "064d8f6a585a13c25053b8ece2c816e6657f28b0ef6420986a1d9c57fe293625"
-    sha256 cellar: :any, arm64_golden_gate: "2f01d4be40eb286577665b43503a773cd70f25607f498e040153606cda6e7116"
-    sha256 cellar: :any, arm64_tahoe:       "efecd48ed99867d8379827854b926a9c53e91fe050428298edffc1f362b446a1"
-    sha256 cellar: :any, arm64_sequoia:     "60a5b7f445a5fe4b197827d7dad9c97b9e5319b8533a70e48def3b282a6135bf"
-    sha256 cellar: :any, arm64_linux:       "e98bf8edba8968a2d7bf928babe2481ce641ccb399cd8996065961c19b8b09c1"
-    sha256 cellar: :any, x86_64_linux:      "c22d807ca52b0c17ee0646cbee6dd88fdab9f798ada4079140f5e21d6e7000f3"
+    manifest_sha256 "1b03f803ef083ea695f7244f1823c46b2ec95e18a8e98bc6cb82c5c0e2e62029"
+    sha256 cellar: :any, arm64_golden_gate: "6f2149c3fd380e029d9bc86d71059ebfb441bd25f25437dea9e18e64fa2e0f07"
+    sha256 cellar: :any, arm64_tahoe:       "4b9fd7a7f467ea54c559c0eee3999ee47aee26891ce0d483537a284ec134a6ac"
+    sha256 cellar: :any, arm64_sequoia:     "f2d1202333bb632820c8ccff25ef45d25d35b4a5718b5e69fdba6f935ff0b61b"
+    sha256 cellar: :any, arm64_linux:       "5907237f0c9a57aa2f5aab4158b94539c95620605a8ec1c190b88fa7ba1f08d8"
+    sha256 cellar: :any, x86_64_linux:      "6e8084331858d0491eb9f4acc8b128e0426e48304e851cc473be2f5952894af4"
   end
 
   depends_on "aws-c-auth"
