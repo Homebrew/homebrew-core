@@ -3,17 +3,17 @@ class Pdfly < Formula
 
   desc "CLI tool to extract (meta)data from PDF and manipulate PDF files"
   homepage "https://pdfly.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/84/ab/62fa07b7ba6cf2e4a1a89f31df690277939b17cba54a8c17a89ad578fe48/pdfly-0.7.0.tar.gz"
-  sha256 "10b2562ab76f0f9ed4977676c2c25069b8bc726db2bbcb17f31cd3ac62126997"
+  url "https://files.pythonhosted.org/packages/f6/79/df294ec3e9c7689a35c162ce7dd9caaa5881c8902480c9fd2439dd33b536/pdfly-0.7.1.tar.gz"
+  sha256 "eda481ad870c367bdf2a81a50ec4b60f01e91a0baa270690628f6965bc1267c8"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "19bdaab38b55a7beee834dcfda1e81c39b0fff7b98e5a0fc3a961f234e1e898f"
-    sha256 cellar: :any, arm64_golden_gate: "789da6e5b473ebca966e1c61dca45c1a6dd776e6145499253ebd640f0aacd75f"
-    sha256 cellar: :any, arm64_tahoe:       "f1fa41964116e8aaaf7038a0568f3a9e9ef3c2bcc9cf5cc49ba65596d70629fc"
-    sha256 cellar: :any, arm64_sequoia:     "2fec860da2fb72b2c9ecc2aa1375fd3eca67ea76ed3bb32a0bf918dea91a0fce"
-    sha256 cellar: :any, arm64_linux:       "c8e1f0e5c49b384ad1d27e5095985a778dd0e3c383c953b4c3549e35a64490fa"
-    sha256 cellar: :any, x86_64_linux:      "941061bbb88d42b479bb63c2228bb01995161e969719d851b71a8f8c3ed280a7"
+    manifest_sha256 "2d3cba71256f4df115d29a9f48c623769de20b86f5504c6cf3fa1a06f963c847"
+    sha256 cellar: :any, arm64_golden_gate: "89e6e6aa25dfc220d6fae577a974049bca4a26e9b8818df29f961bbe3615eb65"
+    sha256 cellar: :any, arm64_tahoe:       "a602cb20e35319bf14a6e8acd92f4023f4e9a80c4984a3ac1cd8b2fc12b1c8ee"
+    sha256 cellar: :any, arm64_sequoia:     "0818467690aa5d945a38df437d1ecf6f456b80a00e49706d187dc0c21bc5cc00"
+    sha256 cellar: :any, arm64_linux:       "ce50cf49cfa2dc82c05b14d3d98501c3170ee2c1fd427094c64cb89d15f67107"
+    sha256 cellar: :any, x86_64_linux:      "d779f36bf83699e2eeb3c5cf3e20b64526f3d85f35d72f436d490ab4dabf5505"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -33,8 +33,8 @@ class Pdfly < Formula
   pypi_packages exclude_packages: %w[certifi cryptography pillow pydantic]
 
   resource "annotated-doc" do
-    url "https://files.pythonhosted.org/packages/0f/6e/a61e86e43bb6039b31a33a8f5fba76fe1cdacf3661e7b9756d4ff1b28cdc/annotated_doc-0.0.6.tar.gz"
-    sha256 "7969bb69912085b2285849c0dcac0b4b374fd180c13cf10a87f284ffcf347bbf"
+    url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
+    sha256 "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
   end
 
   resource "arabic-reshaper" do
@@ -53,8 +53,8 @@ class Pdfly < Formula
   end
 
   resource "bcrypt" do
-    url "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz"
-    sha256 "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd"
+    url "https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz"
+    sha256 "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
   end
 
   resource "brotli" do
@@ -63,8 +63,8 @@ class Pdfly < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "endesive" do
@@ -73,8 +73,8 @@ class Pdfly < Formula
   end
 
   resource "fonttools" do
-    url "https://files.pythonhosted.org/packages/0c/b5/672312ae80ce8b8eb9779c56052a24c8f36652aa7293a1a420553bcf03e5/fonttools-4.68.0.tar.gz"
-    sha256 "73294e233070f71e2b3653b6bd8564af676d57f26d075761fb06d1ab2e4a7a5d"
+    url "https://files.pythonhosted.org/packages/06/7a/83dd380d74b56a57c3eafce90265035d8727469d05ca4d2942d14367a6c7/fonttools-4.69.1.tar.gz"
+    sha256 "d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe"
   end
 
   resource "fpdf2" do
@@ -83,8 +83,8 @@ class Pdfly < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "invoke" do
@@ -93,8 +93,8 @@ class Pdfly < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markdown-it-py" do
@@ -128,8 +128,8 @@ class Pdfly < Formula
   end
 
   resource "pypdf" do
-    url "https://files.pythonhosted.org/packages/60/d3/367aa9baefaededd3321cde46bbcb9f008bb51cef3a6b745608352a99534/pypdf-7.1.0.tar.gz"
-    sha256 "ca3fa902369e98a6d2cb7b56396de902b72ef9bb3c1e8706c1bfc7d8bd0cf0d7"
+    url "https://files.pythonhosted.org/packages/89/7b/5dff016bef001c3556c5fdd7645ec80251b78bb496b049d2ab9ec497b087/pypdf-7.2.0.tar.gz"
+    sha256 "b2c637b6f0be3def1f762fd8be20118736bafdffc75badab80db003d7a9ed110"
   end
 
   resource "python-bidi" do
@@ -153,8 +153,8 @@ class Pdfly < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/6c/aa/0de7986aa1fa856adb961c67345189b97d13f6e250b34ba68884df865f07/typer-0.29.1.tar.gz"
-    sha256 "ab6eb3880bf67ce96147734717f9ec333c06f66e361f3ea947d0be43da39f242"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "urllib3" do
