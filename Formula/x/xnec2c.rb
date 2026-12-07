@@ -28,6 +28,7 @@ class Xnec2c < Formula
   depends_on "cairo"
   depends_on "gdk-pixbuf"
   depends_on "glib"
+  depends_on "gsl"
   depends_on "gtk+3"
   depends_on "pango"
 
