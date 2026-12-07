@@ -1,8 +1,8 @@
 class Rebar3 < Formula
   desc "Erlang build tool"
   homepage "https://rebar3.org"
-  url "https://github.com/erlang/rebar3/archive/refs/tags/3.28.0.tar.gz"
-  sha256 "4a8bdd1fc845742833988db73012b232a3e9fd048011189ae9e0cecf70bdb7a2"
+  url "https://github.com/erlang/rebar3/archive/refs/tags/3.28.1.tar.gz"
+  sha256 "6f2200d770da84ddd9fee1509d5a0530179e69d286e2ac2b5fa21fbf88ec6ba7"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Rebar3 < Formula
   end
 
   bottle do
-    manifest_sha256 "b4d911673a0065f1e47e1de223881541c6b05284cf4e195e7078e0a84632ac76"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92f7de0659bba61ca985f9c004793c8a85fc4c4839cfa678004bfe7fd7363cd2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d74270a6f9bfd5f1248b7eddf5d35334a9b205dd1970437010b8131fa4581ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea808c2254b3b487093f8c3427ac11f25d566d69e79ece86334054d3a86b68f3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "89acff2c45406fd8c62ff6be3b6959b26e5fd434d6698ba5184916b7cbe21b69"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "067fd6f364f78de86c2ad8e16c27f0cfca3542c482027c191d42db771663423d"
+    manifest_sha256 "2e4b81e18f19c2b709e983cf71c539ca6e3a6a1f4847e00b557532851a41d723"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4e422a7f41bd27cd324cea5c8d8c6e09eae42f929cc23e8c1e1d46f01d4860f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "949d32a14b575f94857cc7931312ffdcfa64cbeac8500f1e0277626e62bbf853"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "481044efa07f80d31b086770ddbeba3f2f8afa633d896c84bbc0b19a6f7a36af"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aa87b510deaf1dd1d0f09ad7427ade4e1cfb52e988e4f5e997167419b1406ee0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c660dfba271980ee63c06e10d560f2e94c869ec688ece776c70e36d16976dc71"
   end
 
   depends_on "erlang@27" => [:build, :test]
