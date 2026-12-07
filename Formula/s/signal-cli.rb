@@ -1,8 +1,8 @@
 class SignalCli < Formula
   desc "CLI and dbus interface for WhisperSystems/libsignal-service-java"
   homepage "https://github.com/AsamK/signal-cli"
-  url "https://github.com/AsamK/signal-cli/archive/refs/tags/v0.14.10.tar.gz"
-  sha256 "731ae50153fb628d3dee44da00267aa20ad0c8e655d90aeb6a6bc9f84109acc3"
+  url "https://github.com/AsamK/signal-cli/archive/refs/tags/v0.14.11.tar.gz"
+  sha256 "91759ebe52801aa4d891c7dda1b4f66e44db5bf30313533aa39c4bcea7ad0b63"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -37,8 +37,8 @@ class SignalCli < Formula
   end
 
   resource "libsignal-client" do
-    url "https://github.com/signalapp/libsignal/archive/refs/tags/v0.106.1.tar.gz"
-    sha256 "9287efdd196eb4ebb0f9b41e0e232ec1b7202e7b40a2f5b8846097cf1865b5be"
+    url "https://github.com/signalapp/libsignal/archive/refs/tags/v0.108.8.tar.gz"
+    sha256 "d8b7aa94d158ee962b0bef9daed22a6f5d508a2626485405a5eef342956ebc39"
 
     livecheck do
       url "https://raw.githubusercontent.com/AsamK/signal-cli/refs/tags/v#{LATEST_VERSION}/libsignal-version"
