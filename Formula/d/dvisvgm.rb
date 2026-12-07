@@ -1,10 +1,9 @@
 class Dvisvgm < Formula
   desc "Fast DVI to SVG converter"
   homepage "https://dvisvgm.de"
-  url "https://github.com/mgieseki/dvisvgm/releases/download/3.6.1/dvisvgm-3.6.1.tar.gz"
-  sha256 "d6aab13136de758e91530a009ace194c84d909dbdb8efa8fa5721de71ff298d8"
+  url "https://github.com/mgieseki/dvisvgm/releases/download/3.7/dvisvgm-3.7.tar.gz"
+  sha256 "e80a8e97681091717a97c6de7fd9dfa564f282f47484c2d289b0b26dd5d60f24"
   license "GPL-3.0-or-later"
-  revision 2
 
   bottle do
     manifest_sha256 "8eaf97aee40c65cf5b113f99a89234a16dac3b9ce10270386d2d13dc9d6c89ec"
