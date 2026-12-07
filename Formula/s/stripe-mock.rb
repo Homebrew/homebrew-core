@@ -1,17 +1,17 @@
 class StripeMock < Formula
   desc "Mock HTTP server that responds like the real Stripe API"
   homepage "https://github.com/stripe/stripe-mock"
-  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.206.0.tar.gz"
-  sha256 "113395fa2cbb0775f241070d9c4d956ef9e762ce54c4ea2bc10b1e801cacb8c6"
+  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.207.0.tar.gz"
+  sha256 "18e91e2028a1978798a6ebe9c49d70361f5647550127d5b5e86820c8c8bc695d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "56cc37b8435948bed1ec962c7a12aa3a5ad7e460831edbbf3585ff6cf0a9b320"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d5107d95f8c6e8b03e76439940646e8a55637b952a409811ccb81551c085cd2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d5107d95f8c6e8b03e76439940646e8a55637b952a409811ccb81551c085cd2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d5107d95f8c6e8b03e76439940646e8a55637b952a409811ccb81551c085cd2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5b046274af31c50276abc908af5a652cf7d25ca955ae41ec54e7f244ca7e845b"
-    sha256 cellar: :any,                 x86_64_linux:      "01a82583ecda34523e3e78df5cdaf3b436d2452baec15fc4e9ff883a62d71b74"
+    manifest_sha256 "67b2b8958f3bf5998cfa07a43103fbf24e762ccaf56c6b189e07943d75755324"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a341f875f42f72951d1452926f1b4a9249ca60b7482c1c94269e705b6f6f4aa0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a341f875f42f72951d1452926f1b4a9249ca60b7482c1c94269e705b6f6f4aa0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a341f875f42f72951d1452926f1b4a9249ca60b7482c1c94269e705b6f6f4aa0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "271f4dbdb3ea71da7ed880e038784d932b9965e9dec72beb8abbc856af330c88"
+    sha256 cellar: :any,                 x86_64_linux:      "eb47023f8400ef4c03a6ac393a0a3033d17af4b937e97ef32999183aa6ffa72f"
   end
 
   depends_on "go" => :build
