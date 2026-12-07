@@ -1,8 +1,8 @@
 class Proxygen < Formula
   desc "Collection of C++ HTTP libraries"
   homepage "https://github.com/meta/proxygen"
-  url "https://github.com/meta/proxygen/releases/download/v2026.11.30.00/proxygen-v2026.11.30.00.tar.gz"
-  sha256 "4335ae4fab2a7c2ff34ed596e18ee3900d72eb9146e9dd6dd3e634c62b1a25ee"
+  url "https://github.com/meta/proxygen/releases/download/v2026.12.07.00/proxygen-v2026.12.07.00.tar.gz"
+  sha256 "b32307d04744fb16e348277adc753a0ec962ab0f2be1ff65902f4d0c2e4eccc1"
   license "BSD-3-Clause"
   head "https://github.com/meta/proxygen.git", branch: "main"
 
