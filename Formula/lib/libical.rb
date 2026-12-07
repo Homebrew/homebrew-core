@@ -1,8 +1,8 @@
 class Libical < Formula
   desc "Implementation of iCalendar protocols and data formats"
   homepage "https://libical.github.io/libical/"
-  url "https://github.com/libical/libical/releases/download/v4.0.8/libical-4.0.8.tar.gz"
-  sha256 "cd486bb3ece8256c34f1a236e174992c66ecb46b592a65f3f55d24d49eb66a5d"
+  url "https://github.com/libical/libical/releases/download/v4.0.9/libical-4.0.9.tar.gz"
+  sha256 "7f3769bc420694630b81bd0a49a7031efabaca78d6b797afd276ab8f045b1e58"
   license any_of: ["LGPL-2.1-or-later", "MPL-2.0"]
   compatibility_version 1
 
