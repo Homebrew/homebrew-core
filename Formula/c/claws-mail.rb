@@ -1,10 +1,9 @@
 class ClawsMail < Formula
   desc "User-friendly, lightweight, and fast email client"
   homepage "https://www.claws-mail.org/"
-  url "https://www.claws-mail.org/releases/claws-mail-4.4.0.tar.gz"
-  sha256 "642d78309b7b153699c417bcfdf505a735b19c57fd731a0bbb5752ad6adbdb52"
+  url "https://www.claws-mail.org/releases/claws-mail-4.4.1.tar.gz"
+  sha256 "097d568cdd6e6cb52ae6f3efa3ca173b36c4b013c1af0c9fd89de179689c9d77"
   license "GPL-3.0-or-later"
-  revision 4
 
   livecheck do
     url "https://www.claws-mail.org/releases.php"
