@@ -7,21 +7,13 @@ class ProofGeneral < Formula
   head "https://github.com/ProofGeneral/PG.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c82e6b22891ed3f11e3f29f24284eae7610c9f31181ae751a230f23b16b2af02"
+    rebuild 2
+    manifest_sha256 "ba586686a5517d286e8fa9fae6f1e9f5d63f9829640555fd4526793b7def46a3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "442cead6b758711dd6705fa876978529d381b5d779078775af60536ae72cfc01"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4efbf2e4aacd72d00f58a2f6a0f0748790e44a22af1bf97543c29ce077c133de"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f0afc78703aed0f2cdd4ec47dc841b5bf2ecc69b52d7f4a1b3ef7c2189a127b4"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b0c27f7ce047eac700c1aa07cf9a723b54f4bb0d2f62ee2375bde197a5434af9"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "b87a94e0c06c19d5d57aedd9a628b69a22d559cfd331f563dcb93c02b5f0a402"
-    sha256 cellar: :any_skip_relocation, arm64_monterey:    "b87a94e0c06c19d5d57aedd9a628b69a22d559cfd331f563dcb93c02b5f0a402"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "b87a94e0c06c19d5d57aedd9a628b69a22d559cfd331f563dcb93c02b5f0a402"
-    sha256 cellar: :any_skip_relocation, sonoma:            "4c7ea3668b2b0df4de8eb60962f128fdbb26fbf1c7f72511c67a707c3d0c833c"
-    sha256 cellar: :any_skip_relocation, ventura:           "e0f721f16c2c5e2ffa6b7ef00595ab6bdbdeda815f00a04ca30d2df2cc474e8b"
-    sha256 cellar: :any_skip_relocation, monterey:          "e0f721f16c2c5e2ffa6b7ef00595ab6bdbdeda815f00a04ca30d2df2cc474e8b"
-    sha256 cellar: :any_skip_relocation, big_sur:           "e0f721f16c2c5e2ffa6b7ef00595ab6bdbdeda815f00a04ca30d2df2cc474e8b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "68fae82f1c9768c66e94b3a413a4b8c17ab7207629e1faf8645593a8bda8cfb5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b87a94e0c06c19d5d57aedd9a628b69a22d559cfd331f563dcb93c02b5f0a402"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "442cead6b758711dd6705fa876978529d381b5d779078775af60536ae72cfc01"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "442cead6b758711dd6705fa876978529d381b5d779078775af60536ae72cfc01"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f2b5beed14128f9d29790b7e1176c8b595cc655b0f74c7c8aeaac4c22acb1b2d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f2b5beed14128f9d29790b7e1176c8b595cc655b0f74c7c8aeaac4c22acb1b2d"
   end
 
   depends_on "texi2html" => :build
