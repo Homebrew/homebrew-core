@@ -1,20 +1,9 @@
 class Monero < Formula
   desc "Official Monero wallet and CPU miner"
   homepage "https://www.getmonero.org/downloads/#cli"
+  url "https://downloads.getmonero.org/cli/monero-source-v0.18.5.5.tar.bz2"
+  sha256 "8f50ff05ec98187168c21d938beedf284a75e5bf12edd33b12e71e4eb4195fc4"
   license "BSD-3-Clause"
-
-  stable do
-    url "https://downloads.getmonero.org/cli/monero-source-v0.18.5.4.tar.bz2"
-    sha256 "3c5aabb6e8abcabb58169cf4ad60b11be23cd7384c051a40ed2b23490d842bab"
-
-    # Backport support for OpenSSL 4
-    patch do
-      url "https://github.com/monero-project/monero/commit/4f73cfea6d37bc1eccab1e395fc526c94cbb99ba.patch?full_index=1"
-      sha256 "246466b0ce14c4b6f2ec7f424ca80c08369a87950be9cafefeec6171dc05c9cb"
-      type :backport
-      resolves "https://github.com/monero-project/monero/pull/10908"
-    end
-  end
 
   livecheck do
     url "https://downloads.getmonero.org/cli/source"
