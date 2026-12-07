@@ -1,20 +1,18 @@
 class Jpegoptim < Formula
   desc "Utility to optimize JPEG files"
   homepage "https://github.com/tjko/jpegoptim"
-  url "https://github.com/tjko/jpegoptim/releases/download/v1.5.6/jpegoptim-1.5.6.zip"
-  sha256 "96cc4c6f6961235db41c8fc7b7b5baebc3179ddb24e96e87a03355beaf6014e2"
+  url "https://github.com/tjko/jpegoptim/releases/download/v1.5.7/jpegoptim-1.5.7.zip"
+  sha256 "f64fabd10137999fb57478c71dd315b589fef1b4f2e4c42eefab81ddf464a826"
   license "GPL-3.0-or-later"
   head "https://github.com/tjko/jpegoptim.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0669024cdff85d8b88719b4b760bae7be14ded451846b49ded5d230c50efaaa9"
-    sha256 cellar: :any,                 arm64_golden_gate: "affa4a86ce17cc42ea701a1b8f40055b1197f32dfb245d7e29bfe4a79e004819"
-    sha256 cellar: :any,                 arm64_tahoe:       "17b597c1c3a8a0d3ed76c1b01e068e9922d0dc2242c92494e88ab25a53da0c76"
-    sha256 cellar: :any,                 arm64_sequoia:     "03905aa303c9a5d5b6669cac8f0c4f46fbf4fe3f54ede70d9bc8d958a1e486b3"
-    sha256 cellar: :any,                 arm64_sonoma:      "6db9dfc80fb96a601bca0a090651dfae9725eccb54bfafd262da733b45f75ef8"
-    sha256 cellar: :any,                 sonoma:            "b2aafb2a469573baffe37024b1086c2b04512e2f3087c1c70100533e3733f866"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd0b242dd53f3b2bfce6c34f065b399ced6b8452225df225e1655c42cf848efd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "44cf0605e6d6dc761b5e75770b2534c52da44bfdb0aa913d8841933aa7db35fb"
+    manifest_sha256 "1953d19cc6af33dc3f2d1ccf60ef3fe00a657205962681d59255fecdb0c0ddfe"
+    sha256 cellar: :any, arm64_golden_gate: "b672ed026be917b801a07f75bda31197476a6e1997001ebc29c99ccfba6ae3ed"
+    sha256 cellar: :any, arm64_tahoe:       "ae1f3a7653a6133cfd7a1c50d1a94a2d064730a106b223151bbeb36698916710"
+    sha256 cellar: :any, arm64_sequoia:     "8e3d951cb3c8a98caa0b0a096296a7e5ebc9196921245e24d773857e687fecbe"
+    sha256 cellar: :any, arm64_linux:       "0b8446a9ad32a8cd78f7bb420b2da068e07ec1af12c1deb677c212f7b15219b6"
+    sha256 cellar: :any, x86_64_linux:      "814eba7f0325e6dcf82c06b02395d94f47b76b6557f4cce7a679c37d6f1087e7"
   end
 
   depends_on "jpeg-turbo"
