@@ -11,12 +11,12 @@ class Netbird < Formula
   end
 
   bottle do
-    manifest_sha256 "fbe8dc0aa628a0d9a2b1e2a6ff5abb917c82ebbb3a058a9e6715e28bda783210"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6dc264ebabe239428734c9cc49e21c69fe4ee8bb04415ce25b4f9736e805cd1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6dc264ebabe239428734c9cc49e21c69fe4ee8bb04415ce25b4f9736e805cd1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6dc264ebabe239428734c9cc49e21c69fe4ee8bb04415ce25b4f9736e805cd1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "88cc74c8268d4eccfcac6655135a81f1ab5f2f8be58ab938ea8ff0f5a7de0a72"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6711282eca4ca15cef2aee24107f34ee9a9123c19b129e64e2a024a8c6eefc6a"
+    manifest_sha256 "b25367140cebc42afd1e021b13bae7286817108a073c97a2dd144eb80dbc1c22"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f4458eb4fa03a74bec7b6fb878d76f4c9acba3329faedd78339774eaf68ba880"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4458eb4fa03a74bec7b6fb878d76f4c9acba3329faedd78339774eaf68ba880"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f4458eb4fa03a74bec7b6fb878d76f4c9acba3329faedd78339774eaf68ba880"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ddc96d61082e197f03edcd4f4d7d444ed48a41c0182172feaa03aa9b58adab6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f97b438f5e69e6cacc0b02fc93e614733c2725369a1ce814e65ee0d21a87a824"
   end
 
   depends_on "go" => :build
