@@ -3,9 +3,8 @@ class Chapel < Formula
 
   desc "Programming language for productive parallel computing at scale"
   homepage "https://chapel-lang.org/"
-  # TODO: Try building on macOS 27 in a future release
-  url "https://github.com/chapel-lang/chapel/releases/download/2.10.0/chapel-2.10.0.tar.gz"
-  sha256 "55234b391e32757fbdcf78a4c9517a1f0f8075e4d73a68005fc4ac251ef6b5d4"
+  url "https://github.com/chapel-lang/chapel/releases/download/2.11.0/chapel-2.11.0.tar.gz"
+  sha256 "f2d1da4c61eeb3d94e5b24710689fd40c167f2c81a123a90bde7b5d063562884"
   license "Apache-2.0"
   head "https://github.com/chapel-lang/chapel.git", branch: "main"
 
@@ -25,18 +24,9 @@ class Chapel < Formula
   depends_on "gmp"
   depends_on "hwloc"
   depends_on "jemalloc"
-  depends_on "llvm@22"
+  depends_on "llvm"
   depends_on "pkgconf"
   depends_on "python@3.15"
-
-  # Fix bug with newer libc++, full fix will be available in 2.11
-  patch do
-    on_tahoe :or_newer do
-      file "Patches/chapel/remove_custom_stdless.diff"
-      type :backport
-      resolves "https://github.com/chapel-lang/chapel/issues/29458"
-    end
-  end
 
   def llvm
     dep("llvm").to_formula
