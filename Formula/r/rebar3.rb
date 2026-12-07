@@ -1,8 +1,8 @@
 class Rebar3 < Formula
   desc "Erlang build tool"
   homepage "https://rebar3.org"
-  url "https://github.com/erlang/rebar3/archive/refs/tags/3.28.0.tar.gz"
-  sha256 "4a8bdd1fc845742833988db73012b232a3e9fd048011189ae9e0cecf70bdb7a2"
+  url "https://github.com/erlang/rebar3/archive/refs/tags/3.28.1.tar.gz"
+  sha256 "6f2200d770da84ddd9fee1509d5a0530179e69d286e2ac2b5fa21fbf88ec6ba7"
   license "Apache-2.0"
   compatibility_version 1
 
