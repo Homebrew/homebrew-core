@@ -10,6 +10,15 @@ class Xnec2c < Formula
     regex(/href=.*?xnec2c[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    manifest_sha256 "af3a49abecff9471963427c7189f16f45ad34e269833378e906a08c267c9774d"
+    sha256 cellar: :any, arm64_golden_gate: "3c7b12ea0f8d3a4717d51c2746d00c48df99af62fbd95eed209956d5a5037342"
+    sha256 cellar: :any, arm64_tahoe:       "0f96dceaa1fac88f5ce825f668d978aa5f1618ea41e89744a7881cc78da4f902"
+    sha256 cellar: :any, arm64_sequoia:     "337e34159f1ad6b9ec9063443e9e26cc20dba7dd5ce3c4fb3272fb0e3d0e87e1"
+    sha256 cellar: :any, arm64_linux:       "bd605b239e870856dbee19a2544835450857e1b14fad9954b8f491bcda10c63b"
+    sha256 cellar: :any, x86_64_linux:      "4b1b49aca7102316c66446366700bbe96cdde5bcc85273291d548e3efb6cdb2c"
+  end
+
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "gettext" => :build
