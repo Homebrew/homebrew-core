@@ -1,8 +1,8 @@
 class Gf < Formula
   desc "App development framework of Golang"
   homepage "https://goframe.org"
-  url "https://github.com/gogf/gf/archive/refs/tags/v2.10.6.tar.gz"
-  sha256 "d3617fd80f4a697702b4a0136201d39e45f1ab7872f5f57b4b6e893896b078fb"
+  url "https://github.com/gogf/gf/archive/refs/tags/v2.10.7.tar.gz"
+  sha256 "8be2a944762b0ed682a6dff94d73d54e7d618a7770accd4dbfa573caf3a9eee6"
   license "MIT"
   head "https://github.com/gogf/gf.git", branch: "master"
 
