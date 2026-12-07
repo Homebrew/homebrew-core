@@ -1,8 +1,8 @@
 class StripeCli < Formula
   desc "Command-line tool for Stripe"
   homepage "https://docs.stripe.com/stripe-cli"
-  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.56.0.tar.gz"
-  sha256 "bacdbcde80a3a336823e3427f334542fb00b615aacd32e5a0faf76a8c1c155a2"
+  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.56.1.tar.gz"
+  sha256 "d607e1fce6bdc7833a7c4e5e60086e06983501275d3241568a0bf71c8dfab036"
   license "Apache-2.0"
 
   # Upstream creates releases as pre-releases before promoting them
