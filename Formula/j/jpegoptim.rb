@@ -1,8 +1,8 @@
 class Jpegoptim < Formula
   desc "Utility to optimize JPEG files"
   homepage "https://github.com/tjko/jpegoptim"
-  url "https://github.com/tjko/jpegoptim/releases/download/v1.5.6/jpegoptim-1.5.6.zip"
-  sha256 "96cc4c6f6961235db41c8fc7b7b5baebc3179ddb24e96e87a03355beaf6014e2"
+  url "https://github.com/tjko/jpegoptim/releases/download/v1.5.7/jpegoptim-1.5.7.zip"
+  sha256 "f64fabd10137999fb57478c71dd315b589fef1b4f2e4c42eefab81ddf464a826"
   license "GPL-3.0-or-later"
   head "https://github.com/tjko/jpegoptim.git", branch: "main"
 
