@@ -1,8 +1,8 @@
 class Taproom < Formula
   desc "Interactive TUI for Homebrew"
   homepage "https://github.com/hzqtc/taproom"
-  url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "626329f1bdcd3e982c690a90e1147fc995584c69583f20ba7dfb6cc72419760e"
+  url "https://github.com/hzqtc/taproom/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "8339e2fc4d16c144392961bb5ea1dd100b9b97aeefacdf35b6a4ca70108f39bf"
   license "MIT"
   head "https://github.com/hzqtc/taproom.git", branch: "main"
 
