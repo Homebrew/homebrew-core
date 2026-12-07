@@ -1,8 +1,8 @@
 class LimaAdditionalGuestagents < Formula
   desc "Additional guest agents for Lima"
   homepage "https://lima-vm.io/"
-  url "https://github.com/lima-vm/lima/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "436ace830cb3e8fa512e0157a220bd8d6f826aef789c3f26d2984f0ea1e3c2ea"
+  url "https://github.com/lima-vm/lima/archive/refs/tags/v2.3.1.tar.gz"
+  sha256 "5749c82356f6e6daedd1490b56ec74351df724789ba81c80eaee5b2e0e96bb99"
   license "Apache-2.0"
   head "https://github.com/lima-vm/lima.git", branch: "master"
 
