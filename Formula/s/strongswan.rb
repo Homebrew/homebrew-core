@@ -1,10 +1,9 @@
 class Strongswan < Formula
   desc "VPN based on IPsec"
   homepage "https://www.strongswan.org"
-  url "https://download.strongswan.org/strongswan-6.1.0.tar.bz2"
-  sha256 "fe6c97481298767213cfc2e9a1da29fdd8018d481ff4cb9cf0283099654f20d4"
+  url "https://download.strongswan.org/strongswan-6.2.0.tar.bz2"
+  sha256 "d67e527b9d5c4293e5f018e58736e2617f51a2c1761665ca1b6ff34cf3a0421c"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "https://download.strongswan.org/"
