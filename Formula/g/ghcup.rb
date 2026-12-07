@@ -1,17 +1,10 @@
 class Ghcup < Formula
   desc "Installer for the general purpose language Haskell"
   homepage "https://www.haskell.org/ghcup/"
-  # There is a tarball at Hackage, but that doesn't include the shell completions.
-  url "https://github.com/haskell/ghcup-hs/releases/download/v0.2.6.2/ghcup-0.2.6.2-src.tar.gz"
-  sha256 "32d05d0a878a31e0ccdbdb6767dc4c2d1940330a9e9e1c477e0db3858825f168"
+  url "https://hackage.haskell.org/package/ghcup-0.2.7.1/ghcup-0.2.7.1.tar.gz"
+  sha256 "6938329d3a268876accc645da5d6924748c6f438df3c817eef6fe09ea500fcfe"
   license "LGPL-3.0-only"
-  head "https://github.com/haskell/ghcup-hs.git", branch: "master"
-
-  # Upstream has retagged a version before, so we check releases instead.
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
+  head "https://codeberg.org/haskell/ghcup-hs.git", branch: "master"
 
   bottle do
     rebuild 1
@@ -27,9 +20,12 @@ class Ghcup < Formula
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
+  depends_on "pkgconf" => :build
   depends_on "gmp"
+  depends_on "libarchive"
+  depends_on "libyaml"
+  depends_on "xz"
 
-  uses_from_macos "bzip2"
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
 
@@ -37,12 +33,26 @@ class Ghcup < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build with GHC 9.14 until serialise > 0.2.6.1 and dhall > 1.42.3 are released
-    args = ["--allow-newer=base,template-haskell"]
+  allow_network_access! :test
+
+  def fetch
+    # Avoid developer flags. cabal.project.release is for release build but bundles libs
+    rm "cabal.project" if build.head?
+
+    # Allow newer is a workaround for GHC 9.14 until serialise > 0.2.6.1 and dhall > 1.42.3.
+    # Enable yaml-streamly to match upstream binary but disable bundled library fallbacks.
+    system "cabal", "v2-configure", "--allow-newer=base,template-haskell",
+                                    "--constraint=libarchive +system-libarchive",
+                                    "--constraint=libyaml-streamly +system-libyaml",
+                                    "--constraint=xz +system-xz",
+                                    "--flags=+yaml-streamly"
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
 
     bash_completion.install "scripts/shell-completions/bash" => "ghcup"
     fish_completion.install "scripts/shell-completions/fish" => "ghcup.fish"
