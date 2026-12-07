@@ -3,8 +3,8 @@ class CurlImpersonate < Formula
 
   desc "Curl build that makes HTTP requests look like they came from a real browser"
   homepage "https://curl-impersonate.readthedocs.io/"
-  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.4.1.tar.gz"
-  sha256 "ee0f75e167c8ec5758a0d19f464334f069e9fbdaedc9fd085f2c777ac913f5cb"
+  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "9f8343a4f43f552e25bfbaee609d1d84257aec47ead58828667fd0eaa88d9bd7"
   license all_of: [
     "MIT",
     "Apache-2.0",
