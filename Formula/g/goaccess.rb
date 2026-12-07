@@ -1,8 +1,8 @@
 class Goaccess < Formula
   desc "Log analyzer and interactive viewer for the Apache Webserver"
   homepage "https://goaccess.io/"
-  url "https://tar.goaccess.io/goaccess-1.12.tar.gz"
-  sha256 "3aef5f6d5061decc6fc4946339b3a61b170bd256f80b4e861194b095df83ec86"
+  url "https://tar.goaccess.io/goaccess-1.13.tar.gz"
+  sha256 "99ceb783235fb40838fa1e5359a1a68e6663ec446d77469e0e7954e696beba02"
   license "MIT"
 
   livecheck do
