@@ -38,8 +38,8 @@ class GitAnnex < Formula
 
   deny_network_access!
 
-  def args
-    [
+  def fetch
+    args = [
       # Workaround to build with GHC 9.14
       "--allow-newer=base,template-haskell",
       # Workaround build failing if memory flag falls back to negated resolution
@@ -47,15 +47,14 @@ class GitAnnex < Formula
       # Unbundle sqlite
       "--constraint=persistent-sqlite +systemlib +use-pkgconfig",
     ]
-  end
+    system "cabal", "v2-configure", *args
 
-  def fetch
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
     bin.install_symlink "git-annex" => "git-annex-shell"
     bin.install_symlink "git-annex" => "git-remote-annex"
     bin.install_symlink "git-annex" => "git-remote-tor-annex"
