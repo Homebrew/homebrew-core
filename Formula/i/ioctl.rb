@@ -1,8 +1,8 @@
 class Ioctl < Formula
   desc "Command-line interface for interacting with the IoTeX blockchain"
   homepage "https://docs.iotex.io/"
-  url "https://github.com/iotexproject/iotex-core/archive/refs/tags/v2.5.2.tar.gz"
-  sha256 "46a398f91bc4dcb9b08e3d3f885b4b3dc12e8105611faf5c058641b60c81e19a"
+  url "https://github.com/iotexproject/iotex-core/archive/refs/tags/v2.5.3.tar.gz"
+  sha256 "82b42fd82138faa9923081e7fda3f9cfba479ceabdd11c4b3800ed2e8aa7f510"
   license "Apache-2.0"
   head "https://github.com/iotexproject/iotex-core.git", branch: "master"
 
