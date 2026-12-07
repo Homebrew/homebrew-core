@@ -24,6 +24,8 @@ class Cadubi < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     inreplace "cadubi", "$Bin/help.txt", "#{doc}/help.txt"
     bin.install "cadubi"
