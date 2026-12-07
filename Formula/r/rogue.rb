@@ -5,6 +5,7 @@ class Rogue < Formula
   url "https://src.fedoraproject.org/repo/pkgs/rogue/rogue5.4.4-src.tar.gz/033288f46444b06814c81ea69d96e075/rogue5.4.4-src.tar.gz"
   sha256 "7d37a61fc098bda0e6fac30799da347294067e8e079e4b40d6c781468e08e8a1"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url "https://src.fedoraproject.org/repo/pkgs/rogue/"
@@ -32,6 +33,21 @@ class Rogue < Formula
   end
 
   uses_from_macos "ncurses"
+
+  # Fix a use-after-free that crashes the game with SIGSEGV in add_pack().
+  #
+  # When a nymph steals an item, fight.c discards (frees) it unconditionally.
+  # But leave_pack(obj, FALSE, FALSE) only detaches the object from the pack
+  # when the whole stack leaves: for a stack of two or more it just
+  # decrements o_count and leaves the object linked in.  Freeing it there
+  # leaves a dangling node in the pack list, so the next pack walk - picking
+  # anything up, for instance - reads freed memory and dies.  Potions and
+  # scrolls both stack and satisfy is_magic(), so a nymph stealing from a
+  # stack of two is enough to trigger it.  quaff() and read_scroll() guard
+  # their discard with the same o_count test; the nymph path is missing it.
+  #
+  # Upstream has been dead since 2008, so there is nothing to report to.
+  patch :DATA
 
   deny_network_access!
 
@@ -69,3 +85,32 @@ class Rogue < Formula
     system bin/"rogue", "-s"
   end
 end
+
+__END__
+diff --git a/fight.c b/fight.c
+--- a/fight.c
++++ b/fight.c
+@@ -305,11 +305,22 @@
+ 				steal = obj;
+ 		    if (steal != NULL)
+ 		    {
++			/*
++			 * leave_pack() only detaches the object from the
++			 * pack when the whole stack goes away.  If we are
++			 * just taking one out of a stack of several, the
++			 * object is still linked into the pack, so freeing
++			 * it here would leave a dangling pointer behind and
++			 * crash the next time the pack is walked.
++			 */
++			bool discardit = (bool)(steal->o_count == 1);
++
+ 			remove_mon(&mp->t_pos, moat(mp->t_pos.y, mp->t_pos.x), FALSE);
+                         mp=NULL;
+ 			leave_pack(steal, FALSE, FALSE);
+ 			msg("she stole %s!", inv_name(steal, TRUE));
+-			discard(steal);
++			if (discardit)
++			    discard(steal);
+ 		    }
+ 		}
+ 		otherwise:
