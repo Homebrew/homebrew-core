@@ -16,7 +16,8 @@ class Garble < Formula
     sha256 cellar: :any,                 x86_64_linux:      "e5f6dc61be1e6d53a9bf98cfc8caf8a1d223c55b0d191fc335d9b2dce288e47b"
   end
 
-  depends_on "go" => [:build, :test]
+  # `garble` refuses to run with a newer `go` than it was built with.
+  depends_on "go" => [:build, :test, :latest]
 
   deny_network_access!
 
