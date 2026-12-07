@@ -111,6 +111,19 @@ class GlibcAT213 < Formula
     # See https://www.yonch.com/tech/78-compiling-glibc
     ENV.append_to_cflags "-fno-stack-protector"
 
+    # Fix rtld.c: Error: operand type mismatch for `movq' with GCC 13
+    # Backport of:
+    # https://sourceware.org/git/?p=glibc.git;a=commit;h=b1ec623ed50bb8c7b9b6333fa350c3866dbde87f
+    inreplace "nptl/sysdeps/x86_64/tls.h", "IMM_MODE ((unsigned long int) value)", '"er" ((unsigned long int) value)'
+
+    # Fix undefined reference to `_dl_find_object' in the static `sln` and
+    # `ldconfig`: GCC 12 and newer's libgcc_eh.a finds unwind information with
+    # this glibc 2.35 function. They only unwind to print a backtrace on a
+    # fatal error, so report that there is none.
+    %w[sln ldconfig].each do |program|
+      (buildpath/"elf/#{program}.c").append_lines "int _dl_find_object (void *pc, void *result) { return -1; }"
+    end
+
     # Setting RPATH breaks glibc.
     %w[
       LDFLAGS LD_LIBRARY_PATH LD_RUN_PATH LIBRARY_PATH
