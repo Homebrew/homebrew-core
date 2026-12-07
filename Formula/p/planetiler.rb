@@ -11,8 +11,12 @@ class Planetiler < Formula
   end
 
   bottle do
-    manifest_sha256 "079617ec10c6dfd54e289169fcf950f946092c81d951037136530ad391a15b91"
-    sha256 cellar: :any_skip_relocation, all: "84bb2aad61b33f83dd0b8d7627946af8391ee578c6bd28b702d8f79c02de4fa3"
+    manifest_sha256 "24f016931ed0c2648d1b55f82f8d3b5c2cead3da04846323670e7bb6277a071b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de02eaf21a1219407cc9145db2b6fc5eced62c4c919d049dae4c2d3b2a6f1739"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c810d1d22fcb57173e3e4e81918a027f56eefc6498df17eb1854fa389170cb8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28fb63358f0092eb2e08576e4b57ccf11552a826ae3076863077dd4f5cfe15b2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "daa8b7fb77262837d5010ae8fd775960c20626736ef8ada001a2b3c31627c105"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3e469b4b6b94c4a588e4dcb550497652c7cfd43d8615fb180ac54cc725a575f0"
   end
 
   depends_on "go" => :build
