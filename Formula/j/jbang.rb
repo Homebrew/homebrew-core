@@ -1,8 +1,8 @@
 class Jbang < Formula
   desc "Tool to create, edit and run self-contained source-only Java programs"
   homepage "https://jbang.dev/"
-  url "https://github.com/jbangdev/jbang/releases/download/v0.144.0/jbang-0.144.0.zip"
-  sha256 "ca9127317a02fc5e75a41aec27e7aa5904a0b13d2e284d75d28b85c745c1b6a3"
+  url "https://github.com/jbangdev/jbang/releases/download/v0.145.0/jbang-0.145.0.zip"
+  sha256 "c3f279d43b9054c8a64d56b1fb64ddc68aced6c0b3989a1c2ae9792f617a3557"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,8 @@ class Jbang < Formula
   end
 
   bottle do
-    manifest_sha256 "02378715adaf8d2deb32ec0f2664848f499cdd53e21ea86952477884bfda0353"
-    sha256 cellar: :any_skip_relocation, all: "4b1f231522acfe3ff7be65fe8bca8feadde1e5a5694112e1a1e8e9cd53b11e61"
+    manifest_sha256 "989c4498d762e43eb46773036565b31a90456c1c45cc3563dcf90335500a09bd"
+    sha256 cellar: :any_skip_relocation, all: "c2809c8e7c7c7dbfaf60220cd3328672b9017624a41a860aac273feb2ad52ed9"
   end
 
   depends_on "openjdk"
