@@ -34,16 +34,16 @@ class StylishHaskell < Formula
 
   deny_network_access!
 
-  # Workaround to build with GHC 9.14
-  def args = ["--allow-newer=base"]
-
   def fetch
+    # Workaround to build with GHC 9.14
+    system "cabal", "v2-configure", "--allow-newer=base"
+
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
