@@ -11,13 +11,12 @@ class Libplctag < Formula
   end
 
   bottle do
-    manifest_sha256 "88844711c0e138c926af5e1d5a9a346aaefdb40d0771b130a26beb57bb973751"
-    sha256 cellar: :any, arm64_golden_gate: "b520aef7d1da7c69b0422c5af054d599009d0535734187a7aa73d15d55a3b732"
-    sha256 cellar: :any, arm64_tahoe:       "5565d31440ae59118983632ac8e0124dbd36246629d49becc4000334155894d3"
-    sha256 cellar: :any, arm64_sequoia:     "1d6cbb299e76c1dd24bb07a7731440fef65774c830ed27c70af9c5f48c797fdc"
-    sha256 cellar: :any, arm64_sonoma:      "3837c9a5047966c422dd421f5f774ad9771faed03fa9a51aff5025854cd3abf2"
-    sha256 cellar: :any, arm64_linux:       "faecea38c611a8d6a34d1a2775015ff3d9d8e793c95f9de8e6c12fc4b31f2dd7"
-    sha256 cellar: :any, x86_64_linux:      "3ab1018bf79facc3cf65e62cd6dfaf5a8195fa3e1928908eb5f0f670abb81a62"
+    manifest_sha256 "6f0ba3a0ae4a95e5c908547fb530d9a215c59534ab852b23e0dc3b82b8bf6bcb"
+    sha256 cellar: :any, arm64_golden_gate: "f7cc2e1032bd267ba735d6c680b7e6f5ffddc16d8fb14f039383cd7808198c39"
+    sha256 cellar: :any, arm64_tahoe:       "a1a4777648a9cdf79275419b2275e6bf9dc0c89ae2d4269f1349da1401b29e1e"
+    sha256 cellar: :any, arm64_sequoia:     "c4491a38a9ed5948585b72910083c5581482f3fc9fbf0b701e72a5eb148494df"
+    sha256 cellar: :any, arm64_linux:       "8a3df8cdfd65ccf82335ffab36d39f80eab411938db50740f20f85c14a06cdf0"
+    sha256 cellar: :any, x86_64_linux:      "fe653c423dab9cb810b19a3a095e355344904264fe42585e4db9ec8e98e37a8f"
   end
 
   depends_on "cmake" => :build
