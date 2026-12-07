@@ -1,18 +1,17 @@
 class Cpdf < Formula
   desc "PDF Command-line Tools"
   homepage "https://github.com/johnwhitington/cpdf-source"
-  url "https://github.com/johnwhitington/cpdf-source/archive/refs/tags/v2.9.3.tar.gz"
-  sha256 "21f33258f29458a31bd6dc6a0a327adb4b3d6db08fb278523412bc721df87d20"
+  url "https://github.com/johnwhitington/cpdf-source/archive/refs/tags/v2.9.4.tar.gz"
+  sha256 "36a218cc5c2117b02d7315855c028f65dcca4f40befa9e65685bdeeeaa577424"
   license "AGPL-3.0-only"
-  revision 1
 
   bottle do
-    manifest_sha256 "37a3c723863ce42d83acf7f70657c145b69ae3d2abc8fec27cd56f1fc12a42a0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8059499ca3542482e155c6ea99547f4c3c88bfe8b9f91f2c15761869add29670"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "103a0357ee1e1fa53298a81682317154757074fb9d0b965bab01a170d257487c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5beeaab1939e7b3765860942066bca2ac524c23a5b2eb2ed22ad7f2ce02d4f04"
-    sha256 cellar: :any,                 arm64_linux:       "460cf4edef075fdedb30647d948f2ea1a0f71de54664153b81ff437810b7422d"
-    sha256 cellar: :any,                 x86_64_linux:      "d434f1fce53557bcb3e5b253a75c857b655ff49bcd491e5e18d966f4af075c72"
+    manifest_sha256 "f851eae9fcefd55092eed86903f811021a1acd8c60f23c3fc25dde1b5b0c23b9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "858bc3b61755407f5331e27a95f393db5a4c1cc334b33f4a5452752d7a322ca7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "871c626dceb7083b8cb9b6532258fd87b5d59ea3b20f00e32ae736f1dc4eef8b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a338208368e7ba82e3581141beb9a86ececfb66557a2b108b3f6349208894c7"
+    sha256 cellar: :any,                 arm64_linux:       "f5192eb06c427a36dbdb5336927a5549b28efa6ddf50d9a9a2178668f64e0072"
+    sha256 cellar: :any,                 x86_64_linux:      "97b928f54df6b051e9051b6b0f79ee2258580ebe899381d2c43954825b7f3a6e"
   end
 
   depends_on "camlpdf" => :build
