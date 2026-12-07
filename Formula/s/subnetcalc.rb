@@ -1,8 +1,8 @@
 class Subnetcalc < Formula
   desc "IPv4/IPv6 subnet calculator"
   homepage "https://www.nntb.no/~dreibh/subnetcalc/index.html"
-  url "https://github.com/dreibh/subnetcalc/archive/refs/tags/subnetcalc-3.0.0.tar.gz"
-  sha256 "cafbb79b5646abc1193e0376b888ae85de96911b6153bb155b869c66f5b67753"
+  url "https://github.com/dreibh/subnetcalc/archive/refs/tags/subnetcalc-3.0.1.tar.gz"
+  sha256 "26cc28a101560f512b9e971ba6c453ecd8d95260a589ae4b192bdab65794754a"
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/subnetcalc.git", branch: "master"
 
