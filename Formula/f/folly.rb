@@ -1,19 +1,19 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
   homepage "https://github.com/meta/folly"
-  url "https://github.com/meta/folly/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "38b3f75741595be23eb136e88bd888ada29efa860c94927e1b3d43514b9706f3"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    manifest_sha256 "714e66b50e6baf093eae254ec84ed29b372c06bedc1e68c74aa27bbe005ace1f"
-    sha256 cellar: :any, arm64_golden_gate: "9820b710d578d9781f40bc0130132c941d7094bcfa28ae9063ccf7e7d9a2df3f"
-    sha256 cellar: :any, arm64_tahoe:       "e9c6b55d1088958b2dc9b1ad2ed1c55f464caf4486b7df7abb95d880eb327485"
-    sha256 cellar: :any, arm64_sequoia:     "35c5c667d18314e0f6548d19a17066e7860ed11a39807b3f0e5e1428c5887d6c"
-    sha256 cellar: :any, arm64_linux:       "d1821ba1cce384707698d5d0334971e93f9c8ff9dc3d808281274830045ca534"
-    sha256 cellar: :any, x86_64_linux:      "6ca2b8dfbe68691216eefa63a2b13ccfd97b18da2e44ccf6df36ec4a28f7062a"
+    manifest_sha256 "484a89dc4b7db5bfab74fbb32679978a827a349a083445b8f75f79c0fe89dabf"
+    sha256 cellar: :any, arm64_golden_gate: "39ff58fe3d2d11bbf0c921525aafde6cccaf31bebb635cfdbe7bf9fa992599a4"
+    sha256 cellar: :any, arm64_tahoe:       "da85171a444ab443d77eacf6feda28fd76029070f50f2744668154318341ca74"
+    sha256 cellar: :any, arm64_sequoia:     "a9ce7d711875a2eb22c262c71b6c2d6d1a2fee5dc8455c214640f6ad101e6911"
+    sha256 cellar: :any, arm64_linux:       "dece36c45e596a5daf06fe0dca4f6c434ec13f0f111d6ff7d596c2b85d634057"
+    sha256 cellar: :any, x86_64_linux:      "c9998961bd178162dbd18113ab50eb95913e5ae9234cb7938890f96fe61d159a"
   end
 
   depends_on "cmake" => :build

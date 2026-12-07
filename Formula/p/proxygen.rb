@@ -1,8 +1,8 @@
 class Proxygen < Formula
   desc "Collection of C++ HTTP libraries"
   homepage "https://github.com/meta/proxygen"
-  url "https://github.com/meta/proxygen/releases/download/v2026.11.30.00/proxygen-v2026.11.30.00.tar.gz"
-  sha256 "4335ae4fab2a7c2ff34ed596e18ee3900d72eb9146e9dd6dd3e634c62b1a25ee"
+  url "https://github.com/meta/proxygen/releases/download/v2026.12.07.00/proxygen-v2026.12.07.00.tar.gz"
+  sha256 "b32307d04744fb16e348277adc753a0ec962ab0f2be1ff65902f4d0c2e4eccc1"
   license "BSD-3-Clause"
   head "https://github.com/meta/proxygen.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Proxygen < Formula
   end
 
   bottle do
-    manifest_sha256 "6707ab79123429bb44ddaea63bd6b13e8de46028b1627234cbac51d1b06f6bec"
-    sha256 cellar: :any, arm64_golden_gate: "d51b46bc9bdb8ccb64db8d0b11028d5451be4240d80947f10e23c6e7001c8716"
-    sha256 cellar: :any, arm64_tahoe:       "b0d8e9e082caa1446bbf29f53a4ba046b2c24bbe4358dad38a0820f634e6a0e2"
-    sha256 cellar: :any, arm64_sequoia:     "e44c6f34c8094e651050ab910273ade29711368be1b2e1c9b1d81bd8ca7c3e93"
-    sha256 cellar: :any, arm64_linux:       "5f84b174c339f5e97c56943afeb3e6992fc3e51d6f6d633320791bec15088202"
-    sha256 cellar: :any, x86_64_linux:      "502d8ab0012576e0cccb9d1d815a0591488a7b89a1fe298a8f2d2c95775c7991"
+    manifest_sha256 "2aeec0aa99d1fc7baf3a64c9479255c3c7f76524202f92324480b5f6c8fd34e1"
+    sha256 cellar: :any, arm64_golden_gate: "490b05f964be7b963fa23184b28853051ddb6fa5697cdc2195cd7fe0cb5e38c4"
+    sha256 cellar: :any, arm64_tahoe:       "ff35892be7b3ee7ba55d2df6bf6abfad7b18504526cba9aa21c6c7187675859e"
+    sha256 cellar: :any, arm64_sequoia:     "303b2e4abf420e0e9f7a7037b7bfd6ce63b60a9443d82fb7fabfc3d1f2be747d"
+    sha256 cellar: :any, arm64_linux:       "6c5311530ca4dc56f0c6a5b57aed03f15b514f9751ed42a6b3029b5a320250dc"
+    sha256 cellar: :any, x86_64_linux:      "37214822a9e737d50f4602efab048f1bd5b98deea0c22eb637a28a1cc0b7f5f6"
   end
 
   depends_on "boost" => :build
