@@ -2,8 +2,8 @@ class Tile38 < Formula
   desc "In-memory geolocation data store, spatial index, and realtime geofence"
   homepage "https://tile38.com/"
   url "https://github.com/tidwall/tile38.git",
-      tag:      "1.38.0",
-      revision: "e6e0c39b5e7be578cc1aafd17751fe81c286e8b1"
+      tag:      "1.39.0",
+      revision: "091dd6b27af600b071538180155ed708619bb4fb"
   license "MIT"
   head "https://github.com/tidwall/tile38.git", branch: "master"
 
