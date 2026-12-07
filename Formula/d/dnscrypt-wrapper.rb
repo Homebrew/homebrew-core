@@ -8,16 +8,13 @@ class DnscryptWrapper < Formula
   head "https://github.com/Cofyc/dnscrypt-wrapper.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a8e0cd4d3fcc1249b87cdb6b160b86cddf2b9eef9df21dc223aaed70511a6bdc"
-    sha256 cellar: :any,                 arm64_golden_gate: "c1f276203cd1c315fc45d6870f97965f4f0decb931532d83e0dad9f4174767de"
-    sha256 cellar: :any,                 arm64_tahoe:       "155ae1204059e3966a89fc6a1da59af00637662f7cb96e2d7a37a7439676a659"
-    sha256 cellar: :any,                 arm64_sequoia:     "c044e99092e598b8ae1ea0415864f0f8220949113fdc23e79ac9182ac9932ef9"
-    sha256 cellar: :any,                 arm64_sonoma:      "a031227485010c215196c1cdd275763f4e99fb7a6cb4c312008e1700beb2c70e"
-    sha256 cellar: :any,                 sonoma:            "bc437509b36ffd78cb7e5f560ae00ebcefe8c63790ce6cebe11e739d985a1729"
-    sha256 cellar: :any,                 ventura:           "1aeb1619be4bfddebbe11aae4cd7763e045e76f7002426291c2b3d41b2d4db68"
-    sha256 cellar: :any,                 monterey:          "5ef765f7940b89b56f2fe21d5d540c1dc35f4c710292bd046b172b405b2f0814"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6bab5cbaa538d70c74a6f741af979309edac5bcd368abb34e2d41cbe4280d14f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dfaec9e6087a736aabf33b3a638e6133e7da8fc76700d2404bd29e5b33ec5380"
+    rebuild 1
+    manifest_sha256 "28ec2b385a183bef8d963dd640f2e42afa0f0e98903ae51e87dc02af57612ce0"
+    sha256 cellar: :any, arm64_golden_gate: "f15cd0347a1e3fedb16e8229748d5fe9e5f13dc47b9a341ae85197fdd10eed91"
+    sha256 cellar: :any, arm64_tahoe:       "f4e58edbef34a5468a6d047218b5f4adf9f6e774b7713f12394e1183d579d7d8"
+    sha256 cellar: :any, arm64_sequoia:     "defccac6e9ed1824faa1656cd0f3572fccec88f1438a423171e0288912ad6d6e"
+    sha256 cellar: :any, arm64_linux:       "1bcdb1e43541c48b5d0e42233b6843bee5c70a2bed556d12fe94e50654dfa924"
+    sha256 cellar: :any, x86_64_linux:      "4cdfd453c7222ca83e7c6e31a506c0151a90695e5bdf4ee8dc3b4b27f15c1e0c"
   end
 
   depends_on "autoconf" => :build
