@@ -11,8 +11,8 @@ class ClosureCompiler < Formula
   end
 
   bottle do
-    manifest_sha256 "740cd73c72c8c068f4036c2082fd6c65bedcaa618647bacb44df69e38bf28c4d"
-    sha256 cellar: :any_skip_relocation, all: "cd576779b29b7869607e97c30270de7b9fe696da20b0d78e344b1f085d25d7ba"
+    manifest_sha256 "f7b3d351512dc9ad9f0e553b95775b256d325cedd1fe15a6dec35160f2e944f8"
+    sha256 cellar: :any_skip_relocation, all: "262d02fc3591738ff4088f1c813bc70fe7663bb40ff0bd806eabc1ed5c3b53eb"
   end
 
   depends_on "openjdk"
