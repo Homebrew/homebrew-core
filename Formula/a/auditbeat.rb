@@ -2,18 +2,18 @@ class Auditbeat < Formula
   desc "Lightweight Shipper for Audit Data"
   homepage "https://www.elastic.co/beats/auditbeat"
   url "https://github.com/elastic/beats.git",
-      tag:      "v9.5.7",
-      revision: "9455ccba703306aae4ed36b86a03976c963c0186"
+      tag:      "v9.6.0",
+      revision: "65c673ed2474c0d30a862712d7d5289c0f169e9a"
   license "Apache-2.0"
   head "https://github.com/elastic/beats.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7309e6706493b90176b613f05799a07dd3e601e1e0f20b2df7ce54e3a238e4fc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aab15756dc41057aabb28f6c189c8cb9b50a575f2787fe9e7dbbcbdf5da41911"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "adc4cbf084f2ed3de38ebd3d05333ac75fe67da5c9b57e1a1587276726f0b395"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7eb483d1fb42e453a614f8d2c41056023cd0380441287b7b365686f0b5fce24e"
-    sha256 cellar: :any,                 arm64_linux:       "67938cd4baa9c4e3d467dc0f9ba375910e342f62e89022e613f782ef303644a3"
-    sha256 cellar: :any,                 x86_64_linux:      "2870393ca4f106fab88c1eaec1c210892e5e5014b63c3d2bdb9044efecbf9469"
+    manifest_sha256 "0b9ce61b16a207488514cffdd49b324dd9b84aab5c57170c89c2aa269c12950d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79710f647a603f5f1b54a9ffd1c8003c1ac5ceb88f8cc524aa07392c91096149"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "da47d5880adacf54ed9b0e476bbc385a559d8191b4bff2382a02c82d29bdb0e6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "778d4f565a3df3efa47ce025b6582ac8530cd10c857710598483108cc1281b87"
+    sha256 cellar: :any,                 arm64_linux:       "ca6ee4389e772fe084fd613c238f2d8ca29286220ecd66ca58f713f58577b4be"
+    sha256 cellar: :any,                 x86_64_linux:      "87802c19e33f3183b3433a6649c0bedc53d5f1682767f898089db12bdad982ff"
   end
 
   depends_on "go" => :build
