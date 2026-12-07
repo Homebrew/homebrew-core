@@ -7,12 +7,12 @@ class DexterLsp < Formula
   head "https://github.com/remoteoss/dexter.git", branch: "main"
 
   bottle do
-    manifest_sha256 "efa32816eceff141de4c4e275142b6eaac4ab4856cbb162fa7694b8a214f67f5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c66e4e613f241aa3265f2ae0a56a665b1a0b5904f54920cf335c68e1b25ce210"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3a3e835cf020d0c3d194bddc69e9e5382f23eb6f9645f62db31347dcfa3f5a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93657f0be80d0916e917f4254f9acfbe25b04fef9e84fba1b2214b9072fbff07"
-    sha256 cellar: :any,                 arm64_linux:       "3775ffeeccd33f8c466c71c31ec0f7febb98315b7cc46de63e831f309b54a384"
-    sha256 cellar: :any,                 x86_64_linux:      "8f66893c5ff5475af586954910c0082f4ce93e7989f895911825182a49681e57"
+    manifest_sha256 "5f57957a5e2a26e4e15491779410093fcbd877dde4c66d0458fa701a99061b61"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b0988a3ad34d7438bea5913473524456eabe1e8a1ad418f9ba1dc9feb0cc4203"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7357e83de2afa8184fb7308988e3b740f148cf973df2f6a0a447ee60f2d01d57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "574b9451aa7a318e3750d531eeb793ed5ddb48b576f479d5418c465d55a88ec4"
+    sha256 cellar: :any,                 arm64_linux:       "3c2bb9ff71ed6d0ce14db55ef3cc1713722058ffb698165386524e3f88ca31f3"
+    sha256 cellar: :any,                 x86_64_linux:      "b928db3ce4e4b6c964c932eec708859ed990cd2e7b40b6e4eea6c10d142531a2"
   end
 
   depends_on "go" => :build
