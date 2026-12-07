@@ -3,18 +3,17 @@ class Trzsz < Formula
 
   desc "Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux"
   homepage "https://trzsz.github.io"
-  url "https://files.pythonhosted.org/packages/c1/8f/f99cd5ad86d07a13885a78a83edf95bb8b9ff254d3b8c25b4437b6c35b49/trzsz-1.1.7.tar.gz"
-  sha256 "72c7dc2b28e417101ccf8bf59e4fb0d28f4d54cbeb5acd5d08c4d6968e2ca6af"
+  url "https://files.pythonhosted.org/packages/72/72/3dd57cbecaff856f8881b3ab60cf34ac2319fd3484c4d1d91fa1df87a66a/trzsz-1.1.8.tar.gz"
+  sha256 "00cf96e3baf73904e0c48037d1dd6faf37242218612c0736eac81e4c092f51be"
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a2588d1ada8310b9e9aa57615f53254ff232f2586ba70b56053ec8d87fb161ca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b849158b67971110b9d8f407b583ca872faf3c8fe34c4c5dfbdcc1ee79d0d628"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d07fc8f0ea203b4b3256ddb4f86c21319130317d1486058862e75b6cc5780ee8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43bbe239f66e93a82c1726608575ddda47d0975130f6033ad0587c0f5d3fc8ad"
-    sha256 cellar: :any,                 arm64_linux:       "380b3410682f83fba71d99494a192f9cfb01738e586e6e05311de19369f6fd37"
-    sha256 cellar: :any,                 x86_64_linux:      "979d84676108503428ca5826bf9edb11961924def7bdfab297ea0c4759e1bdfb"
+    manifest_sha256 "a3b1c27415a084c0e479573dc97af0b71e7ca4d1be0fb8c35470d10753e5b915"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "119c46b5e0526f9dfe1a29db59e317e3479a6f4992906ecb4c162b3b09506a7f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d1fe94101e2412a373ebad8beffce0cb51ec4d3c130853a0ca0d4788690a9c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0100f54b432e0463b040d8650e74f555138e361ba8dd9e33d43e0b7ee782487a"
+    sha256 cellar: :any,                 arm64_linux:       "642aa32d1b72d27b653bd4f7c050321a2ca59709a5fc8495afc6bab7dc4f1d19"
+    sha256 cellar: :any,                 x86_64_linux:      "a9e9000c24ab65cdbfa47a8108749ce4fe8dfd7b6cd582c42868634c514affc1"
   end
 
   depends_on "python@3.15"
@@ -24,8 +23,8 @@ class Trzsz < Formula
   pypi_packages extra_packages: "trzsz-iterm2"
 
   resource "iterm2" do
-    url "https://files.pythonhosted.org/packages/e2/be/ce305245d48e43d014d5de6fa4df05ed5900e50c24830b69ea26eca8e358/iterm2-2.25.tar.gz"
-    sha256 "19a214bc27e780265527edd99403297432b1611ff2b8213b4675b25d646cb4a8"
+    url "https://files.pythonhosted.org/packages/a9/39/ab8e62119a99cb46ccf315ae0282ea7537cc550c66a9dfdae5fc9f57b3b4/iterm2-2.33.tar.gz"
+    sha256 "dc04a799e125d058f18b378f190258e459ed7dba8c3abdacc283d7112e5e1b80"
   end
 
   resource "protobuf" do
@@ -34,23 +33,23 @@ class Trzsz < Formula
   end
 
   resource "trzsz-iterm2" do
-    url "https://files.pythonhosted.org/packages/41/c6/a8b16af3a7a2e0b85ceb1d270e4493edb464af7144c8f49a5ade2bf9f45a/trzsz_iterm2-1.1.7.tar.gz"
-    sha256 "2d93969c57df4642a92e44bdf960b2b0c5fad07f4111b9045c33b920abccbc41"
+    url "https://files.pythonhosted.org/packages/8b/f1/aa2dde485e3b37db9e2b556a6cf9a466268011a598b906a12a768e0f0202/trzsz_iterm2-1.1.8.tar.gz"
+    sha256 "529ca8c89afc9a4d50f61e3308e74cec664c41602a00b0765de6514fa686e867"
   end
 
   resource "trzsz-libs" do
-    url "https://files.pythonhosted.org/packages/fb/4d/017a7455f9bba3649a09272877f576e80968adf8b592b3469c7f72d49247/trzsz_libs-1.1.7.tar.gz"
-    sha256 "287e3005d8ae14f7b0bbda8808f3fd5e4ca401e5d86e7e5ac53b88acedcd9f60"
+    url "https://files.pythonhosted.org/packages/b3/41/937ca7e5d8beea75f525b1ee2f96404b632b196897eb05f11b05713e675b/trzsz_libs-1.1.8.tar.gz"
+    sha256 "05548327c4e0b1fb66debee0d18b2a5598ab006a7aa312f4bc987694e3e92f8c"
   end
 
   resource "trzsz-svr" do
-    url "https://files.pythonhosted.org/packages/70/26/41da498a42038f11019738f0454428c963638b8feea98744a14e341b07ee/trzsz_svr-1.1.7.tar.gz"
-    sha256 "2261a2ae2324b050524465e306a30ddf6ede6a1aeb1a4eac6423414044fd7599"
+    url "https://files.pythonhosted.org/packages/65/b3/12d88e9fa055ed16b0007986d1a76cb2c7128aefa2c58b82d83b8d3d6c6d/trzsz_svr-1.1.8.tar.gz"
+    sha256 "d69d6bcf09f67022a9b3bbb8b29cb06d90329de50c3278f1a51b402adc7f4d20"
   end
 
   resource "websockets" do
-    url "https://files.pythonhosted.org/packages/01/89/3f825ab71c242fffb62ea8fe638741c290f62f8d7aadf8125ff897747af3/websockets-17.2.tar.gz"
-    sha256 "36c2fb94c990cc2545143b12690e2de6c16300f9dbe5b4f33fa300cf57dc8792"
+    url "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
+    sha256 "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb"
   end
 
   def install
