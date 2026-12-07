@@ -1,8 +1,8 @@
 class Cpi < Formula
   desc "Tiny c++ interpreter"
   homepage "https://treefrogframework.github.io/cpi/"
-  url "https://github.com/treefrogframework/cpi/archive/refs/tags/v2.2.4.tar.gz"
-  sha256 "a8b86198eefcf262e8831e9691eb69d15b9b514aba282f28f471bb0fe7e54c36"
+  url "https://github.com/treefrogframework/cpi/archive/refs/tags/v2.2.5.tar.gz"
+  sha256 "5a59c1b7a41312278ad9207bfa5ea27e2a21c2de80096687900a36f9762ade0e"
   license "MIT"
   head "https://github.com/treefrogframework/cpi.git", branch: "master"
 
