@@ -8,13 +8,12 @@ class Trzsz < Formula
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a2588d1ada8310b9e9aa57615f53254ff232f2586ba70b56053ec8d87fb161ca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b849158b67971110b9d8f407b583ca872faf3c8fe34c4c5dfbdcc1ee79d0d628"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d07fc8f0ea203b4b3256ddb4f86c21319130317d1486058862e75b6cc5780ee8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43bbe239f66e93a82c1726608575ddda47d0975130f6033ad0587c0f5d3fc8ad"
-    sha256 cellar: :any,                 arm64_linux:       "380b3410682f83fba71d99494a192f9cfb01738e586e6e05311de19369f6fd37"
-    sha256 cellar: :any,                 x86_64_linux:      "979d84676108503428ca5826bf9edb11961924def7bdfab297ea0c4759e1bdfb"
+    manifest_sha256 "a3b1c27415a084c0e479573dc97af0b71e7ca4d1be0fb8c35470d10753e5b915"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "119c46b5e0526f9dfe1a29db59e317e3479a6f4992906ecb4c162b3b09506a7f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d1fe94101e2412a373ebad8beffce0cb51ec4d3c130853a0ca0d4788690a9c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0100f54b432e0463b040d8650e74f555138e361ba8dd9e33d43e0b7ee782487a"
+    sha256 cellar: :any,                 arm64_linux:       "642aa32d1b72d27b653bd4f7c050321a2ca59709a5fc8495afc6bab7dc4f1d19"
+    sha256 cellar: :any,                 x86_64_linux:      "a9e9000c24ab65cdbfa47a8108749ce4fe8dfd7b6cd582c42868634c514affc1"
   end
 
   depends_on "python@3.15"
