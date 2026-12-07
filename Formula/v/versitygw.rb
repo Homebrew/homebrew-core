@@ -1,8 +1,8 @@
 class Versitygw < Formula
   desc "Versity S3 Gateway"
   homepage "https://www.versity.com/products/versitygw/"
-  url "https://github.com/versity/versitygw/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "97d35b99ce46c23c56723dbc46526de17b3b23e33b00e8044e9e3f420a3927c4"
+  url "https://github.com/versity/versitygw/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "e6d0d149767e2b11862ebaec16f785f480ba2e423a60f16f2134fd941d7d6cf4"
   license "Apache-2.0"
   head "https://github.com/versity/versitygw.git", branch: "main"
 
