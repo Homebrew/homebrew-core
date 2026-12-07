@@ -1,8 +1,8 @@
 class Traefik < Formula
   desc "Modern reverse proxy"
   homepage "https://traefik.io/"
-  url "https://github.com/traefik/traefik/releases/download/v3.8.0/traefik-v3.8.0.src.tar.gz"
-  sha256 "50d67f39530225c4b8cd40ae97e85200ff3ee3e1e3860a5f970383a9f240e1a5"
+  url "https://github.com/traefik/traefik/releases/download/v3.8.1/traefik-v3.8.1.src.tar.gz"
+  sha256 "1643f6e1443c72b920b2e1860d7d07d811a80cddd3a2c9b5789e40753fe98478"
   license "MIT"
   head "https://github.com/traefik/traefik.git", branch: "master"
 
