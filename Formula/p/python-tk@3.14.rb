@@ -1,8 +1,8 @@
 class PythonTkAT314 < Formula
   desc "Python interface to Tcl/Tk"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
-  sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
 
   livecheck do
@@ -10,12 +10,12 @@ class PythonTkAT314 < Formula
   end
 
   bottle do
-    manifest_sha256 "ac8654aaf5b3104c11d5dea19d0da512453c1b29ef9c74a4e2abc3f1a6a1d525"
-    sha256 cellar: :any, arm64_golden_gate: "c74bc9b010d0c1d2f289748e3240c4e4d51e16fc21a211748abdabc95651f044"
-    sha256 cellar: :any, arm64_tahoe:       "49566822b55b9e97807a03ac9dc822721ecb75b580305e41bdd3186f0450d579"
-    sha256 cellar: :any, arm64_sequoia:     "e935259b4037dff9e4210661431a131dd7ace1e130d11f9fdaaccb8b5d070a97"
-    sha256               arm64_linux:       "40f407cf9897886dfaf17689982724b9f7411e5bf290e5d85cb2164743c468b6"
-    sha256               x86_64_linux:      "6178c4db46935e9f3d9b4578f55e93f7987b527d1fa18046dd252964a3f3be6d"
+    manifest_sha256 "4ff8f68acd74c672f6997a08b0124beeed66844b1e5c64a5013393d44ec21af3"
+    sha256 cellar: :any, arm64_golden_gate: "2c1fda7e41c7ca2927b7e8089a05fbf8da3eb6c53842d142de482ece18210ff1"
+    sha256 cellar: :any, arm64_tahoe:       "e5e2c84e919a90786228c9099624ff6d5a23fc2123e29f5897092c11018632f3"
+    sha256 cellar: :any, arm64_sequoia:     "2d8f80bfbd273b3542849b8c7a349e50b80252f4540f6e484bcf43b3efd0c05b"
+    sha256               arm64_linux:       "6d7a489373dc1f88980d609c89d80a3b79023b440118d60d6a9fa084bb91a875"
+    sha256               x86_64_linux:      "5a2449284a039a0967e6967806ebedb584c3884c45757bb15e2f0c60cb6d2369"
   end
 
   # https://devguide.python.org/versions/#versions
