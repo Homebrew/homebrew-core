@@ -13,13 +13,12 @@ class Librist < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "98f2bacda89d0008a3c4b22f3039044208c396e6aef92cdb9ec522d9efec782d"
-    sha256 cellar: :any, arm64_golden_gate: "c752266fb4814a60518c578a17fb741d637b3553c29880464ccae428af599181"
-    sha256 cellar: :any, arm64_tahoe:       "d53fe875d0331485ee81cf492045ba8cf5551e596299104fc428666bdd328a8d"
-    sha256 cellar: :any, arm64_sequoia:     "eb3efefc1292c5e105f3fa8e585d229a5cd9b853f97603acbbe26445faafe342"
-    sha256 cellar: :any, arm64_linux:       "301e312087c08d893a3f6fe428932d134059d10d6d1b25c9060f2f982e892bb2"
-    sha256 cellar: :any, x86_64_linux:      "0307064edb0c463e4c4fad1649dfd2de9eaf6faf1863a91fe6e45abf5e290564"
+    manifest_sha256 "73ed90f901020ae5917e26826f7b2c049106211d0545d188cd8392eb5b42b0b0"
+    sha256 cellar: :any, arm64_golden_gate: "e9764a02c4cbb6977dc0c4812694b463c1e627cdac5ea340d4c409cea3c40b67"
+    sha256 cellar: :any, arm64_tahoe:       "841424150ad66b41cbd3dc00bc2651fd82a30059e56b58691a3dfa0df1180167"
+    sha256 cellar: :any, arm64_sequoia:     "81b5dbb422327d14f6bd0d876f381a29754dc94af8af9a3c5ad058060532070a"
+    sha256 cellar: :any, arm64_linux:       "722f4c9fb68efb69a615447f16cecedfde4e092be147a66e78b4398933472bdf"
+    sha256 cellar: :any, x86_64_linux:      "7a0d359cda75a99010a4bbfeb68314cb4dceae9cd40f2d1dd668412bbca0f65e"
   end
 
   depends_on "meson" => :build
