@@ -1,8 +1,8 @@
 class Veccore < Formula
   desc "C++ Library for Portable SIMD Vectorization"
   homepage "https://github.com/root-project/veccore"
-  url "https://github.com/root-project/veccore/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "1268bca92acf00acd9775f1e79a2da7b1d902733d17e283e0dd5e02c41ac9666"
+  url "https://github.com/root-project/veccore/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "1604eee2775d32bceb80d673f4e3c58d3239d947940d0f3fb49c8fb2591e75a8"
   license "Apache-2.0"
   head "https://github.com/root-project/veccore.git", branch: "master"
 
