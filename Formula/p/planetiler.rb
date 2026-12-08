@@ -1,8 +1,8 @@
 class Planetiler < Formula
   desc "Flexible tool to build planet-scale vector tilesets from OpenStreetMap data fast"
   homepage "https://github.com/onthegomap/planetiler"
-  url "https://github.com/onthegomap/planetiler/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "8c8dbdbc4d5a2d75260d01c060ae2fb8f89516fb671868dd65eaab6d06eea6e5"
+  url "https://github.com/onthegomap/planetiler/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "90a779783d4c55d64c25f534ff4024482ab299d336e5db5949836b026ff02fc4"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Planetiler < Formula
   end
 
   bottle do
-    manifest_sha256 "24f016931ed0c2648d1b55f82f8d3b5c2cead3da04846323670e7bb6277a071b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de02eaf21a1219407cc9145db2b6fc5eced62c4c919d049dae4c2d3b2a6f1739"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c810d1d22fcb57173e3e4e81918a027f56eefc6498df17eb1854fa389170cb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28fb63358f0092eb2e08576e4b57ccf11552a826ae3076863077dd4f5cfe15b2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "daa8b7fb77262837d5010ae8fd775960c20626736ef8ada001a2b3c31627c105"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3e469b4b6b94c4a588e4dcb550497652c7cfd43d8615fb180ac54cc725a575f0"
+    manifest_sha256 "45673e2b78d5516724c47c6f1cdcaab6c91444148fafcda714ddc6bcd5fa3b16"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7834d18c4a400ed2dee80e9477f627de67c1f94358c35b3656464a344aeb09f4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04162cc4b9f25044436a63f72f5e253cd67f505730a880ef3795e0b11e94bcc7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d4e0e90f93ad02ecae1ceac2afe1990da312928b604d54d6c4b4b1716779502"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3a2a260c29622a0de43c39528bbb833af4761358c1ca93c52deb3320e34177bd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b8883415c3960390eb5d608dd10a59c23c020411012be25d0d19363b3d0caeca"
   end
 
   depends_on "go" => :build
