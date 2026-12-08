@@ -1,8 +1,8 @@
 class Baml < Formula
   desc "Programming language for agents"
   homepage "https://boundaryml.com/"
-  url "https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.0.tar.gz"
-  sha256 "7c556f8435d6c75373fc32d06644e4f804a2fe87a40926218477e99a91d0107f"
+  url "https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.1.tar.gz"
+  sha256 "c577dc73dcdc69c287116fe5480d39f4ba84d61226e19e326c39207f8ed826c5"
   license "Apache-2.0"
   head "https://github.com/BoundaryML/baml.git", branch: "canary"
 
@@ -26,9 +26,9 @@ class Baml < Formula
 
   # Create missing output directories when packaging the wrapper.
   patch do
-    url "https://github.com/BoundaryML/baml/commit/39c90ee562a211994e3a094835af29ddeb0a6e47.patch?full_index=1"
-    sha256 "636cd772379cf84f96ded75de12aed24947ef702a5c73cf701444879da9cfad5"
-    type :unofficial
+    url "https://github.com/BoundaryML/baml/commit/666885a7b9ae4f75db9062091b5d6d07cbebb86f.patch?full_index=1"
+    sha256 "bc3166312ac861bc0b280e7977b83f137fc37525ac27a3a8ad36681fb5495047"
+    type :backport
     resolves "https://github.com/BoundaryML/baml/pull/5664"
   end
 
