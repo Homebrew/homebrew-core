@@ -3,8 +3,8 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/bf/c8/1cc32054fc3603d3a427d1a5fa5f89945bd670f657026d736b036a176a96/schemathesis-4.35.1.tar.gz"
-  sha256 "3824a300512c8172fd1ebe00b458f15dcd15398d9bcda311135c2a41a705f3f0"
+  url "https://files.pythonhosted.org/packages/32/b1/7b1808832cfa469e78692fa95bc0db35978295e68f7ed3d60b5bef589a9e/schemathesis-4.35.2.tar.gz"
+  sha256 "80c9db982f8fb52464b0f57db371970344dc748b36cd46bc2b55fda5bba0cc32"
   license "MIT"
 
   bottle do
@@ -72,8 +72,8 @@ class Schemathesis < Formula
   end
 
   resource "jsonschema-rs" do
-    url "https://files.pythonhosted.org/packages/f9/68/d0d4473e875a27271161cbb0830f1c0b87ceb6edf17121988e107f29cd48/jsonschema_rs-0.64.1.tar.gz"
-    sha256 "3ee6284aea1d8b85092d6ef93a678f4de6e0d6d2ab7fc22ac9e44ef7d6b8a62a"
+    url "https://files.pythonhosted.org/packages/2d/90/a3bef38feb8e0150aed9e79f18aa6884fe0fa8a723c89599818824e1e13c/jsonschema_rs-0.65.0.tar.gz"
+    sha256 "2e5857a74a8f898614b0748b638a8f9e6efb7469fa6c12760ba1f987ed7c7547"
   end
 
   resource "markdown-it-py" do
