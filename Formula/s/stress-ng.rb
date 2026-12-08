@@ -1,8 +1,8 @@
 class StressNg < Formula
   desc "Stress test a computer system in various selectable ways"
   homepage "https://github.com/ColinIanKing/stress-ng"
-  url "https://github.com/ColinIanKing/stress-ng/archive/refs/tags/V0.22.02.tar.gz"
-  sha256 "860004ce7484311b3296fc52796fbbc34dfb7f644a769bbd4e03935b7a1b0ccb"
+  url "https://github.com/ColinIanKing/stress-ng/archive/refs/tags/V0.22.03.tar.gz"
+  sha256 "b08a98459fd4570f0638315dd88ae0b29e117d19e46651349d81997a25335fc4"
   license "GPL-2.0-or-later"
 
   livecheck do
