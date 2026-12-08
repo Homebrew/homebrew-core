@@ -12,8 +12,8 @@ class JdnssecTools < Formula
   end
 
   bottle do
-    manifest_sha256 "d84cf93ece7f021946718736a74935715a6f2034bb1e4c20c45c523514b5bd3f"
-    sha256 cellar: :any_skip_relocation, all: "335b0bdd8d56fab77cfad389f7b53ee11b21c9af83df56cef1c80463b48b1401"
+    manifest_sha256 "310143d6a3467751e442d24137516b440db6fe6ab87d5ec36fdf8465872a58b7"
+    sha256 cellar: :any_skip_relocation, all: "41f1cc927156d69a47c7fa326aaac69478a8a290a2d99bc50be603b113b4a5ae"
   end
 
   depends_on "openjdk"
