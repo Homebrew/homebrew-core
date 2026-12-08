@@ -98,13 +98,41 @@ class Bun < Formula
     type :unofficial # mostly a backport but some differences for stable Rust
   end
 
-  # Performing a manual shallow git clone since a full clone of WebKit repo is ~18GB in size
-  # and brew's unpack strategy will duplicate a resource requiring over 36GB of disk space.
-  # This exceeds limit of GitHub-hosted runners. A shallow git clone is instead ~7GB.
-  def fetch_webkit
+  allow_network_access! :test
+
+  def fetch
+    resource("bootstrap").stage("bootstrap")
+    inreplace "scripts/prefetch-deps.ts", 'webkit: "prebuilt"', 'webkit: "local"'
+    system "./bootstrap/bun", "scripts/prefetch-deps.ts", buildpath/"bun-prefetch"
+    system "./bootstrap/bun", "install", "--frozen-lockfile", "--ignore-scripts"
+    system "./bootstrap/bun", "install", "--frozen-lockfile", "--ignore-scripts", "--cwd=packages/bun-error"
+    system "./bootstrap/bun", "install", "--frozen-lockfile", "--ignore-scripts", "--cwd=src/node-fallbacks"
+
+    # Cargo dependency resolution needs lolhtml and rust-argon2 unpacked.
+    # These were downloaded to a hashed filename by prefetch-deps.ts.
+    {
+      "lolhtml"     => "oven-sh/lol-html",
+      "rust-argon2" => "sru-systems/rust-argon2",
+    }.each do |dep, repo|
+      commit_var = dep.upcase.tr("-", "_") + "_COMMIT"
+      commit = File.read("scripts/build/deps/#{dep}.ts")[/#{commit_var} = "(\h+)"/, 1]
+      file = Digest::SHA256.hexdigest("https://github.com/#{repo}/archive/#{commit}.tar.gz")[...32]
+      dest = (buildpath/"vendor"/dep).mkpath
+      system "tar", "-xzmf", "bun-prefetch/by-url/#{file}", "-C", dest, "--strip-components=1"
+    end
+
+    ENV["RUSTC_BOOTSTRAP"] = "1"
+    rust_std_manifest = formula_opt_lib("rust")/"rustlib/src/rust/library/std/Cargo.toml"
+    system "cargo", "fetch", *std_cargo_fetch_args
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", rust_std_manifest
+    # Remove these to make sure build script applies Bun's patches during install
+    rm_r(["vendor/lolhtml", "vendor/rust-argon2"])
+
+    # Performing a manual shallow git clone since a full clone of WebKit repo is ~18GB in size
+    # and brew's unpack strategy will duplicate a resource requiring over 36GB of disk space.
+    # This exceeds limit of GitHub-hosted runners. A shallow git clone is instead ~7GB.
     webkit_version = File.read("scripts/build/deps/webkit.ts")[/WEBKIT_VERSION = "(\h+)"/i, 1]
     odie "Unable to find WebKit version!" if webkit_version.blank?
-
     clone_args = %W[
       --branch=autobuild-#{webkit_version}
       --config=advice.detachedHead=false
@@ -112,9 +140,8 @@ class Bun < Formula
       --depth=1
     ]
     system "git", "clone", *clone_args, "https://github.com/oven-sh/WebKit.git", "vendor/WebKit"
-
     # Homebrew's swiftc shim causes misconfiguration as Apple expects a valid installation
-    on_linux do
+    if OS.linux?
       inreplace "vendor/WebKit/Source/cmake/WebKitFeatures.cmake",
                 "find_program(_WEBKIT_PROBE_SWIFTC NAMES swiftc)", ""
     end
@@ -138,16 +165,14 @@ class Bun < Formula
       inreplace "scripts/build/flags.ts", "-march=armv8-a+crc", ENV["HOMEBREW_OPTFLAGS"].to_s
     end
 
+    ENV.prepend_path "PATH", buildpath/"bootstrap"
+    ENV["BUN_BUILD_PREFETCH_DIR"] = buildpath/"bun-prefetch"
     ENV["GIT_SHA"] = Utils::Git.get_tar_commit_id(cached_download)
     ENV["RUSTC_BOOTSTRAP"] = "1" # workaround to build with stable rust
     # Nested dep builds run `cmake --build` without `--parallel`, four at a time
     # (the `dep` ninja pool), so each one spawns its own core-count worth of
     # compilers on top of the outer build and Homebrew's job limit is ignored.
     ENV["CMAKE_BUILD_PARALLEL_LEVEL"] = ENV.make_jobs.to_s
-
-    fetch_webkit
-    resource("bootstrap").stage("bootstrap")
-    ENV.prepend_path "PATH", buildpath/"bootstrap"
 
     args = ["--canary=off"]
     # Unless it detects CI, bun takes the deployment target from the SDK's major
