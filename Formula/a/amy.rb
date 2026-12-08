@@ -6,8 +6,8 @@ class Amy < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e5c3068eb3a40df8a0cb9e7b27fcbf62889b90ddaaf7b88a015d4b14aa36761c"
-    sha256 cellar: :any_skip_relocation, all: "876fb42308fd35c4701f5fca0aaf074e91ca1e2a850e396de8149a81fd59694c"
+    manifest_sha256 "e40e669916202c69122c7eebefaae0808044a2e3bb0ffd5a3ec42e7ba68cb4d4"
+    sha256 cellar: :any_skip_relocation, all: "d9dbb7e1687254dd86b8eca150b86ea36b12cf1d8cb0a2b3546349629b7c8d1a"
   end
 
   depends_on "openjdk"
