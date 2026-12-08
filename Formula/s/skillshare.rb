@@ -1,8 +1,8 @@
 class Skillshare < Formula
   desc "Sync skills across AI CLI tools"
   homepage "https://skillshare.runkids.cc"
-  url "https://github.com/runkids/skillshare/archive/refs/tags/v0.37.1.tar.gz"
-  sha256 "2555749c68326dd80f597a13026b2c7bb776ef43b73e1d4ef8a588add4e8ebf3"
+  url "https://github.com/runkids/skillshare/archive/refs/tags/v0.38.1.tar.gz"
+  sha256 "6190f73aa0f81fc8836147ee919e4f46f61d55c7092f352d2d795fe019c83458"
   license "MIT"
   head "https://github.com/runkids/skillshare.git", branch: "main"
 
