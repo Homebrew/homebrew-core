@@ -3,14 +3,13 @@ class Httptap < Formula
 
   desc "HTTP request visualizer with phase-by-phase timing breakdown"
   homepage "https://docs.httptap.dev/"
-  url "https://files.pythonhosted.org/packages/f8/b4/f9762ad8ce02d0c26af58610128ccbbb74f81d08763ac05e8c709466a833/httptap-0.8.2.tar.gz"
-  sha256 "d28d5333c1f65b985895ce88b87ef9a90cfbdf73ab36b9c50e55fa161e5aeec3"
+  url "https://files.pythonhosted.org/packages/ac/1d/cf7c2108fe0204357cb4071f3574ba5c0d7afb0292525c984e9f176b26d0/httptap-0.9.0.tar.gz"
+  sha256 "bec60f3c1b3b70de33901b6617e0c8d172d5ec386740a92ca123e63b81fba656"
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b95808fa064950710ddca94c33f5a73894f6194231f44e058bc6aebea43d1ab4"
-    sha256 cellar: :any_skip_relocation, all: "8f997d57494135d76106842f66ad98eb7a78432f1b9777b834d3dbf10a93049e"
+    manifest_sha256 "5d78b6d4635c9e9f9684d63fc84395d0d3735ad246e4b82bba138871912002fb"
+    sha256 cellar: :any_skip_relocation, all: "17fcc9059b2b069635fa032004690af1e8dbdeef645dc17bb9ac262747d15ae9"
   end
 
   depends_on "rust" => :build
@@ -22,8 +21,8 @@ class Httptap < Formula
                 exclude_packages: %w[certifi cryptography]
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz"
-    sha256 "9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94"
+    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
+    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
   resource "argcomplete" do
@@ -52,8 +51,8 @@ class Httptap < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "hyperframe" do
@@ -62,13 +61,13 @@ class Httptap < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
   end
 
   resource "mdurl" do
