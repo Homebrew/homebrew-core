@@ -1,8 +1,8 @@
 class SatelliteTracker < Formula
   desc "Terminal-based real-time satellite tracking and orbit prediction application"
   homepage "https://github.com/ShenMian/tracker"
-  url "https://github.com/ShenMian/tracker/archive/refs/tags/v0.2.2.tar.gz"
-  sha256 "f09223c10ae65d8b6e92a6ce2fac6489c6f0f110fb014514988160ef47f2cd1a"
+  url "https://github.com/ShenMian/tracker/archive/refs/tags/v0.2.3.tar.gz"
+  sha256 "d6e6e4769c8dc8836d329fcc58cffe53a9fe6112fd6890d2f9e518e7d88abf5d"
   license "Apache-2.0"
 
   bottle do
