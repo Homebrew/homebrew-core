@@ -20,6 +20,8 @@ class Coursier < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     (libexec/"bin").install "coursier.jar"
     chmod 0755, libexec/"bin/coursier.jar"
