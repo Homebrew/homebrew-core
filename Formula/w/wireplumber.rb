@@ -1,8 +1,8 @@
 class Wireplumber < Formula
   desc "Session / policy manager implementation for PipeWire"
   homepage "https://pipewire.pages.freedesktop.org/wireplumber/"
-  url "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.19/wireplumber-0.5.19.tar.bz2"
-  sha256 "e743070200e3788b8a46b5cd35438170dea4458302cfa3bb04ab4a9495ad14a4"
+  url "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.20/wireplumber-0.5.20.tar.bz2"
+  sha256 "8413b8e860ce87ff3414da7ec4c975780844a9db151346ffc446a06223336549"
   license "MIT"
 
   bottle do
