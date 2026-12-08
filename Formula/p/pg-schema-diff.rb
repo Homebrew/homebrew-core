@@ -1,8 +1,8 @@
 class PgSchemaDiff < Formula
   desc "Diff Postgres schemas and generating SQL migrations"
   homepage "https://github.com/stripe/pg-schema-diff"
-  url "https://github.com/stripe/pg-schema-diff/archive/refs/tags/v1.0.9.tar.gz"
-  sha256 "70b978ee7256fb8693cbc205f749691e4f403f1ed760d619d623f76bfbb138a6"
+  url "https://github.com/stripe/pg-schema-diff/archive/refs/tags/v1.0.10.tar.gz"
+  sha256 "1ccc9f5993a5d8227c2644741ff9f108143dae4b76e3402913e95b7e8ed8a177"
   license "MIT"
   head "https://github.com/stripe/pg-schema-diff.git", branch: "main"
 
