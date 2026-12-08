@@ -1,8 +1,8 @@
 class Xapian < Formula
   desc "C++ search engine library"
   homepage "https://xapian.org/"
-  url "https://oligarchy.co.uk/xapian/2.2.0/xapian-core-2.2.0.tar.xz"
-  sha256 "9b6dafef9fbdb20a49c7a918279fb3acefa2a9d7cb2b5ffd06846d4cf345f595"
+  url "https://oligarchy.co.uk/xapian/2.2.1/xapian-core-2.2.1.tar.xz"
+  sha256 "3e8bc925832ebb89e06dfb7f90af2be9ae08fe7c9e3f82601ddb9170557687f6"
   license "GPL-2.0-or-later"
   version_scheme 1
   compatibility_version 1
@@ -32,8 +32,8 @@ class Xapian < Formula
   skip_clean :la
 
   resource "bindings" do
-    url "https://oligarchy.co.uk/xapian/2.2.0/xapian-bindings-2.2.0.tar.xz"
-    sha256 "2ecdd328a65fdd8b979ef27cece619c21e73fac068ff2bd8dc3e46f60b5a1f10"
+    url "https://oligarchy.co.uk/xapian/2.2.1/xapian-bindings-2.2.1.tar.xz"
+    sha256 "89204205cb711b0b2ed53955ffc6b46c646c1a449c4da93abc1d4bbb9ae2e93a"
 
     livecheck do
       formula :parent
