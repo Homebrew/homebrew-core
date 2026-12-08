@@ -1,8 +1,8 @@
 class Greenmask < Formula
   desc "PostgreSQL dump and obfuscation tool"
   homepage "https://www.greenmask.io/"
-  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "7d11c08824597b1b390a44ad391ace095371bb33ff26e3e60eba600f1b83d008"
+  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "a2fc5ac39a067581a984105c0576b521a4e864f9f1aff0bde3497242094332c6"
   license "Apache-2.0"
   head "https://github.com/GreenmaskIO/greenmask.git", branch: "main"
 
