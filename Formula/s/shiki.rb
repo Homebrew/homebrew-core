@@ -1,13 +1,13 @@
 class Shiki < Formula
   desc "Beautiful yet powerful syntax highlighter"
   homepage "https://shiki.style/"
-  url "https://registry.npmjs.org/@shikijs/cli/-/cli-4.6.0.tgz"
-  sha256 "2e559524fddfb9d0d4802b68ca8276f9573f26c55a9d8b7155f873bd6397c224"
+  url "https://registry.npmjs.org/@shikijs/cli/-/cli-4.6.1.tgz"
+  sha256 "8dc59f6020c546efd412eb2f4935245386ec7b9547aa888a570dd1782caf31f5"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a61be618e764a298a0e0ce32566d551bbdf425692e75e76548354194acf8dbd7"
-    sha256 cellar: :any_skip_relocation, all: "258c316e52046d32c465280c0ca41c6b37e2b73abb3d2cb43049a34526d8d642"
+    manifest_sha256 "648788386971ddfae3732290e1941924b73a0ffc465c4f49951236097830100e"
+    sha256 cellar: :any_skip_relocation, all: "68b900825f38b15c996226e1333b63d60bd0bcc874895b7f0c3e1d0e25343b01"
   end
 
   depends_on "node"
