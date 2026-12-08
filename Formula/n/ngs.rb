@@ -1,8 +1,8 @@
 class Ngs < Formula
   desc "Powerful programming language and shell designed specifically for Ops"
   homepage "https://ngs-lang.org/"
-  url "https://github.com/ngs-lang/ngs/archive/refs/tags/v0.2.17.tar.gz"
-  sha256 "029c5d1167e884fee54fc99881e3d8c30478314f6e5fc2a7b832c909ed35d5b0"
+  url "https://github.com/ngs-lang/ngs/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "ff25e9b8ec29eff1acd7db043fdfe639c02c039be4d2c4d7cc70194fb37dbe9d"
   license "GPL-3.0-only"
   head "https://github.com/ngs-lang/ngs.git", branch: "master"
 
@@ -19,20 +19,21 @@ class Ngs < Formula
     sha256 x86_64_linux:      "9c4e5283fc854c1e1489d98ef5d234163222567da81348d751084d2ba138ac11"
   end
 
-  # Analytics on deprecation date: "install: 3 (30 days), 8 (90 days), 83 (365 days)"
-  deprecate! date: "2026-01-12", because: "needs EOL `pcre`"
-  disable! date: "2027-01-12", because: "needs EOL `pcre`"
-
   depends_on "cmake" => :build
   depends_on "pandoc" => :build
+  depends_on "peg" => :build
   depends_on "pkgconf" => :build
   depends_on "bdw-gc"
-  depends_on "gnu-sed"
   depends_on "json-c"
-  depends_on "pcre"
-  depends_on "peg"
+  depends_on "pcre2"
 
   uses_from_macos "libffi"
+
+  on_macos do
+    depends_on "gnu-sed" => :build
+  end
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
