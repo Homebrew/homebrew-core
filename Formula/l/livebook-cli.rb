@@ -1,8 +1,8 @@
 class LivebookCli < Formula
   desc "Code notebooks for Elixir developers"
   homepage "https://livebook.dev"
-  url "https://github.com/livebook-dev/livebook/archive/refs/tags/v0.19.11.tar.gz"
-  sha256 "924d9ff52260d8fc44fddd0629594c7f6e2e94b3265643dabbe0c039eaaf1c28"
+  url "https://github.com/livebook-dev/livebook/archive/refs/tags/v0.19.12.tar.gz"
+  sha256 "80bba79d9b872dbca3bc744e1cab7c6988963fe0ed872a5b17fa6670cac048bf"
   license "Apache-2.0"
   head "https://github.com/livebook-dev/livebook.git", branch: "main"
 
