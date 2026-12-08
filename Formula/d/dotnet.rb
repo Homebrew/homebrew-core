@@ -7,12 +7,12 @@ class Dotnet < Formula
 
   stable do
     # Source-build tag announced at https://github.com/dotnet/source-build/discussions
-    url "https://github.com/dotnet/dotnet/releases/download/v11.0.100/release.json"
-    sha256 "007b0ad9b0cf567e35fab4db99fd01310e906e8566f57b437141ca314edc30cd"
+    url "https://github.com/dotnet/dotnet/releases/download/v11.0.101/release.json"
+    sha256 "8a7aba83972bfe6e61e9be96e3523c886049a20f4ec62a2522ef699014dcc8c8"
 
     resource "src" do
-      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.100.tar.gz"
-      sha256 "d133a74d6bb0b7eccdbfc96bf81950767691c08f88f9e25a374de92ab4d31b34"
+      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.101.tar.gz"
+      sha256 "9c4b9e31a3246e914aa7a854771981abea6eeb7dd0f635c42fe42694e4a70149"
 
       livecheck do
         formula :parent
@@ -28,8 +28,8 @@ class Dotnet < Formula
     end
 
     resource "1xx" do
-      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.100.tar.gz"
-      sha256 "d133a74d6bb0b7eccdbfc96bf81950767691c08f88f9e25a374de92ab4d31b34"
+      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.101.tar.gz"
+      sha256 "9c4b9e31a3246e914aa7a854771981abea6eeb7dd0f635c42fe42694e4a70149"
 
       livecheck do
         url "https://github.com/dotnet/dotnet/releases/download/v#{LATEST_VERSION}/release.json"
@@ -72,8 +72,8 @@ class Dotnet < Formula
     end
 
     resource "1xx-manifest" do
-      url "https://github.com/dotnet/dotnet/releases/download/v11.0.100/release.json"
-      sha256 "007b0ad9b0cf567e35fab4db99fd01310e906e8566f57b437141ca314edc30cd"
+      url "https://github.com/dotnet/dotnet/releases/download/v11.0.101/release.json"
+      sha256 "8a7aba83972bfe6e61e9be96e3523c886049a20f4ec62a2522ef699014dcc8c8"
 
       livecheck do
         url "https://github.com/dotnet/dotnet/releases/download/v#{LATEST_VERSION}/release.json"
@@ -155,8 +155,8 @@ class Dotnet < Formula
   end
 
   resource "docfx", :test do
-    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.81.0.tar.gz"
-    sha256 "55b492cab70a7f883ea5e9a7a134a23d25d70e97153b61d1083ad6b5fa6e2d68"
+    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.82.0.tar.gz"
+    sha256 "e7aa596c5fc0b5918cda1f427e6559e17aa2d3aa2e5d24af282011d0621ebef7"
 
     livecheck do
       url "https://formulae.brew.sh/api/formula/docfx.json"
