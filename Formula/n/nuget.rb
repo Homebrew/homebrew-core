@@ -1,8 +1,8 @@
 class Nuget < Formula
   desc "Package manager for Microsoft development platform including .NET"
   homepage "https://www.nuget.org/"
-  url "https://dist.nuget.org/win-x86-commandline/v8.0.0/nuget.exe"
-  sha256 "d4ddb222cb8fca8200b59e82286c0cba9c29b4fce6f9835fdfa54e67c9483d07"
+  url "https://dist.nuget.org/win-x86-commandline/v8.0.1/nuget.exe"
+  sha256 "9d5477e6945035f9200391f20e42446590f8eab173a0fef5dd34c00e6f2e67b7"
   license "MIT"
 
   livecheck do
