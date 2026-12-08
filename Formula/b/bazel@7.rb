@@ -37,6 +37,26 @@ class BazelAT7 < Formula
     pour_bottle? only_if: :default_prefix
   end
 
+  resource "bazel-completion.bash" do
+    url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-completion.bash"
+    sha256 "0d3e8feb0bb007ad43ab9da22517c523837ceb47b02db61253a15d85e07279a1"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  resource "bazel-completion.fish" do
+    url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-completion.fish"
+    sha256 "9aa47c4aa276d0901ea36ed504aa70a9d891fed35659b70b66411f2a44b18582"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  allow_network_access! :test
+
   def bazel_real
     libexec/"bin/bazel-real"
   end
@@ -76,20 +96,15 @@ class BazelAT7 < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
 
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
+      bash_completion.install resource("bazel-completion.bash").cached_download => "bazel"
+      fish_completion.install resource("bazel-completion.fish").cached_download => "bazel.fish"
       zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.
