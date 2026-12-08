@@ -1,8 +1,8 @@
 class AutoEditor < Formula
   desc "Effort free video editing!"
   homepage "https://auto-editor.com"
-  url "https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.11.0.tar.gz"
-  sha256 "c0bbde23faa904fe368aac106cde9018e2aba402f0802040bad404d08c7f4112"
+  url "https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.12.0.tar.gz"
+  sha256 "c315be2fde0aa2804c844395565ad76368dff2ff0a5481ba1fedb0a10fa8b605"
   license "Unlicense"
   head "https://github.com/WyattBlue/auto-editor.git", branch: "master"
 
