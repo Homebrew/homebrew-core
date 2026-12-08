@@ -1,10 +1,9 @@
 class Inko < Formula
   desc "Safe and concurrent object-oriented programming language"
   homepage "https://inko-lang.org/"
-  url "https://releases.inko-lang.org/0.21.1.tar.gz"
-  sha256 "f883b34b404fbc977775b6d38c2bcf89580fe7afe11f58f8391fa72188625cda"
+  url "https://releases.inko-lang.org/0.22.0.tar.gz"
+  sha256 "4245a2cbd4984ca330195c1c67164d250f2902d8859ee042b3770e02def0d168"
   license "MPL-2.0"
-  revision 1
   head "https://codeberg.org/inko-lang/inko.git", branch: "main"
 
   # The upstream website doesn't provide easily accessible version information
