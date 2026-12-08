@@ -1,14 +1,14 @@
 class EnteCli < Formula
   desc "Utility for exporting data from Ente and decrypt the export from Ente Auth"
-  homepage "https://github.com/ente-io/"
-  url "https://github.com/ente/ente/archive/refs/tags/cli-v0.3.0.tar.gz"
-  sha256 "bcc7620943ed8e3b16f5f2295ab8ff2e7dfe0f9b60abc9f95bf2139a02f27708"
+  homepage "https://ente.com/help/cli/"
+  url "https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.7.tar.gz"
+  sha256 "4da3cae5b1625f3d44af4acf31fdd6611e6c0613dee99712ab91094231a4994a"
   license "AGPL-3.0-only"
   head "https://github.com/ente/ente.git", branch: "main"
 
   livecheck do
     url :stable
-    regex(/^cli-v?(\d+(?:\.\d+)+)$/i)
+    regex(/^ente-cli-v?(\d+(?:\.\d+)+)$/i)
   end
 
   bottle do
@@ -22,25 +22,30 @@ class EnteCli < Formula
     sha256 cellar: :any,                 x86_64_linux:      "f8305eb32e5efc46b81c1993fdb5103802e9ef52352e16bb0d05dbe9f4204f38"
   end
 
-  depends_on "go" => :build
+  depends_on "rust" => :build
+
+  on_linux do
+    depends_on "pkgconf" => :build
+    depends_on "dbus"
+    depends_on "openssl@4"
+  end
 
   deny_network_access!
 
   def fetch
-    system "go", "mod", "download", "-C", "cli"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "rust/apps/cli/Cargo.toml"
   end
 
   def install
-    cd "cli" do
-      system "go", "build", *std_go_args(output: bin/"ente"), "main.go"
+    cd "rust" do
+      system "cargo", "install", *std_cargo_args(path: "apps/cli")
     end
   end
 
   test do
-    if OS.linux?
-      assert_match "Please mount a volume to /cli-data/", shell_output("#{bin}/ente version 2>&1", 1)
-    else
-      assert_match version.to_s, shell_output("#{bin}/ente version")
-    end
+    assert_match version.to_s, shell_output("#{bin}/ente --version")
+    ENV["ENTE_CLI_HOME"] = testpath/"ente"
+    ENV["ENTE_CLI_VAULT_KEY"] = shell_output("#{bin}/ente vault key generate").strip
+    assert_equal [], JSON.parse(shell_output("#{bin}/ente account list --json"))
   end
 end
