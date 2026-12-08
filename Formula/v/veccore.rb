@@ -7,8 +7,8 @@ class Veccore < Formula
   head "https://github.com/root-project/veccore.git", branch: "master"
 
   bottle do
-    manifest_sha256 "69f3b5e43e397ffed4e3b6f2c7f1a54e12f156f957680f4b7aab6ae94bc00a36"
-    sha256 cellar: :any_skip_relocation, all: "7cb81dd2bcb91896afae27ce9431387752ef9a6a443da7767a6bef6faa945a4b"
+    manifest_sha256 "c9a4101b6841b6ee319720d846c0278e2d712bc6d76074cacdd3c7914f8c82a7"
+    sha256 cellar: :any_skip_relocation, all: "95e9f4b727e90296320833a6a60c67efe881ff27e5abdbe36f6bb6de67b0fdb8"
   end
 
   depends_on "cmake" => :build
