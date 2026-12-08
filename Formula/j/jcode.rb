@@ -1,8 +1,8 @@
 class Jcode < Formula
   desc "AI coding agent harness for the terminal"
   homepage "https://jcode.sh"
-  url "https://github.com/1jehuang/jcode/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "e1413181429d2574bb0d12aa79b4cead7719a125fc2b5b327eef4690d4f1209a"
+  url "https://github.com/1jehuang/jcode/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "909a76ba068a4f19795e9b509efa3eff0d61a0b8d37b50192a5b0f616179a8ba"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
