@@ -1,18 +1,18 @@
 class Gammu < Formula
   desc "Command-line utility to control a phone"
   homepage "https://wammu.eu/gammu/"
-  url "https://github.com/gammu/gammu/releases/download/1.45.2/Gammu-1.45.2.tar.gz"
-  sha256 "92478c1c6d8df193f3d5e36648fd05fc3eff26254034f025cad2a0ffba5aec23"
+  url "https://github.com/gammu/gammu/releases/download/1.45.3/Gammu-1.45.3.tar.gz"
+  sha256 "b5c3122ee0384e4a53d7e0a569a8010737ade3b0815fd6b19a34c514ca693e1b"
   license "GPL-2.0-or-later"
   head "https://github.com/gammu/gammu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0984580ad9c1ae16946143fb1b3b002eaf792e08226d6e01c36b1db8ec3da3fb"
-    sha256 arm64_golden_gate: "394a8dad1c655a3a025560db9693561889bcfff9537997fe43a3e30040eb4d7a"
-    sha256 arm64_tahoe:       "490f0fe54de8609559b84810b73bf98144043d0091836c341581539b9ffd6292"
-    sha256 arm64_sequoia:     "fca07192c895b768276f6bb63ee6abd0906225fa9e49398423effce6f851c6c5"
-    sha256 arm64_linux:       "ee21913609a57603e77de17d2e86b8276647bd4d527f35cc544ddbfdcfbf8619"
-    sha256 x86_64_linux:      "d2a925217e0b2a6bd9ed9cd4bf7cdb3041ac83be4e168c599e379ae7ce1cdda3"
+    manifest_sha256 "e26ca8d7ee510d55bc8a6fe947539fac3adbf5885f92e285a7f4e88ea4a0a953"
+    sha256 arm64_golden_gate: "88f1ceca82c8a4d9099a9328c631d816eda5d2267c7cf1dd1243dc39a62cda1f"
+    sha256 arm64_tahoe:       "59b88719656156b856f7f75fc6c98da92739470e8f7c64238f280d3fc8fa6157"
+    sha256 arm64_sequoia:     "fb79dc116491e538624dfebe8045faf4cdd20180fbe014aa3cbb9d5233164ad5"
+    sha256 arm64_linux:       "12945b5aebc328490ff3e64cd79f0802e41fa6db497100eba79a919616555677"
+    sha256 x86_64_linux:      "a62afe62b875fabbf8f480a482f98be63858040b3bb922146315f6c50fdf8a09"
   end
 
   depends_on "cmake" => :build
