@@ -96,6 +96,8 @@ class Commitizen < Formula
     sha256 "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources
 
