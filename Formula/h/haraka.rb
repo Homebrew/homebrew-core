@@ -1,8 +1,8 @@
 class Haraka < Formula
   desc "Fast, highly extensible, and event driven SMTP server"
   homepage "https://haraka.github.io/"
-  url "https://registry.npmjs.org/Haraka/-/Haraka-3.5.1.tgz"
-  sha256 "3e5c44b524b1586e7d4cdd69a85a4edb1dd97ed7ff2a827108d757ccc93ba027"
+  url "https://registry.npmjs.org/Haraka/-/Haraka-3.5.2.tgz"
+  sha256 "e798b72df4ae1366424efd575c843176c07b4e0a2ee5739ab9c882468ae51fa3"
   license "MIT"
 
   bottle do
@@ -15,6 +15,11 @@ class Haraka < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    cd libexec/"lib/node_modules/Haraka/node_modules/haraka-plugin-syslog" do
+      rm_r "prebuilds"
+      system "npm", "run", "build"
+    end
   end
 
   test do
