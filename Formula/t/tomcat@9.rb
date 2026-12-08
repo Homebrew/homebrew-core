@@ -1,9 +1,9 @@
 class TomcatAT9 < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz"
-  sha256 "f217a5ba31336742d73eaf928ae020227e68da777103bf402a1951f3bd817f1a"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.tar.gz"
+  sha256 "cdde875a3114caf1138dd24c83cc97e7c4a45d23e6954d71b538fb4607f211e0"
   license "Apache-2.0"
 
   livecheck do
