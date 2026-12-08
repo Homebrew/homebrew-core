@@ -27,6 +27,8 @@ class Configen < Formula
   depends_on xcode: ["10.2", :build]
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch, "SYMROOT=build", "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}"
     bin.install "build/Release/configen"
