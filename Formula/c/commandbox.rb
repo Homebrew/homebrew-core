@@ -27,6 +27,8 @@ class Commandbox < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     odie "apidocs resource needs to be updated" if version != resource("apidocs").version
 
