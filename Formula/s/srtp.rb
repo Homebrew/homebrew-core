@@ -1,10 +1,9 @@
 class Srtp < Formula
   desc "Implementation of the Secure Real-time Transport Protocol"
   homepage "https://github.com/cisco/libsrtp"
-  url "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.1.tar.gz"
-  sha256 "ef5569220749529d778013aae1178391d972570a2b4f7288dda22effa875b07c"
+  url "https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz"
+  sha256 "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059"
   license "BSD-3-Clause"
-  revision 1
   compatibility_version 1
   head "https://github.com/cisco/libsrtp.git", branch: "main"
 
@@ -14,12 +13,12 @@ class Srtp < Formula
   end
 
   bottle do
-    manifest_sha256 "08c3bbd5196631e24ebcde2f26a39e4e2bce3bcbad84210e9bf78663796e5f9c"
-    sha256 cellar: :any, arm64_golden_gate: "d5a490871797cd5365e57a7f4717a5045d4131566746acb89b70475494c961e0"
-    sha256 cellar: :any, arm64_tahoe:       "6fee7517c6f9311d72dc993c4f95994680159abdf469c4efaa8584bce449e951"
-    sha256 cellar: :any, arm64_sequoia:     "544b884e67367bbe4e81cbf182995f08522a4c4971f6071ce9c696d018abd5e5"
-    sha256 cellar: :any, arm64_linux:       "202bed5466d2ca7d0680cd56019088ef20f4c4a211fd18c98f5fc78886f73c1e"
-    sha256 cellar: :any, x86_64_linux:      "3e0d054d4f65dead5a69281e2d956210c5f83d452bcb22259ba392c1380bf6a8"
+    manifest_sha256 "dd3121194f47f229eb96332572e82dda38b5f709b1154b3ae1fc30ce84280cce"
+    sha256 cellar: :any, arm64_golden_gate: "e22894a51b3ed36bd4a6c2b624f36475c5e6d1832a65f3e86e246f02a6492f09"
+    sha256 cellar: :any, arm64_tahoe:       "449cae6c909bc8e91a4ea0fadd3aaf3789ce6646bbb58c4e0b27e17d04dce10e"
+    sha256 cellar: :any, arm64_sequoia:     "118bf2178789ef50a6d362b66cb5121ace1bb91cea8f76da5732ee0ac8644ad7"
+    sha256 cellar: :any, arm64_linux:       "21947753ea0efc49cb7086f6cb3ffb9b488dfb52024808379ae85fafafe783df"
+    sha256 cellar: :any, x86_64_linux:      "96960986d489cc37063eda6488208bb6adf7814703967ba40436349c8638fa0a"
   end
 
   depends_on "pkgconf" => :build
