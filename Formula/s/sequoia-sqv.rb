@@ -1,8 +1,8 @@
 class SequoiaSqv < Formula
   desc "Simple OpenPGP signature verification program"
   homepage "https://sequoia-pgp.org/"
-  url "https://gitlab.com/sequoia-pgp/sequoia-sqv/-/archive/v1.5.0/sequoia-sqv-v1.5.0.tar.bz2"
-  sha256 "695749c7b8dc006c0d5ade1830bf6263453eff8211d1e18402f6686327124800"
+  url "https://gitlab.com/sequoia-pgp/sequoia-sqv/-/archive/v1.6.0/sequoia-sqv-v1.6.0.tar.bz2"
+  sha256 "79c8d9fa918dab2aa8a8b432608e8bae7e58df230ed528c748ffd6b9081280dd"
   license "LGPL-2.0-or-later"
   compatibility_version 1
   head "https://gitlab.com/sequoia-pgp/sequoia-sqv.git", branch: "main"
