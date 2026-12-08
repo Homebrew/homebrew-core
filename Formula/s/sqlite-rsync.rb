@@ -13,12 +13,12 @@ class SqliteRsync < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "ed39b41b6a8c1c1781c47f3a83288c74dff755db867a0f6c9c0dfe8ab2a90582"
-    sha256               arm64_golden_gate: "ab5a91aa3f348951f3a228c71048aaa0633032a3b30c8319d6a06802657ca766"
-    sha256               arm64_tahoe:       "fdfd5bf20e1d5ffaa1396c901072366e712b04bdf3c90a867a3f6f223809ff0b"
-    sha256               arm64_sequoia:     "232359b75127e38b32a994b8c92990bbbedd4c3d38f038df9c9c6c19452d4e0c"
-    sha256 cellar: :any, arm64_linux:       "566ea2e356b994dc60812d92d323ab93f05386a1966d9215da8ef46a2e77e6a6"
-    sha256 cellar: :any, x86_64_linux:      "11aad8258f09503d664f1501549ab4ae312a3082567c26087d3838ce65d083d4"
+    manifest_sha256 "875d0f14c375cc2f938209b526f8256670cff62f751edcc0e6d9ecd922d0064e"
+    sha256               arm64_golden_gate: "89db6131457821379eb7214c33f9108d5290514eca94261d85367c7dd009c4c6"
+    sha256               arm64_tahoe:       "832e55e4ba313285ab3f368133c33d8ba49f9c42779510b7a8e46cc341b314d1"
+    sha256               arm64_sequoia:     "9c699877382ffde6518927a35b201bd326f503c18edd73eb184f8241cc0889d8"
+    sha256 cellar: :any, arm64_linux:       "6e603e4cb981f57b10972139fd974e0064cbf4e0e9eceef78afd00f52453c58e"
+    sha256 cellar: :any, x86_64_linux:      "9f54d18c37af351153401a63c32a3f88b8a99f69b421134439ebe11280bb9e69"
   end
 
   uses_from_macos "tcl-tk" => :build
