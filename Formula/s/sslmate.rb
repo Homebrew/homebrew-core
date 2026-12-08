@@ -1,10 +1,9 @@
 class Sslmate < Formula
   desc "Buy SSL certs from the command-line"
   homepage "https://sslmate.com"
-  url "https://packages.sslmate.com/other/sslmate-1.10.0.tar.gz"
-  sha256 "ca378afc28c54a38f29ab8956f8d405b2d12489e66c0fa7a4fe6acc8769e5f91"
+  url "https://packages.sslmate.com/other/sslmate-1.10.1.tar.gz"
+  sha256 "934fa2a83ab5d28591f78fda263bcdbb870a2a40abab56bdcd427c61a12ecd65"
   license "MIT"
-  revision 1
 
   livecheck do
     url "https://packages.sslmate.com/other/"
@@ -12,16 +11,12 @@ class Sslmate < Formula
   end
 
   bottle do
-    manifest_sha256 "e66065db7252ecea15911861380a969260bda06ffd82a42516deb5cb5bd5436c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c11ef144e1241670a5681202a5a42dfa7cca27d7bd7dc4b40876ad61700e59bd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60ca144e9ecce60f4898bc68699d18242f1e362264cfde911cf0b9267810b10f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60ca144e9ecce60f4898bc68699d18242f1e362264cfde911cf0b9267810b10f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "60ca144e9ecce60f4898bc68699d18242f1e362264cfde911cf0b9267810b10f"
-    sha256 cellar: :any_skip_relocation, tahoe:             "60ca144e9ecce60f4898bc68699d18242f1e362264cfde911cf0b9267810b10f"
-    sha256 cellar: :any_skip_relocation, sequoia:           "60ca144e9ecce60f4898bc68699d18242f1e362264cfde911cf0b9267810b10f"
-    sha256 cellar: :any_skip_relocation, sonoma:            "60ca144e9ecce60f4898bc68699d18242f1e362264cfde911cf0b9267810b10f"
-    sha256 cellar: :any,                 arm64_linux:       "79b8257c55848f303331a682bb3d99cf2a67f385fc39074bddd9500927ad5e1e"
-    sha256 cellar: :any,                 x86_64_linux:      "daf31006d6a1f25a880cc132bbf25daffe4d31c53f9c381dcb28dc8e57a4e478"
+    manifest_sha256 "60b2db9f92be1fcfd4e3bf7d046821823b08b2aa16093d9b1cc1befbfc7b9d86"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04d4906956e2bcbbf890167d8144a343f9e68f1814ef2273f2be65a367adfbbe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04d4906956e2bcbbf890167d8144a343f9e68f1814ef2273f2be65a367adfbbe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04d4906956e2bcbbf890167d8144a343f9e68f1814ef2273f2be65a367adfbbe"
+    sha256 cellar: :any,                 arm64_linux:       "bf47ef25d5f0b0b0a5607ab1c5e5969d219abda90542612938baf2fedba88873"
+    sha256 cellar: :any,                 x86_64_linux:      "ff9e711338d5c2eb950dbbd0c9fb00216cc1f540b1bf98a99c9a0076b44a5af7"
   end
 
   uses_from_macos "perl"
