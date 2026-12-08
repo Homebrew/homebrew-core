@@ -1,8 +1,8 @@
 class Solana < Formula
   desc "Web-Scale Blockchain for decentralized apps and marketplaces"
   homepage "https://www.anza.xyz/"
-  url "https://github.com/anza-xyz/agave/archive/refs/tags/v4.4.2.tar.gz"
-  sha256 "34294541cd5302b7a627db15362a3226cbaa282f6f6fec2845370f1e76dfa66d"
+  url "https://github.com/anza-xyz/agave/archive/refs/tags/v4.5.0.tar.gz"
+  sha256 "bb8ff00a9cc702dac30d3bad968624257a15adfd4e0bd40907900bc6300d75d6"
   license "Apache-2.0"
   version_scheme 1
 
