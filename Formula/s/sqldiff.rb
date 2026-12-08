@@ -13,12 +13,12 @@ class Sqldiff < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "eb686251d771817119a2f7716b1f2a107d3fd2a004be29ee122c91ab19422d65"
-    sha256 cellar: :any, arm64_golden_gate: "11d4ef987a5d0c4fca47c5b46cbd2359d44ea0f9f9ffb0dc2c0b7da34a629f5a"
-    sha256 cellar: :any, arm64_tahoe:       "04b40812624925edba8a9d7bfc847dab6c563218e3788f2c8bd2c74be1a4b351"
-    sha256 cellar: :any, arm64_sequoia:     "bcff52a7d419c1c82a5e1df688340285cf6f5f863ced5be5f39e2f42cbe14185"
-    sha256 cellar: :any, arm64_linux:       "d3a86d36f753b0b3fccb335c5f58060a3545870b5a0d8af020850bb0ffe8feea"
-    sha256 cellar: :any, x86_64_linux:      "83a3951fe62a42797c3e986cb808861ec50cf6b5a58728c67ff502ec75804afc"
+    manifest_sha256 "e4bfc9e004609de93914a45c0334c777d07aa386b31acba39ad929cb75f4ee64"
+    sha256 cellar: :any, arm64_golden_gate: "50acfa331f436133b9d17574719b746e507fc87009263736c07ebcee1efea553"
+    sha256 cellar: :any, arm64_tahoe:       "ca0e3fc4dfdb2931e6a86072101412fddf28db03b28aca894b2fe33b4372074e"
+    sha256 cellar: :any, arm64_sequoia:     "2fd419b0197d8f291a54f2dbaf7464a8bc702c82b64437f78ca66adb85774e12"
+    sha256 cellar: :any, arm64_linux:       "b290bbed04839ec1ea42e80025b4d0a9eefb1a5de96bcbca57281651c3e5a774"
+    sha256 cellar: :any, x86_64_linux:      "b41d378322aa56d9ae1a40dc8cf4e8b95a8c1d9180c66dee34f47fe387107743"
   end
 
   uses_from_macos "tcl-tk" => :build
