@@ -1,18 +1,17 @@
 class Pgvector < Formula
   desc "Open-source vector similarity search for Postgres"
   homepage "https://github.com/pgvector/pgvector"
-  url "https://github.com/pgvector/pgvector/archive/refs/tags/v0.8.7.tar.gz"
-  sha256 "cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85"
+  url "https://github.com/pgvector/pgvector/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "4c51677b5620bce4544f06b34e354805ce05662be58927ae6119ce54c4d15952"
   license "PostgreSQL"
-  revision 1
 
   bottle do
-    manifest_sha256 "c8cc0ba1f1b85d973603ffdd200db29dd15ebfee4d1f4f9e16b7ad357587f62f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5731617b09cbaa103c5d929fbf4d30b2270ef0d5fe6c4c09327bbae6b94b8075"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8de9c8aa037c813d939dfe761e1ab28e7d6b20b98a71eb951c6306031e110cff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5f16ed6c60c703280a2760e2c5862a34f469b758c8941bd4c4f4f1dcb3ad3e4"
-    sha256 cellar: :any,                 arm64_linux:       "68fdbd03e5533bf39bb13e7d6f10b4fa6cf9315628c9e994ef8d60e22a4f5098"
-    sha256 cellar: :any,                 x86_64_linux:      "0cbf08566402266b3cdde87c5a2961d2348d02439373df59a543a36df1ce65d0"
+    manifest_sha256 "eee314adc1e6c2e58ca88c52f987dcd59837e632109ce46a1ffc9c139bcf7f1c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dae239382c1d569d1768bfa3fd31cd53569fcadb4bda2542a188d98a5f0d7cc2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "08a08cd3d03882de0a6633d2363c3b050308785bfb7799206b5d10fcb9fa8360"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6208cbad2a2e70f0cb2cb89ff72499a5d93780c93a4e37cb6ee185cabc4f35b"
+    sha256 cellar: :any,                 arm64_linux:       "120b9405abd4e2f71695d92672567ca0cae3c3bfef0c385a527d5700fd95a1a8"
+    sha256 cellar: :any,                 x86_64_linux:      "cdf99912b2408a48eb107ba33cd1366f9925611fa2b1e47595518f1333f7e627"
   end
 
   depends_on "postgresql@18" => [:build, :test]
