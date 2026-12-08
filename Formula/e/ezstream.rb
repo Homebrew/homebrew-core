@@ -1,11 +1,10 @@
 class Ezstream < Formula
   desc "Client for Icecast streaming servers"
   homepage "https://icecast.org/ezstream/"
-  url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-1.0.2.tar.gz"
-  mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/ezstream/ezstream-1.0.2.tar.gz"
-  sha256 "11de897f455a95ba58546bdcd40a95d3bda69866ec5f7879a83b024126c54c2a"
+  url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-1.1.0.tar.gz"
+  mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/ezstream/ezstream-1.1.0.tar.gz"
+  sha256 "3b6b2292339a4857ce2db6586f15b1f62875f862a43ad5400c53766578b8c10c"
   license "GPL-2.0-only"
-  revision 2
 
   livecheck do
     url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/?C=M&O=D"
@@ -38,14 +37,6 @@ class Ezstream < Formula
   depends_on "taglib"
 
   uses_from_macos "libxml2"
-
-  # Work around issue with <sys/random.h> not including its dependencies
-  patch :p0 do
-    url "https://raw.githubusercontent.com/macports/macports-ports/fa368818e58ecee010bd43f3c08e51c523ee8cf6/audio/ezstream/files/sys-types.patch"
-    sha256 "a5c39de970e1d43dc2dac84f4a0a82335112da6b86f9ea09be73d6e95ce4716c"
-    type :unofficial
-    resolves "https://gitlab.xiph.org/xiph/ezstream/-/issues/2270"
-  end
 
   deny_network_access!
 
