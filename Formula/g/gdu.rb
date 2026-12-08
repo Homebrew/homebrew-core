@@ -1,10 +1,10 @@
 class Gdu < Formula
   desc "Disk usage analyzer with console interface written in Go"
   homepage "https://github.com/dundee/gdu"
-  url "https://github.com/dundee/gdu/archive/refs/tags/v5.39.0.tar.gz"
-  sha256 "1ee1bfacb8771ba8bf094f0f8be31f2749066882a2f1f73360c664d82bba6e4a"
+  url "https://github.com/dundee/gdu/archive/refs/tags/v6.0.0.tar.gz"
+  sha256 "ab421e606b95e22b92ad281259cc36a106c6daf315210543a0ac16e720c6f448"
   license "MIT"
-  head "https://github.com/dundee/gdu.git", branch: "master"
+  head "https://github.com/dundee/gdu.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class Gdu < Formula
   end
 
   bottle do
-    manifest_sha256 "8f4ab73e81ff88d7de2d20c26b14c24abf897020234a78595a336c60c7c543da"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48e974ae1efdb197a2232ff9879859ca3ea1f73ec6736e0c9f523bea7b53d224"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a71f9a0640f01accaa779fa9242b633b02fd0e6a78a551db5f33f798cbff9113"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d124525e284fa7b4a2a989a8f468d19ca3b0625bd3b2daa58f661d937cf2c4aa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e5878757751a19aa6e4de5bec0ea56280d1ea1e3b6523621a441c2f3d5b6070"
-    sha256 cellar: :any,                 x86_64_linux:      "356a1154ad93d39bee4c4c67abc18fe5011bf7a216299ea2767c54266715ceaa"
+    manifest_sha256 "1d97940d0d6de995b8e9381cae36f66af97a51f5dea5b64efac7f1adcfc25c96"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "711d3d81dc64fc40d9808e41ae796ed3931ed5d5ea35d183be08aa6af5901ff5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97857314d2a370ecada659d9e883edb4a1734124eb9794f9f1d0d3b443746579"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fcb4a46ae700dc7642a631fd2e529409c5df44a17fd94a32df08eeae08a2605"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "07ab6d0cf7d7f86b4541cfa7eacebe023521c55938485e36fcc63a948a2adb1f"
+    sha256 cellar: :any,                 x86_64_linux:      "e6e68d002023714829eb8b76ed709041d8148135f74e8e2a78f5b4cbc7ef07d4"
   end
 
   depends_on "go" => :build
