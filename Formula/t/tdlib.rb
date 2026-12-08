@@ -1,19 +1,18 @@
 class Tdlib < Formula
   desc "Cross-platform library for building Telegram clients"
   homepage "https://core.telegram.org/tdlib"
-  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "30d560205fe82fb811cd57a8fcbc7ac853a5b6195e9cb9e6ff142f5e2d8be217"
+  url "https://github.com/tdlib/td/archive/refs/tags/v1.8.71.tar.gz"
+  sha256 "ca92c4f7f984ca2105c7870d13cee5855a3f935a3d46c081ed9fd8a417d1c1ae"
   license "BSL-1.0"
   head "https://github.com/tdlib/td.git", branch: "master"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "0e218e30e0d8d292432b297eff334dc89e1af802f862bfe2bceb37020ffc5823"
-    sha256 cellar: :any, arm64_golden_gate: "822250da1da3a72dc4182d90565382875560d1b2d5d5bdc32d9a25960bf3d75f"
-    sha256 cellar: :any, arm64_tahoe:       "2e08058c919f73a66663bd6b09489d99b484094d00b71852cb0236abf6d34ae3"
-    sha256 cellar: :any, arm64_sequoia:     "6c0cf344b1c403250842e3f2d19abcbf2ce58efe21a3e2b034cc48e38d0627ea"
-    sha256 cellar: :any, arm64_linux:       "d9e86f8a0592457c064b7f590b3d95bef3824731a9b4f0a28580071265394a43"
-    sha256 cellar: :any, x86_64_linux:      "1c6f55c2a65966ee3490f244aa7ed3bf4ddf3794ae787253415905e8a52f294f"
+    manifest_sha256 "d5d1b43ef9c9654353dea543e5344c51a822f8bcabdecbb2494438b040b0f3ee"
+    sha256 cellar: :any, arm64_golden_gate: "33a544e4c26142cedbd0f45bc8060c229606b73dcf28790261e8f7de24c9ae67"
+    sha256 cellar: :any, arm64_tahoe:       "faceeb30e5646985fd257606d4e473853c080da6a0ebe8fffe80f591ef2de07f"
+    sha256 cellar: :any, arm64_sequoia:     "3547c483a74c9832df62765a8c4c7cbfdbb2659f8376cf276fb572bbd7db7dd3"
+    sha256 cellar: :any, arm64_linux:       "e18bc64b5887cb2d0d918b8ecb2f6494d6cb50d34e0c573e01d533dd46a71f8b"
+    sha256 cellar: :any, x86_64_linux:      "c1fc6657a2845498175a38c1e9fcce1dec49e94db3b98c7100712ec8ea8843c2"
   end
 
   depends_on "cmake" => :build
