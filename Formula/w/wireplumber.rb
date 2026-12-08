@@ -6,9 +6,9 @@ class Wireplumber < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "c1d9dc0b9a0da95e7864805939cbd2a16e872ffcc919d7b14a2f6a8c00fd02fc"
-    sha256 arm64_linux:  "26738a49d253f94518838d6967acf59587f1c40d056141d7f544ad6c525a99e8"
-    sha256 x86_64_linux: "6fa9d624027034ac72b4ee8f4408b3bf9e2ecedec440c42aa88e0ac67f8560cf"
+    manifest_sha256 "1a017c07814cee829975462ce64701d5b29233d389d4a095a01956bf2068a33f"
+    sha256 arm64_linux:  "6bc0777b3dff6c3a2481f3d0740b7ee344ee55ef30d0a2149bac6de37cc45d0f"
+    sha256 x86_64_linux: "a4b19994f2fdcecceab8621eb52ab44afce4e5f85d4aa4f9302004a9a388e5dc"
   end
 
   depends_on "meson" => :build
