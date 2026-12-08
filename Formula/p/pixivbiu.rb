@@ -1,8 +1,8 @@
 class Pixivbiu < Formula
   desc "Pixiv client. Easy to search, browse, and download artworks"
   homepage "https://github.com/txperl/PixivBiu"
-  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.1.7.tar.gz"
-  sha256 "eb4cda4dd438ef69d2b7e96a922a29e01c9c24999c2f49eb3359a9ce8e9d90cd"
+  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.2.0.tar.gz"
+  sha256 "7269eb3a3eaa16ca2f5e9701b2ba4c2fdefcf05821c4aa5add3716f4d1068f38"
   license "MIT"
 
   livecheck do
