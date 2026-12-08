@@ -1,8 +1,8 @@
 class Omega < Formula
   desc "Packaged search engine for websites, built on top of Xapian"
   homepage "https://xapian.org/"
-  url "https://oligarchy.co.uk/xapian/2.2.0/xapian-omega-2.2.0.tar.xz"
-  sha256 "11f47b5a210d596eae60544db57ab79d68313b7bda584afad2a6e7d261ea35bf"
+  url "https://oligarchy.co.uk/xapian/2.2.1/xapian-omega-2.2.1.tar.xz"
+  sha256 "a6206d8953183a451a337e4dcd46337a4e27e94d5b30e619b5da02df73265139"
   license "GPL-2.0-or-later"
 
   livecheck do
