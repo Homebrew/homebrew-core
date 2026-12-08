@@ -1,9 +1,9 @@
 class Lemon < Formula
   desc "LALR(1) parser generator like yacc or bison"
   homepage "https://www.hwaci.com/sw/lemon/"
-  url "https://www.sqlite.org/2026/sqlite-src-3540100.zip"
-  version "3.54.1"
-  sha256 "387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b"
+  url "https://www.sqlite.org/2026/sqlite-src-3550000.zip"
+  version "3.55.0"
+  sha256 "253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f"
   license "blessing"
 
   livecheck do
@@ -13,12 +13,12 @@ class Lemon < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "e743a4f7d09fd83be5e3a821b0b0a73142b2eb9ef0e5e59da026ffe3ee2f7347"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d062dea96aa351b08e2bd0724b6d065b2ef857e2442e8f69cd73d88ea5d819f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26ceb1e2c8b3f1e89ab03d9fdc38fa801f9081b8d9e95806b38a28d7e33d9cb9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3cb2bbe18f6d3c3a430f06ffc9cc6e87a315d15ac611d3556ba258c7784f3d58"
-    sha256 cellar: :any,                 arm64_linux:       "e1faf8af77b3d9f125c638d7b00cea4155c106f4dc91df4d01a80d6532037896"
-    sha256 cellar: :any,                 x86_64_linux:      "4cb7443975efa0c0139cbe79535ef884da8351e667f4bea810d21d0502d5744d"
+    manifest_sha256 "fea327d7ec19341db69fa65fdc4749cf1aaa4f7c9795088aa5c37514fc2a9f23"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0661f74c1a47e6e59b6ef1b9d96843cee2df2ab55d164975de9a74e3a4925182"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6b7ae654b81a50218213283a77b1c76b0c5f59c95dc71d46ce30769536ab8da"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a85e2634ec360c592ea0395957a1cd2ab58a79227bf1444572ad1ccc41b1582b"
+    sha256 cellar: :any,                 arm64_linux:       "11c9f6935bc29834a716d58a2a2235762474edd4efec4f8151e27b9fd921ff99"
+    sha256 cellar: :any,                 x86_64_linux:      "a90dde2ee3c21dd52d8502806d7eb5c79dbec59b75c6ec2b205dfa9c973a6fe5"
   end
 
   # Submitted the patch via email to the upstream

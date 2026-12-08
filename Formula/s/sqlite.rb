@@ -1,9 +1,9 @@
 class Sqlite < Formula
   desc "Command-line interface for SQLite"
   homepage "https://sqlite.org/index.html"
-  url "https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz"
-  version "3.54.1"
-  sha256 "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
+  url "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz"
+  version "3.55.0"
+  sha256 "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
   license "blessing"
   compatibility_version 1
 
@@ -18,13 +18,12 @@ class Sqlite < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    rebuild 1
-    manifest_sha256 "0c4591315cebaeb3c6b843a65a4801297a2d28a60f6fe2f77e4b0c4142948e05"
-    sha256 cellar: :any, arm64_golden_gate: "bdb409d92f3f3676b9eb082e06fd699f3e2ecab00d0f0728d77cb898afa5a18e"
-    sha256 cellar: :any, arm64_tahoe:       "58d002589fa7704cdd0a962f2d6569cc3685c1c9ce5e91a465429b5e45f521b4"
-    sha256 cellar: :any, arm64_sequoia:     "fc35a547433ca408eec60cd969b0d7675669b9c01c7e1260fc90060571fafeac"
-    sha256 cellar: :any, arm64_linux:       "d10f4d5d20625272d44f1a962550b4cfddeffadde1eed503f8c3d2f2064122ef"
-    sha256 cellar: :any, x86_64_linux:      "d89991c94f235a5b4721f857843d0efc425ce5c4d74fb7239873998584a87e7d"
+    manifest_sha256 "1477fb60dbd97242acbf93d88a5f1e4c436cd543175337b03b4390285c11a07f"
+    sha256 cellar: :any, arm64_golden_gate: "bab3c73ad657dc64c76051ea27eb19f6c6aa9e6b763832ff9322aa8e64a777d5"
+    sha256 cellar: :any, arm64_tahoe:       "3c13e427ca0bff27f0a19946019f2428a94a0ad7bf334962019903279c9d997b"
+    sha256 cellar: :any, arm64_sequoia:     "886d8e4d904b3620857849082953f230e2851320c973516fa1e3343738c18b81"
+    sha256 cellar: :any, arm64_linux:       "95d4ea88593b56b465fdd79442357ddb3622bf1ee2833d349482329ec9988b84"
+    sha256 cellar: :any, x86_64_linux:      "bad72cdd0ca70ca3a15cfab908c4f0475e87831b0e6bcc6f5ea4306dcc2bf100"
   end
 
   keg_only :provided_by_macos
