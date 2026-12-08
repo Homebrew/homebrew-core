@@ -1,8 +1,8 @@
 class Gammu < Formula
   desc "Command-line utility to control a phone"
   homepage "https://wammu.eu/gammu/"
-  url "https://github.com/gammu/gammu/releases/download/1.45.2/Gammu-1.45.2.tar.gz"
-  sha256 "92478c1c6d8df193f3d5e36648fd05fc3eff26254034f025cad2a0ffba5aec23"
+  url "https://github.com/gammu/gammu/releases/download/1.45.3/Gammu-1.45.3.tar.gz"
+  sha256 "b5c3122ee0384e4a53d7e0a569a8010737ade3b0815fd6b19a34c514ca693e1b"
   license "GPL-2.0-or-later"
   head "https://github.com/gammu/gammu.git", branch: "master"
 
