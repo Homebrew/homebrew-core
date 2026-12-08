@@ -1,10 +1,9 @@
 class Re2 < Formula
   desc "Alternative to backtracking PCRE-style regular expression engines"
   homepage "https://github.com/google/re2"
-  url "https://github.com/google/re2/releases/download/2025-11-05/re2-2025-11-05.tar.gz"
-  sha256 "87f6029d2f6de8aa023654240a03ada90e876ce9a4676e258dd01ea4c26ffd67"
+  url "https://github.com/google/re2/releases/download/2026-12-08/re2-2026-12-08.tar.gz"
+  sha256 "d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244e0e"
   license "BSD-3-Clause"
-  revision 2
   version_scheme 1
   compatibility_version 1
   head "https://github.com/google/re2.git", branch: "main"
