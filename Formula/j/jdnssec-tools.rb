@@ -1,8 +1,8 @@
 class JdnssecTools < Formula
   desc "Java command-line tools for DNSSEC"
   homepage "https://github.com/dblacka/jdnssec-tools"
-  url "https://github.com/dblacka/jdnssec-tools/releases/download/v0.22.1/jdnssec-tools-0.22.1.tar.gz"
-  sha256 "ea1ee96c0b2e4d7819ca1e3defb070c97015d8bf7d558024010c68125cd9ae55"
+  url "https://github.com/dblacka/jdnssec-tools/releases/download/v0.22.2/jdnssec-tools-0.22.2.tar.gz"
+  sha256 "0f38b8218dd6a56c6212071ca544f3ab2f50cba7904dd36be7aad7d0774d84be"
   license "LGPL-2.1-or-later"
   head "https://github.com/dblacka/jdnssec-tools.git", branch: "master"
 
