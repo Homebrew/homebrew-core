@@ -1,8 +1,8 @@
 class Clusterctl < Formula
   desc "Home for the Cluster Management API work, a subproject of sig-cluster-lifecycle"
   homepage "https://cluster-api.sigs.k8s.io"
-  url "https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.14.4.tar.gz"
-  sha256 "0d22b58ffeb5b6bddb9085a1b35c059e2109507e8cfddec7b54b1fad87f49849"
+  url "https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "4055a8b9ea3eda95937950df048a9f27f061a79d720e1205e2903d4ac1869235"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/cluster-api.git", branch: "main"
 
