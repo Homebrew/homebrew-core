@@ -6,12 +6,12 @@ class Tidemail < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "c82997d3ac38b19a44045f0292a9b01d01bcae92655d4c5745df7cee8a564705"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b894850a61f5be69dae5accfb78f4cdbc2d14e871a5a7165a327ff45bf982c7f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b894850a61f5be69dae5accfb78f4cdbc2d14e871a5a7165a327ff45bf982c7f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b894850a61f5be69dae5accfb78f4cdbc2d14e871a5a7165a327ff45bf982c7f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "09e4568f0ebddb0ad4c755c9d32eb1439c0c41d5b7980758af3ddc78b171df72"
-    sha256 cellar: :any,                 x86_64_linux:      "5f889bd92802295c7e5a9cee41d020a2493530683e2faf0c3a38cf89584aa9c7"
+    manifest_sha256 "81480fa63c087c454d8dcf48a1b95b743b39a2f8e41707e47819b150ab762fb2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d0274b151b4bf590035bebc6e347bb0494add0c4194c2a389a7c4ba7807ce9a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d0274b151b4bf590035bebc6e347bb0494add0c4194c2a389a7c4ba7807ce9a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d0274b151b4bf590035bebc6e347bb0494add0c4194c2a389a7c4ba7807ce9a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "daacbb451c65fe036f383a116446c6928b0ad4e94554621b51ecaafb6f2efb08"
+    sha256 cellar: :any,                 x86_64_linux:      "ac3e0d89df3708c33c1473e5a402f151902cfa500a2953e917762e9c3dc0bf7a"
   end
 
   depends_on "go" => :build
