@@ -1,8 +1,8 @@
 class Ttl < Formula
   desc "Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment"
   homepage "https://github.com/lance0/ttl"
-  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.1.tar.gz"
-  sha256 "d40b3982332a72cf2101b24e97020bef276c91c4bdafad65f2d212e31df4a2d5"
+  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.2.tar.gz"
+  sha256 "8e14952e2e1de73a2fd58a717aed6549a952ae10aa270f4aee1e8d12a252d581"
   license "MIT"
 
   head "https://github.com/lance0/ttl.git", branch: "master"
