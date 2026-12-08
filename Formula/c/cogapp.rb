@@ -17,6 +17,8 @@ class Cogapp < Formula
 
   conflicts_with "cocogitto", "cog", because: "both install `cog` binaries"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
