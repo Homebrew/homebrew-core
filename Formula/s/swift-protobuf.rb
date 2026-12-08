@@ -4,8 +4,8 @@ class SwiftProtobuf < Formula
   # We use a git checkout as swift needs to find submodule files specified
   # in Package.swift even though they aren't built for `protoc-gen-swift`
   url "https://github.com/apple/swift-protobuf.git",
-      tag:      "1.42.1",
-      revision: "e4042831ebb4b6774a88d8c7fa75df6e1b25cd1b"
+      tag:      "1.43.0",
+      revision: "0c8bd809d31c7322762454fbc2395ce25d1e661f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/apple/swift-protobuf.git", branch: "main"
