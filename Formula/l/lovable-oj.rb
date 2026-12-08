@@ -1,8 +1,8 @@
 class LovableOj < Formula
   desc "Experimental next generation frontend tooling"
   homepage "https://github.com/lovablelabs/oj"
-  url "https://github.com/lovablelabs/oj/archive/refs/tags/v0.5.5.tar.gz"
-  sha256 "b3fec6c0d77ebb0aa26e44ef2651884c49d6f81e6c2421591a4f9715e2e9c022"
+  url "https://github.com/lovablelabs/oj/archive/refs/tags/v0.5.6.tar.gz"
+  sha256 "5132b29b2c5173ff7db10a3d5f5f99c74b796c18e12c0e3f17c413e2006c7755"
   license "MIT"
   head "https://github.com/lovablelabs/oj.git", branch: "main"
 
