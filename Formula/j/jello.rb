@@ -3,13 +3,13 @@ class Jello < Formula
 
   desc "Filter JSON and JSON Lines data with Python syntax"
   homepage "https://github.com/kellyjonbrazil/jello"
-  url "https://files.pythonhosted.org/packages/39/ca/0a9c66bae5e836a4d573dfdd2cdaf39c0fafa28bd3b959990830c53f0f8c/jello-2.0.0.tar.gz"
-  sha256 "10d69379f67802bbbff7a83936a6c0cea74d94fe533a3822a1194fa9e8cc4a4e"
+  url "https://files.pythonhosted.org/packages/be/2a/e4a7db1c795ec7e3f85de817c7dd2cacbaddc907101c7ef523a34510bea9/jello-2.1.0.tar.gz"
+  sha256 "62913fa88a5a30029bf5ba518d0734b4fdb58549651e78cff39bb2152a8e010e"
   license "MIT"
 
   bottle do
-    manifest_sha256 "49355c4015b94dc78fa07c81a2159c55ad7046559abc4ccc9ed2b91738853e35"
-    sha256 cellar: :any_skip_relocation, all: "0b7800376b1660b67e2a5500f3bdafe9914be55467f6f84450914f4299a79a9b"
+    manifest_sha256 "f1b2fbd43bda5ab5858b0a106f611de4141fa9c39855efa4fe8006eac692ce19"
+    sha256 cellar: :any_skip_relocation, all: "120bf1143c4cef7cf63409c6f9edc779e51bde195c763ddcfa869ea3bbd95b27"
   end
 
   depends_on "python@3.15"
