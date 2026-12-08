@@ -1,8 +1,8 @@
 class FrameworkToolTui < Formula
   desc "TUI for controlling and monitoring Framework Computers hardware"
   homepage "https://github.com/grouzen/framework-tool-tui"
-  url "https://github.com/grouzen/framework-tool-tui/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "1b003d106c594e1ff46f0ee2a5642460c21a585f278be7a5499f7eee6b085800"
+  url "https://github.com/grouzen/framework-tool-tui/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "009698f132ea60ab834e853e30f68ddedcda74e800acd1516ff9be876e631c80"
   license "MIT"
   head "https://github.com/grouzen/framework-tool-tui.git", branch: "main"
 
