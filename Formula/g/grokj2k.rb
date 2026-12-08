@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v21.1.0/source-full.tar.gz"
-  sha256 "c2900f76f5f5f35cf0b49447d2ccbb18df8698a98bd5291481f1e395e2842634"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v21.2.0/source-full.tar.gz"
+  sha256 "93ed895866ceadd2bd5e2c4b1d38644278a3d42c22b756c4b6d5ef7619288ab2"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
@@ -55,10 +55,6 @@ class Grokj2k < Formula
     url "https://github.com/GrokImageCompression/grok-test-data/raw/43ce4cb/input/nonregression/basn6a08.tif"
     sha256 "d0b9715d79b10b088333350855f9721e3557b38465b1354b0fa67f230f5679f3"
   end
-
-  # Disable SVE in mercury's Highway kernels like the classic ones to fix GCC aarch64 build
-  # https://github.com/GrokImageCompression/grok/issues/449
-  patch :DATA
 
   allow_network_access! :test
 
@@ -125,58 +121,3 @@ class Grokj2k < Formula
     end
   end
 end
-
-__END__
-diff --git a/mercury/native/transform/hwy_dwt.cpp b/mercury/native/transform/hwy_dwt.cpp
-index 599b534..7973bd4 100644
---- a/mercury/native/transform/hwy_dwt.cpp
-+++ b/mercury/native/transform/hwy_dwt.cpp
-@@ -1,3 +1,5 @@
-+#include "hwy_arm_disable_targets.h"
-+
- #include "transform/dwt_kernels.h"
- #include <assert.h>
- #include <cmath>
-diff --git a/mercury/native/transform/hwy_dwt_analysis.cpp b/mercury/native/transform/hwy_dwt_analysis.cpp
-index ff6f254..ebdb451 100644
---- a/mercury/native/transform/hwy_dwt_analysis.cpp
-+++ b/mercury/native/transform/hwy_dwt_analysis.cpp
-@@ -1,3 +1,5 @@
-+#include "hwy_arm_disable_targets.h"
-+
- #include "transform/dwt_kernels.h"
- #include "Forward97Constants.h"
- 
-diff --git a/mercury/native/transform/hwy_ict.cpp b/mercury/native/transform/hwy_ict.cpp
-index 6490ef3..a34c07b 100644
---- a/mercury/native/transform/hwy_ict.cpp
-+++ b/mercury/native/transform/hwy_ict.cpp
-@@ -1,3 +1,5 @@
-+#include "hwy_arm_disable_targets.h"
-+
- #include <cmath>
- #include <cstdint>
- #include <vector>
-diff --git a/mercury/native/transform/hwy_quantize.cpp b/mercury/native/transform/hwy_quantize.cpp
-index 218c369..b18f46a 100644
---- a/mercury/native/transform/hwy_quantize.cpp
-+++ b/mercury/native/transform/hwy_quantize.cpp
-@@ -1,3 +1,5 @@
-+#include "hwy_arm_disable_targets.h"
-+
- #include <cmath>
- #include <cstdint>
- 
-diff --git a/src/lib/core/mercury_encode_oracle.cpp b/src/lib/core/mercury_encode_oracle.cpp
-index e6a9597..7a61481 100644
---- a/src/lib/core/mercury_encode_oracle.cpp
-+++ b/src/lib/core/mercury_encode_oracle.cpp
-@@ -14,6 +14,8 @@
-  *    along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
-+#include "hwy_arm_disable_targets.h"
-+
- #undef HWY_TARGET_INCLUDE
- #define HWY_TARGET_INCLUDE "mercury_encode_oracle.cpp"
- #include <hwy/foreach_target.h>
