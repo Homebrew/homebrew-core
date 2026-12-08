@@ -3,8 +3,8 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/04/d8/2947bf8b233c17ec8aa18f4e492d9659af6cc9b2c13e20afd4ceb4d49d57/schemathesis-4.35.0.tar.gz"
-  sha256 "2797124fea4160f6695254c93d1b51a03028f583ef6fa890892d96e443b71121"
+  url "https://files.pythonhosted.org/packages/bf/c8/1cc32054fc3603d3a427d1a5fa5f89945bd670f657026d736b036a176a96/schemathesis-4.35.1.tar.gz"
+  sha256 "3824a300512c8172fd1ebe00b458f15dcd15398d9bcda311135c2a41a705f3f0"
   license "MIT"
 
   bottle do
@@ -52,8 +52,8 @@ class Schemathesis < Formula
   end
 
   resource "hypothesis" do
-    url "https://files.pythonhosted.org/packages/02/5b/a544e631b08387fc86f2bc4ba5664d08a9a16e62ef1a4db7e37b440ddd63/hypothesis-6.170.28.tar.gz"
-    sha256 "4569588ccbb9d30218c1674a4fa4e0060fb5ef4a975b9a3787f1b4686ebb6682"
+    url "https://files.pythonhosted.org/packages/82/96/9b41580e9ac2b38e10ba9c7cd2b5bc62423667672b498750e05a93273414/hypothesis-6.170.32.tar.gz"
+    sha256 "d1a9e293b25ccd08f72f32a56a778170c934203cdecf01509c83d821aad51394"
   end
 
   resource "hypothesis-graphql" do
