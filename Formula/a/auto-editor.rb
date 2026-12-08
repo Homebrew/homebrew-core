@@ -1,18 +1,18 @@
 class AutoEditor < Formula
   desc "Effort free video editing!"
   homepage "https://auto-editor.com"
-  url "https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.11.0.tar.gz"
-  sha256 "c0bbde23faa904fe368aac106cde9018e2aba402f0802040bad404d08c7f4112"
+  url "https://github.com/WyattBlue/auto-editor/archive/refs/tags/31.12.0.tar.gz"
+  sha256 "c315be2fde0aa2804c844395565ad76368dff2ff0a5481ba1fedb0a10fa8b605"
   license "Unlicense"
   head "https://github.com/WyattBlue/auto-editor.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4a795228bb9dc015b233e47fab8de7fa3921a0a6ff32fd5744ac7b03dd9c33a2"
-    sha256 cellar: :any, arm64_golden_gate: "c13bd5ef40194aced0dc31965fcb6f8fec14583ee3f3e4435ab0de5dcfd291cb"
-    sha256 cellar: :any, arm64_tahoe:       "6e43224675323638b3d14a310210e375b35ff5c1c28ff0003f5817319b79a847"
-    sha256 cellar: :any, arm64_sequoia:     "e0a8039823e08026f2cbf98a01f80bffae2a7ea0d26aca590c34d9e9a0c1b196"
-    sha256 cellar: :any, arm64_linux:       "b5a21fab1a300f0e2299d728e6d2e34533ab0fe1de518e58783cd23c82e11aa6"
-    sha256 cellar: :any, x86_64_linux:      "129b1bc383c876b3f044e5deff7e426da2dd67a6e6586b5dfe53c2362d3866ff"
+    manifest_sha256 "39f9517357b0bdb5b80c4a6ad921d5085c2dea867bc03ddfa3aa8c7217b17543"
+    sha256 cellar: :any, arm64_golden_gate: "2a154b328dce8a03fba162df622d91e0005c0115d7cc69899bd628c2b778bb8b"
+    sha256 cellar: :any, arm64_tahoe:       "431086cd17c074f1973b25c79babbf0ddd75e4c37733b3402d4e0e43a7309bb2"
+    sha256 cellar: :any, arm64_sequoia:     "a1aace544548f5e731af0bdad373b14298d215c6003f0da1d88a2fcefdd8772e"
+    sha256 cellar: :any, arm64_linux:       "90d2a5f53a26bd52d82fd1c06c1bfee67e33f46498180c4f410d4ffcb5a8f2ed"
+    sha256 cellar: :any, x86_64_linux:      "4fe07bda2936c7bd62e709f7c892f2132fdc71c9630beb1aa74b0e1f1f69debd"
   end
 
   depends_on "nim" => :build
