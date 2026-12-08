@@ -82,7 +82,7 @@ class Echidna < Formula
 
   test do
     (testpath/"test.sol").write <<~SOLIDITY
-      pragma solidity ^0.8.0;
+      pragma solidity >=0.8.0;
       contract True {
         function f() public returns (bool) {
           return(false);
