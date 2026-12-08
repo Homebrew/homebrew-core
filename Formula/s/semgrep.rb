@@ -331,25 +331,6 @@ class Semgrep < Formula
     sha256 "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
   end
 
-  # Due to the popularity of Semgrep, we provide an exception to bundle a copy of
-  # EOL `pcre` until the upstream has completely migrated to `pcre2`. This allows
-  # us to deprecate the `pcre` formula and avoid unwanted usage in core formulae.
-  resource "pcre" do
-    url "https://downloads.sourceforge.net/project/pcre/pcre/8.45/pcre-8.45.tar.bz2"
-    mirror "https://www.mirrorservice.org/sites/ftp.exim.org/pub/pcre/pcre-8.45.tar.bz2"
-    sha256 "4dae6fdcd2bb0bb6c37b5f97c33c2be954da743985369cddac3546e3218bffb8"
-
-    livecheck do
-      skip "PCRE was declared end of life in 2021-06"
-    end
-
-    # Fix -flat_namespace being used on Big Sur and later.
-    patch do
-      file "Patches/libtool/configure-big_sur.diff"
-      type :unofficial
-    end
-  end
-
   # Fix semgrep-core crash on Linux with Python 3.15, where `RLIM_INFINITY` became a huge positive value
   patch do
     url "https://github.com/daeho-ro/semgrep/commit/b111bda71b66813dc44741ba9c85c17e1c1f30d9.patch?full_index=1"
@@ -358,17 +339,9 @@ class Semgrep < Formula
     resolves "https://github.com/semgrep/semgrep/issues/11979"
   end
 
+  allow_network_access! :build
+
   def install
-    resource("pcre").stage do
-      # Only need to build 8 bit static library (libpcre.a)
-      args = %w[--disable-shared --disable-cpp --enable-unicode-properties --with-pic]
-      args << "--enable-jit" if OS.mac? && !Hardware::CPU.arm?
-
-      system "./configure", *args, *std_configure_args(prefix: buildpath/"pcre")
-      system "make", "install"
-      ENV.prepend_path "PKG_CONFIG_PATH", buildpath/"pcre/lib/pkgconfig"
-    end
-
     # Ensure dynamic linkage to our libraries
     inreplace "src/main/flags.sh" do |s|
       s.gsub!("$(brew --prefix libev)/lib/libev.a", formula_opt_lib("libev")/shared_library("libev"))
@@ -390,14 +363,6 @@ class Semgrep < Formula
 
     ENV.deparallelize
     ENV["OPAMROOT"] = buildpath/".opam"
-    # `--no-depexts` prevents opam from attempting to automatically search for
-    # and install system dependencies using the os-native package manager.
-    # On Linux, this leads to confusing and inaccurate `Missing dependency`
-    # errors due to querying `apt`. See:
-    #   https://github.com/Homebrew/homebrew-core/pull/82693
-    #   https://github.com/Homebrew/homebrew-core/pull/176636
-    #   https://github.com/ocaml/opam/pull/4548
-    ENV["OPAMNODEPEXTS"] = ENV["OPAMYES"] = "1"
     # Set library path so opam + lwt can find libev
     ENV["LIBRARY_PATH"] = "#{HOMEBREW_PREFIX}/lib"
     # Opam's solver times out when it is set to the default of 60.0
@@ -428,7 +393,7 @@ class Semgrep < Formula
 
     ENV["SEMGREP_SKIP_BIN"] = "1"
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resources.reject { |r| r.name == "pcre" }
+    venv.pip_install resources
     venv.pip_install_and_link buildpath/"cli"
   end
 
