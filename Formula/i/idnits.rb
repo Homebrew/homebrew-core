@@ -13,8 +13,8 @@ class Idnits < Formula
   end
 
   bottle do
-    manifest_sha256 "2d74a5591e53dee9d4e98ed080f896503ba0fd810b90ecdce8c4a5f7828a31ca"
-    sha256 cellar: :any_skip_relocation, all: "c1dc336ce88447beec8ff60b6a741b8a0174aa0169038bb88fa9075a8d08c0ed"
+    manifest_sha256 "af094f394908d2c6ee8c22b089963e3feb4e6eb628860f7d032e9f9cc39fe5e8"
+    sha256 cellar: :any_skip_relocation, all: "72ef94654596063ded69b40e77a8acaa487409b27355257d03d090e3c36bd08d"
   end
 
   depends_on "node"
