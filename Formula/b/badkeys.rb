@@ -9,12 +9,12 @@ class Badkeys < Formula
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
   bottle do
-    manifest_sha256 "458b93a4253201dbe835c5ff8dffc2164a25b607aa836064c0194088586a557a"
-    sha256 cellar: :any, arm64_golden_gate: "57222ae23f419feb7615f04ebccb0d0d3366cab46e1064746a901ca098065b95"
-    sha256 cellar: :any, arm64_tahoe:       "d1fab523955b353013e746a207924c01bfd07fccd806589275d59dcee2b376ea"
-    sha256 cellar: :any, arm64_sequoia:     "d45ca9eca953a54e91c64a99f13ec3eaa308b0b8974fa294ba85e7fb01169cae"
-    sha256 cellar: :any, arm64_linux:       "13117f68cb655993392c453416f1368769a96822b92652d5c2079f2587ff2455"
-    sha256 cellar: :any, x86_64_linux:      "8933edca489a921c6991f2e0b0d601518b0c6750ac1aa6134d6e702a30840d28"
+    manifest_sha256 "c18c414fcfcd78e97a784ff6808140faa8e0be3c4ad05e71b46e52e54cb2173e"
+    sha256 cellar: :any, arm64_golden_gate: "afa0d4588cd38f661194e7e51734a0eada76843328c498db749ce4881106f786"
+    sha256 cellar: :any, arm64_tahoe:       "5a0eb5dcb1a83c08a8c26f33255ac642401dd7050bfcdfc646a0303fc2413b09"
+    sha256 cellar: :any, arm64_sequoia:     "2c24bc91d34b49433185ccec389134cd83d23c86bffe50584a780945df1b67ab"
+    sha256 cellar: :any, arm64_linux:       "c07ab3b12f0d91d56efda260c06252f4430d058f7eaf0cbd59f88e2f05c34ee5"
+    sha256 cellar: :any, x86_64_linux:      "7ff82abc876766664fd847fcd9553b211c5a9062ff43489014ca870caa98d5e1"
   end
 
   depends_on "cryptography" => :no_linkage
