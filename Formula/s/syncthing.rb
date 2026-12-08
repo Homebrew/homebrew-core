@@ -1,8 +1,8 @@
 class Syncthing < Formula
   desc "Open source continuous file synchronization application"
   homepage "https://syncthing.net/"
-  url "https://github.com/syncthing/syncthing/archive/refs/tags/v2.1.7.tar.gz"
-  sha256 "e9794cab0adf5b0a59d9b631e994dce055c57cb805228555bdfa68118be4bd0a"
+  url "https://github.com/syncthing/syncthing/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "53366a604eb942cb2a5b327912a6b94d70f9e47503503fbc5b045de2b6d307cb"
   license "MPL-2.0"
   head "https://github.com/syncthing/syncthing.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Syncthing < Formula
   end
 
   bottle do
-    manifest_sha256 "628cf16d5197bf1c56929a1da8621bee4700bf0f0a424a59c454a7fd2d6b0a86"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62ff123f2be7ddec236279324354bfea2412641ee45a5c1f3daf2254a4c836c9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e0c1b0fa89bf007e4170322d0070555c89b72be06f56d2001378c534f01c807f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9090a496ae06cd4c0f6f55d0b695b7d784c132269257c426c72daabfc43dc3ea"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f756645bb12c7ce359aa7ae5706fecc69c2ed1a09bbee4d46e98bcd71454c39f"
-    sha256 cellar: :any,                 x86_64_linux:      "2691a3754f48cf1b9c06c19ffe6a0498035399bcb269dc3ec9ea70c0cddc7e10"
+    manifest_sha256 "25bec5f4fd9158f285daeb96e5b80dc858f8c4fb2339637eff56126bf56322ed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dbc62ee5b9c4d3ecc8c3c1fb12d86ac15e8f81471b11481fa5128bb580f7cab7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "949160d7f9be523d1fd6002b24b6faf07bb212dfae2d6ceb47521d8507e0341a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33d3bb6dec7e994830640317c4dcd876b4f6a92e845089e322fb5ff9fa4e46b0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "53d811b7925ad76b05cb602b3e737227be684617e2d8b297fe20d3f8aa31d298"
+    sha256 cellar: :any,                 x86_64_linux:      "8590358a93b2e8048296df789dd6636f2b375e6cece0c455da52f616de418608"
   end
 
   depends_on "go" => :build
