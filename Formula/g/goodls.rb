@@ -1,8 +1,8 @@
 class Goodls < Formula
   desc "CLI tool to download shared files and folders from Google Drive"
   homepage "https://github.com/tanaikech/goodls"
-  url "https://github.com/tanaikech/goodls/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "5acda68a159e8bc7d8dfe164a2bb44a8868240db9394b6c5eff93233260a4b8b"
+  url "https://github.com/tanaikech/goodls/archive/refs/tags/v3.5.0.tar.gz"
+  sha256 "c59e1ef97d8e4b855aebfa6c47326d3d79efae2ca76a312e52d431adb28b681d"
   license "MIT"
   head "https://github.com/tanaikech/goodls.git", branch: "master"
 
