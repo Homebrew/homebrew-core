@@ -2,8 +2,8 @@ class DartSdk < Formula
   desc "Dart Language SDK, including the VM, dart2js, core libraries, and more"
   homepage "https://dart.dev"
   url "https://github.com/dart-lang/sdk.git",
-      tag:      "3.14.2",
-      revision: "00891b1a251ec6b56a9819c6e2fedad7a9de5372"
+      tag:      "3.14.3",
+      revision: "a1c36d80a694895d4174b7229251261d7d524d2d"
   license "BSD-3-Clause"
   compatibility_version 4
 
@@ -35,8 +35,8 @@ class DartSdk < Formula
   # always pull the latest commit from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main
   resource "depot-tools" do
     url "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        revision: "82ce5edfbbb5fceb92ad43f5a5f1c91cd2cbb2a5"
-    version "82ce5edfbbb5fceb92ad43f5a5f1c91cd2cbb2a5"
+        revision: "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
+    version "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
 
     livecheck do
       url "https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main?format=JSON"
