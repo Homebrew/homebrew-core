@@ -12,6 +12,8 @@ class Colormake < Formula
     sha256 cellar: :any_skip_relocation, all: "a628cc6cde2a938abc044ae867405b3232bc9c999b10729652fbe3088535da44"
   end
 
+  deny_network_access!
+
   def install
     inreplace "colormake", "colormake.pl", "#{libexec}/colormake.pl"
 
