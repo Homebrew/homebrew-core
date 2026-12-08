@@ -8,12 +8,12 @@ class Moto < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c6a2276fbc8799ba69d67eef5a1b0bdc8b770be7aee8bbda3b8293b7ff538672"
-    sha256 cellar: :any, arm64_golden_gate: "38ce4f739e09b31965bb574f97b3de32f818b551d5a16dc6d03d0d470b5bec2b"
-    sha256 cellar: :any, arm64_tahoe:       "ae51d6deafa5b4231edf77dbd91f0a9235329e420bef80f2df02319b4cad39c8"
-    sha256 cellar: :any, arm64_sequoia:     "71df48d8ea6e45291ae79063863ad7981cc8431c49fc2f4cbac2c2c47b4fe760"
-    sha256 cellar: :any, arm64_linux:       "d0a99e309152404b9673fece97690e4588979efad3e5caafa72156f7359d3159"
-    sha256 cellar: :any, x86_64_linux:      "533c54befeef00ee6dc3c83e47cdcfa7ae7cf17bf73d5b8bdeac91fbdcf0ccc4"
+    manifest_sha256 "3a9e17575fef12d1e9249d5422e1d47514669d3e3f0e9d717c2d95bdf0b9a9f6"
+    sha256 cellar: :any, arm64_golden_gate: "1b2668ab4ccacc8bf813423f5d4ca21f30196feed4bf7dc882a6677a663af3ef"
+    sha256 cellar: :any, arm64_tahoe:       "6e667e94c42523a36f5493877bec48ea98e7021c6a27cb478a20201ad4222689"
+    sha256 cellar: :any, arm64_sequoia:     "49e0b8619b9b8bb75ad05c9287d94cf1556845846123d51f35aa1cd03cdb73ca"
+    sha256 cellar: :any, arm64_linux:       "5c71abd54d8b43ad08a1858d093088190aa37ca7d9ce03dbf0ede7e703d4239e"
+    sha256 cellar: :any, x86_64_linux:      "fa581094ac2fd8aa3ca1912c1bcc7de1e6a6bcf17bd71c68465066dda5525f5e"
   end
 
   depends_on "rust" => :build
