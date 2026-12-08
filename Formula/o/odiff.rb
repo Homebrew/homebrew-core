@@ -1,8 +1,8 @@
 class Odiff < Formula
   desc "Very fast SIMD-first image comparison library (with nodejs API)"
   homepage "https://github.com/dmtrKovalenko/odiff"
-  url "https://github.com/dmtrKovalenko/odiff/archive/refs/tags/v4.5.0.tar.gz"
-  sha256 "4b78712394c0f628331a21086615eadb6853d28a30d4dfa188b12d823d3ccec0"
+  url "https://github.com/dmtrKovalenko/odiff/archive/refs/tags/v4.5.1.tar.gz"
+  sha256 "402dbe8a45591170192cbf9e2f9440f6e6029a0a08c742c384a90ef18c0b48d5"
   license "MIT"
   head "https://github.com/dmtrKovalenko/odiff.git", branch: "main"
 
