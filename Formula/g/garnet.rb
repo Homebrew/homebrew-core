@@ -1,8 +1,8 @@
 class Garnet < Formula
   desc "High-performance cache-store"
   homepage "https://microsoft.github.io/garnet/"
-  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.14.tar.gz"
-  sha256 "254f5e50773d59554671ec8f26dbef2ebcc3a127942498bd5213765b4d63f743"
+  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.15.tar.gz"
+  sha256 "d6368eda8bd1342a1daa21dc2df8831250d5f8ae47fef04426b61498767469e2"
   license "MIT"
 
   livecheck do
