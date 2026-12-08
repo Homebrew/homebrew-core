@@ -1,8 +1,8 @@
 class Ols < Formula
   desc "Language server for The Odin Programming Language"
   homepage "https://github.com/DanielGavin/ols"
-  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-11.tar.gz"
-  sha256 "9cbcb116d666075c51cf7c005faf7392a398c75e8adbea476d6a01f779793565"
+  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-12.tar.gz"
+  sha256 "c7f41c95bdd9ffe6b03391a785d49280352ef726285c94bc460ca68d58840850"
   license "MIT"
 
   bottle do
