@@ -1,8 +1,8 @@
 class Infracost < Formula
   desc "Cost estimates for Terraform, Terragrunt, and CloudFormation"
   homepage "https://www.infracost.io/docs/"
-  url "https://github.com/infracost/cli/archive/refs/tags/v2.22.1.tar.gz"
-  sha256 "7a1438d4bebb924f8f57498ec9c65bb79271b2113789a79c3cd1e5567947d1c0"
+  url "https://github.com/infracost/cli/archive/refs/tags/v2.23.0.tar.gz"
+  sha256 "1e88eccaf0ba4110e6f2ddc7870798e88d02864bad01cc39f2fa2cb40c8a95d2"
   license "Apache-2.0"
   head "https://github.com/infracost/cli.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Infracost < Formula
   end
 
   bottle do
-    manifest_sha256 "5db4dffaec0ad7abd50467eda7ca14e514939cc2bb710ae7b3009e8328e7f59a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "211421f63b46e0ab7febc4ce08d1330f216f7c46549e924b3d829a159c81fe14"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "211421f63b46e0ab7febc4ce08d1330f216f7c46549e924b3d829a159c81fe14"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "211421f63b46e0ab7febc4ce08d1330f216f7c46549e924b3d829a159c81fe14"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6ca97d26848f252469f5ab3c5dba35991f8c5529d728c38acdce88d73dfe746"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ac6205be85da1d3abe52f370f03798fea058d1b8559743d392d72cbfb4390b15"
+    manifest_sha256 "1fa7cc71cb8268e3c00e26e2d7bb8751c3aeece486e018c91f09e4c14f57cc2f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26fbddb55300b50ef4e5ad616628a79f2b445178ce7272a86547a52708f31f1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26fbddb55300b50ef4e5ad616628a79f2b445178ce7272a86547a52708f31f1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26fbddb55300b50ef4e5ad616628a79f2b445178ce7272a86547a52708f31f1b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "66a4ddad7045ecdbbb7f3c2ff616a25ca8ed17f80e8dafba53a9e0636e99b0f7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aa471760c3290d5079fb119b40d25ce0fb97920438ef8041539c4657f232cdd4"
   end
 
   depends_on "go" => :build
