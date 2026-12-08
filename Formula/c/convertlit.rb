@@ -25,6 +25,8 @@ class Convertlit < Formula
 
   depends_on "libtommath"
 
+  deny_network_access!
+
   def install
     # Workaround for Xcode 14.3
     %w[
