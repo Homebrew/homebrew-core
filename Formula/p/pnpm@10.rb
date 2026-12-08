@@ -24,6 +24,10 @@ class PnpmAT10 < Formula
 
   keg_only :versioned_formula
 
+  # https://github.com/pnpm/pnpm/blob/main/SECURITY.md
+  deprecate! date: "2027-04-30", because: :unsupported
+  disable! date: "2028-04-30", because: :unsupported
+
   depends_on "node" => [:build, :test]
 
   def install
