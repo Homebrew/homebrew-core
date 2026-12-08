@@ -1,8 +1,8 @@
 class PolicyEngine < Formula
   desc "Unified Policy Engine"
   homepage "https://github.com/snyk/policy-engine"
-  url "https://github.com/snyk/policy-engine/archive/refs/tags/v1.1.8.tar.gz"
-  sha256 "20df2dbcc8431835568bf97917e818596dcc0cc803f56636743f188fc7a93ac4"
+  url "https://github.com/snyk/policy-engine/archive/refs/tags/v1.1.9.tar.gz"
+  sha256 "a582969de0a55c411bd2cc3e49ede4129f9ade3d966b7640c5bc0978ca18b27e"
   license "Apache-2.0"
   head "https://github.com/snyk/policy-engine.git", branch: "main"
 
