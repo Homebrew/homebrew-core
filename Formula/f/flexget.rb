@@ -3,8 +3,8 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/4d/22/19ac64c53b5f9b09e7c1bce62653cdbf651a7169d1d1c456b29ed91d6ed5/flexget-3.22.17.tar.gz"
-  sha256 "bb79dcf4421c6f083623cdd6d968f927b88aad31a03367dbff4f153c62fcd67b"
+  url "https://files.pythonhosted.org/packages/98/7a/04ff7bca0a2217fe275d984ab1f81a0f3ff509e11162da8ee26a41fd62a9/flexget-3.22.18.tar.gz"
+  sha256 "e7e5b12d8ba52ecb094c5db2cce3924df2ad2d7ab01defeabb0326558004567b"
   license "MIT"
 
   bottle do
