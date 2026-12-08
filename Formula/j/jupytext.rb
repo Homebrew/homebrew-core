@@ -9,12 +9,12 @@ class Jupytext < Formula
   head "https://github.com/mwouts/jupytext.git", branch: "main"
 
   bottle do
-    manifest_sha256 "334b675dc2ae1298f7bff8c0047424a2c48149297cb44fbddebfc405b6525674"
-    sha256 cellar: :any, arm64_golden_gate: "78cbbe1bb9999eb7b16c0e56edc5844497ffe2fa1a4cb37b72d5ec9db8c0bcc0"
-    sha256 cellar: :any, arm64_tahoe:       "0174613267898c5c953dcd4bd53f16415f62a1ce0891aa8fa12ea340c20e411c"
-    sha256 cellar: :any, arm64_sequoia:     "b8c1f1510d58f2ff19fe558fe8c1175120114034a389f6ad427564ad9044e0c0"
-    sha256 cellar: :any, arm64_linux:       "cc847f3940604ae1061f8583d1ecdec10e1a05b98599bc2d36ee4d521b02adac"
-    sha256 cellar: :any, x86_64_linux:      "ce9751a1a8c1e0033cf04772ba760d2216ea6960c6a26366076d492f5e951dca"
+    manifest_sha256 "5c1ba432ae6c5d1c42856bf40dc39d60ec473f0c074c3fc856ff1327c4999ff8"
+    sha256 cellar: :any, arm64_golden_gate: "00a677aa20a3032cc8d401202f00769ff46e9bcb0be95c317e8ee7fe8d5d2eb4"
+    sha256 cellar: :any, arm64_tahoe:       "597d8fba9f5b8ff574e86728df26efd03eec08eaba901bd418b53124b368e9fe"
+    sha256 cellar: :any, arm64_sequoia:     "32a960afb1c8a92bfe137736fabc314020f641e1172521ffde8577e22d070462"
+    sha256 cellar: :any, arm64_linux:       "ebaeb33c7fa1aa35c4a7e8c8485595ef49873a25f8d39e6957e9ffa2c5ee46de"
+    sha256 cellar: :any, x86_64_linux:      "e855b966954a0c120993850cfd9414443a1e4bdea7989f8d87b27d137b4f7829"
   end
 
   depends_on "libyaml"
