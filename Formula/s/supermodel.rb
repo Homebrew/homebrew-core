@@ -1,9 +1,9 @@
 class Supermodel < Formula
   desc "Sega Model 3 arcade emulator"
   homepage "https://github.com/trzy/Supermodel"
-  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261207-git-69d6d73.tar.gz"
-  version "0.4-20261207-git-69d6d73"
-  sha256 "1c85d8398271f46c7806dc3b13f291b0e783f5c8863b0276b408f0d240fb9565"
+  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261208-git-819a982.tar.gz"
+  version "0.4-20261208-git-819a982"
+  sha256 "6ddfcd91ae892c47884bf3f565207ae55327044b3d242878355723db62396ae6"
   license "GPL-3.0-or-later"
   head "https://github.com/trzy/Supermodel.git", branch: "master"
 
