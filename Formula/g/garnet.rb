@@ -1,8 +1,8 @@
 class Garnet < Formula
   desc "High-performance cache-store"
   homepage "https://microsoft.github.io/garnet/"
-  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.14.tar.gz"
-  sha256 "254f5e50773d59554671ec8f26dbef2ebcc3a127942498bd5213765b4d63f743"
+  url "https://github.com/microsoft/garnet/archive/refs/tags/v2.2.15.tar.gz"
+  sha256 "d6368eda8bd1342a1daa21dc2df8831250d5f8ae47fef04426b61498767469e2"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Garnet < Formula
   end
 
   bottle do
-    manifest_sha256 "a1a27d8927927ad3c0288004d3c68d6ce26525995cbbe52064fac0acbf07eaed"
-    sha256 cellar: :any, arm64_golden_gate: "75d114adab724788669e244bfebc5c3fafec688df7aadda5a9fa8f8e86dd1a31"
-    sha256 cellar: :any, arm64_tahoe:       "9738e846c5bfc48bae2210d2d41c8d129457f39a911b1e69c02c350fe4e63fcf"
-    sha256 cellar: :any, arm64_sequoia:     "272c2cd834f73ffff75e54ffb27b6462656039374079a87c2ead85784df352ce"
-    sha256 cellar: :any, arm64_linux:       "f2c6de94294d36d55eb89806d5ebc66f6b60a455e605758bb9cd17da93d3a56d"
-    sha256 cellar: :any, x86_64_linux:      "0bed5fdcf3c6959eb02b936019fc006af1943d662adcd16c3473536eaaa4782d"
+    manifest_sha256 "bb9487cc1d02eef0619823a5ab317c270bf357f2c0c2171c3e422905699feafc"
+    sha256 cellar: :any, arm64_golden_gate: "abc6f9a9787d9c3b4b8737a01fa302359b6e494afd83d485c9c326b0a1dce8b9"
+    sha256 cellar: :any, arm64_tahoe:       "92aabb4da56f95a124f48e130ba8c01b7a3bf47fc0413fcd75a8f0f00000095b"
+    sha256 cellar: :any, arm64_sequoia:     "52b91f4ca92419e44dc810fe4b5d33f9fb5676184052c78213b8b457ee899b0d"
+    sha256 cellar: :any, arm64_linux:       "c41cbb04f82bf532f5ad20ce1cc4a03facf447c5b057286a21d2ff8a474d6598"
+    sha256 cellar: :any, x86_64_linux:      "567bbed29c0d321ed2f0a3d3e82b5580603818048bc186e0c1f4dc016b2c952b"
   end
 
   depends_on "rust" => :build
