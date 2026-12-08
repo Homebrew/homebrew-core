@@ -4,16 +4,16 @@ class Garble < Formula
   url "https://github.com/burrowers/garble/archive/refs/tags/v0.18.0.tar.gz"
   sha256 "56ca8f1c354eb1043c18099726c7ab7b685751d5f020434561b1676308ea9754"
   license "BSD-3-Clause"
-  revision 3
+  revision 4
   head "https://github.com/burrowers/garble.git", branch: "master"
 
   bottle do
-    manifest_sha256 "97b63913b205ea685e3a46090fd1218ba3619ed910868cdc466137fd28cb60a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e912468f827c6c6764fd7a1402505f9c2806b2afb0e2fd800a637e96211723e5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e912468f827c6c6764fd7a1402505f9c2806b2afb0e2fd800a637e96211723e5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e912468f827c6c6764fd7a1402505f9c2806b2afb0e2fd800a637e96211723e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "44442bab719ad1903050a10813ac3e6f8d071c05c7f85f57fd6df01aa2acb08a"
-    sha256 cellar: :any,                 x86_64_linux:      "33dce50a5b7a337caa864b65f5f72da87fffb554e345f3b4fd5439f57d27f4e9"
+    manifest_sha256 "02c12b0230d0910a44c1ababa7e0d7f5c132b0581599e55f5e3344e9731cf430"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d6dcadda3af73e8f41cc187267fb24e9a317a7adf047f04576fcb647898744f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d6dcadda3af73e8f41cc187267fb24e9a317a7adf047f04576fcb647898744f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d6dcadda3af73e8f41cc187267fb24e9a317a7adf047f04576fcb647898744f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b6199ed6623a8f2dd1af800581970a2df61b760f2a2d69e18f6941e5bbd3a32"
+    sha256 cellar: :any,                 x86_64_linux:      "e5f6dc61be1e6d53a9bf98cfc8caf8a1d223c55b0d191fc335d9b2dce288e47b"
   end
 
   depends_on "go" => [:build, :test]
