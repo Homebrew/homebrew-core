@@ -23,7 +23,7 @@ class Openbao < Formula
 
   depends_on "go" => :build
   depends_on "node" => :build
-  depends_on "pnpm" => :build
+  depends_on "pnpm@10" => :build
 
   conflicts_with "bao", because: "both install `bao` binaries"
 
@@ -34,6 +34,7 @@ class Openbao < Formula
     system "go", "mod", "download"
     cd "ui" do
       # Prevent pnpm from downloading another copy due to `packageManager` field
+      # TODO: pnpm 11+ needs pmOnFail rather than managePackageManagerVersions or `pnpm with current`
       (buildpath/"ui/pnpm-workspace.yaml").append_lines "managePackageManagerVersions: false"
       system "pnpm", "install", "--frozen-lockfile"
     end
