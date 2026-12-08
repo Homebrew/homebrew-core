@@ -21,12 +21,12 @@ class GoAT126 < Formula
   end
 
   bottle do
-    manifest_sha256 "7bcede6202d831d2356162b109338797a9849995cc46566ad46cdef114d75ec7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6aef8d7399b4f83f90615a14e37ab0d9d77254f751a4f4af8becccf45a24ea9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6aef8d7399b4f83f90615a14e37ab0d9d77254f751a4f4af8becccf45a24ea9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6aef8d7399b4f83f90615a14e37ab0d9d77254f751a4f4af8becccf45a24ea9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "609bf2a1bfeff56d1742bf5851c36014d688ef0c2a360b7d67c56151122f28fe"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a7953b8c19e0c8575a651fcfae700d0c131c5457e340b1fc13c5aa9ec1a319f2"
+    manifest_sha256 "20fa7c49ed5a53615931a6f38c3b96c8b5da5045c580762b34b38ceba9b69988"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b9f7e06d6331baeb2e15fe44a70b5777dc8fdbb8a2a712f7ca030ea1506dea6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b9f7e06d6331baeb2e15fe44a70b5777dc8fdbb8a2a712f7ca030ea1506dea6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b9f7e06d6331baeb2e15fe44a70b5777dc8fdbb8a2a712f7ca030ea1506dea6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56add54352c92d6e8d2754e668907e7984e77232b1dfe16bb85f6c30a76e7173"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "604a5dea4d432abeee535be84fcc0ea7bf32e256609b20d1bccbd2f9a54dc886"
   end
 
   keg_only :versioned_formula
