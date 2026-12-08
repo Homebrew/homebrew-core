@@ -1,10 +1,10 @@
 class Dbus < Formula
   # releases: even (1.12.x) = stable, odd (1.13.x) = development
   desc "Message bus system, providing inter-application communication"
-  homepage "https://wiki.freedesktop.org/www/Software/dbus"
-  url "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz"
-  mirror "https://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.4.orig.tar.xz"
-  sha256 "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac"
+  homepage "https://wiki.freedesktop.org/Software/dbus/"
+  url "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz"
+  mirror "https://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.6.orig.tar.xz"
+  sha256 "b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a"
   license any_of: ["AFL-2.1", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://gitlab.freedesktop.org/dbus/dbus.git", branch: "main"
@@ -37,6 +37,8 @@ class Dbus < Formula
   # Remove deprecated keys from launchd plist.
   # PR ref: https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/179
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Fix the TMPDIR to one D-Bus doesn't reject due to odd symbols
