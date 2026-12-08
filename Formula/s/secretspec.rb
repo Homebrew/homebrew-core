@@ -1,8 +1,8 @@
 class Secretspec < Formula
   desc "Declarative secrets management tool"
   homepage "https://secretspec.dev"
-  url "https://github.com/cachix/secretspec/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "e2bc9cd215f7ddf74d7ef00bbe7cda318354a8223e7c04d7564759c70f3730b0"
+  url "https://github.com/cachix/secretspec/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "e7f0cbf293a9ce97b7cb598a168d4f16d24adc8603a0d84a7c6404e52b0ed982"
   license "Apache-2.0"
   head "https://github.com/cachix/secretspec.git", branch: "main"
 
