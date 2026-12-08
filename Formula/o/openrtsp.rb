@@ -14,12 +14,12 @@ class Openrtsp < Formula
   end
 
   bottle do
-    manifest_sha256 "45f3ab82a1152020025363eb6e833c0f2b9832fdbfd9df27c5e93fe211308263"
-    sha256 cellar: :any, arm64_golden_gate: "653625a1a5f4e9a693c977277c548e83d618d5d34864a854e32301532f9c5b47"
-    sha256 cellar: :any, arm64_tahoe:       "1f42fe54e9c25767cf046165bb1f4a23885b7e8f7f9fcce0a736348417942aad"
-    sha256 cellar: :any, arm64_sequoia:     "0e54f55834b988cb0906afee2513b5302b5e002cd1a882000900c0ef7b8a8631"
-    sha256 cellar: :any, arm64_linux:       "1bba22c97682a037773473837fbfd0a65eac0af9e642d5fa689b0014dd21ed57"
-    sha256 cellar: :any, x86_64_linux:      "ef732587a8d49a02672d66018bab2a7e4ea7faeefcb9f6904cc7370d7756a918"
+    manifest_sha256 "f5e5efaa01ccbbc3cc71365e7a58bc7ec0ae1d99ee0b9dc8d8451680d577df3d"
+    sha256 cellar: :any, arm64_golden_gate: "4360c642c42925659113fa0167872588806725935efc5262ca0f24974f41ed6d"
+    sha256 cellar: :any, arm64_tahoe:       "4ec0f012b6857c1128e197929c73dacf6f93eb857f0db8397e9fca2683755e7d"
+    sha256 cellar: :any, arm64_sequoia:     "d089bc8ae13a08f23c763f2b29aff5dca7f7fdca361a433acfede4d5d35eff28"
+    sha256 cellar: :any, arm64_linux:       "e63843597a8cb1515a722d6575e2d7bca8290cd60596d02ad65fa41fd5b78896"
+    sha256 cellar: :any, x86_64_linux:      "480633bf1a9ff7c13dd70f3de1d4129ee5f0d011022c91c075c4c9538f54798c"
   end
 
   depends_on "openssl@4"
