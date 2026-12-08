@@ -1,8 +1,8 @@
 class Snort < Formula
   desc "Flexible Network Intrusion Detection System"
   homepage "https://www.snort.org"
-  url "https://github.com/snort3/snort3/archive/refs/tags/3.13.2.0.tar.gz"
-  sha256 "298367524a31f0d4725ef12b2b06265b4e76e6545f990ae3dc3b5e4c10f6e0ea"
+  url "https://github.com/snort3/snort3/archive/refs/tags/3.13.3.0.tar.gz"
+  sha256 "4fd9c7a7b5c9a705d6026c9819f18d51220ed9b72debb3e1dd6163c805b3c992"
   license "GPL-2.0-only"
   head "https://github.com/snort3/snort3.git", branch: "master"
 
