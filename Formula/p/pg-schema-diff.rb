@@ -1,20 +1,18 @@
 class PgSchemaDiff < Formula
   desc "Diff Postgres schemas and generating SQL migrations"
   homepage "https://github.com/stripe/pg-schema-diff"
-  url "https://github.com/stripe/pg-schema-diff/archive/refs/tags/v1.0.9.tar.gz"
-  sha256 "70b978ee7256fb8693cbc205f749691e4f403f1ed760d619d623f76bfbb138a6"
+  url "https://github.com/stripe/pg-schema-diff/archive/refs/tags/v1.0.10.tar.gz"
+  sha256 "1ccc9f5993a5d8227c2644741ff9f108143dae4b76e3402913e95b7e8ed8a177"
   license "MIT"
   head "https://github.com/stripe/pg-schema-diff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "15fba0b784464711834d981aa6db3c7e40b713cd46e2b38d86fdabe78727fe37"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7b4aa92f4fa97eabd92c128418e0bcc248698c5ee72d03f819291af91f385de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b19fb80ab55dba821ac2bb1e298b124a5606f91eb5648feebfc2c6d1738c3314"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b19fb80ab55dba821ac2bb1e298b124a5606f91eb5648feebfc2c6d1738c3314"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b19fb80ab55dba821ac2bb1e298b124a5606f91eb5648feebfc2c6d1738c3314"
-    sha256 cellar: :any_skip_relocation, sonoma:            "ee0ceb6ccc7c40ab1e9a66f6673e8a2407b461577996daa85244366b2b6381df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ac834d57afeaf10601960c32e9f9030dc042d31126c601ad68de372aa73299e"
-    sha256 cellar: :any,                 x86_64_linux:      "e9b30f5a5aa37d6a88e6b868e266a16c1486db33e24041a645c914af8ed42ef6"
+    manifest_sha256 "e7a9f3e4df58db04e713360033bdca073ab62bb4e6734342d01f95aa09d00902"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17f11f2d36d475613b57a6e26f679a584fec0518aa80573d3a8649ed9ef37432"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17f11f2d36d475613b57a6e26f679a584fec0518aa80573d3a8649ed9ef37432"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17f11f2d36d475613b57a6e26f679a584fec0518aa80573d3a8649ed9ef37432"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7fe0f9e7ecdfb88af35bf3c6d680f0ef5186a2dc42f2f3512e438ef2942ca03"
+    sha256 cellar: :any,                 x86_64_linux:      "89278edc08e0e2192224334db4fa6b5d5d2d9f8e4c7dd72acc24113afeb6211c"
   end
 
   depends_on "go" => :build
