@@ -2,8 +2,8 @@ class Blink1 < Formula
   desc "Control blink(1) indicator light"
   homepage "https://blink1.thingm.com/"
   url "https://github.com/todbot/blink1-tool.git",
-      tag:      "v2.6.0",
-      revision: "74db9b7acfb4666b6afc5dab830779845112b1ea"
+      tag:      "v2.7.0",
+      revision: "0562084594b55252f0b4ad9c1d47b7a6a04a98c4"
   license any_of: ["CC-BY-SA-4.0", "MIT"]
   head "https://github.com/todbot/blink1-tool.git", branch: "main"
 
