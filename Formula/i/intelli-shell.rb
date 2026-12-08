@@ -1,8 +1,8 @@
 class IntelliShell < Formula
   desc "Like IntelliSense, but for shells"
   homepage "https://lasantosr.github.io/intelli-shell/"
-  url "https://github.com/lasantosr/intelli-shell/archive/refs/tags/v3.4.8.tar.gz"
-  sha256 "b51b7b92c7f7cb7a418bb91f49479a1c388e336d0405298633c4fb7e1edbb9b0"
+  url "https://github.com/lasantosr/intelli-shell/archive/refs/tags/v3.5.0.tar.gz"
+  sha256 "19ad491ed477dd072b23bbd971c58f5e469f2197df4617c37adb7d7521ed88e6"
   license "Apache-2.0"
   head "https://github.com/lasantosr/intelli-shell.git", branch: "main"
 
