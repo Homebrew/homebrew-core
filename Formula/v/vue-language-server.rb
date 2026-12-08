@@ -6,8 +6,8 @@ class VueLanguageServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "d93f6db84179f68a611fe921bc7c44fe0b3fbf17682586094dc6d5606292bd89"
-    sha256 cellar: :any_skip_relocation, all: "208e1190b8716afce7470dd233ba167f2f8bdb4659e300878e591626eff7a255"
+    manifest_sha256 "a4bcc3b5ffa04df2961e2eebb7700370762d64be46086f791be8bc04c60ac51e"
+    sha256 cellar: :any_skip_relocation, all: "5ba49502bc3f87599c6050f7609796de13f0f7fb4e000b222e6fb81baf438642"
   end
 
   depends_on "node"
