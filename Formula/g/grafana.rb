@@ -1,8 +1,8 @@
 class Grafana < Formula
   desc "Gorgeous metric visualizations and dashboards for timeseries databases"
   homepage "https://grafana.com"
-  url "https://github.com/grafana/grafana/archive/refs/tags/v13.3.2.tar.gz"
-  sha256 "dd62c63c72fcdf0b334be4dbdc50347559200ad6ca3176e398bf320996d931e3"
+  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.0.tar.gz"
+  sha256 "b1e8b23b2e5cfdc5979d122f305951803ae600c648f084f6d212461abe5d2b51"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/grafana.git", branch: "main"
 
@@ -22,7 +22,7 @@ class Grafana < Formula
 
   depends_on "go" => :build
   depends_on "node" => :build
-  depends_on "yarn" => :build
+  depends_on "pnpm" => :build
 
   uses_from_macos "python" => :build
 
@@ -40,7 +40,7 @@ class Grafana < Formula
     ENV["npm_config_build_from_source"] = "true"
 
     system "go", "mod", "download"
-    system "yarn", "install", "--immutable"
+    system "pnpm", "with", "current", "fetch", "--ignore-scripts"
   end
 
   def install
@@ -55,7 +55,7 @@ class Grafana < Formula
     # Avoid Nx daemon and plugin worker sockets, which the build sandbox blocks
     ENV["NX_DAEMON"] = "false"
     ENV["NX_ISOLATE_PLUGINS"] = "false"
-    system "yarn", "build"
+    system "pnpm", "--offline", "with", "current", "build"
 
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "amd64" : Hardware::CPU.arch.to_s
