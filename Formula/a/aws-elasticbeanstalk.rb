@@ -3,17 +3,17 @@ class AwsElasticbeanstalk < Formula
 
   desc "Client for Amazon Elastic Beanstalk web service"
   homepage "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html"
-  url "https://files.pythonhosted.org/packages/77/cf/337076f03bc577e41fb55729b7d849132c168411313e542d31cbb53f5a76/awsebcli-3.27.7.tar.gz"
-  sha256 "2e4d2b21a30b81526bab21f1ccfb80ac75a128b9cefa79b24c8544cac9f655ce"
+  url "https://files.pythonhosted.org/packages/f6/f0/24948d50486a131db9cb7978904518f54b5ae2e38d33dc6fe628109b4b1a/awsebcli-3.27.8.tar.gz"
+  sha256 "caa3a206ebd8ef851c7ad54540419a6097f424abec07ed3004bc98a4ae149ef0"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "43121864ddbf7d9bb426db39b206ef2539b1bddc53b16ededfaa2f66c4540bb6"
-    sha256 cellar: :any, arm64_golden_gate: "f2063a22d73b8835663d1007bc77451611740744d5522b6ba4e4e133cd758a4f"
-    sha256 cellar: :any, arm64_tahoe:       "48767dcc989fd438b534a96138e5aa93273e594192858f589677941bc09b93e2"
-    sha256 cellar: :any, arm64_sequoia:     "642c25245508801f321793b0cee318abfe191a0aa465c97ce34392d33cd9290c"
-    sha256 cellar: :any, arm64_linux:       "1c6d2184dd6bcc3501b3ff19c24c241f9797334538763baf2fbeda910b30bf20"
-    sha256 cellar: :any, x86_64_linux:      "cdb5ab8304f1e4e2547595eaa06270239f1bd079b9252106ea0bd924c0301bfc"
+    manifest_sha256 "7fccde6cb7e465c1503cc18899d8ac0e59e4a791f3be9cae54ddb2aa504e4ad3"
+    sha256 cellar: :any, arm64_golden_gate: "b1fd7fa1e32ed06c407006f8de89263afa1b71576f8a821a2c19f00107d1cce3"
+    sha256 cellar: :any, arm64_tahoe:       "6d94e5e783d6cc5ea9d76fae3f19745585921c47ee0a0f8a695b09cad67ac875"
+    sha256 cellar: :any, arm64_sequoia:     "3a87b33cbd9b8d3ea8654530be6a694b70271f374dc535ff630fd1e26097647c"
+    sha256 cellar: :any, arm64_linux:       "defed460ca36b76b1cfd3da0c20169b7dba0466be1ed96b5ef3bc178c74d0b2d"
+    sha256 cellar: :any, x86_64_linux:      "5e38e3771a2d17c4af99df1628374e2b47dede2a3be4a12ce3da58224fce3083"
   end
 
   # `pkgconf` and `rust` are for bcrypt
@@ -30,8 +30,8 @@ class AwsElasticbeanstalk < Formula
   pypi_packages exclude_packages: ["certifi", "cryptography"]
 
   resource "bcrypt" do
-    url "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz"
-    sha256 "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd"
+    url "https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz"
+    sha256 "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
   end
 
   resource "blessed" do
@@ -40,8 +40,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/b1/61/07918ec258ab7131dd601cb1aaffcd7fa008fa8bb0143fd195ecc4b4435d/botocore-1.44.1.tar.gz"
-    sha256 "e71f6249be2a7324899ba81c5958ac1809a78498ea2c8f60e00fc0e62262ab83"
+    url "https://files.pythonhosted.org/packages/05/05/5f8a00fb3304d9861944b087c360ea67539ea2515188e9bc5390653237ac/botocore-1.44.19.tar.gz"
+    sha256 "52d58a57c30c460fd167c6548327636cb1c9f03e99a0a9194827589d5e843a57"
   end
 
   resource "cement" do
@@ -50,8 +50,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "colorama" do
@@ -60,8 +60,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "decorator" do
-    url "https://files.pythonhosted.org/packages/60/8b/32f9823da46cde7df2087faa08cd98d01b908f8dcab982cdba9c84e85355/decorator-5.3.1.tar.gz"
-    sha256 "4cbcdd55a6efadb9dbea26b858f4fb3264567b52d69ca0d25b721b553f60ea82"
+    url "https://files.pythonhosted.org/packages/4e/a2/dc08c667e7e51cb035ffab38ae98d7d0f249092591130db4f67dc26b0021/decorator-5.3.2.tar.gz"
+    sha256 "d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b"
   end
 
   resource "deprecated" do
@@ -75,8 +75,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "invoke" do
@@ -90,8 +90,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "paramiko" do
@@ -115,8 +115,8 @@ class AwsElasticbeanstalk < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
