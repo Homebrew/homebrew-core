@@ -1,8 +1,8 @@
 class Yorkie < Formula
   desc "Document store for collaborative applications"
   homepage "https://yorkie.dev/"
-  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.29.tar.gz"
-  sha256 "03d4ffeb2e3bee84df31536d67fe669c530f79e485976f8f02b43576cf3ae33b"
+  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.30.tar.gz"
+  sha256 "553c8b831b7657fbeb9b87d15f58d38c5b1a8dede48c4a39c94d9b9fb2bb142c"
   license "Apache-2.0"
   head "https://github.com/yorkie-team/yorkie.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Yorkie < Formula
   end
 
   bottle do
-    manifest_sha256 "a6216bc7011d0d69c281b4d9f1cc8764a7cb0dcade03f2582f01553b88b3b802"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e66047d1321a5acf5a47ba139a83c12f23bf97aeebcee389f4663539fc7962ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7497947e381e22ccba0011b217b993e5f421bc375a1f08a0aaefb3d52e2297d8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a4dec23aced5dfa98a8a93d3db721fc52389c5ce45c8276cc9bc87b4b16780fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4c64161d46c0569e20efa511ea569a606e5b1ef18e936ef23eee55c1cfe1ca6b"
-    sha256 cellar: :any,                 x86_64_linux:      "da3f8bdeda5ac6bbeaacd6a1934353ffffea499057912dbda8337ebababef7e8"
+    manifest_sha256 "f3e8d770b142924996ee3bd920e0b2777aec6226b71330f9677a99420c57c2ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f50dd0ace83fc57b6370f12b19bf77f665261d9e52acea339d9f4c7147c85233"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "442bf45cfd8e1639d01d9242733cd17857aa5aece9194009d4b427a4fdac7cf0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2eb4560b840d00331da3fafaaf60a9a7271000fb7f80eab5a24e51c88015ece4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f4e8ef106f0aeabc34d9ef053dbff5cae6cf0c266f61908e5087bf0ada10291e"
+    sha256 cellar: :any,                 x86_64_linux:      "f7391d60c82c07d6e58624c84da68990bdf9d00d10fc9522fe34bec2aec070a0"
   end
 
   depends_on "go" => :build
