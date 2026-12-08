@@ -7,12 +7,12 @@ class DezoomifyCli < Formula
   head "https://github.com/dezoomify/dezoomify.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6210ffb8fa7ed0fc693a9b43a9670fe099697906fb3b49b35b62691115718e20"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd8512cdd9fa6940728bf9c2e50d2142ffdc0dd91949a728a794009b29940920"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bdab25a8ebcfb73dacdcb7e5941f4eda9bad2df47c070f51ab2eb8da1b868d37"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53e0d8644a9910f888731de3ade24401f5375e5fc1ac7deeda62bf78208deb8a"
-    sha256 cellar: :any,                 arm64_linux:       "21440baaf0b596044c7f4b141e1036117fdacf9af2fe0986edaedf7ed4984d56"
-    sha256 cellar: :any,                 x86_64_linux:      "80d18d5a8bf9297844e616eb4317df7c2f3866e3660593d942afb2bbe86afa0e"
+    manifest_sha256 "3bb20f89c08878887ddacbaed3e31f433f41b7d1546d2b66d7152a6bb0de2a0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0abc506dfbc20be79e6bd58ba9308780782d6d74634c24bd6f91d3c7b79c6ce2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a1d50ad54b90385a011ae0a4ddb1e9c144bd0eed2b8e035dd303951f2bc13c95"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dd68882d044a1df04633153d2f5ce4acbb845274ebe8ea8ed5bcfe01f09d692"
+    sha256 cellar: :any,                 arm64_linux:       "e74f1256d9af37e11f44ff3ba52bad04fba964399e5c6f04e28188e9ba369e53"
+    sha256 cellar: :any,                 x86_64_linux:      "fdba537d95ee0c2eb0f2053032bf50d0609ce0c0449b71ad9d92538351e48ee7"
   end
 
   depends_on "node" => :build
