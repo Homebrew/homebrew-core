@@ -1,8 +1,8 @@
 class Expert < Formula
   desc "Official Elixir Language Server Protocol implementation"
   homepage "https://expert-lsp.org"
-  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "9f9a393007b1f8804492c7ecdc2a3cf9b1fe34d4c9f2a1df86ab147146ed2672"
+  url "https://github.com/expert-lsp/expert/archive/refs/tags/v0.2.6.tar.gz"
+  sha256 "3610c1ff33abd3b706a8b90689fb3ae16d817fbf75409a70a31f29291ebd504e"
   license "Apache-2.0"
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
