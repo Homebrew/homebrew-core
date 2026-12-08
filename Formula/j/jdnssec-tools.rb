@@ -1,8 +1,8 @@
 class JdnssecTools < Formula
   desc "Java command-line tools for DNSSEC"
   homepage "https://github.com/dblacka/jdnssec-tools"
-  url "https://github.com/dblacka/jdnssec-tools/releases/download/v0.22.1/jdnssec-tools-0.22.1.tar.gz"
-  sha256 "ea1ee96c0b2e4d7819ca1e3defb070c97015d8bf7d558024010c68125cd9ae55"
+  url "https://github.com/dblacka/jdnssec-tools/releases/download/v0.22.2/jdnssec-tools-0.22.2.tar.gz"
+  sha256 "0f38b8218dd6a56c6212071ca544f3ab2f50cba7904dd36be7aad7d0774d84be"
   license "LGPL-2.1-or-later"
   head "https://github.com/dblacka/jdnssec-tools.git", branch: "master"
 
@@ -12,8 +12,8 @@ class JdnssecTools < Formula
   end
 
   bottle do
-    manifest_sha256 "d84cf93ece7f021946718736a74935715a6f2034bb1e4c20c45c523514b5bd3f"
-    sha256 cellar: :any_skip_relocation, all: "335b0bdd8d56fab77cfad389f7b53ee11b21c9af83df56cef1c80463b48b1401"
+    manifest_sha256 "310143d6a3467751e442d24137516b440db6fe6ab87d5ec36fdf8465872a58b7"
+    sha256 cellar: :any_skip_relocation, all: "41f1cc927156d69a47c7fa326aaac69478a8a290a2d99bc50be603b113b4a5ae"
   end
 
   depends_on "openjdk"
