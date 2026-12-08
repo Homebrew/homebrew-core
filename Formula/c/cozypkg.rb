@@ -1,8 +1,8 @@
 class Cozypkg < Formula
   desc "CLI for managing Cozystack packages"
   homepage "https://cozystack.io"
-  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.7.4.tar.gz"
-  sha256 "ac7a91952534a53c7ffc1c09ac9c69ccadcb5482612667d2786b80f114343c3b"
+  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.7.5.tar.gz"
+  sha256 "f701ba9dd9ae3fa576315cc994ab74dc48edeb85a13915dd84fe2f522b0983ca"
   license "Apache-2.0"
   head "https://github.com/cozystack/cozystack.git", branch: "main"
 
