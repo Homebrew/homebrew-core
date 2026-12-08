@@ -3,17 +3,17 @@ class Humanbound < Formula
 
   desc "Adversarial security testing engine, SDK, and CLI for AI agents"
   homepage "https://docs.humanbound.ai/"
-  url "https://files.pythonhosted.org/packages/4b/a8/38596151beae38b24b02fae5a924747f84f6f0fb36c1997886dd1f9656e7/humanbound-2.15.0.tar.gz"
-  sha256 "e5a1db20fe318602adcea6dbd55edf4794d689d6c45d8e9b5acdb2e094a28722"
+  url "https://files.pythonhosted.org/packages/ce/5a/b7709ec9030bd08662e0901c5f45fa0bb2891d89c1df7ea910d70a1e3a29/humanbound-2.16.0.tar.gz"
+  sha256 "19b3a28daeede8bf5d0814a35c61fb9be4e36e93ee411140f9d128324ca7cfa9"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6cc6713b4f59b5150bbb79a05d627c039220cf282b066f8e8d72beb770156b29"
-    sha256 cellar: :any, arm64_golden_gate: "5ade92027e0aba5c34526be9fae2a3857a19d82ec1f861495faed51ddcb7deb9"
-    sha256 cellar: :any, arm64_tahoe:       "9c7f019d4b81c40bb11a485cff714bdd9ed8c75071ff1d6c32a7ed4adb70fc1f"
-    sha256 cellar: :any, arm64_sequoia:     "b1f5309e4bf805d0743f49468cdf22b9f39fabcc1d9982770f45380b2b327ee0"
-    sha256 cellar: :any, arm64_linux:       "98cf28f5c0bbc1867c33088f0472e09a6f10362f1d12dcb995c543eb2b540c5e"
-    sha256 cellar: :any, x86_64_linux:      "0f76bdc177981638c373bdd22c80e857db71807f6ef384c5b327561aa8fb9508"
+    manifest_sha256 "365e33aba253bbefed99db3afdcd9856657e84ddc3fe6efdddffa1c4dcb68fac"
+    sha256 cellar: :any, arm64_golden_gate: "a7c4c6f244a98f380a553f1d797b4e35a6a5d06f081756861c853f2634e9dc22"
+    sha256 cellar: :any, arm64_tahoe:       "1fc0a414563d0a9cb9d7db47b0a1ed53382794d65073b9e588f7bae720f26bc2"
+    sha256 cellar: :any, arm64_sequoia:     "ec896d9e7aa95d6fdfe7fb4ec8ca79324833b839b1ba992a5d2d28878ac13082"
+    sha256 cellar: :any, arm64_linux:       "cc00a587ab82bfd8b03770167db3cb8254eaf5f220e38f1513cf7f5ad2fe9635"
+    sha256 cellar: :any, x86_64_linux:      "ea5cf11f9bd5534acd5f4020145967c737bcd8072859a9711ad84ad3520c0a57"
   end
 
   depends_on "certifi" => :no_linkage
@@ -28,14 +28,9 @@ class Humanbound < Formula
     sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
   end
 
-  resource "backoff" do
-    url "https://files.pythonhosted.org/packages/47/d7/5bbeb12c44d7c4f2fb5b56abce497eb5ed9f34d85701de869acedd602619/backoff-2.2.1.tar.gz"
-    sha256 "03f829f5bb1923180821643f8753b0502c3b682293992485b0eef2807afa5cba"
-  end
-
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -59,13 +54,13 @@ class Humanbound < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "markdown-it-py" do
@@ -84,8 +79,8 @@ class Humanbound < Formula
   end
 
   resource "posthog" do
-    url "https://files.pythonhosted.org/packages/1e/b8/82452353335f4d183b7f8bd572e4899b65d99c0ded3b832f7c210fb24fd8/posthog-7.87.2.tar.gz"
-    sha256 "ccbb9e5e152c34ee383efa469f454c7bd6d1caee1c658be124aa499817b593a5"
+    url "https://files.pythonhosted.org/packages/d5/80/15fc70c9a51a56bba8f766172b8ae94fce598a43978604b8450f7736d11d/posthog-8.13.0.tar.gz"
+    sha256 "8fd28306c64a220243f31889f73e20c9dc4125ee44759fd9ee33f1befafcf8ca"
   end
 
   resource "pygments" do
@@ -99,8 +94,8 @@ class Humanbound < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -124,8 +119,8 @@ class Humanbound < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
   def install
