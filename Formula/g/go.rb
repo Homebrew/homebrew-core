@@ -22,12 +22,12 @@ class Go < Formula
   end
 
   bottle do
-    manifest_sha256 "9aad8e88f65e8252d539e488e3e3fe63eb01cd9956c4ceb1c1b82c41fbb9d927"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6cbe7f3b629237e298acfe86250a88da6221f869cfdc775273ab623fe93e9a91"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cbe7f3b629237e298acfe86250a88da6221f869cfdc775273ab623fe93e9a91"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6cbe7f3b629237e298acfe86250a88da6221f869cfdc775273ab623fe93e9a91"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "15967a8d83a30831dd063706198aad5a668278dd04c60174022884d0ed04c9c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "faf6fcd9deaa48d49da313ae0aaf174da327396dbd363ff4d3def6b22d1d89ff"
+    manifest_sha256 "2786a85e16fdbf3883755337bd849d85b0cd6e302dfb6da0e4383b3d50190480"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26d67b1ae0bfe5cacd9abdf6c01894f10fd1940df5873b01fc2966ab5e78c86a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26d67b1ae0bfe5cacd9abdf6c01894f10fd1940df5873b01fc2966ab5e78c86a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26d67b1ae0bfe5cacd9abdf6c01894f10fd1940df5873b01fc2966ab5e78c86a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "90e3894e244580afe37c29caba40d7205c042b431e1af74886f85cb30b733b96"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "45a5725ed90be6e825c51d1fdf32c379bdf9a06a6c45d62bbd1ebd0ed5aff2ed"
   end
 
   on_macos do
