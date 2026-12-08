@@ -1,8 +1,8 @@
 class Planetiler < Formula
   desc "Flexible tool to build planet-scale vector tilesets from OpenStreetMap data fast"
   homepage "https://github.com/onthegomap/planetiler"
-  url "https://github.com/onthegomap/planetiler/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "8c8dbdbc4d5a2d75260d01c060ae2fb8f89516fb671868dd65eaab6d06eea6e5"
+  url "https://github.com/onthegomap/planetiler/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "90a779783d4c55d64c25f534ff4024482ab299d336e5db5949836b026ff02fc4"
   license "Apache-2.0"
 
   livecheck do
