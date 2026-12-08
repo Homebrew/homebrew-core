@@ -7,12 +7,12 @@ class Expert < Formula
   head "https://github.com/expert-lsp/expert.git", branch: "main"
 
   bottle do
-    manifest_sha256 "358acd3b18cbd1c9668f1548c33079102b2386e4a236391aade9b5596fab9df3"
-    sha256 cellar: :any, arm64_golden_gate: "a8881200f5a142666208f19717b34abc453a2899a2ad6a7cd1a6d2146aa0ffaf"
-    sha256 cellar: :any, arm64_tahoe:       "af7c94726da87af7cc60d9d0fb78602440883c35794d52d901a74b7eb11b7f83"
-    sha256 cellar: :any, arm64_sequoia:     "37f115471c27c9e96aaae54f111d73ed38be77f93ef459857cf28b38f5002252"
-    sha256 cellar: :any, arm64_linux:       "f71215e8ee3e04f34b32ed02d4ad02c2b7ce255cc951081c92e9c53fbeba6f02"
-    sha256 cellar: :any, x86_64_linux:      "74597b857bb98fa732eb2adc679f44eb6915b830b2ff1af5f5b0d93d76cbcc47"
+    manifest_sha256 "91cc9e50494d8b2d1c205dfc5450077205a84eeb0d9595f0542e955fad28b3e9"
+    sha256 cellar: :any, arm64_golden_gate: "de4767869a85e230753199dfc296e45c66cddb9697008b41d259a8da2a5779f1"
+    sha256 cellar: :any, arm64_tahoe:       "7a367e7849f0cfcbeca9e57239003eb50e055d63173965d60d8c27f140eb0ff8"
+    sha256 cellar: :any, arm64_sequoia:     "ed52daa4c925389ddb8bf6cd5d6fece28faba99e0b1f9bb679ed5e7899764c6b"
+    sha256 cellar: :any, arm64_linux:       "75bf62aeceeff7b4e3e9eae06f1c06be339324f030e9ffb8cb4cbf29eddcd421"
+    sha256 cellar: :any, x86_64_linux:      "daf080ee3e2dac33a967d82957f4fe4c696e657e3b1dbcab3bb137789f7c4406"
   end
 
   depends_on "elixir" => :build
