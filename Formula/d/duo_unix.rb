@@ -6,12 +6,12 @@ class DuoUnix < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "6eca06e962e5640a59708953d806b3d3db88df57e3ca87f4abd2a18a9fcb01a9"
-    sha256 arm64_golden_gate: "c96422b355aee7a106152b8814cb5eb63c8e30bf24809d747fab3f3ab27707ad"
-    sha256 arm64_tahoe:       "2a8b171bb538ad09eb8cd138e66f63440e46fe321417a986400acdfcf8f661d8"
-    sha256 arm64_sequoia:     "138d70cb765c13071f07c27aa4a29e20f69e53a60402436f0111373a8eef8af0"
-    sha256 arm64_linux:       "9352118f9732aaba7070e5842990f8041c587eb690a99f7a0ce8256749d92603"
-    sha256 x86_64_linux:      "844305881fdb956899339963617a3098f32b08efa10ed6ef7e797d0c022f26a2"
+    manifest_sha256 "3f41b45f3480d0e1fb119e251185cf209e521ba9f8db840cf8ad3063f72d59b1"
+    sha256 arm64_golden_gate: "ea5aa4ee86cc224aec0ee17c648404c8a853408dc525edc8cd4bf080d4e939d2"
+    sha256 arm64_tahoe:       "ed478ef3b387d189fc3941fa967c4eea260a10d5ccbd8121b7ce472babd3e2e0"
+    sha256 arm64_sequoia:     "7f3b86a2f1a4ad9d7c569a7d436bbf0d343f90fa332b268c8c031ee4da7b38b5"
+    sha256 arm64_linux:       "efb7cf606f5744fcb3f533cddc90927913946c8f50c3fd5ff9347fdcec019c0b"
+    sha256 x86_64_linux:      "7d7d6756a7228f617360bd68b5ae9be0adc9a5f441765b56aaf3d393d5924bc1"
   end
 
   depends_on "autoconf" => :build
