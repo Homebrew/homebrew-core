@@ -11,12 +11,12 @@ class Gravitino < Formula
   end
 
   bottle do
-    manifest_sha256 "aaa493ba2bfaf16e0067b848775eec3425f4de12a7dbd27d07416004cf5ab032"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99b10dc44d27ead919f150edc4f52ccb3cec1178dae11ca304a4f13f9c666a3a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "260ee6421d3606256a110a9b99ad1a362a58bdfc60680da6e721ea77d7141da6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1a76015c8a30240478cc6164bae73c595a371614ea4379beaf1bae886943408"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f578548ff65f5be79e684d3a6e253d0a8b97c4200085660cff0fa8c968e631a7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0976b1cd1ae095dffc1fe12e66764554bed144efc3591f7d5b75e11819911a13"
+    manifest_sha256 "5a5d0d9d4f5c5f99ae138caedcbd8d96d37aae96738a90cef303287226541845"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bca78738aaaf3cd3b9c927ebead951da3c540be60ea2da88cd88ce675e92664"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "298bde87ef667648b8a0017eb39c9aae8d96faf6e7bab83bb30c8a6dd9988e36"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0bdaba4fd688ead8d432132e30e60bebdc620dd75846ee3db25ee2ec53c33aaa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "23412bd5babdb2d0e72dc8f0d52c1e0cadf553b3da45271cc7ad3c1f4f357a44"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8985f022117dffefdbe4b8ca74ce6df259ce202d84532ce4e4ef8850e1fc8664"
   end
 
   depends_on "gradle@8" => :build # Gradle 9 issue ref: https://github.com/apache/gravitino/issues/8571
