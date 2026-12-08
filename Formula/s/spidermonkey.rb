@@ -16,12 +16,12 @@ class Spidermonkey < Formula
   end
 
   bottle do
-    manifest_sha256 "f59c3593e69745446fb19d03e8eadd7fc0e61a97a3078b0e4bc6672b4f46c545"
-    sha256 cellar: :any, arm64_golden_gate: "56748c7a4f626df3be69a7018aece40318dcb1143362035a3719282e3455d94c"
-    sha256 cellar: :any, arm64_tahoe:       "979df1caa7478d96876389db037f87450402d850031346ec6dcc0daec4ade449"
-    sha256 cellar: :any, arm64_sequoia:     "ef84e2c936942878222aba437aa6f249d2d0fd36a920c73d682529d0aa4776da"
-    sha256               arm64_linux:       "2dc632032048918f8f08d5064c4ea0dda747da09957b4129c7d15665dd133bfb"
-    sha256               x86_64_linux:      "11c1018c4dda042b0a72e59d147b8ce2733a9ac8c8bb0a672d2e561b4c84718c"
+    manifest_sha256 "f0f6f0f7585fd265149987132def43fd6dcff05d1a61ced21f1f22df7a34ff22"
+    sha256 cellar: :any, arm64_golden_gate: "dc76343c8e5f786af553b2e0e857f429a9f3fd917a01fd6c51e1850c251ef949"
+    sha256 cellar: :any, arm64_tahoe:       "aaad1352f5c42178b5628b5cc77e5268d59d76dd9de432b312d2c87773269e64"
+    sha256 cellar: :any, arm64_sequoia:     "40283bede7a23961d908641bb6355817545fbe033ed14e5a3f9869e7cd55bc28"
+    sha256               arm64_linux:       "18ad4e7db91447140e7c287268f77df782118aed7ad2359a46b1a5405b88e25b"
+    sha256               x86_64_linux:      "5d92138a3084aba8f057633699f09bf51ec569b0ce6aeb7d772322d727f3a92b"
   end
 
   depends_on "cbindgen" => :build
