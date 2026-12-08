@@ -1,8 +1,8 @@
 class GooseLang < Formula
   desc "Systems programming language with flat, pointer-free data structures"
   homepage "https://aardappel.github.io/goose/"
-  url "https://github.com/aardappel/goose/archive/refs/tags/v2026.5.tar.gz"
-  sha256 "4d810fff5940c611fd085247457ac686e3d404c5efaa7fdc983ea11982481453"
+  url "https://github.com/aardappel/goose/archive/refs/tags/v2026.6.tar.gz"
+  sha256 "310b99af2f80c3ec87417c8e3141dd89735492a56730366a0dee119d2910f0e9"
   license all_of: ["Apache-2.0", "LGPL-2.0-or-later"]
   head "https://github.com/aardappel/goose.git", branch: "master"
 
