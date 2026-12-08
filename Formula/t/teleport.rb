@@ -62,17 +62,31 @@ class Teleport < Formula
     resolves "https://github.com/gravitational/teleport/pull/69975"
   end
 
+  allow_network_access! :test
+
+  def fetch
+    # Prevent pnpm from downloading another copy due to `packageManager` feature
+    (buildpath/"pnpm-workspace.yaml").append_lines <<~YAML
+      pmOnFail: ignore
+    YAML
+
+    system "pnpm", "with", "current", "install", "--frozen-lockfile", "--ignore-scripts"
+    system "go", "mod", "download"
+    system "go", "mod", "download", "-C", "build.assets/tooling"
+    system "cargo", "fetch", "--locked" # need all targets
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "tool/fdpass-teleport/Cargo.toml"
+
+    resource("wasm-bindgen").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required
     if OS.linux? && Hardware::CPU.arm64?
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
-
-    # Prevent pnpm from downloading another copy due to `packageManager` feature
-    (buildpath/"pnpm-workspace.yaml").append_lines <<~YAML
-      managePackageManagerVersions: false
-    YAML
 
     resource("wasm-bindgen").stage do
       system "cargo", "install", *std_cargo_args(root: buildpath)
