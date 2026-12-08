@@ -1,8 +1,8 @@
 class DejaVu < Formula
   desc "Local searchable memory over the session histories of coding agents"
   homepage "https://github.com/vshulcz/deja-vu"
-  url "https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.25.4.tar.gz"
-  sha256 "4212988e1e9c75e58f6d2dcd3fbb5689fc6d005d33826f6a36d2ca5b80c1d5cc"
+  url "https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.25.5.tar.gz"
+  sha256 "61f2694175e3223da0e0c3848057b563de1569eea316c280f4316c59b6e963b4"
   license "MIT"
   head "https://github.com/vshulcz/deja-vu.git", branch: "main"
 
