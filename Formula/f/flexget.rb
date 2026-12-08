@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/4d/22/19ac64c53b5f9b09e7c1bce62653cdbf651a7169d1d1c456b29ed91d6ed5/flexget-3.22.17.tar.gz"
-  sha256 "bb79dcf4421c6f083623cdd6d968f927b88aad31a03367dbff4f153c62fcd67b"
+  url "https://files.pythonhosted.org/packages/98/7a/04ff7bca0a2217fe275d984ab1f81a0f3ff509e11162da8ee26a41fd62a9/flexget-3.22.18.tar.gz"
+  sha256 "e7e5b12d8ba52ecb094c5db2cce3924df2ad2d7ab01defeabb0326558004567b"
   license "MIT"
 
   bottle do
-    manifest_sha256 "3297f573e0d065ada839d3da3def3fd7e0b30f096b7a1debd213ca2fd256f9f1"
-    sha256 cellar: :any, arm64_golden_gate: "d5870f0d3f9c43d232eff1625e5718533096a8d062af46e37aed5be0ce7b100a"
-    sha256 cellar: :any, arm64_tahoe:       "df0d78fe9f59235669a7d0d43eb3f70a4ae5bc28118cac5a55623bfbe118e31f"
-    sha256 cellar: :any, arm64_sequoia:     "fd6f43db849ab0b2cbf10e7807eb8f49e2ccf09f8dd591538ff9c0ef8fceea79"
-    sha256 cellar: :any, arm64_linux:       "1419db3760fa7c50fcf6c3523fed6e69d1a31d536c68390ca2a6bedc370b365f"
-    sha256 cellar: :any, x86_64_linux:      "d023b07afdbceda42e00c4148c0d2b603a50e1d6baac5b83c0e3091f371a2bc9"
+    manifest_sha256 "42d2c8d093990ac2c8137c918d51037fa44c7cac9c0904dbd2e67bc690c2cf82"
+    sha256 cellar: :any, arm64_golden_gate: "9d1d9c552a54da7659e364cc5f6afdcaf92247a6200f2828a6cc363eba8a715c"
+    sha256 cellar: :any, arm64_tahoe:       "269c99488a10f525dae9725bb1b829b508356e34b328f7676e67abd8b15d7145"
+    sha256 cellar: :any, arm64_sequoia:     "d2b92a5bbc4e929ae42f657c98a90437d5cac3a6227968857687c5771568b47f"
+    sha256 cellar: :any, arm64_linux:       "54bc3d508d9c838d53478818f9fc8b8f2bc2fb9e4ea16016aaaff870d006c40f"
+    sha256 cellar: :any, x86_64_linux:      "58522add66e9454a26ff838fd13a8bd64093398c7ac261199f8c6434064e7f41"
   end
 
   depends_on "rust" => :build
