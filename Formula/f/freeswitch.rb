@@ -1,9 +1,9 @@
 class Freeswitch < Formula
   desc "Telephony platform to route various communication protocols"
   homepage "https://freeswitch.org"
-  url "https://files.freeswitch.org/releases/freeswitch/freeswitch-1.11.4.-release.tar.gz"
-  version "1.11.4"
-  sha256 "981582e8a1b2ec1424314a4321f7e6e504911e9785bd1a3ddccefabd7c5403f9"
+  url "https://files.freeswitch.org/releases/freeswitch/freeswitch-1.11.5.-release.tar.gz"
+  version "1.11.5"
+  sha256 "dafd95e7b8cf390c82f7fcea7171e4b12da526fffe9c67489d88023f24418359"
   license all_of: [
     "MPL-1.1",
     "LGPL-2.1-only", # spandsp
@@ -49,6 +49,7 @@ class Freeswitch < Formula
   depends_on "speex"
   depends_on "speexdsp"
   depends_on "sqlite"
+  depends_on "srtp"
 
   uses_from_macos "curl"
   uses_from_macos "libedit"
