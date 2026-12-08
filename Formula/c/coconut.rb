@@ -75,6 +75,8 @@ class Coconut < Formula
     sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
