@@ -9,13 +9,12 @@ class HomeassistantCli < Formula
   head "https://github.com/home-assistant-ecosystem/home-assistant-cli.git", branch: "dev"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c158505da0c85c74bdac626e075314d36bcc4f38998b04b20ee9be67df1e6f15"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c156e097c9db7364aedc25e38ce2d23d9b49f74c2f57a2eed6c11c6d8e98966"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f9c88b710fa9970121b270fb4a1c063fd667fbf795ce77b5dbcd558be109f69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "faeca16c327b84420b463186e2b03ab76512dfd15ab2846c5fcb1720d23b92ee"
-    sha256 cellar: :any,                 arm64_linux:       "5cec055e88728b2c72d7e7188c5c2f7d570495a628f2574e0e2bcaae9f289a30"
-    sha256 cellar: :any,                 x86_64_linux:      "da0ac69c0d80049a8b4b444dc39aab50f70ec78be894726ebe6817642d0bd2be"
+    manifest_sha256 "e4be8ffc51c19df110deeba60893d42bf2de46d6b1e390c8f9d0d5f5120de9f0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29bffa45db88e9f4153b6de2daecd18eec3fbc02a3ad330df4880ee9e6667c36"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0459dfb1f5c411e599e08db27196219d29c9f74b6fc387f4b7537814fcea80fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "426aad00f2649166d1634321203445eb74d9b5ebcfbe0c2d5605cfd2ef877b3c"
+    sha256 cellar: :any,                 arm64_linux:       "b9205a0fccb17d472cd61b381982238af1a17060adc9d44d29978e7d7963053e"
+    sha256 cellar: :any,                 x86_64_linux:      "fb601d124bd1b15fcceaabd699a871eb0e586ab17c4207c3d5d6bf80f826ec4b"
   end
 
   depends_on "certifi" => :no_linkage
