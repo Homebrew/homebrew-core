@@ -1,8 +1,8 @@
 class Steampipe < Formula
   desc "Use SQL to instantly query your cloud services"
   homepage "https://steampipe.io/"
-  url "https://github.com/turbot/steampipe/archive/refs/tags/v2.5.5.tar.gz"
-  sha256 "6c5d3b7e5b35c99d9f037cf6603048d8b5f6c31b2f7b06e31373a8659344ffdc"
+  url "https://github.com/turbot/steampipe/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "d13c2d33c89a8f87a690679c2c00b865cd6ccd51287f52b3ee08a34fd9deefd9"
   license "AGPL-3.0-only"
   head "https://github.com/turbot/steampipe.git", branch: "develop"
 
