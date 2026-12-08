@@ -161,6 +161,8 @@ class CoboCli < Formula
     resolves "https://github.com/CoboGlobal/cobo-cli/pull/23"
   end
 
+  allow_network_access! :build
+
   def install
     urllib3 = resource("urllib3")
     odie "Remove urllib3 check as version is now >= 2.8.0!" if urllib3.version >= "2.8.0"
