@@ -1,8 +1,8 @@
 class Baml < Formula
   desc "Programming language for agents"
   homepage "https://boundaryml.com/"
-  url "https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.1.tar.gz"
-  sha256 "c577dc73dcdc69c287116fe5480d39f4ba84d61226e19e326c39207f8ed826c5"
+  url "https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.2.tar.gz"
+  sha256 "d6b8dcf8202e2ce4d523f2680b26e30aae0b12cd8e4d0007675b9c9f44ce0dc9"
   license "Apache-2.0"
   head "https://github.com/BoundaryML/baml.git", branch: "canary"
 
@@ -23,14 +23,6 @@ class Baml < Formula
   depends_on "cmake" => :build
   depends_on "python@3.15" => :build # For build script
   depends_on "rust" => :build
-
-  # Create missing output directories when packaging the wrapper.
-  patch do
-    url "https://github.com/BoundaryML/baml/commit/666885a7b9ae4f75db9062091b5d6d07cbebb86f.patch?full_index=1"
-    sha256 "bc3166312ac861bc0b280e7977b83f137fc37525ac27a3a8ad36681fb5495047"
-    type :backport
-    resolves "https://github.com/BoundaryML/baml/pull/5664"
-  end
 
   allow_network_access! :test
 
