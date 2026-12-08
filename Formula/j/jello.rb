@@ -8,8 +8,8 @@ class Jello < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "49355c4015b94dc78fa07c81a2159c55ad7046559abc4ccc9ed2b91738853e35"
-    sha256 cellar: :any_skip_relocation, all: "0b7800376b1660b67e2a5500f3bdafe9914be55467f6f84450914f4299a79a9b"
+    manifest_sha256 "f1b2fbd43bda5ab5858b0a106f611de4141fa9c39855efa4fe8006eac692ce19"
+    sha256 cellar: :any_skip_relocation, all: "120bf1143c4cef7cf63409c6f9edc779e51bde195c763ddcfa869ea3bbd95b27"
   end
 
   depends_on "python@3.15"
