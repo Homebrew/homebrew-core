@@ -1,18 +1,18 @@
 class LovableOj < Formula
   desc "Experimental next generation frontend tooling"
   homepage "https://github.com/lovablelabs/oj"
-  url "https://github.com/lovablelabs/oj/archive/refs/tags/v0.5.5.tar.gz"
-  sha256 "b3fec6c0d77ebb0aa26e44ef2651884c49d6f81e6c2421591a4f9715e2e9c022"
+  url "https://github.com/lovablelabs/oj/archive/refs/tags/v0.5.6.tar.gz"
+  sha256 "5132b29b2c5173ff7db10a3d5f5f99c74b796c18e12c0e3f17c413e2006c7755"
   license "MIT"
   head "https://github.com/lovablelabs/oj.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c12b1941a6d1a3a087fb14b317cc6b83aee4ffa7b31b752f02d07b6cc577906c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e60b4959fa750a03055a52cd9e89aac9449cfc6bd22471cbfd1a4243ee40c055"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cf1a98d772eee9657753005e5fbf193dc216201ecddbdddbc2e9456afff3de6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed52c54dcdfe245da627a873d5b7969a9de6a4ad81a5cceccf8514f7301b24d0"
-    sha256 cellar: :any,                 arm64_linux:       "3f9d710226f538b1c3d75894737bbc1cdacc5d5648d99c62dc29ae3c10fcfac8"
-    sha256 cellar: :any,                 x86_64_linux:      "0ae1b0d56563a2adb2e59a4241d1a59995462f6b863a77121a4771794380fa2b"
+    manifest_sha256 "d36a45499c6ab0e54da838a0c7e656baf9d23581763b0b37478d412a74969ef9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e603f01ab8b9ed837e4814f4d253a6eb245a236ae73f413f8b0e0fe1e91c5fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e02725eb197d40f9be9c7f11870b13541c185a08333032cc1ae677178297e642"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aeeb342399b4a13894944c81ba49d1d38da20031733f8e7a655cbf9fcf30ca97"
+    sha256 cellar: :any,                 arm64_linux:       "af6801dc809980191179e2ed2bfd79e36cab60aa7fbfc0436fca418fd73b1dea"
+    sha256 cellar: :any,                 x86_64_linux:      "ab9e14cfbb5359d4592a9c10b814053832c21ac6fb2337cc40bfd2c698ba3869"
   end
 
   depends_on "cmake" => :build
