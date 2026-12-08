@@ -1,8 +1,8 @@
 class Bee < Formula
   desc "Tool for managing database changes"
   homepage "https://github.com/bluesoft/bee"
-  url "https://github.com/bluesoft/bee/releases/download/1.120/bee-1.120.zip"
-  sha256 "e0db1464ef6733ad331b15e621c01b88a1454fec15e4abd548f3722b743cc273"
+  url "https://github.com/bluesoft/bee/releases/download/1.121/bee-1.121.zip"
+  sha256 "a6c63d6e9161c13e5cc873e3d1c77c2b859e201c3b926e048e262afd53ca3918"
   license "MPL-1.1"
 
   bottle do
