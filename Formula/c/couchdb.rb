@@ -7,13 +7,12 @@ class Couchdb < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "062083fc28293b69b6a7abfd8ca21c12e9b72d7456b9a165fda55fd4a528e67e"
-    sha256 cellar: :any, arm64_golden_gate: "eec8fe14f6f743f5b551e2dbf09946696adb8970509b15ba72c3a08665475f75"
-    sha256 cellar: :any, arm64_tahoe:       "1dea58d449cb9c9b3234d4e6a2c6d72562e9cfaefb7838753db8d0a0a345adce"
-    sha256 cellar: :any, arm64_sequoia:     "a7e95e7bdbe02a677770a13c6dde80c2b980661099f36c15631aa92a4b7a65f3"
-    sha256 cellar: :any, arm64_linux:       "3317caffd81f179654d2cc0947a5b675c70f13b90baa6dd7e3ecffbd950771f3"
-    sha256 cellar: :any, x86_64_linux:      "7a2e721ec0436589826c4953143e043a6981c90d6f572b20b95341707365feb1"
+    manifest_sha256 "ee0116d169d871471b52fef57bf6f15431e182c8c0ea4a5978910c92b966d41b"
+    sha256 cellar: :any, arm64_golden_gate: "f6c6bca6851985e16b2246f48686ed3b105236fe18bb0a2ee85831496a8b958d"
+    sha256 cellar: :any, arm64_tahoe:       "9670b4642d222d6cdc25452e48855f4bfa4172e755db94a1cb957040faad1f7c"
+    sha256 cellar: :any, arm64_sequoia:     "3ef1ac00a3f72280998a62d8f98407ac870d04d7260d5e1f78424b8979256830"
+    sha256 cellar: :any, arm64_linux:       "400a797a29a5b89718a1f181c2d98371d673599bf650e55517dc9c72dd2e3cac"
+    sha256 cellar: :any, x86_64_linux:      "4d2d3e01c2b73b81a85ad3d7f07a1ae32387cec9bb97c3d13444fe7c4a5eb7b6"
   end
 
   depends_on "autoconf" => :build
