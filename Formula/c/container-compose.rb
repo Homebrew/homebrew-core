@@ -17,6 +17,12 @@ class ContainerCompose < Formula
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", "--disable-sandbox", "-c", "release"
     bin.install ".build/release/container-compose"
