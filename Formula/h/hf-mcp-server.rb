@@ -1,8 +1,8 @@
 class HfMcpServer < Formula
   desc "MCP Server for Hugging Face"
   homepage "https://github.com/evalstate/hf-mcp-server"
-  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.4.tgz"
-  sha256 "c7a51b6af9a6e8b965d13d8336aec46629b87bc88d001a4151f62aa2b62d8672"
+  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.5.tgz"
+  sha256 "dedae1f1c50ee2e82bd839a5e9e6240dd53685f51544d9ae8781139a36fa5b09"
   license "MIT"
 
   bottle do
