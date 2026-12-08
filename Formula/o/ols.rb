@@ -1,17 +1,17 @@
 class Ols < Formula
   desc "Language server for The Odin Programming Language"
   homepage "https://github.com/DanielGavin/ols"
-  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-11.tar.gz"
-  sha256 "9cbcb116d666075c51cf7c005faf7392a398c75e8adbea476d6a01f779793565"
+  url "https://github.com/DanielGavin/ols/archive/refs/tags/dev-2026-12.tar.gz"
+  sha256 "c7f41c95bdd9ffe6b03391a785d49280352ef726285c94bc460ca68d58840850"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a78a8f124764dab507bdb418b1ff01d87fa7d95efd41fd0fbeccffee39ad6f03"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "453c23fbc22e8db6a05f9f8d0605e4ed4ec6dc00d378ae64afd2b8cae3eb2597"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7be33296a793f909cbf06018980d551a4fbbc03f07e37770d227794a575ac860"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db0bcc72d883e938c9b201eb4b1ba35158645b3f4916b3cca5b5fb71eb88ca19"
-    sha256 cellar: :any,                 arm64_linux:       "41b6f7cadfcc59252455ec8b5c0790711b014dc351fd41f4de47204b7aae5d02"
-    sha256 cellar: :any,                 x86_64_linux:      "c2946d8dbdf350a6b0ea864d8a862405d39b59393a84f6d8e1da3ee04e71a9e5"
+    manifest_sha256 "4fb64f9dece89b9e32150cd0397a4b81a3aacfd92e94e67cf1f626bab38a7bd6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c23c2fc9293ebb4225a8353dedd2f8de174303679cb9df0a91d8fe9b2f768c34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ede46ca60e6735eff0800fc4651f3d4bb35c32f0e0121f998a369c8fcd669e9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86c956833cf4c71a0a63d288b08ff565b9979fb10deecdbbc51f3abdfa131d43"
+    sha256 cellar: :any,                 arm64_linux:       "09bff2e46c3b86947e3c24e898e0890ddb05fefbc0e5fa849ec1cca82aa38796"
+    sha256 cellar: :any,                 x86_64_linux:      "e0cc5f9b1a7501ed8dbcbe0c9d7ddbdb3ff439f239898718cad7b2aa97a57b52"
   end
 
   depends_on "odin" => :build
