@@ -1,10 +1,9 @@
 class Pgvector < Formula
   desc "Open-source vector similarity search for Postgres"
   homepage "https://github.com/pgvector/pgvector"
-  url "https://github.com/pgvector/pgvector/archive/refs/tags/v0.8.7.tar.gz"
-  sha256 "cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85"
+  url "https://github.com/pgvector/pgvector/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "4c51677b5620bce4544f06b34e354805ce05662be58927ae6119ce54c4d15952"
   license "PostgreSQL"
-  revision 1
 
   bottle do
     manifest_sha256 "c8cc0ba1f1b85d973603ffdd200db29dd15ebfee4d1f4f9e16b7ad357587f62f"
