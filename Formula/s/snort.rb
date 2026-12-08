@@ -1,8 +1,8 @@
 class Snort < Formula
   desc "Flexible Network Intrusion Detection System"
   homepage "https://www.snort.org"
-  url "https://github.com/snort3/snort3/archive/refs/tags/3.13.2.0.tar.gz"
-  sha256 "298367524a31f0d4725ef12b2b06265b4e76e6545f990ae3dc3b5e4c10f6e0ea"
+  url "https://github.com/snort3/snort3/archive/refs/tags/3.13.3.0.tar.gz"
+  sha256 "4fd9c7a7b5c9a705d6026c9819f18d51220ed9b72debb3e1dd6163c805b3c992"
   license "GPL-2.0-only"
   head "https://github.com/snort3/snort3.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Snort < Formula
   end
 
   bottle do
-    manifest_sha256 "7d660f5cda271a1b604be86af2e3677629a941270fec54473582d6ceacf344d5"
-    sha256 cellar: :any, arm64_golden_gate: "9441a8308463c20fca030126ee293a8a0f26ffe0429e338ce6881230e210d9b6"
-    sha256 cellar: :any, arm64_tahoe:       "2777e608b55393fc849f89c984e531915d4c4711fbca3e514ab0d5249999ae7b"
-    sha256 cellar: :any, arm64_sequoia:     "bb37500db1581246f882883c53c5edccbdebd0f7b1a4b2ac6d275ae31e81e29b"
-    sha256 cellar: :any, arm64_linux:       "20e9bd3503aa2638a5948e89d9899d5469fb8713ab84d55b07dece4a957cc804"
-    sha256 cellar: :any, x86_64_linux:      "030a3ffb9929d099e9145addbbfd2e3823c881ec999ee60764b9d64e0ef14de6"
+    manifest_sha256 "0268e8f86f28ae8b3bd180bfa4f56b8360dd5fe521c386b8de251d2eb2e7e1a1"
+    sha256 cellar: :any, arm64_golden_gate: "b588cde68d0db0a57b8c55ee0161cb81f15161616be36d8b3c93d5574115edd1"
+    sha256 cellar: :any, arm64_tahoe:       "afabbfc732e52c07b8c2eda43c33cee8b79ee986c58561c3f2c8b2cac5945160"
+    sha256 cellar: :any, arm64_sequoia:     "c414fb7098a68d7283d9bc245dc8705091a730900992aae9239426514b7a31fa"
+    sha256 cellar: :any, arm64_linux:       "fa8aa052a38fea7957d6898a92282134de4e5e488ee6ba01aafb0c5698b8869a"
+    sha256 cellar: :any, x86_64_linux:      "c058cd25b15c07861ab0b228b479053096f27c555e0222b892629fec0b347512"
   end
 
   depends_on "cmake" => :build
