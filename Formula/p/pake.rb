@@ -1,17 +1,17 @@
 class Pake < Formula
   desc "Turn any webpage into a desktop app with Rust with ease"
   homepage "https://github.com/tw93/Pake"
-  url "https://registry.npmjs.org/pake-cli/-/pake-cli-3.21.0.tgz"
-  sha256 "745493fcc96a88ea9a1b6fb0271b4fbd4c302bbda2c51dd709548d08e0da9b66"
+  url "https://registry.npmjs.org/pake-cli/-/pake-cli-3.22.0.tgz"
+  sha256 "41162902d7e0905836034decee6a5c51642ad5d262ef896a5b8aac57502d2ec2"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "1a90b27dfb56004d443c6a8fa0392b68cae84153da7f79ebe4da4659152c43e5"
-    sha256 cellar: :any, arm64_golden_gate: "93d32dd206df27bfeead3eb168ba770fc644a7a32e2cea321a5ff1218652f33b"
-    sha256 cellar: :any, arm64_tahoe:       "af72c91f7926213c1ba30cb294254ed6649f2450c42edf9f7d650319c8dd8aa3"
-    sha256 cellar: :any, arm64_sequoia:     "98f8377f27251473f88ef07c7109618d599b88495c5875c5418286ce7c95efc0"
-    sha256 cellar: :any, arm64_linux:       "e604d20314826128ad2a5e87c01d08c79960879d484b1f8a586ea65f08955a6f"
-    sha256 cellar: :any, x86_64_linux:      "be47776c03ef87ef076a6f7a16268a2aa5e349617514c6318fff1e43ed4c39c3"
+    manifest_sha256 "621c83ae0c9b43e02c6642a0bf556b0b089c107f079ffdd8d8ed23dfbbdf19ef"
+    sha256 cellar: :any, arm64_golden_gate: "65b704dc4c479395e9e88fff1ee829a69fbca5a9aec938180a4e0ea9d3f9b779"
+    sha256 cellar: :any, arm64_tahoe:       "ce94525f1979d18bf67e42bdbbc7b5865543de66b5297e5654d867fa521051ba"
+    sha256 cellar: :any, arm64_sequoia:     "4b0cfd7c5bc5f0de3e6136f16a8a451625ae9620b1a636eb56fe3003690fe039"
+    sha256 cellar: :any, arm64_linux:       "7528ebe199993a8704b24a15ce448e57d9486fe193d2caa12f5796fa1390afdf"
+    sha256 cellar: :any, x86_64_linux:      "7af1aa59370411225c600e6537ac950253579803ef4c8ca08628f8752744f996"
   end
 
   depends_on "pkgconf" => :build
