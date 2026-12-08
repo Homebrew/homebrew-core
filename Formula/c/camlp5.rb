@@ -30,6 +30,9 @@ class Camlp5 < Formula
 
   uses_from_macos "m4" => :build
 
+  # Bootstrapping Dune fails with "Error: bind(): Operation not permitted"
+  allow_network_access! :build
+
   def install
     ENV["OPAMROOT"] = opamroot = buildpath/".opam"
     ENV["OPAMYES"] = "1"
