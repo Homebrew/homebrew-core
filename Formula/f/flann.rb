@@ -4,18 +4,16 @@ class Flann < Formula
   url "https://github.com/flann-lib/flann/archive/refs/tags/1.9.2.tar.gz"
   sha256 "e26829bb0017f317d9cc45ab83ddcb8b16d75ada1ae07157006c1e7d601c8824"
   license "BSD-3-Clause"
-  revision 4
+  revision 5
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "0003541e966c92dc3d9e1660a4d808b3af2a28b0ca9aa73a04b715c379aca854"
-    sha256 cellar: :any,                 arm64_golden_gate: "4a48ee2c81154f48ed6fb4df6ab1520f2e952697c586aefa50a906aea8e1442d"
-    sha256 cellar: :any,                 arm64_tahoe:       "6635599071926575a5e3eef3bd48521d93b5fb74da6e21fbf60d99c4b6823ff1"
-    sha256 cellar: :any,                 arm64_sequoia:     "ae73ea70a53e2f253d8c189d830b5607a6ec395cda17e418fcc5cca06d2ee4e4"
-    sha256 cellar: :any,                 arm64_sonoma:      "e711080a6b6135afbc04dd206b201b9fb8ac1627b760d080eed9403ac361d6dc"
-    sha256 cellar: :any,                 sonoma:            "9ac7f30cfe97912e5ea39b164fc24d1031af8db3cae79c357bcd6c3149325af4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "998d5a26830677da31aea0f6131483c3ac3922c1f2b4e7ba71641bd2902a641c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f9d5d3a9637124dff3e43fd033f0887a2520b63fe57a0605951cf888e87b7fb2"
+    manifest_sha256 "fa900c7fc35d3758df8d3f2f08df78a506fafcb0e32068ca4ba7cf60446a30b3"
+    sha256 cellar: :any, arm64_golden_gate: "a6010f926f944c173393f1806618130cd35c21b342cb3b4ed5eef9126d8ab73c"
+    sha256 cellar: :any, arm64_tahoe:       "333fef53dad9608f9f03265109b08f58ff9abe2eb41f69ad702567b394d9d9c1"
+    sha256 cellar: :any, arm64_sequoia:     "44febed573f546a65bab8fe5afd535ded61ee4ae3cb5174bdc8d59e105936d6e"
+    sha256 cellar: :any, arm64_linux:       "365a873ba7f98d94dd4c4beb4bbd2bfc4bda8149cd3bfd7dd9eead622c8b1b67"
+    sha256 cellar: :any, x86_64_linux:      "69c90eb9651a5ad898d6361df08bce1e0f1bd153dccd6b9f50c71fab356d801c"
   end
 
   depends_on "cmake" => :build
@@ -31,6 +29,10 @@ class Flann < Formula
   allow_network_access! :test
 
   def install
+    # Fix a CMake list separator (";") in the `Libs` line of `flann.pc`.
+    # Upstream is inactive: https://github.com/flann-lib/flann/pull/480
+    inreplace "cmake/flann.pc.in", "@LZ4_STATIC_LDFLAGS@", "-L#{formula_opt_lib("lz4")} -llz4"
+
     args = %W[
       -DBUILD_PYTHON_BINDINGS=OFF
       -DBUILD_MATLAB_BINDINGS=OFF
