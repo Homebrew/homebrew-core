@@ -9,13 +9,12 @@ class Beets < Formula
   head "https://github.com/beetbox/beets.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "37ab50dd89d8a209ab824a383f74b32f56e446f4cda07e0198abb28d7cff2a38"
-    sha256 cellar: :any, arm64_golden_gate: "a4cc5e3c46f4e3543baa14023dadee80beb67d1e097a81de17f7c5f5921a158a"
-    sha256 cellar: :any, arm64_tahoe:       "3c1713c9bf78c79d738adad1d4518e38783775143022d9b2cd86c7fcb20e11d2"
-    sha256 cellar: :any, arm64_sequoia:     "1d9ebce6310a960ca48ac9543a3b1d219d70c2fb91b6747523cc04a566499bed"
-    sha256 cellar: :any, arm64_linux:       "4b9566fa7646da01dd59e06860e4a3fe673bd1b4093c5a19f307e04eb9403f16"
-    sha256 cellar: :any, x86_64_linux:      "72a2c56784dc19a32cafbc4bb6e05a952aaee388e65582657dc2bf0532ff9490"
+    manifest_sha256 "f2e62aeeba738dbff9a60b8e6f79616926c988f5b1911eb884be271b24ea8467"
+    sha256 cellar: :any, arm64_golden_gate: "f5e306d198b1f4be6477b6c9f59495c97c308dc10ac9ee4247f41289b706df4f"
+    sha256 cellar: :any, arm64_tahoe:       "1454c7912254f1c5d12e8fa2fa431a68d1c83e8f3dbd6495b992406882d22b36"
+    sha256 cellar: :any, arm64_sequoia:     "53f648d8b900512750cbbfae639679f6d5bf0341f1b3998672fa7bfc6f085160"
+    sha256 cellar: :any, arm64_linux:       "f95fec86f32c5e3dc080d00c2204aea4ab9aa4fc6d39f5aba36f47a592114ab3"
+    sha256 cellar: :any, x86_64_linux:      "06aab65f66c25d1bfc33aca0d2313b25a44f89cce02251694d1a7cb67ba1685b"
   end
 
   depends_on "cython" => :build
