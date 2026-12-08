@@ -11,12 +11,12 @@ class Monero < Formula
   end
 
   bottle do
-    manifest_sha256 "16e48f663ec8f548540d85f11ff16ba4b02783c79f0ffb860933ac4eb6b01c1e"
-    sha256 cellar: :any, arm64_golden_gate: "7db6efbbc0b6ed9c2abeebb2e58e6b93f7f9e779a4764cc2ff28644f6f23e4ad"
-    sha256 cellar: :any, arm64_tahoe:       "040ccd211d23d19d4b744e007d830604805087e3960fdc4f15b6789cd589f786"
-    sha256 cellar: :any, arm64_sequoia:     "dd99ad6352ac171d61b9d4fe5735554aa57f8538d8b2bc24bd68f06c788abed1"
-    sha256 cellar: :any, arm64_linux:       "eadd8258436a09cfe253418ecc13cf05a62052bcc9d45d91e1e6141b1e1c0a46"
-    sha256 cellar: :any, x86_64_linux:      "533819b7249ffe0577bd2987a98764c0a92ff70b845917d75021a65fef6b7d4c"
+    manifest_sha256 "deed907be5d44be6b7cfbe61eb409855b9c0dbe6cd31f209f499eaba8114d530"
+    sha256 cellar: :any, arm64_golden_gate: "2cadb3eaf5a0e9bf14900a66806db6fdd60a8b737445ec28169e9d8503540d61"
+    sha256 cellar: :any, arm64_tahoe:       "c327e0f65bdf25951bc63cefa57147cd5e479e5b05f693d9578b6f90a335c8ed"
+    sha256 cellar: :any, arm64_sequoia:     "4ba42a24571b2ec7d449551addd4f8c3bce28dc6b13d19ae560b6066b1528157"
+    sha256 cellar: :any, arm64_linux:       "a35ee7d54cbbb4e971f5235e7c700bbf5810bad40a4027f7c64690a85bc7afcd"
+    sha256 cellar: :any, x86_64_linux:      "5795c68ad24490dd8f990136598e468a373f571a25f5944c22f36303208dfc2c"
   end
 
   head do
