@@ -1,8 +1,8 @@
 class RubyBuild < Formula
   desc "Install various Ruby versions and implementations"
   homepage "https://rbenv.org/man/ruby-build.1"
-  url "https://github.com/rbenv/ruby-build/archive/refs/tags/v20261204.1.tar.gz"
-  sha256 "12eb0249579f5b8d999fac10042f7fc9a392fbee819a7d668d205bf36d2b7867"
+  url "https://github.com/rbenv/ruby-build/archive/refs/tags/v20261209.tar.gz"
+  sha256 "4a1d6ff9b1d8ae234c2b18c32e12b133071be1d62017c1038dbed2a448114977"
   license "MIT"
   compatibility_version 1
   head "https://github.com/rbenv/ruby-build.git", branch: "master"
