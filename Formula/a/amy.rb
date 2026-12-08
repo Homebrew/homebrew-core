@@ -1,13 +1,13 @@
 class Amy < Formula
   desc "Nostr client from the Amethyst project"
   homepage "https://github.com/vitorpamplona/amethyst"
-  url "https://github.com/vitorpamplona/amethyst/releases/download/v1.21.0/amy-1.21.0-jvm.tar.gz"
-  sha256 "541e2a4c21ac439032f65a5e5c6c5fdff3b872176e1c1ab21acdc5894aab4779"
+  url "https://github.com/vitorpamplona/amethyst/releases/download/v1.22.0/amy-1.22.0-jvm.tar.gz"
+  sha256 "d71e5099a8583ddd79872bd5357c4577426ac9e3621edf27a086209d06ac9013"
   license "MIT"
 
   bottle do
-    manifest_sha256 "c4668dcd4e1c4df69f09b0ba291b0a889d275cb5430ee8f8f692a2e82877607f"
-    sha256 cellar: :any_skip_relocation, all: "310b45fad4f48b4237531069572b4802c26d03bde643eb9aef17218bf5c8e6cb"
+    manifest_sha256 "e5c3068eb3a40df8a0cb9e7b27fcbf62889b90ddaaf7b88a015d4b14aa36761c"
+    sha256 cellar: :any_skip_relocation, all: "876fb42308fd35c4701f5fca0aaf074e91ca1e2a850e396de8149a81fd59694c"
   end
 
   depends_on "openjdk"
