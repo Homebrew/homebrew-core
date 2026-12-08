@@ -1,8 +1,8 @@
 class CBlosc2 < Formula
   desc "Fast, compressed, persistent binary data store library for C"
   homepage "https://www.blosc.org"
-  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.9.0.tar.gz"
-  sha256 "82c5d37ec947ef6616b542960cbebcf7adec709ab145d98aa306537f82259cbc"
+  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.9.1.tar.gz"
+  sha256 "2c3c668d8d44d1e057bdc87491102babe9009996c71036870a6be9479c415430"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
