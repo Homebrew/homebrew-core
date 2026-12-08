@@ -1,10 +1,9 @@
 class Sslmate < Formula
   desc "Buy SSL certs from the command-line"
   homepage "https://sslmate.com"
-  url "https://packages.sslmate.com/other/sslmate-1.10.0.tar.gz"
-  sha256 "ca378afc28c54a38f29ab8956f8d405b2d12489e66c0fa7a4fe6acc8769e5f91"
+  url "https://packages.sslmate.com/other/sslmate-1.10.1.tar.gz"
+  sha256 "934fa2a83ab5d28591f78fda263bcdbb870a2a40abab56bdcd427c61a12ecd65"
   license "MIT"
-  revision 1
 
   livecheck do
     url "https://packages.sslmate.com/other/"
