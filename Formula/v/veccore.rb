@@ -1,14 +1,14 @@
 class Veccore < Formula
   desc "C++ Library for Portable SIMD Vectorization"
   homepage "https://github.com/root-project/veccore"
-  url "https://github.com/root-project/veccore/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "1268bca92acf00acd9775f1e79a2da7b1d902733d17e283e0dd5e02c41ac9666"
+  url "https://github.com/root-project/veccore/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "1604eee2775d32bceb80d673f4e3c58d3239d947940d0f3fb49c8fb2591e75a8"
   license "Apache-2.0"
   head "https://github.com/root-project/veccore.git", branch: "master"
 
   bottle do
-    manifest_sha256 "69f3b5e43e397ffed4e3b6f2c7f1a54e12f156f957680f4b7aab6ae94bc00a36"
-    sha256 cellar: :any_skip_relocation, all: "7cb81dd2bcb91896afae27ce9431387752ef9a6a443da7767a6bef6faa945a4b"
+    manifest_sha256 "c9a4101b6841b6ee319720d846c0278e2d712bc6d76074cacdd3c7914f8c82a7"
+    sha256 cellar: :any_skip_relocation, all: "95e9f4b727e90296320833a6a60c67efe881ff27e5abdbe36f6bb6de67b0fdb8"
   end
 
   depends_on "cmake" => :build
