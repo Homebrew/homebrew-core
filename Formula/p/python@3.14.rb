@@ -12,12 +12,12 @@ class PythonAT314 < Formula
   end
 
   bottle do
-    manifest_sha256 "cf81877e0f1f3c1d35fe26188a4e9acc7a95a9563e4d36d4e1cfa74a22f7acd4"
-    sha256 arm64_golden_gate: "8a4a8cb5daccdbd74863492b9a811a18ecc99254234a4a96167dba81edac6a8f"
-    sha256 arm64_tahoe:       "013959a783453ac8f90c1f15b00ed1cd4de8a9ec4fec77f7315dd623d2112e8d"
-    sha256 arm64_sequoia:     "3dcd45b223dd802e61f7504e1d4cfabd811d9c786529ae999cdce7d87e9aa3a8"
-    sha256 arm64_linux:       "2fcd98d4d57e77032984771e0865a6abdad5d8913529a9be8e18b5c3c89a4cd3"
-    sha256 x86_64_linux:      "641d0f0512a23bb516b02368c66d2f5287e4dd66f499488c1bbdc138bcf5d0b2"
+    manifest_sha256 "1d7cba767ea36a579cd4c529e0f1e3d7c8f29e0d5d992fb7198cf85b2a6911a1"
+    sha256 arm64_golden_gate: "affab7bdf3697889c65d1fbc87d2d3496e6dabbe96262b05be1d9a0fbe4e0c76"
+    sha256 arm64_tahoe:       "6949386339be1ff96183cdf1ae32e90082ac22ab5cab4d093ec2537bab478c32"
+    sha256 arm64_sequoia:     "561e40cfff6708475f6259fae8b9ed6c6ef0d16cf7197d07b3d33090bfa449ff"
+    sha256 arm64_linux:       "1ebe92cce83ec35c60541239876d9151b4d41c24ffe83c23706d7c8334410b60"
+    sha256 x86_64_linux:      "bcb240cd453fb81105d48f10633a293553128bd1a2523ab0c51994a01ea5dff8"
   end
 
   # https://devguide.python.org/versions/#versions
