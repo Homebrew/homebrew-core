@@ -1,8 +1,8 @@
 class ScmManager < Formula
   desc "Manage Git, Mercurial, and Subversion repos over HTTP"
   homepage "https://www.scm-manager.org"
-  url "https://packages.scm-manager.org/repository/releases/sonia/scm/packaging/unix/3.12.2/unix-3.12.2.tar.gz"
-  sha256 "44ce0bae26385ad9781aa722f76f0a880aaccc862872e666f6da4019723988ea"
+  url "https://packages.scm-manager.org/repository/releases/sonia/scm/packaging/unix/3.12.4/unix-3.12.4.tar.gz"
+  sha256 "e08f81c652b2a522061f78eedce6131f1dd1f341bf02248afbaa00406ae6afc6"
   license all_of: ["Apache-2.0", "MIT"]
 
   livecheck do
