@@ -4,6 +4,7 @@ class ProtocGenGrpcJava < Formula
   url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.86.0.tar.gz"
   sha256 "6bf087bf5bb0dd616d66e8af34b400478d7e770688e0476fee2210d8fda4dc23"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "0b33fdbfe502bdc658619ec5fabd5904e56fdd4abb0616bf3c2ee1578900478b"

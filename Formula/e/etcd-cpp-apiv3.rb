@@ -4,7 +4,7 @@ class EtcdCppApiv3 < Formula
   url "https://github.com/etcd-cpp-apiv3/etcd-cpp-apiv3/archive/refs/tags/v0.15.4.tar.gz"
   sha256 "4516ecfa420826088c187efd42dad249367ca94ea6cdfc24e3030c3cf47af7b4"
   license "BSD-3-Clause"
-  revision 56
+  revision 57
 
   bottle do
     manifest_sha256 "cf90a306e3e7f24058a6756500b0a3f4d78764eb47c4d21c8a64ccc4fd2b9576"
