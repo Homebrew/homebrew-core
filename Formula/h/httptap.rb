@@ -8,9 +8,8 @@ class Httptap < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b95808fa064950710ddca94c33f5a73894f6194231f44e058bc6aebea43d1ab4"
-    sha256 cellar: :any_skip_relocation, all: "8f997d57494135d76106842f66ad98eb7a78432f1b9777b834d3dbf10a93049e"
+    manifest_sha256 "5d78b6d4635c9e9f9684d63fc84395d0d3735ad246e4b82bba138871912002fb"
+    sha256 cellar: :any_skip_relocation, all: "17fcc9059b2b069635fa032004690af1e8dbdeef645dc17bb9ac262747d15ae9"
   end
 
   depends_on "rust" => :build
