@@ -13,12 +13,12 @@ class Xapian < Formula
   end
 
   bottle do
-    manifest_sha256 "8d3dd9354825659022dd59f2b00f4a4112854df06776b8e78fc9034ea2cf1c26"
-    sha256 cellar: :any, arm64_golden_gate: "8ed33ee037a31f3834b6ebcddb508110c62d8e6cfac6035179cc8e6a655586e6"
-    sha256 cellar: :any, arm64_tahoe:       "b2cb9fbe18bf76b1d3c9674e77b4b1ea2f80c2080f39ec84ff96a3672bbbb93f"
-    sha256 cellar: :any, arm64_sequoia:     "7f37f70bffc598a297a8c1c337cd646c84dc9b2f4af3bc3f33bb62dbb5428170"
-    sha256 cellar: :any, arm64_linux:       "31e07d28ca600b7de15f229b3253e6748ab2faaf8399325a4eefd693a6d2157e"
-    sha256 cellar: :any, x86_64_linux:      "1652bf6a3e0cd18fc22e3e0548636e16ca435645892ada76c6c2ec9960dc905b"
+    manifest_sha256 "abe0449dbac62b65f4af0122990c516416aacd3bb1c1322c2a0eb92fc3ff2139"
+    sha256 cellar: :any, arm64_golden_gate: "2106b04d4db64f007b1512d19cbd3dcc2a085782a37e5c25bf19e4527d306dbc"
+    sha256 cellar: :any, arm64_tahoe:       "fef2148a28c022fa002aad6f5570114e8b048def29b67bc4a68aad1b64d10698"
+    sha256 cellar: :any, arm64_sequoia:     "81b67092b90d0edaf61e3d789b5914b0eb3ec9fd1e60e26026d1fb72d4b881f3"
+    sha256 cellar: :any, arm64_linux:       "002bc4c23ffb10297a60a93bbccbeb9ae5897ecd6b8fc1a6b161903719e40a93"
+    sha256 cellar: :any, x86_64_linux:      "68dda1fbbab07f26a5a9259bf56ee8f05513b14d500d69ac0e1552c390d9ffa4"
   end
 
   depends_on "python@3.15" => [:build, :test]
