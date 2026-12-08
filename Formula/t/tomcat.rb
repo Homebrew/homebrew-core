@@ -1,15 +1,15 @@
 class Tomcat < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-11/v11.0.29/bin/apache-tomcat-11.0.29.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.29/bin/apache-tomcat-11.0.29.tar.gz"
-  sha256 "227dd22bb67bcc49431ce4f53cce230ee65859bf501daada293c794a9c9e72f3"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz"
+  sha256 "254ffe90fbf244eab5190ba33536c08045aed4165c518dd25fd85eb71af6d486"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "88f2d512bd79a8c83499fc453944ec0448d8c723c351475c3b5585d022db93f4"
-    sha256 cellar: :any_skip_relocation, all: "60775f0d58330776a7219603cdc8527b5892a2651d87ef763feecf0e99f1f132"
+    manifest_sha256 "1e829cbbca285f3a7a92d5fbb498c87b1b9ff87708c1250503cf8977947bc1da"
+    sha256 cellar: :any_skip_relocation, all: "3817052eeb3d4d371ab1057da261be43ea5676c5ed47b5d4218aad107eaa45e4"
   end
 
   depends_on "openjdk"
