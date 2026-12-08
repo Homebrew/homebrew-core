@@ -90,6 +90,8 @@ class CoreLightning < Formula
     sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
     venv.pip_install resources
