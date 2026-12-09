@@ -14,6 +14,8 @@ class Galen < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "galen.jar"
     (bin/"galen").write <<~SH
