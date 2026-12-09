@@ -1,8 +1,8 @@
 class Netatalk < Formula
   desc "File server for Macs, compliant with Apple Filing Protocol (AFP)"
   homepage "https://netatalk.io"
-  url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-1/netatalk-4.6.1.tar.xz"
-  sha256 "c97412f7f4bbbbfa922664f52b9d6a5f75282b99a52fe0463134bb477fea715e"
+  url "https://github.com/Netatalk/netatalk/releases/download/netatalk-4-6-2/netatalk-4.6.2.tar.xz"
+  sha256 "4384768e6f3cdc714fc2069a93647be33cb41c786d3d617783e758dce7bb87ad"
   license all_of: [
     "GPL-2.0-or-later",
 
