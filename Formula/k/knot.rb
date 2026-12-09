@@ -1,8 +1,8 @@
 class Knot < Formula
   desc "High-performance authoritative-only DNS server"
   homepage "https://www.knot-dns.cz/"
-  url "https://knot-dns.nic.cz/release/knot-3.6.2.tar.xz"
-  sha256 "2916ac117ac77d1f2341a6562e47d797493521b791b414960a382cb5bc113e21"
+  url "https://knot-dns.nic.cz/release/knot-3.6.3.tar.xz"
+  sha256 "f757bdb6fe77c9818c503b7bdd6f7e11618cd26b4bcc00dbadb314b3b5fbfcdd"
   license all_of: ["GPL-3.0-or-later", "0BSD", "BSD-3-Clause", "LGPL-2.0-or-later", "MIT"]
   compatibility_version 1
 
