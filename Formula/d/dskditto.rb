@@ -1,8 +1,8 @@
 class Dskditto < Formula
   desc "Ultra-fast duplicate file finder TUI/GUI"
   homepage "https://github.com/jdefrancesco/dskDitto"
-  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "bb017dea15bcd2a4b5877b33945b299afbfec903e07e75f8f3f0ec43112a0efa"
+  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "517ee99ef374e9d631e254bc98890f7594171a399881d7392bc418622a87b92a"
   license "Apache-2.0"
 
   bottle do
