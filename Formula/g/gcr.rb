@@ -56,6 +56,8 @@ class Gcr < Formula
     sha256 "bc23f98a313cb92de3bbfc3a5a9f4461ac39494c4ae15a9e9df131e99b73019a"
   end
 
+  deny_network_access!
+
   def install
     # Disabled GTK4 which is only for gcr-viewer-gtk4 tool
     system "meson", "setup", "build", "-Dgtk4=false", "-Dgtk_doc=false", *std_meson_args

@@ -15,6 +15,8 @@ class GdriveDownloader < Formula
     depends_on "bash"
   end
 
+  deny_network_access!
+
   def install
     bin.install "release/gdl"
   end

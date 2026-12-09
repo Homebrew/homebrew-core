@@ -49,6 +49,8 @@ class Gdcm < Formula
     resolves "https://github.com/malaterre/GDCM/pull/232"
   end
 
+  deny_network_access!
+
   def install
     xy = Language::Python.major_minor_version python3
     python_include = if OS.mac?
