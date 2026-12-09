@@ -17,6 +17,8 @@ class LeakcanaryShark < Formula
     sha256 "7575158108b701e0f7233bc208decc243e173c75357bf0be9231a1dcb5b212ab"
   end
 
+  deny_network_access!
+
   def install
     # Remove Windows scripts
     rm(Dir["bin/*.bat"])
