@@ -1,8 +1,8 @@
 class Geeqie < Formula
   desc "Lightweight Gtk+ based image viewer"
   homepage "https://www.geeqie.org/"
-  url "https://github.com/BestImageViewer/geeqie/releases/download/v3.5/geeqie-3.5.tar.xz"
-  sha256 "18c30998df3815abe534693b0499aa83ca668abb233e249ec287e025745a0cd4"
+  url "https://github.com/BestImageViewer/geeqie/releases/download/v3.6/geeqie-3.6.tar.xz"
+  sha256 "55a8cb2b528483be4b03501b31372c62c67701e64bdf401bfff6bba56e97fb71"
   license "GPL-2.0-or-later"
 
   livecheck do
