@@ -35,6 +35,8 @@ class Libbladerf < Formula
   uses_from_macos "curl"
   uses_from_macos "libedit"
 
+  deny_network_access!
+
   def install
     ENV.prepend "CFLAGS", "-I#{MacOS.sdk_path}/usr/include/malloc" if OS.mac?
     args = %W[
