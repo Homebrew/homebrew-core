@@ -1,8 +1,8 @@
 class Watchexec < Formula
   desc "Execute commands when watched files change"
   homepage "https://watchexec.github.io/"
-  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "861496cd1e7d8546f770551893077e9b898fef1a6623d5e2207cf28c932e7738"
+  url "https://github.com/watchexec/watchexec/archive/refs/tags/v2.9.0.tar.gz"
+  sha256 "d4bdcd0445991a41ba1bdfacc336085d8357d06a20832adda391a106fd00447d"
   license "Apache-2.0"
   head "https://github.com/watchexec/watchexec.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Watchexec < Formula
   end
 
   bottle do
-    manifest_sha256 "d8ef2d9717ee17d1a86da225d4d7b4c6501598f2ef95c559f983c749ebe223f2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06253ec98bf073e87ed273c9d8d38b206ce0e320a7f4b9547829f7b8240be04a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd364a09d34d2f5de531027df09516add5c78efcd0a4da7238a7f236d697bab9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75c3f6eadff6ce962697e1119564a6afdbc75a9eb408dac255c87be2cc1b8436"
-    sha256 cellar: :any,                 arm64_linux:       "95acf3788869fcdb7392971f22c297b06892a87239e9de75fe335390bcfa7630"
-    sha256 cellar: :any,                 x86_64_linux:      "9b5a10ec79f90db758e276c68fce081fa0c93690cd943c61c44bf9437db7cc00"
+    manifest_sha256 "c0e95969f663586200b76d0b66d68605335beb07af8d0e701e89c1db49ff2076"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5037b482839f766617c923e3131dfba1d41dc67945fc0e57fb015a956776f171"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba4f00bac7af120892d7807cd692f78fd7e57cb26fc0515d23c7cd087b65d9a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b0164aab522ccdb4f1a0ba02ff29b7c2f019ce7a717800988ac17006831832c3"
+    sha256 cellar: :any,                 arm64_linux:       "2454282688d22f13eb3cf9d984b242fac7d57699d7dcfe1e33bcc33ca49d3243"
+    sha256 cellar: :any,                 x86_64_linux:      "483992cbf2287796dd1eb6cf2c0455881224fd03f204b361afc0ef5941d1b7d3"
   end
 
   depends_on "rust" => :build
