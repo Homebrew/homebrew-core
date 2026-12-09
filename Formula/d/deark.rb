@@ -28,6 +28,8 @@ class Deark < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "deark"
