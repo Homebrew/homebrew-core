@@ -33,6 +33,8 @@ class Lsof < Formula
     resolves "https://github.com/lsof-org/lsof/pull/368"
   end
 
+  deny_network_access!
+
   def install
     if OS.mac?
       ENV["LSOF_INCLUDE"] = MacOS.sdk_path/"usr/include"
