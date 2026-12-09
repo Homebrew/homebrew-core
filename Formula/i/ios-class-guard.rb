@@ -39,6 +39,8 @@ class IosClassGuard < Formula
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-project", "ios-class-guard.xcodeproj",
                "-scheme", "ios-class-guard",
