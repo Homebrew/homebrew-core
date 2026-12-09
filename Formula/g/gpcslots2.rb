@@ -19,6 +19,8 @@ class Gpcslots2 < Formula
     sha256 cellar: :any_skip_relocation, all: "929c7fc634b2f18293d05562d73850df33ac33ff14e1d43bb62ccb42a4ab778b"
   end
 
+  deny_network_access!
+
   def install
     bin.install "gpcslots2_0-4-5b" => "gpcslots2"
   end
