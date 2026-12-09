@@ -1,8 +1,8 @@
 class Webdav < Formula
   desc "Simple and standalone WebDAV server"
   homepage "https://github.com/hacdias/webdav"
-  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.18.0.tar.gz"
-  sha256 "c8f8867e4e35c28624234d53d879b0aa0f1dddca0b70a43aecfdab1f8c9b25d8"
+  url "https://github.com/hacdias/webdav/archive/refs/tags/v5.18.1.tar.gz"
+  sha256 "abbdb4e7fd41ff144fde482fd42e7584bc0160cb42f26525965dd0a2104cfbd6"
   license "MIT"
   head "https://github.com/hacdias/webdav.git", branch: "main"
 
