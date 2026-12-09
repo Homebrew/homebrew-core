@@ -23,6 +23,13 @@ class Htmlcleaner < Formula
   depends_on "maven" => :build
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    ENV["JAVA_HOME"] = Language::Java.java_home
+    system "mvn", "dependency:go-offline"
+  end
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
     system "mvn", "clean", "package", "-DskipTests=true", "-Dmaven.javadoc.skip=true"
