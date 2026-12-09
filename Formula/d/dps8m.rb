@@ -26,6 +26,8 @@ class Dps8m < Formula
 
   uses_from_macos "bash"
 
+  deny_network_access!
+
   def install
     if OS.mac? && MacOS.version < :sonoma
       system "make"
