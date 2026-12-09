@@ -12,6 +12,8 @@ class FzfTab < Formula
 
   uses_from_macos "zsh"
 
+  deny_network_access!
+
   def install
     pkgshare.install "fzf-tab.zsh", "lib", "modules"
   end
