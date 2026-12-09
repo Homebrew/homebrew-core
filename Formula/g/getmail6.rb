@@ -22,6 +22,8 @@ class Getmail6 < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     files = %w[getmail getmail_fetch getmail_maildir getmail_mbox]
     rewrite_shebang detected_python_shebang(use_python_from_path: true), *files
