@@ -14,6 +14,8 @@ class Lout < Formula
     sha256 x86_64_linux:      "84f904b29fde26f1b1b7f19f4a30070adad9bd3036b1ec820b04af25814895cc"
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     man1.mkpath
