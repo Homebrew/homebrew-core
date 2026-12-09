@@ -54,6 +54,8 @@ class Libosinfo < Formula
     file "Patches/libosinfo/libxml2_deprecated_apis.patch"
   end
 
+  deny_network_access!
+
   def install
     (share/"misc").install resource("pci.ids")
 
