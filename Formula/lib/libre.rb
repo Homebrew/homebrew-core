@@ -7,12 +7,12 @@ class Libre < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "1090bc73976657f545db05a0109c2a11c8c79c198ed591585398d76a5b9fa3cc"
-    sha256 cellar: :any, arm64_golden_gate: "25ef99ebac73b8b0dc703f1773e665976900a35a1340934412a4bc2be4a5f8cd"
-    sha256 cellar: :any, arm64_tahoe:       "58d671897ab0d8ab8cd184d64f5104bf8404a6b6a18c1070712d90f0dccd3a83"
-    sha256 cellar: :any, arm64_sequoia:     "85854f69526a301c3cab12c0d3f02d3c6322507268f95f4a121d3c49cb102806"
-    sha256 cellar: :any, arm64_linux:       "2605cf8040e30cf8b692ae74dfe6b473790fdcc99910c2a20b452eb430cba2eb"
-    sha256 cellar: :any, x86_64_linux:      "8d650cecbcd048d956dd7b177143f4f32fb55d6a009dc0a5483b3738461abafa"
+    manifest_sha256 "8327d1847de9ba38ecd7038b6f8e12172545acda2081e6f8e6b7760c0f8b1893"
+    sha256 cellar: :any, arm64_golden_gate: "ccea8f9f4a7858a659e968f6f2f0a2b5f823a7b59ed6233a1be553422e4a5431"
+    sha256 cellar: :any, arm64_tahoe:       "3002987cee7af12d75be2e8864541713f81284a9520faf66c1a02237293361c3"
+    sha256 cellar: :any, arm64_sequoia:     "4d95ced0d49f594e8237fcb564ced1258dc5bdd451b4904a4fea9ffc1af826b8"
+    sha256 cellar: :any, arm64_linux:       "14c39fcb3f5e5ec334b79710580027661659e2d48f5e52950079e9d3a1706d64"
+    sha256 cellar: :any, x86_64_linux:      "5b5a6e18557c0852eb26209fc75246a99cc8c47e841892b3ca0d7005a1838946"
   end
 
   depends_on "cmake" => :build
