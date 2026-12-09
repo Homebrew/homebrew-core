@@ -31,6 +31,8 @@ class Gsar < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "160d27dd1c5497302c7249adb93a43cdb81669cdf5d01a23405adf42d5af16f4"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "gsar"
