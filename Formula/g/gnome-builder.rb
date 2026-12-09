@@ -59,6 +59,8 @@ class GnomeBuilder < Formula
   # FIXME: https://gitlab.gnome.org/GNOME/gnome-builder/-/work_items/2415
   patch :DATA
 
+  deny_network_access!
+
   def install
     # Prevent Meson post install steps from running
     ENV["DESTDIR"] = "/"
