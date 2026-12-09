@@ -35,6 +35,8 @@ class Latex2rtf < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     touch "doc/latex2rtf.pdf" if build.head? # avoid texlive
 
