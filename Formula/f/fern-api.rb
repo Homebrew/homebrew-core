@@ -20,6 +20,8 @@ class FernApi < Formula
 
   depends_on "node"
 
+  allow_network_access! [:build, :test]
+
   def install
     # Supress self update notifications
     inreplace "cli.cjs", "await this.nudgeUpgradeIfAvailable()", "await 0"
