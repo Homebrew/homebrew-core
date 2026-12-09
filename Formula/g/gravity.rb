@@ -15,6 +15,8 @@ class Gravity < Formula
     sha256 cellar: :any,                 x86_64_linux:      "25cacb4b7e2477d0d42dc6e70fc8c2b9a1c71ef3b3f8cb7e37c32cf818dd7cb0"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "gravity"
