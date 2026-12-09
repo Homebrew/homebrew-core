@@ -25,6 +25,8 @@ class Libowfat < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9033e9d8c499e2a37af9a3b0110206e494306bbc855e7e9d16d3cd3adf291801"
   end
 
+  deny_network_access!
+
   def install
     system "make", "libowfat.a"
     system "make", "install", "prefix=#{prefix}", "MAN3DIR=#{man3}"
