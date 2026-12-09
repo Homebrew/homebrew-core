@@ -22,6 +22,8 @@ class Ired < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f3ddb4735af8b485b31fb3c9b2b8cc87c0aadfd1c3a2ae43df84bee8d5f16701"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "PREFIX=#{prefix}"
