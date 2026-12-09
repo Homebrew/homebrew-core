@@ -31,6 +31,8 @@ class Libdex < Formula
   depends_on "vala" => :build # for vapigen
   depends_on "glib"
 
+  deny_network_access!
+
   def install
     args = %w[
       -Dexamples=false
