@@ -1,25 +1,19 @@
 class Libspiro < Formula
   desc "Library to simplify the drawing of curves"
   homepage "https://github.com/fontforge/libspiro"
-  url "https://github.com/fontforge/libspiro/releases/download/20240903/libspiro-dist-20240903.tar.gz"
-  sha256 "1412a21b943c6e1db834ee2d74145aad20b3f62b12152d475613b8241d9cde10"
+  url "https://github.com/fontforge/libspiro/releases/download/20261208/libspiro-dist-20261208.tar.gz"
+  sha256 "26173531494e2da8661f59fde227449bbe447c1b5f88f78b416643be185d100b"
   license "GPL-3.0-or-later"
   version_scheme 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "d8d3c57f68e81f03dc6538cbb0fcb39428f5f29a9ccb2fff1047e4290dfdc4a2"
-    sha256 cellar: :any,                 arm64_golden_gate: "51c38e1ea152e9d6578f6f1d3293bb65f51c6501ff4698cf23c78b08e0f840eb"
-    sha256 cellar: :any,                 arm64_tahoe:       "108c9578c13a97e6b0b0eed7c7a4ec74d43d5128300f7c68c6688e223ccd0bf7"
-    sha256 cellar: :any,                 arm64_sequoia:     "ca6d88ca75e54af10d0342111a00a6bb3d2f6b5b80504a97d354c6b93ac114b9"
-    sha256 cellar: :any,                 arm64_sonoma:      "e7631acf319b2660d2ae284cb33084fd3eadcd99311192ef8fea522929e7868a"
-    sha256 cellar: :any,                 arm64_ventura:     "177d17bb91576650898dbdcc8de1676d83fb65131a0b5cf9b1972ab0b59d5503"
-    sha256 cellar: :any,                 arm64_monterey:    "ef628c12ea5473facb76eba3200e60d71a3ef1282625bb876caabe6d85448df9"
-    sha256 cellar: :any,                 sonoma:            "993047020b74cfc6c22f4b7f6ccc71d177b76b0804729cdcc03af63ac5d9ffd0"
-    sha256 cellar: :any,                 ventura:           "92806cce5c7b5384bdbf277025d4b2b92bf9934b0c689f480bd4af25312fbf34"
-    sha256 cellar: :any,                 monterey:          "559b51f880b7392ceef800f586bdb5a0bca48dd2c1da24cde626f7a2b7d647e7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b086a99529c5a1725d4b5381f1f3f8ea34167db13247dfe0612f97deeef8f4df"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "27ecaaf681b49db47d118fe90a1fe0b9600dceb7b95f770233d8a218a67fe438"
+    manifest_sha256 "a3a250f8a912c1e652434f4c4aee96bbd6a08f0bf8fa019e1170595bcd5f195a"
+    sha256 cellar: :any, arm64_golden_gate: "41c783e42e734683e2cea915948b21c2ea709337b9ee50a74483995fd1af2b5e"
+    sha256 cellar: :any, arm64_tahoe:       "385cd095ca848cd3ee2eed331da91a284ea09e1b9beb8662a0a4fb3c05779e3b"
+    sha256 cellar: :any, arm64_sequoia:     "079e3568e855bcc6bd2f145ad5f172f458c9fc9eb86777a2b493ff512e3880bc"
+    sha256 cellar: :any, arm64_linux:       "61131e98a444a0adb43de3e1d7ddfed26c75f3145e4888ebffe57fe305a559c7"
+    sha256 cellar: :any, x86_64_linux:      "2c91bc8a92f9297ef4342454eac99398d3661b2bd25b7d7922c98c9b08a3df6c"
   end
 
   head do
