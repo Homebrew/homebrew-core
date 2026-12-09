@@ -3,9 +3,9 @@ class Jdtls < Formula
 
   desc "Java language specific implementation of the Language Server Protocol"
   homepage "https://github.com/eclipse-jdtls/eclipse.jdt.ls"
-  url "https://www.eclipse.org/downloads/download.php?file=/jdtls/milestones/1.63.0/jdt-language-server-1.63.0-202610191322.tar.gz"
-  version "1.63.0"
-  sha256 "b1f2abe0b3cccb462cf64fb4a5587c7d09df60cf8be7748b152cbd89d018bdc4"
+  url "https://www.eclipse.org/downloads/download.php?file=/jdtls/milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz"
+  version "1.64.0"
+  sha256 "3621cbc4649c676873676bfde8bcf07bf3ed08da19e04bd98ab8aff5debdf6fd"
   license "EPL-2.0"
   version_scheme 1
 
@@ -17,9 +17,8 @@ class Jdtls < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f1c62d6943578d4f413e893609b5ea82f28ca89a6d956edb37ea5548b1495416"
-    sha256 cellar: :any_skip_relocation, all: "616f896aaebe3e85bfcc20a36e47496e1151ba473619c9a5e036f674a8f991b6"
+    manifest_sha256 "cf157a4c3cf65106501500b8c8a4df3d152842849e5bea33349c718b86a4a566"
+    sha256 cellar: :any_skip_relocation, all: "a26d501a8c811e410ed85ead39d239379d2b629d1fd7e8d360238fb1c28f9071"
   end
 
   depends_on "openjdk"
