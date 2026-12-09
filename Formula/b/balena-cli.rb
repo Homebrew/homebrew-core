@@ -1,8 +1,8 @@
 class BalenaCli < Formula
   desc "Command-line tool for interacting with the balenaCloud and balena API"
   homepage "https://docs.balena.io/reference/balena-cli/latest/"
-  url "https://registry.npmjs.org/balena-cli/-/balena-cli-26.0.0.tgz"
-  sha256 "8ccf05cf17c6d56d4f0fd06d1c0d864b3753b977993281dc00dd8c6f5293fc76"
+  url "https://registry.npmjs.org/balena-cli/-/balena-cli-26.0.1.tgz"
+  sha256 "e1367bfa3a7fe658df9c120962b7814157b60040eb8e970c9d2d7f47f0a2e1a7"
   license "Apache-2.0"
 
   livecheck do
