@@ -41,6 +41,8 @@ class DamaskGrid < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # C_routines.c needs gfortran's ISO_Fortran_binding.h, which the C compiler lacks
     gfortran_include = Utils.safe_popen_read(formula_opt_bin("gcc")/"gfortran", "-print-file-name=include").strip
