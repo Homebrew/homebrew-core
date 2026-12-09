@@ -14,6 +14,8 @@ class Gifcap < Formula
 
   depends_on "ffmpeg"
 
+  deny_network_access!
+
   def install
     bin.install "gifcap"
   end

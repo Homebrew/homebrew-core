@@ -29,6 +29,8 @@ class Ginkgo < Formula
     depends_on "libomp"
   end
 
+  deny_network_access!
+
   def install
     # Avoid superenv shim reference
     inreplace "cmake/GinkgoConfig.cmake.in", "@CMAKE_CXX_COMPILER@", DevelopmentTools.locate(ENV.cxx)

@@ -32,6 +32,8 @@ class Ghex < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -Dmmap-buffer-backend=#{OS.linux?}

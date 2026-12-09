@@ -27,6 +27,8 @@ class Girara < Formula
 
   depends_on "glib"
 
+  deny_network_access!
+
   def install
     # Upstream defaults to c_std=c23, which GCC 13 (CI) rejects; c17 is equivalent here.
     system "meson", "setup", "build", "-Ddocs=disabled", "-Dc_std=c17", *std_meson_args

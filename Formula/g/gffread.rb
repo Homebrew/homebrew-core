@@ -21,6 +21,8 @@ class Gffread < Formula
     sha256 "f8dcf147dd451e994cebfe054e120ecbf19fd40f99ae9e9865a312097c228741"
   end
 
+  deny_network_access!
+
   def install
     system "make", "release"
     bin.install "gffread"

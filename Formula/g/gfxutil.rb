@@ -25,6 +25,8 @@ class Gfxutil < Formula
     sha256 "643d475eb5879428c8beb6e18092d1e4ebc609a859f8dcd34b12f43c0ceb9f4a"
   end
 
+  deny_network_access!
+
   def install
     (buildpath.parent/"edk2").install resource("edk2")
     # TODO: Remove when Apple clang fixes llvm/llvm-project#190340 (`wcslen` idiom ignores `-fshort-wchar`)

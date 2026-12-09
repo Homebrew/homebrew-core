@@ -56,6 +56,8 @@ class GiDocgen < Formula
     sha256 "f0aa004e98032a6e6be4c9da65e7eb7150e36ca3bf508adbcda82b4d003e61ee"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     (share/"pkgconfig").install_symlink libexec/"share/pkgconfig/gi-docgen.pc"
