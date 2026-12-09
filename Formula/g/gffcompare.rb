@@ -17,6 +17,8 @@ class Gffcompare < Formula
     sha256 cellar: :any,                 x86_64_linux:      "498e0b1488130ef96c2af016a7366c492b3d1f280c0f2c1b9dafb2ff026ba583"
   end
 
+  deny_network_access!
+
   def install
     system "make", "release"
     bin.install "gffcompare", "trmap"
