@@ -47,6 +47,8 @@ class Libplacebo < Formula
     sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
+  allow_network_access! :build
+
   def install
     resources.each do |r|
       # Override resource name to use expected directory name
