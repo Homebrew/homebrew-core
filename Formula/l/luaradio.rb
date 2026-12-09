@@ -28,6 +28,8 @@ class Luaradio < Formula
   depends_on "liquid-dsp"
   depends_on "luajit"
 
+  deny_network_access!
+
   def install
     system "make", "-C", "embed", "PREFIX=#{prefix}", "INSTALL_CMOD=#{lib}/lua/5.1", "install"
   end
