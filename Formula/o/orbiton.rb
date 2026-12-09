@@ -1,8 +1,8 @@
 class Orbiton < Formula
   desc "Fast and config-free text editor and IDE limited by VT100"
   homepage "https://roboticoverlords.org/orbiton/"
-  url "https://github.com/xyproto/orbiton/archive/refs/tags/v2.75.0.tar.gz"
-  sha256 "12fcbe320917f41c389146ece50e9627554da4023e15cf01a1516cc90ec19b29"
+  url "https://github.com/xyproto/orbiton/archive/refs/tags/v2.75.1.tar.gz"
+  sha256 "f433ccdce67e5e563cd4d5d55748a0df982eaf506e76ba8bb90cf10c93615f76"
   license "BSD-3-Clause"
   head "https://github.com/xyproto/orbiton.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Orbiton < Formula
   end
 
   bottle do
-    manifest_sha256 "771f205fd82a03059c0072f6508087bf4b6936e8bf4d7cda06e8ff8d26fa2ad4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "613a11a1e024856175564516349b636cd7b736825a1799a3a47615d9a802e9b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "613a11a1e024856175564516349b636cd7b736825a1799a3a47615d9a802e9b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "613a11a1e024856175564516349b636cd7b736825a1799a3a47615d9a802e9b4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad4f96db963fc062dc521b0354629481ca514d96db9ab45875d21808b54afee1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7fbe712831b6b3ddcc34c12c16c3f9eaf50fc816b075d1fa25899af23671883f"
+    manifest_sha256 "ea9dcf8728aa75ac9914fea4838b10b941f0e2a519e4c0bfbfa05ed36192cacd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7515058975c0a907ae8d42e009343209b95455e915de63d83d19d809dc61a0a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7515058975c0a907ae8d42e009343209b95455e915de63d83d19d809dc61a0a6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7515058975c0a907ae8d42e009343209b95455e915de63d83d19d809dc61a0a6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea58e3952792e72c57c6632c2b9500f82a79cd6b75d67f54aea20c47e2e634a1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "02ac695f9196b5f4021411ec0bae783e39388891306992e61dea2eeb1a2da6c0"
   end
 
   depends_on "go" => :build
