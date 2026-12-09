@@ -22,6 +22,8 @@ class Libsvm < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f86e224fd89d5916216306486326df059340edf248a09e03d9a118add4db35ea"
   end
 
+  deny_network_access!
+
   def install
     libsvm_soversion = nil
     inreplace "Makefile" do |s|
