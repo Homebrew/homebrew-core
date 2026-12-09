@@ -1,8 +1,8 @@
 class Ttyplot < Formula
   desc "Realtime plotting utility for terminal with data input from stdin"
   homepage "https://github.com/tenox7/ttyplot"
-  url "https://github.com/tenox7/ttyplot/archive/refs/tags/1.7.6.tar.gz"
-  sha256 "37347a11899c5bfdb5f15fd69766fc5bdfdcb434aa82ae3e9dd10095c3266675"
+  url "https://github.com/tenox7/ttyplot/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "ac4f0a48f00eef1ef9521013a4eff72b0fe64c479f770ba11c40b5337ee7522d"
   license "Apache-2.0"
 
   livecheck do
