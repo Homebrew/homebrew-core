@@ -28,6 +28,8 @@ class Hbase < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     java_home = Language::Java.java_home("17")
     rm(Dir["bin/*.cmd", "conf/*.cmd"])
