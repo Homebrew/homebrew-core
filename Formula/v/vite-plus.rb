@@ -1,8 +1,8 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "badbb6809618cba01ae311a4cb89591e35d15dfe6fee01efbfff8cc3d1dec04d"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.10.0.tar.gz"
+  sha256 "39ff25aff396993cc6976dc77b31ee7d9a32bf686f3275d5219314be5f644ccd"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
@@ -25,8 +25,8 @@ class VitePlus < Formula
 
   resource "rolldown" do
     url "https://github.com/rolldown/rolldown.git",
-        revision: "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
-    version "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
+        revision: "ba05c3458789d3912127f8e8cf183130a67ced7f"
+    version "ba05c3458789d3912127f8e8cf183130a67ced7f"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -38,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
-    version "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
+        revision: "e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6"
+    version "e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -51,8 +51,8 @@ class VitePlus < Formula
 
   resource "oxc-node" do
     url "https://github.com/oxc-project/oxc-node.git",
-        revision: "16c0f340aebd927b72d941b693e51dd6f5264f17"
-    version "16c0f340aebd927b72d941b693e51dd6f5264f17"
+        revision: "9030d2929c957690172bb32372163eace02faa78"
+    version "9030d2929c957690172bb32372163eace02faa78"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
