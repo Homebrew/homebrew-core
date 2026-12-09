@@ -43,6 +43,8 @@ class Dicebear < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     ENV["SHARP_FORCE_GLOBAL_LIBVIPS"] = "1"
     system "npm", "install", *std_npm_args(ignore_scripts: false), *resources.map(&:cached_download)
