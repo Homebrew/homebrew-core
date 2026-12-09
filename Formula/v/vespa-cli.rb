@@ -1,8 +1,8 @@
 class VespaCli < Formula
   desc "Command-line tool for Vespa.ai"
   homepage "https://vespa.ai"
-  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.797.12.tar.gz"
-  sha256 "159802582d739c27e669a0cbb5cde9bfd4e7a178146c5f1157a23780fd88f0c0"
+  url "https://github.com/vespa-engine/vespa/archive/refs/tags/v8.804.15.tar.gz"
+  sha256 "385c4b3b677b2a1b0910e29757563f14ecdd9b837635a0188bedbdbd4e889bf6"
   license "Apache-2.0"
 
   livecheck do
@@ -33,7 +33,8 @@ class VespaCli < Formula
   def install
     cd "client/go" do
       with_env(VERSION: version.to_s, PREFIX: prefix.to_s) do
-        system "make", "install", "manpages"
+        # The Makefile pins `GOTOOLCHAIN` to the `go.mod` toolchain, which would be downloaded
+        system "make", "install", "manpages", "GOTOOLCHAIN=local"
       end
       generate_completions_from_executable(bin/"vespa", shell_parameter_format: :cobra)
     end
