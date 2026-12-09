@@ -9,12 +9,12 @@ class OciCli < Formula
   head "https://github.com/oracle/oci-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ee9aa1df424a880901d7aa04cea7dff75174a7ae7c9ec04cc5c9f93e5adbb228"
-    sha256 cellar: :any, arm64_golden_gate: "3f870690c853245af9914bad8bc152194d23645c7b76ebe20ca0bbd30b95eb8f"
-    sha256 cellar: :any, arm64_tahoe:       "1779f8232cf024a47295dce404630f3752a58aa533d61d1f52f357adfb95374b"
-    sha256 cellar: :any, arm64_sequoia:     "dbdbe7298cccedc998cd6213b14005486602f7d3c6802c6232d0014e0e36fdc2"
-    sha256 cellar: :any, arm64_linux:       "1deeee4ac8fdc792d9e0fd68d545267229fe6a59e591409aef4d071073732ee0"
-    sha256 cellar: :any, x86_64_linux:      "96c64424955a4aa4539e3032dda61e59784d2d1e6edadf4e59ede52caf96874a"
+    manifest_sha256 "a7e0ad1dd9b2b2267ccaa9c386ca96a8e5431a7b87772a0773142e25f725b319"
+    sha256 cellar: :any, arm64_golden_gate: "e65ca15f740d9cc8cb30453dea96899f7aaae96594028562df4527962ea170d5"
+    sha256 cellar: :any, arm64_tahoe:       "b3a8a2fc530a0e02e7d6680ff9b3a98262ed2311c2d966ee8963c30ebbef78f4"
+    sha256 cellar: :any, arm64_sequoia:     "e04f61d6feac9ac2b49dbce741244c4455dc6e84715c79888305ca88a79f51cc"
+    sha256 cellar: :any, arm64_linux:       "c44df3a2d2ba5167082110b3d56d6cca02360de3004e5e4ec384e1287b9b860c"
+    sha256 cellar: :any, x86_64_linux:      "f7223689f2895a85990e3078515f7ae3f75e748e01a3fdd12180cd1b396ce663"
   end
 
   depends_on "certifi" => :no_linkage
