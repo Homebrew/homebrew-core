@@ -19,6 +19,8 @@ class Djvu2pdf < Formula
   depends_on "djvulibre"
   depends_on "ghostscript"
 
+  deny_network_access!
+
   def install
     bin.install "djvu2pdf"
     man1.install "djvu2pdf.1.gz"
