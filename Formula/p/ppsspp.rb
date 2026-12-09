@@ -1,8 +1,8 @@
 class Ppsspp < Formula
   desc "PlayStation Portable emulator"
   homepage "https://ppsspp.org/"
-  url "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/ppsspp-1.20.4.tar.xz"
-  sha256 "4de21db3105d9d81a465a8a7e78c68ee3c0e0bf6597d1c1d530f7555f3ad8b31"
+  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0/ppsspp-2.0.tar.xz"
+  sha256 "c0950f209c62284e7c2429d8668a42ab0c3d2a65c9402440a76475499d40d2da"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   head "https://github.com/hrydgard/ppsspp.git", branch: "master"
 
@@ -21,11 +21,12 @@ class Ppsspp < Formula
   depends_on "cmake" => :build
   depends_on "freetype" => :build
   depends_on "pkgconf" => :build
+  depends_on "rapidjson" => :build
 
+  depends_on "libpng"
   depends_on "libzip"
   depends_on "miniupnpc"
-  depends_on "sdl2-compat"
-  depends_on "sdl2_ttf"
+  depends_on "sdl3"
   depends_on "snappy"
   depends_on "zstd"
 
@@ -39,50 +40,34 @@ class Ppsspp < Formula
     depends_on "fontconfig"
     depends_on "glew"
     depends_on "mesa"
+    depends_on "sdl3_ttf"
     depends_on "zlib-ng-compat"
   end
 
-  on_intel do
-    # ARM uses a bundled, unreleased libpng.
-    # Make unconditional when we have libpng 1.7.
-    depends_on "libpng"
-  end
+  deny_network_access!
 
   def install
-    # Build PPSSPP-bundled ffmpeg from source. Changes in more recent
-    # versions in ffmpeg make it unsuitable for use with PPSSPP, so
-    # upstream ships a modified version of ffmpeg 3.
-    # See https://github.com/Homebrew/homebrew-core/issues/84737.
-    cd "ffmpeg" do
-      if OS.mac?
-        # Yasm is unmaintained and has multiple CVEs so will be deprecated
-        # soon in Homebrew/core. The bundled FFmpeg 3 build system is not
-        # able to correctly detect nasm so just disabling x86_64 asm which
-        # matches Linux build script.
-        ENV["extraopts"] = "--disable-yasm"
+    # Avoid bundled libpng on macOS
+    inreplace "CMakeLists.txt", "set(USE_SYSTEM_LIBPNG OFF)", "set(USE_SYSTEM_LIBPNG ON)"
 
-        rm_r("macosx")
-        system "./mac-build.sh"
-      else
-        rm_r("linux")
-        arch = Hardware::CPU.intel? ? "x86-64" : Hardware::CPU.arch
-        system "./linux_#{arch}.sh"
-      end
-    end
-
-    # Workaround for error: use of undeclared identifier `fseeko|ftello|ftruncate`
-    ENV.append_to_cflags "-D_DARWIN_C_SOURCE" if OS.mac?
+    # Remove prebuilt SDL. We add an empty directory so build doesn't fail
+    rm_r "SDL/macOS"
+    (buildpath/"SDL/macOS/SDL3.framework").mkpath
 
     # Replace bundled MoltenVK dylib with symlink to Homebrew-managed dylib
     vulkan_frameworks = buildpath/"ext/vulkan/macOS/Frameworks"
     vulkan_frameworks.install_symlink formula_opt_lib("molten-vk")/"libMoltenVK.dylib"
 
+    # Build PPSSPP-bundled ffmpeg from source. Changes in more recent
+    # versions in ffmpeg make it unsuitable for use with PPSSPP, so
+    # upstream ships a modified version of ffmpeg 3.
+    # See https://github.com/Homebrew/homebrew-core/issues/84737.
     args = %w[
       -DUSE_SYSTEM_FREETYPE=ON
       -DUSE_SYSTEM_LIBZIP=ON
       -DUSE_SYSTEM_SNAPPY=ON
-      -DUSE_SYSTEM_LIBSDL2=ON
       -DUSE_SYSTEM_LIBPNG=ON
+      -DUSE_SYSTEM_RAPIDJSON=ON
       -DUSE_SYSTEM_ZSTD=ON
       -DUSE_SYSTEM_MINIUPNPC=ON
       -DUSE_WAYLAND_WSI=OFF
