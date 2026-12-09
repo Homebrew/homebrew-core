@@ -12,6 +12,8 @@ class Jolie < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     system formula_opt_bin("openjdk")/"java",
     "-jar", "jolie-#{version}.jar",
