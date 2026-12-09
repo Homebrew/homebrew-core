@@ -18,6 +18,8 @@ class Imgp < Formula
 
   pypi_packages exclude_packages: "pillow"
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang, "imgp"
     system "make", "install", "PREFIX=#{prefix}"
