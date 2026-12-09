@@ -149,6 +149,8 @@ class Datasette < Formula
     sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
