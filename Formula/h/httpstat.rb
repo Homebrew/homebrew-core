@@ -16,6 +16,8 @@ class Httpstat < Formula
   uses_from_macos "curl"
   uses_from_macos "python"
 
+  allow_network_access! :test
+
   def install
     rw_info = python_shebang_rewrite_info("/usr/bin/env python3")
     rewrite_shebang rw_info, "httpstat.py"
