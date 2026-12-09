@@ -23,6 +23,8 @@ class Fatsort < Formula
 
   depends_on "help2man"
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}"
     bin.install "src/fatsort"
