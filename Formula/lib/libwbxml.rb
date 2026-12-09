@@ -29,6 +29,8 @@ class Libwbxml < Formula
 
   uses_from_macos "expat"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBUILD_DOCUMENTATION=ON
