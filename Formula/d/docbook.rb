@@ -80,6 +80,8 @@ class Docbook < Formula
     sha256 "c2ae23cd2b45f472d8e47c1966f5886a43a23471b066ecca6bc3a107e63e8021"
   end
 
+  deny_network_access!
+
   def install
     resources.each do |version|
       version.stage do |_r|
