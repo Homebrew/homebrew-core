@@ -55,6 +55,8 @@ class Gabedit < Formula
     depends_on "mesa-glu"
   end
 
+  deny_network_access!
+
   def install
     opengl_headers = if OS.mac?
       MacOS.sdk_path/"System/Library/Frameworks/OpenGL.framework/Headers"
