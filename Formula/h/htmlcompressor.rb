@@ -13,6 +13,8 @@ class Htmlcompressor < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "htmlcompressor-#{version}.jar"
     bin.write_jar_script libexec/"htmlcompressor-#{version}.jar", "htmlcompressor"
