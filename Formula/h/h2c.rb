@@ -11,6 +11,8 @@ class H2c < Formula
     sha256 cellar: :any_skip_relocation, all: "1380fd71175ca3911be9411e849ff6a739dca5b676771a42a6437c629216983e"
   end
 
+  deny_network_access!
+
   def install
     bin.install "h2c"
   end
