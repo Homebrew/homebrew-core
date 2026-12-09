@@ -1,18 +1,18 @@
 class DockerCredentialHelper < Formula
   desc "Platform keystore credential helper for Docker"
   homepage "https://github.com/docker/docker-credential-helpers"
-  url "https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.13.tar.gz"
-  sha256 "b5bdcd9fe7539cbb4feb90aaf734e76c1232cd9ec5f0c976ad549657f53d7048"
+  url "https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.14.tar.gz"
+  sha256 "21c950f59d857354f64b72cd4f33686c9714f1b6a6574e4f65afaec1f8c7210a"
   license "MIT"
   head "https://github.com/docker/docker-credential-helpers.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3a669c7b9eae2189d74ef365ad89dd38337651e1c753a46a00209f0cbb7e636d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e10dba403edee43b5d503060f486bac64e025eaa5818a934f629ffc702becade"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27219ec92bc2ee7f9e34e22da3bb7a9efe58b6169fa5102bfd2fc10f7f0912ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9316607c2830d78d0cc905d2b6790399e72c6e3b2093418b14bdc6bafabdbf94"
-    sha256 cellar: :any,                 arm64_linux:       "d31607278819b9009ecd289d41084332b0e536eb52de069450be8d03101ab688"
-    sha256 cellar: :any,                 x86_64_linux:      "55dafb1f5c682ba930452b94b1de4b617fcdd93394675c911ed39a3f71c42325"
+    manifest_sha256 "12fe545070e3fe3930d0b9cdd609df9a4c8f4277620e31abb2446b53ee07a5b8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "400b4ed9158ab4e7fe66efa23fc3b0f7c137ff12dba231cad2341f38d11ed66e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26957a8a6977750d17015e7793110d02a228462897adcf9809c6ce62970945c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71dc7901fb610942ee76ad8f0297e2bb0d69acd6bccd393959812b3aea9adc2e"
+    sha256 cellar: :any,                 arm64_linux:       "9d7b8ae12d55dcc6641188cfdbf646d4af71e3c40e781f864d6dd42904fe7091"
+    sha256 cellar: :any,                 x86_64_linux:      "5f109a341be75414b7e10d7c5a8aaa4d4fd7a667243359a8fe614942098acbee"
   end
 
   depends_on "go" => :build
