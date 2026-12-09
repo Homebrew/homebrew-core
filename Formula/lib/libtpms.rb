@@ -21,6 +21,8 @@ class Libtpms < Formula
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     system "./autogen.sh", "--with-openssl", "--with-tpm2", *std_configure_args
     system "make"
