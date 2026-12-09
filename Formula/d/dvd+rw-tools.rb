@@ -44,6 +44,8 @@ class DvdxrwTools < Formula
   # Patch submitted to author by email.
   patch :DATA
 
+  deny_network_access!
+
   def install
     ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal" if DevelopmentTools.clang_build_version >= 1700
     bin.mkpath
