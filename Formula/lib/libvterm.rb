@@ -29,6 +29,8 @@ class Libvterm < Formula
 
   depends_on "libtool" => :build
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
