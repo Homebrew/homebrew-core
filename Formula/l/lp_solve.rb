@@ -18,6 +18,8 @@ class LpSolve < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "118aa8d10143b14d6bbb0479a21702c256a9d891d22e0d937430eaee09478b65"
   end
 
+  deny_network_access!
+
   def install
     subdir = if OS.mac?
       target = ".osx"
