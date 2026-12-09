@@ -7,8 +7,8 @@ class RapidfuzzCpp < Formula
   head "https://github.com/rapidfuzz/rapidfuzz-cpp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e382481aaea2a3331e5e8269fbb9eecce1d825cb0c76a054112785c92f593458"
-    sha256 cellar: :any_skip_relocation, all: "fd281d3f16159472c1af3666faf86908ce5d601b5ee1d00647d292bec15d9b71"
+    manifest_sha256 "7452753cac86299e3f484f1499e70b0ecbb14ae47775cf0412cf3b68926a83b8"
+    sha256 cellar: :any_skip_relocation, all: "e9d16bdbe973209bbc6d079a05d59a2bc147b7c70c0e416dfc20c0746131fd18"
   end
 
   depends_on "cmake" => :build
