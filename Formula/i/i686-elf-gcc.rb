@@ -32,6 +32,8 @@ class I686ElfGcc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     target = "i686-elf"
     mkdir "i686-elf-gcc-build" do
