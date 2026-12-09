@@ -7,10 +7,10 @@ class ContainerCompose < Formula
   head "https://github.com/mcrich23/container-compose.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c1e7679f8a9b881b4edc4e85915aada141964481a0763a1318d9510169098547"
-    sha256 arm64_golden_gate: "d46dce56cf57bedd04046ee7be34006417a1dab098eee24796812ca060577901"
-    sha256 arm64_tahoe:       "fa37e6e0806c7699a7f43968a425f5f6f64be4efa6e917734470344685afc50e"
-    sha256 arm64_sequoia:     "67d6207f5a48b361a557007e578983aee790f1bd1279337b334301b74407aa37"
+    manifest_sha256 "37d1f47a9ab127aed222498c2202cf06ea739c93fbbd04348f915818e6525e48"
+    sha256 arm64_golden_gate: "2f55cef5da781c08773b58ef741f6956641e89d03960dba631710e9c63507ad0"
+    sha256 arm64_tahoe:       "37c83fa8d1e15f79dcd1f98aa315f1c3f8d2225656f64793f23968df03c43191"
+    sha256 arm64_sequoia:     "e28259ada1b9f6d304e1d88d35bf636d70b374637cbdb51ce830373dfd01858b"
   end
 
   depends_on xcode: ["26.0", :build]
