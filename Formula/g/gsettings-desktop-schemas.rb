@@ -22,6 +22,8 @@ class GsettingsDesktopSchemas < Formula
   depends_on "pkgconf" => :build
   depends_on "glib"
 
+  deny_network_access!
+
   def install
     ENV["DESTDIR"] = "/"
     system "meson", "setup", "build", *std_meson_args
