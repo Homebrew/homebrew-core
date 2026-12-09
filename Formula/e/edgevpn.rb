@@ -1,18 +1,18 @@
 class Edgevpn < Formula
   desc "Immutable, decentralized, statically built p2p VPN"
   homepage "https://mudler.github.io/edgevpn"
-  url "https://github.com/mudler/edgevpn/archive/refs/tags/v0.37.4.tar.gz"
-  sha256 "6bb50767f45a24abb1a91f9c8cf71f8caf17437bc5f01c140c78149f2b079641"
+  url "https://github.com/mudler/edgevpn/archive/refs/tags/v0.37.6.tar.gz"
+  sha256 "3998a3123d3d55660827762f5bd41d4242a53705285d9148e28d48d0f105a04c"
   license "Apache-2.0"
   head "https://github.com/mudler/edgevpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "27ae33a05a5168b96f4544aa16f58415c979aedb6be48415ad6aa87af979c943"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8685f94a5c9b2bc64b875ed6483a70bdf48c14d05241c4db3fa21a063c9c810a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8685f94a5c9b2bc64b875ed6483a70bdf48c14d05241c4db3fa21a063c9c810a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8685f94a5c9b2bc64b875ed6483a70bdf48c14d05241c4db3fa21a063c9c810a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f16e019ef39b06dffa5ad4ba678b8f9231c46bdccaa2c86da5719e94dd8d5737"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a55cc4e655c17e784e699ac0e93e0c760e010e84b53ba6ca4c369a2e273b3e6d"
+    manifest_sha256 "52bc7c62ac581a98c53ba029ed3f89e7b2b83836ad2bb65831922b34ddbef592"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a35b4f2f2249147ac5963879069885fd6349f8abdc62e95b5d71908e596ad78d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a35b4f2f2249147ac5963879069885fd6349f8abdc62e95b5d71908e596ad78d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a35b4f2f2249147ac5963879069885fd6349f8abdc62e95b5d71908e596ad78d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "017e1bd2aef52941b06de35390783408704220f0c909b46efd818a5cf164e7fc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "721bb5249ba300a74e5497c050d960c5d01558e145cef7166eb9c1e3b5a84f6d"
   end
 
   depends_on "go" => :build
