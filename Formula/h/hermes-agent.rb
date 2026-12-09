@@ -526,6 +526,8 @@ class HermesAgent < Formula
     sha256 "b72d0e96a335df599d67cee51d49e143cff4f45b84bcafc202ff51291603ddcd"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["HERMES_NIX_BUILD"] = "1"
     if OS.mac?
