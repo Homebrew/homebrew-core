@@ -3,18 +3,18 @@ class CfnLint < Formula
 
   desc "Validate CloudFormation templates against the CloudFormation spec"
   homepage "https://github.com/aws-cloudformation/cfn-lint/"
-  url "https://files.pythonhosted.org/packages/9a/cd/82bc68b69eb8a1a6a09a88ad6a0b54e1990ea127665e4c9faa8b1ea0f4c9/cfn_lint-1.61.0.tar.gz"
-  sha256 "a408e1ae0a059b1e8cdcd581c01545ebc99a40961e2edd2a1c0a77e463dcc922"
+  url "https://files.pythonhosted.org/packages/29/93/6ac7f160c2d77c3d9bda7d83a3330d0f1dfd2f20983d79a22a34afbf6fe1/cfn_lint-1.62.0.tar.gz"
+  sha256 "a64ce12a6cad8ede37b2a9c72bc4728a256e62065e5f943137357acfa8669a76"
   license "MIT-0"
   head "https://github.com/aws-cloudformation/cfn-lint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5737220b94106378fe30021674e00bce394adb71a3d305de4d866bef6b3de93a"
-    sha256 cellar: :any, arm64_golden_gate: "9955380793f715d119961a1857da94cb99512c5efc6d2f79c64d22566c2d877b"
-    sha256 cellar: :any, arm64_tahoe:       "20aecca0d817538ac54ab963c5e276f0a738a88633d7b1723000284479c252f7"
-    sha256 cellar: :any, arm64_sequoia:     "e57666afed6b4c1c827d6c4866262a81e2b8e214313387ba3276b327ed5d5b1f"
-    sha256 cellar: :any, arm64_linux:       "36e13587793d5ab25c1bd054221796f2b6168e6e76c0cba4049b8040937e2bd7"
-    sha256 cellar: :any, x86_64_linux:      "2d0e6f308b9b7496fde8a621df0d8ee69b3d302caef730a6d1ec1ef9a55df220"
+    manifest_sha256 "a249b3d3bfcdeb2ef59da1fccfac115782ac53670d36470bef187739ae49c97a"
+    sha256 cellar: :any, arm64_golden_gate: "0a812eb8834ec9ab3d59595c710c05b03d5e5370a78a91311a609a161ee21379"
+    sha256 cellar: :any, arm64_tahoe:       "24aea33724ac785a1dfd4784859cc3f44683dc229292cc789e8a61a58c80677b"
+    sha256 cellar: :any, arm64_sequoia:     "4b8d42835192dc05e5cb252d1baf864cc02bf8c63b9cf89a8a2016a630956719"
+    sha256 cellar: :any, arm64_linux:       "1a27a4c155d4ecd4cd12b085e0ad93d3671c8dc1327ef8c822cb920f9e373c80"
+    sha256 cellar: :any, x86_64_linux:      "fcd54bb1472a6bd252d3a77f53b40ff94fbeb2a37b21fe14dd17ce28590f2374"
   end
 
   depends_on "libyaml"
@@ -45,13 +45,13 @@ class CfnLint < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/b8/17/ef8c46a9e7cf2304968eb260f594bbd4220fab6281e64c090cdd85884511/regex-2026.11.19.tar.gz"
-    sha256 "2826a006b68acfd3ed5074433caafe21d7f9d026eb82cb856724a4a893a70915"
+    url "https://files.pythonhosted.org/packages/c6/ce/00ee9dca7b505c0a7a75f887f45d85869d1f38c136ee6ef40c1da2939235/regex-2026.12.6.tar.gz"
+    sha256 "5844feca8f9f11013f4a518acfea6898a3407889fd66f830b7dc75e90456849c"
   end
 
   resource "sympy" do
