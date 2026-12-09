@@ -21,6 +21,8 @@ class Grails < Formula
     "21"
   end
 
+  allow_network_access! :test
+
   def install
     # Remove Windows files
     rm Dir["bin/*.bat"]
