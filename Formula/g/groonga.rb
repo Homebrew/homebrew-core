@@ -51,6 +51,8 @@ class Groonga < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Removed bundled libraries but keep files needed by build scripts even when unused
     rm_r(Dir["vendor/*"] - ["vendor/CMakeLists.txt", "vendor/mecab", "vendor/mruby", "vendor/plugins"])
