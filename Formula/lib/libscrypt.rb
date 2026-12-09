@@ -31,6 +31,8 @@ class Libscrypt < Formula
     resolves "https://github.com/technion/libscrypt/pull/62"
   end
 
+  deny_network_access!
+
   def install
     args = ["PREFIX=#{prefix}"]
     install_target = "install"
