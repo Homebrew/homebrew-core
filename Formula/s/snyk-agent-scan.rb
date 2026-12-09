@@ -3,17 +3,17 @@ class SnykAgentScan < Formula
 
   desc "Constrain, log and scan your MCP connections for security vulnerabilities"
   homepage "https://github.com/snyk/agent-scan"
-  url "https://files.pythonhosted.org/packages/73/bb/b892023becb3f91f12da36310823aef23ebde7919e8098639590e5362610/snyk_agent_scan-0.7.2.tar.gz"
-  sha256 "665633dd9de89f2482e52150b908f9798bdf2f77b4b907b84472305a271d5527"
+  url "https://files.pythonhosted.org/packages/4f/48/81a60093ff55e3233e312235e7e74570f12fe799b9c8af53a8d42a3e3a49/snyk_agent_scan-0.7.3.tar.gz"
+  sha256 "cd40fbd0bee001f7b32730626a9ed43d34b2d2642c945775be584a1a6be6164e"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "fece9abe3afbc9eeb4d9a9eb4b3318b52093fe30952cf8221e488902c405b455"
-    sha256 cellar: :any, arm64_golden_gate: "1c3cc4a4dfa217fc39abdeabfe4c71675e27e85aae0cdd54f5852a7ec2f20ec4"
-    sha256 cellar: :any, arm64_tahoe:       "a9a0f35a7a14dab8261f91c0584298b5b7d8fa015c991d1753e3e7d9d877488f"
-    sha256 cellar: :any, arm64_sequoia:     "41568cfb6c9adb08bb56a3bbeab5d1d3cdf8b0ccc59a915c63ab3efdcbfdd403"
-    sha256 cellar: :any, arm64_linux:       "f8ddf8daa1fc0c6a58a7c0369e260ba91c20b38bf250aeba19f15c6a980a547e"
-    sha256 cellar: :any, x86_64_linux:      "d912d55eea50d84a0705e5ed119701f1214f0c52b9ceb724d48d22d5e3f104d6"
+    manifest_sha256 "8f0e58ac263529bea5178663f313548afe892470d4e347b730268ee8a2664d61"
+    sha256 cellar: :any, arm64_golden_gate: "295a2b7cde726294303c6d3602ea0b3ce26da7fb0da9f8c15abaf5884aa9f9fe"
+    sha256 cellar: :any, arm64_tahoe:       "69efe9f623f47b54986333c967d6dd61ab594356124b4da62899889ad2490765"
+    sha256 cellar: :any, arm64_sequoia:     "e74f256715b4b20544f362a6a2f3c501e3d436728326cd27cd5ab3e37f045433"
+    sha256 cellar: :any, arm64_linux:       "612c6d2bb7784b162c95f742dd9e6fab5c99a1d29e7cffa3fca37d799e026dfe"
+    sha256 cellar: :any, x86_64_linux:      "6c3b3c001524fbeba7b0d98977f7abdfc00d7a62c876cdc6832417518ecce741"
   end
 
   depends_on "certifi" => :no_linkage
@@ -96,8 +96,8 @@ class SnykAgentScan < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jsonschema" do
@@ -146,8 +146,8 @@ class SnykAgentScan < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/59/28/227c843eedd29bd78e132e5aafa420d83154b10465c312f9c21ff2eaf77d/pydantic_settings-2.16.3.tar.gz"
-    sha256 "10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "pygments" do
@@ -181,8 +181,8 @@ class SnykAgentScan < Formula
   end
 
   resource "rapidfuzz" do
-    url "https://files.pythonhosted.org/packages/18/97/226c43b7b5d957bc3840ed52ea99eed261f99834c4619be7a4742cbaeafa/rapidfuzz-3.14.6.tar.gz"
-    sha256 "e13a8160d017b499ec7a2fa9d0ce1ae2e7377080815785819f966fb235d4eb60"
+    url "https://files.pythonhosted.org/packages/9a/60/4556b7bbb1481b7dd6e74c5d6cade032a50eb9f85e755f006d7d9ab474f0/rapidfuzz-3.14.7.tar.gz"
+    sha256 "a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec"
   end
 
   resource "referencing" do
@@ -191,8 +191,8 @@ class SnykAgentScan < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a2/60/19b5ec2ec57aeebbbe885ef4ee4722e135397b682380ecaf5e17fcbad068/regex-2026.11.30.tar.gz"
-    sha256 "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
+    url "https://files.pythonhosted.org/packages/c6/ce/00ee9dca7b505c0a7a75f887f45d85869d1f38c136ee6ef40c1da2939235/regex-2026.12.6.tar.gz"
+    sha256 "5844feca8f9f11013f4a518acfea6898a3407889fd66f830b7dc75e90456849c"
   end
 
   resource "requests" do
@@ -236,8 +236,8 @@ class SnykAgentScan < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
   resource "yarl" do
