@@ -11,6 +11,8 @@ class Debugbreak < Formula
     sha256 cellar: :any_skip_relocation, all: "c3d74ba626694bb1db1d81d3efac9b1a9ca9c71521212bb937bfd897d677272f"
   end
 
+  deny_network_access!
+
   def install
     include.install "debugbreak.h"
     pkgshare.install "debugbreak-gdb.py"
