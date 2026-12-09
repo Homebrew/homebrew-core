@@ -1,8 +1,8 @@
 class Tdb < Formula
   desc "Trivial DataBase, by the Samba project"
   homepage "https://tdb.samba.org/"
-  url "https://www.samba.org/ftp/tdb/tdb-1.4.15.tar.gz"
-  sha256 "fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2"
+  url "https://www.samba.org/ftp/tdb/tdb-1.4.16.tar.gz"
+  sha256 "2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8"
   license all_of: [
     "LGPL-3.0-or-later",
     "GPL-3.0-or-later", # tools/
@@ -29,11 +29,24 @@ class Tdb < Formula
 
   conflicts_with "jena", because: "both install `tdbbackup`, `tdbdump` binaries"
 
+  # Give macOS libraries `@rpath` install names so installed files don't reference the build tree
+  patch do
+    url "https://gitlab.com/samba-team/samba/-/commit/0da9389015101a855f4230a340165347f3f7b99c.diff"
+    sha256 "089018252c79648a6e8227b5e05c2c859a211a60f1b30b0333606256e1e7f68d"
+    type :unofficial
+    resolves "https://gitlab.com/samba-team/samba/-/merge_requests/4729"
+  end
+
   def install
-    system "./configure", "--bundled-libraries=NONE",
-                          "--disable-python",
-                          "--disable-rpath",
-                          "--prefix=#{prefix}"
+    args = %W[
+      --bundled-libraries=NONE
+      --disable-python
+      --prefix=#{prefix}
+    ]
+    # macOS needs an install RPATH to resolve the patched `@rpath` install names
+    args << "--disable-rpath" if OS.linux?
+
+    system "./configure", *args
     system "make", "install"
   end
 
