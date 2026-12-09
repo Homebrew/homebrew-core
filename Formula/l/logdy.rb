@@ -7,12 +7,12 @@ class Logdy < Formula
   head "https://github.com/logdyhq/logdy-core.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7b289db1d06b84229a226c703c3878e671b3e2791927feac2668e9f79a8df9fa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5b95d96df9193dfe2ea09c6123425285b81201be94d309a2717cb2121ed89cc8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b95d96df9193dfe2ea09c6123425285b81201be94d309a2717cb2121ed89cc8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b95d96df9193dfe2ea09c6123425285b81201be94d309a2717cb2121ed89cc8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7f477771f079eb86c984c6887e93f23986c4166260c96c15315af4b78e854de0"
-    sha256 cellar: :any,                 x86_64_linux:      "331e86a0d4a5e2bdf8ab7017c88018841c3d3d6183df45dffe74f9ed2896001d"
+    manifest_sha256 "b5198e6e39457c79fcd41ade423ff355c991b6a9439e742a592eaafbf4c9ffdd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4174435fc6fbb3e8eeecb82c0a3b23e889c2eea5225a63c27d3b051dbc999c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4174435fc6fbb3e8eeecb82c0a3b23e889c2eea5225a63c27d3b051dbc999c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4174435fc6fbb3e8eeecb82c0a3b23e889c2eea5225a63c27d3b051dbc999c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a594846b0f1dec516fae68fbf02c4b6063f5e0f40e19fc4a0e5c94ec264dc81"
+    sha256 cellar: :any,                 x86_64_linux:      "c2544f90cf5857cecfe1c91ce4a814f2ca64ffe86ac56b9be2bfe30e2b117d2b"
   end
 
   depends_on "go" => :build
