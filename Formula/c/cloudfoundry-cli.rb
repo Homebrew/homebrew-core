@@ -22,7 +22,7 @@ class CloudfoundryCli < Formula
 
   depends_on "go" => :build
 
-  conflicts_with "cf", because: "both install `cf` binaries"
+  conflicts_with "cf", "cloudflare-cli", because: "both install `cf` binaries"
 
   deny_network_access!
 
