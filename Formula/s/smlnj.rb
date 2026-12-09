@@ -31,16 +31,19 @@ class Smlnj < Formula
 
   resource "bootarchive" do
     on_arm do
-      url "https://smlnj.org/dist/working/2026.2/boot.arm64-unix.tgz", using: :nounzip
-      sha256 "510f06c5a69b809dd0a07ea1967582352b31c91ef71f655d2ac6ec82ddfbea4d"
+      url "https://smlnj.org/dist/working/2026.3/boot.arm64-unix.tgz", using: :nounzip
+      sha256 "e782533a44720f7aa88f01f92f5871882fc40a6cd503d38702f6fa0016635bba"
     end
     on_intel do
-      url "https://smlnj.org/dist/working/2026.2/boot.amd64-unix.tgz", using: :nounzip
-      sha256 "ba0d81bac93a6987aa10687ddb7646f1cdf1c350a399cb76171bfb2b8e1c8ceb"
+      url "https://smlnj.org/dist/working/2026.3/boot.amd64-unix.tgz", using: :nounzip
+      sha256 "4da5be10150f649c797c8feb643fd10f6e756d2da659dfbeaf6e12c00011a294"
     end
   end
 
+  deny_network_access!
+
   def install
+    odie "Update bootarchive to #{version}!" if build.stable? && resource("bootarchive").version != version
     buildpath.install resource("bootarchive")
 
     # Building the runtime system causes race conditions when parallel
@@ -48,7 +51,7 @@ class Smlnj < Formula
     ENV.deparallelize
 
     libexec.mkpath
-    system "./build.sh", "-install", libexec.realpath.to_s
+    system "./build.sh", "-install", libexec
 
     %w[
       sml asdlgen heap2exec ml-antlr ml-build ml-burg ml-makedepend ml-ulex ml-yacc
@@ -58,7 +61,7 @@ class Smlnj < Formula
   end
 
   test do
-    hello_sml = <<~SML
+    hello_sml = <<~'SML'
       val () = print "Hello, Homebrew!\n";
       val _ = (
         CM.make "$/smlnj-lib.cm";
@@ -75,7 +78,7 @@ class Smlnj < Formula
       ) handle _ => OS.Process.exit OS.Process.failure
     SML
     output = pipe_output(bin/"sml", hello_sml, 0)
-    banner = Regexp.new("Standard ML of New Jersey [[Version #{version}, 64-bit; .*]]")
-    assert_match banner, output
+    assert_match "Standard ML of New Jersey [Version #{version}; 64-bit;", output
+    assert_match "Hello, Homebrew!", output
   end
 end
