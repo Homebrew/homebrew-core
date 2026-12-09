@@ -39,6 +39,8 @@ class Libsigrokdecode < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     py_version = Language::Python.major_minor_version(python3)
 
