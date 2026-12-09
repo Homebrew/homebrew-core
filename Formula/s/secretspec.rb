@@ -1,19 +1,18 @@
 class Secretspec < Formula
   desc "Declarative secrets management tool"
   homepage "https://secretspec.dev"
-  url "https://github.com/cachix/secretspec/archive/refs/tags/v0.21.1.tar.gz"
-  sha256 "e2bc9cd215f7ddf74d7ef00bbe7cda318354a8223e7c04d7564759c70f3730b0"
+  url "https://github.com/cachix/secretspec/archive/refs/tags/v0.22.0.tar.gz"
+  sha256 "e7f0cbf293a9ce97b7cb598a168d4f16d24adc8603a0d84a7c6404e52b0ed982"
   license "Apache-2.0"
   head "https://github.com/cachix/secretspec.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "be87024f93d6d11a8cf1a4aed3feed85fbb9af3f75fcb329e277e4fa90b7d872"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c0815a21230679e80de3cca652f5f43601afcfc7a7475323832fd3d728172b69"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf9569aac906124e37c94dad60f94edcc7c7824eb7553edeff2f19fb576cce90"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08c14f6a6807b2997605633ab2679b66a08ff4387f25c12c2f27665d542b00e8"
-    sha256 cellar: :any,                 arm64_linux:       "272e1a023ca33c692ddc9c066206ca84402e6835b6f821d0215165ec16ce8103"
-    sha256 cellar: :any,                 x86_64_linux:      "83e865ca2527e79f057cd1fbe540d6c2d0dc92396a808650442bcb50aab3c259"
+    manifest_sha256 "0cba6476f2d7ab3f8ede41f4e6d079aa13af934aef8215312384c073c909cafc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28a7eec84590307d90ba9d6758608bbb5f83daa430beddb65190c809a7aea04f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a020227f3ad7d21491730454eeff5d968f0d9ce9fa56136b62b222c1550c6504"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "929273b88c142f927434200acbf4a1d72e17e1c49a24f0b15ad93cde40e7dba7"
+    sha256 cellar: :any,                 arm64_linux:       "671659ca0145b0f7013486a1dd487f9a408636ee9f417c55bbda339da0508d21"
+    sha256 cellar: :any,                 x86_64_linux:      "b4b22ef5ef64cd70f29b439116135243497d515c70221df81ef635f05945e5f5"
   end
 
   depends_on "pkgconf" => :build
