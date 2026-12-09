@@ -31,6 +31,8 @@ class Fits < Formula
   depends_on :macos
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Remove Windows, PPC, and 32-bit Linux binaries
     %w[macho elf exe dylib].each do |ext|
