@@ -3,8 +3,8 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/98/7a/04ff7bca0a2217fe275d984ab1f81a0f3ff509e11162da8ee26a41fd62a9/flexget-3.22.18.tar.gz"
-  sha256 "e7e5b12d8ba52ecb094c5db2cce3924df2ad2d7ab01defeabb0326558004567b"
+  url "https://files.pythonhosted.org/packages/da/0c/ddee5182ec0796746e2b5b381ae00848cd08cfb5ed550f6fc8b2895b74df/flexget-3.22.19.tar.gz"
+  sha256 "af3a3936972f1a497899fcba92dfad652ee76a209abaf4f37316f6d54282f0f7"
   license "MIT"
 
   bottle do
@@ -305,8 +305,8 @@ class Flexget < Formula
   end
 
   resource "rebulk" do
-    url "https://files.pythonhosted.org/packages/a3/d0/c001bf43b776fdeeb076c6feccb3b484aa837df6e7abb578ed5b85e6db11/rebulk-6.0.3.tar.gz"
-    sha256 "279ee02bb83d6b9c2bd1a54805ef0db30e0721d0c7653fe59c4565b47e2a0800"
+    url "https://files.pythonhosted.org/packages/8b/b3/481f58f8b5adbf053c0199dbebd2f4c27d9f452e0ebf41f3afd773cfc449/rebulk-6.0.4.tar.gz"
+    sha256 "9ea1ac67179c3950f15ce66f5958b024433b83909ca8a57f41635df38940c525"
   end
 
   resource "referencing" do
