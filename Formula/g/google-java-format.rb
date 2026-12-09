@@ -25,6 +25,8 @@ class GoogleJavaFormat < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     if version != resource("google-java-format-diff").version
       odie "google-java-format-diff resource needs to be updated"
