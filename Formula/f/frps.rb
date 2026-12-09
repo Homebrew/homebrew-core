@@ -18,9 +18,17 @@ class Frps < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  deny_network_access!
+
+  def fetch
+    cd "web/frps" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     cd "web/frps" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build-only"
     end
 
