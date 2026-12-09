@@ -1,8 +1,8 @@
 class Pure < Formula
   desc "Pretty, minimal and fast ZSH prompt"
   homepage "https://github.com/sindresorhus/pure"
-  url "https://github.com/sindresorhus/pure/archive/refs/tags/v1.28.4.tar.gz"
-  sha256 "76cdc22defa2c1f5f4b257b8944be8ee5795ff34feaa0e8a2dc8ea8278c7d63b"
+  url "https://github.com/sindresorhus/pure/archive/refs/tags/v1.28.5.tar.gz"
+  sha256 "616fcbdf0076dd5aeff5bdfd975ffa9d8ffa38926434fe2c6dcf481e545f278e"
   license "MIT"
 
   bottle do
