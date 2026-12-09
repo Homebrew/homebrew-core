@@ -9,12 +9,12 @@ class Datasette < Formula
   head "https://github.com/simonw/datasette.git", branch: "main"
 
   bottle do
-    manifest_sha256 "993a243fbab3aea519c23ffda7b4428fe0eebde695b04f21368415b764c8ea1e"
-    sha256 cellar: :any, arm64_golden_gate: "3eb8243854a04a2ae360c705e090ab898a4220bea0d5b4880b3dc3325d1e76f3"
-    sha256 cellar: :any, arm64_tahoe:       "caa7773b3720456e94fe92b06ca434249c90b4fe276c1bce4cf67cb9d95fe8bd"
-    sha256 cellar: :any, arm64_sequoia:     "3ed971719db450455da37c60223bbdf394782def5459581ee2b230b561ecd655"
-    sha256 cellar: :any, arm64_linux:       "19fade32d90aaa9090d423851d95e363e485993a333bace58b5d943390b2267c"
-    sha256 cellar: :any, x86_64_linux:      "518ea08143455658c4670637bd1a5cbe25425f1f61ff41650fafd5e7ec47bc37"
+    manifest_sha256 "50b156fbc9b87081eeba1fc854f573fff452cfc0c7aabbefafc6119a071499dc"
+    sha256 cellar: :any, arm64_golden_gate: "f2e3f59b96d429577fcc7df73733991d714e7b88a93944e164bb69605a842ce3"
+    sha256 cellar: :any, arm64_tahoe:       "61be33a319e0463e8cbf7e6d5ea4646708cdbf4c0120cbd4c69ab64581c8f0a1"
+    sha256 cellar: :any, arm64_sequoia:     "1ee0f6909b980ee33415ebfbfd93d8bedf60950d1c11f4755f1ad8f8aa070466"
+    sha256 cellar: :any, arm64_linux:       "7b1a5bf3c9bb415884e544f7d49cf6dc89a9be3e51d19933aab16a8a319ecc5c"
+    sha256 cellar: :any, x86_64_linux:      "637aa7a351d05ccdcd8627e274367a180c28aaa4075bff839c91967557fe98ed"
   end
 
   depends_on "rust" => :build # for janus > uv_build > maturin
