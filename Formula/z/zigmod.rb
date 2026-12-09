@@ -1,9 +1,9 @@
 class Zigmod < Formula
   desc "Package manager for the Zig programming language"
   homepage "https://nektro.github.io/zigmod/"
-  url "https://github.com/nektro/zigmod/archive/refs/tags/r107.tar.gz"
-  version "r107"
-  sha256 "605717096ebe830591aad10a1dd590bbb0dc2d2ea76fd37840adaeee08fba5d9"
+  url "https://github.com/nektro/zigmod/archive/refs/tags/r108.tar.gz"
+  version "r108"
+  sha256 "fdf2cd806c810858aedc9bb36d3ca055f5664c52966800154b0def18f9dafe7c"
   license "MIT"
   version_scheme 1
 
@@ -13,12 +13,12 @@ class Zigmod < Formula
   end
 
   bottle do
-    manifest_sha256 "03c76a89cad6fa946b1caac1b68db914fb8761ee6034de6cef4b30262d0b7c9a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "566f26869092260bbad93032711fbfca01d0c4e415d100b488fc3cd4d207f6d1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61bdccd7913c453c2edc27ef7ccc7ed308801908b55ae3893f614a79a613b1e1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1c7323a3e78481e79801d875d5e87b90537daa8a6b6848fa8c7ca5a55abc0eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "520766208b32b76ca67a2eedacd7c01a5d3bc67675aeb88b5b56e896afaccd3b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ae5622a497b30880ea2a015fdc59cc6bbcbaab9f10d10fba1f06c7c8d091b5f6"
+    manifest_sha256 "6a165a9291b5be2cc5f8655ad56a4fe53d9951ea3d5c07ada3e796168ee8ec6d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01c307610766390ff554a5963cb2b28d9202cb1d6b2f907c366fd50a17884531"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "094ee70ac4800a172d93ccfedaf9ccc8298f91c444aac417565b6ef345c3f0aa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "abc524cb6249b4ad16dd0a075f5533df69316bdf3e4db3d74f932f14364c9ece"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8d50ae042edb8ee6387d910a42db667f7359b67dad181c59934e36321b89c603"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "edd926ff1fabbc44b9919a7765283b4713f49253c357f7a714a6a63afc2cae58"
   end
 
   depends_on "git" => :build # `zig build fetch` runs `git clone --revision` (git 2.49+)
