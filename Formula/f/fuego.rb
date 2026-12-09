@@ -36,6 +36,8 @@ class Fuego < Formula
 
   conflicts_with "fuego-firestore", because: "both install `fuego` binaries"
 
+  deny_network_access!
+
   def install
     # Work around build failure with Boost 1.85.0
     # Issue ref: https://sourceforge.net/p/fuego/tickets/108/
