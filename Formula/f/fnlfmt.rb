@@ -13,6 +13,8 @@ class Fnlfmt < Formula
 
   depends_on "lua"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
