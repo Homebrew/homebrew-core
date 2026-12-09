@@ -1,8 +1,8 @@
 class BoshCli < Formula
   desc "Cloud Foundry BOSH CLI v2"
   homepage "https://bosh.io/docs/cli-v2/"
-  url "https://github.com/cloudfoundry/bosh-cli/archive/refs/tags/v7.11.3.tar.gz"
-  sha256 "02794efb9ad10d52d45aef0df165ce16f431f6ce2408fe8bd0bca06a6e562c14"
+  url "https://github.com/cloudfoundry/bosh-cli/archive/refs/tags/v7.11.4.tar.gz"
+  sha256 "356ea1081203ed59a1bd92e76c393780fdb84e3eb2eb2a00d2978e6650117bd5"
   license "Apache-2.0"
   head "https://github.com/cloudfoundry/bosh-cli.git", branch: "main"
 
