@@ -27,6 +27,8 @@ class Gexiv2 < Formula
   depends_on "exiv2"
   depends_on "glib"
 
+  deny_network_access!
+
   def install
     site_packages = prefix/Language::Python.site_packages(python3)
 
