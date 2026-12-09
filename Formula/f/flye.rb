@@ -30,6 +30,8 @@ class Flye < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :build
+
   def install
     # Replace bundled samtools
     rm_r(Dir["lib/samtools*"])
