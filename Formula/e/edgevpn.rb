@@ -1,8 +1,8 @@
 class Edgevpn < Formula
   desc "Immutable, decentralized, statically built p2p VPN"
   homepage "https://mudler.github.io/edgevpn"
-  url "https://github.com/mudler/edgevpn/archive/refs/tags/v0.37.4.tar.gz"
-  sha256 "6bb50767f45a24abb1a91f9c8cf71f8caf17437bc5f01c140c78149f2b079641"
+  url "https://github.com/mudler/edgevpn/archive/refs/tags/v0.37.6.tar.gz"
+  sha256 "3998a3123d3d55660827762f5bd41d4242a53705285d9148e28d48d0f105a04c"
   license "Apache-2.0"
   head "https://github.com/mudler/edgevpn.git", branch: "master"
 
