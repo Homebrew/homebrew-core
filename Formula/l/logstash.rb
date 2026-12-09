@@ -26,6 +26,8 @@ class Logstash < Formula
 
   uses_from_macos "ruby" => :build
 
+  allow_network_access! [:build, :test]
+
   def install
     # remove non open source files
     rm_r("x-pack")
