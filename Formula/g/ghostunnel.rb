@@ -1,8 +1,8 @@
 class Ghostunnel < Formula
   desc "Simple SSL/TLS proxy with mutual authentication"
   homepage "https://ghostunnel.dev/"
-  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.11.5.tar.gz"
-  sha256 "4e422caf02e8fc2082f749f56b37dd64133da0e288cebdfdde52be8537ead69a"
+  url "https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "10689c101dcbfc2acafac87754aa3fabfdc10ae68db97689826690ce4396b391"
   license "Apache-2.0"
   head "https://github.com/ghostunnel/ghostunnel.git", branch: "master"
 
