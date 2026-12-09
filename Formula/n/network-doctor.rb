@@ -1,17 +1,17 @@
 class NetworkDoctor < Formula
   desc "Network troubleshooting TUI"
   homepage "https://github.com/heymaikol/network-doctor/"
-  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.4.4.tar.gz"
-  sha256 "6a3cdd0a315e086fed621c22ca605764526dd47c6072682ecb757571bd7d0415"
+  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.4.5.tar.gz"
+  sha256 "91896e9e6e59e3f8ef04ff7ef5192fe4468e9348751734e1e06bca86532d33f4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "aab599145bfad16d67e8ada13c45704d465b6c1bd03416f87df066f7d5b055ce"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f7490d388742fb551bed6599ee45c9ff52c60f0c6c8a7e0c0167e7f36943439"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f7490d388742fb551bed6599ee45c9ff52c60f0c6c8a7e0c0167e7f36943439"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f7490d388742fb551bed6599ee45c9ff52c60f0c6c8a7e0c0167e7f36943439"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f0e3630bb3ce1ff6bf361c6ba8d6f4bf05e671e5b9bc97cb388041f005dbcd26"
-    sha256 cellar: :any,                 x86_64_linux:      "46c3e490e2d0b24a35d3ccc5d665b6f61689e77e8bfb5a3a269b718146ab4e7e"
+    manifest_sha256 "3a96d14f5150b354613d5e57d9821c6aa2b73983dff111943f349225df85ee82"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33ed917c27557bceced5435d7694609d44798ace738d5da23b8f80f4c6d4587e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33ed917c27557bceced5435d7694609d44798ace738d5da23b8f80f4c6d4587e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33ed917c27557bceced5435d7694609d44798ace738d5da23b8f80f4c6d4587e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1839aaa92b8c7874b02738df6d69ad75c317d0f3cad8a54b94ebe2a8028de523"
+    sha256 cellar: :any,                 x86_64_linux:      "d51059a3ba42dbe7f9a29399ec15b76f6f2b2486da626fd5424d1c6cb2749627"
   end
 
   depends_on "go" => :build
