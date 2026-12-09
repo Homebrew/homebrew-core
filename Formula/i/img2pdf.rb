@@ -43,6 +43,8 @@ class Img2pdf < Formula
     sha256 "d9541429f079f7838f2856fea5c2ad165885693cdb36894e73d40d1b845d2e11"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
