@@ -27,14 +27,20 @@ class Flowpipe < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
 
     system "corepack", "enable", "--install-directory", buildpath
-
     cd "ui/form" do
-      system formula_opt_bin("corepack")/"corepack", "enable", "--install-directory", buildpath
       system buildpath/"yarn", "install", "--immutable"
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
+    cd "ui/form" do
       system buildpath/"yarn", "build"
     end
 
