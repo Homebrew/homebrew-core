@@ -36,6 +36,8 @@ class Foma < Formula
 
   conflicts_with "freeling", because: "freeling ships its own copy of foma"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", "foma", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

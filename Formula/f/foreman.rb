@@ -19,6 +19,8 @@ class Foreman < Formula
     sha256 "8763e822ccb0f1d7bee88cde131b19a65606657b847cc7b7b4b82e772bcd8a3d"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 

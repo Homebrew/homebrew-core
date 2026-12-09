@@ -18,6 +18,8 @@ class Fop < Formula
     sha256 "3b503122b488bd30f658e9757c3b3066dd7a59f56c3a9bbb3eaae2d23b7d883f"
   end
 
+  deny_network_access!
+
   def install
     rm_r(Dir["fop/*.bat"]) # Remove Windows files.
     libexec.install Dir["*"]

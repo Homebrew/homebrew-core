@@ -18,6 +18,8 @@ class FortranLanguageServer < Formula
 
   conflicts_with "fortls", because: "both install `fortls` binaries"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

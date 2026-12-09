@@ -28,6 +28,8 @@ class Foremost < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ef5c3ada1ea10d3c0a815cdac8f3bb5489897f81dcbd24fbb2edd49efe1188b"
   end
 
+  deny_network_access!
+
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`
     # multiple definition of `search_spec'; main.o:(.bss+0x8): first defined here
