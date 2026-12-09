@@ -1,17 +1,17 @@
 class LettaCode < Formula
   desc "Memory-first coding agent"
   homepage "https://docs.letta.com/letta-code"
-  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.94.tgz"
-  sha256 "1cbad8fe793dcf4ede5e6f09d9b84931819b40441ed482aa6237e0add3bae8b9"
+  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.97.tgz"
+  sha256 "b9785de9d90e0b0761593f01f7f0031b13d189f8c9f5331e6cde471341a83394"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f0d4a1a9794a7c23fc92f8f91c0b8e33a5c079695a8f8a391a24da99452af994"
-    sha256               arm64_golden_gate: "dab3f1683ea7d5e2743d323478d2c1065bdb3b87a0a189ccfba4cf88489c09b8"
-    sha256               arm64_tahoe:       "a49159ec2b63351a13a9c61c8f1586a7e655affeb0bc0e06e0155959d44c6fe9"
-    sha256               arm64_sequoia:     "7164b59c35bb8982acc1b1809a412a017987e233e8b721902d808ff6b47fa9db"
-    sha256 cellar: :any, arm64_linux:       "484bdb4f96f4760f5062d15376c7982ab89c7d490fd6b00f9953c0d72ce5def3"
-    sha256 cellar: :any, x86_64_linux:      "da5e1c4665e4c256fecd43b9568e19dadaadd045cad6fd2081631b9185c64989"
+    manifest_sha256 "6e2fb40a35ed7dc0bc0fc9be5e11dbad1e572f4b7fbde2d133f65f8a78ed7c0c"
+    sha256               arm64_golden_gate: "4a01c2f754dcdedc6e59f7362c1a32ba630e4c50b193c1174c2ce2ae8be589d8"
+    sha256               arm64_tahoe:       "85f6014680bb0243ada6b01e3f8d7d37ac4018fcd8ba17a3279d8f6d67811842"
+    sha256               arm64_sequoia:     "a1266752cd4bcae8cf6291c3b0400cc1aeb58ce53fde8a5713d1f64ef62717c3"
+    sha256 cellar: :any, arm64_linux:       "51c3d1bb8cf09bbe25cabd2957250948bf19cf94775b4fa323e135ecda4a6749"
+    sha256 cellar: :any, x86_64_linux:      "e696179db67276c152721dc6b312226aeea8cfacec29a694b105c1e37ad97256"
   end
 
   depends_on "pkgconf" => :build
@@ -25,8 +25,8 @@ class LettaCode < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
 
     livecheck do
       url :url
