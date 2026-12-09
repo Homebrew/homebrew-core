@@ -181,6 +181,8 @@ class LanggraphCli < Formula
     sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["XXHASH_LINK_SO"] = "1"
     venv = virtualenv_install_with_resources without: "zstandard"
