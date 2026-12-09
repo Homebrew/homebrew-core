@@ -1,8 +1,8 @@
 class DockerCredentialHelper < Formula
   desc "Platform keystore credential helper for Docker"
   homepage "https://github.com/docker/docker-credential-helpers"
-  url "https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.13.tar.gz"
-  sha256 "b5bdcd9fe7539cbb4feb90aaf734e76c1232cd9ec5f0c976ad549657f53d7048"
+  url "https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.14.tar.gz"
+  sha256 "21c950f59d857354f64b72cd4f33686c9714f1b6a6574e4f65afaec1f8c7210a"
   license "MIT"
   head "https://github.com/docker/docker-credential-helpers.git", branch: "main"
 
