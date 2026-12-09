@@ -1,8 +1,8 @@
 class Pyenv < Formula
   desc "Python version management"
   homepage "https://github.com/pyenv/pyenv"
-  url "https://github.com/pyenv/pyenv/archive/refs/tags/v2.8.15.tar.gz"
-  sha256 "85546cbdaa5f4431d98b6412e359ab2abb28f7d94df56bba35240b59c3b111f3"
+  url "https://github.com/pyenv/pyenv/archive/refs/tags/v2.9.0.tar.gz"
+  sha256 "9280cf717da66c278d3c555aee9fc9281d4e187a9b13295d12d755116fb38b9b"
   license "MIT"
   version_scheme 1
   compatibility_version 1
