@@ -1,10 +1,10 @@
 class Dbus < Formula
   # releases: even (1.12.x) = stable, odd (1.13.x) = development
   desc "Message bus system, providing inter-application communication"
-  homepage "https://wiki.freedesktop.org/www/Software/dbus"
-  url "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz"
-  mirror "https://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.4.orig.tar.xz"
-  sha256 "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac"
+  homepage "https://wiki.freedesktop.org/Software/dbus/"
+  url "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz"
+  mirror "https://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.6.orig.tar.xz"
+  sha256 "b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a"
   license any_of: ["AFL-2.1", "GPL-2.0-or-later"]
   compatibility_version 1
   head "https://gitlab.freedesktop.org/dbus/dbus.git", branch: "main"
@@ -15,12 +15,12 @@ class Dbus < Formula
   end
 
   bottle do
-    manifest_sha256 "a15b9d41eb417a682008ee61f0436c25864aa0e4f305dce6d5c450f297d88550"
-    sha256 arm64_golden_gate: "9f8972653845f2bfa57068ec941f0b036587e5d2f1d8415909899759fada1dae"
-    sha256 arm64_tahoe:       "3d1593d9f05133c8e58571cc3270a5a1ede8c6d977c1bc3fe10516514a021acd"
-    sha256 arm64_sequoia:     "cb4cb9ffcc60f6dbc1631df589c4d37c9d8db68c6def04d547963e8979d8aefc"
-    sha256 arm64_linux:       "2461579d34d6fc487215889602d3f14a1466e1f84b1c6a8a2f78424173d5c23e"
-    sha256 x86_64_linux:      "e41521843753f3185efa28311acf0bac57ee06341cb3bb51fbc22bcfee739404"
+    manifest_sha256 "205f11945f99407f6e46fdfcba1f6dd8e24d3528bb4e69721a6dd482cc3ebe57"
+    sha256 arm64_golden_gate: "db96de4b778d134a604d4848c9dbc990715c0d98601b30fe0af96630c7c96698"
+    sha256 arm64_tahoe:       "43921b9f5eb2d6d402dd8555cea1a1a0eb07367691c04ba4a7c35e622c681a81"
+    sha256 arm64_sequoia:     "9a0ebaaff8c5d166dd947d3763cd43284dcb767034f03a64cb3ace48414f5320"
+    sha256 arm64_linux:       "9624f11beb5f06035422fa3b0f506daa47c380e0eebfceda93040fdaa9a6ae41"
+    sha256 x86_64_linux:      "e1135c56e9f93f8e8e266d13a78f2ca456a7f04abb7c34d88422ff665752cab4"
   end
 
   depends_on "docbook" => :build
@@ -37,6 +37,8 @@ class Dbus < Formula
   # Remove deprecated keys from launchd plist.
   # PR ref: https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/179
   patch :DATA
+
+  deny_network_access!
 
   def install
     # Fix the TMPDIR to one D-Bus doesn't reject due to odd symbols
