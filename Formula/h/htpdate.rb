@@ -14,6 +14,8 @@ class Htpdate < Formula
     sha256 cellar: :any,                 x86_64_linux:      "6d9728c52b94d93db11904cff17a18df6ac4c4c3ad6bf145f50cc6b4f880da12"
   end
 
+  allow_network_access! :test
+
   def install
     system "make", "prefix=#{prefix}",
                    "STRIP=/usr/bin/strip",
