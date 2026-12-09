@@ -23,6 +23,8 @@ class GoenvAT2 < Formula
   # End-of-support on 2028-12-31: https://github.com/go-nv/goenv/pull/525
   disable! date: "2028-12-31", because: :unmaintained
 
+  deny_network_access!
+
   def install
     inreplace_files = [
       "libexec/goenv",
