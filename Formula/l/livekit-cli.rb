@@ -1,8 +1,8 @@
 class LivekitCli < Formula
   desc "Command-line interface to LiveKit"
   homepage "https://livekit.io"
-  url "https://github.com/livekit/livekit-cli/archive/refs/tags/v2.20.2.tar.gz"
-  sha256 "6ee27198b12dac9ae8e782eb17491b5c192aacfe5c6ec651927030ea8ee44bf1"
+  url "https://github.com/livekit/livekit-cli/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "85ab15dc9179a533a37b0e4f3196b5e1a5de3353f5e0a55bf8c88ab75a571234"
   license "Apache-2.0"
   head "https://github.com/livekit/livekit-cli.git", branch: "main"
 
@@ -12,13 +12,12 @@ class LivekitCli < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "172bdc30b5535e2f6906c502bb3483d223ecb25d85ba7c59e9e2115b8737deb3"
-    sha256 cellar: :any, arm64_golden_gate: "2379545a0b270b0528030fce20e4c2228f8d83f66adfb69ce051937f79668bcd"
-    sha256 cellar: :any, arm64_tahoe:       "b602593f89f6bc1ef69e769b27b03192711ef11735165f3dd2aae5b889683e19"
-    sha256 cellar: :any, arm64_sequoia:     "6238aebf56d701aa95f9086c65be580e3530008884487ac738075413ceb9a4fc"
-    sha256 cellar: :any, arm64_linux:       "0c01adaf2f56df96b3e204d61137ac5a614ccba68eaf297965802fedf7b965b2"
-    sha256 cellar: :any, x86_64_linux:      "43753b74549454ca3c435128a3641aa510e19f622088e0c5bd0048b8d60c3044"
+    manifest_sha256 "e7ee9e06a7f5256e9a3e9d89a06ba6eec2b2a2e401ff2000137fb7b6beb8a973"
+    sha256 cellar: :any, arm64_golden_gate: "17abefd7af2c11775cc076117f2b20c7587db7a5253c6b1ff6849f2a59c58f87"
+    sha256 cellar: :any, arm64_tahoe:       "cc52bfdb666d90abdbdc0b356e95da09de481cf30303200539b6778f1d92b33d"
+    sha256 cellar: :any, arm64_sequoia:     "cfb65144a0c8eed2322d07788177e6d6db0ffb879fdf97a81d35b305709feff6"
+    sha256 cellar: :any, arm64_linux:       "e40a0128530aaf18b8a6ea94f4f028439cb31fa7483f073d8fca2143d455e346"
+    sha256 cellar: :any, x86_64_linux:      "73bba106ac5d2676b8b5657dca11bbb2836db762706c642ec75d5d8e753dfccd"
   end
 
   depends_on "go" => :build
