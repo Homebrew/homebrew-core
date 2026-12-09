@@ -22,6 +22,8 @@ class Hilite < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "45f0c131886b8932ee87061c612877ff71fa38650e81340eab5694de95e6cb40"
   end
 
+  deny_network_access!
+
   def install
     system ENV.cc, "hilite.c", "-o", "hilite", *ENV.cflags.to_s.split
     bin.install "hilite"
