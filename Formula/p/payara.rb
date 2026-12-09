@@ -1,8 +1,8 @@
 class Payara < Formula
   desc "Java EE application server forked from GlassFish"
   homepage "https://www.payara.fish"
-  url "https://search.maven.org/remotecontent?filepath=fish/payara/distributions/payara/7.2026.11/payara-7.2026.11.zip"
-  sha256 "c142dd3c72fcb93f8361f5486da761e0e5795ef029fbf7a1ce6e35b284b06b66"
+  url "https://search.maven.org/remotecontent?filepath=fish/payara/distributions/payara/7.2026.12/payara-7.2026.12.zip"
+  sha256 "7f647549864e2cfdd53f5dc1b24073600801f14d02845059382ec616d1ce80aa"
   license any_of: [
     "CDDL-1.1",
     { "GPL-2.0-only" => { with: "Classpath-exception-2.0" } },
