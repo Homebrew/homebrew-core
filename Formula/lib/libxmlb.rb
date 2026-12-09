@@ -29,6 +29,8 @@ class Libxmlb < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "src/generate-version-script.py"
 
