@@ -1,8 +1,8 @@
 class FxAgent < Formula
   desc "Tiny, open, embeddable, native coding agent"
   homepage "https://fx.sh"
-  url "https://github.com/vercel-labs/fx/archive/refs/tags/v0.0.19.tar.gz"
-  sha256 "604fc6c61f5d5418243c1623f9ef2d67bc842e0c0b9d372a7954fabe98ef851c"
+  url "https://github.com/vercel-labs/fx/archive/refs/tags/v0.0.20.tar.gz"
+  sha256 "279f8aa153abd6e7b9f9376d280485594d8859b94fc3e30768cfd9b45b010a18"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/fx.git", branch: "main"
 
