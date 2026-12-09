@@ -11,12 +11,12 @@ class Rumdl < Formula
   end
 
   bottle do
-    manifest_sha256 "ea84d964b5e188e71df4b44678e03b9edd960eb27f5aae8498993282830c2b5b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a99c14825faedb74cfc5ea0d7ea084d07cb0635dae2b4edafb6a6d4b975fa27"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c26751f4edda4d19130b2742463220ecd2417b989af6ea725c3643cbfa42320"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d66dbc41adf1ca36c108719dc3f561fbbede2e1f4c9314b0912efbc719f793ba"
-    sha256 cellar: :any,                 arm64_linux:       "012ebf125223bfb904f4a1b0efe9d8f7559e4439c6fc0dbae06de16f9cb14fa6"
-    sha256 cellar: :any,                 x86_64_linux:      "819945ad7f9191adc17531a09534bef9d7fb9eaf8c8c871ca1740e4c3a3708a2"
+    manifest_sha256 "04a22f07777a80b20d688060af0dbed0c3415839b2f220340b667bfd5c05cb3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebbd657ca2732e2fbfdc2a80945b269bf2195ecf1775fc06aafecbf20563bdfd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b741b84770788c015799cf6e471d564e1b39e7f59bfef4a19149163bc7226b05"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4984658341576755e66c5c51384988cc6e272e43d7b18fa0889c125896b6241"
+    sha256 cellar: :any,                 arm64_linux:       "3dc47f669493142d7c356ad0cb2d90d774223aee530cb312e2a102ac28a0f77b"
+    sha256 cellar: :any,                 x86_64_linux:      "f2d2c3d5a068afee48709cda44520102a3d0694fb7c7101c1fa2937e06bb047e"
   end
 
   depends_on "rust" => :build
