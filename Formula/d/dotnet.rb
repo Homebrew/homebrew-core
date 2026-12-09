@@ -106,12 +106,12 @@ class Dotnet < Formula
   end
 
   bottle do
-    manifest_sha256 "eb3d76946adeb09c590b99010a02bb197279eea5f2e093839ef1b17711240ed9"
-    sha256 cellar: :any, arm64_golden_gate: "c4655631dba711425bf87101607ad64d93d3dc0d893305ef2cca21bf3b424ac3"
-    sha256 cellar: :any, arm64_tahoe:       "45d7cd5cdba40f600ca0267f018f7923cd302ea41d661abb76b723940866ef4e"
-    sha256 cellar: :any, arm64_sequoia:     "60064902141f586b7b67968d0c2c37671340c28adde3ee8e99745639e86108da"
-    sha256 cellar: :any, arm64_linux:       "452c9c63db77f394201c2c4f93e99cc155f354977b997ce393a620ecabee85f4"
-    sha256 cellar: :any, x86_64_linux:      "115b6501fd45383a2da38e4e77458fdaac59cf8106e510012b69e187506087f9"
+    manifest_sha256 "f208c0e2a9082e5290ce8ed0cbeb5d528a628044b21e941c8448b1fe4330d076"
+    sha256 cellar: :any, arm64_golden_gate: "132b489bb349470d365f734fa8d12cb408739a61796035dce89373c43a8313f8"
+    sha256 cellar: :any, arm64_tahoe:       "be3f339337a98eb16e32621fb2eb5ca25d64a99edf062682942ff4dee0e77718"
+    sha256 cellar: :any, arm64_sequoia:     "06a57215dcfaf4a375ad56f364859da4bcb4898a64372ce18db58dfe6228c32d"
+    sha256 cellar: :any, arm64_linux:       "438d8c0ec8ada7aa0bd1a046af20bb4edf8ffc75f6ab506b45e34663311456b3"
+    sha256 cellar: :any, x86_64_linux:      "df5c6c82b5cafd5d0c0daaa8ac184e14d981c1335b6889b3f8e8059a62eec136"
   end
 
   head do
