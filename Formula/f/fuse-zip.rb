@@ -22,6 +22,8 @@ class FuseZip < Formula
   depends_on "libzip"
   depends_on :linux # on macOS, requires closed-source macFUSE
 
+  deny_network_access!
+
   def install
     system "make", "prefix=#{prefix}", "install"
   end

@@ -23,6 +23,8 @@ class FseventWatch < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.mkpath
     system "make", "install", "PREFIX=#{prefix}", "CFLAGS=-DCLI_VERSION=\\\"#{version}\\\""

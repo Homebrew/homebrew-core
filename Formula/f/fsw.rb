@@ -27,6 +27,8 @@ class Fsw < Formula
   deprecate! date: "2026-01-04", because: :unmaintained, replacement_formula: "fswatch"
   disable! date: "2027-01-04", because: :unmaintained, replacement_formula: "fswatch"
 
+  deny_network_access!
+
   def install
     ENV.append "CXXFLAGS", "-stdlib=libc++" if OS.mac?
     system "./configure", "--disable-dependency-tracking",

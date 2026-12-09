@@ -19,6 +19,8 @@ class Fzy < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ad34b2e3d520a22b34e253c0b73aaa164facb5728bee8fd811513551ccfb94d0"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "PREFIX=#{prefix}", "install"

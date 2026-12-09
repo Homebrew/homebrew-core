@@ -18,11 +18,18 @@ class Fvm < Formula
   depends_on "dart-sdk" => :build
   depends_on "dartaotruntime"
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["PUB_ENVIRONMENT"] = "homebrew:fvm"
     ENV["DART_SUPPRESS_ANALYTICS"] = "true"
 
     system "dart", "pub", "get"
+  end
+
+  def install
+    ENV["DART_SUPPRESS_ANALYTICS"] = "true"
+
     system "dart", "compile", "aot-snapshot", "--output", "fvm.aot", "bin/main.dart"
     libexec.install "fvm.aot"
 
