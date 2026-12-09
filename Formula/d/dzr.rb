@@ -16,6 +16,8 @@ class Dzr < Formula
 
   uses_from_macos "jq", since: :sequoia
 
+  allow_network_access! :test
+
   def install
     bin.install "dzr", "dzr-url", "dzr-dec", "dzr-srt", "dzr-id3"
   end
