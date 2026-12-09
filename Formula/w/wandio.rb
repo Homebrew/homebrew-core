@@ -1,9 +1,9 @@
 class Wandio < Formula
   desc "Transparently read from and write to zip, bzip2, lzma or zstd archives"
   homepage "https://github.com/LibtraceTeam/wandio"
-  url "https://github.com/LibtraceTeam/wandio/archive/refs/tags/4.2.7-1.tar.gz"
-  version "4.2.7"
-  sha256 "45021795b5c4d1609ba509358e730ea605c4c9621704d75214abb003f37602ab"
+  url "https://github.com/LibtraceTeam/wandio/archive/refs/tags/4.2.8-1.tar.gz"
+  version "4.2.8"
+  sha256 "ea94564f706e2b7cbab0cc6b57eb62f7c7468c7889f846b32e9ddc56b3a8b4f7"
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
@@ -16,14 +16,12 @@ class Wandio < Formula
   end
 
   bottle do
-    manifest_sha256 "369796f34c7d0f28bf122da5bdf82d828e3c44d13f1e8a607def05d1b11765cf"
-    sha256 cellar: :any, arm64_golden_gate: "9059dffa44fbaa590677869e6d5ef2fce023efba315e108d756c46916a07e389"
-    sha256 cellar: :any, arm64_tahoe:       "56ba2de2f56757135f4e1c9d46641493dde28ba90b355508d245bf2ce21197c1"
-    sha256 cellar: :any, arm64_sequoia:     "e56952eebbac33e9e4fca5a66b9dbde26a7cca8ff2deb2aeb3fde9dd1ab93c2b"
-    sha256 cellar: :any, arm64_sonoma:      "99dd94a319b9517c0429e5e0697a2a604aee164c90ad6242a5eaa870b4ff705b"
-    sha256 cellar: :any, sonoma:            "4a020f80eb8e8a164c697d3a0650fe852b5fd1ca07f3da301da5a682775c2871"
-    sha256 cellar: :any, arm64_linux:       "be506895e4d94dfc0a339377a1c8ee14e6410421eade2f0c513317f1ceb55646"
-    sha256 cellar: :any, x86_64_linux:      "1614fe1d92fc980cb7221900d99a477a078767cb8c61ae237d3d4026a4fa4c62"
+    manifest_sha256 "8ce0631100d61e302900e5ee5d63d233dd15f84d469eb5745ce6e111570b6af8"
+    sha256 cellar: :any, arm64_golden_gate: "de322f6af89a407b9ba29125c5d8b8c617c508e5165b87416c87ea8bc4a83fa0"
+    sha256 cellar: :any, arm64_tahoe:       "48b9d780cc102036098d9d9e2f1c499ea3a25ec224f4a927a9905c02a039e1ba"
+    sha256 cellar: :any, arm64_sequoia:     "6be5edd8e62ed21ac7882895e41c6e710f2947648f177c1879f9367eb366586c"
+    sha256 cellar: :any, arm64_linux:       "a0efb05668e3ca48b3c3f30ff7de3bdb729924c939a3a9150ca57d2de561ca1d"
+    sha256 cellar: :any, x86_64_linux:      "06f1b4c0874ab4b81354fb8caf628abd052856edc27d7924577c921f795f1c77"
   end
 
   depends_on "autoconf" => :build
