@@ -51,6 +51,8 @@ class Litani < Formula
     sha256 "e1a9c2000f855123a1a50c8f897073e0ee95fc41787431efe3864c2f1c2e7092"
   end
 
+  allow_network_access! :build
+
   def install
     ENV.prepend_path "PATH", libexec/"vendor/bin"
     venv = virtualenv_create(libexec/"vendor", python3)
