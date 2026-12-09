@@ -1,9 +1,9 @@
 class Logtalk < Formula
   desc "Declarative object-oriented logic programming language"
   homepage "https://logtalk.org/"
-  url "https://github.com/LogtalkDotOrg/logtalk3/archive/refs/tags/lgt31030stable.tar.gz"
-  version "3.103.0"
-  sha256 "c461388e4d5715dbceadf570b3ad48efc71998c20f35a4b4e2f3cd22b5f020c7"
+  url "https://github.com/LogtalkDotOrg/logtalk3/archive/refs/tags/lgt31040stable.tar.gz"
+  version "3.104.0"
+  sha256 "ba338c2682f7deb6d06a8444e293472234762ec00213b7b1de019d97c6e40842"
   license "Apache-2.0"
   head "https://github.com/LogtalkDotOrg/logtalk3.git", branch: "master"
 
