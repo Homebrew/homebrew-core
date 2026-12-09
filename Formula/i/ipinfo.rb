@@ -31,6 +31,8 @@ class Ipinfo < Formula
 
   conflicts_with "ipinfo-cli", because: "ipinfo and ipinfo-cli install the same binaries"
 
+  deny_network_access!
+
   def install
     system "make", "BINDIR=#{bin}", "MANDIR=#{man1}", "install"
   end
