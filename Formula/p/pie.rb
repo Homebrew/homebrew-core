@@ -1,8 +1,8 @@
 class Pie < Formula
   desc "PHP Installer for Extensions"
   homepage "https://github.com/php/pie"
-  url "https://github.com/php/pie/releases/download/1.6.1/pie.phar"
-  sha256 "e99400532e25cd3b65cb7b6688df93c9296a689f01bb0a4471869a3cbbac83ba"
+  url "https://github.com/php/pie/releases/download/1.6.2/pie.phar"
+  sha256 "30e4dd8f597fb72599f3ca6129e908f3d8f53095e23f2fb5a2152bb69ace9231"
   license "BSD-3-Clause"
 
   bottle do
