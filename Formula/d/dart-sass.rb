@@ -1,10 +1,9 @@
 class DartSass < Formula
   desc "Reference implementation of Sass, written in Dart"
   homepage "https://sass-lang.com/dart-sass"
-  url "https://github.com/sass/dart-sass/archive/refs/tags/1.108.2.tar.gz"
-  sha256 "573b7d17d5369b7442534e158971c3cc1c439a19c4932b672a25b5c9d424a4ba"
+  url "https://github.com/sass/dart-sass/archive/refs/tags/1.109.0.tar.gz"
+  sha256 "af600b2934d89a68dd820006ca33df70fe31a6a0492e38b03cc287b82d545d60"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   # Some tags are used for sass-api/sass-parser
@@ -14,12 +13,12 @@ class DartSass < Formula
   end
 
   bottle do
-    manifest_sha256 "abfd982babc151a0a220e9af31402e7579123229d9de6355139a5b3b409a0b7b"
-    sha256 cellar: :any,                 arm64_golden_gate: "f4c95b0edb572dd3ca7ee1ca07ea6b6df522fdd59069fa7dcfcc4dc002a4a75e"
-    sha256 cellar: :any,                 arm64_tahoe:       "59e4d7a813f64820ce7caef61e062619e2ddab1328cd99815ac9a04d7e7c8ae1"
-    sha256 cellar: :any,                 arm64_sequoia:     "8c8701cbe1277f13be9d1e90bf1cffbf2161809b4a7fa1333be8b670ca5872e3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8baf5d3be7b015e29aed1d5eeac158689ce2ec24e1cc9aee67df0b5faa45bc73"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5d31f274cc39c408bab4e404be2e5e32e9b8228bb385a943d48454927d24d125"
+    manifest_sha256 "130ce542435937dcbf155471d7ef58fec263ab711067b92981fc5d676e7edac0"
+    sha256 cellar: :any,                 arm64_golden_gate: "71dc8c5a557afeebcb2454642babbbe8d29d03031f4e0df1b37f269a90e08235"
+    sha256 cellar: :any,                 arm64_tahoe:       "3112f31eb61466a8eefd7727e5d110d157a3d0cdb4a849d5a9124eacdddda8c3"
+    sha256 cellar: :any,                 arm64_sequoia:     "99f2891731c430032ee6840d7a09ca35031e1656b1244b8e860d2fcddab5bd3e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "52a3757652c282a17c96d7737b613b70dc9b435b1526a18b9d8394689ad157bc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ec6a1c0f609c6a1213a0101defecc2cb12bb364a26232980a5e2438cd00262a"
   end
 
   depends_on "buf" => :build
