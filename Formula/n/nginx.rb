@@ -3,10 +3,10 @@ class Nginx < Formula
   homepage "https://nginx.org/"
   # Use "mainline" releases only (odd minor version number), not "stable"
   # See https://www.nginx.com/blog/nginx-1-12-1-13-released/ for why
-  url "https://nginx.org/download/nginx-1.31.10.tar.gz"
-  sha256 "a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3"
+  url "https://nginx.org/download/nginx-1.31.11.tar.gz"
+  sha256 "70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e"
   license "BSD-2-Clause"
-  compatibility_version 15
+  compatibility_version 16
   head "https://github.com/nginx/nginx.git", branch: "master"
 
   livecheck do
@@ -15,12 +15,12 @@ class Nginx < Formula
   end
 
   bottle do
-    manifest_sha256 "d4b986408aeb062a0d548451694e6a0cfc7909b86c4c79e8f1459567aeaed4d6"
-    sha256 arm64_golden_gate: "f96dc22c5b3aead43c213e1098536c6ddede0ffbbdebaa0edd401832ce13938f"
-    sha256 arm64_tahoe:       "a2195a47775f4666104d53db1e424f206e3b68da444c8df13f3d4d7de6c1899f"
-    sha256 arm64_sequoia:     "57afd4d995643cdf08896a7201fed89805f2b1be0e9610e5afabb7bd4ea358d9"
-    sha256 arm64_linux:       "79e370e3c233a489d2679fc10ab3a70ca764b939d66fb8393cdffe5ddc8270c8"
-    sha256 x86_64_linux:      "8332644510cdf2134158e4639facf3d4c8309e70de2ef88b074ce4d88d3a1871"
+    manifest_sha256 "b43adc991da60642ee304d37d44e782fbdbc3b8bd80e1a7deaafa9b76e202192"
+    sha256 arm64_golden_gate: "286a07f09ee4f5bd556c6a638d8fd66943615f82551cce19c841d63eb6627a3b"
+    sha256 arm64_tahoe:       "49b395ff82ebf72ba8f9515aebdfe91d810ac7d546fffe761b61d0294c88eb6b"
+    sha256 arm64_sequoia:     "00cb7cc0086a1d318740b84020207177dc7c2a92783422732c535a9869c153ec"
+    sha256 arm64_linux:       "add9c1eac69363feac203709a44f44dde923c3783dfa6f6ce9b4938bfa924b30"
+    sha256 x86_64_linux:      "bc92f70ed39143a3f2c959571cf39714cb91ebace85537b20371f851df07f761"
   end
 
   depends_on "openssl@4"
