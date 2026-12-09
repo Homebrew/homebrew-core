@@ -15,6 +15,12 @@ class Lispkit < Formula
   depends_on xcode: ["27.2", :build]
   depends_on macos: :tahoe # Xcode 27.2 requires macOS 26.6+
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", *std_swift_args
     libexec.install ".build/release/LispKitRepl"
