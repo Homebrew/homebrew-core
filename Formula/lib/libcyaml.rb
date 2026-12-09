@@ -22,6 +22,8 @@ class Libcyaml < Formula
 
   depends_on "libyaml"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
     pkgshare.install "examples/numerical/main.c" => "test.c"
