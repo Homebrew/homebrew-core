@@ -34,6 +34,8 @@ class JsonSpirit < Formula
   depends_on "cmake" => :build
   depends_on "boost" => :no_linkage
 
+  deny_network_access!
+
   def install
     args = %w[
       -DCMAKE_CXX_STANDARD=14
