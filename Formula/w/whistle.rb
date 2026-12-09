@@ -1,13 +1,13 @@
 class Whistle < Formula
   desc "HTTP, HTTP2, HTTPS, Websocket debugging proxy"
   homepage "https://wproxy.org/"
-  url "https://registry.npmjs.org/whistle/-/whistle-2.10.15.tgz"
-  sha256 "7fd3dbd663e35574c628a7ca346153ab740bdec38c647a1faa44663c6ec0110c"
+  url "https://registry.npmjs.org/whistle/-/whistle-2.10.16.tgz"
+  sha256 "7a86325ee74accbd0b7ba96453d9603cef8a3b12283b18ad031ac8f86d0a4402"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7dfc4b7136bc88ad75deb54437ee1a948bbac31185972881dec65fc45274ce7b"
-    sha256 cellar: :any_skip_relocation, all: "c655e8d714411174dce26b3ae735ce865b8306d91c3dafb9c5c6b622ec19208d"
+    manifest_sha256 "b438a6d7aa0c54e78a5fb53739fe8c502d081f620ef22065bd1ccd7c9f49c285"
+    sha256 cellar: :any_skip_relocation, all: "a6503ae25ad4c36875599a672b93b907e8f5f7a44eebb852f0dffae5050e1470"
   end
 
   depends_on "node"
