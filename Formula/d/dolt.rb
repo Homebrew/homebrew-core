@@ -1,8 +1,8 @@
 class Dolt < Formula
   desc "Git for Data"
   homepage "https://www.dolthub.com"
-  url "https://github.com/dolthub/dolt/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "733cbb1cc7cdad8ea539524b0978a354ecf5743d43d93b362c7ea79a48d9d5dd"
+  url "https://github.com/dolthub/dolt/archive/refs/tags/v2.8.1.tar.gz"
+  sha256 "6f7f03dbb1c369456bb35d6c10a0cecf2ce593ca1f81156ec9d7e4fc26af14c1"
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
