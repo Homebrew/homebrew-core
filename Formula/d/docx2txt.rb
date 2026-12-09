@@ -16,6 +16,8 @@ class Docx2txt < Formula
     sha256 "269329fc7ae54b3f289b3ac52efde387edc2e566ef9a48d637e841022c7e0eab"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "CONFIGDIR=#{etc}", "BINDIR=#{bin}"
   end
