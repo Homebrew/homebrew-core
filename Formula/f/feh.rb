@@ -29,6 +29,8 @@ class Feh < Formula
 
   uses_from_macos "curl"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "verscmp=0", "exif=1"
     system "make", "PREFIX=#{prefix}", "install"
