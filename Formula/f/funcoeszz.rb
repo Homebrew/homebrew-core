@@ -22,6 +22,8 @@ class Funcoeszz < Formula
     depends_on "bash"
   end
 
+  deny_network_access!
+
   def install
     bin.install "funcoeszz-#{version}.sh" => "funcoeszz"
   end
