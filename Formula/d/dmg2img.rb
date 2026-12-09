@@ -41,6 +41,8 @@ class Dmg2img < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "dmg2img"
