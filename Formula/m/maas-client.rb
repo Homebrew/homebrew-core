@@ -3,8 +3,8 @@ class MaasClient < Formula
 
   desc "Command-line client for Canonical MAAS"
   homepage "https://canonical.com/maas"
-  url "https://github.com/canonical/maas/archive/refs/tags/3.8.0.tar.gz"
-  sha256 "9aad1f0a477498421921f12e823194f43a0f3f6f5969ad45f79d1319866860d2"
+  url "https://github.com/canonical/maas/archive/refs/tags/3.8.1.tar.gz"
+  sha256 "2e13fbf09ac6f8a9c69f0020b42e787d43f2437a93688356c3b78d53a12fa39b"
   license "AGPL-3.0-only"
 
   livecheck do
