@@ -2,8 +2,8 @@ class KubernetesCliAT135 < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.35.11",
-      revision: "42b327bab2956b1f7dc113805ac73065e6a7866e"
+      tag:      "v1.35.12",
+      revision: "5648fbb1c7169bc349a9a355d8d8421a8c5f5d6c"
   license "Apache-2.0"
 
   livecheck do
