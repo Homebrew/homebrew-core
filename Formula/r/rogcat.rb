@@ -1,8 +1,8 @@
 class Rogcat < Formula
   desc "Adb logcat wrapper"
   homepage "https://github.com/flxo/rogcat"
-  url "https://github.com/flxo/rogcat/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "8b4d90dd1254ff82bc01cadcb8a157dc4d66d2e987471ae3c3eaa99f03e34ba3"
+  url "https://github.com/flxo/rogcat/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "39fcc386212d0f4c37bbb838e8c51503706e298e4e27b4ac20b974554ebf30b2"
   license "MIT"
 
   bottle do
