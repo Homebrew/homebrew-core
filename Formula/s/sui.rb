@@ -11,12 +11,12 @@ class Sui < Formula
   end
 
   bottle do
-    manifest_sha256 "a26a878d03bccef02b12cd24a79e722b672c1c46c7219d2635a33ac3e3bad500"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26ab22bc5f4b6a4d2ff9cf4ddadaeed2f0890a2b3bff9c8ae1ca922712202544"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d056279c63c7882ae04538cba2f3f35e92ef1e75a295e7945ff383d144bca82a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2dcc9e2b015f10fc45fc3c3e90b60a0295e17b5d55b3723982965e4e4b7ebe39"
-    sha256 cellar: :any,                 arm64_linux:       "354e8998d4e16fe444dbdc2cb11537d21984f33eef43045d78267321297c29fa"
-    sha256 cellar: :any,                 x86_64_linux:      "0286708b0a7306aa04231cc264cfad88bb9d1beac6783e4f7854daa71da4160e"
+    manifest_sha256 "ac4dbe169ce35a3304dae1c69a6fbcef490bb641b82a44fbf7cdab33243a3702"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce74fd71e595de4391043ba09c692a99c19687b8208d34bf80c72e740053323d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f012e75951f1bcef5feca9f9f787d72be36abfcc2c73876f29d15422379bc97d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9812736c8503bacf5d54f23e280ce62903dce34cb8cfbd0bd8f59d509eb312b9"
+    sha256 cellar: :any,                 arm64_linux:       "0ca8bcb8a1fa9ec1dc1f11087f40a90b0f3cbac4e5ea3de34be08881b17fc6f6"
+    sha256 cellar: :any,                 x86_64_linux:      "0325d528ef9fdd7a93cba978fa28eacad0cf6d52cfecfca5d09d808ea9696305"
   end
 
   depends_on "cmake" => :build
