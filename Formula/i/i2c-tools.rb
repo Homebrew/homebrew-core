@@ -18,12 +18,15 @@ class I2cTools < Formula
     sha256 cellar: :any, x86_64_linux: "0fcc4db1a850c7f7d37e941b6a5de063a3d2bdb5e344aeedcc36d5f768389ab0"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15" => [:build, :test]
   depends_on :linux
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}", "EXTRA=eeprog"
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./py-smbus"
+    system python3, "-m", "pip", "install", *std_pip_args, "./py-smbus"
   end
 
   test do
