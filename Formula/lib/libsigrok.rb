@@ -100,6 +100,8 @@ class Libsigrok < Formula
   # the Python 2 integer API macros
   patch :DATA
 
+  deny_network_access!
+
   def install
     resource("fw-fx2lafw").stage do
       system "./autogen.sh" if build.head?
