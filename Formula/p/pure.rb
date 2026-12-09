@@ -6,8 +6,8 @@ class Pure < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "2f19a1201faa030cabdfff4599f0dfcbedd84b98766343fa66bcfa7675f43bd1"
-    sha256 cellar: :any_skip_relocation, all: "c65ae8a659102083a7c0dabf507efb3cbdbc31edf13c9c3d78821cf2504f03ad"
+    manifest_sha256 "7b3dc329ba42ec07e90ff61f5be122e49d11bdd8bcf72252f70128cb28bf3634"
+    sha256 cellar: :any_skip_relocation, all: "0fe39b3b575a6139d8f295e80d8ed92ecfcf3a30b742d320a2b10d84b5e17ce0"
   end
 
   depends_on "zsh" => :test
