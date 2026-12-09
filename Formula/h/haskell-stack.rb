@@ -27,6 +27,7 @@ class HaskellStack < Formula
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "gmp"
+  depends_on "libyaml"
 
   uses_from_macos "libffi"
 
@@ -34,7 +35,9 @@ class HaskellStack < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  allow_network_access! :test
+
+  def fetch
     # Remove locked dependencies which only work with a single patch version of GHC.
     # If there are issues resolving dependencies, then can consider bootstrapping with stack instead.
     (buildpath/"cabal.project").unlink
@@ -42,11 +45,17 @@ class HaskellStack < Formula
       packages: .
     CABAL
 
-    # Workaround to build persistent with GHC 9.14, https://github.com/yesodweb/persistent/issues/1619
-    args = ["--allow-newer=template-haskell"]
+    # Allow-newer is a workaround to build persistent with GHC 9.14
+    # Ref: https://github.com/yesodweb/persistent/issues/1619
+    system "cabal", "v2-configure", "--allow-newer=template-haskell",
+                                    "--constraint=libyaml +system-libyaml"
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
 
     [:bash, :fish, :zsh].each do |shell|
       generate_completions_from_executable(bin/"stack", "--#{shell}-completion-script", bin/"stack",
