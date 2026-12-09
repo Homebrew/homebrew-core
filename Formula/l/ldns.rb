@@ -30,6 +30,8 @@ class Ldns < Formula
 
   conflicts_with "drill", because: "both install a `drill` binary"
 
+  deny_network_access!
+
   def install
     openssl_prefix = dep("openssl").opt_prefix
     args = %W[
