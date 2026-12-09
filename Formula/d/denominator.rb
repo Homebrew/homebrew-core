@@ -21,6 +21,8 @@ class Denominator < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     (libexec/"bin").install "denominator-cli-#{version}-fat.jar"
     bin.write_jar_script libexec/"bin/denominator-cli-#{version}-fat.jar", "denominator"
