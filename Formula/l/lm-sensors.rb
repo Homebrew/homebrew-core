@@ -17,6 +17,8 @@ class LmSensors < Formula
   depends_on "flex" => :build
   depends_on :linux
 
+  deny_network_access!
+
   def install
     args = %W[
       PREFIX=#{prefix}
