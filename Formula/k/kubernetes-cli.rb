@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.3",
-      revision: "f81a9c5f95912fd97b7c8aa4966301aeae84a253"
+      tag:      "v1.37.4",
+      revision: "f1f5c455cad34a306c94bf844cc68f5feb1ee861"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
