@@ -61,6 +61,8 @@ class Legit < Formula
     sha256 "4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
