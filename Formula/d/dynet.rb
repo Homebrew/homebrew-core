@@ -34,6 +34,8 @@ class Dynet < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     eigen_include = dep("eigen").opt_include
     args = %W[
