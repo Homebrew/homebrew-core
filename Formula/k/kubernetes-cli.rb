@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.3",
-      revision: "f81a9c5f95912fd97b7c8aa4966301aeae84a253"
+      tag:      "v1.37.4",
+      revision: "f1f5c455cad34a306c94bf844cc68f5feb1ee861"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
@@ -14,12 +14,12 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    manifest_sha256 "4e0059cf87b0f1c4ae21e2060d7a260a876f23afb1d81e490bebfe26db58b598"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db7d4ee3969e211e6aa9f4dc3f8508b708512b6d9e5fdbcb968fe5c544806204"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf5dcd66cb18fff02f8e976578f06f5c9048fa8fde3cc3370b47ff0b437e6280"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06631a55bf5b9d0d0143166a4c19b580bb9579e92a81e1162848122e1544c973"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e134891e38325dc30507087058922b1e8886a4618054f38a0814941091bcd346"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4f3f28a938e200d6f181aa429025efe630c3462f0d5a921855f0dbc9f65114e9"
+    manifest_sha256 "1fa3151db289458d77111bfe071bdc56e8a09163995080cd1f4bec7aa0d0199c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc86065c7c2a9d7fed36b161eafbf3c99ad7c86ffca5ae7354fd665fbfbe43eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f5c59f20623202bc6005de7063bdf1f98e92e963f0357f5bd838a9bdc416430"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "369138211707694ac9ae7b8910b97ee887033032f2ad32110820b4880a034645"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3deba7c6bee07a25d92e4bc4298619abbad1d9228c2f2f76353ffee77d6e1cc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd7edd3d525e90a550df3fa54c5a6234c68e5bea8fc124b0c2878c1749c15460"
   end
 
   # TODO: unpin go@1.26 when Go 1.27's ML-DSA ClientHello no longer gets reset by TLS middleboxes
