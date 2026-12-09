@@ -27,6 +27,8 @@ class Libaio < Formula
 
   depends_on :linux
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "prefix=#{prefix}", "install"
