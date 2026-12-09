@@ -3,8 +3,8 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.9.tar.gz"
-  sha256 "065a5413bba9fa0ec5e2c9d045c4d00e1f12cfc080dbe139479fdcea31757bd7"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "7ce4911042fb994990bd128475947be7847a8d777ae533dfe327ba3556ce4daf"
   license "MIT"
 
   bottle do
