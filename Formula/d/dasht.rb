@@ -16,6 +16,8 @@ class Dasht < Formula
   depends_on "w3m"
   depends_on "wget"
 
+  allow_network_access! :test
+
   def install
     bin.install Dir["bin/*"]
     man.install "man/man1"
