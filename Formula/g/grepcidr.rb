@@ -28,6 +28,8 @@ class Grepcidr < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "cb0c1384a2e7e8c25c10ca2c767732ba49a4b57d7e2249ce415d11b76c4dadc0"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "grepcidr"
