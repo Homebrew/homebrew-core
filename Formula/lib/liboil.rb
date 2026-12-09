@@ -36,6 +36,8 @@ class Liboil < Formula
   depends_on "libtool" => :build
   depends_on "pkgconf" => :build
 
+  deny_network_access!
+
   def install
     ENV.append "CFLAGS", "-fheinous-gnu-extensions" if ENV.compiler == :clang
 
