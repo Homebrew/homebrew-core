@@ -10,12 +10,12 @@ class PythonFreethreading < Formula
   end
 
   bottle do
-    manifest_sha256 "1364dfe3b3c59cad87ba351356224c84b6ccba445293b2d2d339382436015a71"
-    sha256 arm64_golden_gate: "228972f878e65d12da8aa23f6346366c91e4b0bfd856e23e1be99811f295b6af"
-    sha256 arm64_tahoe:       "e436f9ab36a0493cc1a84ddeb78c96b713aa2c8946b5bda87d989f71d988d77b"
-    sha256 arm64_sequoia:     "a980fa806f1f154e714cc4c09b6a111698bf8e7125c7d1c42b55177596ae78ad"
-    sha256 arm64_linux:       "369cfb59a7661b4ced014c5428be94d50b10f6e62fffd43b11a86a2cb2d4916d"
-    sha256 x86_64_linux:      "e1bf7df5f30718fc3e831925e118c33e13098715c7dd23c500145189b9cc1b9f"
+    manifest_sha256 "a6c20052e542f55ab6c2a020bbcabdfcc8ff42b0309d6234d3359692f34d5f0e"
+    sha256 arm64_golden_gate: "2e3a7d5cccc075f2465871f4667339198c23a1095a7bd85f2442f646b5652857"
+    sha256 arm64_tahoe:       "7dd823e4186293057a86e5a1de318b955acdf2dd07b7ec8c5da435098ddbab46"
+    sha256 arm64_sequoia:     "1a65058adec3cee6fef2073ccb86cd1e37d3b39ebad421007d998c6f0a4d3c4c"
+    sha256 arm64_linux:       "c167df9ed806988378fd58a13a7477eb3c7a983ce2ec535e63934c39b9e2ad26"
+    sha256 x86_64_linux:      "637ddad11fc33e8c0932b6980d55b1a4ee267416fe53a7b28bd60175287bb055"
   end
 
   depends_on "pkgconf" => :build
