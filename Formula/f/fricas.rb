@@ -26,6 +26,8 @@ class Fricas < Formula
   depends_on "sbcl"
   depends_on "zstd"
 
+  deny_network_access!
+
   def install
     args = %w[
       --with-lisp=sbcl

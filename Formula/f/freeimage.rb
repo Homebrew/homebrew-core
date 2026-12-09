@@ -41,6 +41,8 @@ class Freeimage < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Temporary workaround for ARM. Upstream tracking issue:
     # https://sourceforge.net/p/freeimage/bugs/325/

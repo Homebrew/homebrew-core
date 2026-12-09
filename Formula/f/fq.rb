@@ -27,6 +27,8 @@ class Fq < Formula
     depends_on "util-linux"
   end
 
+  allow_network_access! :test
+
   def install
     ENV.append_to_cflags "-DNO_BCD=1"
     inreplace "Makefile", "-lbcd", ""

@@ -60,6 +60,8 @@ class Fpc < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     fpc_bootstrap = buildpath/"bootstrap"
     compiler_name = Hardware::CPU.arm? ? "ppca64" : "ppcx64"

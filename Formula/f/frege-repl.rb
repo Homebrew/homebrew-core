@@ -20,6 +20,8 @@ class FregeRepl < Formula
   # TODO: Switch to `openjdk` on next release.
   depends_on "openjdk@17"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.bat"])
     libexec.install "bin", "lib"

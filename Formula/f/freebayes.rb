@@ -52,6 +52,8 @@ class Freebayes < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     inreplace "meson.build" do |s|
       # add contrib to include directories

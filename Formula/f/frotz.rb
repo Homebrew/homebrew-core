@@ -47,6 +47,8 @@ class Frotz < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     args = %W[PREFIX=#{prefix} MANDIR=#{man} SYSCONFDIR=#{etc} ITALIC=]
     targets = %w[frotz dumb sdl]
