@@ -12,12 +12,12 @@ class Azurehound < Formula
   end
 
   bottle do
-    manifest_sha256 "1f70af1afe9acb028275905f0c4514d8aada983f26a2669ed8bf236147bc15e8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dfabffc512923820a6a00526021e33c2be79f80dab8d2b1d8b3f14196ad961f4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dfabffc512923820a6a00526021e33c2be79f80dab8d2b1d8b3f14196ad961f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dfabffc512923820a6a00526021e33c2be79f80dab8d2b1d8b3f14196ad961f4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "27eedb0e4031c8aebac2ae421c605f1a85cf1da88758b658154bdc44f08d63a3"
-    sha256 cellar: :any,                 x86_64_linux:      "d47c683f729a14f2d902fda95a1a8306b4e816d08a9babd278cec292944b965d"
+    manifest_sha256 "5e511c6407cf0ae5b6a913a431d2269bd52693b7f54637e62ef48772d4d68ef0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bbfb7d5407b170bf8efde40fc0d589a2c6eb0c7b50f5d23c9a12b9f66ced6c71"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bbfb7d5407b170bf8efde40fc0d589a2c6eb0c7b50f5d23c9a12b9f66ced6c71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bbfb7d5407b170bf8efde40fc0d589a2c6eb0c7b50f5d23c9a12b9f66ced6c71"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb262265c98a506b32b406ac92d5892798c3e8448cdfbb5f882a7b97c7ea15c3"
+    sha256 cellar: :any,                 x86_64_linux:      "d2b10983f7d6a61725d59eb07f1c991659c921816541bde5d2152edf3e03c9e0"
   end
 
   depends_on "go" => :build
