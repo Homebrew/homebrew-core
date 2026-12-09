@@ -19,6 +19,8 @@ class DoviConvert < Formula
   depends_on "mkvtoolnix"
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang, "dovi_convert.py"
     bin.install "dovi_convert.py" => "dovi_convert"

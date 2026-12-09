@@ -30,6 +30,8 @@ class Dmenu < Formula
   depends_on "libxft"
   depends_on "libxinerama"
 
+  deny_network_access!
+
   def install
     system "make", "FREETYPEINC=#{HOMEBREW_PREFIX}/include/freetype2", "PREFIX=#{prefix}", "install"
   end

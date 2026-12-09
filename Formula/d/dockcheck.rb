@@ -15,6 +15,8 @@ class Dockcheck < Formula
 
   uses_from_macos "jq", since: :sequoia
 
+  deny_network_access!
+
   def install
     bin.install "dockcheck.sh" => "dockcheck"
   end

@@ -28,6 +28,8 @@ class Duktape < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "158b015f9c3b091605deed158af5f37c816c48d00b1163402282459298fd921e"
   end
 
+  deny_network_access!
+
   def install
     ENV["INSTALL_PREFIX"] = prefix
     system "make", "-f", "Makefile.sharedlibrary", "install"

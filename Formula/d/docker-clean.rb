@@ -11,6 +11,8 @@ class DockerClean < Formula
     sha256 cellar: :any_skip_relocation, all: "8534cd2757101cb7ea6fc68d2175147769009a5b6bbab15d87bd5b83f46a06d6"
   end
 
+  deny_network_access!
+
   def install
     bin.install "docker-clean"
   end

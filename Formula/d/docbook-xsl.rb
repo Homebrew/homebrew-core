@@ -53,6 +53,8 @@ class DocbookXsl < Formula
     file "Patches/docbook-xsl/docbook-xsl-nons-1.79.2-stack_fix-1.patch"
   end
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
     doc_files = %w[AUTHORS BUGS COPYING NEWS README RELEASE-NOTES.txt TODO VERSION VERSION.xsl]

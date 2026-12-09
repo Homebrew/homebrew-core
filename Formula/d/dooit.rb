@@ -103,6 +103,8 @@ class Dooit < Formula
     sha256 "8dbb8660838688a7b6ba4fed31d18dedf842afb4d47ca050d6d891c2c15f3be4"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

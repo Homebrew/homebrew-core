@@ -58,6 +58,8 @@ class Dpp < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resources.each do |r|
       r.stage buildpath/"dub-packages"/r.name

@@ -45,6 +45,8 @@ class Dmd < Formula
     disable! date: "2026-09-25", because: "is unsupported, https://docs.brew.sh/Support-Tiers#future-macos-support"
   end
 
+  deny_network_access!
+
   def install
     odie "phobos resource needs to be updated" if build.stable? && version != resource("phobos").version
 

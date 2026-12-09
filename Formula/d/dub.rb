@@ -32,6 +32,8 @@ class Dub < Formula
 
   uses_from_macos "curl"
 
+  deny_network_access!
+
   def install
     ENV["GITVER"] = version.to_s
     system "ldc2", "-run", "./build.d"

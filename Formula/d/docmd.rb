@@ -17,6 +17,8 @@ class Docmd < Formula
     depends_on "xsel"
   end
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")

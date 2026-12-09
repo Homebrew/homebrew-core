@@ -27,6 +27,8 @@ class Druid < Formula
     sha256 "06f14fbd664d0e382347489e66495ca27ab7e6c2e1d9969a496931736197465f"
   end
 
+  allow_network_access! :test
+
   def install
     rm_r "quickstart/tutorial"
     libexec.install Dir["*"]

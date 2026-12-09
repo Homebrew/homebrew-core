@@ -27,6 +27,8 @@ class Dmagnetic < Formula
     sha256 x86_64_linux:      "f2ccdaa11d29351b10335eb79f20f4ffeb23029d542a867fe0e6bc2274618a1b"
   end
 
+  deny_network_access!
+
   def install
     # Look for configuration and other data within the Homebrew prefix rather than the default paths
     inreplace "Makefile", "DESTDIR?=/usr/local", "DESTDIR?=$(PREFIX)"

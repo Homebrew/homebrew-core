@@ -11,6 +11,8 @@ class DropboxUploader < Formula
     sha256 cellar: :any_skip_relocation, all: "7c75671b625c28098f9e47ca1290b976943c041666e1250798f2a0cc5d73135d"
   end
 
+  deny_network_access!
+
   def install
     bin.install "dropbox_uploader.sh", "dropShell.sh"
   end

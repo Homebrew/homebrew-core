@@ -25,6 +25,8 @@ class Dungeon < Formula
 
   depends_on "gcc" # for gfortran
 
+  deny_network_access!
+
   def install
     chdir "src" do
       # look for game files where homebrew installed them, not pwd

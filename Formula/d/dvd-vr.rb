@@ -27,6 +27,8 @@ class DvdVr < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "64fbe6463814cb9fa4e34863bebe256e8973abeb1241f299173ae409c00da770"
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end

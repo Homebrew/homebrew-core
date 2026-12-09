@@ -28,6 +28,8 @@ class Dpcmd < Formula
   depends_on "pkgconf" => :build
   depends_on "libusb"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "dpcmd"

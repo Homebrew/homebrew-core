@@ -16,6 +16,8 @@ class Dynaconf < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     # Backport 3.15 support: https://github.com/dynaconf/dynaconf/commit/455ee38569d76cd3707c73209b660cf60bd97b29
     inreplace "pyproject.toml", 'requires-python = ">=3.10,<3.15"', 'requires-python = ">=3.10"' if build.stable?

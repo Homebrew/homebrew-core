@@ -43,6 +43,8 @@ class Dspdfviewer < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     # Allow setting CMAKE_CXX_STANDARD in args
     inreplace "cmake/compiler_clang.cmake", 'add_definitions("-std=c++11")', ""

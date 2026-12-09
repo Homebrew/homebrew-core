@@ -28,6 +28,8 @@ class Dwatch < Formula
     sha256 x86_64_linux:      "0b92db3bb67c09bf3305bf60f11c6042b91406d80eba7937962c26abd1cb62e8"
   end
 
+  deny_network_access!
+
   def install
     # Makefile uses cp, not install
     bin.mkpath

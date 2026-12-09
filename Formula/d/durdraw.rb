@@ -17,6 +17,8 @@ class Durdraw < Formula
   depends_on "pillow" => :no_linkage
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
