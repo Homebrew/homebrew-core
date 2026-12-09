@@ -56,6 +56,8 @@ class Lsyncd < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     args = ["-DCMAKE_INSTALL_MANDIR=#{man}"]
     if OS.mac?
