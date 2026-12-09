@@ -14,6 +14,8 @@ class Iguana < Formula
 
   depends_on "frozen"
 
+  deny_network_access!
+
   def install
     include.install "iguana"
   end
