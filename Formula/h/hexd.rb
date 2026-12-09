@@ -26,6 +26,8 @@ class Hexd < Formula
     resolves "https://github.com/FireyFly/hexd/commit/ebfa9b5f76b5c71eea4fc003ab031f83615cea9b"
   end
 
+  deny_network_access!
+
   def install
     bin.mkdir
     man1.mkpath
