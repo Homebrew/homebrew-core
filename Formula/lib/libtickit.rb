@@ -26,6 +26,8 @@ class Libtickit < Formula
   depends_on "libtermkey"
   depends_on "unibilium"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}"
     system "make", "install", "PREFIX=#{prefix}"
