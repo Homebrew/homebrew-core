@@ -18,6 +18,8 @@ class Fakesteak < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "aebc761ec7d4c947ef5cc769fd00c3cb00d3b02ad42ff1395ccdddf6d685da18"
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end
