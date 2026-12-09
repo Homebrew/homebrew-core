@@ -1,8 +1,8 @@
 class ShairportSync < Formula
   desc "AirTunes emulator that adds multi-room capability"
   homepage "https://github.com/mikebrady/shairport-sync"
-  url "https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.6.3.tar.gz"
-  sha256 "670f9cefdb9c2d70f7df71890e63ab0a31d08a815dd0734245d935bfd01e766e"
+  url "https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.8.tar.gz"
+  sha256 "ed68ca71db9b8a853da844ee6497e1d90455b2002dc93b9d7b75ae4253f8c0de"
   license "MIT"
   head "https://github.com/mikebrady/shairport-sync.git", branch: "master"
 
