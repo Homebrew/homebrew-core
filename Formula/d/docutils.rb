@@ -15,6 +15,8 @@ class Docutils < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     bin.glob("*.py") do |f|
