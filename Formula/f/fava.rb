@@ -202,6 +202,8 @@ class Fava < Formula
     sha256 "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # Mark the bundled frontend as current, https://github.com/beancount/fava/issues/2345
     touch "src/fava/static/app.js"
