@@ -16,6 +16,8 @@ class HttpServer < Formula
 
   conflicts_with "http-server-rs", because: "both install a `http-server` binary"
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
