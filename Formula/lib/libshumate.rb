@@ -46,6 +46,8 @@ class Libshumate < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dgtk_doc=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
