@@ -25,6 +25,8 @@ class Libgosu < Formula
     depends_on "mesa"
   end
 
+  deny_network_access!
+
   def install
     # GCC rejects `target("neon")` that bundled mojoAL applies to its NEON functions
     ENV.append_to_cflags "-DMOJOAL_FORCE_SCALAR_FALLBACK=1" if OS.linux? && Hardware::CPU.arm?
