@@ -307,6 +307,8 @@ class GimmeAwsCreds < Formula
     type :backport
   end
 
+  allow_network_access! :build
+
   def install
     if OS.mac?
       # Help `pyobjc-framework-cocoa` pick correct SDK after removing -isysroot from Python formula
