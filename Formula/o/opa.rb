@@ -1,8 +1,8 @@
 class Opa < Formula
   desc "Open source, general-purpose policy engine"
   homepage "https://www.openpolicyagent.org"
-  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.23.0.tar.gz"
-  sha256 "120cf04576f21aa41232914031d1cddb87b6879c7fb9c062a1a163c23a8431cf"
+  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.23.1.tar.gz"
+  sha256 "394d53cc3f9a533c2f54a885830f9092b284e7d2e3fff634dc255b6fb0d9d3d7"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/opa.git", branch: "main"
 
