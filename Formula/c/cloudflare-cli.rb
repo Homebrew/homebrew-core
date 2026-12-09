@@ -8,6 +8,8 @@ class CloudflareCli < Formula
   depends_on "node"
   depends_on "workerd"
 
+  conflicts_with "cf", "cloudfoundry-cli", because: "both install `cf` binaries"
+
   # The test runs local KV through `workerd` on localhost.
   allow_network_access! [:build, :test]
 
