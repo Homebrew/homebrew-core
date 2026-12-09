@@ -36,6 +36,8 @@ class LibpeasAT1 < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     pyver = Language::Python.major_minor_version python3
     # Help pkg-config find python as we only provide `python3-embed` for aliased python formula
