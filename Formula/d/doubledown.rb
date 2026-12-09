@@ -12,6 +12,8 @@ class Doubledown < Formula
     sha256 cellar: :any_skip_relocation, all: "7e93ea6b6323a89639c314a3f44364e2aa3ab4e5d7017d6b352c8761e5f13fa5"
   end
 
+  deny_network_access!
+
   def install
     bin.install Dir["bin/*"]
     man1.install Dir["man/man1/*.1"]
