@@ -75,6 +75,8 @@ class Dynare < Formula
     sha256 "570d52af975ea9861a6fb024c23fc0f403199e4b56d7a883ee6ca17072e26990"
   end
 
+  deny_network_access!
+
   def install
     # This needs a bit of extra help in finding the Octave libraries on Linux.
     octave = Formula["octave"]
