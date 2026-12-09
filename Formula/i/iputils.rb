@@ -18,6 +18,8 @@ class Iputils < Formula
   depends_on "libxslt"
   depends_on :linux
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_MANS=true
