@@ -24,6 +24,8 @@ class LibjsonRpcCpp < Formula
 
   uses_from_macos "curl"
 
+  deny_network_access!
+
   def install
     # Fix to Policy CMP0042 may not be set to OLD behavior
     # because this version of CMake no longer supports it.
