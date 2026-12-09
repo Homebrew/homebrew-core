@@ -41,6 +41,8 @@ class Gammaray < Formula
     depends_on "wayland"
   end
 
+  deny_network_access!
+
   def install
     rpaths = [rpath]
     # Workaround to stop brew from complaining about missing RPATH
