@@ -1,8 +1,8 @@
 class Ketch < Formula
   desc "Web search and scraping for agents"
   homepage "https://github.com/1broseidon/ketch"
-  url "https://github.com/1broseidon/ketch/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "08d46290aa03d44804d1f8793b5867f779776f68b6bc5011a7ef8a967e0b55e6"
+  url "https://github.com/1broseidon/ketch/archive/refs/tags/v0.22.1.tar.gz"
+  sha256 "46153e69a43918aca3cf2da0d047530f9406770fa5943384141ba2a14667519d"
   license "MIT"
   head "https://github.com/1broseidon/ketch.git", branch: "main"
 
