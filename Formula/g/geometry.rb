@@ -15,6 +15,8 @@ class Geometry < Formula
   depends_on "zsh-async"
   uses_from_macos "zsh" => :test
 
+  deny_network_access!
+
   def install
     pkgshare.install ["functions", "geometry.zsh"]
   end

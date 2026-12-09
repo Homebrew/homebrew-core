@@ -19,6 +19,8 @@ class Geoserver < Formula
     sha256 cellar: :any_skip_relocation, all: "d0ea8e40f4ad22af736a075e856318a30b1656db0634ac878a1620028dccfe2d"
   end
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
     (bin/"geoserver").write <<~SH

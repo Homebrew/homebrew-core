@@ -15,6 +15,8 @@ class GerritTools < Formula
   conflicts_with "git-gerrit", because: "both install `gerrit-cherry-pick` binaries"
   conflicts_with "git-review", because: "both install `git-review` binaries"
 
+  deny_network_access!
+
   def install
     prefix.install "bin"
   end
