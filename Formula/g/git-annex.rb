@@ -14,12 +14,12 @@ class GitAnnex < Formula
   end
 
   bottle do
-    manifest_sha256 "8c4e03118c1ad4028898df1c9afdc5d61b27f5c6a7419180de7de7047af62953"
-    sha256 cellar: :any, arm64_golden_gate: "5870628a5177615b720b4e1b1102b934ac140aec215716528a8d608652938097"
-    sha256 cellar: :any, arm64_tahoe:       "1ee06c09237ee1978fa8fd531bd12037b166f263a9a5530965732b404eea5756"
-    sha256 cellar: :any, arm64_sequoia:     "67e2b9fb3dfe3bf0a682a94d4438480024bb4aed0ce173e0af8abb261387b548"
-    sha256 cellar: :any, arm64_linux:       "63270c366167b5267521fc94878d9f0adabca972e9cd5c60d8559eae82025001"
-    sha256 cellar: :any, x86_64_linux:      "e3246fe345ee194002df73c6d924b9803ba54b40cebceef74ba732da898df4b8"
+    manifest_sha256 "8f860cdd8798c8046373b2bcea3f09c8d2b0729586bb34994d59dc5a22345ddb"
+    sha256 cellar: :any, arm64_golden_gate: "bd9975486052b91ded92b713b5abbb69281f5a64531dd8db46731d4a9c41cb94"
+    sha256 cellar: :any, arm64_tahoe:       "7dae49f7921d0eb470eff7abb66725cc7db0771f37e898a236d0d61bdbf00210"
+    sha256 cellar: :any, arm64_sequoia:     "2c3b78f94ca96d1dc549d108c07c5bbc0bc84986649090d43322e983f9e29562"
+    sha256 cellar: :any, arm64_linux:       "fe5b6f737a2cf4abe438db0cf2986bcd7a1cc50393f75a0e8652689c7edc2bd9"
+    sha256 cellar: :any, x86_64_linux:      "0bf3727a19aac806f9c2836b7326651605c81aae9bcd1ffa96a8ded1fb48710f"
   end
 
   depends_on "cabal-install" => :build
