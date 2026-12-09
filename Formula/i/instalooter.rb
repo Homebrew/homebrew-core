@@ -103,6 +103,8 @@ class Instalooter < Formula
   # Replace pkg_resources removed from setuptools 82+
   patch :DATA
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
