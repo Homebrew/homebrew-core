@@ -26,6 +26,8 @@ class Libxcb < Formula
   depends_on "libxau"
   depends_on "libxdmcp"
 
+  deny_network_access!
+
   def install
     args = %W[
       --sysconfdir=#{etc}
