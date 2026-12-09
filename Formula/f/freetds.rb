@@ -1,8 +1,8 @@
 class Freetds < Formula
   desc "Libraries to talk to Microsoft SQL Server and Sybase databases"
   homepage "https://www.freetds.org/"
-  url "https://www.freetds.org/files/stable/freetds-1.6.2.tar.bz2"
-  sha256 "976f3bd937efe6a2cf6f93dac97256361e65c7749da2592ee01d6d44f270928a"
+  url "https://www.freetds.org/files/stable/freetds-1.6.3.tar.bz2"
+  sha256 "6024d5b8800fffc37dea0ef9ae7cc822ec3f8071cfb799a24ae9e77a8aa6b68a"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
