@@ -25,6 +25,8 @@ class JsonTable < Formula
 
   conflicts_with "jot", because: "both install `jt` binaries"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
