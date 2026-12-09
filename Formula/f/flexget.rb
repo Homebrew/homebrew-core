@@ -8,12 +8,12 @@ class Flexget < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "42d2c8d093990ac2c8137c918d51037fa44c7cac9c0904dbd2e67bc690c2cf82"
-    sha256 cellar: :any, arm64_golden_gate: "9d1d9c552a54da7659e364cc5f6afdcaf92247a6200f2828a6cc363eba8a715c"
-    sha256 cellar: :any, arm64_tahoe:       "269c99488a10f525dae9725bb1b829b508356e34b328f7676e67abd8b15d7145"
-    sha256 cellar: :any, arm64_sequoia:     "d2b92a5bbc4e929ae42f657c98a90437d5cac3a6227968857687c5771568b47f"
-    sha256 cellar: :any, arm64_linux:       "54bc3d508d9c838d53478818f9fc8b8f2bc2fb9e4ea16016aaaff870d006c40f"
-    sha256 cellar: :any, x86_64_linux:      "58522add66e9454a26ff838fd13a8bd64093398c7ac261199f8c6434064e7f41"
+    manifest_sha256 "f95a9960de5a797bddef526f8fee545befe143ac0524382ad4c302623822b745"
+    sha256 cellar: :any, arm64_golden_gate: "f63222d0f1d74a380d05693258e6d0676d2776a90338095f3fab808a309dc200"
+    sha256 cellar: :any, arm64_tahoe:       "436403de8714d1e654763f29c5aae679300fb32112ddba8cebb2a5aa5844a10b"
+    sha256 cellar: :any, arm64_sequoia:     "d7ff50dd6ee3f95d4b2391fddff75010ed67016aee8aeadca948e8c0f5898f13"
+    sha256 cellar: :any, arm64_linux:       "497f4c542951937bfdd8df5f5de57fc2d4dc719b2686f41ddcb0d5cd316e28ab"
+    sha256 cellar: :any, x86_64_linux:      "774e79d8d5cd0f727b51a43d1cab219c2a30588279aba5e5ce105711a5c4b1e7"
   end
 
   depends_on "rust" => :build
