@@ -1,9 +1,9 @@
 class PlinkNg < Formula
   desc "Whole-genome association analysis toolset (PLINK 2.0)"
   homepage "https://www.cog-genomics.org/plink/2.0/"
-  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v2.0.0-b.1.5.tar.gz"
-  version "2.0.0-b.1.5"
-  sha256 "8443b4e41c6c7d7245884645ce202b0e18227a8e0b41c03e651bb7261c7550bc"
+  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v2.0.0-b.1.6.tar.gz"
+  version "2.0.0-b.1.6"
+  sha256 "04e38fb1f0f8dbca7d69f828aad9dfcdd6dab5e4e2e675471744640ee9f10218"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
   head "https://github.com/chrchang/plink-ng.git", branch: "master"
 
