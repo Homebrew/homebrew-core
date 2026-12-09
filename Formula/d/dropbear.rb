@@ -1,8 +1,8 @@
 class Dropbear < Formula
   desc "Small SSH server/client for POSIX-based system"
   homepage "https://matt.ucc.asn.au/dropbear/dropbear.html"
-  url "https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.94.tar.bz2"
-  sha256 "e098034a843699200c8c977a991fff73159735bf795d5f72ef672c41a6b1ae81"
+  url "https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.95.tar.bz2"
+  sha256 "931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36"
   license "MIT"
 
   livecheck do
@@ -39,18 +39,6 @@ class Dropbear < Formula
 
   def install
     ENV.deparallelize
-
-    # It doesn't compile on macOS with these macros because of the missing `setresgid()` function
-    # There's no option to disable it via `./configure` flags and upstream suggests to fix it
-    # by changing `src/default_options.h` manually (see `CHANGES`)
-    if OS.mac?
-      inreplace "src/default_options.h" do |s|
-        s.gsub! "#define DROPBEAR_SVR_DROP_PRIVS DROPBEAR_SVR_MULTIUSER",
-                "#define DROPBEAR_SVR_DROP_PRIVS 0"
-        s.gsub! "#define DROPBEAR_SVR_LOCALSTREAMFWD 1",
-                "#define DROPBEAR_SVR_LOCALSTREAMFWD 0"
-      end
-    end
 
     if build.head?
       system "autoconf"
