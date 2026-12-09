@@ -1,18 +1,18 @@
 class Fourmolu < Formula
   desc "Formatter for Haskell source code"
   homepage "https://fourmolu.github.io/"
-  url "https://hackage.haskell.org/package/fourmolu-0.21.0.0/fourmolu-0.21.0.0.tar.gz"
-  sha256 "db321715aa08d24fbf58276dd6f705911d5ced07c00379e9ad10c09aaa064078"
+  url "https://hackage.haskell.org/package/fourmolu-0.21.1.0/fourmolu-0.21.1.0.tar.gz"
+  sha256 "5c7e4cb1b5933c0c158ab177baa43b19e8d9ab71ff4106ee0f7e2ee7a7f7717e"
   license "BSD-3-Clause"
   head "https://github.com/fourmolu/fourmolu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "21298b46ca8c68b494687581e4023bf7a48932004e4b5055807035941e913dd2"
-    sha256 cellar: :any, arm64_golden_gate: "6c9c0b5a984860433195de96e624f98bbf5898aea01bab14ec3be2d5f85ad8a7"
-    sha256 cellar: :any, arm64_tahoe:       "372ed995b99f77202edf4309dbf29abd5398c0f8d916d3135f6efb53b263eb4e"
-    sha256 cellar: :any, arm64_sequoia:     "a445de12f555689febce22828d26401c1ed6d611fc1555a216f2e071f0930df2"
-    sha256 cellar: :any, arm64_linux:       "8f2fc5ca1c0187aac0d85e4bd64db8b670aa0c59ef6bcb722195f5bdf4ab4605"
-    sha256 cellar: :any, x86_64_linux:      "4bdac27d3f5bbb9796aade0547174e95d3dde92beb92007e262b36741d360cd5"
+    manifest_sha256 "5a806012d9e546171c5b76a7346ca7dad25ae44e9cc1592fae4be56d18793ba0"
+    sha256 cellar: :any, arm64_golden_gate: "31b7346d236728b8b47157267bc376b3dab2ab6a2f8c029f03db0ef328a359dd"
+    sha256 cellar: :any, arm64_tahoe:       "5d411e643be8f0a58f888f2f455de641c54d3eecbbc4ef29601aaed86570ec55"
+    sha256 cellar: :any, arm64_sequoia:     "67993f1ebf462ff53bb1dd7e4107e7243a32bf6a5d6a4a9e770640117fb5a5e8"
+    sha256 cellar: :any, arm64_linux:       "597a73bfe8dabfa6718a344f75c150028f175889eb88affa8b1c49fd393107f4"
+    sha256 cellar: :any, x86_64_linux:      "061ab564ba9f58fda32cc2193304926dcbb025112aaa60f2eb47286fec67464c"
   end
 
   depends_on "cabal-install" => :build
