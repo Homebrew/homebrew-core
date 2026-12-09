@@ -1,18 +1,18 @@
 class Yaegi < Formula
   desc "Yet another elegant Go interpreter"
   homepage "https://github.com/traefik/yaegi"
-  url "https://github.com/traefik/yaegi/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "5ddd97fa64f9135f2741d2177f07e6ca8a7a52b01413c3ffd3199c27b7a2b64a"
+  url "https://github.com/traefik/yaegi/archive/refs/tags/v2.0.2.tar.gz"
+  sha256 "e7871da819519f1be9540fad32dba9931575437151ef7ba5df4796e7d46221bb"
   license "Apache-2.0"
   head "https://github.com/traefik/yaegi.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b41fac046b82d8e3b0f15dfa1f72266644fa6c6c962814a9855a05406e34c431"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a8d4df6c2a05c1fc33940ff46c81310b3385a392cde4667ad14affb431f9148"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a8d4df6c2a05c1fc33940ff46c81310b3385a392cde4667ad14affb431f9148"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a8d4df6c2a05c1fc33940ff46c81310b3385a392cde4667ad14affb431f9148"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4849f9b4ee9626eb7f6d5a5d0177bc00adc58afea4aeab01774cffb900c001d4"
-    sha256 cellar: :any,                 x86_64_linux:      "72a03f367386770bb54e9a2326ebb22f0c7e0e423156770588caf3bf33fcd9e4"
+    manifest_sha256 "9e2cc33e719da2cb24c39e578a57851d8ad953531e00ca8222e96c5fe09da1ea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c270748c75ae19a8d131cb4e241835fde3bcf47252a211c7a6624f66771567b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c270748c75ae19a8d131cb4e241835fde3bcf47252a211c7a6624f66771567b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c270748c75ae19a8d131cb4e241835fde3bcf47252a211c7a6624f66771567b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c588fb628be7d3d71417826a5b547341746849627939d3c38b8b921717b697dd"
+    sha256 cellar: :any,                 x86_64_linux:      "a69526a8358bbb7d7bc7554d4a60d22dc588c42c70a83b2b50ba9f9f6b2e5c61"
   end
 
   depends_on "go" => :build
