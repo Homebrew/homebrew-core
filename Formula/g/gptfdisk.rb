@@ -28,6 +28,8 @@ class Gptfdisk < Formula
     depends_on "util-linux"
   end
 
+  deny_network_access!
+
   def install
     if OS.mac?
       inreplace "Makefile.mac" do |s|
