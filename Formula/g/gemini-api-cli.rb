@@ -1,18 +1,18 @@
 class GeminiApiCli < Formula
   desc "CLI for Gemini models, media generation, and managed agents"
   homepage "https://github.com/google-gemini/gemini-api-cli"
-  url "https://github.com/google-gemini/gemini-api-cli/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "41252c61d288013c9ebcab26602c4dde1433a62d9691b94819aeaf2f6e882b7a"
+  url "https://github.com/google-gemini/gemini-api-cli/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "cd56ebeabd798f95c39950f20d3a84d20dd4d0116abfd2d84af3649662682b65"
   license "Apache-2.0"
   head "https://github.com/google-gemini/gemini-api-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ce4ee0fe945cfe4a33a98fb9573acde5a3d855122999f2d5117af20a4ac4df9b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "581350a124a1aac31af6c6ddc956b48fec2fc4963b949c9d4f42dc2e41e394c3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "581350a124a1aac31af6c6ddc956b48fec2fc4963b949c9d4f42dc2e41e394c3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "581350a124a1aac31af6c6ddc956b48fec2fc4963b949c9d4f42dc2e41e394c3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5baa72d1b1d0344ea06edc3ebcaf762b79668ee8ac650ecf39ab90c959d0112d"
-    sha256 cellar: :any,                 x86_64_linux:      "facc47ad3f4c0075a433b96be901fce366f2275dafdd539886fc90a93d47d4ad"
+    manifest_sha256 "42b71484a3af7108d7a5dcbe5d41d169f518de2763d1135498f91f876e60f0d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bf5ba5afe8129546dd3baa1a0b209e681d442bd22184d85235e6414f5e72f17"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bf5ba5afe8129546dd3baa1a0b209e681d442bd22184d85235e6414f5e72f17"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bf5ba5afe8129546dd3baa1a0b209e681d442bd22184d85235e6414f5e72f17"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "042372329850c28019f0ba8d88ddb1b5fd5756631b607693e3ce87f2c61e3eba"
+    sha256 cellar: :any,                 x86_64_linux:      "af63fcae16570635204321b8cbe76584ec1441762779b14f5b930ce85ba95d59"
   end
 
   depends_on "go" => :build
