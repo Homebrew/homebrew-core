@@ -1,17 +1,17 @@
 class Dskditto < Formula
   desc "Ultra-fast duplicate file finder TUI/GUI"
   homepage "https://github.com/jdefrancesco/dskDitto"
-  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "bb017dea15bcd2a4b5877b33945b299afbfec903e07e75f8f3f0ec43112a0efa"
+  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "517ee99ef374e9d631e254bc98890f7594171a399881d7392bc418622a87b92a"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3702f1a68798e31a893907bf854a30fd3b4586a20f15b464f387e119468275db"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc3b03b384127ac8ea76b3c4cb94818c0e723b1723c3d73d3adc51ce36d5c53e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec7db1d2e4da9ed21f7ddf628adbb460fac9e6bd2f69688e1d30bbfc48217233"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "891c1d95587e1f64db1457a9248bb39676cd76fd7b86b25593b764c92c1f7797"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9065b44504b537f8c85d979b19cef8788a3a8bd2ff08a487435a545420d7a14b"
-    sha256 cellar: :any,                 x86_64_linux:      "d0623d67f84ec0e3fa537a2a3c405902625436e5793b1060559d9d18a5f1410d"
+    manifest_sha256 "ecb6b1bba4d3fc01a6975c7bf6894a68380c77229d40547f1417ebd676d35378"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba5266e5b8b561341ebc661b673197399545e477bd5b3b1ecdbae0ce81b928a9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "36c67aa723eff16bb2957155a92db390ed8e7892ec981d2375c3d7a0ebc62c93"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c167eb086fc3883656a454449588686b3823d77adc5f32e0f9f6e7dde90cff1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aa09ef9d287087bd3fb2c19938897aa9ceaa9afcda5950b64a91c3a7cb3368af"
+    sha256 cellar: :any,                 x86_64_linux:      "27ced7ef41d1dbf9d3d5ab341b72fa1764f3cd37d0476cc62f831966afc54407"
   end
 
   depends_on "go" => :build
