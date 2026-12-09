@@ -10,6 +10,8 @@ class Gimme < Formula
     sha256 cellar: :any_skip_relocation, all: "a8ec70ee55a17b2a5ba037a519eab2618dc5ccd3c6198d28f2ec64065639896c"
   end
 
+  deny_network_access!
+
   def install
     bin.install "gimme"
   end
