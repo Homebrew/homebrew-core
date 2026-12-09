@@ -25,6 +25,8 @@ class Libff < Formula
 
   depends_on "gmp"
 
+  deny_network_access!
+
   def install
     # bn128 is somewhat faster, but requires an x86_64 CPU
     curve = Hardware::CPU.intel? ? "BN128" : "ALT_BN128"
