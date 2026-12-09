@@ -120,6 +120,8 @@ class Jrnl < Formula
     sha256 "8dbb8660838688a7b6ba4fed31d18dedf842afb4d47ca050d6d891c2c15f3be4"
   end
 
+  allow_network_access! :build
+
   def install
     # Allow Python 3.15
     inreplace "pyproject.toml", "requires-python = '>=3.11.0,<3.15'", "requires-python = '>=3.11.0'"
