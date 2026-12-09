@@ -64,6 +64,8 @@ class Freeciv < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}" if OS.mac?
 
