@@ -37,6 +37,8 @@ class Hashlink < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     # NOTE: This installs lib/*.hdll files which would be audited by `--new`.
     # These appear to be renamed shared libraries specifically used by HashLink.
