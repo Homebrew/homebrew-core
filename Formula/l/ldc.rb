@@ -50,6 +50,8 @@ class Ldc < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"ldc-bootstrap").install resource("ldc-bootstrap")
 
