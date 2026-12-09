@@ -1,8 +1,8 @@
 class ContainerCompose < Formula
   desc "Manage Apple Container with Docker Compose files"
   homepage "https://github.com/mcrich23/container-compose"
-  url "https://github.com/Mcrich23/container-compose/archive/refs/tags/1.3.0.tar.gz"
-  sha256 "2a7788474b061d5e40473723fb052a4282e8d4cf9548344369517abef1880a6d"
+  url "https://github.com/Mcrich23/container-compose/archive/refs/tags/1.3.1.tar.gz"
+  sha256 "919beb5ffb7598c5cc1e1c405411f1394f17a7ea5c85c22c09f6309c5e2f0849"
   license "Apache-2.0"
   head "https://github.com/mcrich23/container-compose.git", branch: "main"
 
