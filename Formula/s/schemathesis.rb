@@ -3,17 +3,17 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/bf/c8/1cc32054fc3603d3a427d1a5fa5f89945bd670f657026d736b036a176a96/schemathesis-4.35.1.tar.gz"
-  sha256 "3824a300512c8172fd1ebe00b458f15dcd15398d9bcda311135c2a41a705f3f0"
+  url "https://files.pythonhosted.org/packages/32/b1/7b1808832cfa469e78692fa95bc0db35978295e68f7ed3d60b5bef589a9e/schemathesis-4.35.2.tar.gz"
+  sha256 "80c9db982f8fb52464b0f57db371970344dc748b36cd46bc2b55fda5bba0cc32"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5dcd0c49ae7c4280321ec679b2473f6b97682ad5dbec94462d90e59a1f73c3a5"
-    sha256 cellar: :any, arm64_golden_gate: "e6e84df8d82595164f27ade7cd0753be670de9da0a4bcbeaa0d0d4635522e69e"
-    sha256 cellar: :any, arm64_tahoe:       "1b14e914c1b0e2edd51d9dfa90bcc45ee9702d4617b803fdd5d77f0fd5783e0d"
-    sha256 cellar: :any, arm64_sequoia:     "ed210284a2ffdedfca94ef646175f52118c290a2b58daf2bbbbb15a0b5db4ffb"
-    sha256 cellar: :any, arm64_linux:       "b7150406c8032b74b482f0b844c7308009fa8ebecc852ac44eaba9cc17baa27c"
-    sha256 cellar: :any, x86_64_linux:      "acd75b281cea47d730a495d1de1b83aff477d757b6ba3d36cac268ad746fd94d"
+    manifest_sha256 "d803638cb75d0792874c460a3c08e55a9a88a07fd25c9a078854fd8dab368694"
+    sha256 cellar: :any, arm64_golden_gate: "e8ebc6b892bbb74baccbc2e04d1664d13ffd2aadfcc7727a523240a706a6fcf1"
+    sha256 cellar: :any, arm64_tahoe:       "93da9fec12da68d3b83d3f628a22941e2dc8d9d6d6c4cc17b307fdb9002bbb5b"
+    sha256 cellar: :any, arm64_sequoia:     "ae1dda5fd3741608db0871b3e51af5e8ae50b7238ec6c9b0a845d16ea940383d"
+    sha256 cellar: :any, arm64_linux:       "31323d9b0a9f8a5059e270f05fff1a4e93a9bc51d409cdda5ea4700180f73a49"
+    sha256 cellar: :any, x86_64_linux:      "209d59b212512d472f86bb14637b5636139cf52c6261429af5cdf2f9f28ba5aa"
   end
 
   depends_on "rust" => :build # for jsonschema-rs
@@ -72,8 +72,8 @@ class Schemathesis < Formula
   end
 
   resource "jsonschema-rs" do
-    url "https://files.pythonhosted.org/packages/f9/68/d0d4473e875a27271161cbb0830f1c0b87ceb6edf17121988e107f29cd48/jsonschema_rs-0.64.1.tar.gz"
-    sha256 "3ee6284aea1d8b85092d6ef93a678f4de6e0d6d2ab7fc22ac9e44ef7d6b8a62a"
+    url "https://files.pythonhosted.org/packages/2d/90/a3bef38feb8e0150aed9e79f18aa6884fe0fa8a723c89599818824e1e13c/jsonschema_rs-0.65.0.tar.gz"
+    sha256 "2e5857a74a8f898614b0748b638a8f9e6efb7469fa6c12760ba1f987ed7c7547"
   end
 
   resource "markdown-it-py" do
