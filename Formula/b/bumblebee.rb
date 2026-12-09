@@ -12,12 +12,12 @@ class Bumblebee < Formula
   end
 
   bottle do
-    manifest_sha256 "d907d3c12d9ae9a2adfeeb2d9341ac4e4b5e7a5094f2e30754b3a98d9579c729"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cb00fa68fccfc72c848dffa21124f52f49682a2d769ad82ef08bcde28b3425a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cb00fa68fccfc72c848dffa21124f52f49682a2d769ad82ef08bcde28b3425a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cb00fa68fccfc72c848dffa21124f52f49682a2d769ad82ef08bcde28b3425a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "56c04efa9e369ea17589a614b22ee973e5b7534a15a6f924f5799850cb074825"
-    sha256 cellar: :any,                 x86_64_linux:      "0c44185bfccd7a84ad23c241ebeeb67a8babf686a6642e7efd4925f23b19976b"
+    manifest_sha256 "a4e8a3ca18edfdc72c343fd5e9eccc1a8ba47ed3bed7fdb8d308585ce6e865a0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4c77377296f0f5c8d3c0d60975e182dcb03791322de6fbf3485ee9f6f5b27ea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4c77377296f0f5c8d3c0d60975e182dcb03791322de6fbf3485ee9f6f5b27ea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4c77377296f0f5c8d3c0d60975e182dcb03791322de6fbf3485ee9f6f5b27ea"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "648c11aa43ed6309f47e17e340c625700974fde90f958fe6d0b41c7f2566e1b1"
+    sha256 cellar: :any,                 x86_64_linux:      "a1164b33aad241de9d237c30df47d0af779eb71b88522261f9051fe2d8feb769"
   end
 
   depends_on "go" => :build
