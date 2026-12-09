@@ -45,6 +45,8 @@ class Gtkmm4 < Formula
   depends_on "libsigc++"
   depends_on "pangomm"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dbuild-documentation=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
