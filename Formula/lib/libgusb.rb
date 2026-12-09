@@ -43,6 +43,8 @@ class Libgusb < Formula
   depends_on "python@3.15"
   depends_on "usb.ids"
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang, "contrib/generate-version-script.py"
 
