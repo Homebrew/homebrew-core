@@ -19,6 +19,8 @@ class Fastp < Formula
   depends_on "isa-l"
   depends_on "libdeflate"
 
+  deny_network_access!
+
   def install
     mkdir prefix/"bin"
     system "make"
