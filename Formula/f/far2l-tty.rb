@@ -34,6 +34,8 @@ class Far2lTty < Formula
   uses_from_macos "m4" => :build
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DUSEWX=OFF

@@ -132,6 +132,8 @@ class Fanficfare < Formula
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "apsw"
     resource("apsw").stage do

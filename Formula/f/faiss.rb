@@ -27,6 +27,8 @@ class Faiss < Formula
     depends_on "libomp"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBUILD_SHARED_LIBS=ON

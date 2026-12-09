@@ -25,6 +25,8 @@ class FabricInstaller < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     libexec.install "fabric-installer-#{version}.jar"
     bin.write_jar_script libexec/"fabric-installer-#{version}.jar", "fabric-installer"

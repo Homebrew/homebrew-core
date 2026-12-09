@@ -15,6 +15,8 @@ class Fantom < Formula
   conflicts_with "flux", because: "both install `flux` binaries"
   conflicts_with "fluxcd", because: "both install `flux` binaries"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.exe", "bin/*.dll", "lib/dotnet/*"])
 

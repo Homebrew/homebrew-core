@@ -21,6 +21,8 @@ class F3 < Formula
     depends_on "argp-standalone"
   end
 
+  deny_network_access!
+
   def install
     args = []
     args << "ARGP=#{formula_opt_prefix("argp-standalone")}" if OS.mac?

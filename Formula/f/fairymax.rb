@@ -26,6 +26,8 @@ class Fairymax < Formula
     sha256 x86_64_linux:      "7c129786c14d2eb245f90af3300ed059040a8057f5318302f024863516b05b43"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for newer Clang
     ENV.append_to_cflags "-Wno-implicit-int" if DevelopmentTools.clang_build_version >= 1403

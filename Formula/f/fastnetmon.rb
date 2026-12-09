@@ -34,6 +34,8 @@ class Fastnetmon < Formula
     depends_on "libbpf"
   end
 
+  allow_network_access! :test
+
   def install
     system "cmake", "-S", "src", "-B", "build",
                     "-DCMAKE_CXX_STANDARD=20",
