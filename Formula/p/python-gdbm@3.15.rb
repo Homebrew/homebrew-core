@@ -1,8 +1,8 @@
 class PythonGdbmAT315 < Formula
   desc "Python interface to gdbm"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
-  sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
+  url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+  sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
 
   livecheck do
@@ -10,12 +10,12 @@ class PythonGdbmAT315 < Formula
   end
 
   bottle do
-    manifest_sha256 "9eecc5b3f8261062ce80b33f2ab69d65127ac6c35cb3086801460d0510eda089"
-    sha256 cellar: :any, arm64_golden_gate: "c1d57091cdba6cf08298905625dac6a47a20a98546695abeb45eff2c1e6d0e12"
-    sha256 cellar: :any, arm64_tahoe:       "ab509b7b1ca0bcfbcdf17e16ad816c7a37a1442d2d2a2d9e78e81eb8ac7408cc"
-    sha256 cellar: :any, arm64_sequoia:     "5f84e4014dd9ec83803d825cfae07dca84074e74c0a599eefa83d2c129c41cf9"
-    sha256               arm64_linux:       "2818da31eb9fccf16a388dc0cab6c214797dd1eb679c2ca2d5ea65de054f24d5"
-    sha256               x86_64_linux:      "c01488822bf5a74a580b1291832467b9f056e51a88f5d6d1a9db40623d386ac1"
+    manifest_sha256 "90c6931aa8195f8cc3d7358b0f9548206453eb2d1f2368fa3b0df0e48d5002c1"
+    sha256 cellar: :any, arm64_golden_gate: "8615f3dc07eddf8bcf730668de65377b31bbfc4093431231b271c8df74d7a25f"
+    sha256 cellar: :any, arm64_tahoe:       "7f23031c9396dfb90e2f0085571354d301eb3e71254b8abd6527107cf153486e"
+    sha256 cellar: :any, arm64_sequoia:     "5a3178b19ae3172fdca3fbaa2a0e2520520de255754fff64d4614bdb59e59a09"
+    sha256               arm64_linux:       "5c50b26a59f09b907ab67ed41d293b58eda397bcde4c4f03537446c2c3e515fe"
+    sha256               x86_64_linux:      "eb142697fbebdc9f98fa2cc80ec3de3fc858f28bc5560eb3cd63852d047e7ed0"
   end
 
   # https://devguide.python.org/versions/#versions
