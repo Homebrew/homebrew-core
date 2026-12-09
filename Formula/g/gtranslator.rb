@@ -35,6 +35,8 @@ class Gtranslator < Formula
 
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
     # stop meson_post_install.py from doing what needs to be done in the post_install step
     ENV["DESTDIR"] = "/"
