@@ -27,6 +27,8 @@ class Json2tsv < Formula
 
   conflicts_with "jaq", because: "both install `jaq` binaries"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}", "MANPREFIX=#{man}"
   end
