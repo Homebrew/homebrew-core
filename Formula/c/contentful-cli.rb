@@ -16,6 +16,8 @@ class ContentfulCli < Formula
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     # The npm release is already transpiled; do not install its native build-only compiler.
     package_json = JSON.parse((buildpath/"package.json").read)

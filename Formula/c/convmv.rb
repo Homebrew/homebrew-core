@@ -23,6 +23,8 @@ class Convmv < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "6dbc0d946de621b8eafb49874bf80e72b104c1756413ff227c720e470ab53458"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

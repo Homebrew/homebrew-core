@@ -18,6 +18,12 @@ class Container < Formula
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     if build.head?
       ENV["GIT_COMMIT"] = Utils.git_head

@@ -17,6 +17,8 @@ class Corepack < Formula
   conflicts_with "pnpm", because: "both install `pnpm` and `pnpx` binaries"
   conflicts_with "yarn", because: "both install `yarn` and `yarnpkg` binaries"
 
+  allow_network_access! :test
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
