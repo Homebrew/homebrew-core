@@ -19,6 +19,8 @@ class Gecode < Formula
   depends_on "pkgconf" => :test
   depends_on "qtbase"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DGECODE_ENABLE_EXAMPLES=OFF
