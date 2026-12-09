@@ -371,6 +371,8 @@ class Fdroidserver < Formula
     end
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     without = ["greenlet"] unless OS.linux?
 
