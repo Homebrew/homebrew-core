@@ -1,8 +1,8 @@
 class Chezmoi < Formula
   desc "Manage your dotfiles across multiple diverse machines, securely"
   homepage "https://chezmoi.io/"
-  url "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi-2.74.2.tar.gz"
-  sha256 "93aecfec5f1d55081ed4507f531db7de5a18738d6cb368b8cce827a37af18256"
+  url "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi-2.75.0.tar.gz"
+  sha256 "3ff7118bb99753186d2c56d30eb2dbdf23698f8c688f66bb53f57b708b2d89a2"
   license "MIT"
   head "https://github.com/twpayne/chezmoi.git", branch: "master"
 
