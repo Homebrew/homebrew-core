@@ -37,7 +37,7 @@ class Vsd < Formula
   end
 
   def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix(dep("openssl").name) if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     # Replace rustls + aws-lc with our preferred native TLS backend
     features = %w[capture license native-tls]

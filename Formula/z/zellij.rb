@@ -32,7 +32,7 @@ class Zellij < Formula
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
-    ENV["OPENSSL_DIR"] = formula_opt_prefix(dep("openssl").name) if OS.linux?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     # Remove vendored_curl from default features
     features = %w[plugins_from_target web_server_capability terminal]
