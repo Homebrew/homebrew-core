@@ -37,6 +37,8 @@ class Graphviz2drawio < Formula
     sha256 "e937740a316a7fec86acd217ab6226e112f51328078524126bb7ea9dbe7b1ade"
   end
 
+  allow_network_access! :build
+
   def install
     # Work around pygraphviz source-build discovery and runtime paths for nonstandard prefixes.
     # https://github.com/pygraphviz/pygraphviz/issues/630
