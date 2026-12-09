@@ -20,6 +20,8 @@ class JpegArchive < Formula
 
   depends_on "mozjpeg"
 
+  deny_network_access!
+
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`
     # multiple definition of `progname'; /tmp/ccMJX1Ay.o:(.bss+0x0): first defined here
