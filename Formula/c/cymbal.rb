@@ -7,12 +7,12 @@ class Cymbal < Formula
   head "https://github.com/1broseidon/cymbal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "05320c9c26f694c93f55410c73382ca12bf6d26903193029c6a101905a673d0a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60dd6966a1894b870ed87b7528f8bb58d658938d2cf0d776367f5a15444c0824"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "343a96007dc13b3a0f1ab89c6efb98a78afba1c86b0e75cd80614946f2b14db2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88767ce3f15ccde56b350cc8c4f949e92bcf9769ec2eaca7c9207e4d7fdf7eb9"
-    sha256 cellar: :any,                 arm64_linux:       "8ccb1d2f31389cd9407faee7ea1e450a4cbb2ed44a3de3be8684a110cbea78d4"
-    sha256 cellar: :any,                 x86_64_linux:      "14cda4fbec00134dbc004a3959038297d6ce770ca6bfd0de07d2b42401884c5a"
+    manifest_sha256 "67514b256bb28bbfdc6f660c788e60383aa57fa5db9c2ef94ea0540ba70d2b5d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd1a854c133a42973a183d5ec1698479dc4463ec2a461d25220f822e22b473a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96616468da05a1479ef73346ab54aa441ee8829adcd7c90c42948d9a1a3ed587"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82b19e1b48f2a6d1cb8fe1e5b0ebf571a71a4a54f9830e98cc1265b6bf200416"
+    sha256 cellar: :any,                 arm64_linux:       "c580b51341703688ec9ae24b42e55097cc7cbae12c5509616357cb227ca10d74"
+    sha256 cellar: :any,                 x86_64_linux:      "547b9682917602d270ff88cd65f3d35600a16bdc0f4727acf5168bf87d9556a7"
   end
 
   depends_on "go" => :build
