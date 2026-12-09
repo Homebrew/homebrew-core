@@ -54,6 +54,8 @@ class Grok < Formula
     patch :DATA
   end
 
+  deny_network_access!
+
   def install
     # Fix compile with newer Clang
     ENV.append "EXTRA_CFLAGS", "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
