@@ -47,6 +47,8 @@ class GtkDoc < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
+  allow_network_access! :build
+
   def install
     # To avoid recording pkg-config shims path
     ENV.prepend_path "PATH", formula_opt_bin("pkgconf")
