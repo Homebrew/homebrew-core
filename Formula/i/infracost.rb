@@ -12,12 +12,12 @@ class Infracost < Formula
   end
 
   bottle do
-    manifest_sha256 "1fa7cc71cb8268e3c00e26e2d7bb8751c3aeece486e018c91f09e4c14f57cc2f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26fbddb55300b50ef4e5ad616628a79f2b445178ce7272a86547a52708f31f1b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26fbddb55300b50ef4e5ad616628a79f2b445178ce7272a86547a52708f31f1b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26fbddb55300b50ef4e5ad616628a79f2b445178ce7272a86547a52708f31f1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "66a4ddad7045ecdbbb7f3c2ff616a25ca8ed17f80e8dafba53a9e0636e99b0f7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aa471760c3290d5079fb119b40d25ce0fb97920438ef8041539c4657f232cdd4"
+    manifest_sha256 "fcbb95bbcc1a525eb225e80dabfb204e1f1c6ad7fca9b4df8c7d4942f9fd6ef1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d2e1a43bb4748ec520ab289a699c278c415cf704aaee6c488e6ea21e55cad43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d2e1a43bb4748ec520ab289a699c278c415cf704aaee6c488e6ea21e55cad43"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d2e1a43bb4748ec520ab289a699c278c415cf704aaee6c488e6ea21e55cad43"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b9a779d995d461ebe971b4ba9129c1db661c2b83670f6ff48c63819d2da4eff"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "be5876895474294171365f7c0c67eacfed909288d175209105e9dd66f8d17b54"
   end
 
   depends_on "go" => :build
