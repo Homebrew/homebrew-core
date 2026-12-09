@@ -43,6 +43,8 @@ class Dexter < Formula
     sha256 "844322b5ffcf17ed4815fdb173b04a20dd82b4fd93e3744c88c8fafea696d9c7"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
     ENV["PG_CONFIG"] = formula_opt_bin("libpq")/"pg_config"
