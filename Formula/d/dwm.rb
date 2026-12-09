@@ -28,6 +28,8 @@ class Dwm < Formula
   depends_on "libxft"
   depends_on "libxinerama"
 
+  deny_network_access!
+
   def install
     if OS.mac?
       # The dwm default quit keybinding Mod1-Shift-q collides with
