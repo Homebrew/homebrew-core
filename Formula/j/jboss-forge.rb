@@ -27,6 +27,8 @@ class JbossForge < Formula
 
   conflicts_with "foundry", because: "both install `forge` binaries"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.bat"])
     libexec.install %w[addons bin lib logging.properties]
