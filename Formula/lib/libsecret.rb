@@ -40,6 +40,8 @@ class Libsecret < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
 
