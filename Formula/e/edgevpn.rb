@@ -7,12 +7,12 @@ class Edgevpn < Formula
   head "https://github.com/mudler/edgevpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "27ae33a05a5168b96f4544aa16f58415c979aedb6be48415ad6aa87af979c943"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8685f94a5c9b2bc64b875ed6483a70bdf48c14d05241c4db3fa21a063c9c810a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8685f94a5c9b2bc64b875ed6483a70bdf48c14d05241c4db3fa21a063c9c810a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8685f94a5c9b2bc64b875ed6483a70bdf48c14d05241c4db3fa21a063c9c810a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f16e019ef39b06dffa5ad4ba678b8f9231c46bdccaa2c86da5719e94dd8d5737"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a55cc4e655c17e784e699ac0e93e0c760e010e84b53ba6ca4c369a2e273b3e6d"
+    manifest_sha256 "52bc7c62ac581a98c53ba029ed3f89e7b2b83836ad2bb65831922b34ddbef592"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a35b4f2f2249147ac5963879069885fd6349f8abdc62e95b5d71908e596ad78d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a35b4f2f2249147ac5963879069885fd6349f8abdc62e95b5d71908e596ad78d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a35b4f2f2249147ac5963879069885fd6349f8abdc62e95b5d71908e596ad78d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "017e1bd2aef52941b06de35390783408704220f0c909b46efd818a5cf164e7fc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "721bb5249ba300a74e5497c050d960c5d01558e145cef7166eb9c1e3b5a84f6d"
   end
 
   depends_on "go" => :build
