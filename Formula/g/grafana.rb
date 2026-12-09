@@ -1,8 +1,8 @@
 class Grafana < Formula
   desc "Gorgeous metric visualizations and dashboards for timeseries databases"
   homepage "https://grafana.com"
-  url "https://github.com/grafana/grafana/archive/refs/tags/v13.3.2.tar.gz"
-  sha256 "dd62c63c72fcdf0b334be4dbdc50347559200ad6ca3176e398bf320996d931e3"
+  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.0.tar.gz"
+  sha256 "b1e8b23b2e5cfdc5979d122f305951803ae600c648f084f6d212461abe5d2b51"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/grafana.git", branch: "main"
 
@@ -12,17 +12,17 @@ class Grafana < Formula
   end
 
   bottle do
-    manifest_sha256 "fe957f4862adfdbe3462a117bd587c04e516427ccdb29c2de589915af0bdecac"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94d380248534adcae3ea92889f9f7cc4e3ddf00eec1c88df5fba7238c6ed9698"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95a28df8f44f847886c79d4f6473399fd57852ac577580de5590c72e2a9a07a8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e60b0767637084a8bcad82eb6c0166088f6ab2df9dd9d11f234943bc2c73fc7d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "61954c073f915402cfa615191b73340e66549ff5ac6932eb2184fcbbeeeb2956"
-    sha256 cellar: :any,                 x86_64_linux:      "2f96a3dde1ceac27b3e030c1e4383f3fecc4d625f9151fda484c3addb2ca27ec"
+    manifest_sha256 "c249fdff70442466b4620f812523be90ec56913993d125ba3827294dd885f149"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f67f5b90cfbc77f3e9be4cf8befe6418bdb763af2bb0c4be431b7a90131573c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "847c6b050b65cd841ef6401a3f2ee4e9fc0aa44a34a1c29500a09dbc4893c2f2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5af03ab6ec6877a61f0b573325dae7b23f59d8e3156fb6361da153b26df57ddf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ae7b11eea02b118bd2508f74653b1c1ea851b530f3b8bb1f77aab13fd71ea372"
+    sha256 cellar: :any,                 x86_64_linux:      "e407cf23a1e1747ea1c06e2d6c1d7584c115ca67fd48ad8fca8c588a9be585d5"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
-  depends_on "yarn" => :build
+  depends_on "pnpm" => :build
 
   uses_from_macos "python" => :build
 
@@ -40,7 +40,7 @@ class Grafana < Formula
     ENV["npm_config_build_from_source"] = "true"
 
     system "go", "mod", "download"
-    system "yarn", "install", "--immutable"
+    system "pnpm", "with", "current", "fetch", "--ignore-scripts"
   end
 
   def install
@@ -55,7 +55,7 @@ class Grafana < Formula
     # Avoid Nx daemon and plugin worker sockets, which the build sandbox blocks
     ENV["NX_DAEMON"] = "false"
     ENV["NX_ISOLATE_PLUGINS"] = "false"
-    system "yarn", "build"
+    system "pnpm", "--offline", "with", "current", "build"
 
     os = OS.kernel_name.downcase
     arch = Hardware::CPU.intel? ? "amd64" : Hardware::CPU.arch.to_s
