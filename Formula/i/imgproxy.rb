@@ -1,8 +1,8 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.26.tar.gz"
-  sha256 "3775fdd5ecf41bd69b2acea6ce9eeecfca41ccb85318f091ee475a71be8310cd"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.27.tar.gz"
+  sha256 "005f89f1dabec112c9ab4e9789fc51dc8f2d3e77525b695f6462cdc16ae64c72"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
@@ -22,6 +22,14 @@ class Imgproxy < Formula
 
   on_macos do
     depends_on "gettext"
+  end
+
+  # Remove vips 7 compatible code
+  patch do
+    url "https://github.com/imgproxy/imgproxy/commit/1a48f4f6cc6e5667f7963a12431a990b1e16b9e8.patch?full_index=1"
+    sha256 "29b4e36d6e18c5105fcd5474cabf38967100bea3c47af327f5271406773dccab"
+    type :unofficial
+    resolves "https://github.com/imgproxy/imgproxy/pull/1755"
   end
 
   allow_network_access! :test
