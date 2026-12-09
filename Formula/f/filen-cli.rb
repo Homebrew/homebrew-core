@@ -28,6 +28,8 @@ class FilenCli < Formula
     depends_on "libsecret"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink Dir["#{libexec}/bin/filen"]

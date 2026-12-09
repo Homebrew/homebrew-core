@@ -12,6 +12,8 @@ class Fisher < Formula
 
   depends_on "fish"
 
+  allow_network_access! :test
+
   def install
     fish_function.install "functions/fisher.fish"
     fish_completion.install "completions/fisher.fish"

@@ -37,6 +37,8 @@ class Felinks < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # We use GnuTLS rather than OpenSSL as Apache-2.0 is not compatible with GPL-2.0-only
     # Ref: https://www.gnu.org/licenses/license-list.html#apache2

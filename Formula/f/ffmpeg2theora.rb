@@ -49,6 +49,8 @@ class Ffmpeg2theora < Formula
     resolves "https://bugs.debian.org/768674"
   end
 
+  deny_network_access!
+
   def install
     # Fix unrecognized "PRId64" format specifier
     inreplace "src/theorautils.c", "#include <limits.h>", "#include <limits.h>\n#include <inttypes.h>"

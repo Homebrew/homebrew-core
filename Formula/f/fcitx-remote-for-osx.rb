@@ -25,6 +25,8 @@ class FcitxRemoteForOsx < Formula
   # need py3.6+ for f-strings
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     system "python3", "build.py", "build", "general"
     bin.install "fcitx-remote-general"
