@@ -12,12 +12,12 @@ class ShairportSync < Formula
   end
 
   bottle do
-    manifest_sha256 "58bd58111008b3d743958c7c8d06386768087b76a9e04daaea31185f0c6bb09d"
-    sha256 arm64_golden_gate: "2ddcbaa081cc261e493cbebc237cfa84bf3cfe3696910f7594c0b1324d0a8bdc"
-    sha256 arm64_tahoe:       "921373d62d0b1aea45ac427be4752c4bba3c8c35fe7730257ef3fbcedc79d55e"
-    sha256 arm64_sequoia:     "31708cd7f5e9e5c0223c1801de7f19ab3fcb4fe36c7bdb4faac90eddc58b3864"
-    sha256 arm64_linux:       "10aedb66dfc7b5218669c0bf78815cb5d07b9ef87663a00ced97e053d8122a72"
-    sha256 x86_64_linux:      "43bc7959565a9938a3e1ef4622d5c25749a25a73f7a132e868be1f6e9573d55f"
+    manifest_sha256 "00974e1ab1d12c5f2f49f97a99ad0a8dbe54102a8dc2700e18f6f74f2762f60d"
+    sha256 arm64_golden_gate: "f9757904ed8038cf27815cebcc01c4603b11b862c3ba552647ba7a9345f1fd83"
+    sha256 arm64_tahoe:       "1a4eb26f4203031534c4b4d24361876ded4e4eac1ec99293507d1967a93770df"
+    sha256 arm64_sequoia:     "2f64f0b65bcc49b10c491e367750a6ac8057a333e0591dcad4bd0ae1ad8bd5ff"
+    sha256 arm64_linux:       "706bb81fa13a6fe97cd7e2349a694d8d0568b7818705ad1df91c13e343f6f460"
+    sha256 x86_64_linux:      "746ac610af94c1663b19be76a9343bb0592b849b416e8a583bd697fb5b1e8272"
   end
 
   depends_on "autoconf" => :build
