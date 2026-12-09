@@ -13,6 +13,8 @@ class Fuseki < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     fuseki_env = Language::Java.java_home_env.merge(
       FUSEKI_BASE: var/"fuseki",
