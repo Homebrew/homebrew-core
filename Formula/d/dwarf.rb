@@ -28,6 +28,8 @@ class Dwarf < Formula
 
   uses_from_macos "bison" => :build
 
+  deny_network_access!
+
   def install
     # Workaround for newer Clang
     if DevelopmentTools.clang_build_version >= 1500
