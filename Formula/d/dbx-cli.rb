@@ -1,8 +1,8 @@
 class DbxCli < Formula
   desc "Command-line interface for DBX database connections, schema, and safe queries"
   homepage "https://dbxio.com"
-  url "https://github.com/t8y2/dbx/archive/refs/tags/packages-v0.4.149.tar.gz"
-  sha256 "b2a16020d5bb0fade261b56d2c21d6a6b2f15aa03bc9542aa30a00e4c9ed519e"
+  url "https://github.com/t8y2/dbx/archive/refs/tags/packages-v0.4.150.tar.gz"
+  sha256 "961dcc877cfcde275ab52ba5edc54aed81855424a8a44c83faec6a8c84d6e333"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class DbxCli < Formula
   end
 
   bottle do
-    manifest_sha256 "7e6a312c05088e2dad2799c5f36c948e1f9f0232e60c0355aede211a7cf68b3c"
-    sha256 cellar: :any, arm64_golden_gate: "ed4937fcd77353db7d32a3229745befcf204e55b247ae553af9cbcbd40d6e8ad"
-    sha256 cellar: :any, arm64_tahoe:       "7bb8b7035753660bcb2bc6d8ef07f4baa5d7f3f1a8b4c42c27c78737452c56df"
-    sha256 cellar: :any, arm64_sequoia:     "a6f3ad51a254c50c6d55d08aa3028cc52889d505c168ad0fc7121b635f7da7a0"
-    sha256 cellar: :any, arm64_linux:       "446d9a5e9ee2c91cf294ac32dfc34634590048fa59a826b974edb8a267e1e9f1"
-    sha256 cellar: :any, x86_64_linux:      "2b49ea913523b33a898ea33ba37b0bbd540c4a94520c5ae2c1da639bb6bc14cc"
+    manifest_sha256 "5f6e0c05b0c255c5fac9ffb8c77d077448f1c6437436152ef147601fca1e5677"
+    sha256 cellar: :any, arm64_golden_gate: "bbdb8a6554ba0ad49f893198d64a0ab9892f4032a4c65ac7b9eec8a394ad6cc2"
+    sha256 cellar: :any, arm64_tahoe:       "a4f642abaafef19a9d49efd630d646011be798753d814d413ea6582950609263"
+    sha256 cellar: :any, arm64_sequoia:     "373dcb62b9830f0f6c6f447d411adbcff880391a16a72f1207c816fd571fae8f"
+    sha256 cellar: :any, arm64_linux:       "0febe68bfe175d22af038ac7695a6a67abac3789ea4ea11e128781c2adb934a9"
+    sha256 cellar: :any, x86_64_linux:      "9875a40bb8cdee64951bde88f3c5441ed4619bc35b15d1755bdf8900fa6b865c"
   end
 
   depends_on "pkgconf" => :build
