@@ -31,6 +31,8 @@ class Libhubbub < Formula
 
   uses_from_macos "gperf" => :build
 
+  deny_network_access!
+
   def install
     args = %W[
       NSSHARED=#{Formula["netsurf-buildsystem"].opt_pkgshare}
