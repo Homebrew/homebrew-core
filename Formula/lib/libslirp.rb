@@ -25,6 +25,8 @@ class Libslirp < Formula
   depends_on "pkgconf" => :build
   depends_on "glib"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Ddefault_library=both", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
