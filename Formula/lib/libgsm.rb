@@ -23,6 +23,8 @@ class Libgsm < Formula
 
   conflicts_with "toast", because: "both install `toast` binaries"
 
+  deny_network_access!
+
   def install
     # Only the targets for which a directory exists will be installed
     bin.mkpath
