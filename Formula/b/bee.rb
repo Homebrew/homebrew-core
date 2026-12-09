@@ -6,8 +6,8 @@ class Bee < Formula
   license "MPL-1.1"
 
   bottle do
-    manifest_sha256 "2e7348d284591d771077fbff08a193146eeaac7ff412bc485ecb240af3a6980f"
-    sha256 cellar: :any_skip_relocation, all: "ef273d23705a3a466ddbac54d0b8c4178efa6dec12f64fac7f192b7f67ac36fa"
+    manifest_sha256 "b3f7c6313be7ee0a7281d79c4677769b9f94ea4061ef62703c65ffc664d9b555"
+    sha256 cellar: :any_skip_relocation, all: "8dc06b278b204fe03c050bc259682621621ed5cd238a81de95da3af206ee68b1"
   end
 
   depends_on "openjdk"
