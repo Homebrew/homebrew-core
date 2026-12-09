@@ -1,8 +1,8 @@
 class Libmsquic < Formula
   desc "Cross-platform, C implementation of the IETF QUIC protocol"
   homepage "https://github.com/microsoft/msquic"
-  url "https://github.com/microsoft/msquic/archive/refs/tags/v2.6.4.tar.gz"
-  sha256 "08dac7af2cebb41460d0b716dce82c9c923149b8f29ea6d32321c8794c440994"
+  url "https://github.com/microsoft/msquic/archive/refs/tags/v2.6.5.tar.gz"
+  sha256 "9ebc4eeca8556cf2a4ea45584abaf6db4b776bb57572ed975cb7065e2f3635e3"
   license "MIT"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libmsquic < Formula
   end
 
   bottle do
-    manifest_sha256 "a0229e69cd1a8059f3f49f23170606780591e83ee9129f1d5d542b7263670ce7"
-    sha256 cellar: :any, arm64_golden_gate: "613b117d8adc63e6f64d1b4beaa264d426b270e3e40dd19fadee5afc958be6f3"
-    sha256 cellar: :any, arm64_tahoe:       "a3853bc0917d488930b0d9f89e5c44713924d20dac582b1d8c490905b6568808"
-    sha256 cellar: :any, arm64_sequoia:     "91ac4ff117ce9617b229b06f8aa4e66b005203462fcb804586831c148d57c782"
-    sha256 cellar: :any, arm64_linux:       "956be08eae4baafc8995ca3f9d228cdd79a8a01492be8b0e10a05f3dc9add28b"
-    sha256 cellar: :any, x86_64_linux:      "812e318ff272e67bd6c6ca93f9ecf763cfc305a29140108f461df85de064eef2"
+    manifest_sha256 "28061a7e99fad3a961e110b28fac803b070a5d0b5ecc8dcdb8a717cd62cf4227"
+    sha256 cellar: :any, arm64_golden_gate: "e51d3649b63f86294dcb2a13e75aed388fb91ba723de76a69bf3134a8665ab84"
+    sha256 cellar: :any, arm64_tahoe:       "2f67f565b3de3380b9770cb9f573e1eccc17e3ab580d3166e357e11a7b31ef92"
+    sha256 cellar: :any, arm64_sequoia:     "cb8e95a3f6f045f803ead4946180b458fb8fbf49156c87696f62c1db1747ec71"
+    sha256 cellar: :any, arm64_linux:       "852fda7bab0d6b008916edfa448beb4d3d5bb24111295e69378d07c8ecfe8390"
+    sha256 cellar: :any, x86_64_linux:      "3f7e2e434d8ba30984ea8fd16a167e049975948a61499b79b5eba12d0cf9eedf"
   end
 
   depends_on "cmake" => :build
