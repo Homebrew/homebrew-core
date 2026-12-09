@@ -45,6 +45,8 @@ class Homebank < Formula
     depends_on "perl-xml-parser" => :build
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--with-ofx", *std_configure_args
     system "make", "install"
