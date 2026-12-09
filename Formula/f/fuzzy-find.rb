@@ -36,6 +36,8 @@ class FuzzyFind < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "593e66d2856edda48ca5deeede9473fcd2d0443436238659239a3ddbda483514"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "ff"
