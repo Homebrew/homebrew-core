@@ -6,6 +6,15 @@ class Leaker < Formula
   license "MIT"
   head "https://github.com/vflame6/leaker.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "35d09dcf10c87adc2220f88c79553bdee438e9a163f0b2fbf6f038ddd6c932a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49ae798a55a9f8d8f1846afd900571b69aab90f6d50e57b90a96c709070c6a89"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49ae798a55a9f8d8f1846afd900571b69aab90f6d50e57b90a96c709070c6a89"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49ae798a55a9f8d8f1846afd900571b69aab90f6d50e57b90a96c709070c6a89"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8cb63ae165bb9393f0e7873afde73bc1ff03270953d05c76312464765e8fbb19"
+    sha256 cellar: :any,                 x86_64_linux:      "bf69b132d7efd5cf5651ab75935bedec9a1ebb6cca75176b2af002dd99efc82e"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
