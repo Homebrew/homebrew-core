@@ -1,8 +1,8 @@
 class Sftpgo < Formula
   desc "Fully featured SFTP server with optional HTTP/S, FTP/S and WebDAV support"
   homepage "https://sftpgo.com/"
-  url "https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_src_with_deps.tar.xz"
-  sha256 "f6da983e8d35bb698e4d8e99120a61cf0234f90eed396950bbee1a58d705cbad"
+  url "https://github.com/drakkan/sftpgo/releases/download/v2.8.0/sftpgo_v2.8.0_src_with_deps.tar.xz"
+  sha256 "413835f3e5b5f3b8ef86b6c0ae9cbc5a8127e5ed12d1fdad5e6bd5a7e8b8ace3"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -11,12 +11,12 @@ class Sftpgo < Formula
   end
 
   bottle do
-    manifest_sha256 "379d786d651be1bd1d0910ea5141fc9a923d4a207a60fa5f252b42056cadc35c"
-    sha256 arm64_golden_gate: "a3a00bf433093cb5faa7057aafba86a792c6537b30657acdae05a2e5fbaf79f6"
-    sha256 arm64_tahoe:       "aab385c3774b92982d03b410320214dad0a8a1702b985bdb0aad9c611b083352"
-    sha256 arm64_sequoia:     "37dfa01a4bc2c0a398fb1dabd860169b270a606e811789efc9c14a33d9a7e6c1"
-    sha256 arm64_linux:       "6822969bb3d07c9fdb89b6f7325c9979548d9cc5f058055cd9c3066fe159cbee"
-    sha256 x86_64_linux:      "40f89cce30713c6eda608457fcbe1a59ff0c078ddc406b027c684ef24345aeb2"
+    manifest_sha256 "fbebcf1803c60eef6ab66f3a68d0d30fc313973ce5c25afd476939608e03a9a3"
+    sha256 arm64_golden_gate: "60e55e6af6d7430109f288eee29310214637c771446bb8cac1b6252f63abb3bf"
+    sha256 arm64_tahoe:       "dc472f6f576a01ab436041527d020a03ab2a9d319bd6f2fa7c9be41dc67a9610"
+    sha256 arm64_sequoia:     "3cabcbd9da9052901b4c8c637a1385fda9ad2df5ef28a7f55d6efd3ef492780f"
+    sha256 arm64_linux:       "21d965613b705008a90ed776775f4adab5672cbde72c7f2c19d9c4e29b3b7a7f"
+    sha256 x86_64_linux:      "2f9c506ad6704e5d89794a0ae390237f7438e2e51c572e0334d4b507e6e18583"
   end
 
   depends_on "go" => :build
