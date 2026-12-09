@@ -6,12 +6,12 @@ class Haraka < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4a4d22096508236213961be5dc23077b3fb24b4d8e90824157c49e6de80a5fcb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9eeab68d4354f4de0c6670fbea901f926e268712740e9f2db4241cfaf2b9d746"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eabaa3e884ebe2df17634f97af86afe058da41e86426aba6ef67aa0d01548e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8daffcba22e42a66e362ebc46e1e219b1150a5508e25617d485187a47036580c"
-    sha256 cellar: :any,                 arm64_linux:       "4d32c0893f17fc0334e2e043f59ab1912cfffdfbc079dfc392f56ca650b3f5f1"
-    sha256 cellar: :any,                 x86_64_linux:      "633bda787ecc31108b1c59d2b62fc0a43d13655a21c585138243a05c56e2d950"
+    manifest_sha256 "7a90546a5474ef824d12953e466c0dd3bb4c40d50c2c6975698af935f9fd9ada"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e043de34018ad481f779ee12a7efa20f4041f9823d96c241ed64ffd67202c39"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c252dc6960f9816bb7f4a4915291a16297fd0ac1d2f4442802d16f024829e747"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4aa0b8a3e20b0161fdbfd75e46ea2ad0561608c8b70ac7f58870b7cfad331ec9"
+    sha256 cellar: :any,                 arm64_linux:       "f099a03fa7d45d3bcb8ef497af982883f32ffeb0355d0debd96af46c806822b6"
+    sha256 cellar: :any,                 x86_64_linux:      "835f30354095e876012bf153ebebaae8500eb144556dabdf259dfa35d7f63df8"
   end
 
   depends_on "node"
