@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.55.00.tar.gz"
-  sha256 "44ae839e982532c176f685b16c318d4e03bac492fca2a758ed7c58aa7bebdb84"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.56.00.tar.gz"
+  sha256 "4314cc8298ced3cd737d16f3ce31e3ca8b1befa1d38d6024dd5972194ba0145b"
   license "Apache-2.0"
 
   livecheck do
@@ -66,13 +66,13 @@ class Gam < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz"
-    sha256 "143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1"
+    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
+    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
   end
 
   resource "google-api-core" do
-    url "https://files.pythonhosted.org/packages/30/7f/de31caaf439e7a0936d8434157da0b8b73510ea6b06787a7a2ecb136491e/google_api_core-2.45.0.tar.gz"
-    sha256 "d965b90fc29e1f8cd84a6e4af2154fd008dd6d74b5fd322e02c6b858cfcac355"
+    url "https://files.pythonhosted.org/packages/b1/6b/c9b7bef4568e90d61b4077dc6fe845f3f419d89bd342bc02ba8d869f720f/google_api_core-2.46.0.tar.gz"
+    sha256 "366e15efcac99677d83dc5f8abc3a533b9e41be771389624e307c44d60819f9b"
   end
 
   resource "google-api-python-client" do
