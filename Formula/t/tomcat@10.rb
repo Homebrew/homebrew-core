@@ -11,8 +11,8 @@ class TomcatAT10 < Formula
   end
 
   bottle do
-    manifest_sha256 "a6e1b97798e6bad0bcf9bd33ec80815cd7cfd7b953de55977754948d4c2e5cd1"
-    sha256 cellar: :any_skip_relocation, all: "7ed01d51a53e87d96cb73a776e4d46687a07fe01b9e77523b19b97b35bcffb99"
+    manifest_sha256 "9a7981279694846ae827051b39292f6e9f8c3d9d5c66e4a833a9a456380d2755"
+    sha256 cellar: :any_skip_relocation, all: "f6857fde1eaa2ba81f713b1318818716564483e4116c9a172c6c191c56a1c33c"
   end
 
   keg_only :versioned_formula
