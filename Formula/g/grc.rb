@@ -17,6 +17,8 @@ class Grc < Formula
 
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     # fix non-standard prefix installs
     inreplace "grc", "/usr/local/etc/", "#{etc}/"
