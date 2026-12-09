@@ -5,8 +5,8 @@ class Snapcraft < Formula
   homepage "https://snapcraft.io/"
   # Use git checkout so setuptools-scm and update-python-resources works
   url "https://github.com/canonical/snapcraft.git",
-      tag:      "9.2.2",
-      revision: "80d88ae7e43a4e8d244504fd2960c65d8fe0fa80"
+      tag:      "9.3.0",
+      revision: "779c4a78ecca78912614344523c8a4a0e6e270a0"
   license "GPL-3.0-only"
   head "https://github.com/canonical/snapcraft.git", branch: "main"
 
@@ -16,12 +16,12 @@ class Snapcraft < Formula
   end
 
   bottle do
-    manifest_sha256 "106d38b346e0506e1e77d35293491c852e79b2bc4bf89147547882b3da4f7b9e"
-    sha256 cellar: :any, arm64_golden_gate: "ae69cb3474ec5a34e769237901114a5b93fb2c3cd659c2265b0d3f5301e45d7a"
-    sha256 cellar: :any, arm64_tahoe:       "3ef9ea086138c2b9ff37dcab920b2eaed79094a76b1fd5e6c7d4fe0d3d33c007"
-    sha256 cellar: :any, arm64_sequoia:     "dab5f79d90b4459893d57c5392fb44fbb37da6852d75c9d0e1adcabc0d170a94"
-    sha256 cellar: :any, arm64_linux:       "999b3f17f5000f54c98722f8b06cee7aedf40a335573d4d288ad96f5de4fbf1c"
-    sha256 cellar: :any, x86_64_linux:      "c61cb9a098f4e4b95f9aca34b53eed12c505474a2c55d9865286e96caa40d693"
+    manifest_sha256 "3062c851a13b76b5d4fe7fd99514e6269dd91fe05ec6782d7473641b400ee4b2"
+    sha256 cellar: :any, arm64_golden_gate: "91a3a6af9076481c30ade90d97bf245ecfdd7ff85fbf7092cc4826a9d4d2e9aa"
+    sha256 cellar: :any, arm64_tahoe:       "8f9648102aff71bd6a3ce615b0463f90c4b6447b4ceb290b598189f7f9460891"
+    sha256 cellar: :any, arm64_sequoia:     "e9336549248a1f652ebaa543f0934fb26d9f186a6a53fc1a2ba64bbbaaf37dff"
+    sha256 cellar: :any, arm64_linux:       "4e70a79afa1bba7468707dfc6c0b9893d4ca2179a6f347e3643548a95b3bbc19"
+    sha256 cellar: :any, x86_64_linux:      "d2737fc29474cd299bb98f1c97dcce838a9b68db573b5aa8358ae2a1388acc58"
   end
 
   depends_on "certifi" => :no_linkage
@@ -59,8 +59,8 @@ class Snapcraft < Formula
   end
 
   resource "catkin-pkg" do
-    url "https://files.pythonhosted.org/packages/1c/7a/dcd7ba56dc82d88b3059a6770828388fc2e136ca4c5d79003f9febf33087/catkin_pkg-1.1.0.tar.gz"
-    sha256 "df1cb6879a3a772e770a100a6613ce8fc508b4855e5b2790106ddad4a8beb43c"
+    url "https://files.pythonhosted.org/packages/2e/d1/627732925ea73bbb2b00cfff2602026b4cad127d31522560a479f1a51ac1/catkin_pkg-1.1.1.tar.gz"
+    sha256 "475ddad4fd5c50f6b20a07af57e3376cf7ac9667ab3a0e170134cb8e2071aab9"
   end
 
   resource "charset-normalizer" do
@@ -94,8 +94,8 @@ class Snapcraft < Formula
   end
 
   resource "craft-parts" do
-    url "https://files.pythonhosted.org/packages/57/f1/fc775f1875ee33f0d51eb4e4c42e7347206eac85125f7e44a5bff22b0002/craft_parts-2.37.3.tar.gz"
-    sha256 "dba393c80fc0885d510108aa5958159e4c3917c0659143ba3059147affbe4645"
+    url "https://files.pythonhosted.org/packages/0a/78/f755dc85cc1972ab44dc0b6e1af2fe0b4cac9d71677ac28408e1d16c3913/craft_parts-2.38.3.tar.gz"
+    sha256 "9d4c95a5c32a889d4a51ddd1242356369a1452a1ee799d18a73d9332326c9874"
   end
 
   resource "craft-platforms" do
@@ -104,13 +104,13 @@ class Snapcraft < Formula
   end
 
   resource "craft-providers" do
-    url "https://files.pythonhosted.org/packages/90/5b/b4e8cb1d2eaa2978d2cda6b8cec6087c16fcd29b15d7221726c29b0c6006/craft_providers-3.8.2.tar.gz"
-    sha256 "ad3df3466c07920fb9944234cd8bbcb9b9b6d6781e4c9cdb90f77e4dec99cb70"
+    url "https://files.pythonhosted.org/packages/db/32/5bf27f9687a869a827169d9e0c0e0c51a294edc9a42472c201e3b1571108/craft_providers-3.8.3.tar.gz"
+    sha256 "460a5b9d4a705d4d83c651ace8453d2e0db0548f25a53605422ba99a9389b73b"
   end
 
   resource "craft-store" do
-    url "https://files.pythonhosted.org/packages/a4/fd/2013bd5b54a5b14c69ba63ce1c2210ac15d26603b7b5a912b793312f3f30/craft_store-3.4.0.tar.gz"
-    sha256 "c2552f3e0596e1d63b3076ac49e87664571fb87fa45065dffacde4c395f4b28e"
+    url "https://files.pythonhosted.org/packages/98/56/9b28047e4f4257148e291fa7d49cac8bca1c54ddc5d5853fb1a523674f7f/craft_store-3.5.0.tar.gz"
+    sha256 "83d2d7a00595db0468ff2b720f5030bf1e284c95dc6ddf5c039a5ca6407b50bb"
   end
 
   resource "distro" do
@@ -149,8 +149,8 @@ class Snapcraft < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jaraco-classes" do
@@ -334,13 +334,13 @@ class Snapcraft < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
-    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
+    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
+    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/73/eb/7e5f628ee2eb168fecbf8026de7856b2543d6d609cc85f086b9a91ac93d6/setuptools-84.1.0.tar.gz"
-    sha256 "23657205b63d4d31395ab917815247f694aafad28cd21316bf5fd45a51048ea0"
+    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
+    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
   resource "six" do
@@ -389,8 +389,8 @@ class Snapcraft < Formula
   end
 
   resource "zstandard" do
-    url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
-    sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+    url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
+    sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
 
   def install
