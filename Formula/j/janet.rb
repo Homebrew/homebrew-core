@@ -24,6 +24,8 @@ class Janet < Formula
     HOMEBREW_PREFIX/"lib/janet"
   end
 
+  deny_network_access!
+
   def install
     # Replace lines in the Makefile that attempt to create the `syspath`
     # directory (which is a directory outside the sandbox).
