@@ -25,6 +25,8 @@ class Jasper < Formula
   depends_on "cmake" => :build
   depends_on "jpeg-turbo"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DJAS_ENABLE_DOC=OFF
