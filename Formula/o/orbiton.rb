@@ -1,8 +1,8 @@
 class Orbiton < Formula
   desc "Fast and config-free text editor and IDE limited by VT100"
   homepage "https://roboticoverlords.org/orbiton/"
-  url "https://github.com/xyproto/orbiton/archive/refs/tags/v2.75.0.tar.gz"
-  sha256 "12fcbe320917f41c389146ece50e9627554da4023e15cf01a1516cc90ec19b29"
+  url "https://github.com/xyproto/orbiton/archive/refs/tags/v2.75.1.tar.gz"
+  sha256 "f433ccdce67e5e563cd4d5d55748a0df982eaf506e76ba8bb90cf10c93615f76"
   license "BSD-3-Clause"
   head "https://github.com/xyproto/orbiton.git", branch: "main"
 
