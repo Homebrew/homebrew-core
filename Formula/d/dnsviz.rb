@@ -52,6 +52,8 @@ class Dnsviz < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     # TODO: Remove when PyGraphviz discovers nonstandard Graphviz prefixes.
     # https://github.com/pygraphviz/pygraphviz/issues/630
