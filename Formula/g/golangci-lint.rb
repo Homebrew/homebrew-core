@@ -2,8 +2,8 @@ class GolangciLint < Formula
   desc "Fast linters runner for Go"
   homepage "https://golangci-lint.run/"
   url "https://github.com/golangci/golangci-lint.git",
-      tag:      "v2.15.0",
-      revision: "25c5369a93aacb8cccea0d46e1569ca4a194564d"
+      tag:      "v2.16.0",
+      revision: "4142a21e995c290ebc506d2009f7d12be660f01d"
   license "GPL-3.0-only"
   head "https://github.com/golangci/golangci-lint.git", branch: "main"
 
