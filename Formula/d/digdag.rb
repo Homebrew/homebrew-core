@@ -20,6 +20,8 @@ class Digdag < Formula
 
   depends_on "openjdk@11"
 
+  deny_network_access!
+
   def install
     libexec.install "digdag-#{version}.jar"
     bin.write_jar_script libexec/"digdag-#{version}.jar", "digdag", java_version: "11"
