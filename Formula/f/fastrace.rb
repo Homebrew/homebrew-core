@@ -16,6 +16,8 @@ class Fastrace < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9085419115cfb56b6b9f296442071c81da92b8d1d416f575e643d40f64e02be9"
   end
 
+  allow_network_access! :test
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end
