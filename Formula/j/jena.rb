@@ -17,6 +17,8 @@ class Jena < Formula
   conflicts_with "samba", because: "both install `tdbbackup` binaries"
   conflicts_with "tdb", because: "both install `tdbbackup`, `tdbdump` binaries"
 
+  deny_network_access!
+
   def install
     env = {
       JAVA_HOME: formula_opt_prefix("openjdk"),
