@@ -11,12 +11,12 @@ class Icloudpd < Formula
   head "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2d70c2bcfc93a88c196d03ec264cd82b2cef6ff57e5e6474d98482ad2b49cb78"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b317a6707900e5b227278e70001feaaf77c6ec9b200f768e57da334bce7baaee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba71b73548e516b846f41f4c5cb48d5563161f397d7831f25774c54703c11619"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c652e49416bc9a70bd5d593bb36989cd0e87312e84ccb021e91d071f95b1565"
-    sha256 cellar: :any,                 arm64_linux:       "924da9d34e00fed1f1d7380b57bc93d4ee2a1f0c2ff33ba1510785ab21e1be0b"
-    sha256 cellar: :any,                 x86_64_linux:      "31431cca318fbc8f999d79e9f5f014c50bfe2834b53c411689c662c9c8f4b088"
+    manifest_sha256 "50f4d252fe8ae995ef2a77bd4df2dfe9c547e90e3279fa7cfd61bb9ea446159a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04c214ff8e7aac0ec7dccebda007619ab6849eb702252430f4e4e070bd16e22b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7c9b78c8ec76241771f068a61ebef16a241f3b8183554d70c543ef9c12ee33c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e09c999da77c708c331ea34538abec45d193a1a26456d751bbff042180d3e916"
+    sha256 cellar: :any,                 arm64_linux:       "f6ffa8569a7aff2b0748b594278c91dd118f6c659aed3f176d74db89459bf139"
+    sha256 cellar: :any,                 x86_64_linux:      "90b30b747681884d2179ccca000e4d3c57b5237f19ebc63cada9a89c27058c71"
   end
 
   depends_on "certifi" => :no_linkage
