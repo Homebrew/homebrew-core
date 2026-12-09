@@ -2,8 +2,8 @@ class Ffmate < Formula
   desc "FFmpeg automation layer"
   homepage "https://docs.ffmate.io"
   url "https://github.com/welovemedia/ffmate.git",
-      tag:      "v2.2.0",
-      revision: "1d2fcdf243fe0b763454cd148c63d8c3988c2ec7"
+      tag:      "v2.3.0",
+      revision: "ba4ce41b316be38152ba25ab96842dd26917fe93"
   license "AGPL-3.0-only"
 
   bottle do
