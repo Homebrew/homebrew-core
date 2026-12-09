@@ -26,6 +26,8 @@ class Dscanner < Formula
 
   depends_on "ldc" => :build
 
+  deny_network_access!
+
   def install
     system "make", "all", "DC=ldc2"
     bin.install "bin/dscanner"
