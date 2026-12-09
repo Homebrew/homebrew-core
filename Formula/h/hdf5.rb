@@ -35,6 +35,8 @@ class Hdf5 < Formula
 
   conflicts_with "hdf5-mpi", because: "hdf5-mpi is a variant of hdf5, one can only use one or the other"
 
+  deny_network_access!
+
   def install
     # Avoid c/c++ shims in settings files
     inreplace_c_files = %w[
