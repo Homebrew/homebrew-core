@@ -39,6 +39,8 @@ class LxiTools < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     ENV["DESTDIR"] = "/"
     system "meson", "setup", "build", *std_meson_args
