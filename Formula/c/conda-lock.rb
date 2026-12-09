@@ -267,6 +267,8 @@ class CondaLock < Formula
     sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     without = ["zstandard"]
     without += OS.mac? ? ["jeepney", "secretstorage"] : ["xattr"]

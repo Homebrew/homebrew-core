@@ -20,6 +20,8 @@ class Connect < Formula
     sha256 cellar: :any,                 x86_64_linux:      "600656245fe4d5159334aa95abed48524f75126c743d551688380d5f1789815d"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "connect"

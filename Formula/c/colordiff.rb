@@ -18,6 +18,8 @@ class Colordiff < Formula
 
   depends_on "coreutils" => :build # GNU install
 
+  deny_network_access!
+
   def install
     man1.mkpath
     system "make", "INSTALL=ginstall",

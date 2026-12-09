@@ -13,6 +13,8 @@ class CondaZshCompletion < Formula
 
   uses_from_macos "zsh" => :test
 
+  deny_network_access!
+
   def install
     zsh_completion.install "_conda"
   end

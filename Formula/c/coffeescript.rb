@@ -15,6 +15,8 @@ class Coffeescript < Formula
 
   conflicts_with "cake", because: "both install `cake` binaries"
 
+  deny_network_access!
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")

@@ -27,6 +27,8 @@ class Compiledb < Formula
     sha256 "ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
