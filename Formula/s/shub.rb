@@ -9,12 +9,12 @@ class Shub < Formula
   head "https://github.com/scrapinghub/shub.git", branch: "master"
 
   bottle do
-    manifest_sha256 "62498586037973926db94625a6d44e36db0e48816bd0d4d5af322c705829d5c4"
-    sha256 cellar: :any, arm64_golden_gate: "7f46bd1bede4980dc8caccfe48b6f71204941771cb22127325a2110ab85de400"
-    sha256 cellar: :any, arm64_tahoe:       "cd9ff0011163011b29e85e9c302a78c9a45a5017924c9ed77627154b7f7c6521"
-    sha256 cellar: :any, arm64_sequoia:     "4d71fbb076a90c20fad7aebbada1eabd6ea0c986d7810ece95147fad74a12c38"
-    sha256 cellar: :any, arm64_linux:       "93f0ee7e0752d0affded3f0689c811063623e8c095a47f9319ffedec1d1498e1"
-    sha256 cellar: :any, x86_64_linux:      "94f89911d8cb1a51d19201cb73e4aebf60ab4dd3a3962158cd367bc108f92757"
+    manifest_sha256 "a2a306cf41a0845c9be35acfe3e0582ec6d6723c1498886230670d452fa89e78"
+    sha256 cellar: :any, arm64_golden_gate: "2ca90c61b4fb5fe16001e81cdf1f9c9ff18dcf9e5bfb3e2711d6fe135c8b1d2e"
+    sha256 cellar: :any, arm64_tahoe:       "272d3d948d6f2d2b27fc09caa59aa5e38046f8c56d7c5fb0fe204616ceca4f26"
+    sha256 cellar: :any, arm64_sequoia:     "e8da77644a3550847c5a48adc567a72d27728a2adeb23146d6cd58663b61cc03"
+    sha256 cellar: :any, arm64_linux:       "d476d3af7b339b6d2cc2c84dba565bbc480c5a0de94c1c6cc978c3c6551d4ae3"
+    sha256 cellar: :any, x86_64_linux:      "158c4e82ddba642bdc9ee1e38fe53865631941713d8efb76fabfc623c966927a"
   end
 
   depends_on "certifi" => :no_linkage
