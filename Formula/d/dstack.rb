@@ -631,6 +631,8 @@ class Dstack < Formula
     sha256 "cf75fc2ea5effb0f9342d7de7619b736f2a7d4b223331a53e296863a286e9dcb"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
