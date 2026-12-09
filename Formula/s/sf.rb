@@ -1,8 +1,8 @@
 class Sf < Formula
   desc "Command-line toolkit for Salesforce development"
   homepage "https://developer.salesforce.com/tools/salesforcecli", browsed: "2026-09-05"
-  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.160.6.tgz"
-  sha256 "365133f83a64ac3a6edb9daf4cddf8f14ae0dfd390cd320a8208491677ebfbb5"
+  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.161.16.tgz"
+  sha256 "a4d558bf816c5612627196e8cb11c565dc0f4ad612d8217da104d58396f822ad"
   license "BSD-3-Clause"
 
   livecheck do
@@ -22,6 +22,13 @@ class Sf < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Remove incompatible pre-built binaries
+    os = OS.kernel_name.downcase
+    arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s
+    node_modules = libexec/"lib/node_modules/@salesforce/cli/node_modules"
+    node_modules.glob("bare-{buffer,fs,path,url}/prebuilds/*")
+                .each { |dir| rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}" }
   end
 
   test do
