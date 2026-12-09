@@ -28,6 +28,8 @@ class Hevea < Formula
   depends_on "ocamlbuild" => :build
   depends_on "ocaml"
 
+  deny_network_access!
+
   def install
     ENV["PREFIX"] = prefix
     system "make"
