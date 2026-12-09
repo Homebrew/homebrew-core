@@ -15,6 +15,8 @@ class ImessageRuby < Formula
   depends_on :macos # uses Message.app
   depends_on "ruby"
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 
