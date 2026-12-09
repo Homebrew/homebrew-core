@@ -1,8 +1,8 @@
 class RapidfuzzCpp < Formula
   desc "Rapid fuzzy string matching in C++ using the Levenshtein Distance"
   homepage "https://rapidfuzz.github.io/rapidfuzz-cpp/"
-  url "https://github.com/rapidfuzz/rapidfuzz-cpp/archive/refs/tags/v3.3.5.tar.gz"
-  sha256 "69173da12b8054cb5120d9674de167f0ccea5375af53b3533f876eea4bda16d2"
+  url "https://github.com/rapidfuzz/rapidfuzz-cpp/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "3a5883dfc160f8e28f9e9e8e9a43a279c13bf9ff9f40aaeb22d595e4f596c3a1"
   license "MIT"
   head "https://github.com/rapidfuzz/rapidfuzz-cpp.git", branch: "main"
 
