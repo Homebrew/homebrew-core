@@ -24,6 +24,8 @@ class Dnsmasq < Formula
 
   depends_on "pkgconf" => :build
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
