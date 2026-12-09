@@ -13,6 +13,8 @@ class Jpdfbookmarks < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["jpdfbookmarks.jar", "lib"]
     bin.write_jar_script libexec/"jpdfbookmarks.jar", "jpdfbookmarks"
