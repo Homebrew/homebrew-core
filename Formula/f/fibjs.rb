@@ -37,6 +37,8 @@ class Fibjs < Formula
     cause "Upstream does not support gcc."
   end
 
+  deny_network_access!
+
   def install
     # Fix to avoid fdopen() redefinition for vendored `zlib`
     # Issue ref: https://github.com/fibjs/fibjs/issues/793
