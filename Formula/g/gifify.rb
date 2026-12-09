@@ -17,6 +17,8 @@ class Gifify < Formula
 
   uses_from_macos "bc-gh"
 
+  deny_network_access!
+
   def install
     bin.install "gifify.sh" => "gifify"
   end
