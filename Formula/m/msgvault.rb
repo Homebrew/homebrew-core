@@ -1,18 +1,18 @@
 class Msgvault < Formula
   desc "Archive a lifetime of email and chat with offline search and analytics"
   homepage "https://github.com/kenn-io/msgvault"
-  url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "a751a9d20b13cd23195deb1796e45f81ef5bf0742122f5d056321fb53f14fa03"
+  url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.27.0.tar.gz"
+  sha256 "674f00a6e9f45eb467c0c8bcc3fcc6c2f154b7f46a98212766e8069e36d055c1"
   license "MIT"
   head "https://github.com/kenn-io/msgvault.git", branch: "main"
 
   bottle do
-    manifest_sha256 "072735c7b30e8a2f50572cb6809da999381717aeec5059799f929194bf61bfce"
-    sha256 cellar: :any, arm64_golden_gate: "7ce67b70112ac84a4950825dbd29e2efc1c39b27b45003e40fd1a3fa50b91b1d"
-    sha256 cellar: :any, arm64_tahoe:       "05401f08158b718456190d56e2db958d7689f2b78df1997081bdd75d217387f4"
-    sha256 cellar: :any, arm64_sequoia:     "f282becf993ba1afb9aad08c42f9cfb724e4e21fc31f3a7ae3994d9c820b72b8"
-    sha256 cellar: :any, arm64_linux:       "04c73cb28cfa041f353b31c24371dbae78bdc9130d04c8e6041a4bb8be994d2a"
-    sha256 cellar: :any, x86_64_linux:      "459480a2b94647efc3d3773f2b5179910175eb6567a3f8a2db4e3f8ec408e294"
+    manifest_sha256 "3dde5d315737bc34abc0d91e90d05ffddb17ddf5160a3c4c1b3c8188bef2e8e4"
+    sha256 cellar: :any, arm64_golden_gate: "09c6776c71ad557143f7c5509204cae6f86a6b484f00e5e44c2660b3bc44e3f3"
+    sha256 cellar: :any, arm64_tahoe:       "bffba2f1cf81255569c33b806865cf49bab6f89e2c3620349dc482f1bb0324be"
+    sha256 cellar: :any, arm64_sequoia:     "6ca501ea126c23514c6c92389937bcfe5e798e23ca500650ed4d6e25dcb512f2"
+    sha256 cellar: :any, arm64_linux:       "76d2ea8766897ed0d9ea5732240343e05abc415f1ca01ea1e08b0f6cfb83ab18"
+    sha256 cellar: :any, x86_64_linux:      "973fd698ea2e82399ee9c5f4e48381470c690b8e9254e305d2c019a704aab0d9"
   end
 
   depends_on "bun" => :build
