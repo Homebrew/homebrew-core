@@ -1,8 +1,8 @@
 class Libgr < Formula
   desc "GR framework: a graphics library for visualisation applications"
   homepage "https://gr-framework.org/"
-  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.27.tar.gz"
-  sha256 "970cec765c4ef655b428d8af563edfadf21b733aa0530cf7e90ed18b913ee7b0"
+  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.28.tar.gz"
+  sha256 "cab04a57869e41a47211f3b282957df730356ec298be00b4b883d9624e589e10"
   license "MIT"
 
   bottle do
@@ -38,10 +38,6 @@ class Libgr < Formula
   deny_network_access!
 
   def install
-    # FIXME: macOS 27 SDK's `XPC_INLINE` uses `inline`, which the plugin's strict C90 rejects
-    inreplace "CMakeLists.txt", "quartzplugin\n    PROPERTIES C_STANDARD 90",
-                                "quartzplugin\n    PROPERTIES C_STANDARD 99"
-
     system "cmake", "-S", ".", "-B", "build", "-DGR_PREFER_XCODEBUILD=OFF",
                                               "-DCMAKE_INSTALL_RPATH=#{rpath}",
                                               *std_cmake_args
