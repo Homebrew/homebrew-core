@@ -45,6 +45,8 @@ class Huexpress < Formula
   # upstream bug report, https://github.com/kallisti5/huexpress/issues/19
   patch :DATA
 
+  deny_network_access!
+
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`
     # multiple definition of `XBuf'; src/osd_sdl_machine.o:../src/osd_sdl_machine.c:13: first defined here
