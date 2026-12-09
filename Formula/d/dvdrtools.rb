@@ -45,6 +45,8 @@ class Dvdrtools < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     # Fix compile with newer Clang
     if DevelopmentTools.clang_build_version >= 1403
