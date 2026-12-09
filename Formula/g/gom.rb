@@ -31,6 +31,8 @@ class Gom < Formula
   depends_on "glib"
   depends_on "sqlite" # indirect dependency via glib
 
+  deny_network_access!
+
   def install
     site_packages = prefix/Language::Python.site_packages(python3)
 
