@@ -36,6 +36,8 @@ class Libpointing < Formula
     depends_on "systemd"
   end
 
+  deny_network_access!
+
   def install
     # Fix packaging scripts to be compatible with Python 3
     scripts = %w[building-and-packaging/linux/prepare building-and-packaging/mac/prepare]
