@@ -1,8 +1,8 @@
 class LettaCode < Formula
   desc "Memory-first coding agent"
   homepage "https://docs.letta.com/letta-code"
-  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.94.tgz"
-  sha256 "1cbad8fe793dcf4ede5e6f09d9b84931819b40441ed482aa6237e0add3bae8b9"
+  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.97.tgz"
+  sha256 "b9785de9d90e0b0761593f01f7f0031b13d189f8c9f5331e6cde471341a83394"
   license "Apache-2.0"
 
   bottle do
@@ -25,8 +25,8 @@ class LettaCode < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
 
     livecheck do
       url :url
