@@ -14,6 +14,8 @@ class Fpp < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     rm_r(buildpath/"src/tests")
     # we need to copy the bash file and source python files
