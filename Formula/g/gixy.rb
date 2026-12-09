@@ -8,12 +8,12 @@ class Gixy < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "0c2a926aa7137d7212f8eedfb2004e929f5243908bb5ee4f7deab1b85050f1d9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5f4ca46afa6754597207f1e41e709138253051c969471b1b7b3596a1aa52b27"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab6dae70e56ab24593344dbbaa0444e84af6d0d2e2a474bcfaba86443033336a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34dfa4ef40e8d08e304f665a338fdd06e3578104a00a42768073d43e3c31b757"
-    sha256 cellar: :any,                 arm64_linux:       "cee0193a157695bdb57e7ae94a5267468960362cb4132ce09b00cf355d651836"
-    sha256 cellar: :any,                 x86_64_linux:      "73aefaac4831ab8a9a492f5c48218d8cbf521b446dd0b527e195f003d26ab037"
+    manifest_sha256 "5671597d0ef5b2b4e16b03bb0acaf450894e0f51360b71360b482df9edd5f5fa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4efbb7efed56d4c5e7e526e6cb0c6d7831566d60d1e4ddb4d72cfea2e35b8a4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19b98c6df6af08fe5c641194a4216a514f43130e90a54040a8aec315b31d4479"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb3c4bd69191a0aa8207f4988c1e70f2d9c634d8b2e21fe06ecde579d173703c"
+    sha256 cellar: :any,                 arm64_linux:       "7b207f17a19f9474748c3b79c536a4ffabbe736a247c4d9c33bdeac28417a5e8"
+    sha256 cellar: :any,                 x86_64_linux:      "17e59130648c8f25085b88220d3e4aeec9d46365b0424b7c2cd377a2cca78a78"
   end
 
   depends_on "python@3.15"
