@@ -1,8 +1,8 @@
 class Proteinortho < Formula
   desc "Detecting orthologous genes within different species"
   homepage "https://gitlab.com/paulklemm_PHD/proteinortho"
-  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.7/proteinortho-v6.3.7.tar.gz"
-  sha256 "9ebc51af7f9653a24d93cb930afebf4fbc3df5be088c121ddf56928556187830"
+  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.8/proteinortho-v6.3.8.tar.gz"
+  sha256 "3e1c8ea935d39e52e58dcacbba2ac61a5f03b61a2544cb6f2851ef7b621ca27e"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -24,14 +24,16 @@ class Proteinortho < Formula
   end
 
   resource "DBI" do
-    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.647.tgz"
-    sha256 "0df16af8e5b3225a68b7b592ab531004ddb35a9682b50300ce50174ad867d9aa"
+    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+    sha256 "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
   end
 
   resource "DBD::SQLite" do
     url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.78.tar.gz"
     sha256 "efbad7794bafaa4e7476c07445a33bbfe1040e380baa3395a02635eebe3859d5"
   end
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
