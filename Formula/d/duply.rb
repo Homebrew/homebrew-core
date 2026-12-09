@@ -17,6 +17,8 @@ class Duply < Formula
 
   depends_on "duplicity"
 
+  deny_network_access!
+
   def install
     bin.install "duply"
   end
