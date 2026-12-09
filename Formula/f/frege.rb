@@ -30,6 +30,8 @@ class Frege < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "frege#{version}.jar"
     bin.write_jar_script libexec/"frege#{version}.jar", "fregec"
