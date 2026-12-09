@@ -11,9 +11,9 @@ class Libabigail < Formula
   end
 
   bottle do
-    manifest_sha256 "cec86a118197a73df7010c3525e1decc753003d8a939170221c5052c8f9e5628"
-    sha256 arm64_linux:  "f28aacd2d5887bede070f4ae345e99114d1c058d57ac2d23eb2195db5b1399a1"
-    sha256 x86_64_linux: "f5aad51d85c699340453f05265295b0b640a870ef1934d95f688b5bd4f427f55"
+    manifest_sha256 "d3531e73d5b6b2e972c85fd58d8d5af77d8c45d6e586f3baad5f1fbca5eab8cf"
+    sha256 arm64_linux:  "ed5f6ed67230c3ea6da75c253505674da7ad5635d230b682b1eaaf31b48b0d81"
+    sha256 x86_64_linux: "2b56793afdac2041d7094b7629437afe70cf8e11bb77f38473d630822e3d3044"
   end
 
   head do
