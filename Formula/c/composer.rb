@@ -1,8 +1,8 @@
 class Composer < Formula
   desc "Dependency Manager for PHP"
   homepage "https://getcomposer.org/"
-  url "https://getcomposer.org/download/2.11.3/composer.phar"
-  sha256 "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec"
+  url "https://getcomposer.org/download/2.11.4/composer.phar"
+  sha256 "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de"
   license "MIT"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Composer < Formula
   end
 
   bottle do
-    manifest_sha256 "29c91e705e2d1e08a6dac9990c11f8ef6ce92d5b3aad3cafe2393fbca9aa7760"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c39fe505d8cd811977c12ddf0ab9c973a3a54d8e1330950b4b29069eeac4b8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c39fe505d8cd811977c12ddf0ab9c973a3a54d8e1330950b4b29069eeac4b8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c39fe505d8cd811977c12ddf0ab9c973a3a54d8e1330950b4b29069eeac4b8e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "15bb890c4482eb1a4339ef9b0b8fea0c03ecd807be3f9307584652578de2da9b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "15bb890c4482eb1a4339ef9b0b8fea0c03ecd807be3f9307584652578de2da9b"
+    manifest_sha256 "556e026c6c7066ef684f995a3a83bd64c074552dbf0084e1e6ee30d8504482bb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4db4f6b0c271b39c4ff487c9b8993215ecb8cc2e7073233c42790dce2825550"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4db4f6b0c271b39c4ff487c9b8993215ecb8cc2e7073233c42790dce2825550"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4db4f6b0c271b39c4ff487c9b8993215ecb8cc2e7073233c42790dce2825550"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "339e7ea275c625b4c2e07ea08ed4b8e34e5abc61ef01f3467406ed9ad595d734"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "339e7ea275c625b4c2e07ea08ed4b8e34e5abc61ef01f3467406ed9ad595d734"
   end
 
   depends_on "php"
