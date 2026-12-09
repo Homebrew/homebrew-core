@@ -52,6 +52,8 @@ class Libgweather < Formula
     sha256 "6fac60bd832782bf65f8e2d47e9a33de79a1c5bae9dacdd0e414bf465b3b52a2"
   end
 
+  deny_network_access!
+
   def install
     resource("gweather-locations").stage do
       system "meson", "setup", "build", *std_meson_args
