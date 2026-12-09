@@ -30,6 +30,8 @@ class Libcss < Formula
   depends_on "libparserutils"
   depends_on "libwapcaplet"
 
+  deny_network_access!
+
   def install
     args = %W[
       NSSHARED=#{Formula["netsurf-buildsystem"].opt_pkgshare}
