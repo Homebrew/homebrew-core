@@ -15,6 +15,8 @@ class Diceware < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources
     man1.install "diceware.1"
