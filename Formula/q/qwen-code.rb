@@ -1,17 +1,17 @@
 class QwenCode < Formula
   desc "AI-powered command-line workflow tool for developers"
   homepage "https://github.com/QwenLM/qwen-code"
-  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.6.tgz"
-  sha256 "cdab5de18075b82f76d9c5f41aa9b91e931f6831174807b06f31845f6ebaebba"
+  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.7.tgz"
+  sha256 "b88af82c858d6adc0f60da7e57a621e30f18a32fb59185812e77498e6dba2af1"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "917b2be0c842dc737e7f9791d260baec5df1251150c5d0bc10c677983dd9dc5d"
-    sha256               arm64_golden_gate: "b31138eb977e6668e2ca136c05ea734a12795c277f87af7522e3914496095449"
-    sha256               arm64_tahoe:       "b31138eb977e6668e2ca136c05ea734a12795c277f87af7522e3914496095449"
-    sha256               arm64_sequoia:     "b31138eb977e6668e2ca136c05ea734a12795c277f87af7522e3914496095449"
-    sha256 cellar: :any, arm64_linux:       "1b4dd5caf3e9e315fd77fb731a73b643c329ce04df58b8981225d15d8677bd5e"
-    sha256 cellar: :any, x86_64_linux:      "beb23fe590a6312b3c3c2bb6d64b0c9a545e02f3df961158332cf4230c0c8269"
+    manifest_sha256 "6ad5f98be9efd11e9f6e2770273759f5c67bb6f7e3e084c4969c5a5b17ecab4b"
+    sha256               arm64_golden_gate: "687bbfd059dae8614f3697803ba4bd490e4537ce9ac03da223974cf337dc2e20"
+    sha256               arm64_tahoe:       "687bbfd059dae8614f3697803ba4bd490e4537ce9ac03da223974cf337dc2e20"
+    sha256               arm64_sequoia:     "687bbfd059dae8614f3697803ba4bd490e4537ce9ac03da223974cf337dc2e20"
+    sha256 cellar: :any, arm64_linux:       "e0bf914d063c8f4fd88b0e71f82fe7e9ea899ee12b5519b12047445048c7f8fa"
+    sha256 cellar: :any, x86_64_linux:      "13102ee491d990faeef738c2a5b7c51d54f6db7e718d1cb093eb3ed07a9acf00"
   end
 
   depends_on "node"
