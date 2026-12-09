@@ -7,12 +7,12 @@ class Dotnet < Formula
 
   stable do
     # Source-build tag announced at https://github.com/dotnet/source-build/discussions
-    url "https://github.com/dotnet/dotnet/releases/download/v11.0.100/release.json"
-    sha256 "007b0ad9b0cf567e35fab4db99fd01310e906e8566f57b437141ca314edc30cd"
+    url "https://github.com/dotnet/dotnet/releases/download/v11.0.101/release.json"
+    sha256 "8a7aba83972bfe6e61e9be96e3523c886049a20f4ec62a2522ef699014dcc8c8"
 
     resource "src" do
-      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.100.tar.gz"
-      sha256 "d133a74d6bb0b7eccdbfc96bf81950767691c08f88f9e25a374de92ab4d31b34"
+      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.101.tar.gz"
+      sha256 "9c4b9e31a3246e914aa7a854771981abea6eeb7dd0f635c42fe42694e4a70149"
 
       livecheck do
         formula :parent
@@ -28,8 +28,8 @@ class Dotnet < Formula
     end
 
     resource "1xx" do
-      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.100.tar.gz"
-      sha256 "d133a74d6bb0b7eccdbfc96bf81950767691c08f88f9e25a374de92ab4d31b34"
+      url "https://github.com/dotnet/dotnet/archive/refs/tags/v11.0.101.tar.gz"
+      sha256 "9c4b9e31a3246e914aa7a854771981abea6eeb7dd0f635c42fe42694e4a70149"
 
       livecheck do
         url "https://github.com/dotnet/dotnet/releases/download/v#{LATEST_VERSION}/release.json"
@@ -72,8 +72,8 @@ class Dotnet < Formula
     end
 
     resource "1xx-manifest" do
-      url "https://github.com/dotnet/dotnet/releases/download/v11.0.100/release.json"
-      sha256 "007b0ad9b0cf567e35fab4db99fd01310e906e8566f57b437141ca314edc30cd"
+      url "https://github.com/dotnet/dotnet/releases/download/v11.0.101/release.json"
+      sha256 "8a7aba83972bfe6e61e9be96e3523c886049a20f4ec62a2522ef699014dcc8c8"
 
       livecheck do
         url "https://github.com/dotnet/dotnet/releases/download/v#{LATEST_VERSION}/release.json"
@@ -106,12 +106,12 @@ class Dotnet < Formula
   end
 
   bottle do
-    manifest_sha256 "eb3d76946adeb09c590b99010a02bb197279eea5f2e093839ef1b17711240ed9"
-    sha256 cellar: :any, arm64_golden_gate: "c4655631dba711425bf87101607ad64d93d3dc0d893305ef2cca21bf3b424ac3"
-    sha256 cellar: :any, arm64_tahoe:       "45d7cd5cdba40f600ca0267f018f7923cd302ea41d661abb76b723940866ef4e"
-    sha256 cellar: :any, arm64_sequoia:     "60064902141f586b7b67968d0c2c37671340c28adde3ee8e99745639e86108da"
-    sha256 cellar: :any, arm64_linux:       "452c9c63db77f394201c2c4f93e99cc155f354977b997ce393a620ecabee85f4"
-    sha256 cellar: :any, x86_64_linux:      "115b6501fd45383a2da38e4e77458fdaac59cf8106e510012b69e187506087f9"
+    manifest_sha256 "f208c0e2a9082e5290ce8ed0cbeb5d528a628044b21e941c8448b1fe4330d076"
+    sha256 cellar: :any, arm64_golden_gate: "132b489bb349470d365f734fa8d12cb408739a61796035dce89373c43a8313f8"
+    sha256 cellar: :any, arm64_tahoe:       "be3f339337a98eb16e32621fb2eb5ca25d64a99edf062682942ff4dee0e77718"
+    sha256 cellar: :any, arm64_sequoia:     "06a57215dcfaf4a375ad56f364859da4bcb4898a64372ce18db58dfe6228c32d"
+    sha256 cellar: :any, arm64_linux:       "438d8c0ec8ada7aa0bd1a046af20bb4edf8ffc75f6ab506b45e34663311456b3"
+    sha256 cellar: :any, x86_64_linux:      "df5c6c82b5cafd5d0c0daaa8ac184e14d981c1335b6889b3f8e8059a62eec136"
   end
 
   head do
@@ -155,8 +155,8 @@ class Dotnet < Formula
   end
 
   resource "docfx", :test do
-    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.81.0.tar.gz"
-    sha256 "55b492cab70a7f883ea5e9a7a134a23d25d70e97153b61d1083ad6b5fa6e2d68"
+    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.82.0.tar.gz"
+    sha256 "e7aa596c5fc0b5918cda1f427e6559e17aa2d3aa2e5d24af282011d0621ebef7"
 
     livecheck do
       url "https://formulae.brew.sh/api/formula/docfx.json"
