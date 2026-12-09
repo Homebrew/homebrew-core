@@ -23,6 +23,8 @@ class LibgeditGfls < Formula
   depends_on "glib"
   depends_on "gtk+3"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dgtk_doc=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
