@@ -29,6 +29,8 @@ class Javacc < Formula
   depends_on "ant" => :build
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     system "ant"
     libexec.install "target/javacc.jar"
