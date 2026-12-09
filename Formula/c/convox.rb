@@ -1,8 +1,8 @@
 class Convox < Formula
   desc "Command-line interface for the Convox PaaS"
   homepage "https://convox.com/"
-  url "https://github.com/convox/convox/archive/refs/tags/3.26.1.tar.gz"
-  sha256 "429b9ba0b119273d374c4ce200b36a1e5889d927dbc847250bb412bc908fcabb"
+  url "https://github.com/convox/convox/archive/refs/tags/3.26.2.tar.gz"
+  sha256 "37112d671c1fc7a3bc63abbd9cf631b57c0da3f9351f9279d90a9aaefd067201"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/convox/convox.git", branch: "master"
@@ -13,12 +13,12 @@ class Convox < Formula
   end
 
   bottle do
-    manifest_sha256 "45ad227828a0cf5792e4ac2b8ef07d055cf14b4056792d1530d9bbc50923f677"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb14282bd266171bbbb5444e3a54c1091b022520dd1948bccd719dd8562b2a5a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5fe5d017451ee1a2e36a85704d2cc2a4f4f917f52b066eca4aaf07246948bedc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d4f91718d01a7d70ebcfee5343000adeb16d7bf14db530e34764dc53add3fa6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ffeb89a1c3a4db9ce48960223e578df1dd8bb2c3c2e98da0cdfa7c987f9a44f5"
-    sha256 cellar: :any,                 x86_64_linux:      "6dfede8650c6901514d0a7ac8777172b6afdfef431600e71344f8e1f7dc4c4f8"
+    manifest_sha256 "d9e7cdd6f8a812504991b532043cd4af18d6638918ec888329b9502109f7aa0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d981062328396be78559a010b4d69f317c00f3900c3756dbfb16efc19ee8be16"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2fd255830cb4cdef94f092bb4fd625f3eba6bbc28fd529719eb1dd440a604902"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2666f818130e7d375540bf203926873b7460c86b42c2c1ec5a7da9e810a163b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ed0aa00466229d1492cef1bb0d71ea55d7642d3b5c65b767f3124c14b1765c8b"
+    sha256 cellar: :any,                 x86_64_linux:      "709e4a6e36fe3f8900218b9cada373bded74e50baab23b8b8f72440ee5040180"
   end
 
   depends_on "go" => :build
