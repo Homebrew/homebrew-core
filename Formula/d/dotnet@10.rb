@@ -15,12 +15,12 @@ class DotnetAT10 < Formula
   end
 
   bottle do
-    manifest_sha256 "ad38172d3533dce23f11b05ca4f09bb5f8cf0b14d5bd468c678a66385a0de117"
-    sha256 cellar: :any, arm64_golden_gate: "3b820aad1ba0859db5ab9b5cba4678f7eacc92862715c6c89a537e556dc83e4f"
-    sha256 cellar: :any, arm64_tahoe:       "a0846d2bd5c5577b3bb8c58e4b9b8a21a5ce96f0dad568c54e178faa5482ed2b"
-    sha256 cellar: :any, arm64_sequoia:     "157118d4c8d95d6cdd7552309e17dad712b2ceaeda8e6b5db053b7d8df4b1294"
-    sha256 cellar: :any, arm64_linux:       "8f509716a7b697be5ce25b6012ff6367e64e87b7bbfe605c4f8c10ddb008099b"
-    sha256 cellar: :any, x86_64_linux:      "3eb4b72e4e4984063ba55c0b50995de2580c3dab4fcee698972e959175aa2492"
+    manifest_sha256 "5ccaa8d4aed95477d1c1a08dc38ebc03a9d1e70bf4efa2b7b6bcfaaf1018c254"
+    sha256 cellar: :any, arm64_golden_gate: "487178b3739a35ed7bc24416c19cd4a0b7c88b25e3baea75de429209fa135ef6"
+    sha256 cellar: :any, arm64_tahoe:       "cbb550c7b96ef7713c4b8d13621824b6e6a3803b3f3cc0d50701accd8a43c18d"
+    sha256 cellar: :any, arm64_sequoia:     "f01d6c9fbffdbeab851e84ca749b04fee8b0fd72228f7409489fabf1e4b8cced"
+    sha256 cellar: :any, arm64_linux:       "28f74fe7a82946c22ef811408cfc69606650a9feb5380ced596a56a292fe8819"
+    sha256 cellar: :any, x86_64_linux:      "585497089a7eb6b0348c212186f6282855000c1706467f7390648bdd8fb35bdf"
   end
 
   keg_only :versioned_formula
