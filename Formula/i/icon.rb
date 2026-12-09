@@ -25,6 +25,8 @@ class Icon < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9f8c26a910871b5eaaf6ccbd110aff1fd188817edb466695df7c46275db0f5c3"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     target = if OS.mac?
