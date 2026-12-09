@@ -23,6 +23,8 @@ class Dsocks < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f2e5fda6bf8552306949f8571bd51a080870219a6f43f73464a1e92326e6e7ff"
   end
 
+  deny_network_access!
+
   def install
     system ENV.cc, "-fPIC", "-shared", "-o", shared_library("libdsocks"), "dsocks.c",
                    "atomicio.c", "-lresolv"
