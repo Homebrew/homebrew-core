@@ -9,12 +9,12 @@ class Poetry < Formula
   head "https://github.com/python-poetry/poetry.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d0513d6d0c044232291c589acbf79b3d96cea0d09a208843b4a2d108c2507aa5"
-    sha256 cellar: :any, arm64_golden_gate: "af60c8e7e9ed227111286a043cc0e9c20080aed13041014b88d43573d5c27a78"
-    sha256 cellar: :any, arm64_tahoe:       "96093a3536319117843d9d21d31d39423e855191f7dcf20c3a915a0f57504ac1"
-    sha256 cellar: :any, arm64_sequoia:     "027a049cc9bc69adee0b2ee1ffe22f0cbaf32b05910ad955545ff8c721f87ad1"
-    sha256 cellar: :any, arm64_linux:       "8656e5d4fce67c7b8736cae77f7606d623d1bfd5a47a1a776055414d4e634d7e"
-    sha256 cellar: :any, x86_64_linux:      "fe6c1eaa7cfe372428fbffcef06ade669b876a976daaa111c3878aca5c2c68f0"
+    manifest_sha256 "ac3c68c438d92ac01473c9c987ad5fa21b5f1d919a884b0fcdded7aedabd2b59"
+    sha256 cellar: :any, arm64_golden_gate: "293e63dc4d3c95172f9abc607a9ca55d84e1d07047a061104086fe1cc0eaa007"
+    sha256 cellar: :any, arm64_tahoe:       "fac62b2ce3e9166583670faf0199c7199e25ffe6349ef84dabf2d060706c44f0"
+    sha256 cellar: :any, arm64_sequoia:     "b4b13486e1486799d0648c7d647d4d94ab7e585588aca00042eef839bbcbe5da"
+    sha256 cellar: :any, arm64_linux:       "8aedc374c8c541d25359bbed50289058c4b11f5fe959bd9356ea90d221ade897"
+    sha256 cellar: :any, x86_64_linux:      "5195d79c417e6dc67e7148fe639adf792b8a6b99a58bc85dac9ee5e128454729"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
