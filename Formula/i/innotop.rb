@@ -29,6 +29,8 @@ class Innotop < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     ENV.prepend_path "PERL5LIB", formula_opt_libexec("perl-dbd-mysql")/"lib/perl5"
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
