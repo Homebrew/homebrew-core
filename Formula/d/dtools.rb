@@ -23,6 +23,8 @@ class Dtools < Formula
   link_overwrite "bin/dustmite"
   link_overwrite "bin/rdmd"
 
+  deny_network_access!
+
   def install
     # We only need the "public" tools, as listed at
     # https://github.com/dlang/tools/blob/master/README.md
