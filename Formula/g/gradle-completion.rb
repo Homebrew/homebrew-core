@@ -12,6 +12,8 @@ class GradleCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "0d36610aa4c9370f5d9d2450cc2ed410873cf739bc5c7593b50d608a26dccf5d"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "gradle-completion.bash" => "gradle"
     zsh_completion.install "_gradle"
