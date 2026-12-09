@@ -17,6 +17,8 @@ class Gwt < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm Dir["*.cmd"] # remove Windows cmd files
     libexec.install Dir["*"]
