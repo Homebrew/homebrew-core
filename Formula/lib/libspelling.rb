@@ -40,6 +40,8 @@ class Libspelling < Formula
     depends_on "sysprof"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Ddocs=false", "-Dsysprof=#{OS.linux?}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
