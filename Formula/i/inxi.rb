@@ -14,6 +14,8 @@ class Inxi < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     bin.install "inxi"
     man1.install "inxi.1"
