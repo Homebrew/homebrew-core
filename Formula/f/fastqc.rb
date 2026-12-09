@@ -15,6 +15,8 @@ class Fastqc < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
     chmod 0755, libexec/"fastqc"
