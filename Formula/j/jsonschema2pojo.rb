@@ -24,6 +24,8 @@ class Jsonschema2pojo < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "jsonschema2pojo-#{version}-javadoc.jar", "lib"
     bin.write_jar_script libexec/"lib/jsonschema2pojo-cli-#{version}.jar", "jsonschema2pojo"
