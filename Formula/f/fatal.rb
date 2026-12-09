@@ -14,6 +14,8 @@ class Fatal < Formula
   deprecate! date: "2026-09-27", because: :repo_archived
   disable! date: "2027-03-27", because: :repo_archived
 
+  deny_network_access!
+
   def install
     rm "fatal/.clang-tidy"
     include.install "fatal"
