@@ -280,6 +280,8 @@ class Gam < Formula
     sha256 "9584c7377449e6487140da6c3f13a289e618b0023c8414be91c1c212fce3c473"
   end
 
+  allow_network_access! :build
+
   def install
     # Fixes: smartcard/scard/helpers.c:28:22: fatal error: winscard.h: No such file or directory
     ENV.append "CFLAGS", "-I#{formula_opt_include("pcsc-lite")}/PCSC" if OS.linux?
