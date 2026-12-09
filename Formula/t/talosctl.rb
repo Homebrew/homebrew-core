@@ -1,8 +1,8 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://www.talos.dev/"
-  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.7.tar.gz"
-  sha256 "e27a9541d19d6276c6beb82f7af9cf8638fd40105da04ea8dbbf15a707ad9a35"
+  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.8.tar.gz"
+  sha256 "f825827fec827cc35b6b3ddb3d2b99dbaf3c735078c772b9497d40d6d825a695"
   license "MPL-2.0"
   head "https://github.com/siderolabs/talos.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Talosctl < Formula
   end
 
   bottle do
-    manifest_sha256 "cf378946e22ae25d44e695ecd1934d70f1264d606d9dbb3c920f228cf4786d2c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf862f8618139b78356cf612fd16d5d3cb8ca0d1337c8415b23936fbeb803628"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aa48d1194975c6a437d865db05b75f2c23f0542d0b155fd5d2156701fd292a5e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e645eda9fb7ddd785f52dd26283b712d5d18b667001fa13de747010c024edec1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e2fdd7cfda97caf07a82bcfd74cb87a4bbe81a26f1dff5329ddc8fa652356ed8"
-    sha256 cellar: :any,                 x86_64_linux:      "7942c613a6b84e54619901d9c7899056fa15c3d2721a7f15fcfbbabc2d5c2cf9"
+    manifest_sha256 "193747b221c0305bd270164ba0f8913abcda05ffc083698b94484c4e31f873a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9fcafed9ae44ed05e4740fd32825293d38438eaeac3775d3442af69ce4e45e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49856c0effb60e9136ece8ff9cf115906b1d5e5209cd1d419956dd71a6131959"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56f8f0c4d300e0c3bc31446034ef0fd409eb9f1eec81a2178666f6d03b8d2731"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb04777c12be31aa96ba9dbf49bfd06db4a0d10d6fc8b5cdf19879a9051f7491"
+    sha256 cellar: :any,                 x86_64_linux:      "a600f8628fe3223449063a865003de4dbcae4077d0aaa0731bc39c4002febffa"
   end
 
   depends_on "go" => :build
