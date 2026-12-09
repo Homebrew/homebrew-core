@@ -18,6 +18,8 @@ class Fnt < Formula
     depends_on "coreutils" # needs md5sum
   end
 
+  deny_network_access!
+
   def install
     bin.install "fnt"
     man1.install "fnt.1"

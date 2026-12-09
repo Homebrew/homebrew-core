@@ -21,6 +21,8 @@ class Flume < Formula
   depends_on "hadoop"
   depends_on "openjdk@17"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.cmd", "bin/*.ps1"])
     libexec.install %w[conf docs lib tools]

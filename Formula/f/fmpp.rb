@@ -14,6 +14,8 @@ class Fmpp < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "lib"
     bin.write_jar_script libexec/"lib/fmpp.jar", "fmpp", "-Dfmpp.home=\"#{libexec}\" $FMPP_OPTS $FMPP_ARGS"

@@ -12,6 +12,8 @@ class Flyway < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm Dir["*.cmd"]
     chmod "g+x", "flyway"

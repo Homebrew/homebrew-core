@@ -15,6 +15,8 @@ class Fmdiff < Formula
   depends_on :macos
   depends_on :xcode # Needs FileMerge.app, which is part of Xcode.
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "DESTDIR=#{bin}", "install"
