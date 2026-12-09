@@ -33,6 +33,8 @@ class Libnice < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dgstreamer=disabled", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
