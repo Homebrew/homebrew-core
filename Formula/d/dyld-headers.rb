@@ -12,6 +12,8 @@ class DyldHeaders < Formula
 
   keg_only :provided_by_macos
 
+  deny_network_access!
+
   def install
     include.install Dir["include/*"]
   end
