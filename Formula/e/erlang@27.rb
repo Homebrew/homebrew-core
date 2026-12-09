@@ -3,8 +3,8 @@ class ErlangAT27 < Formula
   homepage "https://www.erlang.org/"
   # Download tarball from GitHub; it is served faster than the official tarball.
   # Don't forget to update the documentation resource along with the url!
-  url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.20/otp_src_27.3.4.20.tar.gz"
-  sha256 "9717de6c0b7ca569770e09c70aa3d36b88a53d509bacfa8688927fbfd119e7ff"
+  url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.21/otp_src_27.3.4.21.tar.gz"
+  sha256 "4bb23047fde3ee05acf6c3285e71aca8a601d01f970a51cc09d92b216423e989"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -14,12 +14,12 @@ class ErlangAT27 < Formula
   end
 
   bottle do
-    manifest_sha256 "584eceb63d72e0f6ec4328356975df88450dba93e4e6440ccc5205f20a8e9873"
-    sha256 cellar: :any, arm64_golden_gate: "2415df81f5de8b6dbb995f9f70b63c8d4972ac49507daf689e585901fbd01052"
-    sha256 cellar: :any, arm64_tahoe:       "c31de9fd05b04d412fdbd6da7bb994dca6bffa6abf4c5bfa6a1fef527322485f"
-    sha256 cellar: :any, arm64_sequoia:     "82b1c079f0cacc482ef4462df37827ded88a8054173c5f18ac9a2b404e3fa465"
-    sha256 cellar: :any, arm64_linux:       "446cc2fd7f95c5c2268370e559deb4aedb290b82f24e3d0fe396ebbfc9b79c48"
-    sha256 cellar: :any, x86_64_linux:      "3ee2b7ac168038f4a49508518d11cc342ffcacaad3ef8c6c7d0f179a4105556d"
+    manifest_sha256 "449dc5d4ecb930ef654fb77f2825d6323d465f023b6f6ddfda1e701179e29b6b"
+    sha256 cellar: :any, arm64_golden_gate: "056c748fbbb64c604ee2ea17f4c2e05af54ea0a71a3506c52b54840918011b80"
+    sha256 cellar: :any, arm64_tahoe:       "49d2a351add810f1dff31a7e798c87de68c8a2b78ebfbe962689e40aec2cc385"
+    sha256 cellar: :any, arm64_sequoia:     "c86d70e2878302e33e7163457692fd8a6eda6342a5bf0735fee36bec3d75823f"
+    sha256 cellar: :any, arm64_linux:       "541a6a1094c8c9bd9d9eb82264a2880f485d94416d4d326b9a0a22741552b092"
+    sha256 cellar: :any, x86_64_linux:      "342f9597b4178de574d251eb8a1f61c41449e0936fa058318644d7950d9834e0"
   end
 
   keg_only :versioned_formula
@@ -37,8 +37,8 @@ class ErlangAT27 < Formula
   end
 
   resource "html" do
-    url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.20/otp_doc_html_27.3.4.20.tar.gz"
-    sha256 "6f83185e139cb39e29c891ce14642d68e94982130cb76548ddcb97e6f172d1ee"
+    url "https://github.com/erlang/otp/releases/download/OTP-27.3.4.21/otp_doc_html_27.3.4.21.tar.gz"
+    sha256 "3ee2f3c470b1f704e19a60ff403d95a31ceab4f91e0d885546b5aa27360623e4"
 
     livecheck do
       formula :parent
