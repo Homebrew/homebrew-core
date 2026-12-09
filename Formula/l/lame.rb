@@ -1,8 +1,8 @@
 class Lame < Formula
   desc "High quality MPEG Audio Layer III (MP3) encoder"
   homepage "https://lame.sourceforge.io/"
-  url "https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz"
-  sha256 "3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb"
+  url "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz"
+  sha256 "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11"
   license "LGPL-2.0-or-later"
   compatibility_version 1
 
