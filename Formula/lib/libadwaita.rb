@@ -44,6 +44,8 @@ class Libadwaita < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     # Replace deprecated `sassc` with `sass` in the meson build file
     # Use `expanded`, not `compressed`: GTK's CSS parser rejects dart-sass
