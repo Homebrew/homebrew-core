@@ -1,8 +1,8 @@
 class Lrzip < Formula
   desc "Compression program with a very high compression ratio"
   homepage "https://github.com/ckolivas/lrzip"
-  url "https://github.com/ckolivas/lrzip/releases/download/v0.7.3/lrzip-0.7.3.tar.xz"
-  sha256 "6928862de7c4bbb3cfbcd12fae9fd0a7d230d5bbf27486e52c4de60717ebfdbb"
+  url "https://github.com/ckolivas/lrzip/releases/download/v0.7.4/lrzip-0.7.4.tar.xz"
+  sha256 "296b0987bfbb5060bc4dd5ca13f90ebe9ff38bb7a36fb42cccbe889dbc57b762"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://github.com/ckolivas/lrzip.git", branch: "master"
@@ -13,12 +13,12 @@ class Lrzip < Formula
   end
 
   bottle do
-    manifest_sha256 "f7e241e522a0bfb692cae99f462a4275b2ed42e96ae75a5d892ff59150a03244"
-    sha256 cellar: :any, arm64_golden_gate: "362516d2494e681dc09b48a98e65c0179e8d46e3f916fab36b99b9a9f253096c"
-    sha256 cellar: :any, arm64_tahoe:       "c60886621285783f3fbaf0b0ecff0b51b16713d5df53c38f816b30f785d79527"
-    sha256 cellar: :any, arm64_sequoia:     "7855750161fc71e8b46e14d1b853a989819b8b58819a3061ce75f1c8e1aa9171"
-    sha256 cellar: :any, arm64_linux:       "d1771a884151c6c9ad11bc37134f9ab481dc2a4d4090e5907f690b6159b4ac81"
-    sha256 cellar: :any, x86_64_linux:      "cf6eed8d9ef3d17c9204d4df6f4548c23041f529d0d443a5326b8e3b171352fa"
+    manifest_sha256 "4423f5f4b4014ca50d1cdb23785b133fc643993d1013f275db505b1f790b9a12"
+    sha256 cellar: :any, arm64_golden_gate: "9a35d79507baadb2cb8b88211b27835b08b56f5c59209102a9fd7e0bd8589fa4"
+    sha256 cellar: :any, arm64_tahoe:       "fe9c3cc332864bc28ec5c767e33e07fb1a4ca7e6a3f8b9c32afb365fe43d5dec"
+    sha256 cellar: :any, arm64_sequoia:     "969365b9d25df3f8898d4f13db4053e2dfec6641b952e3f8c5c43a781d50a62f"
+    sha256 cellar: :any, arm64_linux:       "6e66551070c7bd5103e5cc53fff0819cf65607a43858a3ad88b810af00e00c9e"
+    sha256 cellar: :any, x86_64_linux:      "58eda3f5f3067dbe37dfc2a01a145a9e55c408d534fde9d9c77b0b3225c6db47"
   end
 
   depends_on "lz4"
