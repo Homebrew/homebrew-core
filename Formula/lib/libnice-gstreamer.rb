@@ -35,6 +35,8 @@ class LibniceGstreamer < Formula
   # https://gitlab.freedesktop.org/libnice/libnice/-/merge_requests/271
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dgstreamer=enabled", "-Dgstreamer-plugin-only=true", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
