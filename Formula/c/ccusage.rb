@@ -1,8 +1,8 @@
 class Ccusage < Formula
   desc "CLI tool for analyzing Claude Code usage from local JSONL files"
   homepage "https://github.com/ccusage/ccusage"
-  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.1.2.tar.gz"
-  sha256 "9d69db8b290e04526e2cdaa090a9569ce75b1ba020d6ef5e2e07c657ec1db4b1"
+  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.1.3.tar.gz"
+  sha256 "50efa9e4f2d1cd49bf1124b26f262b79882aa17c7b9e7710b7d3853fac77b41d"
   license "MIT"
 
   bottle do
@@ -17,9 +17,9 @@ class Ccusage < Formula
   depends_on "rust" => :build
 
   resource "litellm-pricing-json" do
-    url "https://raw.githubusercontent.com/BerriAI/litellm/6e3ad131cfb40938f044e006527d02abcf86c9d1/model_prices_and_context_window.json"
-    version "6e3ad131cfb40938f044e006527d02abcf86c9d1"
-    sha256 "996c36cd33eb92beecd6eab19ef7291d0dcd6f0780fc375283bcd197d88ee62f"
+    url "https://raw.githubusercontent.com/BerriAI/litellm/5ef2d361f991a1786ed1dcc02923b03b36f9923a/model_prices_and_context_window.json"
+    version "5ef2d361f991a1786ed1dcc02923b03b36f9923a"
+    sha256 "4d0def7e3cc34da66e35eef94cf38582adbcba1d3a43071e5287c7e232b0df6b"
 
     # Fetch the latest available resource
     livecheck do
@@ -33,6 +33,7 @@ class Ccusage < Formula
   deny_network_access!
 
   def fetch
+    ENV["RUSTC_BOOTSTRAP"] = "1"
     cd "rust" do
       system "cargo", "fetch", *std_cargo_fetch_args
     end
@@ -41,6 +42,7 @@ class Ccusage < Formula
   def install
     resource("litellm-pricing-json").stage buildpath
     ENV["CCUSAGE_PRICING_JSON_PATH"] = buildpath/"model_prices_and_context_window.json"
+    ENV["RUSTC_BOOTSTRAP"] = "1"
     system "cargo", "install", *std_cargo_args(path: "rust/crates/ccusage")
   end
 
