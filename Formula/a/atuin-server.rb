@@ -1,18 +1,18 @@
 class AtuinServer < Formula
   desc "Sync server for atuin - Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.26.0/source.tar.gz"
-  sha256 "65e6519b521220976867d5dedd00b38ba1fdf6a5109ade08c4225d62b3ec344a"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.27.0/source.tar.gz"
+  sha256 "651c85e071d5cb0c49ec30b2b52b79b166a7d3e7d1693662fadd16ad9ada913a"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f059b8532e5821b3486c6fa9621bf5e8e913664b5d576701e50066993605fbac"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d2a0fe0871dcd125754ea53b515cd4f751c56a97cfab825f8efc3fbfe21e4a34"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b5a2d8a73a8bb84d17ea9d0aefc2f53efc199612414f3741764cfb4ffa0860e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5756a22f4b375809f464d70eebbd58c442514303cbe0bab164a37a0b6e8862e3"
-    sha256 cellar: :any,                 arm64_linux:       "d9e2df2f47c26ce6fcd184287332cbf72b3e3f20c73c99b0b3fcfb71598d9043"
-    sha256 cellar: :any,                 x86_64_linux:      "57166babe2e26d53fe1b8f926b25c6f05ed76b6124728ef142e49b03bf338af2"
+    manifest_sha256 "988c0e1485e1a4fca871b097540a9dfefb247bb3aab011758c7344ae793cee70"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7922abc860184e385398230d63c277a395b2e5154c05cc29909428b50097ae3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2952fc511b43aa33df5bb7549595c741dd098a48dea67060b22c3a069766c3c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c712fda302eb71e8a5ad942c0fab1355cb27d8e42defb5db80c7921eeaf04299"
+    sha256 cellar: :any,                 arm64_linux:       "950b55af48abb1376e94b72d35d751dee7098fa2cf9439d9cf3126e5ee16993a"
+    sha256 cellar: :any,                 x86_64_linux:      "919bfb3b14523ce130b73dc13892f8efbabd4b994e52c4559b8410b980fd5f9d"
   end
 
   depends_on "pkgconf" => :build
