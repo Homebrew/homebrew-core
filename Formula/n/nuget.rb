@@ -1,8 +1,8 @@
 class Nuget < Formula
   desc "Package manager for Microsoft development platform including .NET"
   homepage "https://www.nuget.org/"
-  url "https://dist.nuget.org/win-x86-commandline/v8.0.0/nuget.exe"
-  sha256 "d4ddb222cb8fca8200b59e82286c0cba9c29b4fce6f9835fdfa54e67c9483d07"
+  url "https://dist.nuget.org/win-x86-commandline/v8.0.1/nuget.exe"
+  sha256 "9d5477e6945035f9200391f20e42446590f8eab173a0fef5dd34c00e6f2e67b7"
   license "MIT"
 
   livecheck do
@@ -17,8 +17,8 @@ class Nuget < Formula
   end
 
   bottle do
-    manifest_sha256 "a62e551ba3e5186d2bccace6f3b81b8ccc93096a84a304e813bcb3d3f6b7f60e"
-    sha256 cellar: :any_skip_relocation, all: "6227f9f3c8b1860e1be3aac7986cb5cb50892dd452ac6d5f779fdcec50cb2e60"
+    manifest_sha256 "ea49448371f007bed266e23e6a7a2a74441b04a3fb2c816248993eecb9f56e90"
+    sha256 cellar: :any_skip_relocation, all: "90b65108c10a55d0efdab6f9d285e83dc25744f0c10587861b43b9300906174e"
   end
 
   depends_on "mono"
