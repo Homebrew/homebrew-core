@@ -11,6 +11,8 @@ class DbVcs < Formula
     sha256 cellar: :any_skip_relocation, all: "babb3e6342f742d8b4ffa1773605d2c946d01c67829bcaaaa71b701781d99ddf"
   end
 
+  deny_network_access!
+
   def install
     libexec.install "db"
     libexec.install "bin/"
