@@ -25,6 +25,8 @@ class Lm4tools < Formula
   depends_on "pkgconf" => :build
   depends_on "libusb"
 
+  deny_network_access!
+
   def install
     # Fix for https://github.com/utzig/lm4tools/issues/32
     libusb = Formula["libusb"]
