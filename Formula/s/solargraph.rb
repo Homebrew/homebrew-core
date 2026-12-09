@@ -3,8 +3,8 @@ class Solargraph < Formula
   homepage "https://solargraph.org"
   # Must be git, because solargraph.gemspec uses git ls-files
   url "https://github.com/castwide/solargraph.git",
-      tag:      "v0.62.2",
-      revision: "78fbc880f5cfce587071bb9488be0fc7b8d7acf2"
+      tag:      "v0.63.0",
+      revision: "841781eb554d69608c998567c51b8bd87a640d8c"
   license "MIT"
 
   bottle do
