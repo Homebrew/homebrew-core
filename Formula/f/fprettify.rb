@@ -22,6 +22,8 @@ class Fprettify < Formula
     sha256 "22a417f4d7b00149f0af82ef7c491f8ecc4b1d5454633fd319b386f5eb806f92"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
