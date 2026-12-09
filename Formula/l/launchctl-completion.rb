@@ -10,6 +10,8 @@ class LaunchctlCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "bb5ad864a24035baedca788946f7d39c9d7da36e5a14ab43abf26544ef753e0d"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "launchctl-completion.sh" => "launchctl"
   end
