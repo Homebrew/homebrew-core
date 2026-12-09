@@ -11,6 +11,8 @@ class FormatUdf < Formula
     sha256 cellar: :any_skip_relocation, all: "ba8a2952eb6a60e6660c71d6054d6a0adc3d450d5532ef270f2849a0fd13849d"
   end
 
+  deny_network_access!
+
   def install
     bin.install "format-udf.sh" => "format-udf"
   end
