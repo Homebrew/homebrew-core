@@ -13,6 +13,8 @@ class Latexdiff < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     bin.install %w[latexdiff-fast latexdiff-so latexdiff-vc latexrevise]
     man1.install %w[latexdiff-vc.1 latexdiff.1 latexrevise.1]
