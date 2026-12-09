@@ -1,8 +1,8 @@
 class Astro < Formula
   desc "To build and run Airflow DAGs locally and interact with the Astronomer API"
   homepage "https://www.astronomer.io/"
-  url "https://github.com/astronomer/astro-cli/archive/refs/tags/v1.48.0.tar.gz"
-  sha256 "985c9db632670c5434b5d36fa7a907a3635fdc9fd1eb29e4e644bebc805ace01"
+  url "https://github.com/astronomer/astro-cli/archive/refs/tags/v1.48.1.tar.gz"
+  sha256 "79a8e4298eb0fc772e3a63f38a59eb6c05dd695820e71b2e3e7803f3c22551cf"
   license "Apache-2.0"
   head "https://github.com/astronomer/astro-cli.git", branch: "main"
 
