@@ -25,12 +25,18 @@ class Hadolint < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Workaround for GHC 9.14 until hadolint allows parallel >= 3.3
-    args = ["--allow-newer=base,time"]
+    system "cabal", "v2-configure", "--allow-newer=base,time"
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do

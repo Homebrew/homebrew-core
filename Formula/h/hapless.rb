@@ -66,6 +66,8 @@ class Hapless < Formula
     sha256 "098522a3bebed9153d4570c6d0288abf80a031dfdb2048d59a49e9dc2190fc98"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

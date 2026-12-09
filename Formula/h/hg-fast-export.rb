@@ -17,6 +17,8 @@ class HgFastExport < Formula
   depends_on "mercurial"
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     libexec.install "plugins", "pluginloader"
     bin.install buildpath.glob("hg*.{sh,py}")

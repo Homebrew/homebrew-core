@@ -13,6 +13,8 @@ class Historian < Formula
 
   uses_from_macos "sqlite"
 
+  deny_network_access!
+
   def install
     bin.install "hist"
   end

@@ -11,6 +11,8 @@ class Has < Formula
     sha256 cellar: :any_skip_relocation, all: "01b6b5fa1ca423996dc8648cd076389b26fc2d6e3c4c0cf6f1fd8bdf9d161f9c"
   end
 
+  deny_network_access!
+
   def install
     bin.install "has"
   end

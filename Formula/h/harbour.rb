@@ -52,6 +52,8 @@ class Harbour < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Delete files that cause vendored libraries for minizip and expat to be built.
     rm "contrib/hbmzip/3rd/minizip/minizip.hbp"

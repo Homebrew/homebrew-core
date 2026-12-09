@@ -25,6 +25,8 @@ class Hashcash < Formula
 
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-Dunix"
     platform = Hardware::CPU.intel? ? "x86" : "generic"

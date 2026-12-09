@@ -23,6 +23,8 @@ class Highway < Formula
   # These used to be bundled with `jpeg-xl`.
   link_overwrite "include/hwy/*", "lib/pkgconfig/libhwy*"
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     system "cmake", "-S", ".", "-B", "builddir",

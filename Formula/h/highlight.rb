@@ -24,6 +24,8 @@ class Highlight < Formula
   depends_on "pkgconf" => :build
   depends_on "lua"
 
+  deny_network_access!
+
   def install
     conf_dir = etc/"highlight/" # highlight needs a final / for conf_dir
     system "make", "PREFIX=#{prefix}", "conf_dir=#{conf_dir}"

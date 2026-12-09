@@ -22,6 +22,8 @@ class Heatshrink < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff464d4696b56788cdbde22f9ec08015f65626ee0b8a4707fad973fd0f493495"
   end
 
+  deny_network_access!
+
   def install
     mkdir_p prefix/"bin"
     mkdir_p prefix/"include"

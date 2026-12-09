@@ -39,6 +39,8 @@ class Hashcat < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     rm_r buildpath/"deps/OpenCL-Headers"
     # The ZC706 bootloader is board firmware, so retain its redistribution notices.

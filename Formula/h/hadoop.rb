@@ -23,6 +23,8 @@ class Hadoop < Formula
   conflicts_with "corepack", because: "both install `yarn` binaries"
   conflicts_with "yarn", because: "both install `yarn` binaries"
 
+  allow_network_access! :test
+
   def install
     rm(Dir["bin/*.cmd", "sbin/*.cmd", "libexec/*.cmd", "etc/hadoop/*.cmd"])
     rm ["bin/container-executor", "bin/oom-listener", "bin/test-container-executor"]
