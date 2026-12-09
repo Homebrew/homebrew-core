@@ -48,6 +48,8 @@ class Gtkmm < Formula
     depends_on "pango"
   end
 
+  deny_network_access!
+
   def install
     ENV.cxx11
     system "./configure", *std_configure_args

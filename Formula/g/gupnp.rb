@@ -32,6 +32,8 @@ class Gupnp < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     ENV.prepend_path "XDG_DATA_DIRS", HOMEBREW_PREFIX/"share"
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"

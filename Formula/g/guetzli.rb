@@ -29,6 +29,8 @@ class Guetzli < Formula
   depends_on "pkgconf" => :build
   depends_on "libpng"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "bin/Release/guetzli"

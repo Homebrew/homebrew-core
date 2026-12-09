@@ -39,6 +39,8 @@ class Gxml < Formula
     resolves "https://gitlab.gnome.org/GNOME/gxml/-/merge_requests/28"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dintrospection=true", "-Ddocs=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

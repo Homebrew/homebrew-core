@@ -21,6 +21,8 @@ class Gti < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca34ee86c2f431b36b38d90251d42b6e68b52cb506d8f5197c4cfc1f807fe718"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags}"
     bin.install "gti"

@@ -17,6 +17,8 @@ class Gws < Formula
 
   conflicts_with "googleworkspace-cli", because: "both install a `gws` binary"
 
+  deny_network_access!
+
   def install
     bin.install "src/gws"
 

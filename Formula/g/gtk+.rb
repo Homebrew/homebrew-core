@@ -88,6 +88,8 @@ class Gtkx < Formula
     backend
   end
 
+  deny_network_access!
+
   def install
     # Uses obsolete CGWindowListCreateImage. GTK+ is EOL so won't be updated to ScreenCaptureKit
     ENV["MACOSX_DEPLOYMENT_TARGET"] = "14.0" if OS.mac? && MacOS.version >= :sequoia

@@ -84,6 +84,8 @@ class Gtkx3 < Formula
     resolves "https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10037"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -Dgtk_doc=false

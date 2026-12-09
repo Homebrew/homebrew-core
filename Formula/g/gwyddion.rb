@@ -82,6 +82,8 @@ class Gwyddion < Formula
   # Fix Autoconf ≥2.72 compatibility by explicitly declaring gettext version.
   patch :DATA
 
+  deny_network_access!
+
   def install
     configure = if build.head?
       ENV["LIBTOOLIZE"] = "glibtoolize"
