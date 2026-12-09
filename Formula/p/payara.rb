@@ -1,8 +1,8 @@
 class Payara < Formula
   desc "Java EE application server forked from GlassFish"
   homepage "https://www.payara.fish"
-  url "https://search.maven.org/remotecontent?filepath=fish/payara/distributions/payara/7.2026.11/payara-7.2026.11.zip"
-  sha256 "c142dd3c72fcb93f8361f5486da761e0e5795ef029fbf7a1ce6e35b284b06b66"
+  url "https://search.maven.org/remotecontent?filepath=fish/payara/distributions/payara/7.2026.12/payara-7.2026.12.zip"
+  sha256 "7f647549864e2cfdd53f5dc1b24073600801f14d02845059382ec616d1ce80aa"
   license any_of: [
     "CDDL-1.1",
     { "GPL-2.0-only" => { with: "Classpath-exception-2.0" } },
@@ -14,8 +14,8 @@ class Payara < Formula
   end
 
   bottle do
-    manifest_sha256 "72c5972f30c7bd7046f2e4a2bb83d3810adb048e77d3942d61352500f310d7eb"
-    sha256 cellar: :any_skip_relocation, all: "4b6ec5c7955046a20b255a7d4b789c8c82ea598eacf2348d30c209750e209685"
+    manifest_sha256 "379014bd36d19979576389639efaa291fdf4cfbcbda2c6fbc08cac8245e83867"
+    sha256 cellar: :any_skip_relocation, all: "4c0586e55920652f0e08145cf6230777c344cfc3af4bf17211d82f47cb7454fa"
   end
 
   depends_on :macos # The test fails on Linux.
