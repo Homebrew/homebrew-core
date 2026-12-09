@@ -29,6 +29,12 @@ class Legitify < Formula
 
   depends_on "go@1.24" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = %W[
       -X github.com/Legit-Labs/legitify/internal/version.Version=#{version}
