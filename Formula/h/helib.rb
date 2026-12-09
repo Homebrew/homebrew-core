@@ -22,6 +22,8 @@ class Helib < Formula
   depends_on "gmp"
   depends_on "ntl"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED=ON", *std_cmake_args
     system "cmake", "--build", "build"
