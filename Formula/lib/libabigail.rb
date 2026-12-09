@@ -1,8 +1,8 @@
 class Libabigail < Formula
   desc "ABI Generic Analysis and Instrumentation Library"
   homepage "https://sourceware.org/libabigail/"
-  url "https://mirrors.kernel.org/sourceware/libabigail/libabigail-3.0.tar.xz"
-  sha256 "d34ea7c4b150f61e22edb1d16157e12c43fd18f8e8f09abce053d82ccaf92e06"
+  url "https://mirrors.kernel.org/sourceware/libabigail/libabigail-3.1.tar.xz"
+  sha256 "90486c23e5e46135340435bcdbd1d8a8a1a92c1a86c234f6fd109d48c62d4048"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   livecheck do
