@@ -42,6 +42,8 @@ class Fourstore < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`
     # /usr/bin/ld: query.o:(.bss+0x0): multiple definition of `rasqal_mutex'
