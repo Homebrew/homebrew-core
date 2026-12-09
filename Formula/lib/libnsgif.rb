@@ -29,6 +29,8 @@ class Libnsgif < Formula
 
   depends_on "netsurf-buildsystem" => :build
 
+  deny_network_access!
+
   def install
     args = %W[
       NSSHARED=#{Formula["netsurf-buildsystem"].opt_pkgshare}
