@@ -1,8 +1,8 @@
 class Ord < Formula
   desc "Index, block explorer, and command-line wallet"
   homepage "https://ordinals.com/"
-  url "https://github.com/ordinals/ord/archive/refs/tags/0.29.1.tar.gz"
-  sha256 "58aae0aa6bce2cb022de51a9c0e36d4185945eabfb202e764bf1230aa564cefd"
+  url "https://github.com/ordinals/ord/archive/refs/tags/0.29.2.tar.gz"
+  sha256 "2b6f9d1e3d6ea57d7f2f13316cb1a0e2727366d2202d26198ae188ed7b70500b"
   license "CC0-1.0"
   head "https://github.com/ordinals/ord.git", branch: "master"
 
