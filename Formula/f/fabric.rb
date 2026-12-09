@@ -64,6 +64,8 @@ class Fabric < Formula
     sha256 "c48cdb6c904dca76d9915a579e4a5fab6b0c25f650c1019ce78a78effaf7a345"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["SODIUM_INSTALL"] = "system"
     virtualenv_install_with_resources
