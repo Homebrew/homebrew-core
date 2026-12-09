@@ -51,6 +51,8 @@ class Fiona < Formula
     sha256 "fc9f563b2b0f52ec82a921137f47e90fdca307cc3a463563387217b9f91d229b"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
