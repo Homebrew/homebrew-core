@@ -1,8 +1,8 @@
 class Lrzip < Formula
   desc "Compression program with a very high compression ratio"
   homepage "https://github.com/ckolivas/lrzip"
-  url "https://github.com/ckolivas/lrzip/releases/download/v0.7.3/lrzip-0.7.3.tar.xz"
-  sha256 "6928862de7c4bbb3cfbcd12fae9fd0a7d230d5bbf27486e52c4de60717ebfdbb"
+  url "https://github.com/ckolivas/lrzip/releases/download/v0.7.4/lrzip-0.7.4.tar.xz"
+  sha256 "296b0987bfbb5060bc4dd5ca13f90ebe9ff38bb7a36fb42cccbe889dbc57b762"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://github.com/ckolivas/lrzip.git", branch: "master"
