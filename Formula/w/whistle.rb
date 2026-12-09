@@ -6,8 +6,8 @@ class Whistle < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7dfc4b7136bc88ad75deb54437ee1a948bbac31185972881dec65fc45274ce7b"
-    sha256 cellar: :any_skip_relocation, all: "c655e8d714411174dce26b3ae735ce865b8306d91c3dafb9c5c6b622ec19208d"
+    manifest_sha256 "b438a6d7aa0c54e78a5fb53739fe8c502d081f620ef22065bd1ccd7c9f49c285"
+    sha256 cellar: :any_skip_relocation, all: "a6503ae25ad4c36875599a672b93b907e8f5f7a44eebb852f0dffae5050e1470"
   end
 
   depends_on "node"
