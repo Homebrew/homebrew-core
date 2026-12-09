@@ -7,12 +7,12 @@ class Webdav < Formula
   head "https://github.com/hacdias/webdav.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d350a569857eef7c314203d6e53372aef6e294eb47bb5808d224ff37b5e8f4bc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fddb714ef26e5a8d0ea8a0b889671207bcbc217c8702a3bde92d0ebde57cd427"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fddb714ef26e5a8d0ea8a0b889671207bcbc217c8702a3bde92d0ebde57cd427"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fddb714ef26e5a8d0ea8a0b889671207bcbc217c8702a3bde92d0ebde57cd427"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "57d9be43a2e0dfc53b727b05f22d5906c553aaeb0e49838d69f40cfd8516421c"
-    sha256 cellar: :any,                 x86_64_linux:      "22af26ef7c74a4f492b7615a26ebc8f575f442f7fd730dec830d9e32c3c691b9"
+    manifest_sha256 "4f2ce2760dca359c87151cd6677cc6262702f27b330fd06194fe3172a8218ea4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f1a3b65b04f94157b0e4a69019110818c33eceeaa2f17f5df51c1762d230d65c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1a3b65b04f94157b0e4a69019110818c33eceeaa2f17f5df51c1762d230d65c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1a3b65b04f94157b0e4a69019110818c33eceeaa2f17f5df51c1762d230d65c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8c7a4c9669fab3ddeabd9c50f7449823d9cf4c1ab83d6d6b85f7a08a3ec264c"
+    sha256 cellar: :any,                 x86_64_linux:      "5da4b0a0425c8e4bf84dd0128c8f3dccd15ecaed600180bbd9104207469c28a9"
   end
 
   depends_on "go" => :build
