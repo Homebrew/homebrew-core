@@ -21,6 +21,8 @@ class Lv2 < Formula
   depends_on "meson" => :build
   depends_on "ninja" => :build
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dplugins=disabled", "-Dlv2dir=#{lib}/lv2", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
