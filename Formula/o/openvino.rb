@@ -3,10 +3,10 @@ class Openvino < Formula
 
   desc "Open Visual Inference And Optimization toolkit for AI inference"
   homepage "https://docs.openvino.ai"
-  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.0.tar.gz"
-  sha256 "d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da"
+  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.1.tar.gz"
+  sha256 "0321ace1d8a8e91b1e018cdf8df99ba142cca33ec1d36cddeb7236c081c50878"
   license "Apache-2.0"
-  compatibility_version 9
+  compatibility_version 10
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
 
   livecheck do
@@ -46,9 +46,9 @@ class Openvino < Formula
     depends_on "opencl-icd-loader"
 
     resource "onednn_gpu" do
-      url "https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz"
-      version "6038ce6eadf35b5ffe268bd7017de4b149625147"
-      sha256 "090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc"
+      url "https://github.com/uxlfoundation/oneDNN/archive/ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067.tar.gz"
+      version "ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067"
+      sha256 "d9526e3a127c12ad7b1419234125ea445dc62241f335a8ff21789e28802a9837"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_gpu/thirdparty/onednn_gpu?ref=#{LATEST_VERSION}"
@@ -152,8 +152,8 @@ class Openvino < Formula
   end
 
   resource "openvino-telemetry" do
-    url "https://files.pythonhosted.org/packages/fd/c6/c7d5a4ada50c0420f6cca85c90bbadfb83a783d1ccddf4ecf780d6025f1b/openvino_telemetry-2026.5.0.tar.gz"
-    sha256 "e9bb1915bab32d824e8f0d28e62d03060d55ab16ca2f83b1c41c10988858da10"
+    url "https://files.pythonhosted.org/packages/a2/bf/76920d5b652e4a7274f4d63e1e12daf2c8265ead36bba02be81563513c0a/openvino_telemetry-2026.5.1.tar.gz"
+    sha256 "52524b9c3b483c2fa78c9d542f4a181f26edeef6a07a21d0690a91e4eb7da1aa"
 
     livecheck do
       url :url
