@@ -23,6 +23,8 @@ class Ddate < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "75baa9706ec0453896edf597bc5a9c52c012ea9188555654f698794f578d9f62"
   end
 
+  deny_network_access!
+
   def install
     system ENV.cc, "ddate.c", "-o", "ddate"
     bin.install "ddate"
