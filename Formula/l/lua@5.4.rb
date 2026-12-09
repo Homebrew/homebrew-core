@@ -42,6 +42,8 @@ class LuaAT54 < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Fix: /usr/bin/ld: lapi.o: relocation R_X86_64_32 against `luaO_nilobject_' can not be used
     # when making a shared object; recompile with -fPIC
