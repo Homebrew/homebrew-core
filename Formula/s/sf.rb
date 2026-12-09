@@ -13,8 +13,12 @@ class Sf < Formula
   end
 
   bottle do
-    manifest_sha256 "167d1b9a2c1acc4d03404ddfe825824893c959338ee6962d4c4a9eca166b224f"
-    sha256 cellar: :any_skip_relocation, all: "a38e948cf5355935e9fb5f9dc176e0df663ded4ce45039cf185f594fe8ea796c"
+    manifest_sha256 "a852f948753949bf8c82f7a0d69c4218ed53a8b630442ce4e47742b647619ce5"
+    sha256 cellar: :any, arm64_golden_gate: "a7f7cbefd054244a96579e813ca7307ada2e9fe188255cab980d5e94edededc4"
+    sha256 cellar: :any, arm64_tahoe:       "a7f7cbefd054244a96579e813ca7307ada2e9fe188255cab980d5e94edededc4"
+    sha256 cellar: :any, arm64_sequoia:     "a7f7cbefd054244a96579e813ca7307ada2e9fe188255cab980d5e94edededc4"
+    sha256 cellar: :any, arm64_linux:       "864696a6ae01032ddd60d174c22ce460a00ba6f3cb586f24da69714d53634bdd"
+    sha256 cellar: :any, x86_64_linux:      "11925042706d988166d2c3c4f16d9277de54e82a32e955b0552757558acd3c88"
   end
 
   depends_on "node"
