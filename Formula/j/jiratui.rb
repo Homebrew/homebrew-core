@@ -291,6 +291,8 @@ class Jiratui < Formula
     sha256 "552729eabe55170f285954374f29bb03ba6b6dea10910f48785e69cb95215a06"
   end
 
+  allow_network_access! :build
+
   def install
     # Allow Python 3.15
     inreplace "pyproject.toml", 'requires-python = ">=3.12,<3.15"', 'requires-python = ">=3.12"'
