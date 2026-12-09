@@ -20,6 +20,13 @@ class Gonzo < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "make", "web-deps"
+    system "go", "mod", "download"
+  end
+
   def install
     # UI build
     system "make", "web-build"
