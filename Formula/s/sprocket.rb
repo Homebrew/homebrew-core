@@ -1,8 +1,8 @@
 class Sprocket < Formula
   desc "Bioinformatics workflow engine built on the Workflow Description Language (WDL)"
   homepage "https://sprocket.bio"
-  url "https://github.com/stjude-rust-labs/sprocket/archive/refs/tags/v0.34.1.tar.gz"
-  sha256 "e5d13afcf1beb48cc8c5947ca35b02849c3cdd940490f3f936887fb54c026056"
+  url "https://github.com/stjude-rust-labs/sprocket/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "8cee0b120f809adb760af7b9fe7a0c371f519327af53aa936b0717c548ca5c25"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/stjude-rust-labs/sprocket.git", branch: "main"
 
