@@ -1,8 +1,8 @@
 class Spot < Formula
   desc "Platform for LTL and ω-automata manipulation"
   homepage "https://spot.lre.epita.fr"
-  url "https://www.lrde.epita.fr/dload/spot/spot-2.16.3.tar.gz"
-  sha256 "c17eb7f3d7634c8b4e1587ab37303a118805bbf5740bdd28e90589db3c7d2034"
+  url "https://www.lrde.epita.fr/dload/spot/spot-2.17.tar.gz"
+  sha256 "f43fd60763125ab3ad5d0614203864bceaaf6d413c2d590afc1d9d3e8e36f2ac"
   license "GPL-3.0-or-later"
 
   livecheck do
