@@ -1,9 +1,9 @@
 class Tika < Formula
   desc "Content analysis toolkit"
   homepage "https://tika.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tika/4.2.0/tika-app-4.2.0.zip"
-  mirror "https://archive.apache.org/dist/tika/4.2.0/tika-app-4.2.0.zip"
-  sha256 "c610c35c3ec09855be28fa27c64f0488864da6f2006c054aad59eb6ded010ccf"
+  url "https://www.apache.org/dyn/closer.lua?path=tika/4.3.0/tika-app-4.3.0.zip"
+  mirror "https://archive.apache.org/dist/tika/4.3.0/tika-app-4.3.0.zip"
+  sha256 "274a0766f9ffc98e28d7e5fa0f2e4f8165d24b8bbd71ef3e8145bdb5974e980b"
   license "Apache-2.0"
 
   bottle do
@@ -14,9 +14,9 @@ class Tika < Formula
   depends_on "openjdk"
 
   resource "server" do
-    url "https://www.apache.org/dyn/closer.lua?path=tika/4.2.0/tika-server-standard-4.2.0.zip"
-    mirror "https://archive.apache.org/dist/tika/4.2.0/tika-server-standard-4.2.0.zip"
-    sha256 "4cc31eefdea6739811ce7451a7a8b9ee782d5b7799a0554b7d4f599896edbef1"
+    url "https://www.apache.org/dyn/closer.lua?path=tika/4.3.0/tika-server-standard-4.3.0.zip"
+    mirror "https://archive.apache.org/dist/tika/4.3.0/tika-server-standard-4.3.0.zip"
+    sha256 "3a5b5599ff570ccb5cffd13a8d2bda15c4e8f6ca46f09f43dcd55fc2eda5c674"
 
     livecheck do
       formula :parent
