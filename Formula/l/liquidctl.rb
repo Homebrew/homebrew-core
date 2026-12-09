@@ -69,6 +69,8 @@ class Liquidctl < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     ENV["HIDAPI_SYSTEM_HIDAPI"] = ENV["HIDAPI_WITH_LIBUSB"] = "1"
     virtualenv_install_with_resources
