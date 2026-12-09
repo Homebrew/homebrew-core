@@ -24,6 +24,8 @@ class Libdrm < Formula
   depends_on "libpciaccess"
   depends_on :linux
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dcairo-tests=disabled", "-Dvalgrind=disabled", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
