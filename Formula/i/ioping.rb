@@ -23,6 +23,8 @@ class Ioping < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "19e6f04bd51ce45365b256877f1b894023415a07f8966bab528c9eeba9feacb9"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "PREFIX=#{prefix}"
