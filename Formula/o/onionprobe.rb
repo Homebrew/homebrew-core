@@ -9,13 +9,12 @@ class Onionprobe < Formula
   head "https://gitlab.torproject.org/tpo/onion-services/onionprobe.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "a77ae857355bcd727855433086259fcce8f407ae345988e6ac85da6fae7cfa26"
-    sha256 cellar: :any, arm64_golden_gate: "dc3c48b4eef020257f91f19606124f3e556a41e2bb4c2f240524a5e4e083c20b"
-    sha256 cellar: :any, arm64_tahoe:       "b9c74b1513f38c9c2403b7278035d35d58c252fd38d7aa33ed5c605ddd1a172c"
-    sha256 cellar: :any, arm64_sequoia:     "17c78fb871572aabf8652449a0c6a2df199b6b4541469a021e68ef15683d9e92"
-    sha256 cellar: :any, arm64_linux:       "4826fd6e42b40e049ae1f7789eafde4247b8fdb33c2bb6da893b27780bcd9613"
-    sha256 cellar: :any, x86_64_linux:      "144751a174885759f833d39c29aa43dedf6651f2f6d98a9785f3e3eccad4a60c"
+    manifest_sha256 "bb73eb907c17cab1f594e7b31d581b6e7f3aef4c7eb68bb590fe2bc410c762ed"
+    sha256 cellar: :any, arm64_golden_gate: "d306c9a208103d8b0f62838ec8d4711824e8debd4dc19ccb7fb04db4ccd3ee16"
+    sha256 cellar: :any, arm64_tahoe:       "190b0b158ed500648ebfae5bffc3eb7acf9b60e027809d9ea14a9c5e81da4100"
+    sha256 cellar: :any, arm64_sequoia:     "b3b1a3e84d9c62739d3bcab59376fdeec550d497817882c20953fceefaa92dc3"
+    sha256 cellar: :any, arm64_linux:       "bc52431cb1d7096cea6edea5a324a186e2ef5e6bea1bd9ba82ef934bbe3299ef"
+    sha256 cellar: :any, x86_64_linux:      "b25f12306f0de110e0961be62f5cff4154aff67d5f3705cc77d38b0bd3d56263"
   end
 
   depends_on "certifi" => :no_linkage
