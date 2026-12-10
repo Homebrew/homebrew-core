@@ -98,6 +98,8 @@ class Mkdocs < Formula
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
