@@ -2,18 +2,18 @@ class KubectlCnpg < Formula
   desc "CloudNativePG plugin for kubectl"
   homepage "https://cloudnative-pg.io/"
   url "https://github.com/cloudnative-pg/cloudnative-pg.git",
-      tag:      "v1.30.2",
-      revision: "30cca36d32328a78dc96c51db966ce629d5b72db"
+      tag:      "v1.30.3",
+      revision: "791a94109131d2ee44a13fb25a23a2ad9707545c"
   license "Apache-2.0"
   head "https://github.com/cloudnative-pg/cloudnative-pg.git", branch: "main"
 
   bottle do
-    manifest_sha256 "84b99cd050d476e2dba92fb3998ff99856942b56c1aa1fe8cd8d80a52bd5b910"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ecd67f03618990bfe0ee0b67d32978e58f7e6eeff5cb4ab0ab7145a967f76ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "075bdcda76acb47ef9e5c837418a7fd43468fc1f3127599e830f26432dcd69dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b5784eb4ac25b434874830b1799a7f8b6c98fa6f6b968bfdb7576ec08341410"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9d39866d4be8e7cca82c835c11e0a330b988a7fe37d0d1a0dc1a63ee81e33476"
-    sha256 cellar: :any,                 x86_64_linux:      "e70eaf2e7defea765bc0bb87a3cb749af450474ca1cff4cf826c74cf6ab390de"
+    manifest_sha256 "5313356b59895280951b73278d5e016a4831993084c0b80f0e9e7d4517d9af08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "beb7608c92705c08ed4516573a9235a22619b4b4178cfa31d02df79d1f210e79"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d2b602629d540796ce47448e9dc6c3048c765f587ae415414e285d4d2b72e636"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "761a3224c466700a7dc9b58ab37655efe7cdd8cc8198042df6eefaa87e1dbf9e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4be50ea0a4c4320306c079cbbe667b9db696aef731d62f1e39fdeb162e1eea3c"
+    sha256 cellar: :any,                 x86_64_linux:      "9abbc842f7ca1f04790291bb41acbd88b7f4897f2ffc6bb3fd9f37fe534cc5ec"
   end
 
   depends_on "go" => :build
