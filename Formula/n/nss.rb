@@ -34,6 +34,8 @@ class Nss < Formula
   conflicts_with "arabica", because: "both install `mangle` binaries"
   conflicts_with "resty", because: "both install `pp` binaries"
 
+  deny_network_access!
+
   def install
     # Fails on arm64 macOS for some reason with:
     #   aes-armv8.c:14:2: error: "Compiler option is invalid"
