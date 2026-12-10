@@ -6,7 +6,7 @@ class DepScan < Formula
   url "https://files.pythonhosted.org/packages/db/3d/a296ae232f0e911617e2b7ef5dad49bdbebf1ff6a6bf66fdfdc4441e33b9/owasp_depscan-6.3.2.tar.gz"
   sha256 "fa35ab1b6cbcf8ade312edd8e8d5ed87b5f599938253eb413b5372e8ade4bf2e"
   license "MIT"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "e5aa36887f32731796346c0a9af337f359d5fdb2c187dd05245e3181c246a2fd"
@@ -26,7 +26,8 @@ class DepScan < Formula
   depends_on "sqlite" # APSW needs a newer version of SQLite than what macOS ships with.
 
   pypi_packages package_name:     "owasp-depscan[server]",
-                exclude_packages: %w[certifi pydantic rpds-py]
+                exclude_packages: %w[certifi orjson pydantic rpds-py],
+                extra_packages:   "meteorjson"
 
   resource "aiofiles" do
     url "https://files.pythonhosted.org/packages/41/c3/534eac40372d8ee36ef40df62ec129bee4fdb5ad9706e58a29be53b2c970/aiofiles-25.1.0.tar.gz"
@@ -46,6 +47,18 @@ class DepScan < Formula
   resource "appthreat-vulnerability-db" do
     url "https://files.pythonhosted.org/packages/47/a8/7d16e51874ced5a3a3e914e38319cd5304d52119ff64f7a5833096f6609b/appthreat_vulnerability_db-6.7.8.tar.gz"
     sha256 "deea01856f1fd228e0466d108defd14787b9e85d527b2245d6c66702c3402027"
+
+    # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+    # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    # TODO: This is only a stopgap measure.
+    # Check if upstream (appthreat-vulnerability-db) has mitigated this.
+    # https://github.com/AppThreat/vulnerability-db/issues/336
+    patch do
+      file "Patches/dep-scan/appthreat-vulnerability-db-no-orjson.patch"
+      type :unofficial
+      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+               "CVE-2026-120505", "CVE-2026-120506"
+    end
   end
 
   resource "apsw" do
@@ -159,8 +172,8 @@ class DepScan < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "itsdangerous" do
@@ -203,14 +216,14 @@ class DepScan < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
+  end
+
   resource "oras" do
     url "https://files.pythonhosted.org/packages/c0/92/45719088d695714259d768a286639b3563e931db8e46e3820427ca6040e8/oras-0.2.44.tar.gz"
     sha256 "4bc8ebf56f324f5ca8e2278e4ceaa906ffb5e5030d198b80c073e8338e54acf5"
-  end
-
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
   end
 
   resource "packageurl-python" do
@@ -259,8 +272,8 @@ class DepScan < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
-    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
+    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
+    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
   end
 
   resource "toml" do
