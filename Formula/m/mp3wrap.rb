@@ -31,6 +31,8 @@ class Mp3wrap < Formula
   deprecate! date: "2026-07-17", because: :unmaintained
   disable! date: "2027-01-17", because: :unmaintained
 
+  deny_network_access!
+
   def install
     # Workaround for arm64 linux. Upstream isn't actively maintained
     ENV.append_to_cflags "-fsigned-char" if OS.linux? && Hardware::CPU.arm?
