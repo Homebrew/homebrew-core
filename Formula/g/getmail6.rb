@@ -16,8 +16,8 @@ class Getmail6 < Formula
   end
 
   bottle do
-    manifest_sha256 "aae75486f4d43c845603efe5fe80da5b30cf5419b012d95dcf66adb01178c86f"
-    sha256 cellar: :any_skip_relocation, all: "3bc53b096c659864e0df19e0881c730771f1a9b07f8fd95292c67105dd9937ae"
+    manifest_sha256 "3a50d4a0148157f49deb6e608459eef6ba2df93a70144bdba84adc683c05d426"
+    sha256 cellar: :any_skip_relocation, all: "f62d619ed1641df1fde979ae6d57f9a92dccb5038bb207b02ff73a064728ff7b"
   end
 
   uses_from_macos "python"
