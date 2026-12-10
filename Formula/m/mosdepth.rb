@@ -60,6 +60,8 @@ class Mosdepth < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     vendor = buildpath/"vendor"
     deps = %w[hts-nim docopt regex unicodedb]
