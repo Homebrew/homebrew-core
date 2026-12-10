@@ -1,21 +1,18 @@
 class Hlint < Formula
   desc "Haskell source code suggestions"
   homepage "https://github.com/ndmitchell/hlint"
-  url "https://hackage.haskell.org/package/hlint-3.10/hlint-3.10.tar.gz"
-  sha256 "d99672337c06b455884ac14418d562701143141d0d7e46af476817c2ae3efe37"
+  url "https://hackage.haskell.org/package/hlint-3.11/hlint-3.11.tar.gz"
+  sha256 "22203a596f73b9041b7345a5716ab81a3bdcff00abe97ca9d45e8066451fdc76"
   license "BSD-3-Clause"
   head "https://github.com/ndmitchell/hlint.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "2b5988e6231198e3f41098858e49e95b802d916010ca833094fc524fb8250a74"
-    sha256 cellar: :any, arm64_golden_gate: "ba1a360762c6ef0e4685d31c4af53a306118aaba0274d245af0fdaa6092a5ef8"
-    sha256 cellar: :any, arm64_tahoe:       "8895a29ca2131a788f2ea046e1536014e10814e06db0b20ccf17aac20d4ae44f"
-    sha256 cellar: :any, arm64_sequoia:     "ac21cffb2a6f0c3e001be4fc90533bbdf55d6759dc92ab6614d8f344e841a5a0"
-    sha256 cellar: :any, arm64_sonoma:      "70d59584802f076d591fac5018ab9a9be374ebb40583d70841b0694ec5232a63"
-    sha256 cellar: :any, sonoma:            "e7e6690be96877ae75c5628af12084051eb90c602118053265d2f3aa1bb2a66a"
-    sha256 cellar: :any, arm64_linux:       "8917cf56b9640d594be9e5400eff427e23a186497f11097fc9d3f19b0f4ba6f3"
-    sha256 cellar: :any, x86_64_linux:      "57ecaa7fd8afea0066d2d42d925e402038f5043f45230a4074d7e4078790a50a"
+    manifest_sha256 "2ad96b640a9cfdc96bb9d1535858bc082de9e2eb4029b7a27dba280adfd0a074"
+    sha256 cellar: :any, arm64_golden_gate: "c830e1d4b17d36fbf4d010d9e8d0ba1a793681d649750b67a953cb0dfb8f348a"
+    sha256 cellar: :any, arm64_tahoe:       "2092db02ab11e09058011e5de34862558e325c7e9000eda709c141050ea41aef"
+    sha256 cellar: :any, arm64_sequoia:     "8f81932519d68c967069e807c6ac4f61552182f6bcfe835af24ffbecb20eb845"
+    sha256 cellar: :any, arm64_linux:       "08fcd85c2284c8113de9aec6d40de7be2441d297d634df3f76a3e54d80abb43c"
+    sha256 cellar: :any, x86_64_linux:      "06643aca0e5409fdca1369125dfa87dcc4ce31865a5c09953736975d0740e380"
   end
 
   depends_on "cabal-install" => :build
