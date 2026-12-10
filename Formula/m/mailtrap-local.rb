@@ -17,9 +17,17 @@ class MailtrapLocal < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    cd "frontend" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     cd "frontend" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 
