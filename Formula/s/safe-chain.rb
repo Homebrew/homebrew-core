@@ -6,8 +6,8 @@ class SafeChain < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "7e832771d6293d9cb273cae0cba5e2d802219ccaf536c7cc5eec98e7b8d8fb07"
-    sha256 cellar: :any_skip_relocation, all: "bfcc2e9417095578c388f32c72e305c698446890a77d4a04ac2ea36f21ccec28"
+    manifest_sha256 "256f85331f19060d05423cea702c60a2d56e4dfcf7146b8ced821231f74965f8"
+    sha256 cellar: :any_skip_relocation, all: "ca1e1c4339dc5915329214fe24fb3721203d5090a9a721c4eaebc1e21d7eb205"
   end
 
   depends_on "node"
