@@ -6,7 +6,7 @@ class AgentBrowser < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "2c956ad5a6b37e509bb9c9b74213371b47cce3fff8d018d8a58a11a4cbfe6438"
+    manifest_sha256 "f07edc84134a4724e37432f9538b2ecda0b0b32b1f6d5a70ceff87a1fb9d8e6b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "336922aefde48d8b127cc1de10d60eacaa8a5f04c48cee67b1fe613ad436a3bb"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dfba18e3b4555450485bb049226d44c9e0627545abbe2c80b4f3ca913b40d6ae"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ca8943d54966b079f601af0befb957a024dd6f8a277d4b20d6a1c3ed07f78c1"
