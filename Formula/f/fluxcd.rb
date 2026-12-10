@@ -1,8 +1,8 @@
 class Fluxcd < Formula
   desc "Open and extensible continuous delivery solution for Kubernetes"
   homepage "https://fluxcd.io"
-  url "https://github.com/fluxcd/flux2/archive/refs/tags/v2.10.1.tar.gz"
-  sha256 "c51e8faaaa57ecb517a8956800973ea39fd30b7a003a6eb3d25f88595ae1a093"
+  url "https://github.com/fluxcd/flux2/archive/refs/tags/v2.10.2.tar.gz"
+  sha256 "8c849ca21236e588f848e0b6d57006723f831ce0773fc66246dd9f2694ecc27a"
   license "Apache-2.0"
   head "https://github.com/fluxcd/flux2.git", branch: "main"
 
