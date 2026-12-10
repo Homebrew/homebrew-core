@@ -1,8 +1,8 @@
 class NetlifyCli < Formula
   desc "Netlify command-line tool"
   homepage "https://www.netlify.com/docs/cli"
-  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.24.0.tgz"
-  sha256 "d6f923d711679b2f328c3e2b073af53ad9ad271886023f6601b0be0b7c191934"
+  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.25.0.tgz"
+  sha256 "2f3aa8d435c23bb8f9f51b68f95cf9b127f294e0a50cab47d3a1a439a02415fe"
   license "MIT"
 
   bottle do
@@ -36,8 +36,8 @@ class NetlifyCli < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
   end
 
   def install
