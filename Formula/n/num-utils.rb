@@ -24,6 +24,8 @@ class NumUtils < Formula
   conflicts_with "normalize", because: "both install `normalize` binaries"
   conflicts_with "argyll-cms", because: "both install `average` binaries"
 
+  deny_network_access!
+
   def install
     %w[average bound interval normalize numgrep numprocess numsum random range round].each do |p|
       system "#{formula_opt_bin("pod2man")}/pod2man", p, "#{p}.1"

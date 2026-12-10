@@ -26,6 +26,8 @@ class Nqp < Formula
 
   conflicts_with "rakudo-star", because: "rakudo-star currently ships with nqp included"
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 

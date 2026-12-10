@@ -21,6 +21,8 @@ class Nq < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "1af85098406f38474034563e06b631e0fb9671331bbb057a9c3f0311f086f51f"
   end
 
+  deny_network_access!
+
   def install
     system "make", "all", "PREFIX=#{prefix}"
     system "make", "install", "PREFIX=#{prefix}"

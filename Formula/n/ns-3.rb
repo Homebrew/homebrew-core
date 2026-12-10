@@ -22,6 +22,8 @@ class Ns3 < Formula
   uses_from_macos "libxml2"
   uses_from_macos "sqlite"
 
+  deny_network_access!
+
   def install
     # Fix binding's rpath
     linker_flags = ["-Wl,-rpath,#{loader_path}"]

@@ -34,6 +34,8 @@ class Numpy < Formula
                              .sort_by(&:version) # so scripts like `bin/f2py` use newest python
   end
 
+  allow_network_access! :build
+
   def install
     pythons.each do |python|
       python3 = python.opt_libexec/"bin/python"
