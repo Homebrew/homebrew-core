@@ -15,6 +15,8 @@ class LibpgQuery < Formula
     sha256 cellar: :any, x86_64_linux:      "9f8b94d7361d655d9154e36a47ff3f6957494e8ae4cb674b62110fd5d6cd0853"
   end
 
+  deny_network_access!
+
   def install
     # Turn off strlcpy(), it is working only if glibc 2.38+ on Linux.
     if OS.linux?

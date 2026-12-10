@@ -23,6 +23,8 @@ class Libjaylink < Formula
 
   depends_on "libusb"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
@@ -30,7 +32,7 @@ class Libjaylink < Formula
   end
 
   test do
-    (testpath/"test.c").write <<~CSRC
+    (testpath/"test.c").write <<~C
       #include <stdio.h>
       #include "libjaylink/libjaylink.h"
 
@@ -42,7 +44,7 @@ class Libjaylink < Formula
                jaylink_version_package_get_micro());
         return 0;
       }
-    CSRC
+    C
     system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-ljaylink", "-o", "test"
     system "./test"
   end

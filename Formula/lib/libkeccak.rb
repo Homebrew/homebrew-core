@@ -18,6 +18,8 @@ class Libkeccak < Formula
     sha256 cellar: :any, x86_64_linux:      "04f32f167de0e89b94e6bb687b88be23514ef88dc221afbd4ef894d5002553bc"
   end
 
+  deny_network_access!
+
   def install
     args = ["PREFIX=#{prefix}"]
     args << "OSCONFIGFILE=macos.mk" if OS.mac?

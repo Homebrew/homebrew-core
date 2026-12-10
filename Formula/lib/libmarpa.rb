@@ -28,6 +28,8 @@ class Libmarpa < Formula
   depends_on "texinfo" => :build
   depends_on "texlive" => :build
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     inreplace "work/etc/libmarpa.pc.in", "prefix=\".\"", "prefix=\"#{prefix}\""

@@ -41,6 +41,8 @@ class Libhandy < Formula
     depends_on "harfbuzz"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dglade_catalog=disabled", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

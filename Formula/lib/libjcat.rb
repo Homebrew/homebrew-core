@@ -36,6 +36,8 @@ class Libjcat < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "contrib/generate-version-script.py"
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "contrib/build-certs.py"

@@ -23,6 +23,8 @@ class Liblc3 < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     # disable tools build due to rpath issue, see https://github.com/google/liblc3/pull/53
     args = %w[

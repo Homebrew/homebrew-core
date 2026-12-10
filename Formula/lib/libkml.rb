@@ -34,6 +34,8 @@ class Libkml < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Workaround to build with CMake 4
     ENV["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"

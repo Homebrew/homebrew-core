@@ -26,6 +26,8 @@ class LibreadlineJava < Formula
   depends_on "openjdk"
   depends_on "readline"
 
+  deny_network_access!
+
   def install
     ENV["JAVA_HOME"] = java_home = Language::Java.java_home
 

@@ -59,6 +59,8 @@ class Libpinyin < Formula
     sha256 "59c68e89d43ff85f5a309489499cbcde282d2b04bd91888734884b7defcb1155"
   end
 
+  deny_network_access!
+
   def install
     resource("model").stage buildpath/"data"
 

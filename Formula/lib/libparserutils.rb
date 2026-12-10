@@ -27,6 +27,8 @@ class Libparserutils < Formula
 
   depends_on "netsurf-buildsystem" => :build
 
+  deny_network_access!
+
   def install
     ENV.append "LDFLAGS", "-liconv" if OS.mac?
 

@@ -19,6 +19,8 @@ class Libpciaccess < Formula
   depends_on :linux
   depends_on "zlib-ng-compat"
 
+  deny_network_access!
+
   def install
     # Work around Meson's automatic removal of RPATHs by explicitly passing in LDFLAGS
     ENV.append "LDFLAGS", "-Wl,-rpath,#{formula_opt_lib("zlib-ng-compat")}"

@@ -33,6 +33,8 @@ class Libproxy < Formula
     depends_on "dbus"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "-Ddocs=false", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
