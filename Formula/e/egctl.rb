@@ -1,8 +1,8 @@
 class Egctl < Formula
   desc "Command-line utility for operating Envoy Gateway"
   homepage "https://gateway.envoyproxy.io/"
-  url "https://github.com/envoyproxy/gateway/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "584323d4c3e0a354ce40d72f9bf8c1dc2eca51de1c0d8bb47df230a156cc7a43"
+  url "https://github.com/envoyproxy/gateway/archive/refs/tags/v1.10.1.tar.gz"
+  sha256 "d06aa7e5fc7bbffd6489b4e7570bcee829c9daafded787ba7156f9dbc95f2c1c"
   license "Apache-2.0"
   head "https://github.com/envoyproxy/gateway.git", branch: "main"
 
