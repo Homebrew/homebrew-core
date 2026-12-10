@@ -25,6 +25,8 @@ class Msgpack < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     # C++ Headers are now in msgpack-cxx
     system "cmake", "-S", ".", "-B", "build", "-DMSGPACK_BUILD_TESTS=OFF", *std_cmake_args

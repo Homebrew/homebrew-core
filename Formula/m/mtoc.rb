@@ -23,6 +23,8 @@ class Mtoc < Formula
   # LLVM's headers.
   patch :DATA
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch,
                "-project", "cctools.xcodeproj",

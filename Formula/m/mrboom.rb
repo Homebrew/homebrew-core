@@ -26,6 +26,8 @@ class Mrboom < Formula
   depends_on "sdl2-compat"
   depends_on "sdl2_mixer"
 
+  deny_network_access!
+
   def install
     system "make", "mrboom", "LIBSDL2=1"
     system "make", "install", "PREFIX=#{prefix}", "MANDIR=share/man/man6"
