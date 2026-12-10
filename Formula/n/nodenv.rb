@@ -15,6 +15,8 @@ class Nodenv < Formula
 
   depends_on "node-build"
 
+  deny_network_access!
+
   def install
     # Build an `:all` bottle.
     inreplace "libexec/nodenv", "/usr/local", HOMEBREW_PREFIX
