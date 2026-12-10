@@ -30,6 +30,8 @@ class Makeicns < Formula
     file "Patches/makeicns/patch-IconFamily.m.diff"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "makeicns"
