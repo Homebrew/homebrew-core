@@ -24,6 +24,8 @@ class Ocamlbuild < Formula
 
   depends_on "ocaml"
 
+  deny_network_access!
+
   def install
     system "make", "configure", "OCAMLBUILD_BINDIR=#{bin}", "OCAMLBUILD_LIBDIR=#{lib}", "OCAMLBUILD_MANDIR=#{man}"
     system "make"
