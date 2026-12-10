@@ -7,12 +7,12 @@ class LovableOj < Formula
   head "https://github.com/lovablelabs/oj.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f8f7e061def09f3aeae4b94a5f8069525391e6133ea8e6fb06d3bafb5dd2270d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9aac8fc946f8597274432300d265b27230d3b9a3f9c2d4ed57d257ad9a49909c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a07f422f073f539ca0af5ec9d0ea61123bea7e1d6b5cca808b298a76f6708dc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8371cab508bd3d8a0ecc8e97626d2dcb53d3c7aae6fc1511d308fe9a6b5b1fc"
-    sha256 cellar: :any,                 arm64_linux:       "5310bd66ff6e19843f5899ed9d4ecfba250f18777495849cedb497fcdfaa4156"
-    sha256 cellar: :any,                 x86_64_linux:      "b552264aa9541f84ec5d6ffd4b969bbca527af7a846dea5e96dab20dc6c2d329"
+    manifest_sha256 "379acf70456607782c66b1679858c886f1ee3631461c68a834f63922fdf8612d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92267bf7d9e59b96ef3bb7793214965a9de8b3dcc99592a10f7a29c995a5c74d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21797bf2f415364309a7899bee499c87f066aa78fde8e6f2bb935211d343d13e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9557060231d7ee4cc52c80310d0e96ce9a190ed75d13e1eeb79e3bad2b25066"
+    sha256 cellar: :any,                 arm64_linux:       "a2a0ad8f71573bb7f06e20808b7790f9e4726fcae96e60f39ef4e05279eb1184"
+    sha256 cellar: :any,                 x86_64_linux:      "e0e754987dca0ba4785d1ff3fadd7a009d733bef2b2059eec81adb8daa01aa4b"
   end
 
   depends_on "cmake" => :build
