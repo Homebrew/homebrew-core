@@ -28,6 +28,8 @@ class Macosvpn < Formula
   depends_on xcode: ["11.1", :build]
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch, "SYMROOT=build"
     bin.install "build/Release/macosvpn"
