@@ -3,11 +3,6 @@ name: Mirror bottle attestations
 run-name: Mirror bottle attestations${{ inputs.formulae && format(' for {0}', inputs.formulae) || '' }}${{ case(!inputs.publish, ' (dry run)', '') }}
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/mirror-attestations.yml
   schedule:
     # Once a week (Monday) at 3am UTC. Each run reads every bottle's manifest,
     # which GitHub Packages counts as a download of that bottle.
@@ -15,12 +10,17 @@ on:
   workflow_dispatch:
     inputs:
       formulae:
-        description: "Space-separated formula names (publish: 1 to 128, dry run: defaults to all)"
+        description: "Space-separated formula names (default: all, or all still to pin when publishing)"
         required: false
       publish:
-        description: "Publish attestations and open a pull request pinning them? (default: false, a dry run)"
+        description: "Publish attestations and open pull requests pinning them? (default: false, a dry run)"
         type: boolean
         default: false
+        required: false
+      pull_requests:
+        description: "Pull requests to open at most, each pinning about 1 GB of bottles (default: 10)"
+        type: number
+        default: 10
         required: false
 
 env:
@@ -65,13 +65,85 @@ jobs:
           read -ra formulae <<<"${FORMULAE//$'\n'/ }"
           brew mirror-attestations --dry-run -- "${formulae[@]}"
 
-  publish:
+  plan:
     if: github.repository_owner == 'Homebrew' && github.event_name == 'workflow_dispatch' && inputs.publish
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/homebrew/brew:main
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        with:
+          core: true
+          cask: false
+
+      - name: Group formulae
+        id: groups
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        env:
+          FORMULAE: ${{ inputs.formulae }}
+          PULL_REQUESTS: ${{ inputs.pull_requests }}
+          # Homebrew/homebrew-core#329759, since which bottles are uploaded with their attestations.
+          ATTESTED_UPLOADS_SHA: 1a7e6c33ca6777bc4d0c24079266a4e3ab8266ba
+          # A merge group fetches every bottle of each formula it re-pins, along
+          # with those of every pull request ahead of it in the merge queue.
+          GROUP_BYTES: 1000000000
+        run: |
+          git checkout --detach origin/HEAD
+          read -ra formulae <<<"${FORMULAE//$'\n'/ }"
+          if (( ${#formulae[@]} )); then
+            paths="$(git ls-files Formula | grep --fixed-strings --file=<(printf '/%s.rb\n' "${formulae[@]}"))"
+          else
+            # A bottle block pinned since then has its attestations published, so each
+            # run, or rerun, carries on with the formulae the last one left.
+            paths="$(comm -23 <(git ls-files Formula | sort) \
+              <(git diff --name-only -G manifest_sha256 "$ATTESTED_UPLOADS_SHA" HEAD -- Formula | sort))"
+          fi
+
+          groups=()
+          group=()
+          bytes=0
+          while read -r path && (( ${#groups[@]} < PULL_REQUESTS )); do
+            [[ -n "$path" ]] || continue
+            pin="$(sed -nE 's/.*manifest_sha256 "([0-9a-f]{64})".*/\1/p' "$path")"
+            [[ -n "$pin" ]] || continue
+            name="$(basename "$path" .rb)"
+            image="${name//@//}"
+            # The sizes of a formula's bottles, which the image index its bottle block pins lists.
+            size="$(curl --fail --silent --show-error --location --retry 3 \
+                --header "Authorization: Bearer QQ==" --header "Accept: application/vnd.oci.image.index.v1+json" \
+                "https://ghcr.io/v2/homebrew/core/${image//+/x}/manifests/sha256:${pin}" |
+              jq '[.manifests[].annotations["sh.brew.bottle.size"] // "0" | tonumber] | add // 0')" || size=0
+            if (( ${#group[@]} && bytes + size > GROUP_BYTES )); then
+              groups+=("${group[*]}")
+              group=()
+              bytes=0
+            fi
+            group+=("$name")
+            bytes=$(( bytes + size ))
+          done <<<"$paths"
+          if (( ${#group[@]} && ${#groups[@]} < PULL_REQUESTS )); then
+            groups+=("${group[*]}")
+          fi
+          echo "groups=$(jq --null-input --compact-output '$ARGS.positional' --args "${groups[@]}")" >>"$GITHUB_OUTPUT"
+
+  publish:
+    needs: plan
+    # Without formulae the command would mirror every formula in one job.
+    if: needs.plan.outputs.groups != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        formulae: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: publish (${{ strategy.job-index }})
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/homebrew/brew:main
     env:
-      MIRROR_BRANCH: mirror-attestations/${{ github.run_id }}
+      MIRROR_BRANCH: mirror-attestations/${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index }}
     permissions:
       attestations: read # for brew mirror-attestations
       contents: write # for Homebrew/actions/git-try-push
@@ -108,14 +180,9 @@ jobs:
           HOMEBREW_GITHUB_PACKAGES_TOKEN: ${{ secrets.HOMEBREW_CORE_GITHUB_PACKAGES_TOKEN }}
           HOMEBREW_GIT_COMMITTER_NAME: BrewTestBot
           HOMEBREW_GIT_COMMITTER_EMAIL: 1589480+BrewTestBot@users.noreply.github.com
-          FORMULAE: ${{ inputs.formulae }}
+          FORMULAE: ${{ matrix.formulae }}
         run: |
-          read -ra formulae <<<"${FORMULAE//$'\n'/ }"
-          # The merge queue fetches every bottle of each formula we re-pin.
-          if (( ${#formulae[@]} == 0 || ${#formulae[@]} > 128 )); then
-            echo "::error::Specify 1 to 128 formulae to publish."
-            exit 1
-          fi
+          read -ra formulae <<<"$FORMULAE"
           brew mirror-attestations -- "${formulae[@]}"
 
       # A failed or timed out run has still published the attestations of the formulae it committed.
