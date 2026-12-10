@@ -25,6 +25,8 @@ class Nextflow < Formula
   # https://www.nextflow.io/docs/latest/install.html#requirements
   depends_on "openjdk@25"
 
+  allow_network_access! :build
+
   def install
     ENV["BUILD_PACK"] = "1"
 
