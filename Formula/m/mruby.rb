@@ -37,6 +37,8 @@ class Mruby < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"mrbgems/mruby-compiler/lib/prism").install resource("prism")
 
