@@ -5,7 +5,7 @@ class Libpulsar < Formula
   mirror "https://archive.apache.org/dist/pulsar/pulsar-client-cpp-4.2.0/apache-pulsar-client-cpp-4.2.0.tar.gz"
   sha256 "cc48a168dc44dc2f89122edd692c2919736c794564c8a71c6a7acff86ca2d315"
   license "Apache-2.0"
-  revision 6
+  revision 7
 
   bottle do
     manifest_sha256 "5bde6a43434755c32b18daa8d94bad70565fcf93b3092ec33d50cb11371017ca"
