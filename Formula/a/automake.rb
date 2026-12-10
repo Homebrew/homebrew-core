@@ -21,7 +21,10 @@ class Automake < Formula
   deny_network_access!
 
   def install
-    ENV["PERL"] = "/usr/bin/perl" if OS.mac?
+    # Use a versioned perl so the shebang is relocated to `@@HOMEBREW_PERL@@`
+    # like on Linux, and match Linux's configure shell, for an `:all` bottle.
+    ENV["PERL"] = "/usr/bin/perl#{MacOS.preferred_perl_version}" if OS.mac?
+    ENV["CONFIG_SHELL"] = "/bin/bash"
 
     # We specify `HOMEBREW_PREFIX` so that aclocal is compiled with the
     # correct system value for acdir (`HOMEBREW_PREFIX/share/aclocal`)
