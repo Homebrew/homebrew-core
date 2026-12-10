@@ -1,8 +1,8 @@
 class Openfga < Formula
   desc "High performance and flexible authorization/permission engine"
   homepage "https://openfga.dev/"
-  url "https://github.com/openfga/openfga/archive/refs/tags/v1.23.0.tar.gz"
-  sha256 "1b7e22145ade674dd2cc93a56f9d2e9ba055b6a939566a57190c3508f7087ff2"
+  url "https://github.com/openfga/openfga/archive/refs/tags/v1.23.1.tar.gz"
+  sha256 "269340955d60fc18a8d6f0fb0cc5bc49d0d72b35ee3ea65044dee1301eed3719"
   license "Apache-2.0"
   head "https://github.com/openfga/openfga.git", branch: "main"
 
