@@ -15,6 +15,8 @@ class ObjcRun < Formula
   # failed on linux with `-fobjc-arc is not supported on platforms using the legacy runtime`
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.install "objc-run"
     pkgshare.install "examples", "test.bash"
