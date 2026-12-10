@@ -36,6 +36,8 @@ class OpenSimh < Formula
   conflicts_with "nova-fairwinds", because: "both install `nova` binaries"
   conflicts_with "sigma-cli", because: "both install `sigma` binaries"
 
+  deny_network_access!
+
   def install
     if OS.linux?
       ENV.append_to_cflags "-fcommon"
