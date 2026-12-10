@@ -13,6 +13,8 @@ class NifiRegistry < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
     rm Dir[libexec/"bin/*.bat"]
