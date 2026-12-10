@@ -1,18 +1,18 @@
 class Tmuxinator < Formula
   desc "Manage complex tmux sessions easily"
   homepage "https://github.com/tmuxinator/tmuxinator"
-  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.2.tar.gz"
-  sha256 "5abf32ddd6cb22fac7991310024bc14d95820e09cb7d86c6b633210afd549f67"
+  url "https://github.com/tmuxinator/tmuxinator/archive/refs/tags/v3.4.3.tar.gz"
+  sha256 "b96f1824ac05e9f7f21cdd01415257123cf47427d1ab6d3bbdd3a3ace6b0e804"
   license "MIT"
   head "https://github.com/tmuxinator/tmuxinator.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ee3a59e9658c851e27c54c7d14c1a4a7dd301d82ecbbd687c968717a5ec9535e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d67f07267922500c3c0a8d001a153d134aa795f145bfa2f0483ac996f6f128ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d67f07267922500c3c0a8d001a153d134aa795f145bfa2f0483ac996f6f128ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d67f07267922500c3c0a8d001a153d134aa795f145bfa2f0483ac996f6f128ee"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e27bc711dbc5d7f3d159307c17874c2baaac85bdf1bfac2a4b618e6eccab85b9"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e27bc711dbc5d7f3d159307c17874c2baaac85bdf1bfac2a4b618e6eccab85b9"
+    manifest_sha256 "c1a65fe212596b37b3eaa4dcca754de6c6884d80850e1eaa4b62bec71606b1ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85d25a33c68873fdd2b91a2b2a9e18963fe1a028e92560278b374b1450359038"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4ec0f837c19c7f0d8909235f7673c885a40858da04a52928400fad2bdacedea6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ec0f837c19c7f0d8909235f7673c885a40858da04a52928400fad2bdacedea6"
   end
 
   depends_on "ruby"
