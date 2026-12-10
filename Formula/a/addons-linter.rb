@@ -6,7 +6,7 @@ class AddonsLinter < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "ca632938e8e5d6ace94e3580f4e2a6332561fa86f15b09a20a8697b6bb40de6c"
+    manifest_sha256 "5e17efb75feb21e2892cd57a642c1b49ac12206e81ff371726fbc38f953b3345"
     sha256 cellar: :any_skip_relocation, all: "9e320ee7e3acbe7befbc3103c395c55ad870b7de4d74f3f56359a845b1d21e12"
   end
 

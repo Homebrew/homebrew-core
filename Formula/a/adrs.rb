@@ -7,7 +7,7 @@ class Adrs < Formula
   head "https://github.com/joshrotenberg/adrs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d49e2eec93d0e14b8d13c124624b9adae867af82aa4a6247e60bf9aad5833a59"
+    manifest_sha256 "ee95348c11ac1556e7227dabb8ebfca21e579de6669a55964b452b48eea0220c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1946953f9fdcf2fe54391166cf27b5dfed5970b7d7739b12f110f92c60ccdc8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed364e55ff6c3b5b1b8c1c3eab1c2086c7a3e9c8931320397e275896022ba50b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "789325f8334c823ad2d5171ce06df19c8c33851ef09d66c627cf74230ab1e1db"

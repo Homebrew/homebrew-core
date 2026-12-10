@@ -8,7 +8,7 @@ class Age < Formula
   head "https://github.com/FiloSottile/age.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f29ae7dba8d2da797b5c7406ef6896b2281f7a3e63b4c7fd3f5456af6eeccbe0"
+    manifest_sha256 "a5cbca5fc382a922d04fd18f56d34087f8667140d1c1d00033021db24dbbc39f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5b70465cea2b44bb074c7584443c50ce52edac39fa07d5c4593ab585da548dfd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5b70465cea2b44bb074c7584443c50ce52edac39fa07d5c4593ab585da548dfd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b70465cea2b44bb074c7584443c50ce52edac39fa07d5c4593ab585da548dfd"

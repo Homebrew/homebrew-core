@@ -7,7 +7,7 @@ class AgePluginYubikey < Formula
   head "https://github.com/str4d/age-plugin-yubikey.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9ddf000ec328519f239f1195f842779fce5610ae6af3fb5daa44cd26c4cd8b7d"
+    manifest_sha256 "c58aa920d5e41dced82ed8f78362e01affde86725e500f0940e1bde2a526769e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb54c18d07172a82f81bbe8314158422bb44a0f55345607f9a767a749e624d09"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5873b37c6ad7b2d4c53ff1d85ae74b68f861aaabdf357ff35d5e6e74afeaa646"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91fc496d151a847fa0287300273b6f3b5dcaff315cf652c372dce16402cfb090"

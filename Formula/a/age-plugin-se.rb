@@ -7,7 +7,7 @@ class AgePluginSe < Formula
   head "https://github.com/remko/age-plugin-se.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c796b570c7270c180511ea5e57310853309128f7f3d5eb908042a23bd7bb602b"
+    manifest_sha256 "01c5e52f6d14408c9d6230a1af2af11bf1f3ff0f1c1e1dc743fa976faef517b6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98e824c524f8031275e683db5769f05c694e499b16d686867b9f41a46c08d042"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "527f6175e0924134004065b9028238b684ccbf23752e483170d0f5290e03c5e2"
     sha256 cellar: :any,                 arm64_linux:       "63f13144e3ccd59f6bbefaebaee62239ef27864edf12e8f964aac6ba559ab1b5"
