@@ -1,8 +1,8 @@
 class Livekit < Formula
   desc "Scalable, high-performance WebRTC server"
   homepage "https://livekit.io"
-  url "https://github.com/livekit/livekit/archive/refs/tags/v1.13.11.tar.gz"
-  sha256 "c8d9b7ba9d66c8b5f314a438c0c2493815e7e70085e37706b888cab3c4ab8f8d"
+  url "https://github.com/livekit/livekit/archive/refs/tags/v1.14.0.tar.gz"
+  sha256 "be703c4c2c70b644039ffe4eec44e88fdb72eb6556c8dc5dc48120987873532d"
   license "Apache-2.0"
   head "https://github.com/livekit/livekit.git", branch: "master"
 
