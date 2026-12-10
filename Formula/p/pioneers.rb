@@ -64,8 +64,8 @@ class Pioneers < Formula
 
   test do
     system bin/"pioneers-editor", "--help"
-    server = spawn bin/"pioneers-server-console"
-    sleep 5
-    Process.kill("TERM", server)
+    with_test_process(bin/"pioneers-server-console") do
+      sleep 5
+    end
   end
 end

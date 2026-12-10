@@ -44,10 +44,8 @@ class Pixivbiu < Formula
     ENV["PIXIVBIU_DATA_DIR"] = data_dir
     ENV["PIXIVBIU_SERVER_PORT"] = port.to_s
 
-    pid = spawn bin/"pixivbiu", "open=false"
-    assert_match '"status":"ok"', shell_output("curl -fsS --retry 10 --retry-connrefused --retry-delay 1 'http://127.0.0.1:#{port}/api/v1/health'")
-  ensure
-    Process.kill "SIGINT", pid
-    Process.wait pid
+    with_test_process(bin/"pixivbiu", "open=false", signal: "SIGINT") do
+      assert_match '"status":"ok"', shell_output("curl -fsS --retry 10 --retry-connrefused --retry-delay 1 'http://127.0.0.1:#{port}/api/v1/health'")
+    end
   end
 end
