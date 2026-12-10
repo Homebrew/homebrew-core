@@ -1,8 +1,8 @@
 class Buildkite < Formula
   desc "Work with Buildkite from the command-line"
   homepage "https://github.com/buildkite/cli"
-  url "https://github.com/buildkite/cli/archive/refs/tags/v3.72.0.tar.gz"
-  sha256 "1ca62dde75d5c69400447d25655f29c57aab470b33e0c2e0a018fe17bc089894"
+  url "https://github.com/buildkite/cli/archive/refs/tags/v3.74.0.tar.gz"
+  sha256 "37b036f9472c8ea4ce01af7e7370dbf2601146933d6cae48089fff04e902fbb8"
   license "MIT"
   head "https://github.com/buildkite/cli.git", branch: "main"
 
