@@ -67,6 +67,8 @@ class Micromamba < Formula
     cause "Requires C++20 `std::chrono::parse`"
   end
 
+  allow_network_access! :test
+
   def install
     args = %W[
       -DBUILD_LIBMAMBA=ON
