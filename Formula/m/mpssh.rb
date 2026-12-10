@@ -33,6 +33,8 @@ class Mpssh < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "5eabc527317cd3a5091e6efabe168b926693d6eb64644fec082a251a99725669"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "CC=#{ENV.cc}", "BIN=#{bin}"
     man1.install "mpssh.1"
