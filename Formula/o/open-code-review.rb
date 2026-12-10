@@ -1,8 +1,8 @@
 class OpenCodeReview < Formula
   desc "AI-powered code review tool with deterministic pipelines and an LLM agent"
   homepage "https://open-codereview.ai"
-  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.10.tar.gz"
-  sha256 "b4e34c086d0212edf3c9f9f9e00fc7e2552ab3cbdd23d4760b30d0ea752d2482"
+  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.11.tar.gz"
+  sha256 "005f0e772db3460d53c0c05148db9b4b7657457173d291432386bdc2ff428bc5"
   license "Apache-2.0"
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
