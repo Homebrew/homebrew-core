@@ -1,8 +1,8 @@
 class Kahip < Formula
   desc "Karlsruhe High Quality Partitioning"
   homepage "https://algo2.iti.kit.edu/documents/kahip/index.html"
-  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.30.tar.gz"
-  sha256 "9fe214ba2978951fdc75b3f4f2dc944e3279bb1ddeac32ae097121310b1c5c51"
+  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.31.tar.gz"
+  sha256 "d180626029d8c5f3a9fe55e59d7cfc197b8e2fbc61bf666ae8268d0ae019a11f"
   license "MIT"
   head "https://github.com/KaHIP/KaHIP.git", branch: "master"
 
@@ -23,14 +23,6 @@ class Kahip < Formula
   end
 
   conflicts_with "mcp-toolbox", because: "both install `toolbox` binaries"
-
-  # Fix missing `prefetch` in fallback `ordered_edge_map` on non-libstdc++ 11/13/15 toolchains
-  patch do
-    url "https://github.com/KaHIP/KaHIP/commit/bab6e0c2ac6dd47fdc77bf04cd02dc9da49c6dca.patch?full_index=1"
-    sha256 "93961fa87839e824e489d453fe2f2ef743729295c65ddfd84295b386e8827b2d"
-    type :unofficial
-    resolves "https://github.com/KaHIP/KaHIP/pull/191"
-  end
 
   deny_network_access!
 
