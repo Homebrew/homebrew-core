@@ -18,6 +18,8 @@ class Mklittlefs < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f08d3944b06a3190264af01ab13388745ebd1783419c4637cf248d1590f886a8"
   end
 
+  deny_network_access!
+
   def install
     system "make", "BUILD_CONFIG_NAME=-#{version}"
     bin.install "mklittlefs"
