@@ -52,6 +52,8 @@ class Dartsim < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("imgui").stage buildpath/"imgui"
 

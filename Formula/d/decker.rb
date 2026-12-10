@@ -21,6 +21,8 @@ class Decker < Formula
     depends_on "vim" => :build # uses xxd
   end
 
+  deny_network_access!
+
   def install
     extra_flags = "-I#{HOMEBREW_PREFIX}/include/SDL2"
     system "make", "EXTRA_FLAGS=#{extra_flags}", "lilt"

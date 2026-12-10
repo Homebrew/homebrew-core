@@ -18,6 +18,8 @@ class DjlServing < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     # Install files
     rm_r(Dir["bin/*.bat"])

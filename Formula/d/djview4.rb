@@ -33,6 +33,8 @@ class Djview4 < Formula
   depends_on "qt5compat"
   depends_on "qtbase"
 
+  deny_network_access!
+
   def install
     desktopfiles = OS.mac? ? "disable" : "enable"
     mac_support = OS.mac? ? "enable" : "disable"

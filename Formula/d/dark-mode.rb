@@ -24,6 +24,8 @@ class DarkMode < Formula
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     # https://github.com/sindresorhus/dark-mode/blob/main/build
     xcodebuild "-arch", Hardware::CPU.arch,

@@ -33,6 +33,8 @@ class Dcraw < Formula
   depends_on "jpeg-turbo"
   depends_on "little-cms2"
 
+  deny_network_access!
+
   def install
     ENV.append "LDLIBS", "-lm -ljpeg -llcms2 -ljasper"
     system "make", "dcraw"

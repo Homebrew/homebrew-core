@@ -52,6 +52,8 @@ class Distcc < Formula
   depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     ENV["PYTHON"] = python3
     site_packages = prefix/Language::Python.site_packages(python3)

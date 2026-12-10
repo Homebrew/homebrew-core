@@ -15,6 +15,8 @@ class Dasm < Formula
     sha256 cellar: :any,                 x86_64_linux:      "154f8ae7147d1d5cadb79c70b0dcf10c154385ef23cbba036317998d5163dac5"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     prefix.install "bin", "docs", "machines"

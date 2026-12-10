@@ -22,6 +22,8 @@ class Ddcctl < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.mkpath
     system "make", "install", "INSTALL_DIR=#{bin}"

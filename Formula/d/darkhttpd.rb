@@ -18,6 +18,8 @@ class Darkhttpd < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "576d06ada412f04a6d4d8bea220aeb09a85f108cfe4457a4002d0c849996b44c"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "darkhttpd"

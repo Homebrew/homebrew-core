@@ -19,6 +19,8 @@ class Derby < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     env = Language::Java.java_home_env.merge(DERBY_INSTALL: libexec, DERBY_HOME: libexec)
     rm_r(Dir["bin/*.bat"])

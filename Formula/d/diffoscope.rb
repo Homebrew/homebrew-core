@@ -42,6 +42,8 @@ class Diffoscope < Formula
     sha256 "c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_create(libexec, python3)
     venv.pip_install resources

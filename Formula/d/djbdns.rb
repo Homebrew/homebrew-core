@@ -35,6 +35,8 @@ class Djbdns < Formula
     depends_on "fakeroot" => :build
   end
 
+  allow_network_access! :test
+
   def install
     inreplace "hier.c", 'c("/"', "c(auto_home"
     inreplace "dnscache-conf.c", "/etc/dnsroots", "#{etc}/dnsroots"

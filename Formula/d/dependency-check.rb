@@ -13,6 +13,8 @@ class DependencyCheck < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     rm(Dir["bin/*.bat"])
 

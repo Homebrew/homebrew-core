@@ -11,6 +11,8 @@ class Dehydrated < Formula
     sha256 cellar: :any_skip_relocation, all: "069a4a6c4658ce2051150ae2ee9245b5d40ceb175912ab8428ecd7e1a7519bcd"
   end
 
+  deny_network_access!
+
   def install
     bin.install "dehydrated"
     man1.install "docs/man/dehydrated.1"

@@ -60,6 +60,8 @@ class Djlint < Formula
     sha256 "1fe00ea3db025f9e659ae54effd018fe88f24c4935794ed3a9444be7d7c45459"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

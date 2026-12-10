@@ -42,6 +42,8 @@ class Daemontools < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     cd "daemontools-#{version}" do
       inreplace ["package/run", "src/svscanboot.sh"] do |s|

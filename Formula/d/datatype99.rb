@@ -13,6 +13,8 @@ class Datatype99 < Formula
 
   depends_on "metalang99"
 
+  deny_network_access!
+
   def install
     include.install "datatype99.h"
   end
