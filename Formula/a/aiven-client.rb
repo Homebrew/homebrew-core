@@ -3,8 +3,8 @@ class AivenClient < Formula
 
   desc "Official command-line client for Aiven"
   homepage "https://aiven.io/docs/tools/cli"
-  url "https://files.pythonhosted.org/packages/0b/61/1873a94a797087b5b62066897a3365ebecd72b8980b1926321193f677ded/aiven_client-4.19.0.tar.gz"
-  sha256 "51117cb5e3cdc0d96ddb9b0729775d82f7971c98b0ab7ea74e900c46dfd1400d"
+  url "https://files.pythonhosted.org/packages/ee/4e/a7922f33ea40268b13e5beaed40457d2d808254f5acfece99e5529041d72/aiven_client-4.20.0.tar.gz"
+  sha256 "6fda4f73c8742a18e1f8eafd5175b7d435695b203dcdce8d7627eaf3164a2564"
   license "Apache-2.0"
   head "https://github.com/aiven/aiven-client.git", branch: "main"
 
