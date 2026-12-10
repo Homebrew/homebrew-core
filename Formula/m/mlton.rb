@@ -63,6 +63,8 @@ class Mlton < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Install the corresponding upstream binary release to 'bootstrap'.
     bootstrap = buildpath/"bootstrap"
