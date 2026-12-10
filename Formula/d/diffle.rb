@@ -1,17 +1,17 @@
 class Diffle < Formula
   desc "Keyboard-first diff viewer with LSP support and GitHub integration"
   homepage "https://github.com/moritzwilksch/diffle"
-  url "https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.5.tar.gz"
-  sha256 "15dad0238fce83d23859553fc211014a7d55a9b800653f0f683e3443f1002f88"
+  url "https://github.com/moritzwilksch/diffle/archive/refs/tags/v0.5.6.tar.gz"
+  sha256 "97000e4486473fa65466716219449946b68d834d41ae329293cc04289a509a3c"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f12ff3ac48a342da9e9ab6a08dca1fd0154251261863d51ab8605f5a2661261a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c13bec36806ce2dbbc3890f434f5a031f599ecce5ab9151db5ac6ae59f815f0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ecb660573a3c62561a8ab2ca30afa5a55bf713f9dac02b2cdddcdd7fe1564515"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c9513ec0a23ef56b5bfdf2f9ad662db305f7dcc77773c4ccf5cd8d4a0288192"
-    sha256 cellar: :any,                 arm64_linux:       "b6cd8ccb540685613e8182bbb94df7fe48c53df52321ac7ae9fb3e794046fd80"
-    sha256 cellar: :any,                 x86_64_linux:      "657aa52d441aa2fc2508448167b4eb9ef7313eb52e4e4e573cf57db72b78e094"
+    manifest_sha256 "598cee1d5061e26b46603e73037010c99dec7b00c65c549c2a3fede9ce151b5c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79b1b45583d30caa612f1de81659d24f6f1c05593dc771bb851309cfe1191a52"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b42a6b4a0924d984b9f80cf0a564c4c38de10a6498b854d7074f6dcb53e19ce3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f32a4bb0be7120e1fb1c390953eebac0bb0cc7bd532d9672ab5fa0e578e31df"
+    sha256 cellar: :any,                 arm64_linux:       "44e7e53e11f1471765195736926b5d484ecaf1fb546b7b921223c2b5aa9ef055"
+    sha256 cellar: :any,                 x86_64_linux:      "26fc497db3edb7526f3f8382958c85fce24e48c0e15fad66191f82ca52ce1121"
   end
 
   depends_on "node" => :build
