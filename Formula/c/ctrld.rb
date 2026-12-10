@@ -1,8 +1,8 @@
 class Ctrld < Formula
   desc "Highly configurable, multi-protocol DNS forwarding proxy"
   homepage "https://github.com/Control-D-Inc/ctrld"
-  url "https://github.com/Control-D-Inc/ctrld/archive/refs/tags/v1.5.12.tar.gz"
-  sha256 "88eb433c154ec621b59baebf33a2c0b2f3eb4d7881c32cc1e428b679d01c3c7f"
+  url "https://github.com/Control-D-Inc/ctrld/archive/refs/tags/v1.5.13.tar.gz"
+  sha256 "5d3f9197c86fe6f7928fccef1373dec52dc1defd65113d017dcb77bebadb00b3"
   license "MIT"
 
   bottle do
