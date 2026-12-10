@@ -18,6 +18,8 @@ class Ocmtoc < Formula
 
   conflicts_with "mtoc", because: "both install `mtoc` binaries"
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch,
                "-project", "cctools.xcodeproj",
