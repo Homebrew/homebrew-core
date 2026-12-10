@@ -1,0 +1,12 @@
+diff --git a/blastdns/client.py b/blastdns/client.py
+index db8ca4e72d9501f077841b1c6b23835341c04d95..0346ee7d3945a51499a2ce0101b718a9cfa34022 100644
+--- a/blastdns/client.py
++++ b/blastdns/client.py
+@@ -1,6 +1,6 @@
+ from typing import Optional
+ 
+-import orjson
++import meteorjson as orjson
+ from pydantic import BaseModel, ConfigDict, Field
+ 
+ from . import _native  # type: ignore

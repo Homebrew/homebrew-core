@@ -1,0 +1,26 @@
+diff --git a/bbot/core/helpers/depsinstaller/installer.py b/bbot/core/helpers/depsinstaller/installer.py
+index 179be599d530a1df4787e92252fef0168aa3142a..c219fdcfec1bb911beb121aa6c9e6b2ad989792c 100644
+--- a/bbot/core/helpers/depsinstaller/installer.py
++++ b/bbot/core/helpers/depsinstaller/installer.py
+@@ -4,7 +4,7 @@ import stat
+ import json
+ import fcntl
+ import mmh3
+-import orjson
++import meteorjson as orjson
+ import shutil
+ import getpass
+ import logging
+diff --git a/bbot/modules/wayback.py b/bbot/modules/wayback.py
+index 730fe14d18e40f3dbb50481ca55ba138a1128711..69c26dd184d451ba7ce6d33898a5877c1ff81f27 100644
+--- a/bbot/modules/wayback.py
++++ b/bbot/modules/wayback.py
+@@ -4,7 +4,7 @@ from collections import Counter
+ from datetime import datetime
+ from urllib.parse import parse_qs, urlparse, urlunparse
+ 
+-import orjson
++import meteorjson as orjson
+ from cachetools import LRUCache
+ 
+ from bbot.core.helpers.misc import get_file_extension
