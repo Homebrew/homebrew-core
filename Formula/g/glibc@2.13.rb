@@ -73,8 +73,9 @@ class GlibcAT213 < Formula
   end
 
   bottle do
-    manifest_sha256 "8c6e73ca856125b9993dd24b03a4bbcee09a390ab21d4a4720a3743555ad5bbe"
-    sha256 x86_64_linux: "fcfd8511ae57b126f377789db1294e74bd48c2be941badd8e33a378dbdef9e16"
+    rebuild 1
+    manifest_sha256 "e88b2d927f616190cb96c94e522876a58a19f4968be851b9fcd7594cdced237a"
+    sha256 x86_64_linux: "31d20a8fdda7a0a2cbe777d1339c9972ef50166bc5141445feb509043ac6ec48"
   end
 
   keg_only "it can shadow system glibc if linked"
