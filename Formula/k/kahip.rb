@@ -7,12 +7,12 @@ class Kahip < Formula
   head "https://github.com/KaHIP/KaHIP.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f382f9a9e8bb3c37e09989f2a16a426c210ec75fdc6c71910642a7f33ed12958"
-    sha256 cellar: :any, arm64_golden_gate: "bafbd1629a63a7e889be9786839abd25ded4d8d5b0500a4915953bd4c00aef55"
-    sha256 cellar: :any, arm64_tahoe:       "5b609518b6236b398ce070d4b8fd1b6f171964769706f46614481e06175b3a2c"
-    sha256 cellar: :any, arm64_sequoia:     "8746696d57849c67c25666ffaede113633601672cc553ea8f178e7d299f1c597"
-    sha256 cellar: :any, arm64_linux:       "9de736af3757de08c1cd35524c9f93d0faf38aa742c11409950d900e3811dfee"
-    sha256 cellar: :any, x86_64_linux:      "36bf0b44caeae2fda572766f01b8fd661f10b3b140d2c0e135c1a0404faf9c03"
+    manifest_sha256 "6a18908a4c307f3c43a8fe33f9a3b4a3e93ea21d8d379cf14cf182601761d547"
+    sha256 cellar: :any, arm64_golden_gate: "9d3b71545a077577b121e3b6a00a3fab6e71d06cd2c2cf4256226078a9a5364f"
+    sha256 cellar: :any, arm64_tahoe:       "ed76367c3d41b746ee2743729aa3eca49421699f54080eb075d3586abfbcbb4e"
+    sha256 cellar: :any, arm64_sequoia:     "a20f1954bd527b24cab617b0e571c5fb510060ae9c08e7340fd40c9c4ab1f4e0"
+    sha256 cellar: :any, arm64_linux:       "fa7d96bc9d76087dcef0c39e5c9a47db353c58e46c4dd7df89f2b0c57a7ad33d"
+    sha256 cellar: :any, x86_64_linux:      "12735c91fbe70c75214ea9023f9e3ad64fee663c1092063d46d6904c0513f95a"
   end
 
   depends_on "cmake" => :build
