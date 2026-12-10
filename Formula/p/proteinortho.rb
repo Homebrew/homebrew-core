@@ -1,17 +1,17 @@
 class Proteinortho < Formula
   desc "Detecting orthologous genes within different species"
   homepage "https://gitlab.com/paulklemm_PHD/proteinortho"
-  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.7/proteinortho-v6.3.7.tar.gz"
-  sha256 "9ebc51af7f9653a24d93cb930afebf4fbc3df5be088c121ddf56928556187830"
+  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.8/proteinortho-v6.3.8.tar.gz"
+  sha256 "3e1c8ea935d39e52e58dcacbba2ac61a5f03b61a2544cb6f2851ef7b621ca27e"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "f753fc69bd82f8017ce21ab79ac7da36bb5701afd17a26c376aec81044d9a71d"
-    sha256 cellar: :any, arm64_golden_gate: "da693ce66b7938528e06d7a449d8d76f7e9ae628c6c650b1aa5b83fb2a1af382"
-    sha256 cellar: :any, arm64_tahoe:       "f03983fbc6739867d30c9d7762c0ef26a8b7de5d80c2559b88ab690df7d0312e"
-    sha256 cellar: :any, arm64_sequoia:     "65a313e433ceeedb616cdaff5c78371bf09e017ff8fc894dd37515d875ed0f58"
-    sha256 cellar: :any, arm64_linux:       "86a0133fdf7518970a0a64298282ec534d9c1487db0cfbb5ab6f10406fd7a83b"
-    sha256 cellar: :any, x86_64_linux:      "5d8a81a029a52e80a455af92c6b7206e040ad614beb966e55bb441a9f7694a93"
+    manifest_sha256 "a975cf37e82379e6670eee008186e82801c1963c143582846f6abad8adb9f626"
+    sha256 cellar: :any, arm64_golden_gate: "65de0e38a38fcf7c929637b98493784b98d621d362e5ff8df656c9c10409c099"
+    sha256 cellar: :any, arm64_tahoe:       "8d25cb761146a438c2d432eaa17f0674fc30ee7807dcb08c5189b36a5de4f6c0"
+    sha256 cellar: :any, arm64_sequoia:     "5554fc536b9b058873b3efec25617bf37d1a6fdcb37892d05ea55af3ce7a0cc7"
+    sha256 cellar: :any, arm64_linux:       "73e5525b36a8da844b26ae91bf9883eb2986cbb45dfaa8bec2356ceec79dc4f5"
+    sha256 cellar: :any, x86_64_linux:      "325266f063189cafe7cc7847e836efc8221ea1bec720a53f9baee4f9869c9d83"
   end
 
   depends_on "diamond"
