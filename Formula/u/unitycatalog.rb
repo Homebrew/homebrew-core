@@ -1,8 +1,8 @@
 class Unitycatalog < Formula
   desc "Open, Multi-modal Catalog for Data & AI"
   homepage "https://unitycatalog.io/"
-  url "https://github.com/unitycatalog/unitycatalog/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "fc23df4b6617a1cf1f53e822b68b68490f5272912753b5a6fb76c1734d461800"
+  url "https://github.com/unitycatalog/unitycatalog/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "e5925d375c0ef342fcbd3e0cd71bdcb91d3f772968e63db997fad60a325b0dbd"
   license "Apache-2.0"
 
   livecheck do
