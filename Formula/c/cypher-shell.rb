@@ -13,8 +13,8 @@ class CypherShell < Formula
   end
 
   bottle do
-    manifest_sha256 "f07c1b9fd6b0b6b92c00f5ebf5f1462722028587299a1e0a93b1836cb9ee3bb7"
-    sha256 cellar: :any_skip_relocation, all: "b8863db9706145700ae2abc26ac6e62120cc3e672a038fa1b0a656435a0dd1d4"
+    manifest_sha256 "e8b3c7d96b978070f0516d49cf54f451d3585415d8ae5b7ef7db600ae39a0cb7"
+    sha256 cellar: :any_skip_relocation, all: "2717e68d5bc4f39c42602afa1780f7f13cb0e89a70c13b9254447a598f567b1d"
   end
 
   depends_on "openjdk@21"
