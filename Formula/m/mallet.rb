@@ -20,6 +20,8 @@ class Mallet < Formula
     sha256 "06b4a0b3f27afa532ded841e8304449764a604fb202ba60eb762eaa79e9e02f3"
   end
 
+  deny_network_access!
+
   def install
     rm Dir["bin/*.{bat,dll,exe}"] # Remove all windows files
 
