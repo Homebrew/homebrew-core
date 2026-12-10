@@ -32,6 +32,8 @@ class Mdxmini < Formula
   # Fix build on Linux
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "LD=#{ENV.cc}"
 

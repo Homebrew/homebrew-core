@@ -29,6 +29,8 @@ class Mbpoll < Formula
     resolves "https://github.com/epsilonrt/mbpoll/pull/105"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

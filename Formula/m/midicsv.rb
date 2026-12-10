@@ -27,6 +27,8 @@ class Midicsv < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "683cf72afc59037843aed1da2bf95b0ba3927d8521aabcbc96702329bebf4ee4"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "check"

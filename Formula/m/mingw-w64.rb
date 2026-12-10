@@ -64,6 +64,8 @@ class MingwW64 < Formula
     ["i686", "x86_64"].freeze
   end
 
+  deny_network_access!
+
   def install
     target_archs.each do |arch|
       arch_dir = "#{prefix}/toolchain-#{arch}"

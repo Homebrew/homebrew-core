@@ -23,6 +23,8 @@ class Mfem < Formula
   depends_on "openblas"
   depends_on "suite-sparse"
 
+  allow_network_access! :test
+
   def install
     # fix `lib/cmake/mfem/MFEMConfig.cmake` file audit failure
     inreplace "config/cmake/MFEMConfig.cmake.in", "@CMAKE_CXX_COMPILER@", ENV.cxx

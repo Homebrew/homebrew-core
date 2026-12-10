@@ -29,6 +29,8 @@ class MdaLv2 < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build"

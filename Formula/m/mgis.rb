@@ -24,6 +24,8 @@ class Mgis < Formula
   depends_on "python@3.15"
   depends_on "tbb"
 
+  deny_network_access!
+
   def install
     args = [
       "-Denable-portable-build=ON",

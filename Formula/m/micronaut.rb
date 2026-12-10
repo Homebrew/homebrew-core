@@ -22,6 +22,8 @@ class Micronaut < Formula
   depends_on "gradle" => :build
   depends_on "openjdk@25"
 
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
     system "gradle", "micronaut-cli:assemble", "--exclude-task", "test", "--no-daemon"

@@ -26,6 +26,8 @@ class Minigraph < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     inreplace "Makefile" do |s|
       cflags = s.get_make_var("CFLAGS").split

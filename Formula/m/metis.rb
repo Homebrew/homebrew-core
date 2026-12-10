@@ -31,6 +31,8 @@ class Metis < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
     # Fix build with CMake 4.0+.
     inreplace "CMakeLists.txt",
