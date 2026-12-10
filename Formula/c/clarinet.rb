@@ -1,8 +1,8 @@
 class Clarinet < Formula
   desc "Command-line tool and runtime for the Clarity smart contract language"
   homepage "https://stackslabs.com/"
-  url "https://github.com/stx-labs/clarinet/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "fb7216dd2a353c2fd7e2ffa43100de8c9aa311b0e2858a3f3f13d01bacd3d266"
+  url "https://github.com/stx-labs/clarinet/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "a1453d79a2fdc5ce6b9291e2c6931e4c330b0b8a6746d649d53dff48bb208a18"
   license "GPL-3.0-only"
   version_scheme 1
   head "https://github.com/stx-labs/clarinet.git", branch: "main"
