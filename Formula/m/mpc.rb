@@ -30,6 +30,8 @@ class Mpc < Formula
   depends_on "pkgconf" => :build
   depends_on "libmpdclient"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "_build", *std_meson_args
     system "meson", "compile", "-C", "_build", "--verbose"
