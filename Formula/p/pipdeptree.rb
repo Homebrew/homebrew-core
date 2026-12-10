@@ -3,8 +3,8 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/c9/9a/24b59b6293b10a063f501f86a2f1c3e6b39acc606423fdccc280227f0f3c/pipdeptree-4.2.18.tar.gz"
-  sha256 "e83273dab1dc34c2f09a0d9485b73953e85199d1a0ec5f9efc827d1343c07b67"
+  url "https://files.pythonhosted.org/packages/1c/a0/2a7ce6d8f41a5864abdf7893e553ce61beda3975fa6271d58eff846d1a62/pipdeptree-4.2.19.tar.gz"
+  sha256 "fe4b215cc188dfb67730ed6d07400153ce28449989fdd58beb29cbb29cfddc32"
   license "MIT"
 
   bottle do
