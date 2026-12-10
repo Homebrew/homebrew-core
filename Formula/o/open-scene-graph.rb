@@ -55,6 +55,8 @@ class OpenSceneGraph < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DBUILD_DOCUMENTATION=ON
