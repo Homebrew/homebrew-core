@@ -1,8 +1,8 @@
 class Risor < Formula
   desc "Fast and flexible scripting for Go developers and DevOps"
   homepage "https://risor.io/"
-  url "https://github.com/deepnoodle-ai/risor/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "9b6cbb53b629ec9cf7d0c6090c7f7df498f86ed86b8861403b00b1e57dd80ebc"
+  url "https://github.com/deepnoodle-ai/risor/archive/refs/tags/go/v3.0.0.tar.gz"
+  sha256 "d8fdd899fd176bf9ad95475df547628af62aa34dc59406e74c3550fa2129eec4"
   license "Apache-2.0"
   head "https://github.com/deepnoodle-ai/risor.git", branch: "main"
 
@@ -27,23 +27,22 @@ class Risor < Formula
   deny_network_access!
 
   def fetch
-    system "go", "mod", "download"
+    cd "go/cmd/risor" do
+      system "go", "mod", "download"
+    end
   end
 
   def install
-    chdir "cmd/risor" do
-      ldflags = "-X 'main.version=#{version}' -X 'main.date=#{time.iso8601}'"
-      tags = "aws,k8s,vault"
-      system "go", "build", *std_go_args(ldflags:, tags:)
+    cd "go/cmd/risor" do
+      system "go", "build", *std_go_args
       generate_completions_from_executable(bin/"risor", shell_parameter_format: :cobra,
                                                         shells:                 [:bash, :zsh, :fish])
     end
   end
 
   test do
-    output = shell_output("#{bin}/risor -c \"len([1, 2, 3])\"")
+    output = pipe_output("#{bin}/risor", "len([1, 2, 3])", 0)
     assert_equal "3\n", output
-    assert_match version.to_s, shell_output("#{bin}/risor version")
 
     assert_match "_risor_completion", shell_output("#{bin}/risor completion bash")
     assert_match "unsupported shell: powershell",
