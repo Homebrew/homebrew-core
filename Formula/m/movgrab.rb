@@ -55,6 +55,8 @@ class Movgrab < Formula
     file "Patches/movgrab/pointer-conv.patch"
   end
 
+  deny_network_access!
+
   def install
     # workaround for Xcode 14.3
     ENV.append "CFLAGS", "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
