@@ -1,8 +1,8 @@
 class Tuxedo < Formula
   desc "Fast, keyboard-driven terminal UI for todo.txt"
   homepage "https://github.com/webstonehq/tuxedo"
-  url "https://github.com/webstonehq/tuxedo/archive/refs/tags/v2026.8.1.tar.gz"
-  sha256 "3135e38b61bdf12f751143b5f704ebd3b1ec6f25dd7625baeb7f7f30e56b13ea"
+  url "https://github.com/webstonehq/tuxedo/archive/refs/tags/v2026.12.1.tar.gz"
+  sha256 "02ee9e98673432c7bb1b8b1132f06f34f29f909c4a627c5d9449759d7ea13526"
   license "MIT"
   head "https://github.com/webstonehq/tuxedo.git", branch: "main"
 
