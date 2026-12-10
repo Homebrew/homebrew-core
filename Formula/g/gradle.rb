@@ -12,8 +12,8 @@ class Gradle < Formula
   end
 
   bottle do
-    manifest_sha256 "c35d1c548b636d8b0446254cf8cdd0f7a576d075d680fe0e60ddeac15f54cdc7"
-    sha256 cellar: :any_skip_relocation, all: "7e01dfd065875a9f59166beea82d0ec646355fda95832502263e588c36dae59e"
+    manifest_sha256 "e5b4ca1e7264f8f91a70f5250828861cf29bc6c1c5bb718eaafc465bc74bffc4"
+    sha256 cellar: :any_skip_relocation, all: "2e2cb0f135f337ec71b687724050615224896038857fccf890fd7b5b3faf297d"
   end
 
   depends_on "gradle-completion"
