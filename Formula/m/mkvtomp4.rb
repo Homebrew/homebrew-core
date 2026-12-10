@@ -20,6 +20,8 @@ class Mkvtomp4 < Formula
   depends_on "mkvtoolnix"
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     bin.install_symlink "mkvtomp4.py" => "mkvtomp4"
