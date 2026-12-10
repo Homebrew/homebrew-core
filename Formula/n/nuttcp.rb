@@ -32,6 +32,8 @@ class Nuttcp < Formula
   deprecate! date: "2026-09-16", because: :unmaintained
   disable! date: "2027-03-16", because: :unmaintained
 
+  deny_network_access!
+
   def install
     system "make", "APP=nuttcp",
            "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags}"
