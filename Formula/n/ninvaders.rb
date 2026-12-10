@@ -24,6 +24,8 @@ class Ninvaders < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     # Work around failure from GCC 10+ using default of `-fno-common`
     # multiple definition of `skill_level'; aliens.o:(.bss+0x67c): first defined here
