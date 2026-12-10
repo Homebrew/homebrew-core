@@ -68,6 +68,8 @@ class Onionprobe < Formula
   # TODO: Remove when descriptor retries preserve successful results, https://gitlab.torproject.org/tpo/onion-services/onionprobe/-/issues/117
   patch :DATA
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end

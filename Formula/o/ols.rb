@@ -16,6 +16,8 @@ class Ols < Formula
 
   depends_on "odin" => :build
 
+  deny_network_access!
+
   def install
     args = %W[
       -out:ols

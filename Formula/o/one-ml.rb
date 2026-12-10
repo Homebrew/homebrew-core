@@ -38,6 +38,8 @@ class OneMl < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "1ml"

@@ -73,6 +73,8 @@ class Offlineimap < Formula
     sha256 "123905b8f68e2bec0c15f321998a262b27e2eaadea29a28bd270021ada411b67"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

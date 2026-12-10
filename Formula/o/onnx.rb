@@ -21,6 +21,8 @@ class Onnx < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     # FIXME: From v1.22+, onnx internals are hidden by default, which breaks
     # onnxruntime's usage of onnx as a dependency. We need to make them visible again.

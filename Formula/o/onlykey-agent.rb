@@ -178,6 +178,8 @@ class OnlykeyAgent < Formula
     sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
