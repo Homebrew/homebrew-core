@@ -8,12 +8,12 @@ class LueReader < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "2ad3d030bf581712b57f796dd55db6954ff8e9a85f39fb9a1015772fa14ed7f4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3466ec2fb32e22e2ef7f39a7c2452f0f92c3d556209d789aea888f9dc445c09"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "312ea4096ac0abb72839a6e736e7cc8f75b4b2f678af82747fe09a2c22636fb6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ea7f23a21f5cb923497ee3dd798be67a996ea0b3cae16d5ffb5eb81575c622d"
-    sha256 cellar: :any,                 arm64_linux:       "43b87dc476d4d4f8c48baf55bad0f619c49ca02e6304d286807724fc5c65e779"
-    sha256 cellar: :any,                 x86_64_linux:      "42395a06fcb87e29b55a8e72b85f992ec38620430ee5b730bcf4e44e6d50fb25"
+    manifest_sha256 "2396bb5087ec6bb7f63274fe989b3b9dc43be9ea74c9fab0ce9a461c285fb7d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c809afd35fdd34a6d61c389d1936d3c0bf7ee8aa68ea90fe15c1b14622427c5a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3f55d1fdd567adfc37c29f3bb38af85bc62eee957c6ac81ea8ad2d198cba7b3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4cd04cdaee4cfea64ab361d5abbeeaefc755b9b6c442ad53ceaae2b3a78b5037"
+    sha256 cellar: :any,                 arm64_linux:       "5eb817188edce724600087082446bbe94010b13044f5e49a40ccce6a816ed7d2"
+    sha256 cellar: :any,                 x86_64_linux:      "62de9db1d670e985c8e50041d99b3a9fd6b92905293215433dcf416d3ec7c9e1"
   end
 
   depends_on "certifi" => :no_linkage
