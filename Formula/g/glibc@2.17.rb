@@ -72,10 +72,10 @@ class GlibcAT217 < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4171321028f81556a322419bab521ee1ca72b3ff40413997d98f71c1960669fd"
-    sha256 arm64_linux:  "c7e6ac88b5b12fdbecfe5f82846bbd0071fc7ff7c5b8d01c6896ed1318416499"
-    sha256 x86_64_linux: "23e8506f5365138f86d33a39c62dd543813acdc71d160c9de6bde623c6b2d1ef"
+    rebuild 2
+    manifest_sha256 "84557aa0f6f3286525068b2ebcfd4574aad1ae3cbc5aa514994dfa3fd39b727b"
+    sha256 arm64_linux:  "817037cf7a74199e46bbb83673f435ddd127dfd3cff49ff526d2695bbdfb0e27"
+    sha256 x86_64_linux: "1b4516afa04ed7341f416d9985d4c00383870a0220ba2ee4a50f3b5b5a2e7ee6"
   end
 
   keg_only "it can shadow system glibc if linked"
@@ -112,6 +112,13 @@ class GlibcAT217 < Formula
     inreplace "configure",
               "4.[3-9].* | 4.[1-9][0-9].* | [5-9].* )",
               "4.[3-9].* | 4.[1-9][0-9].* | [5-9].* | [1-9][0-9]* )"
+
+    # Fix rtld.c: Error: operand type mismatch for `movq' with GCC 13
+    # Backport of:
+    # https://sourceware.org/git/?p=glibc.git;a=commit;h=b1ec623ed50bb8c7b9b6333fa350c3866dbde87f
+    inreplace "nptl/sysdeps/x86_64/tls.h",
+              "IMM_MODE ((uint64_t) cast_to_integer (value))",
+              '"er" ((uint64_t) cast_to_integer (value))'
 
     # Setting RPATH breaks glibc.
     %w[
