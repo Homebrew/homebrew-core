@@ -39,6 +39,8 @@ class Nvc < Formula
     sha256 "42560455663d9c42aaa077ca635e2fdc83fda33b7d1ff813da6faa790a7af41a"
   end
 
+  deny_network_access!
+
   def install
     system "./autogen.sh" if build.head?
 
