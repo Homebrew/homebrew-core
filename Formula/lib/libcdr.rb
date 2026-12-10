@@ -1,8 +1,8 @@
 class Libcdr < Formula
   desc "C++ library to parse the file format of CorelDRAW documents"
   homepage "https://wiki.documentfoundation.org/DLP/Libraries/libcdr"
-  url "https://dev-www.libreoffice.org/src/libcdr/libcdr-0.1.9.tar.xz"
-  sha256 "f7bb6abdd7f226820f288a93dd8d07759833c0250d9e202af90f9b312c4665a3"
+  url "https://dev-www.libreoffice.org/src/libcdr/libcdr-0.1.11.tar.xz"
+  sha256 "63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d"
   license "MPL-2.0"
 
   livecheck do
