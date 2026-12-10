@@ -15,9 +15,9 @@ class Buildkitd < Formula
   end
 
   bottle do
-    manifest_sha256 "e90a898ae8491b38e5b6e355cb50225283c3ea8d7879088a10b124402b2f54e4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "2f97091ef666938aa633753a38c6552b47186b1209458eba41737c7528386798"
-    sha256 cellar: :any,                 x86_64_linux: "717e09c882c041f0e68a23e0c38c905a819bb81e4648b56d6418a8654d3b7817"
+    manifest_sha256 "b9bf37b71ad54c66220d4cf5f893b268c387cadaf4e5171b0660575a8331a12e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "c00048410ce69cbf8de42b575d4feddc8dd339c6dbef436c02c83600d59dbf8f"
+    sha256 cellar: :any,                 x86_64_linux: "5a1a6e5e1944cb23f7da56d1339fd6d927865133e73c4c197536b454e0fcd370"
   end
 
   depends_on "go" => :build
