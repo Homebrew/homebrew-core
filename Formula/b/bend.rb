@@ -1,14 +1,14 @@
 class Bend < Formula
   desc "Language that blocks AI mistakes via proof"
   homepage "https://bend-lang.com"
-  url "https://github.com/bendlang/bend/archive/refs/tags/v2.0.40.tar.gz"
-  sha256 "69461d93f626bf73e0e90bb4d85f6117a4ee2cdb70b2c9c0957e5000ca541cc6"
+  url "https://github.com/bendlang/bend/archive/refs/tags/v2.0.41.tar.gz"
+  sha256 "04e228294b948b54fa22840699c95aaebcf05bdb9d27b782d1d4450c1f7e5845"
   license "Apache-2.0"
   head "https://github.com/bendlang/bend.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4101ca8debd11a418aa8723fb7d72e4268c64e6ed531cad0d0d1a47329d23c06"
-    sha256 cellar: :any_skip_relocation, all: "0d14b4c70b300cefdb4e15afcb441955f43b602ce9c95d7d22ed71521511ea79"
+    manifest_sha256 "6945af20edbd24ab083f5f53e5a462bb139f73af57e73b6e261235973566aae4"
+    sha256 cellar: :any_skip_relocation, all: "e3f8153dac13028d251d5ac9e70caf629451751ff5900ffb53532162090caeb0"
   end
 
   depends_on "bun"
