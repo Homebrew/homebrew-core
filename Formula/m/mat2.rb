@@ -32,6 +32,8 @@ class Mat2 < Formula
     sha256 "8f95637ab9f6f305cec6bd1294e197debe207998e3e068596563c74f86b0a173"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
