@@ -1,8 +1,8 @@
 class Neo4j < Formula
   desc "Robust (fully ACID) transactional property graph database"
   homepage "https://neo4j.com/"
-  url "https://neo4j.com/artifact.php?name=neo4j-community-2026.10.2-unix.tar.gz"
-  sha256 "fcbccee832175fd8b873ca7d8228dbde4cb5cce43f9053833cc7517dc4dd6f31"
+  url "https://neo4j.com/artifact.php?name=neo4j-community-2026.11.0-unix.tar.gz"
+  sha256 "ad9ba8daaa74258e7d7d41e0dc82e388e90f802829ee1c7121bff370914188fb"
   license "GPL-3.0-or-later"
 
   livecheck do
