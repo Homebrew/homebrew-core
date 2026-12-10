@@ -14,6 +14,8 @@ class Luaver < Formula
 
   depends_on "wget"
 
+  allow_network_access! :test
+
   def install
     bin.install "luaver"
   end

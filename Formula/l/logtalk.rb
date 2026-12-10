@@ -25,6 +25,8 @@ class Logtalk < Formula
 
   depends_on "gnu-prolog"
 
+  deny_network_access!
+
   def install
     system "./scripts/install.sh", "-p", prefix
 

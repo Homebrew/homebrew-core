@@ -27,6 +27,8 @@ class Locateme < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     system ENV.cc, "-framework", "Foundation", "-framework", "CoreLocation", "LocateMe.m", "-o", "LocateMe"
     bin.install "LocateMe"

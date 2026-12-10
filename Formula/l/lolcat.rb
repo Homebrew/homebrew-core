@@ -36,6 +36,8 @@ class Lolcat < Formula
     sha256 "327d623e4038619d5bd99ae5db07973859cd78400c7f0329eea283cef8e83be5"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 

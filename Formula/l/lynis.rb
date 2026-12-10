@@ -10,6 +10,8 @@ class Lynis < Formula
     sha256 cellar: :any_skip_relocation, all: "3a18dfac20bd5e3201f449bf3369a021dcf677960bebafda98230897fbdcd4db"
   end
 
+  deny_network_access!
+
   def install
     inreplace "lynis" do |s|
       s.gsub! 'tINCLUDE_TARGETS="/usr/local/include/lynis ' \

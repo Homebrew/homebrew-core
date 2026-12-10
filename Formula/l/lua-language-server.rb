@@ -19,6 +19,8 @@ class LuaLanguageServer < Formula
 
   depends_on "ninja" => :build
 
+  deny_network_access!
+
   def install
     # Workaround until upstream can update bee.lua submodule
     color_h = ["3rd/bee.lua/3rd/fmt/fmt/color.h", "3rd/luamake/bee.lua/3rd/fmt/fmt/color.h"]

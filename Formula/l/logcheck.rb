@@ -19,6 +19,8 @@ class Logcheck < Formula
     depends_on "gnu-sed" => :build
   end
 
+  deny_network_access!
+
   def install
     # use gnu-sed on macOS
     ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?

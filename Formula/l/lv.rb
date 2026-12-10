@@ -25,6 +25,8 @@ class Lv < Formula
     depends_on "gzip"
   end
 
+  deny_network_access!
+
   def install
     File.read("debian/patches/series").each_line do |line|
       line.chomp!

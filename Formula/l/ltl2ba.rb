@@ -30,6 +30,8 @@ class Ltl2ba < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "948ef5632a4054316599f6361411d994459971c64749fe99609f13c3c51b9fe7"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "ltl2ba"

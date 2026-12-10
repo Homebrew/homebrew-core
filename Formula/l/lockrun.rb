@@ -26,6 +26,8 @@ class Lockrun < Formula
   deprecate! date: "2026-01-05", because: "is not available via HTTPS"
   disable! date: "2027-01-05", because: "is not available via HTTPS"
 
+  deny_network_access!
+
   def install
     system ENV.cc, "lockrun.c", "-o", "lockrun"
     bin.install "lockrun"

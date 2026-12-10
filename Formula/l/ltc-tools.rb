@@ -29,6 +29,8 @@ class LtcTools < Formula
   depends_on "libltc"
   depends_on "libsndfile"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

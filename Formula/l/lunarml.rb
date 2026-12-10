@@ -22,6 +22,8 @@ class Lunarml < Formula
   depends_on "node" => :test
   depends_on "gmp"
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "PREFIX=#{prefix}", "install"

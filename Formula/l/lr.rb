@@ -19,6 +19,8 @@ class Lr < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ef7bf0e9c38ab1c0989106dcdad894777c9e6f0bdb6a8e939e394fd71a542d37"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
