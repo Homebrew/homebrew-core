@@ -36,6 +36,8 @@ class MlxC < Formula
     resolves "https://github.com/ml-explore/mlx-c/pull/145"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DCMAKE_CXX_STANDARD=20
