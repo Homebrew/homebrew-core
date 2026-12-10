@@ -14,6 +14,8 @@ class Nvimpager < Formula
   depends_on "scdoc" => :build
   depends_on "neovim"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end

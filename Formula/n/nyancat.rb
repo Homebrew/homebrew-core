@@ -30,6 +30,8 @@ class Nyancat < Formula
     resolves "https://github.com/klange/nyancat/pull/34"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "instdir=#{prefix}"
