@@ -44,6 +44,8 @@ class Moarvm < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Remove bundled libraries
     %w[dyncall libatomicops libtommath mimalloc].each { |dir| rm_r("3rdparty/#{dir}") }

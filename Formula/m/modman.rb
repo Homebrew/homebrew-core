@@ -11,6 +11,8 @@ class Modman < Formula
     sha256 cellar: :any_skip_relocation, all: "f932bb64388501a75aff2a97fe0b75b6bbefa13d38f29d99cf49672015aba60d"
   end
 
+  deny_network_access!
+
   def install
     bin.install "modman"
     bash_completion.install "bash_completion" => "modman"
