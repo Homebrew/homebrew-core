@@ -36,6 +36,8 @@ class Mftrace < Formula
     sha256 "f2a7234cba5f59237e3cc1f67e395046b381a012456d4e6e9963673cf35d46fb"
   end
 
+  deny_network_access!
+
   def install
     ENV["PYTHON"] = python3
     buildpath.install resource("manpage") if build.stable?
