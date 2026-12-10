@@ -1,8 +1,8 @@
 class Lakekeeper < Formula
   desc "Apache Iceberg REST Catalog"
   homepage "https://docs.lakekeeper.io"
-  url "https://github.com/lakekeeper/lakekeeper/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "8d8e0bd868aa718d1a0e10d1d2ce6ab6dde363ecaf781ab25c512e67ce895e67"
+  url "https://github.com/lakekeeper/lakekeeper/archive/refs/tags/v0.15.2.tar.gz"
+  sha256 "fc4345f29ce68fe2359732b2234dbfe46c08b96201f05251cb2b42b1d229fa5a"
   license "Apache-2.0"
   head "https://github.com/lakekeeper/lakekeeper.git", branch: "main"
 
