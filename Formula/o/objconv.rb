@@ -33,6 +33,8 @@ class Objconv < Formula
 
   uses_from_macos "unzip" => :build
 
+  deny_network_access!
+
   def install
     system "unzip", "source"
     system "./build.sh"

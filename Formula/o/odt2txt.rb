@@ -26,6 +26,8 @@ class Odt2txt < Formula
     sha256 "78a5b17613376e50a66501ec92260d03d9d8106a9d98128f1efb5c07c8bfa0b2"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "DESTDIR=#{prefix}"
   end

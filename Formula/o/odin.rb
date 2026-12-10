@@ -38,6 +38,8 @@ class Odin < Formula
     sha256 "0f194c4a5e837c0930aca0b6315db45d00f76fa0052d841eea94598d390c39d6"
   end
 
+  deny_network_access!
+
   def install
     llvm = dep("llvm")
     ENV["LLVM_CONFIG"] = (llvm.opt_bin/"llvm-config").to_s

@@ -25,6 +25,8 @@ class Odo < Formula
 
   conflicts_with "odo-dev", because: "odo-dev also ships 'odo' binary"
 
+  deny_network_access!
+
   def install
     system "make"
     man1.mkpath
