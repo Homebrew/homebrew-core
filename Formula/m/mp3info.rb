@@ -34,6 +34,8 @@ class Mp3info < Formula
     file "Patches/mp3info/patch-mp3tech.c.diff"
   end
 
+  deny_network_access!
+
   def install
     system "make", "mp3info", "doc"
     bin.install "mp3info"
