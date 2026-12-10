@@ -1,8 +1,8 @@
 class Sprocket < Formula
   desc "Bioinformatics workflow engine built on the Workflow Description Language (WDL)"
   homepage "https://sprocket.bio"
-  url "https://github.com/stjude-rust-labs/sprocket/archive/refs/tags/v0.34.1.tar.gz"
-  sha256 "e5d13afcf1beb48cc8c5947ca35b02849c3cdd940490f3f936887fb54c026056"
+  url "https://github.com/stjude-rust-labs/sprocket/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "8cee0b120f809adb760af7b9fe7a0c371f519327af53aa936b0717c548ca5c25"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/stjude-rust-labs/sprocket.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Sprocket < Formula
   end
 
   bottle do
-    manifest_sha256 "1024b8f334799ced8da615818765174e0ce667d8a7892f1c51ce24df0ea40d41"
-    sha256 cellar: :any, arm64_golden_gate: "d181109ef4a9d65692031c2ad1a030687d9701dbdfded91d995a7bd37fa68640"
-    sha256 cellar: :any, arm64_tahoe:       "f3c655ca00767ed7425996a1b911a4afd980b320bd13bf3c58259c3dbc7153fd"
-    sha256 cellar: :any, arm64_sequoia:     "2be6c670b9101c89b95abd5d3a8f7dffd1b5a65f1c08de2054aa69bb44d7446d"
-    sha256 cellar: :any, arm64_linux:       "78c28bbbc76e2359dbf002ccfa93b790a505c0b323ce4d6b990bb4cb9be09b0b"
-    sha256 cellar: :any, x86_64_linux:      "3ea3789ab8a735a6c16e254857de9c8230a0b29995c1ad1ef97b10791be26b71"
+    manifest_sha256 "7cad89215e286430cae7ca5cf5fc5d74e108919c34eba65da1d0aa4afe821c6b"
+    sha256 cellar: :any, arm64_golden_gate: "90da295b122ff6793d008e2d339e78a44b0e423f4f293c69f9961defa65f7082"
+    sha256 cellar: :any, arm64_tahoe:       "299842e9a9905a6a763a5b5aca189ed09fbfc6b56ceed3506005278975831852"
+    sha256 cellar: :any, arm64_sequoia:     "b16b8a753e4fad73c207efcc6e00f075f1b27f9af5176d8ffa3bf05533daf1a9"
+    sha256 cellar: :any, arm64_linux:       "e99c05846a0a63d4f1d35f0bfecee77bf72f00e867596cc7696291aa430d9454"
+    sha256 cellar: :any, x86_64_linux:      "f642f3f5c6ae0c199dd643f6f5b0308b2dc85f5d38b9b551aadf973e0c9dc4d7"
   end
 
   depends_on "pkgconf" => :build
