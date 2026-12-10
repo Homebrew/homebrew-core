@@ -1,8 +1,8 @@
 class Cymbal < Formula
   desc "Language-agnostic code navigation CLI powered by tree-sitter"
   homepage "https://github.com/1broseidon/cymbal"
-  url "https://github.com/1broseidon/cymbal/archive/refs/tags/v0.18.1.tar.gz"
-  sha256 "255612a5539c4dfbb6b3357ad8e9387c3e0174afc3a783aa8b6382f2b01cdb17"
+  url "https://github.com/1broseidon/cymbal/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "d3bf0880501c07f5c08dfa8ba287e24c585816146ac330add534b756d9e90ebc"
   license "MIT"
   head "https://github.com/1broseidon/cymbal.git", branch: "main"
 
