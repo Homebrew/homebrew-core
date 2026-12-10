@@ -113,6 +113,13 @@ class GlibcAT217 < Formula
               "4.[3-9].* | 4.[1-9][0-9].* | [5-9].* )",
               "4.[3-9].* | 4.[1-9][0-9].* | [5-9].* | [1-9][0-9]* )"
 
+    # Fix rtld.c: Error: operand type mismatch for `movq' with GCC 13
+    # Backport of:
+    # https://sourceware.org/git/?p=glibc.git;a=commit;h=b1ec623ed50bb8c7b9b6333fa350c3866dbde87f
+    inreplace "nptl/sysdeps/x86_64/tls.h",
+              "IMM_MODE ((uint64_t) cast_to_integer (value))",
+              '"er" ((uint64_t) cast_to_integer (value))'
+
     # Setting RPATH breaks glibc.
     %w[
       LDFLAGS LD_LIBRARY_PATH LD_RUN_PATH LIBRARY_PATH
