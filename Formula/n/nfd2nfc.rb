@@ -7,10 +7,10 @@ class Nfd2nfc < Formula
   head "https://github.com/elgar328/nfd2nfc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ffbe2876301db9681d48ca72710ba3f3fec8dfd35f8375c9c0933237d3049377"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17f2d56c5fea900ab421a952bc9071994cc2688ebb28936d0d52e2e10587b9ec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9331d73067be6775485998fc445eb3aa7fbbea6e2e201549c074937edb43667f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2637122caf0364cfc397c4ad1d1579814aa1046cb9678adc1eff5a768c39a5c2"
+    manifest_sha256 "eaf66acc5138f944b73d66342d0fbb0c534ff14dc8f76984632bea1a9c004f97"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b6095e65eddf1418c5937d25f6d5c7d39990c3e5d69719e94829bc401f90336"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e217b41918c01bdd5cfef48dad490ab10abed1e181d4b522de2071008d39e35e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "511bbf0a90da956ea2e6880e714598907c869b4ed04a975966cd2f19e076e963"
   end
 
   depends_on "rust" => :build
