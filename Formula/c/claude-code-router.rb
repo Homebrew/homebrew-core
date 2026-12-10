@@ -16,13 +16,18 @@ class ClaudeCodeRouter < Formula
 
   depends_on "node"
 
-  allow_network_access! [:build, :test]
+  allow_network_access! :test
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
 
   def install
     system "npm", "install", *std_npm_args
 
     # better-sqlite3's prebuilt binary is skipped by the sandbox, so build it via node-gyp.
     cd libexec/"lib/node_modules/@musistudio/claude-code-router/node_modules/better-sqlite3" do
+      ENV["npm_config_nodedir"] = formula_opt_prefix("node")
       system "npm", "run", "build-release"
     end
 
