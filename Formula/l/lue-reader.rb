@@ -3,18 +3,17 @@ class LueReader < Formula
 
   desc "Terminal eBook reader with text-to-speech and multi-format support"
   homepage "https://github.com/superstarryeyes/lue"
-  url "https://files.pythonhosted.org/packages/48/83/2db11fb63a920e5b90ae5b9412122ef7dbbe8a93db7abe426678f0d9a085/lue_reader-0.5.0.tar.gz"
-  sha256 "8e1ce6a5719e5e1cb69a231cb4074ffc842f533a2389fe78e2d419cd22b9f6a1"
+  url "https://files.pythonhosted.org/packages/81/05/18a30e9b7c675332994d99ba5a36c754c2f80834462a7ff3443284727f42/lue_reader-0.6.0.tar.gz"
+  sha256 "88b5e58de23eae73562e996af699c33512ebe081ef3d935e38f7037759a40feb"
   license "GPL-3.0-only"
-  revision 4
 
   bottle do
-    manifest_sha256 "2ad3d030bf581712b57f796dd55db6954ff8e9a85f39fb9a1015772fa14ed7f4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3466ec2fb32e22e2ef7f39a7c2452f0f92c3d556209d789aea888f9dc445c09"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "312ea4096ac0abb72839a6e736e7cc8f75b4b2f678af82747fe09a2c22636fb6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ea7f23a21f5cb923497ee3dd798be67a996ea0b3cae16d5ffb5eb81575c622d"
-    sha256 cellar: :any,                 arm64_linux:       "43b87dc476d4d4f8c48baf55bad0f619c49ca02e6304d286807724fc5c65e779"
-    sha256 cellar: :any,                 x86_64_linux:      "42395a06fcb87e29b55a8e72b85f992ec38620430ee5b730bcf4e44e6d50fb25"
+    manifest_sha256 "2396bb5087ec6bb7f63274fe989b3b9dc43be9ea74c9fab0ce9a461c285fb7d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c809afd35fdd34a6d61c389d1936d3c0bf7ee8aa68ea90fe15c1b14622427c5a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3f55d1fdd567adfc37c29f3bb38af85bc62eee957c6ac81ea8ad2d198cba7b3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4cd04cdaee4cfea64ab361d5abbeeaefc755b9b6c442ad53ceaae2b3a78b5037"
+    sha256 cellar: :any,                 arm64_linux:       "5eb817188edce724600087082446bbe94010b13044f5e49a40ccce6a816ed7d2"
+    sha256 cellar: :any,                 x86_64_linux:      "62de9db1d670e985c8e50041d99b3a9fd6b92905293215433dcf416d3ec7c9e1"
   end
 
   depends_on "certifi" => :no_linkage
@@ -48,8 +47,8 @@ class LueReader < Formula
   end
 
   resource "edge-tts" do
-    url "https://files.pythonhosted.org/packages/3f/60/afbf548b43c78355e03926c6b1fff7500303a2da4d84db9e1324119e21ae/edge_tts-7.2.8.tar.gz"
-    sha256 "fcf185a0d527a0d2d003f9d5841facc1d5e0e7b3b88d5df9c32990402c6b8cd0"
+    url "https://files.pythonhosted.org/packages/e1/c9/f1320d79a9f39b80604c561dff171a1cd725d99c89a15b24ab98fec85a49/edge_tts-7.4.2.tar.gz"
+    sha256 "5fbb9f94f1bcde2964776cd62640e652a1f8b437e3d1b853e81af252e1136492"
   end
 
   resource "frozenlist" do
@@ -58,23 +57,23 @@ class LueReader < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markdown" do
-    url "https://files.pythonhosted.org/packages/f8/4f/700155c8c20d9e655dd0732b5fc3c7614f291b9148da271d7388e50bf774/markdown-3.11.tar.gz"
-    sha256 "180224db6aed87ba9ce1f2781ebcd5826253de8ff637112090e24b84502bbf9f"
+    url "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
+    sha256 "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
   end
 
   resource "mdurl" do
@@ -83,13 +82,13 @@ class LueReader < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/f9/79/84ddb5ba16c4eb2c69c71db76ae3c579fe546e511f7170c7e27eedbab7c1/multidict-7.1.0.tar.gz"
-    sha256 "61a4e5d81b8d4e4ad61964b230129e7a2b914793d96289029078fc9009f074ec"
+    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
+    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/80/a8/66d45abadff219e36e2a824181b8f6a67e7ed4572934d6252c71c29d5731/platformdirs-4.13.0.tar.gz"
-    sha256 "1aa0b0d3f224c1f07c295121e312a5a24a180d6ae5a8425ea1784b3e3863e9c0"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "propcache" do
@@ -113,8 +112,8 @@ class LueReader < Formula
   end
 
   resource "striprtf" do
-    url "https://files.pythonhosted.org/packages/3e/3b/c42830804cb2da515d0cb8aa200fb199ce57f7dcc344ff73db9dfe37cf3b/striprtf-0.0.33.tar.gz"
-    sha256 "c2d3d9ff3118df6dab558675f10a31ff8bb999ac1f8921f00c6dc9ea19961f18"
+    url "https://files.pythonhosted.org/packages/25/ec/008fd13d23376e8f7a2f24f56381245218fb2322a17c41c4f944f54eeff9/striprtf-0.0.35.tar.gz"
+    sha256 "a21e8c4f73a791c3f23561df96701488c691ab1749a92487cc9e5fee6ea08455"
   end
 
   resource "tabulate" do
