@@ -6,12 +6,12 @@ class MercuryCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c8aa686587a34b36a42a0624f699d1f91cba0be3b60a184e6632c5c2adf83eea"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c53ad8581f62dc47c9f872279e8f076ea91c9dec4e492baab82f2b2489e04648"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c53ad8581f62dc47c9f872279e8f076ea91c9dec4e492baab82f2b2489e04648"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c53ad8581f62dc47c9f872279e8f076ea91c9dec4e492baab82f2b2489e04648"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ab61eaab2d6182ed2b133d23fd8ad7b0b3f0536a4e740a39bb4ca96fe6212329"
-    sha256 cellar: :any,                 x86_64_linux:      "d37c00c4fe32a269ef1f845704533c2f5fec281589e6efa601c205de8851c063"
+    manifest_sha256 "3715199c8f3b937658fb39e67b357e012767c790e763fdd47d2e7be15e32b7c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4628db8315f7d29600e343234f7aa5e53f5699c246eaeab4209f6b0c6821dd61"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4628db8315f7d29600e343234f7aa5e53f5699c246eaeab4209f6b0c6821dd61"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4628db8315f7d29600e343234f7aa5e53f5699c246eaeab4209f6b0c6821dd61"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "db715a529b73f192c7033f18f1493dc2d48629ac8e0aa0ea51b823e1284a2a4d"
+    sha256 cellar: :any,                 x86_64_linux:      "70988648c0e955ffd5291958d398d7f04aefab4586f5e9ccb74fa704f1289f50"
   end
 
   depends_on "go" => :build
