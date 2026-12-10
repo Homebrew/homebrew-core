@@ -7,7 +7,7 @@ class AklompBase64 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "1674a366eec43256807011482eea88cc39330fcee64a9cbf3517dc3bed9a39f6"
+    manifest_sha256 "1c3f218fd48205cc6dfb17e0ab0f81369cfd86b683e2197f36324dbf5214df0d"
     sha256 cellar: :any, arm64_golden_gate: "d0a284f863fec303d8691f8a57d5230276894a1ac0c63f9cdef94c8832f11457"
     sha256 cellar: :any, arm64_tahoe:       "7624b815fffd4826bb7cb0d7a56b2b17bf935f1c902a93a7560443eae20ddfbf"
     sha256 cellar: :any, arm64_sequoia:     "90b9e0fe74badbdf26542fbbfc35d315b13be7a07c04c0de1f749bdabbf9487c"
