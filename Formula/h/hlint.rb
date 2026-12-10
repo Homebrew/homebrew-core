@@ -1,8 +1,8 @@
 class Hlint < Formula
   desc "Haskell source code suggestions"
   homepage "https://github.com/ndmitchell/hlint"
-  url "https://hackage.haskell.org/package/hlint-3.10/hlint-3.10.tar.gz"
-  sha256 "d99672337c06b455884ac14418d562701143141d0d7e46af476817c2ae3efe37"
+  url "https://hackage.haskell.org/package/hlint-3.11/hlint-3.11.tar.gz"
+  sha256 "22203a596f73b9041b7345a5716ab81a3bdcff00abe97ca9d45e8066451fdc76"
   license "BSD-3-Clause"
   head "https://github.com/ndmitchell/hlint.git", branch: "master"
 
