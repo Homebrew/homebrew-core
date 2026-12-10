@@ -29,6 +29,8 @@ class Imagejs < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "6bda97ebfc90e0131fce362fa01a10bce43ab5cc1ee0080d260483b2902e88d4"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "imagejs"

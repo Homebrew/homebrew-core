@@ -22,6 +22,8 @@ class Inchi < Formula
   # These used to be part of open-babel
   link_overwrite "include/inchi/inchi_api.h", "lib/libinchi.dylib", "lib/libinchi.so"
 
+  deny_network_access!
+
   def install
     args = ["-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,#{rpath}"]
     system "cmake", "-S", "INCHI-1-SRC/INCHI_EXE/inchi-1/src", "-B", "build-cli", *std_cmake_args

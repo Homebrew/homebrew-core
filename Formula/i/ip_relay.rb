@@ -16,6 +16,8 @@ class IpRelay < Formula
     sha256 cellar: :any_skip_relocation, all: "ea932a50ad3b1643e87dab5b41be2a75c2ac1f22392930e1cf3f05e85beef8ed"
   end
 
+  deny_network_access!
+
   def install
     bin.install "ip_relay.pl" => "ip_relay"
   end

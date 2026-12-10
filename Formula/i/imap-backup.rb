@@ -147,6 +147,8 @@ class ImapBackup < Formula
     sha256 "67cbd34d19f6ef11a7ee1d82ffab5d36dfd5b3be861f450fc1716c7125f4bb4a"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 

@@ -49,6 +49,8 @@ class Itstool < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("libxml2").stage do
       # We need to insert our include dir first

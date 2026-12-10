@@ -44,6 +44,8 @@ class Intercal < Formula
     disable! date: "2026-09-25", because: :unsupported
   end
 
+  deny_network_access!
+
   def install
     # clang doesn't support -fno-toplevel-reorder, so we
     # edit it out for macOS only.

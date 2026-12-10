@@ -52,6 +52,8 @@ class Irrlicht < Formula
     file "Patches/irrlicht/xcode.patch"
   end
 
+  deny_network_access!
+
   def install
     %w[bzip2 jpeglib libpng zlib].each { |l| rm_r(buildpath/"source/Irrlicht"/l) }
 

@@ -193,6 +193,8 @@ class Isponsorblocktv < Formula
     sha256 "a5fe7feab1de6ef5e541e0a3d07e534fd91629b813fc27281593584100f63164"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

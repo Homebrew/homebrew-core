@@ -21,6 +21,8 @@ class Idris2 < Formula
   depends_on "gmp" => :build
   depends_on "chezscheme"
 
+  deny_network_access!
+
   def install
     scheme = formula_opt_bin("chezscheme")/"chez"
 

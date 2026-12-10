@@ -25,6 +25,8 @@ class Id3v2 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # mandoc is only available since Ventura, but nroff is available for older macOS
     inreplace "Makefile", "nroff ", "mandoc " if !OS.mac? || MacOS.version >= :ventura

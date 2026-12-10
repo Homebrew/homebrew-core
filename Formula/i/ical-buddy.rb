@@ -24,6 +24,8 @@ class IcalBuddy < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     inreplace "Makefile" do |s|
       # Allow native builds rather than only x86_64

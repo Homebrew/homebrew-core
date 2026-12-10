@@ -15,6 +15,8 @@ class Iproute2mac < Formula
   depends_on :macos
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     libexec.install "src/iproute2mac.py"
     libexec.install "src/ip.py" => "ip"

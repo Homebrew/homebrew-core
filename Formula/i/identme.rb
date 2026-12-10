@@ -21,6 +21,8 @@ class Identme < Formula
   depends_on "cmake" => :build
   uses_from_macos "curl"
 
+  allow_network_access! :test
+
   def install
     system "cmake", "-S", "cli", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

@@ -17,6 +17,8 @@ class Igv < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     inreplace ["igv.sh", "igvtools"], /^prefix=.*/, "prefix=#{libexec}"
     bin.install "igv.sh" => "igv"
