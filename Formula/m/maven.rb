@@ -21,6 +21,8 @@ class Maven < Formula
 
   conflicts_with "mvnvm", because: "both install `mvn` executables"
 
+  allow_network_access! :test
+
   def install
     # Remove windows files
     rm(Dir["bin/*.cmd"])
