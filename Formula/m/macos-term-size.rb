@@ -21,6 +21,8 @@ class MacosTermSize < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     # https://github.com/sindresorhus/macos-terminal-size/blob/main/build#L6
     system ENV.cc, "-std=c99", "term-size.c", "-o", "term-size"
