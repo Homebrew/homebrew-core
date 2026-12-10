@@ -1,8 +1,8 @@
 class Mruby < Formula
   desc "Lightweight implementation of the Ruby language"
   homepage "https://mruby.org/"
-  url "https://github.com/mruby/mruby/archive/refs/tags/4.1.0.tar.gz"
-  sha256 "4785adffb6d77ef14d3a4ae443e91304e751c1d4bb02d84ee5ff134635fac6e2"
+  url "https://github.com/mruby/mruby/archive/refs/tags/4.1.1.tar.gz"
+  sha256 "05e20d99966fc91852accbd1fd285152ca33cc64d5f3274e608cff96c329c377"
   license "MIT"
   head "https://github.com/mruby/mruby.git", branch: "master"
 
