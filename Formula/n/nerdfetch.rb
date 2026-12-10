@@ -11,6 +11,8 @@ class Nerdfetch < Formula
     sha256 cellar: :any_skip_relocation, all: "ddb0aba42fb7367b693e68ff5fd47a65d5a1c02324e858cf99aea5061d7b1cf4"
   end
 
+  deny_network_access!
+
   def install
     bin.install "nerdfetch"
   end
