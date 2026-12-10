@@ -1,8 +1,8 @@
 class StripeCli < Formula
   desc "Command-line tool for Stripe"
   homepage "https://docs.stripe.com/stripe-cli"
-  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.56.1.tar.gz"
-  sha256 "d607e1fce6bdc7833a7c4e5e60086e06983501275d3241568a0bf71c8dfab036"
+  url "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.56.2.tar.gz"
+  sha256 "baf3a6b3e6d12ed3092aaa6c80b14c885c897e977bb9c48f6a552e0d886f2496"
   license "Apache-2.0"
 
   # Upstream creates releases as pre-releases before promoting them
@@ -12,12 +12,12 @@ class StripeCli < Formula
   end
 
   bottle do
-    manifest_sha256 "94f0ecbe9f799269398211287f42f9c204e67a2e82e203354affff41ff1663d4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60e155350b71fe2624788532d3703f28e7d409bee9109963bcc49ab8951e065d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60e155350b71fe2624788532d3703f28e7d409bee9109963bcc49ab8951e065d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60e155350b71fe2624788532d3703f28e7d409bee9109963bcc49ab8951e065d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6218798557f80c8632d9072cd7b9f2f1a50f9f66e8e0fc4628629ff09c45490b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bd35d12eaa2807c6a8a88b255cebee969008606b83ae406efd625d376e48e432"
+    manifest_sha256 "a0b50d2da2c7fcf31033d3b995d4aa6c1dee08c4c264aeeb7829ccdf8437c04b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41ed4d11181c2a41cc97da577bdfba9526ad633e6144d44400df9ae5246e44bf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41ed4d11181c2a41cc97da577bdfba9526ad633e6144d44400df9ae5246e44bf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41ed4d11181c2a41cc97da577bdfba9526ad633e6144d44400df9ae5246e44bf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "09962099223c9b3bbf094996e0f2ce7352cc1fa470c955e4370ae59d80bbafe2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1db911e70d075d8cf6f297b0d61d7660d271913ab6c3883a98b1bd9f6ba40464"
   end
 
   depends_on "go" => :build
