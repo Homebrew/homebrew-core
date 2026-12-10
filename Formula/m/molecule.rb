@@ -272,6 +272,8 @@ class Molecule < Formula
     sha256 "ca57423a80aed39b7fb7f8b5def379df1eeab7b7a9c413e34f5a45c8a119e70c"
   end
 
+  allow_network_access! :build
+
   def install
     without = ["enrich", "python-vagrant"]
     without += ["distro", "selinux"] unless OS.linux?
