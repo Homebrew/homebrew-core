@@ -37,6 +37,8 @@ class Nacl < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     # Print the build to stdout rather than the default logfile.
     # Logfile makes it hard to debug and spot hangs. Applied by Debian:
