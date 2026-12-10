@@ -10,6 +10,8 @@ class MultiGitStatus < Formula
     sha256 cellar: :any_skip_relocation, all: "011ea78413856d20a26c71c4cdcc1b7909ce6ab7075544c716359079eb4f3b06"
   end
 
+  deny_network_access!
+
   def install
     # This is what the included 'install.sh' script does, except that
     # we use Homebrew's preferred location for 'man1'.

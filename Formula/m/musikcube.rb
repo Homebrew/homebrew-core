@@ -59,6 +59,8 @@ class Musikcube < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Pretend to be Nix to dynamically link ncurses on macOS.
     ENV["NIX_CC"] = ENV.cc

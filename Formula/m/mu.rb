@@ -54,6 +54,8 @@ class Mu < Formula
     cause "needs std::views::join, missing from the macOS 14 SDK's libc++"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dlispdir=#{elisp}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

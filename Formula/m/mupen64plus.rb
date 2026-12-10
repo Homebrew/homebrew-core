@@ -51,6 +51,8 @@ class Mupen64plus < Formula
     resolves "https://github.com/mupen64plus/mupen64plus-ui-console/pull/84"
   end
 
+  deny_network_access!
+
   def install
     # Prevent different C++ standard library warning
     if OS.mac?

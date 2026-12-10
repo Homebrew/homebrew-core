@@ -17,6 +17,8 @@ class MuRepo < Formula
 
   conflicts_with "mu", because: "both install `mu` binaries"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

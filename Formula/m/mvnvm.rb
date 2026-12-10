@@ -16,6 +16,8 @@ class Mvnvm < Formula
 
   conflicts_with "maven", because: "both install `mvn` executables"
 
+  allow_network_access! :test
+
   def install
     bin.install "mvn"
     bin.install "mvnDebug"

@@ -16,6 +16,8 @@ class Mysqltuner < Formula
     sha256 cellar: :any_skip_relocation, all: "2a13257351682b1d2f1aafab11fbf070804786fd68e0a9634c1cdffcb702a784"
   end
 
+  deny_network_access!
+
   def install
     bin.install "mysqltuner.pl" => "mysqltuner"
   end
