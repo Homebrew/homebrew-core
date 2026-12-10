@@ -27,6 +27,8 @@ class Mpage < Formula
     sha256 x86_64_linux:      "6a4e4a8c70d9b83690c2e0c3bd94574f8e3e6a0cadcf12cc80ba197d79186c56"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       MANDIR=#{man1}

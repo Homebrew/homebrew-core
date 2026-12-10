@@ -22,6 +22,8 @@ class Mp3val < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b36cb11d26af2abdb0e0d811bb91f24d9b7e78bfdd8cd65f0aa2283c08725feb"
   end
 
+  deny_network_access!
+
   def install
     # Apply this upstream commit to fix build on Linux:
     # https://sourceforge.net/p/mp3val/subversion/95/

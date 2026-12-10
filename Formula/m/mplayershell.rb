@@ -25,6 +25,8 @@ class Mplayershell < Formula
   depends_on :macos
   depends_on "mplayer"
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch,
                "-project", "MPlayerShell.xcodeproj",

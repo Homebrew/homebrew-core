@@ -29,6 +29,8 @@ class Mpremote < Formula
     sha256 "3c77e014170dfffbd816e6ffc205e9842efb10be9f58ec16d3e8675b4925cddb"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

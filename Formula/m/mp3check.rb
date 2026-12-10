@@ -30,6 +30,8 @@ class Mp3check < Formula
     resolves "https://bugs.debian.org/925782"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     # The makefile's install target is kinda iffy, but there's

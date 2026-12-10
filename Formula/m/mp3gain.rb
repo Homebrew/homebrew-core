@@ -25,6 +25,8 @@ class Mp3gain < Formula
 
   depends_on "mpg123"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "mp3gain"

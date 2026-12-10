@@ -22,6 +22,8 @@ class Mp3cat < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "1644ebe7bba692667cae251c36c2d7c7d2d5aa49e53291a247831bf866ed2ba4"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install %w[mp3cat mp3log mp3log-conf mp3dirclean mp3http mp3stream-conf]
