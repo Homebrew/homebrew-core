@@ -1,8 +1,8 @@
 class Goawk < Formula
   desc "POSIX-compliant AWK interpreter written in Go"
   homepage "https://benhoyt.com/writings/goawk/"
-  url "https://github.com/benhoyt/goawk/archive/refs/tags/v1.32.0.tar.gz"
-  sha256 "5425248c199bf506987af0deff9109bbdeecfb723f11b30c712c54a10b78f1a9"
+  url "https://github.com/benhoyt/goawk/archive/refs/tags/v1.33.0.tar.gz"
+  sha256 "94238a0fe644904c986657dc4710ecbdc7ea22339361dede2477c95d45ec211a"
   license "MIT"
   head "https://github.com/benhoyt/goawk.git", branch: "master"
 
