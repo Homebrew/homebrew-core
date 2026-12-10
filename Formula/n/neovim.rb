@@ -93,12 +93,12 @@ class Neovim < Formula
   end
 
   bottle do
-    manifest_sha256 "06a636e8658e024eece944d615f87e65b452b5ca690d75a04a0488b1bc238946"
-    sha256 arm64_golden_gate: "4c594724a4ba407d575a0c488d97fbb5b434f28595692e46f759d0d59d7f9557"
-    sha256 arm64_tahoe:       "10033b27ae5c6d181c1b0f9932e34f9ccfe97c278ffb18b7e20c5baacb9df937"
-    sha256 arm64_sequoia:     "16be1d7077a96addf03f5f83a2d62a87450c603b0b3b3946761305023da1fdb6"
-    sha256 arm64_linux:       "100f3fcea2cbabd4f8dbef797b592fbcdf16662a17c5b1ebda33acdf5f5834dc"
-    sha256 x86_64_linux:      "b59cc707eeed632c2ffac5f8e850fd8fc09b0da483a265dcbeff5133ebaf512f"
+    manifest_sha256 "f573f8e765122cde74ee7049c827517ff815b005fc7b4722ad6a4f168828e16d"
+    sha256 arm64_golden_gate: "2a6c016b7a8b291de967ca69e2048f93d8a09d954f5da89ae6e898a32c501f4f"
+    sha256 arm64_tahoe:       "05c8adebe7b242651dfce76d269fe33ebb71e51eb59582dd2f23dafd0d1f0e04"
+    sha256 arm64_sequoia:     "83c0dfb8b4a7d69e9d77d2930327246555050dc125f9063007592cff67c301f1"
+    sha256 arm64_linux:       "0b0a89a037165b58e5b0a0d5913a90fb8e21302eb0a9cc0f8b727803e804918b"
+    sha256 x86_64_linux:      "1949547ac630df1db89038ec7b372f1924afc093bb4314d541e3de13371ac817"
   end
 
   depends_on "cmake" => :build
