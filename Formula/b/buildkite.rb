@@ -7,12 +7,12 @@ class Buildkite < Formula
   head "https://github.com/buildkite/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "14b7eb6335eccc773f01803bd487176f12a27334d5c4f5464249d64bbb2085e7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6f2bdf1c3fdbed69ca24c86e7e07c64a16630b3dc2ab5317c6ba454a2e0ed500"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f2bdf1c3fdbed69ca24c86e7e07c64a16630b3dc2ab5317c6ba454a2e0ed500"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6f2bdf1c3fdbed69ca24c86e7e07c64a16630b3dc2ab5317c6ba454a2e0ed500"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "38dda114f4b742c59a9ef2e11bb438a16bed3c0f0f0af17695ea2e0c767507c7"
-    sha256 cellar: :any,                 x86_64_linux:      "353dcabb934648986507d3d408325b5a0a9c1f65d672cc382bee5eb558062549"
+    manifest_sha256 "44cd731af574b47beac27e733cec088a97c6d8d16ada16ff5ff441d06d7c40e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f11806a0bb431f3b423ca4dc21de6cee29815fc55ced9b6cc1c2b608b84f9da8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f11806a0bb431f3b423ca4dc21de6cee29815fc55ced9b6cc1c2b608b84f9da8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f11806a0bb431f3b423ca4dc21de6cee29815fc55ced9b6cc1c2b608b84f9da8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f0abde931c9911350a2543cbcff694be606d24217af72d3c980b811312bce961"
+    sha256 cellar: :any,                 x86_64_linux:      "d1d7960116c0dab0b6c4678c5bd023b720317e7450d5a1d47051d21bb1dc064d"
   end
 
   depends_on "go" => :build
