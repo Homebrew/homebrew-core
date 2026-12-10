@@ -159,6 +159,8 @@ class MkdocsMaterial < Formula
     sha256 "d3861e255416f49a1384474cb2efa097de165fb330d4c5432ce6708b509ed922"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     bin.install_symlink libexec/"bin/mkdocs"
