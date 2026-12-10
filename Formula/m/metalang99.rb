@@ -12,6 +12,8 @@ class Metalang99 < Formula
     sha256 cellar: :any_skip_relocation, all: "72f34a9d242be857c7fbb45ddc50c1c6f0ca5a034d831ee1909d25f2037d600c"
   end
 
+  deny_network_access!
+
   def install
     prefix.install "include"
   end
