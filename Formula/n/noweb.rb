@@ -40,6 +40,8 @@ class Noweb < Formula
     prefix/"tex/generic/noweb"
   end
 
+  deny_network_access!
+
   def install
     # use gnu-sed on macOS for fixing `illegal byte sequence` error
     ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
