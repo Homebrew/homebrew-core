@@ -7,11 +7,10 @@ class GccAT9 < Formula
   license "GPL-3.0-or-later" => { with: "GCC-exception-3.1" }
 
   bottle do
-    manifest_sha256 "9abc3cb2bd9cb82ec7fabd53214b3d4dd53d70167cfb8cb1e9789f4db476590c"
-    sha256                               monterey:     "9aa22339b3002ae9b3bde3ed9034238d80b07cff4a5c3c60f3f3653f52c55ce3"
-    sha256                               big_sur:      "ea000947da4131b653f137e3e275c061b34d7faa6b961896ecabc3717009df32"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "1f64298822307229b75f242408db959d2013ca23f9da2579519234e95380e97c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "b42b21daea2631464b36bdb47c6fe99ed6f14e0fab563c89857d13b1466f4b40"
+    rebuild 1
+    manifest_sha256 "e9fa9bf026ab2db96035ca3b2c54de4e7d6b896ae97335a4b9fcdd10dcec9419"
+    sha256 cellar: :any, arm64_linux:  "97f317b057338084a5b800abfda932794d4769071a84aef25f8f25f160c6b932"
+    sha256 cellar: :any, x86_64_linux: "f2b66fe6a1edc0875a220df28f492e73424e5d4f84fbe09eaacb6518bb8b6885"
   end
 
   # The bottles are built on systems with the CLT installed, and do not work
