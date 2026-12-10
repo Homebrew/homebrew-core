@@ -31,6 +31,8 @@ class NicotinePlus < Formula
 
   pypi_packages exclude_packages: %w[pycairo pygobject]
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
