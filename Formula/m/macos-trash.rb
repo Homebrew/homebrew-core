@@ -24,6 +24,12 @@ class MacosTrash < Formula
   conflicts_with "trash-cli", because: "both install a `trash` binary"
   conflicts_with "trash", because: "both install a `trash` binary"
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", *std_swift_args
     bin.install ".build/release/trash"

@@ -19,6 +19,8 @@ class Mandown < Formula
   depends_on "ncurses" # undeclared identifier 'BUTTON5_PRESSED' with macos
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}", "PKG_CONFIG=pkg-config"
   end

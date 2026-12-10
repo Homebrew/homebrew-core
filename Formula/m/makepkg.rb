@@ -35,6 +35,8 @@ class Makepkg < Formula
     depends_on "coreutils" # for sha256sum
   end
 
+  allow_network_access! :test
+
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 

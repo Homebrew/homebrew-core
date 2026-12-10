@@ -25,6 +25,8 @@ class Makefile2graph < Formula
 
   depends_on "graphviz"
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "test"

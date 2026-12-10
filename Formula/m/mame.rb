@@ -66,6 +66,8 @@ class Mame < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     ENV["QT_HOME"] = formula_opt_prefix("qtbase") if OS.linux?
 

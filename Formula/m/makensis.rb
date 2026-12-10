@@ -30,6 +30,8 @@ class Makensis < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     if OS.linux?
       ENV.append_to_cflags "-I#{formula_opt_include("zlib-ng-compat")}"

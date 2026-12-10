@@ -17,6 +17,8 @@ class Maxwell < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
 

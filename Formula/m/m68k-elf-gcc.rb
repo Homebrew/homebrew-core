@@ -32,6 +32,8 @@ class M68kElfGcc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     target = "m68k-elf"
     mkdir "m68k-elf-build" do

@@ -12,6 +12,8 @@ class MavenCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "ac7e72e1637a50e24735e49aafdcaab5e1a71ceeff85a1836489f6d12a2de263"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "bash_completion.bash" => "maven"
   end

@@ -149,6 +149,8 @@ class Mailcatcher < Formula
     sha256 "ad9f7dfcd0306d0a13baeee450729657661129af15bb5f38716c242484ab42e1"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
     resources.each do |r|

@@ -11,6 +11,8 @@ class Makeself < Formula
     sha256 cellar: :any_skip_relocation, all: "abccb8a90adc143ed2a09ff2b57057c3a09ef57fcb1c365d70caf260fb3c0020"
   end
 
+  deny_network_access!
+
   def install
     libexec.install "makeself-header.sh"
     # install makeself-header.sh to libexec so change its location in makeself.sh
