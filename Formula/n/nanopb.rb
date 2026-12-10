@@ -35,6 +35,8 @@ class Nanopb < Formula
     sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
   end
 
+  allow_network_access! :build
+
   def install
     ENV.append_to_cflags "-DPB_ENABLE_MALLOC=1"
     venv = virtualenv_create(libexec, python3)
