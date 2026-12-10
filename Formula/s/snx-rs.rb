@@ -1,8 +1,8 @@
 class SnxRs < Formula
   desc "Open-source client for Check Point VPN tunnels"
   homepage "https://github.com/ancwrd1/snx-rs"
-  url "https://github.com/ancwrd1/snx-rs/archive/refs/tags/v6.7.1.tar.gz"
-  sha256 "214a72e4eda16f620fce4543fa9a7a6d33d6a955d6074a811d5e9fee0ccca09f"
+  url "https://github.com/ancwrd1/snx-rs/archive/refs/tags/v6.7.2.tar.gz"
+  sha256 "b8f9225da6cc2f7d61abcd33189b01f5431ff66b5b787e3357a681899078efd4"
   license "AGPL-3.0-only"
   head "https://github.com/ancwrd1/snx-rs.git", branch: "main"
 
