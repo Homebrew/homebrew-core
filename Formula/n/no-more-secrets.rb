@@ -22,6 +22,8 @@ class NoMoreSecrets < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "6957194726eb655233552a996c4bb2dc8bae487ee8d4921de039def07118a94a"
   end
 
+  deny_network_access!
+
   def install
     system "make", "all"
     system "make", "prefix=#{prefix}", "install"
