@@ -1,8 +1,8 @@
 class Osdctl < Formula
   desc "CLI tool for managed OpenShift clusters"
   homepage "https://github.com/openshift/osdctl"
-  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.68.0.tar.gz"
-  sha256 "2592057c6a6e87e1a72a7a4d6a61902db1669fe47ef4aacfde59e9dc0859a7fc"
+  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.69.0.tar.gz"
+  sha256 "ee21a799fa9dbff7cde1d2ffae58b5c62f871b9b54881c884000b3f979f8ff27"
   license "Apache-2.0"
   head "https://github.com/openshift/osdctl.git", branch: "master"
 
