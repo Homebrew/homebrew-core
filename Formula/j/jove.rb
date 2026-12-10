@@ -24,6 +24,8 @@ class Jove < Formula
     depends_on "groff" => :build
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     man1.mkpath

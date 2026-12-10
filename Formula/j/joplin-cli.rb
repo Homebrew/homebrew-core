@@ -33,6 +33,8 @@ class JoplinCli < Formula
     depends_on "libsecret"
   end
 
+  allow_network_access! :build
+
   def install
     # Need node-addon-api v7+: https://github.com/lovell/sharp/issues/3920
     system "npm", "add", "node-addon-api@8.9.0"

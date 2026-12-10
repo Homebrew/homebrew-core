@@ -25,6 +25,8 @@ class Jshon < Formula
 
   depends_on "jansson"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "jshon"

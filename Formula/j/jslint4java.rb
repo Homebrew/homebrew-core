@@ -13,6 +13,8 @@ class Jslint4java < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     doc.install Dir["docs/*"]
     libexec.install Dir["*.jar"]

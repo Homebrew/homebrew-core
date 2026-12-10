@@ -14,6 +14,8 @@ class JsBeautify < Formula
 
   conflicts_with "jsbeautifier", because: "both install `js-beautify` binaries"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")

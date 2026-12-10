@@ -11,6 +11,8 @@ class Jsmn < Formula
     sha256 cellar: :any_skip_relocation, all: "14d421cf40a85a3edc9d909bf6ea5be806deee891e3f08b086292f1c1a9eee57"
   end
 
+  deny_network_access!
+
   def install
     include.install "jsmn.h"
   end

@@ -22,6 +22,8 @@ class Jhead < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "d662d7006eb88363b9c973252bc744915503dafa662ef2dc75d1892918101cc2"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     system "make", "install", "PREFIX=#{prefix}"

@@ -14,6 +14,8 @@ class Jasmin < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Remove Windows scripts
     rm_r(Dir["*.bat"])

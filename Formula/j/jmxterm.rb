@@ -13,6 +13,8 @@ class Jmxterm < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "jmxterm-#{version}-uber.jar"
     bin.write_jar_script libexec/"jmxterm-#{version}-uber.jar", "jmxterm", ""

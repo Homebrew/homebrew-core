@@ -27,6 +27,8 @@ class Jython < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     system "java", "-jar", cached_download, "-s", "-d", libexec
     (bin/"jython").write_env_script libexec/"bin/jython", Language::Java.overridable_java_home_env

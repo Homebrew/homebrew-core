@@ -49,6 +49,8 @@ class Jack < Formula
     resolves "https://github.com/jackaudio/jack2/pull/953"
   end
 
+  deny_network_access!
+
   def install
     # Disabling metadata feature as it needs unmaintained Berkeley DB.
     # Can restore if upstream switches to an alternative, https://github.com/jackaudio/jack2/issues/557

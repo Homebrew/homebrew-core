@@ -19,6 +19,8 @@ class Jmeter < Formula
     sha256 "b74ea9f498ec90cb48ea2de4c19b71007f2b33a9c2808febaf7c32b35412c13d"
   end
 
+  deny_network_access!
+
   def install
     # Remove windows files
     rm(Dir["bin/*.bat"])

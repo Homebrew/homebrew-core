@@ -12,6 +12,8 @@ class Jbake < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.bat"])
     libexec.install Dir["*"]

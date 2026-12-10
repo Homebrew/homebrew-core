@@ -21,6 +21,8 @@ class Jtbl < Formula
     sha256 "e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources
     man1.install "man/jtbl.1"

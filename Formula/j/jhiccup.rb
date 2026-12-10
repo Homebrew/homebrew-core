@@ -16,6 +16,8 @@ class Jhiccup < Formula
     sha256 cellar: :any_skip_relocation, all: "010529211ca43ed531a37e60a1c33ee7a38b823038d204992713461c4ef4b56c"
   end
 
+  deny_network_access!
+
   def install
     bin.install "jHiccup", "jHiccupLogProcessor"
 

@@ -18,6 +18,8 @@ class Jflex < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     pkgshare.install "examples"
     libexec.install "lib/jflex-full-#{version}.jar" => "jflex-#{version}.jar"

@@ -14,6 +14,8 @@ class Jsawk < Formula
 
   depends_on "spidermonkey"
 
+  deny_network_access!
+
   def install
     bin.install "jsawk"
   end

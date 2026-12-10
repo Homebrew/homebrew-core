@@ -27,6 +27,8 @@ class Jnethack < Formula
   # Don't remove save folder
   skip_clean "libexec/save"
 
+  deny_network_access!
+
   def install
     # Build everything in-order; no multi builds.
     ENV.deparallelize
