@@ -41,6 +41,8 @@ class Nip4 < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     # Avoid running `meson` post-install script
     ENV["DESTDIR"] = "/"
