@@ -12,6 +12,8 @@ class Maclaunch < Formula
   end
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.install "maclaunch.sh" => "maclaunch"
   end
