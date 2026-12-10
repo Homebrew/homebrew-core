@@ -3,17 +3,17 @@ class RobotFrameworkRobocop < Formula
 
   desc "Static code analysis tool (linter) and code formatter for Robot Framework"
   homepage "https://robocop.dev"
-  url "https://files.pythonhosted.org/packages/e8/65/a01f9d85e1edea8603dba4e82bb506711ee173cd0171393076cdb3ca3c2e/robotframework_robocop-9.5.0.tar.gz"
-  sha256 "01781a53cbc352e59906d99fb282a63b856eafec08dc38c8da354458cf534dc7"
+  url "https://files.pythonhosted.org/packages/40/fa/f52808896a677fb803c209da1d13690d7c7427322d7f7a13e4a75ccb6261/robotframework_robocop-9.5.1.tar.gz"
+  sha256 "339e2ec04532bb3df6be8da9daa2f0be658392ee387f9389567c8149aa486ff4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "553f2ed361cf027c9d843bc241475b047eab1eed65ba0de4198420ad099cb424"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac9662e120e09129327ead7122a4347599462f5bb3a50b9d9b50406578caabfb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bed158e19e6640ef8cb12566a8928372feeabb4409829a19044a148124f729ce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c778f71138ebaa5603e2ec3892973dc628c881aed05223fa7288dedd0621a3e"
-    sha256 cellar: :any,                 arm64_linux:       "3a40ea9b4b468ecd47efc6b104a546f126c252a47abbf8f17c81db11a4a6e930"
-    sha256 cellar: :any,                 x86_64_linux:      "214e7a3fdf0f338a0af92eb5dace657e91bf60b3e6e59c4833a9e83997ca1508"
+    manifest_sha256 "95e5f0dca5e03709c6702b2d08edb421ffdf30b57da2aec7a776e8fa11b67d1a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1042ae14f5e920c6b6564f17f58f5438b399ca4da671505724465b6815fcf644"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4fb02a82d4213c279d8999654335f8ba12238b9ec5d46a01e76b4d6662ae0180"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc0a43cb135cb72b605939a1fa036cb9f7005d9954c078b0ba18566670e0a87b"
+    sha256 cellar: :any,                 arm64_linux:       "d1e9277340ee21231b07f4222a4457be03e82807b0922227a2fa9d8f189d0048"
+    sha256 cellar: :any,                 x86_64_linux:      "bb640c934db1a67d74db32ced8379f7a68256a397c2fec7146e64bf92f3d7f4f"
   end
 
   depends_on "pydantic" => :no_linkage
@@ -57,8 +57,8 @@ class RobotFrameworkRobocop < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "pygments" do
