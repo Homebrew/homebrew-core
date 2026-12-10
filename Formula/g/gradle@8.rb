@@ -12,8 +12,8 @@ class GradleAT8 < Formula
   end
 
   bottle do
-    manifest_sha256 "5b39995a3858b38b1e0fc43d38cae696e8de10374b776db8da6ea108cdfe3f22"
-    sha256 cellar: :any_skip_relocation, all: "0b5aea2afe0eb02cbdabe22d4f135567bbc3198b010cf0c8052b0a3c99d0c951"
+    manifest_sha256 "cf2862c94ade099679c3c9752863999586b3eb4ad57f40726b9e4b70d2a1c0ae"
+    sha256 cellar: :any_skip_relocation, all: "4cd6e816c8f89adc58391f11944566a54c4ac52a8d805ae969cbb4c06f9c9961"
   end
 
   keg_only :versioned_formula
