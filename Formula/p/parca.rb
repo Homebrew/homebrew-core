@@ -1,8 +1,8 @@
 class Parca < Formula
   desc "Continuous profiling for analysis of CPU and memory usage"
   homepage "https://www.parca.dev/"
-  url "https://github.com/parca-dev/parca/archive/refs/tags/v0.30.0.tar.gz"
-  sha256 "61ca1b92fe77547542c0b4908ad8f295ddcde409ce48e5133dbfefd468d44bd7"
+  url "https://github.com/parca-dev/parca/archive/refs/tags/v0.30.1.tar.gz"
+  sha256 "08ca4d664f1149a2b8a9695137d3eb69263e991ecf5e54df8a8219924f0d6b39"
   license "Apache-2.0"
   head "https://github.com/parca-dev/parca.git", branch: "main"
 
