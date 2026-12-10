@@ -2,8 +2,8 @@ class Goreleaser < Formula
   desc "Deliver Go binaries as fast and easily as possible"
   homepage "https://goreleaser.com/"
   url "https://github.com/goreleaser/goreleaser.git",
-      tag:      "v2.20.5",
-      revision: "1ec3e871b52d9b0783d55e07d05f456a6b461755"
+      tag:      "v2.20.6",
+      revision: "2d96a9c89438b9655b82562b95d986f40caee54c"
   license "MIT"
   head "https://github.com/goreleaser/goreleaser.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Goreleaser < Formula
   end
 
   bottle do
-    manifest_sha256 "3e176aebd9ae7911b8f0a165b664d8de6081f2b1a35a01aca794471f3bd3ff64"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed158b8fcb929e4154d83d93a8a7975bed62780e4a4d8cee427d68c63f07ff62"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9c6bac90d248cb4443c2983b8649e63417ea89ef9373dcc4f07876631c73734"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72704d375cdaee9cb8eb38e6c13343911ebfc78deeb4dc8d125cdd9e7880fb35"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a004a443d5027c61d957bcd0396472582221bada9ca9e50707525b929d6e449e"
-    sha256 cellar: :any,                 x86_64_linux:      "d9939aaa4df2cf28cf16535fa51b4850a6fda39d65b408dd5a9e612e50522586"
+    manifest_sha256 "458928950a93cf753ca8533b6881d3471b39d6af7bb23495976ede56febb2bc7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e1003945230648d828a46f489a404b48f479860f979610e0f64ab4bd571e2794"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5c4b31776e2f69d1b714dd9a37d877e12b3b04a5fed2bd1746e821ecf393212b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9476751b78f9deb1e1001c44d688fdcf34672870c2f3337aaffb90b0db797084"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8dc3f188be5aac2f37a3aec08255327a5aac1844a90433fc09bb4cb7f01fea5b"
+    sha256 cellar: :any,                 x86_64_linux:      "bb1951e42680d368ffcd5ba56f192584f995b041af92d13e6ee414ab9bf6ad1d"
   end
 
   depends_on "go" => :build
