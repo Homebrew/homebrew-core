@@ -23,6 +23,8 @@ class Mon < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "98cf650f601c5c437802ac8a979d24bdd8fe39cef4a3937f440109c91cadd69a"
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     system "make", "install", "PREFIX=#{prefix}"
