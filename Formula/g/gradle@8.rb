@@ -1,8 +1,8 @@
 class GradleAT8 < Formula
   desc "Open-source build automation tool based on the Groovy and Kotlin DSL"
   homepage "https://www.gradle.org/"
-  url "https://services.gradle.org/distributions/gradle-8.14.8-all.zip"
-  sha256 "34b008b7b744e4d12468e97ba03c572d0cd786fd0334e61e0171ea3d1a566b73"
+  url "https://services.gradle.org/distributions/gradle-8.14.9-all.zip"
+  sha256 "03b5f470430443797780e50294008d7fc61d4a289ae77ef22b1304751da12d14"
   license "Apache-2.0"
   compatibility_version 1
 
