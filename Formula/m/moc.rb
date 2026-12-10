@@ -83,6 +83,8 @@ class Moc < Formula
     depends_on "alsa-lib"
   end
 
+  deny_network_access!
+
   def install
     # macOS iconv implementation is slightly broken since Sonoma.
     # upstream bug report: https://savannah.gnu.org/bugs/index.php?66541
