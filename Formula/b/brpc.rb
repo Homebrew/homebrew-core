@@ -5,7 +5,7 @@ class Brpc < Formula
   mirror "https://archive.apache.org/dist/brpc/1.18.0/apache-brpc-1.18.0-src.tar.gz"
   sha256 "26497bb50a8e06c8ffe24f37325431b1ca72fffd447de6fa3eb0002db79c978a"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/apache/brpc.git", branch: "master"
 
   bottle do
@@ -25,6 +25,14 @@ class Brpc < Formula
   depends_on "leveldb"
   depends_on "openssl@4"
   depends_on "protobuf"
+
+  # Apply open PR to support Protobuf 37+
+  patch do
+    url "https://github.com/apache/brpc/commit/09e18a276e15bf869e52d035a297033458a86126.patch?full_index=1"
+    sha256 "4286fb0ce2fc2b76e5cc698484c533d8956320cfcd20358d81777509ebf50eb5"
+    type :unofficial
+    resolves "https://github.com/apache/brpc/pull/3801"
+  end
 
   # Apply OpenSSL 4 fix from https://github.com/apache/brpc/pull/3616
   patch :DATA
