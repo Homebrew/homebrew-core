@@ -15,6 +15,8 @@ class MmCommon < Formula
   depends_on "ninja" => :build
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
