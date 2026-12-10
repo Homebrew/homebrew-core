@@ -24,6 +24,8 @@ class OpenTyrian < Formula
     sha256 "7790d09a2a3addcd33c66ef063d5900eb81cc9c342f4807eb8356364dd1d9277"
   end
 
+  deny_network_access!
+
   def install
     datadir = pkgshare/"data"
     datadir.install resource("homebrew-test-data")
