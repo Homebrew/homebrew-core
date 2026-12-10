@@ -1,19 +1,17 @@
 class Watch < Formula
   desc "Executes a program periodically, showing output fullscreen"
   homepage "https://gitlab.com/procps-ng/procps"
-  url "https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.7.tar.xz"
-  sha256 "9d2021f47a4501c667862c9942a92d1953694b21d11bcd1702e83eb594e3d67d"
+  url "https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.8.tar.xz"
+  sha256 "a809a371a568a35d7d827ab585061e0cea344b2967c3af864cfd3d3ba3c2d0b3"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    manifest_sha256 "f0ec25eca21eccca90bf028a89b64906a5910d7f09b00f4383231efb76a4273a"
-    sha256 cellar: :any, arm64_golden_gate: "fd6431ea396b55e3845411f74823a7081c0a837d77fd6cb3a13b22e3a81fb9f1"
-    sha256 cellar: :any, arm64_tahoe:       "2aa3ccedc5de11c238fcd45b82de1d48970d0e87647d8eccf7bf0d57489640e9"
-    sha256 cellar: :any, arm64_sequoia:     "ecb6d8ef08094cf29623dbb0c7f05242a028a9212eb5d6137cee63ec8ed20240"
-    sha256 cellar: :any, arm64_sonoma:      "34c635e84f379450e89a0e580cb9ba8b74772cddf646ba5a98ad062f2536d492"
-    sha256 cellar: :any, sonoma:            "b091a655de353105318060067c9b8e53a374d6d55400f82ac43f6cdd6534bc4a"
-    sha256 cellar: :any, arm64_linux:       "2127c712b98cb520ddd6f18bf849beb15384bf5d006a817fc02a1245abbbb6c7"
-    sha256 cellar: :any, x86_64_linux:      "99ad82fa064d217605bac375e89df8d274df7b4defc1f821db21bf715855e1e5"
+    manifest_sha256 "5b0b3e9970d9508df19c0ab0f62ccc5f1655061b16fbeeb1702524c444a2cb0d"
+    sha256 cellar: :any, arm64_golden_gate: "f2715650fc1cfd0edb19061f1965c7a4c389dd1f1fd948601423c8cf34c99663"
+    sha256 cellar: :any, arm64_tahoe:       "18fef2a916c9cf7d57e586856dae528e06e2d7db61a577efc244dc17cad05345"
+    sha256 cellar: :any, arm64_sequoia:     "96154dc77c6854dcfe2c9c038252c0960455c1d0d0bbbb0ae93879a7d5033dec"
+    sha256 cellar: :any, arm64_linux:       "2e4eefd34409d902d7a7e48afa82b5356a905d16f79319df66c639a967ca12f1"
+    sha256 cellar: :any, x86_64_linux:      "0a3eb21fdb7a0aca5c04519cde19a4a4975806ea57919d6f15a45ad63a8cd1da"
   end
 
   head do
