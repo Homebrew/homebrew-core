@@ -14,6 +14,8 @@ class Mhonarc < Formula
 
   depends_on "perl"
 
+  deny_network_access!
+
   def install
     # Using Perl's `installprefix` rather than `prefix` allows install.me to use
     # Homebrew Perl directory structure even if the prefixes are different paths.
