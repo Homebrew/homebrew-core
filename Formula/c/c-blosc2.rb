@@ -1,19 +1,19 @@
 class CBlosc2 < Formula
   desc "Fast, compressed, persistent binary data store library for C"
   homepage "https://www.blosc.org"
-  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.9.1.tar.gz"
-  sha256 "2c3c668d8d44d1e057bdc87491102babe9009996c71036870a6be9479c415430"
+  url "https://github.com/Blosc/c-blosc2/archive/refs/tags/v3.9.2.tar.gz"
+  sha256 "eb512806b40dd7fa823e27625fae2a47549a88cf709c5b0355d1a976c9bc81ce"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8071dbc6353d0061f0d20db15ed15e0f01dcf2b0290eb137d71fa923e5a64027"
-    sha256 cellar: :any, arm64_golden_gate: "777649753850dba64d12ea1e3fbb1f56a83049c29a357f7e832c67f2c9f24cbd"
-    sha256 cellar: :any, arm64_tahoe:       "00682c6e809b22fc49f2168cf324c553cb8c9763f0bb64bcfaa510983908540c"
-    sha256 cellar: :any, arm64_sequoia:     "74d08a9b8ed8428c7c9e1f3ce59c97ab6fe7391f05b7db398fe040a052fca051"
-    sha256 cellar: :any, arm64_linux:       "7a5537907ba4f5ff29c80ee6b00bdc2fe90a724356d38ac79529679bfa9d49ae"
-    sha256 cellar: :any, x86_64_linux:      "cd5979e61333b4d849d7b27434e9399e02fcab0d3bf3ced38a66f1e2bd44ecd0"
+    manifest_sha256 "13378e805eb64083189fb8bf14e4dc26b768731a20c16a34c5b0cd4443232862"
+    sha256 cellar: :any, arm64_golden_gate: "245e9326f087b1943090efa0c31c00e655d0be14aaebbb68699befffd2d8b728"
+    sha256 cellar: :any, arm64_tahoe:       "c84049f5072dbe13ba3036c5bfad491e533e8f9955356db5f71ea2e2821534e1"
+    sha256 cellar: :any, arm64_sequoia:     "b17da35154b4166441ad621fa94bace9b1e31897f16cf3b5461b1c24e9e3ce90"
+    sha256 cellar: :any, arm64_linux:       "7ca0e6d44dc097caafd6392d758cef0af3f46371449730862121223669db47c0"
+    sha256 cellar: :any, x86_64_linux:      "cc3b9e2eaa7ea7d834ba32f896a2d6bddf630084a2842c9708419443213835eb"
   end
 
   depends_on "cmake" => :build
