@@ -23,6 +23,8 @@ class Mmtabbarview < Formula
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     # Apply workaround for Sequoia based on ViennaRSS fork's fix.
     # This is done via inreplace as pathname has spaces.
