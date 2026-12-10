@@ -23,6 +23,8 @@ class Mr < Formula
         revision: "2c294ab9515576d961cea28c93148c6452db2def"
   end
 
+  deny_network_access!
+
   def install
     # Don't include the perl version in the manpage since it may differ over time
     inreplace "Makefile", "pod2man", "pod2man -r \"\""
