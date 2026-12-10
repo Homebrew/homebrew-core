@@ -30,6 +30,8 @@ class Mkhexgrid < Formula
   depends_on "boost" => :build
   depends_on "gd"
 
+  deny_network_access!
+
   def install
     ENV.cxx11
 

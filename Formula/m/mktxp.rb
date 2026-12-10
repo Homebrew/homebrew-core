@@ -64,6 +64,8 @@ class Mktxp < Formula
     sha256 "682aaaf2af0c44ada4abfb70ded36393f0e307f4ab9456a215ce0020baefc31f"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

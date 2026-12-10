@@ -25,6 +25,8 @@ class Mkvdts2ac3 < Formula
   depends_on "ffmpeg"
   depends_on "mkvtoolnix"
 
+  deny_network_access!
+
   def install
     bin.install "mkvdts2ac3.sh" => "mkvdts2ac3"
   end
