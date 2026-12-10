@@ -1,8 +1,8 @@
 class PocketId < Formula
   desc "Open-source identity provider for secure user authentication"
   homepage "https://pocket-id.org"
-  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v2.19.3.tar.gz"
-  sha256 "ee2525db7061b355deb5f12eb6c15465faf7e7b5fffd7b9915919d40cd8af54c"
+  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "6f4e86c9920fa4955217a375a1e0d0f1ecbacca5c14f3a233ae4fa236d2ef9c8"
   license "BSD-2-Clause"
   head "https://github.com/pocket-id/pocket-id.git", branch: "main"
 
@@ -41,11 +41,11 @@ class PocketId < Formula
 
   test do
     port = free_port
-    (testpath/"test.db").write ""
+    (testpath/"pocket-id.db").write ""
     (testpath/".env").write <<~ENV
       APP_URL=http://localhost:#{port}
       ENCRYPTION_KEY=test-key-for-ci-123456789012345678901234
-      DB_CONNECTION_STRING=#{testpath}/test.db
+      DB_CONNECTION_STRING=#{testpath}
       PORT=#{port}
     ENV
 
