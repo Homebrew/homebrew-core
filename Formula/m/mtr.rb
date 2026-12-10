@@ -8,6 +8,7 @@ class Mtr < Formula
   # 2. portability/error.* is LGPL-2.0-only (only used on macOS)
   # 3. portability/getopt.* is omitted as unused
   license all_of: ["GPL-2.0-only", "BSD-3-Clause", "LGPL-2.0-only"]
+  revision 1
   compatibility_version 1
   head "https://github.com/traviscross/mtr.git", branch: "master"
 
@@ -28,6 +29,13 @@ class Mtr < Formula
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
+
+  patch do
+    url "https://github.com/traviscross/mtr/commit/48e1794414d338ce47abc0f27c25ade8788af9c3.patch?full_index=1"
+    sha256 "9723f259bcbe2bcb3d80e6d39b2782fcbaaae59d692ac6fafe7316b1678e1209"
+    type :backport
+    resolves "CVE-2026-14461"
+  end
 
   allow_network_access! :test
 
