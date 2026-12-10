@@ -1,8 +1,8 @@
 class PklLsp < Formula
   desc "Language server for Pkl"
   homepage "https://pkl-lang.org/lsp/current/index.html"
-  url "https://github.com/apple/pkl-lsp/releases/download/0.9.0/pkl-lsp-0.9.0.jar"
-  sha256 "41d74d907520d0a5051aea128b145e3c39695cf83a384e46d98c74eee2d39592"
+  url "https://github.com/apple/pkl-lsp/releases/download/0.10.0/pkl-lsp-0.10.0.jar"
+  sha256 "389d2b906cf00473c07ead77cc2ebef092cad8445f27c33d25a664fcc5310fd2"
   license "Apache-2.0"
 
   livecheck do
