@@ -1,19 +1,19 @@
 class ApifyCli < Formula
   desc "Apify command-line interface"
   homepage "https://docs.apify.com/cli/"
-  url "https://registry.npmjs.org/apify-cli/-/apify-cli-1.14.0.tgz"
-  sha256 "ea5e8f17fbe2ab50455bfedc2db4e490acc6dfbea81861a8d6ca453bc7e210b6"
+  url "https://registry.npmjs.org/apify-cli/-/apify-cli-1.15.0.tgz"
+  sha256 "1d9725a680ff13ac20369be55960bf49590f7760c3c329cbe4b130055cbe60cf"
   license "Apache-2.0"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "a2c68f91d739ece05711ff8ced4e17f25e27a91a02147d9f19c1ad68ff4bc816"
-    sha256 cellar: :any, arm64_golden_gate: "a7c8c48bc7b15616e4472d1fe098f8c9f0b37e4614ae1a9c21f76866cc27130f"
-    sha256 cellar: :any, arm64_tahoe:       "a7c8c48bc7b15616e4472d1fe098f8c9f0b37e4614ae1a9c21f76866cc27130f"
-    sha256 cellar: :any, arm64_sequoia:     "a7c8c48bc7b15616e4472d1fe098f8c9f0b37e4614ae1a9c21f76866cc27130f"
-    sha256 cellar: :any, arm64_linux:       "4191f5dc00eaadcb8986114c8b167e43185c33cb7ea57e902650344a33d50d08"
-    sha256 cellar: :any, x86_64_linux:      "3220632353d500f44321aed4ad3efbbe530de543de0637c69a18c17aad125371"
+    manifest_sha256 "20ce6d24f1c75b96e1f9305bbc0020100dd6fb98ffb9f93646fb1e6de1991dbe"
+    sha256 cellar: :any, arm64_golden_gate: "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
+    sha256 cellar: :any, arm64_tahoe:       "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
+    sha256 cellar: :any, arm64_sequoia:     "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
+    sha256 cellar: :any, arm64_linux:       "e4802cb5bfdec5f4557af467bb6ed54e98d99b665cbf6a5b419819160aea72d2"
+    sha256 cellar: :any, x86_64_linux:      "44ce46113006587d1cf03a9cc56539f8ffb5b9277df4d88d2a3f12915ee5aff9"
   end
 
   depends_on "node"
