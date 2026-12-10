@@ -7,15 +7,12 @@ class Ppsspp < Formula
   head "https://github.com/hrydgard/ppsspp.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8f61aac6bbfa967dd7dca90eecfbb47a9f4b27db0710fb19568606e0c70d9d8b"
-    sha256 cellar: :any, arm64_golden_gate: "d57e2b00b58fe3b87e3ca67239c1667b3acfb6c55fe7ba67204ba278b98e064b"
-    sha256 cellar: :any, arm64_tahoe:       "822fe417a8375d4e2c0e5198051f96ca6f26f1f76860eacf3b0646d7fe3b7d31"
-    sha256 cellar: :any, arm64_sequoia:     "50582846511f08c2de05611b5ccb9d3c1bb150eadfa995045edf6263df1ffc87"
-    sha256 cellar: :any, arm64_sonoma:      "e066b15fbd67a5e0f5bb5bd963303dc43330e0ee9664765e1c848485e8af9846"
-    sha256 cellar: :any, sonoma:            "5587c7e40e5fec600c02ca548623abe932dc17ba8efa8ae8468a4558b8278234"
-    sha256               arm64_linux:       "f11a8d5c8bffecf29232b54df2ef0673950535742ca3de334563e6d2c3655986"
-    sha256               x86_64_linux:      "2b2a7269d65268764f50754131d9d74cd080d417e57fc4efa70d2e5f5eafc7dd"
+    manifest_sha256 "43a1ebe8a1a831c5f63d99188fa82e20b3d5ef30c9f42da17f9bd41387f5f90b"
+    sha256 arm64_golden_gate: "a55f75dfb4deaa56a8e90e0a12103b179876a96b422461e1076513835f0a1928"
+    sha256 arm64_tahoe:       "6d2fefa84735e79fedbb67b1b7de8c63ba2a114a4e8641573fdc3f3d06097683"
+    sha256 arm64_sequoia:     "5d2ffb018a1f690704237adc423d466eecfa69852ee0282cb31c9aa533c9d309"
+    sha256 arm64_linux:       "1dd93f825242a51c75c456e9bd8a1189a7f1a74bd1daf3bee43546c2829ad812"
+    sha256 x86_64_linux:      "6f7de927402bdf07e9191a9f2c525e50f58621ab93185f3c326e2f10eb921c43"
   end
 
   depends_on "cmake" => :build
