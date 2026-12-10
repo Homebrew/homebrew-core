@@ -24,6 +24,8 @@ class Mx < Formula
     sha256 "129261a9c43d43ca8cad235b65ee9cf8bfa9a2e2d51e90ac188e3cf5174323a0"
   end
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
     (bin/"mx").write_env_script libexec/"mx", MX_PYTHON: python3
