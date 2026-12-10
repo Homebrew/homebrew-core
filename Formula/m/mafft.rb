@@ -26,6 +26,8 @@ class Mafft < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ee6f5f787b6cb179ae7c08d31b8b3f8be1f0ace537c2c9747bb2645f99df37a5"
   end
 
+  deny_network_access!
+
   def install
     make_args = %W[CC=#{ENV.cc} CXX=#{ENV.cxx} PREFIX=#{prefix} install]
     system "make", "-C", "core", *make_args
