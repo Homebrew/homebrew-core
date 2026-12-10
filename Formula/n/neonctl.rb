@@ -17,6 +17,8 @@ class Neonctl < Formula
   depends_on "esbuild" # replaces the bundled copy
   depends_on "node"
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")

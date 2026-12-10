@@ -25,6 +25,8 @@ class Nedit < Formula
 
   uses_from_macos "bison" => :build
 
+  deny_network_access!
+
   def install
     os = OS.mac? ? "macosx" : OS.kernel_name.downcase
     system "make", os, "MOTIFLINK='-lXm'"

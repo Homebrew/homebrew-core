@@ -19,6 +19,8 @@ class Neo4j < Formula
   depends_on "cypher-shell"
   depends_on "openjdk@21"
 
+  deny_network_access!
+
   def install
     env = Language::Java.java_home_env("21").merge(NEO4J_HOME: libexec)
     # Remove windows files

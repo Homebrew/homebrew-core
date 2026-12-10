@@ -16,6 +16,8 @@ class NetTools < Formula
   depends_on "libdnet"
   depends_on :linux
 
+  deny_network_access!
+
   def install
     # Support non-interactive configuration
     inreplace "configure.sh", "IFS='@' read ans || exit 1", ""

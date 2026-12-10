@@ -16,6 +16,8 @@ class Neatvi < Formula
     sha256 cellar: :any,                 x86_64_linux:      "437805c447a28d4ee662cd9d15918f1c338b13b5ac4496122e341d823228d86c"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "vi" => "neatvi"
