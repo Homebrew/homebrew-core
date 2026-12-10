@@ -4,6 +4,7 @@ class Workerd < Formula
   url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261006.1.tar.gz"
   sha256 "5dc1faa5fc15f4489b8f3cabe58391b494a42b18c756b318c34ee0cc5b8b6b8a"
   license "Apache-2.0"
+  compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
 
   livecheck do
