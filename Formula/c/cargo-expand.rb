@@ -1,8 +1,8 @@
 class CargoExpand < Formula
   desc "Show what Rust code looks like with macros expanded"
   homepage "https://github.com/dtolnay/cargo-expand"
-  url "https://github.com/dtolnay/cargo-expand/archive/refs/tags/1.0.129.tar.gz"
-  sha256 "0bf243b0cf45c902918ef52d510d3723df16551aab27b6e9ebe182c726d6ab99"
+  url "https://github.com/dtolnay/cargo-expand/archive/refs/tags/1.0.130.tar.gz"
+  sha256 "0b76148a916ea2af5ccd62d259aee5501b99726e9052a1db017ab1763893ecc9"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/dtolnay/cargo-expand.git", branch: "master"
 
