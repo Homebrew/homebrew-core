@@ -1,17 +1,17 @@
 class Pie < Formula
   desc "PHP Installer for Extensions"
   homepage "https://github.com/php/pie"
-  url "https://github.com/php/pie/releases/download/1.6.2/pie.phar"
-  sha256 "30e4dd8f597fb72599f3ca6129e908f3d8f53095e23f2fb5a2152bb69ace9231"
+  url "https://github.com/php/pie/releases/download/1.6.3/pie.phar"
+  sha256 "88292fa1406b4ded8922f30fc9413510691a143936fbb8733287bde02e41f40f"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "1e1618abdebaeb1411a97309e3f0bc6083b01c22e3a66ae65db643920b1ea3ba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f09c0e4cae57ffc482488566a01c1a169f481694153ce795674b57078dc87af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f09c0e4cae57ffc482488566a01c1a169f481694153ce795674b57078dc87af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0f09c0e4cae57ffc482488566a01c1a169f481694153ce795674b57078dc87af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e98bf951bb0545f05a63b7bd34e49df217671d165e45c198ddd8475e8c577c3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0e98bf951bb0545f05a63b7bd34e49df217671d165e45c198ddd8475e8c577c3"
+    manifest_sha256 "d1625eea6dd357a46d3d29ec4cd92705e76556d03543cdfb41c286f2a5ef595f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a9f3b1d77eacb2adf2c71787e3dd36d2eebedfdee69b3620f186f4291413777"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a9f3b1d77eacb2adf2c71787e3dd36d2eebedfdee69b3620f186f4291413777"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a9f3b1d77eacb2adf2c71787e3dd36d2eebedfdee69b3620f186f4291413777"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "358528803cff1bd503d941c6f0132f1a4aab9c01ad63687b3524a8698786ba0e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "358528803cff1bd503d941c6f0132f1a4aab9c01ad63687b3524a8698786ba0e"
   end
 
   depends_on "pkgconf" => :test
