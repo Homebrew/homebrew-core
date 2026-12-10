@@ -22,6 +22,8 @@ class Mlogger < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "893dd3f909fe05978eef82de9222ba24cb05e208d73d63f5ef591098df8ceb56"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "mlogger"

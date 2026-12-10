@@ -40,6 +40,8 @@ class Mmix < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     system "make", "all"

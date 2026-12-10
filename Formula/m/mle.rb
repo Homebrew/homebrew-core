@@ -25,6 +25,8 @@ class Mle < Formula
   # https://github.com/adsr/mle/commit/3325a1b73d546201c419d9150ff3a10d13ebcb6d
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "make", "install", "prefix=#{prefix}"
   end
