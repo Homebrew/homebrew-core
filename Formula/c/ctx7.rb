@@ -6,8 +6,8 @@ class Ctx7 < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ced740bd8db276a47b7e6bfd85119492bc7b39ebfc0954c66387c54e964776e0"
-    sha256 cellar: :any_skip_relocation, all: "0057836dddad44e6ab59ae815a79b53d293c526cecfeada99bb22a8667f3cfd1"
+    manifest_sha256 "46e30f5b5b036c240ae60d14c3ba97261d090b27ec0f1aba23ab19ccee8ad8e9"
+    sha256 cellar: :any_skip_relocation, all: "b3bec54655c8e8221ffbf189a766152298f8f537f153b3cd4bbfc08105c7472b"
   end
 
   depends_on "node"
