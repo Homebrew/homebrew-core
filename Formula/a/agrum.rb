@@ -7,7 +7,7 @@ class Agrum < Formula
   head "https://gitlab.com/agrumery/aGrUM.git", branch: "master"
 
   bottle do
-    manifest_sha256 "67e7b2c5b884374a1c84ef967b0a48d199e6f42f454616f11eab177547babfda"
+    manifest_sha256 "36a360d5afcd18d8076795f13195a468cc81d65ed8816d53bffba21baf2d6f14"
     sha256 cellar: :any, arm64_golden_gate: "11b568ee0bc737e2020a22dd65d224fa709f76011030b9e347530885abc5a71e"
     sha256 cellar: :any, arm64_tahoe:       "698aa773ea1e37ce2d0cfa6565b2435684304bc47a1c9a717ae29115689ab0ce"
     sha256 cellar: :any, arm64_sequoia:     "17933872236ed4c98a6809caaa06dcf97a3ec59b63115e9bf0a271ceeb51bbc9"
