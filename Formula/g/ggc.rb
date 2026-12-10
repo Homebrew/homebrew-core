@@ -1,8 +1,8 @@
 class Ggc < Formula
   desc "Modern Git CLI"
   homepage "https://github.com/bmf-san/ggc"
-  url "https://github.com/bmf-san/ggc/archive/refs/tags/v8.7.7.tar.gz"
-  sha256 "5d016e01d89e255c635e9d5a99d1be07639dc1a58b0b61aee95c34b58eea5eaa"
+  url "https://github.com/bmf-san/ggc/archive/refs/tags/v8.7.8.tar.gz"
+  sha256 "c804d454884aebbb748578d3100c5dc124eb64e15da8355c78478b7e9f43527e"
   license "MIT"
   head "https://github.com/bmf-san/ggc.git", branch: "main"
 
