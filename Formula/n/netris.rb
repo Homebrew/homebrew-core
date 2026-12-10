@@ -95,6 +95,8 @@ class Netris < Formula
     resolves "https://bugs.debian.org/590942"
   end
 
+  deny_network_access!
+
   def install
     configure_args = []
     # Workaround for newer Clang
