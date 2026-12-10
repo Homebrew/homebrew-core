@@ -1,8 +1,8 @@
 class Postgrest < Formula
   desc "Serves a fully RESTful API from any existing PostgreSQL database"
   homepage "https://github.com/PostgREST/postgrest"
-  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.7.tar.gz"
-  sha256 "592fa299711b0024de3201964b6965ed71db11ecad6e138b9ce741f15d90c188"
+  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.8.tar.gz"
+  sha256 "892403ed2f61cfa4bf457fcd0ad8ec399f5b89cdf18109ad6f9b092a2416053d"
   license "MIT"
   head "https://github.com/PostgREST/postgrest.git", branch: "main"
 
