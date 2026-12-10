@@ -1,18 +1,18 @@
 class Azion < Formula
   desc "CLI for the Azion service"
   homepage "https://github.com/aziontech/azion"
-  url "https://github.com/aziontech/azion/archive/refs/tags/4.28.0.tar.gz"
-  sha256 "b9b8a8b85e09a6ae91642fc3f243c1b7556e695bedc47ca09393edab87fbf503"
+  url "https://github.com/aziontech/azion/archive/refs/tags/4.29.0.tar.gz"
+  sha256 "a61e123fb3a9d700de134dd7fdab5792d70006f4d3f4814b51f299face6a9463"
   license "MIT"
   head "https://github.com/aziontech/azion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "46a90b0296044164ad136ea93a2e186c301b90a720cf2e0ceb03d807f70f05e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91959586b4bf66f5c4f170d8ec12973854e85506ce781ac8d7989f1e75cfc558"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91959586b4bf66f5c4f170d8ec12973854e85506ce781ac8d7989f1e75cfc558"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91959586b4bf66f5c4f170d8ec12973854e85506ce781ac8d7989f1e75cfc558"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a2fe557fd79ee2c2b0ebb78eaa51d14ec2ce0df7e2543ba92a1fc0b0b74e612"
-    sha256 cellar: :any,                 x86_64_linux:      "de67f5e97c99fb6a853af7bdca1271762c3bf64ebebe37e4ab2d9db83bb045a9"
+    manifest_sha256 "5901e2a39952bd5688b4a72abac18ecc3e27f10f22259773edf4b18769a157ae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "997d202c489e3e381bf1f6243415a022a3f3108abfde410d825d00cf1ad98599"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "997d202c489e3e381bf1f6243415a022a3f3108abfde410d825d00cf1ad98599"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "997d202c489e3e381bf1f6243415a022a3f3108abfde410d825d00cf1ad98599"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56216b06aa26cef7f35e07e3dfe6a692939fef493c78e5da5e8f852438c3255c"
+    sha256 cellar: :any,                 x86_64_linux:      "f42aab3243b4fc148f4f90083c1b50485dab8a950c5fcd464bdbbd7e8525dd2b"
   end
 
   depends_on "go" => :build
