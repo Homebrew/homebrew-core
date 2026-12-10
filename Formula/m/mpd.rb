@@ -70,6 +70,8 @@ class Mpd < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     if OS.mac? && MacOS.version <= :ventura
       ENV.append "LDFLAGS", "-L#{formula_opt_lib("llvm")}/unwind -lunwind"
