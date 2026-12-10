@@ -33,6 +33,8 @@ class Ohcount < Formula
     resolves "https://github.com/blackducksoftware/ohcount/issues/93"
   end
 
+  deny_network_access!
+
   def install
     system "./build", "ohcount"
     bin.install "bin/ohcount"
