@@ -27,6 +27,8 @@ class Minised < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "1c46de1901db191b4cff269feb8d236fdc53ae72a83609699e4ed1a2afc6f789"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "DESTDIR=#{prefix}", "PREFIX=", "install"
