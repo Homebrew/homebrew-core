@@ -1,8 +1,8 @@
 class Workerd < Formula
   desc "JavaScript and WebAssembly runtime for Cloudflare Workers"
   homepage "https://github.com/cloudflare/workerd"
-  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261006.1.tar.gz"
-  sha256 "5dc1faa5fc15f4489b8f3cabe58391b494a42b18c756b318c34ee0cc5b8b6b8a"
+  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261208.1.tar.gz"
+  sha256 "84a3b049e90e990e8bb5c95580a77c016958729ca0782bc0fbdbb354e814f5f4"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
@@ -38,22 +38,36 @@ class Workerd < Formula
     rm ".bazelversion"
 
     ENV.remove "PATH", Superenv.shims_path
-    ENV.prepend_path "PATH", formula_opt_bin("llvm") if OS.linux?
 
+    if OS.linux?
+      ENV.prepend_path "PATH", formula_opt_bin("llvm")
+
+      # Build with Homebrew's LLVM, lld and the host's C library instead of a downloaded LLVM
+      # release and Chromium's Debian sysroot.
+      inreplace "build/deps/llvm.MODULE.bazel" do |s|
+        s.gsub!(/llvm_version = "[^"]+",/, <<~STARLARK.chomp)
+          llvm_version = "#{Formula["llvm"].version}",
+              linker = {"": "#{formula_opt_bin("lld")}/ld.lld"},
+        STARLARK
+        s.gsub!(/^llvm\.sysroot\(\n.*?^\)\n/m, "")
+        s.gsub! ', "llvm_linux_x86_64_llvm"', ""
+      end
+      (buildpath/"build/deps/llvm.MODULE.bazel").append_lines <<~STARLARK
+        llvm.toolchain_root(name = "llvm_linux_x86_64", path = "#{formula_opt_prefix("llvm")}")
+        llvm.toolchain_root(name = "llvm_linux_aarch64", path = "#{formula_opt_prefix("llvm")}")
+      STARLARK
+    end
+
+    # Homebrew's Bazel reports a different version string from upstream's, which changes module
+    # extension digests in `MODULE.bazel.lock`, so let Bazel refresh it instead of failing.
     args = %W[
       --config=release
       --jobs=#{ENV.make_jobs}
+      --lockfile_mode=update
       --repo_contents_cache=
       --action_env=PATH=#{ENV["PATH"]}
       --host_action_env=PATH=#{ENV["PATH"]}
     ]
-    if OS.linux?
-      args += %W[
-        --linkopt=-L#{formula_opt_lib("llvm")}
-        --host_linkopt=-L#{formula_opt_lib("llvm")}
-        --host_linkopt=-Wl,-rpath,#{formula_opt_lib("llvm")}
-      ]
-    end
     # Avoid malformed Rust proc-macro libraries from debug stripping on macOS 27.
     args << "--@rules_rust//:extra_exec_rustc_flag=-Cstrip=none" if OS.mac?
 
