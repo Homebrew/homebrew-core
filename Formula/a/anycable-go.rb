@@ -12,7 +12,7 @@ class AnycableGo < Formula
   end
 
   bottle do
-    manifest_sha256 "68623a997a6f5cd74192366698af773e111e71d46e3f333ecff41d16f682f1e8"
+    manifest_sha256 "b9c09929ab1ec9420cd2c1b852d375f4691f485013e20e73ede59dc05be31f3f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c86e6d6436b0e9743c13bd7adf0540afd866e1ef79afa35d718a72e6fa78562f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c86e6d6436b0e9743c13bd7adf0540afd866e1ef79afa35d718a72e6fa78562f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c86e6d6436b0e9743c13bd7adf0540afd866e1ef79afa35d718a72e6fa78562f"
