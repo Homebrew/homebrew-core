@@ -20,6 +20,8 @@ class Mktorrent < Formula
 
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     system "make", "USE_PTHREADS=1", "USE_OPENSSL=1", "USE_LONG_OPTIONS=1"
     bin.install "mktorrent"
