@@ -7,12 +7,12 @@ class AzureDev < Formula
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4a7dac1b73f6e70e8ec5b92d337900dd3fd08d32d2913df253cdd9ab3b9ac686"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d82240a3d64bd9ccd1efb90d7216fbc11136c198809f7730a7008a473407e188"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d82240a3d64bd9ccd1efb90d7216fbc11136c198809f7730a7008a473407e188"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d82240a3d64bd9ccd1efb90d7216fbc11136c198809f7730a7008a473407e188"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9eda85b3245a24907715fe6e96f31d3a384e7ec7caaf38b891aff82817267e35"
-    sha256 cellar: :any,                 x86_64_linux:      "9d9537308a4bb23777a9c8610e2f36cbc8b2df29c6981f85bc5edbaaf4dfd52f"
+    manifest_sha256 "a3761a8708c0b55e4a70f2b84f2576c7fe7cc0c0563e95ea82ffc0ca396b89be"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e42c85a4e6c1920f989d2ed2522ceb7912d13e8c58aa25b9bddfbbe7e9961e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e42c85a4e6c1920f989d2ed2522ceb7912d13e8c58aa25b9bddfbbe7e9961e8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e42c85a4e6c1920f989d2ed2522ceb7912d13e8c58aa25b9bddfbbe7e9961e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb2845a4b15559302648924fe7334fafa49f9e1293df6d29294f34e4fbc282d6"
+    sha256 cellar: :any,                 x86_64_linux:      "17a22f96eb013eeb9bd0acca7bd8cf6ab25fee12db67387f6621662292622557"
   end
 
   depends_on "go" => :build
