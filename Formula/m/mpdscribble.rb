@@ -28,6 +28,8 @@ class Mpdscribble < Formula
 
   uses_from_macos "curl"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "--sysconfdir=#{etc}", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
