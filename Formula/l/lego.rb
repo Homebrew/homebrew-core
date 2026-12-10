@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.9.0.tar.gz"
-  sha256 "1940e536196917abb6db90230655702a294d0210a4b84a642d0f13139de36433"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.0.tar.gz"
+  sha256 "550d6879dfd7da01605c2cd763df1c8221466513e1e3c0fcd07a1afdac6205b7"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
@@ -36,10 +36,18 @@ class Lego < Formula
     output = shell_output("#{bin}/lego run -a --email test@brew.sh --dns digitalocean -d brew.test 2>&1", 1)
     assert_match "some credentials information are missing: DO_AUTH_TOKEN", output
 
-    output = shell_output(
-      "DO_AUTH_TOKEN=xx #{bin}/lego run -a --email test@brew.sh --dns digitalocean -d brew.test 2>&1", 1
-    )
-    assert_match "No account exists with the provided key", output
+    (testpath/".lego.yml").write <<~YAML
+      challenges:
+        dns:
+          dns:
+            provider: digitalocean
+      certificates:
+        brew:
+          challenge: dns
+          domains:
+            - brew.test
+    YAML
+    assert_match "The configuration file is valid", shell_output("#{bin}/lego validate 2>&1")
 
     assert_match version.to_s, shell_output("#{bin}/lego -v")
   end
