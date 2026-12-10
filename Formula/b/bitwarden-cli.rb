@@ -1,8 +1,8 @@
 class BitwardenCli < Formula
   desc "Secure and free password manager for all of your devices"
   homepage "https://bitwarden.com/"
-  url "https://github.com/bitwarden/clients/archive/refs/tags/cli-v2026.11.1.tar.gz"
-  sha256 "97e6481ad1dafdf8e732fabea4c880e02417726a9c60b805aca87bfddbf4a2f1"
+  url "https://github.com/bitwarden/clients/archive/refs/tags/cli-v2026.11.2.tar.gz"
+  sha256 "2c45e1a680799c227ee742c833670c3dbaa1dc637cd3d928d56447d67fdcba78"
   license "GPL-3.0-only"
   head "https://github.com/bitwarden/clients.git", branch: "main"
 
