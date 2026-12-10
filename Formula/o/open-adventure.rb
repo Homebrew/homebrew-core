@@ -41,6 +41,8 @@ class OpenAdventure < Formula
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_create(buildpath, python3)
     venv.pip_install resources
