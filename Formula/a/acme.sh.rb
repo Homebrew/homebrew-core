@@ -6,8 +6,8 @@ class AcmeSh < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "5ead76427152edbcf837cc7e76f3eb2818a15732b413fe5670e74a808a569b83"
-    sha256 cellar: :any_skip_relocation, all: "aead95c71dfadd1a354733878304968a5d58709027dba9c8147a76e8537ae3ff"
+    manifest_sha256 "134b78aaae5072c3ccd8e92a253ed73af10a18c325cc8ac474d2c015ecbff396"
+    sha256 cellar: :any_skip_relocation, all: "9e7fc9aa3d550d210d5957fc2bb559cce20737591a77a68db10d453f73ffbc5f"
   end
 
   deny_network_access!
