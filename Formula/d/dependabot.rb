@@ -1,8 +1,8 @@
 class Dependabot < Formula
   desc "Tool for testing and debugging Dependabot update jobs"
   homepage "https://github.com/dependabot/cli"
-  url "https://github.com/dependabot/cli/archive/refs/tags/v1.98.0.tar.gz"
-  sha256 "ba9835fefc45fff9f43a569af2cffc195255b7e9037039d093606ac3c30531f2"
+  url "https://github.com/dependabot/cli/archive/refs/tags/v1.99.0.tar.gz"
+  sha256 "63e13e2d3dec5c50bbf962f844d524cd043602b6dfcf5acce9f6de87285dc267"
   license "MIT"
   head "https://github.com/dependabot/cli.git", branch: "main"
 
