@@ -14,6 +14,8 @@ class Odpi < Formula
     sha256 cellar: :any, x86_64_linux:      "d6eba96c090b83fd6732c29837007270a200cdf8c1fdfe4880bd67f073496711"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "PREFIX=#{prefix}"
