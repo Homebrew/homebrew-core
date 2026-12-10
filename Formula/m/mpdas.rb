@@ -34,6 +34,8 @@ class Mpdas < Formula
 
   uses_from_macos "curl"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "MANPREFIX=#{man1}", "CONFIG=#{etc}", "install"
     etc.install "mpdasrc.example"
