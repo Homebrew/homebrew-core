@@ -31,6 +31,8 @@ class Ncompress < Formula
 
   keg_only :provided_by_macos
 
+  deny_network_access!
+
   def install
     # Remove archaic leading colon before shebang, so that brew install
     # cleanup code correctly preserves executable bit
