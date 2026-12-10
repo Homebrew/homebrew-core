@@ -15,12 +15,12 @@ class Livekit < Formula
   end
 
   bottle do
-    manifest_sha256 "1766e951a9a97440e8cd18faeb5ea54e4672a67aefbe6f51b513ff0e9c1c6fbd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "daf3423e06b1ce7881dd4a9d476d4bfea72855bd235e2c8f8acb3160d10a4478"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba586eebd42a04aa93caf13f2ec639226e7b7b80687ebe1a581d48a43714c339"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1268330c7264fcc1626f673f5abb8cb1a1691344ac171f1941014c45fe4da214"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "48d8393509b82aeb5155918242520140929733210f93a6b94eb297d051691f1a"
-    sha256 cellar: :any,                 x86_64_linux:      "c521d05c4efe11b138d35cbf609b900cc3a4d5e47d0729bee978c7004cdd7f40"
+    manifest_sha256 "a3d51b80cc730f97bf3d71e9b069d1ea9b9b176fc647a011d69de32aa9766590"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97ea33a64108380e1db41db036c2dc7b6d06683418a84348d2844cd16f4848cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a1fc2842ea39d6999ad14bb7ff6f46d0d925d3ee2cc82c486761ae66a7ce3c8d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44ab7be959889f4d3ea1f273ac0b4c981be7d69eb1de9f558d348f9291e45216"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1806ee110b05c56fca3bd75c5c530f613c8a9f196a31ef3cec5f02e2fb1e5ac9"
+    sha256 cellar: :any,                 x86_64_linux:      "2a0335b8e676c14ffa87db24054e28ba8d3b2144f194f1eb3089f57cb3997098"
   end
 
   depends_on "go" => :build
