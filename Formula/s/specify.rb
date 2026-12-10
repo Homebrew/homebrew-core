@@ -3,17 +3,17 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.4.9.tar.gz"
-  sha256 "065a5413bba9fa0ec5e2c9d045c4d00e1f12cfc080dbe139479fdcea31757bd7"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "7ce4911042fb994990bd128475947be7847a8d777ae533dfe327ba3556ce4daf"
   license "MIT"
 
   bottle do
-    manifest_sha256 "8ab4798189ce5755d6a763877bb7bca6e5dd3abc2301dbd159176abf0d7911cd"
-    sha256 cellar: :any, arm64_golden_gate: "a9f0d0cade87ea88c2be83fcaeb46de83a6bdb1355c2c68d1f5b12cbabe76e37"
-    sha256 cellar: :any, arm64_tahoe:       "cc35ccb3fd0ac73e50769e7db3fdc714d4b5e953da186969a46830e491a64c5d"
-    sha256 cellar: :any, arm64_sequoia:     "05c0964316e8126d692be7327c4f7582d8d50c811f447bdada7e43d12ca162f5"
-    sha256 cellar: :any, arm64_linux:       "46d15d50cd40813e9640e53184a612b68a077d97cc15a5e10ab740f3ebef356c"
-    sha256 cellar: :any, x86_64_linux:      "da3ef62dbbdbb5ae352bb0c2aba1ee955dac9908fd588edb26e818a25137d72b"
+    manifest_sha256 "735591e9fc36841ea8accc9c0e0d4f7af557800ba4669eaadc81025260ed9fbe"
+    sha256 cellar: :any, arm64_golden_gate: "8cece74e566e0150c189818ccc884f59372a3d1c58980e9b8516f301649d2315"
+    sha256 cellar: :any, arm64_tahoe:       "5c250842d2575006fd432db23fd9a689f34da7baeed3944fb49b19d0e21a0beb"
+    sha256 cellar: :any, arm64_sequoia:     "d50b291eadbf2d70f0209953c150e6523b397432ac774c189615432dc7afdba2"
+    sha256 cellar: :any, arm64_linux:       "e0d4e6239643958eb3f5e9bfebb816cebf0e2391081ba0e747cb2fb8a217f272"
+    sha256 cellar: :any, x86_64_linux:      "50ca9f9b14fe62bd872c0a22e40afdfe2c6ad9b5a99eef8f678dcfbb44042559"
   end
 
   depends_on "certifi" => :no_linkage
