@@ -1,8 +1,8 @@
 class Cadence < Formula
   desc "Resource-oriented smart contract programming language"
   homepage "https://cadence-lang.org/"
-  url "https://github.com/onflow/cadence/archive/refs/tags/v1.10.8.tar.gz"
-  sha256 "d212426e8f3fd7820495fd7d0710494d44d0b7f90ffa712991afd8a16a294f9c"
+  url "https://github.com/onflow/cadence/archive/refs/tags/v1.10.9.tar.gz"
+  sha256 "11a9cec3090c3e5cd68ef4858ece8f303f4eaafb8676c245e3ab5a4a6c83738e"
   license "Apache-2.0"
   head "https://github.com/onflow/cadence.git", branch: "master"
 
