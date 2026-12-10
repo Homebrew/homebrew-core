@@ -6,6 +6,7 @@ class Onnxruntime < Formula
   mirror "https://pkg.freebsd.org/ports-distfiles/onnxruntime/microsoft-onnxruntime-v1.32.0_GH0.tar.gz"
   sha256 "8bb6dde72d89509b8c014a440bf113505d86af99e8f143da3de1a3feb8132561"
   license "MIT"
+  revision 1
   compatibility_version 12
 
   livecheck do
