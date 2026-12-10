@@ -28,6 +28,8 @@ class Mitie < Formula
     sha256 "dc073eaef980e65d68d18c7193d94b9b727beb254a0c2978f39918f158d91b31"
   end
 
+  deny_network_access!
+
   def install
     (share/"MITIE-models").install resource("models-english")
 
