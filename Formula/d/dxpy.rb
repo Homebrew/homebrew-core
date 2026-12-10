@@ -3,8 +3,8 @@ class Dxpy < Formula
 
   desc "DNAnexus toolkit utilities and platform API bindings for Python"
   homepage "https://github.com/dnanexus/dx-toolkit"
-  url "https://files.pythonhosted.org/packages/f0/a6/8e5fa310cab69f67a776f44a5020dbbf4cc4c35ce3dc857e81c5aa9905df/dxpy-0.421.1.tar.gz"
-  sha256 "fe112ae9249386b90a02925537879c7901152edec5e13666f4dacc87bd28b36c"
+  url "https://files.pythonhosted.org/packages/fb/7d/8527a62f74f2603954726ccb5c3c753a30e1fcdbe058e8bdb5801b28758e/dxpy-0.422.0.tar.gz"
+  sha256 "e1b2eb9cde134733fb9d3be84da3d92bc1a6b8214a8443f0cdd1c1aaa7c9e4e7"
   license "Apache-2.0"
 
   bottle do
@@ -64,15 +64,8 @@ class Dxpy < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
-
-    # Backport fix for OpenSSL 4 until dxpy updates urllib3 pin to allow 2.8.0
-    patch do
-      url "https://github.com/urllib3/urllib3/commit/627636551e0e0159996b0f28dd21a60372cc5b10.patch?full_index=1"
-      sha256 "6e5f13b1b60313fbd8a70d0aab58f7c6a413f641ad6fa2e5a3539e3de68bbe27"
-      type :backport
-    end
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
   # Issue ref: https://github.com/dnanexus/dx-toolkit/pull/1530
@@ -86,10 +79,6 @@ class Dxpy < Formula
   end
 
   def install
-    urllib3 = resource("urllib3")
-    odie "Remove urllib3 check as version is now >= 2.8.0!" if urllib3.version >= "2.8.0"
-    odie "Restore urllib3 patch!" if urllib3.patches.empty?
-
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBS"] = "1"
     # Avoid overlinking to aws-c-* indirect dependencies
