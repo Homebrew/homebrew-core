@@ -12,7 +12,7 @@ class Acl2 < Formula
   end
 
   bottle do
-    manifest_sha256 "58379879cb0651ee1b6087bb8d5cddfaa28a7fc1b35b8a0c3e1cc7c6ca4d494d"
+    manifest_sha256 "801a92ca29084c63b830bf137fe84a064e8df00004b00e5aad41b9032c7d4d0b"
     sha256 arm64_golden_gate: "38180a53ffe7e4be712db068f4a9461c3cc4a4b16edccafbbe589d55e624143e"
     sha256 arm64_tahoe:       "81327a6bac010d64159b357a7607b30d045457c7322f8658dd9c8212beaf0d1c"
     sha256 arm64_sequoia:     "fd403d0ee6ee908710e1d5f559ae6adae53124e30a16e58d554fb13cf9dedc4c"
