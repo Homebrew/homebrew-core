@@ -21,6 +21,8 @@ class Nnn < Formula
   depends_on "ncurses"
   depends_on "readline"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
 
