@@ -46,6 +46,8 @@ class Nanomsgxx < Formula
     resolves "https://github.com/achille-roussel/nanomsgxx/pull/13"
   end
 
+  deny_network_access!
+
   def install
     resource("waf").stage buildpath
     chmod 0755, "waf"

@@ -42,6 +42,8 @@ class NameThatHash < Formula
     sha256 "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

@@ -20,6 +20,8 @@ class Nb < Formula
   depends_on "tig"
   depends_on "w3m"
 
+  deny_network_access!
+
   def install
     bin.install "nb", "bin/bookmark"
 

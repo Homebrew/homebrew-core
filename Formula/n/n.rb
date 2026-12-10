@@ -11,6 +11,8 @@ class N < Formula
     sha256 cellar: :any_skip_relocation, all: "7d9c380a97d3f1fca3a468cb945038a721a1891f20b276b965d03d0f05de51b1"
   end
 
+  deny_network_access!
+
   def install
     bin.mkdir
     system "make", "PREFIX=#{prefix}", "install"

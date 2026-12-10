@@ -27,6 +27,8 @@ class Nbimg < Formula
     sha256 "08556be354e0766eb4a1fd216c26989ad652902040676379e1d0f0b14c12f2e2"
   end
 
+  deny_network_access!
+
   def install
     inreplace "Makefile", "all: nbimg win32", "all: nbimg"
     system "make", "prefix=#{prefix}",

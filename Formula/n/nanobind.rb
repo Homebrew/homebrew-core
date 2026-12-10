@@ -17,6 +17,8 @@ class Nanobind < Formula
   depends_on "python@3.15" => [:build, :test]
   depends_on "robin-map" => :no_linkage
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
                     "-DNB_TEST=OFF",

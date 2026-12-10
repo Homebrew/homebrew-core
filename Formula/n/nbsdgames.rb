@@ -19,6 +19,8 @@ class Nbsdgames < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     mkdir bin
     system "make", "install",

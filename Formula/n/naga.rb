@@ -26,6 +26,8 @@ class Naga < Formula
 
   conflicts_with "naga-cli", because: "both install `naga` binary"
 
+  deny_network_access!
+
   def install
     bin.mkpath
     system "make", "install", "INSTALL_PATH=#{bin}/naga"

@@ -54,6 +54,8 @@ class Ncmpc < Formula
     cause "Requires C++20"
   end
 
+  deny_network_access!
+
   def install
     # Apple Clang 16 rejects `constexpr` with `reinterpret_cast` (P2448 needs LLVM 17), e.g. GetSteadyPart()
     ENV.append "CXXFLAGS", "-Wno-invalid-constexpr" if OS.mac? && DevelopmentTools.clang_build_version < 1700
