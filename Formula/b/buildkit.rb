@@ -15,12 +15,12 @@ class Buildkit < Formula
   end
 
   bottle do
-    manifest_sha256 "b9877fdf7562627392c409a2779cdd17286aeab9374293e9652354fa97d05f39"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db56300770288b736a4acefb4b5a2b76411577b0e6c65b0737b479e5fcc4e580"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db56300770288b736a4acefb4b5a2b76411577b0e6c65b0737b479e5fcc4e580"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db56300770288b736a4acefb4b5a2b76411577b0e6c65b0737b479e5fcc4e580"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "99bac6f9ddf98d32f7d6f8af2e8888f5462cf4c4dca5706f693fe98ce0b3ae6f"
-    sha256 cellar: :any,                 x86_64_linux:      "f27e099b38ff3160b9e6c086793b0007b1098a32fd0b876589440496b9c5c0de"
+    manifest_sha256 "04784c328d6ae0a98e562bc3e2b9aa1e2c9391af16b31e667700149848e7c588"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "775860feefe0570ac9e63bfb7ca4997267a11db5f2d7afa39729222dc48a02be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "775860feefe0570ac9e63bfb7ca4997267a11db5f2d7afa39729222dc48a02be"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "775860feefe0570ac9e63bfb7ca4997267a11db5f2d7afa39729222dc48a02be"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a8d63a3cb0e471fcecefc56fadbb121ade0bc73c76fd8e7eace9cda83fe4e4e"
+    sha256 cellar: :any,                 x86_64_linux:      "798c87e37f68914b9bcdfb1f663d88ed44f766540e24cf38933b1e8bb823fba7"
   end
 
   depends_on "go" => :build
