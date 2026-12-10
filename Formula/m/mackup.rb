@@ -20,6 +20,8 @@ class Mackup < Formula
     sha256 "91c6da10b5bb6f2e9e25345829fb8278c78af019f6fc40887ad49b060483b1d7"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
