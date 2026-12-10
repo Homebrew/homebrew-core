@@ -1,17 +1,17 @@
 class Mp4ff < Formula
   desc "Tools for parsing and manipulating MP4/ISOBMFF files"
   homepage "https://github.com/Eyevinn/mp4ff"
-  url "https://github.com/Eyevinn/mp4ff/archive/refs/tags/v0.64.0.tar.gz"
-  sha256 "7d85938ea3e3aa5be1f24a7fa61dd0694fc2425f23e2258dc281a159f6ebd2ab"
+  url "https://github.com/Eyevinn/mp4ff/archive/refs/tags/v0.65.0.tar.gz"
+  sha256 "1096a7c7a8db1697f68539c9ded199f7400577fb2cc98547fd8d591f76d84f86"
   license "MIT"
 
   bottle do
-    manifest_sha256 "b4ee3116e6e220c1519febc821201c8a1f61f03aef528cbbfb35ddaff344bb0f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7b963f3239b2dc9644358ab5ced39557fb4790f44d88d363077ec09713c6612"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c7b963f3239b2dc9644358ab5ced39557fb4790f44d88d363077ec09713c6612"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c7b963f3239b2dc9644358ab5ced39557fb4790f44d88d363077ec09713c6612"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d942fa2b13c80158b316420b7b2a0a494d22cb4f52c69549c65fd696dd7197f7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2bf8a66155d44c9506ea85ef00680a03decdbc487d60bab27a35ca3f128842f3"
+    manifest_sha256 "e40c45645c5c1fd923b3a1605440a121c1496846086cbe0b101b2cfbc405f6e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f12a969f8898e65e9b75d8d28cf705b1e7776822ad2a30793684215514a7a586"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f12a969f8898e65e9b75d8d28cf705b1e7776822ad2a30793684215514a7a586"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f12a969f8898e65e9b75d8d28cf705b1e7776822ad2a30793684215514a7a586"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "93dfa633959723fe920664ef99aba4cfb2319a680c0751a314a34a5216099f04"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "876eeb7cd1e7c609e2d6e2ac468c698c9e51c816d900d0e9ecf1fe15ad40f470"
   end
 
   depends_on "go" => :build
