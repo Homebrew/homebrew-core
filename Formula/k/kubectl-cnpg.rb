@@ -2,8 +2,8 @@ class KubectlCnpg < Formula
   desc "CloudNativePG plugin for kubectl"
   homepage "https://cloudnative-pg.io/"
   url "https://github.com/cloudnative-pg/cloudnative-pg.git",
-      tag:      "v1.30.2",
-      revision: "30cca36d32328a78dc96c51db966ce629d5b72db"
+      tag:      "v1.30.3",
+      revision: "791a94109131d2ee44a13fb25a23a2ad9707545c"
   license "Apache-2.0"
   head "https://github.com/cloudnative-pg/cloudnative-pg.git", branch: "main"
 
