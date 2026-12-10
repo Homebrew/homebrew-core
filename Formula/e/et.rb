@@ -4,6 +4,7 @@ class Et < Formula
   url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
   sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "6787a0f0a1ee40e7eec3669ed9882345a9b1312080a2a73e8d891358a0388229"
@@ -23,6 +24,7 @@ class Et < Formula
 
   on_linux do
     depends_on "brotli"
+    depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
 
