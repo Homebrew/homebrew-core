@@ -3,8 +3,8 @@ class Govulncheck < Formula
   homepage "https://github.com/golang/vuln"
   # git checkout needed for buildInfo support
   url "https://github.com/golang/vuln.git",
-      tag:      "v1.10.0",
-      revision: "ef4cb2f7cae47fe3e21fc596455f694951867b29"
+      tag:      "v1.11.0",
+      revision: "039e9e7ff8de846d324f0c5d818718b35cb10194"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/golang/vuln.git", branch: "master"
