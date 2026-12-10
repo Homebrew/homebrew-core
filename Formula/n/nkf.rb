@@ -23,6 +23,8 @@ class Nkf < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "5283ee3b17553f3145b602bcdbda3e23d843934a7a0d4543217c1b4355737d80"
   end
 
+  deny_network_access!
+
   def install
     inreplace "Makefile", "$(prefix)/man", "$(prefix)/share/man"
     system "make", "CC=#{ENV.cc}"

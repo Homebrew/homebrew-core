@@ -29,6 +29,8 @@ class Nickle < Formula
   uses_from_macos "flex" => :build
   uses_from_macos "libedit"
 
+  deny_network_access!
+
   def install
     # Fix to ERROR: None of values ['gnu23'] are supported by the C compiler
     inreplace "meson.build", "c_std=gnu23", "c_std=gnu2x"

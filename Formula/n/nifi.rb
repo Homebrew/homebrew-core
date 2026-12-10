@@ -13,6 +13,8 @@ class Nifi < Formula
 
   depends_on "openjdk@21"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
 

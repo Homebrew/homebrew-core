@@ -21,6 +21,8 @@ class Nmrpflash < Formula
     depends_on "libnl"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}", "VERSION=#{version}"
   end
