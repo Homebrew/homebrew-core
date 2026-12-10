@@ -3,8 +3,8 @@ class Mesa < Formula
 
   desc "Graphics Library"
   homepage "https://www.mesa3d.org/"
-  url "https://archive.mesa3d.org/mesa-26.3.1.tar.xz"
-  sha256 "4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961"
+  url "https://archive.mesa3d.org/mesa-26.3.2.tar.xz"
+  sha256 "a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d"
   license all_of: [
     "MIT",
     "Apache-2.0", # include/{EGL,GLES*,vk_video,vulkan}, src/egl/generate/egl.xml, src/mapi/glapi/registry/gl.xml
@@ -24,12 +24,12 @@ class Mesa < Formula
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0f8a04ce6a5d890b7918321e207dbd6ca01bf6e7cbf04fac3906f59d9f603ceb"
-    sha256 arm64_golden_gate: "e37498b104ea54afb617f3baec61929b5910217e0643d1f72b797c373674a706"
-    sha256 arm64_tahoe:       "0836082f26d113e170341f63b30d6f170a7d54890501878cc8dff40acdce7be9"
-    sha256 arm64_sequoia:     "af1edbd7b93728dffe8c4962f26411d6a61f92a55fbdf22e08ffc071758446bc"
-    sha256 arm64_linux:       "ca8bf274bff1179590050fd63c24d29506d196dc191b314c1b124e23d429d726"
-    sha256 x86_64_linux:      "3d1ee49f1329a806cfffd71257c80b70788da7845eb278498f18a5f2cf234ae9"
+    manifest_sha256 "3d2386cede28082cd9370a6e5269227c30ceaa74932bc419a7e6b5ba3e260bc6"
+    sha256 arm64_golden_gate: "33174dc76a2001f1c4ab9b9043ee3b54b7dc50a39f99ed304c1d353900b68cd8"
+    sha256 arm64_tahoe:       "38ec429c837ffeead78a142eafaccb5ad1c53f8baf2ed22f861d5192b10b7292"
+    sha256 arm64_sequoia:     "30607f189c8fa61dfa87596239dceca5ee5236f5a554bcc18311c28657e986b7"
+    sha256 arm64_linux:       "e4c0e214836182ff2d1e6dfec219e0692b2abe4e78fae04b085832561494c10e"
+    sha256 x86_64_linux:      "1a165027a7ef4a8dc1671757a617b5dae577a0e77a7c1b287af8aea9fb9cd3db"
   end
 
   depends_on "bindgen" => :build
@@ -107,8 +107,8 @@ class Mesa < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "ply" do
@@ -117,8 +117,8 @@ class Mesa < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "glxgears.c", :test do
