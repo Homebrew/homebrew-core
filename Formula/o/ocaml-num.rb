@@ -18,6 +18,8 @@ class OcamlNum < Formula
   depends_on "ocaml-findlib" => :build
   depends_on "ocaml"
 
+  deny_network_access!
+
   def install
     ENV["OCAMLFIND_DESTDIR"] = lib/"ocaml"
 
