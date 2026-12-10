@@ -1,8 +1,8 @@
 class Anubis < Formula
   desc "Protect resources from scraper bots"
   homepage "https://anubis.techaro.lol"
-  url "https://github.com/TecharoHQ/anubis/archive/refs/tags/v1.28.2.tar.gz"
-  sha256 "3b20d01efec1cf41ae2df59183fe15841495fe22871b7126028abc6c368be4fd"
+  url "https://github.com/TecharoHQ/anubis/archive/refs/tags/v1.29.0.tar.gz"
+  sha256 "d9d4d91a33ad7c1a3e62e7bed1f79ab47255ef112e6d53755c259d4add833dfd"
   license "MIT"
   head "https://github.com/TecharoHQ/anubis.git", branch: "main"
 
