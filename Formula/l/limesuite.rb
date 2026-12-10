@@ -36,6 +36,8 @@ class Limesuite < Formula
     resolves "https://github.com/myriadrf/LimeSuite/pull/417"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DENABLE_OCTAVE=OFF

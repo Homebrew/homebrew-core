@@ -22,6 +22,8 @@ class Lizard < Formula
 
   conflicts_with "lizard-analyzer", because: "both install `lizard` binaries"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
     cd "examples" do

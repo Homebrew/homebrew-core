@@ -27,6 +27,8 @@ class Laszip < Formula
     resolves "https://github.com/LASzip/LASzip/pull/129"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

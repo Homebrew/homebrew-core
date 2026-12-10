@@ -85,6 +85,8 @@ class Ldeep < Formula
     sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
   end
 
+  allow_network_access! :build
+
   def install
     inreplace "pyproject.toml", 'requires-python = ">=3.9,<3.15"', 'requires-python = ">=3.9"'
     virtualenv_install_with_resources

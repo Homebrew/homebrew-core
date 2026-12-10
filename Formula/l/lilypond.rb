@@ -71,6 +71,8 @@ class Lilypond < Formula
     sha256 "e0d9b7f11885fdfdc4987f06b2aa0565ad2a4af52b22e5ebf79e1a98abd0ae2f"
   end
 
+  deny_network_access!
+
   def install
     system "./autogen.sh", "--noconfigure" if build.head?
 

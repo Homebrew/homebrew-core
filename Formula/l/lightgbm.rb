@@ -23,6 +23,8 @@ class Lightgbm < Formula
     depends_on "libomp"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

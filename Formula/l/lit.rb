@@ -10,13 +10,16 @@ class Lit < Formula
     sha256 cellar: :any_skip_relocation, all: "dccb6b6283ce83afa2ea2ff25ef0b6dccf1449e5b1a41235ebfab15fc9a4d5fb"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "llvm" => :test
   depends_on "python@3.15"
 
   conflicts_with "luvit", because: "both install `lit` binaries"
 
+  deny_network_access!
+
   def install
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+    system python3, "-m", "pip", "install", *std_pip_args, "."
 
     # Install symlinks so that `import lit` works with multiple versions of Python
     python_versions = Formula.names

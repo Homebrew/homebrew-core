@@ -229,6 +229,8 @@ class Latexml < Formula
     sha256 "5deccbf55d750ce65588cd211c1a03fa1ef3aaa15d1ac2b8d85383a42c1427ea"
   end
 
+  deny_network_access!
+
   def perl_build(install_base)
     system "perl", "Makefile.PL", "INSTALL_BASE=#{install_base}"
     system "make"

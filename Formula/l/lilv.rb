@@ -31,6 +31,8 @@ class Lilv < Formula
   depends_on "sratom"
   depends_on "zix"
 
+  deny_network_access!
+
   def install
     # FIXME: Meson tries to install into `prefix/HOMEBREW_PREFIX/lib/pythonX.Y/site-packages`
     #        without setting `python.*libdir`.

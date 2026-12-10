@@ -19,6 +19,8 @@ class LaunchSocketServer < Formula
   depends_on "go" => :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     ENV["GOPATH"] = buildpath
     ENV["GO111MODULE"] = "auto"

@@ -15,6 +15,8 @@ class Lastz < Formula
     sha256 cellar: :any,                 x86_64_linux:      "f7f49c33dfcc3524952bf011dd539c764d296a1a428e1050f426562e2d5c1663"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "definedForAll=-Wall", "LASTZ_INSTALL=#{bin}"
     doc.install "README.lastz.html"

@@ -21,6 +21,8 @@ class LadspaSdk < Formula
   depends_on "libsndfile"
   depends_on :linux
 
+  deny_network_access!
+
   def install
     args = %W[
       INSTALL_PLUGINS_DIR=#{lib}/ladspa

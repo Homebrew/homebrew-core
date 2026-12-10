@@ -17,6 +17,8 @@ class Lavat < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "3be6f15d6675cca37066f21f6e9b5e61528f90d18ad29173e1b3019dd7937338"
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end

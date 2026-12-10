@@ -21,6 +21,8 @@ class Ldpl < Formula
     sha256 x86_64_linux:      "b8266370542b6a1d279f3b461cdf52885e9e5b5cf6d65009c5002542e922f03a"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for the error: '/usr/local/lib/ldpl/ldpl_lib.cpp' file not found in tests
     inreplace "src/ldpl.cpp", "LDPLLIBLOCATION", "\"#{lib}/ldpl\""
