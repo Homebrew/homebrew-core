@@ -30,6 +30,8 @@ class Nftables < Formula
   depends_on "ncurses"
   depends_on "readline"
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(libexec, python3)
     system "./configure", "--disable-silent-rules",
