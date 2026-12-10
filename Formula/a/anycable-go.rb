@@ -1,8 +1,8 @@
 class AnycableGo < Formula
   desc "WebSocket server with action cable protocol"
   homepage "https://anycable.io"
-  url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.22.tar.gz"
-  sha256 "6f3253a90a64b6cc1be1b7dd32a734d3f74f34be7060357a7314b9bc1b6e1190"
+  url "https://github.com/anycable/anycable/archive/refs/tags/v1.6.23.tar.gz"
+  sha256 "35de0b0f73398c62466bcfd9d13d0c1c931d77eb7fae3ac8559f7c80d17a2d21"
   license "MIT"
   head "https://github.com/anycable/anycable.git", branch: "main"
 
