@@ -1,8 +1,8 @@
 class Nfd2nfc < Formula
   desc "Convert filesystem entry names from NFD to NFC for cross-platform compatibility"
   homepage "https://github.com/elgar328/nfd2nfc"
-  url "https://github.com/elgar328/nfd2nfc/archive/refs/tags/v3.0.2.tar.gz"
-  sha256 "ab5961ab5ee34a23f343eec82a927fdbecd508b7e4b2210e982acd74561bab99"
+  url "https://github.com/elgar328/nfd2nfc/archive/refs/tags/v3.0.3.tar.gz"
+  sha256 "82f795de2c02019eb6d8dcb850d93e4e021ed3e06d10a3715b4372e67d13fc35"
   license "MIT"
   head "https://github.com/elgar328/nfd2nfc.git", branch: "main"
 
