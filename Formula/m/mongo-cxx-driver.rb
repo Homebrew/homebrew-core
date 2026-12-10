@@ -24,6 +24,8 @@ class MongoCxxDriver < Formula
   depends_on "pkgconf" => :test
   depends_on "mongo-c-driver"
 
+  deny_network_access!
+
   def install
     # We want to avoid shims referencing in examples,
     # but we need to have examples/CMakeLists.txt file to make cmake happy
