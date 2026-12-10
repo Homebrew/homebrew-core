@@ -8,9 +8,9 @@ class Procps < Formula
   head "https://gitlab.com/procps-ng/procps.git", branch: "master"
 
   bottle do
-    manifest_sha256 "92a6eb050e893dc9456e74aa33264ce51a93e3adb3f6b5bf5c79603c8f41679f"
-    sha256 arm64_linux:  "a168acd0224c76cdc89022836f48194e007d6ffa6b5e883858c716518a4b45db"
-    sha256 x86_64_linux: "e4422bdda0cf4e375f9c7d1a5c02b127ea54542554c63a463595a3113f42e278"
+    manifest_sha256 "1f5cf0d325d477852bd1aa1023d752d57e9ecc7f41d62b4a01da3deb7000d12e"
+    sha256 arm64_linux:  "95bb8d2cae3fc847fd8b8840ed5a019da7a2aa3d9f4085cc7a26040fa0a4491b"
+    sha256 x86_64_linux: "329b9a5281dd808ee693e0da661a7699e979785356d18e64baaf8794b801814b"
   end
 
   depends_on "autoconf" => :build
