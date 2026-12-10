@@ -6,12 +6,12 @@ class Pie < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "d1625eea6dd357a46d3d29ec4cd92705e76556d03543cdfb41c286f2a5ef595f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a9f3b1d77eacb2adf2c71787e3dd36d2eebedfdee69b3620f186f4291413777"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a9f3b1d77eacb2adf2c71787e3dd36d2eebedfdee69b3620f186f4291413777"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a9f3b1d77eacb2adf2c71787e3dd36d2eebedfdee69b3620f186f4291413777"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "358528803cff1bd503d941c6f0132f1a4aab9c01ad63687b3524a8698786ba0e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "358528803cff1bd503d941c6f0132f1a4aab9c01ad63687b3524a8698786ba0e"
+    manifest_sha256 "542683ff4ab0ee625eab460999d6551d0252e2fa47a22325d7ea7180a8500ef8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d56af229172d7a481df65688d012f0e97d1ff1374b6bbcc01da9889c8919b47"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d56af229172d7a481df65688d012f0e97d1ff1374b6bbcc01da9889c8919b47"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6d56af229172d7a481df65688d012f0e97d1ff1374b6bbcc01da9889c8919b47"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "02acaf71e2e9ab1d4a1a949c03ea1e7b2b25ed8f0ccb412dbea08ab8acdbe959"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "02acaf71e2e9ab1d4a1a949c03ea1e7b2b25ed8f0ccb412dbea08ab8acdbe959"
   end
 
   depends_on "pkgconf" => :test
