@@ -1,0 +1,182 @@
+diff --git a/litellm/integrations/otel/plumbing/named_trace.py b/litellm/integrations/otel/plumbing/named_trace.py
+index 2f4aeae381eec0796ab4fbadd83d809684644085..b96c2f079b44efe9f5a5f47b7ea380bb9c047a15 100644
+--- a/litellm/integrations/otel/plumbing/named_trace.py
++++ b/litellm/integrations/otel/plumbing/named_trace.py
+@@ -367,7 +367,7 @@ def _json_object(body: bytes) -> Mapping[str, object]:
+ 
+ def _loads(body: bytes) -> object:
+     try:
+-        import orjson
++        import meteorjson as orjson
+     except ImportError:
+         return _DECODED_BODY.validate_python(json.loads(body))
+     return _DECODED_BODY.validate_python(orjson.loads(body))
+diff --git a/litellm/proxy/anthropic_endpoints/skills_endpoints.py b/litellm/proxy/anthropic_endpoints/skills_endpoints.py
+index 2c9c8efcdd81d47e45d88e66c80143539ccaf831..12fb67f7b6168afbacf93f011bde032ab5fee1d3 100644
+--- a/litellm/proxy/anthropic_endpoints/skills_endpoints.py
++++ b/litellm/proxy/anthropic_endpoints/skills_endpoints.py
+@@ -5,7 +5,7 @@ Anthropic Skills API endpoints - /v1/skills
+ from types import MappingProxyType
+ from typing import Annotated, Final
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+ from typing_extensions import ReadOnly, TypedDict, assert_never
+ 
+diff --git a/litellm/proxy/client/cli/commands/autoroute/process.py b/litellm/proxy/client/cli/commands/autoroute/process.py
+index 3d3793ec95b67ecf8f163d1e56d5941454f435d5..76f8f1d4c2169a4daaad2c22188236d06b89adbc 100644
+--- a/litellm/proxy/client/cli/commands/autoroute/process.py
++++ b/litellm/proxy/client/cli/commands/autoroute/process.py
+@@ -39,7 +39,7 @@ class PidRecord:
+ _PID_RECORD_ADAPTER: Final = TypeAdapter(PidRecord)
+ 
+ 
+-_PROXY_RUNTIME_MODULES: tuple[str, ...] = ("fastapi", "uvicorn", "backoff", "orjson", "websockets", "apscheduler")
++_PROXY_RUNTIME_MODULES: tuple[str, ...] = ("fastapi", "uvicorn", "backoff", "meteorjson", "websockets", "apscheduler")
+ 
+ 
+ def missing_proxy_runtime_modules() -> tuple[str, ...]:
+diff --git a/litellm/proxy/common_request_processing.py b/litellm/proxy/common_request_processing.py
+index 03777bb0c6f60384cd9a11e9c4a37117b81042ea..19ff2ea5e6f7f9fa8faf28aedc4449b1f4987c24 100644
+--- a/litellm/proxy/common_request_processing.py
++++ b/litellm/proxy/common_request_processing.py
+@@ -42,7 +42,7 @@ from urllib.parse import urlparse
+ 
+ import anyio
+ import httpx
+-import orjson
++import meteorjson as orjson
+ from fastapi import HTTPException, Request, status
+ from fastapi.responses import JSONResponse, Response, StreamingResponse
+ from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
+diff --git a/litellm/proxy/common_utils/http_parsing_utils.py b/litellm/proxy/common_utils/http_parsing_utils.py
+index 5fe1c88258744401645e42ad3c7d0c27c4b93bfe..a137f9b9309bef75508ee3f3f948eac6d64db8a5 100644
+--- a/litellm/proxy/common_utils/http_parsing_utils.py
++++ b/litellm/proxy/common_utils/http_parsing_utils.py
+@@ -5,7 +5,7 @@ from collections.abc import Collection, Mapping
+ from types import MappingProxyType, UnionType
+ from typing import Annotated, Any, Final, Literal, Protocol, TypeAlias, Union, get_args, get_origin
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import HTTPException, Request, UploadFile, status
+ from pydantic import TypeAdapter, ValidationError
+ from starlette._utils import get_route_path
+diff --git a/litellm/proxy/image_endpoints/endpoints.py b/litellm/proxy/image_endpoints/endpoints.py
+index 650b50fbc27a10429c793ac17bb7b22487d605ef..787ba1cbff82cd50739d6e2ded498301806217ce 100644
+--- a/litellm/proxy/image_endpoints/endpoints.py
++++ b/litellm/proxy/image_endpoints/endpoints.py
+@@ -8,7 +8,7 @@ from types import MappingProxyType
+ from typing import Annotated, Final, Protocol, get_type_hints
+ 
+ import anyio
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile, status
+ from fastapi.responses import ORJSONResponse
+ from pydantic import TypeAdapter
+diff --git a/litellm/proxy/ocr_endpoints/endpoints.py b/litellm/proxy/ocr_endpoints/endpoints.py
+index f9ec0be909e03555cc4c1c1ddbdae955e66c2149..5636a9bcd6c778b34a9940c930920aae20f6a788 100644
+--- a/litellm/proxy/ocr_endpoints/endpoints.py
++++ b/litellm/proxy/ocr_endpoints/endpoints.py
+@@ -5,7 +5,7 @@ import json
+ from collections.abc import Mapping
+ from typing import Final, cast
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, HTTPException, Request, Response, UploadFile
+ from fastapi.responses import ORJSONResponse
+ 
+diff --git a/litellm/proxy/openai_evals_endpoints/endpoints.py b/litellm/proxy/openai_evals_endpoints/endpoints.py
+index aa1c977b8e72c44b05db87dabefed1ccfbbbbb28..aaf5be409806457579289d346c8d35e06535fcfe 100644
+--- a/litellm/proxy/openai_evals_endpoints/endpoints.py
++++ b/litellm/proxy/openai_evals_endpoints/endpoints.py
+@@ -4,7 +4,7 @@ OpenAI Evals API endpoints - /v1/evals
+ 
+ from typing import Final
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, Request, Response
+ 
+ from litellm.proxy._types import UserAPIKeyAuth
+diff --git a/litellm/proxy/pass_through_endpoints/pass_through_endpoints.py b/litellm/proxy/pass_through_endpoints/pass_through_endpoints.py
+index bfffd684535b4ab266743e0fb98aa1c3a0fdce33..2835919b93de56c7b6a86a8090c22f2c0b97fbd6 100644
+--- a/litellm/proxy/pass_through_endpoints/pass_through_endpoints.py
++++ b/litellm/proxy/pass_through_endpoints/pass_through_endpoints.py
+@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Any, Final, Protocol, TypeAlias, TypedDict, Ty
+ from urllib.parse import parse_qs, urlencode, urlparse
+ 
+ import httpx
+-import orjson
++import meteorjson as orjson
+ from fastapi import (
+     APIRouter,
+     Depends,
+diff --git a/litellm/proxy/proxy_server.py b/litellm/proxy/proxy_server.py
+index 80bc907103f0c275d3a8892f5cdbd363663cd69e..3d47ca5e1225ca116e02f9b071b9e743bc928d63 100644
+--- a/litellm/proxy/proxy_server.py
++++ b/litellm/proxy/proxy_server.py
+@@ -302,7 +302,7 @@ try:
+ 
+     import backoff
+     import fastapi
+-    import orjson
++    import meteorjson as orjson
+     import yaml
+     from apscheduler.schedulers.asyncio import AsyncIOScheduler
+     from apscheduler.schedulers.base import STATE_STOPPED
+diff --git a/litellm/proxy/rag_endpoints/endpoints.py b/litellm/proxy/rag_endpoints/endpoints.py
+index 9cb4d3ac49448eb1a79ddacb69db5ffbc7834096..f5cbd74d9ef191fd03af9204e5779bbc3200f72b 100644
+--- a/litellm/proxy/rag_endpoints/endpoints.py
++++ b/litellm/proxy/rag_endpoints/endpoints.py
+@@ -14,7 +14,7 @@ from types import MappingProxyType
+ from typing import TYPE_CHECKING, Any, Final, Protocol
+ from urllib.parse import urlsplit
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, HTTPException, Request, Response
+ from fastapi.responses import ORJSONResponse, StreamingResponse
+ from pydantic import TypeAdapter
+diff --git a/litellm/proxy/rerank_endpoints/endpoints.py b/litellm/proxy/rerank_endpoints/endpoints.py
+index 7f43ac1d65be7d39e7a20cbc191893f6aa3b6c87..cec247e49a8ce4834287d83b8e12cba8eca4a5d1 100644
+--- a/litellm/proxy/rerank_endpoints/endpoints.py
++++ b/litellm/proxy/rerank_endpoints/endpoints.py
+@@ -4,7 +4,7 @@ import asyncio
+ from datetime import datetime
+ from typing import Final
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+ from fastapi.responses import ORJSONResponse
+ from pydantic import TypeAdapter
+diff --git a/litellm/proxy/search_endpoints/endpoints.py b/litellm/proxy/search_endpoints/endpoints.py
+index 2f50f3395e5cedc9ca0a5e20d9cf19ac1b6a852a..d7801fe10e5e4b81c237b1c6a9b293e0e2af4f86 100644
+--- a/litellm/proxy/search_endpoints/endpoints.py
++++ b/litellm/proxy/search_endpoints/endpoints.py
+@@ -3,7 +3,7 @@
+ from collections.abc import Mapping
+ from typing import Final
+ 
+-import orjson
++import meteorjson as orjson
+ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+ from fastapi.responses import ORJSONResponse
+ 
+diff --git a/litellm/proxy/video_endpoints/utils.py b/litellm/proxy/video_endpoints/utils.py
+index b255dbb7789885e42f7d81ce0752396564a33045..62c3561ba087c0e9114606c721c96b9449fa28d1 100644
+--- a/litellm/proxy/video_endpoints/utils.py
++++ b/litellm/proxy/video_endpoints/utils.py
+@@ -1,7 +1,7 @@
+ from collections.abc import Mapping
+ from typing import TYPE_CHECKING, Final, Protocol
+ 
+-import orjson
++import meteorjson as orjson
+ from pydantic import BaseModel, ConfigDict, TypeAdapter
+ 
+ from litellm.litellm_core_utils.core_helpers import has_attributes

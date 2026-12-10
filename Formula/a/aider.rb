@@ -8,6 +8,7 @@ class Aider < Formula
   url "https://files.pythonhosted.org/packages/39/45/71111a018c653b7e743216188fb73cd640a86abbda56b7e430f65cd45d23/aider_chat-0.86.2.tar.gz"
   sha256 "f38a9d322f5609f0c13af82d50c6a11170185b3fdf26956e4a7e89ba19819159"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/Aider-AI/aider.git", branch: "main"
 
   bottle do
@@ -22,7 +23,7 @@ class Aider < Formula
 
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
-  depends_on "rust" => :build # for orjson, hf-ext, pydantic_core, watchfiles
+  depends_on "rust" => :build # for meteorjson, hf-ext, pydantic_core, watchfiles
 
   depends_on "certifi" => :no_linkage
   depends_on "freetype"
@@ -39,7 +40,8 @@ class Aider < Formula
     depends_on "zlib-ng-compat"
   end
 
-  pypi_packages exclude_packages: "certifi"
+  pypi_packages exclude_packages: %w[certifi orjson],
+                extra_packages:   "meteorjson"
 
   # One way to update python resources:
   # 1. remove GitHub url resources
@@ -244,6 +246,18 @@ class Aider < Formula
   resource "litellm" do
     url "https://files.pythonhosted.org/packages/40/fc/78887158b4057835ba2c647a1bd4da650fd79142f8412c6d0bbe6d8c6081/litellm-1.81.10.tar.gz"
     sha256 "8d769a7200888e1295592af5ce5cb0ff035832250bd0102a4ca50acf5820ca50"
+
+    # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+    # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    # TODO: This is only a stopgap measure.
+    # Check if upstream (litellm) has mitigated this.
+    # https://github.com/BerriAI/litellm/issues/57805
+    patch do
+      file "Patches/litellm/no-orjson.patch"
+      type :unofficial
+      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+               "CVE-2026-120505", "CVE-2026-120506"
+    end
   end
 
   resource "markdown-it-py" do
@@ -264,6 +278,11 @@ class Aider < Formula
   resource "mdurl" do
     url "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz"
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
+  end
+
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "mixpanel" do
@@ -294,11 +313,6 @@ class Aider < Formula
   resource "openai" do
     url "https://files.pythonhosted.org/packages/6e/5a/f495777c02625bfa18212b6e3b73f1893094f2bf660976eb4bc6f43a1ca2/openai-2.20.0.tar.gz"
     sha256 "2654a689208cd0bf1098bb9462e8d722af5cbe961e6bba54e6f19fb843d88db1"
-  end
-
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/53/45/b268004f745ede84e5798b48ee12b05129d19235d0e15267aa57dcdb400b/orjson-3.11.7.tar.gz"
-    sha256 "9b1a67243945819ce55d24a30b59d6a168e86220452d2c96f4d1f093e71c0c49"
   end
 
   resource "oslex" do
