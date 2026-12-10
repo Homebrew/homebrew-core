@@ -13,6 +13,8 @@ class Mdt < Formula
 
   depends_on "gum"
 
+  deny_network_access!
+
   def install
     bin.install "mdt"
   end
