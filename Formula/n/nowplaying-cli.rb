@@ -16,6 +16,8 @@ class NowplayingCli < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

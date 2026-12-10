@@ -14,6 +14,8 @@ class Nodeenv < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! :test
+
   def install
     rewrite_shebang detected_python_shebang, "nodeenv.py"
     bin.install "nodeenv.py" => "nodeenv"

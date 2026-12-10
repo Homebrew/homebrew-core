@@ -189,6 +189,8 @@ class NotmuchMutt < Formula
     sha256 "3b07ac8a9b494c50aa87a40dccab3f879b92eb9527ac0f2ded5d4743d166b649"
   end
 
+  deny_network_access!
+
   def install
     system "make", "V=1", "prefix=#{prefix}", "-C", "contrib/notmuch-mutt", "install"
 

@@ -21,6 +21,8 @@ class NodeBuild < Formula
   depends_on "openssl@4"
   depends_on "pkgconf"
 
+  deny_network_access!
+
   def install
     ENV["PREFIX"] = prefix
     system "./install.sh"
