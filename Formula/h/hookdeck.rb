@@ -1,8 +1,8 @@
 class Hookdeck < Formula
   desc "Forward webhook events from Hookdeck to a local server"
   homepage "https://hookdeck.com"
-  url "https://github.com/hookdeck/hookdeck-cli/archive/refs/tags/v3.2.0.tar.gz"
-  sha256 "6926f7f18dd78a4c0f501bba9b49898d21253558ae4dbb0064d4f665307a1839"
+  url "https://github.com/hookdeck/hookdeck-cli/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "c58b2f89a306471964add57aca18b38b5dd7123cf9506bde872331d75b66b649"
   license "Apache-2.0"
   head "https://github.com/hookdeck/hookdeck-cli.git", branch: "main"
 
