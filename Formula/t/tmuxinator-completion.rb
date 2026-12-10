@@ -12,8 +12,8 @@ class TmuxinatorCompletion < Formula
   end
 
   bottle do
-    manifest_sha256 "1aba2ae2e274fdd21f23cbdffed9217eaec1874601fa45f80e8649db7b9202a5"
-    sha256 cellar: :any_skip_relocation, all: "0851ba1265444a260a9a0122be1d8a6bda30ae1e9034bd8ff87c48cf6b9e6020"
+    manifest_sha256 "f442f1f729c4820f3a08e4bad3fdeb2ae72fa3e3b33925dc8c9112d1f1e69fda"
+    sha256 cellar: :any_skip_relocation, all: "61b54f16e6e2afcda7f87bedbc383456e5d327e53272861386530dc829190ed5"
   end
 
   def install
