@@ -1,8 +1,8 @@
 class Pscale < Formula
   desc "CLI for PlanetScale Database"
   homepage "https://www.planetscale.com/"
-  url "https://github.com/planetscale/cli/archive/refs/tags/v0.361.0.tar.gz"
-  sha256 "0889594e8cbcbdd319b7832d36a68e3a7db0fc39149426171643f690ee131424"
+  url "https://github.com/planetscale/cli/archive/refs/tags/v0.362.0.tar.gz"
+  sha256 "ba4754a44c82eeae5ef6cc027830cf4186feaa8b363d0f5d88d402be19d5b757"
   license "Apache-2.0"
   head "https://github.com/planetscale/cli.git", branch: "main"
 
