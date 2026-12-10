@@ -24,12 +24,12 @@ class Mesa < Formula
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0f8a04ce6a5d890b7918321e207dbd6ca01bf6e7cbf04fac3906f59d9f603ceb"
-    sha256 arm64_golden_gate: "e37498b104ea54afb617f3baec61929b5910217e0643d1f72b797c373674a706"
-    sha256 arm64_tahoe:       "0836082f26d113e170341f63b30d6f170a7d54890501878cc8dff40acdce7be9"
-    sha256 arm64_sequoia:     "af1edbd7b93728dffe8c4962f26411d6a61f92a55fbdf22e08ffc071758446bc"
-    sha256 arm64_linux:       "ca8bf274bff1179590050fd63c24d29506d196dc191b314c1b124e23d429d726"
-    sha256 x86_64_linux:      "3d1ee49f1329a806cfffd71257c80b70788da7845eb278498f18a5f2cf234ae9"
+    manifest_sha256 "3d2386cede28082cd9370a6e5269227c30ceaa74932bc419a7e6b5ba3e260bc6"
+    sha256 arm64_golden_gate: "33174dc76a2001f1c4ab9b9043ee3b54b7dc50a39f99ed304c1d353900b68cd8"
+    sha256 arm64_tahoe:       "38ec429c837ffeead78a142eafaccb5ad1c53f8baf2ed22f861d5192b10b7292"
+    sha256 arm64_sequoia:     "30607f189c8fa61dfa87596239dceca5ee5236f5a554bcc18311c28657e986b7"
+    sha256 arm64_linux:       "e4c0e214836182ff2d1e6dfec219e0692b2abe4e78fae04b085832561494c10e"
+    sha256 x86_64_linux:      "1a165027a7ef4a8dc1671757a617b5dae577a0e77a7c1b287af8aea9fb9cd3db"
   end
 
   depends_on "bindgen" => :build
