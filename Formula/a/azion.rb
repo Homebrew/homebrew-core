@@ -32,6 +32,8 @@ class Azion < Formula
       -X github.com/aziontech/azion-cli/pkg/constants.AuthURL=https://sso.azion.com/api
       -X github.com/aziontech/azion-cli/pkg/constants.StorageApiURL=https://api.azion.com/v4
       -X github.com/aziontech/azion-cli/pkg/constants.StorageApiV6URL=https://api.azion.com/v6
+      -X github.com/aziontech/azion-cli/pkg/constants.S3Endpoint=https://s3.us-east-005.azionstorage.net
+      -X github.com/aziontech/azion-cli/pkg/constants.S3Region=us-east
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/azion"
   end
