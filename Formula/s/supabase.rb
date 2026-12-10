@@ -1,8 +1,8 @@
 class Supabase < Formula
   desc "Postgres development platform"
   homepage "https://supabase.com/docs/reference/cli/about"
-  url "https://github.com/supabase/cli/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "2f27248e6ba2a86e403523554a3121659a1661a704b3d3d0e912d8bbc69d628c"
+  url "https://github.com/supabase/cli/archive/refs/tags/v3.6.0.tar.gz"
+  sha256 "80a4bf7bea9c15e39a110cdc4842aa14549bc863cf43cc438db0eacbe176b980"
   license "MIT"
   head "https://github.com/supabase/cli.git", branch: "develop"
 
