@@ -53,6 +53,8 @@ class Monkeysphere < Formula
     sha256 "bdbe630f6d6f540325746ad99977272ac8664ff81bd19f0adaba6d6f45efd864"
   end
 
+  deny_network_access!
+
   def install
     ENV["OPENSSL_PREFIX"] = dep("openssl").opt_prefix
     ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"

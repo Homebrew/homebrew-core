@@ -24,6 +24,8 @@ class Mosml < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     # Work around for newer Clang
     ENV.append "CC", "-Wno-implicit-int" if DevelopmentTools.clang_build_version >= 1403

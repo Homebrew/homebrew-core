@@ -36,6 +36,8 @@ class Morse < Formula
              "https://launchpad.net/bugs/1461755"
   end
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
 
