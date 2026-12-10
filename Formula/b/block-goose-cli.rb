@@ -1,8 +1,8 @@
 class BlockGooseCli < Formula
   desc "Open source, extensible AI agent that goes beyond code suggestions"
   homepage "https://goose-docs.ai/"
-  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.62.0.tar.gz"
-  sha256 "02ad9e8109be5b1c68ee065d4ac8f1440554d0e0ce61d6a42bea2449b6610932"
+  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.63.0.tar.gz"
+  sha256 "30edca24e78d1f656249e2c232ecef3b579e60982ef8cfad9e6d1abf891f6683"
   license "Apache-2.0"
   head "https://github.com/aaif-goose/goose.git", branch: "main"
 
