@@ -23,6 +23,8 @@ class Libvmaf < Formula
     depends_on "nasm" => :build
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "libvmaf", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

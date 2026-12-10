@@ -39,6 +39,8 @@ class Libtermkey < Formula
     depends_on "glib" => :build
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}"
     system "make", "install", "PREFIX=#{prefix}"

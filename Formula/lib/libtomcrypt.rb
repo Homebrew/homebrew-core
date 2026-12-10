@@ -29,6 +29,8 @@ class Libtomcrypt < Formula
     resolves "CVE-2019-17362"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-DUSE_GMP -DGMP_DESC -DUSE_LTM -DLTM_DESC"
     ENV.append "EXTRALIBS", "-lgmp -ltommath"

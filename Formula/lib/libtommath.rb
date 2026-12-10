@@ -35,6 +35,8 @@ class Libtommath < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     ENV["PREFIX"] = prefix
 

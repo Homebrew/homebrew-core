@@ -19,6 +19,8 @@ class Libxc < Formula
   depends_on "cmake" => [:build, :test]
   depends_on "gcc" # for gfortran
 
+  deny_network_access!
+
   def install
     args = %w[
       -DENABLE_FORTRAN=ON

@@ -43,6 +43,8 @@ class Libsbol < Formula
     cause "include/sbol/property.h:135:71: error: member access into incomplete type 'SBOLObject'"
   end
 
+  allow_network_access! :test
+
   def install
     if ENV.compiler == :clang && DevelopmentTools.clang_build_version >= 1700
       inreplace "source/CMakeLists.txt", 'set(CMAKE_OSX_ARCHITECTURES "x86_64")', ""

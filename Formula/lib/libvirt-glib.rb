@@ -37,6 +37,8 @@ class LibvirtGlib < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "builddir", "-Dintrospection=enabled", *std_meson_args
     system "meson", "compile", "-C", "builddir"

@@ -28,6 +28,8 @@ class Libupnpp < Formula
   uses_from_macos "curl"
   uses_from_macos "expat"
 
+  allow_network_access! :test
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
