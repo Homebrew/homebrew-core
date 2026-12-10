@@ -1,8 +1,8 @@
 class Pkgsite < Formula
   desc "Documentation server for Go packages"
   homepage "https://pkg.go.dev/golang.org/x/pkgsite"
-  url "https://github.com/golang/pkgsite/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "c8c0a319ade7fa9b87561aaf61b57694080060a76afc1d7dc035759e3eb76b39"
+  url "https://github.com/golang/pkgsite/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "8982b7d644e5c78323d5543eaeb8cc6d1bf7057d4822ec9c6bcdfd9881ec8f8e"
   license "BSD-3-Clause"
   head "https://go.googlesource.com/pkgsite.git", branch: "master"
 
