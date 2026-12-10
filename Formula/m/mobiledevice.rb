@@ -32,6 +32,8 @@ class Mobiledevice < Formula
     resolves "https://github.com/imkira/mobiledevice/pull/20"
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"symlink_framework.sh").chmod 0555
     system "make", "install", "CC=#{ENV.cc}", "PREFIX=#{prefix}"
