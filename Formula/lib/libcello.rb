@@ -28,6 +28,8 @@ class Libcello < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "d935c25174d4315105cccb0a72dd60f184881d7929f9ca51aaaea2dd7262f28b"
   end
 
+  deny_network_access!
+
   def install
     system "make", "check"
     system "make", "install", "PREFIX=#{prefix}"

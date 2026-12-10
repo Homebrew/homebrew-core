@@ -29,6 +29,8 @@ class Libcutl < Formula
 
   depends_on "build2" => :build
 
+  deny_network_access!
+
   def install
     system "b", "configure", "config.install.root=#{prefix}"
     system "b", "install", "--jobs=#{ENV.make_jobs}", "-V"

@@ -31,6 +31,8 @@ class Libdecor < Formula
   depends_on "wayland"
   depends_on "wayland-protocols"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Ddemo=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

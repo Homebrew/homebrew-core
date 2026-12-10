@@ -24,6 +24,8 @@ class Libb64 < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "8da3dbc95cbf4c396038b3b71fbb2b6b583f72f46277cb6deea7b7afb410e9f7"
   end
 
+  deny_network_access!
+
   def install
     system "make", "all_src"
     include.install "include/b64"

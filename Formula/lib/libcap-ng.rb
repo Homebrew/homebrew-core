@@ -23,6 +23,8 @@ class LibcapNg < Formula
   depends_on "swig" => :build
   depends_on :linux
 
+  deny_network_access!
+
   def install
     system "./autogen.sh"
     system "./configure", "--disable-silent-rules",

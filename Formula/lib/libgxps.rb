@@ -51,6 +51,8 @@ class Libgxps < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Tell meson to search for brewed zlib before host zlib on Linux.
     # This is not the same variable as setting LD_LIBRARY_PATH!

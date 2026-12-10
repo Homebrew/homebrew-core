@@ -42,6 +42,8 @@ class LibfuseAT2 < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     ENV["INIT_D_PATH"] = etc/"init.d"
     ENV["UDEV_RULES_PATH"] = etc/"udev/rules.d"

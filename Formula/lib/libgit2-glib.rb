@@ -32,6 +32,8 @@ class Libgit2Glib < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}"
     system "meson", "setup", "build", "-Dpython=false", "-Dvapi=true", *std_meson_args

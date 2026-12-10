@@ -32,6 +32,8 @@ class Libbluray < Formula
 
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
     args = %w[
       -Dbdj_jar=disabled

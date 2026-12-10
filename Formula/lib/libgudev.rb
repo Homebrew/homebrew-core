@@ -21,6 +21,8 @@ class Libgudev < Formula
   depends_on :linux
   depends_on "systemd"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dintrospection=enabled",
                                       "-Dtests=disabled",

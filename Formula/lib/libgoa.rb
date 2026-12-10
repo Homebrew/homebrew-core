@@ -40,6 +40,8 @@ class Libgoa < Formula
     depends_on "gettext" => :build
   end
 
+  deny_network_access!
+
   def install
     ENV["DESTDIR"] = "/"
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
