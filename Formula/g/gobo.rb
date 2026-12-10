@@ -18,6 +18,8 @@ class Gobo < Formula
 
   depends_on "eiffelstudio" => :test
 
+  deny_network_access!
+
   def install
     ENV["GOBO"] = buildpath
     ENV.prepend_path "PATH", buildpath/"bin"

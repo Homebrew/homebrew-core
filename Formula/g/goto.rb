@@ -11,6 +11,8 @@ class Goto < Formula
     sha256 cellar: :any_skip_relocation, all: "43777539bca93f8ed079e3c3701cc37128ac7ba6b98006b91c39a0aa2e6b09bc"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "goto.sh"
   end

@@ -19,6 +19,8 @@ class Groovysdk < Formula
 
   conflicts_with "groovy", because: "both install the same binaries"
 
+  allow_network_access! :test
+
   def install
     # We don't need Windows' files.
     rm(Dir["bin/*.bat"])

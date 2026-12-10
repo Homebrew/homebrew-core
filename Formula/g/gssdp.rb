@@ -32,6 +32,8 @@ class Gssdp < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     ENV.prepend_path "XDG_DATA_DIRS", HOMEBREW_PREFIX/"share"
 

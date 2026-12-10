@@ -41,6 +41,8 @@ class GnomeAutoar < Formula
     depends_on "pango"
   end
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"

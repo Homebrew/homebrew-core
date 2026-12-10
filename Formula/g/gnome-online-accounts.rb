@@ -49,6 +49,8 @@ class GnomeOnlineAccounts < Formula
     depends_on "krb5"
   end
 
+  deny_network_access!
+
   def install
     # NOTE: `libgoa` is split out to provide a lightweight formula with minimal dependencies
     inreplace "src/meson.build", /^subdir\('goa'\)$/, "libgoa_dep = dependency(goa_api_name)"

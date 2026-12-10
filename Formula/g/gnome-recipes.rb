@@ -50,6 +50,8 @@ class GnomeRecipes < Formula
     resolves "https://gitlab.gnome.org/GNOME/recipes/-/merge_requests/47"
   end
 
+  deny_network_access!
+
   def install
     # stop meson_post_install.py from doing what needs to be done in the post_install step
     ENV["DESTDIR"] = "/"

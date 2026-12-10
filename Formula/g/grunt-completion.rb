@@ -11,6 +11,8 @@ class GruntCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "4b46d9b78c7353cfdc7dcea3a0009d9799ac6281b32484fca512db71258a23e5"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "completion/bash" => "grunt"
     zsh_completion.install "completion/zsh" => "_grunt"

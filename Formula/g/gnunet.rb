@@ -43,6 +43,8 @@ class Gnunet < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for htobe64 added to macOS 26 SDK until upstream updates
     # https://git.gnunet.org/gnunet.git/plain/src/include/gnunet_common.h

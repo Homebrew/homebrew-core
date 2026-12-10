@@ -19,6 +19,8 @@ class Groovy < Formula
 
   conflicts_with "groovysdk", because: "both install the same binaries"
 
+  allow_network_access! :test
+
   def install
     libexec.install "conf", "lib"
 

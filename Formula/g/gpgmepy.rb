@@ -37,6 +37,8 @@ class Gpgmepy < Formula
     resolves "https://bugs.debian.org/1145351"
   end
 
+  deny_network_access!
+
   def install
     # Use pip over executing setup.py, which installs a deprecated egg distribution
     # https://dev.gnupg.org/T6784
