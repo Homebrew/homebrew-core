@@ -28,6 +28,8 @@ class Ne < Formula
     depends_on "coreutils" => :build
   end
 
+  deny_network_access!
+
   def install
     # Use newer env on Linux that supports -S option.
     unless OS.mac?
