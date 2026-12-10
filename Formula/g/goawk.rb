@@ -7,12 +7,12 @@ class Goawk < Formula
   head "https://github.com/benhoyt/goawk.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7134689f18deaed4f11e957f84fdc1508649d069aa373309a055a3ff1490ca59"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86a2e75f2d3d6d6ee48156bba246b0c8a46dbee8f3e7ed74ad017cebe5f1f7b2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "86a2e75f2d3d6d6ee48156bba246b0c8a46dbee8f3e7ed74ad017cebe5f1f7b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86a2e75f2d3d6d6ee48156bba246b0c8a46dbee8f3e7ed74ad017cebe5f1f7b2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b21ebfd50d30fea14fa1babfefbdb99b7283d8cc7726b8b879ee710b185de85d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "48365a54a43506defa109cc1cf5fef6866eb4eecff99ae84eded4afcd7b164ca"
+    manifest_sha256 "e261fe1a4c950aef9cf084da9a0daef0c94807221c03df75ab18cacb65c65843"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56d56bcfd5e7eb2b057b567f088ab470633f4d38e95fac7c2d61c2ef84df2b5c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56d56bcfd5e7eb2b057b567f088ab470633f4d38e95fac7c2d61c2ef84df2b5c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56d56bcfd5e7eb2b057b567f088ab470633f4d38e95fac7c2d61c2ef84df2b5c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "36edd3b1716452683f5a1822ecc703f8b1b33b8b2a428fde40a253169dda0a5b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc66a4d950ea1dc165e73f23d90caabc390a5620ebf5755617c80a5a6aab29ee"
   end
 
   depends_on "go" => :build
