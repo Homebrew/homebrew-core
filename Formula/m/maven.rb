@@ -13,8 +13,8 @@ class Maven < Formula
   end
 
   bottle do
-    manifest_sha256 "75254a19d9856829c89b6e66e8983da2155eece19947aced00380e4b98d3ed5f"
-    sha256 cellar: :any_skip_relocation, all: "28fa9b035bb96598ea4c7299aa24f8f4c63f3636f6c37a24722d443281808abe"
+    manifest_sha256 "71d42b73f3cfbb029c3d954f3bd4fa7387b1a068bab3cbed8d423fb98a203313"
+    sha256 cellar: :any_skip_relocation, all: "cae96f51cdd1b7d63a13d2a3573cee84a28f67063d15d88ef9e7a7f2fb3095e0"
   end
 
   depends_on "openjdk"
