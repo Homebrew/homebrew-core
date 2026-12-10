@@ -25,6 +25,8 @@ class Mdformat < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
