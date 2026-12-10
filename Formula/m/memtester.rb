@@ -25,6 +25,8 @@ class Memtester < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "09e87a3a5d5b2b187c4e48b815f6e3bd5b70a2e1024add16f0c3ef12952c91e3"
   end
 
+  deny_network_access!
+
   def install
     inreplace "Makefile" do |s|
       s.change_make_var! "INSTALLPATH", prefix
