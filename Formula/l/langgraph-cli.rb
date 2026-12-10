@@ -9,12 +9,12 @@ class LanggraphCli < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "4a602895dfa077f9a777317a9e8b7128f553f113b05f0eded3d26aabd5dd63c7"
-    sha256 cellar: :any, arm64_golden_gate: "e3034e1982b67fb7a1d643e4ff6ebd2eebce6c88191a5d2423c57b9fda3400d4"
-    sha256 cellar: :any, arm64_tahoe:       "7451cbf86c083496ac1c7675fe1c8c3ca9817aa4ed29cab69991df0c126c51b6"
-    sha256 cellar: :any, arm64_sequoia:     "bb514ea7a39285ea9bdee646ae40ca194be300bbe09242eaae5243c59447f0c3"
-    sha256 cellar: :any, arm64_linux:       "06ba6ec2f87fd27eb8b14c5d76d2954c72b6a47428e28ffd5103ee82a454c7d2"
-    sha256 cellar: :any, x86_64_linux:      "7bc4d5c107b4ff875f8549d9e67f913ccfe6523f3e12fbf4c4c27e971d514432"
+    manifest_sha256 "08955bd29ac69c5c9fed8f568f98ebf5cff2126c401c47049a64d5a5ae765896"
+    sha256 cellar: :any, arm64_golden_gate: "602a4318bcbf26e1b853186a15aee8270d718bf3a86ab4900f05e7c1effc8ff6"
+    sha256 cellar: :any, arm64_tahoe:       "5efb258f5a11ab4ef98bb5a81a2caf23e85afe1466900ec1fd7616630bdd546e"
+    sha256 cellar: :any, arm64_sequoia:     "a3146aa4e735d6bce893c56ad57a72c6a281ccbd69ce973a79f5684ff6e29eaf"
+    sha256 cellar: :any, arm64_linux:       "e0d047b37d01c6689e07d0099874a5d30051a719f99da9b86b6206f326b7a8f9"
+    sha256 cellar: :any, x86_64_linux:      "ed007bad23d415b5ceb469b8f0a656763ff62549a40ee167fb7992f8eddbf023"
   end
 
   depends_on "rust" => :build # for meteorjson
