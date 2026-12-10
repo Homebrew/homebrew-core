@@ -1,8 +1,8 @@
 class Postgrest < Formula
   desc "Serves a fully RESTful API from any existing PostgreSQL database"
   homepage "https://github.com/PostgREST/postgrest"
-  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.7.tar.gz"
-  sha256 "592fa299711b0024de3201964b6965ed71db11ecad6e138b9ce741f15d90c188"
+  url "https://github.com/PostgREST/postgrest/archive/refs/tags/v16.8.tar.gz"
+  sha256 "892403ed2f61cfa4bf457fcd0ad8ec399f5b89cdf18109ad6f9b092a2416053d"
   license "MIT"
   head "https://github.com/PostgREST/postgrest.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Postgrest < Formula
   end
 
   bottle do
-    manifest_sha256 "e059c36a38f1c110965109df0005eff8309fdbd29230a306f46643b1ae2ae57e"
-    sha256 cellar: :any, arm64_golden_gate: "d9d4a5be017dc44fe7d34a3cea421a6650f9e34a9139d7f2a5317634e678914a"
-    sha256 cellar: :any, arm64_tahoe:       "c33d7a29bcdc9c3cf908c7bc7d6b6e86e3eaf8f20a54abc46fc71633ff818ce9"
-    sha256 cellar: :any, arm64_sequoia:     "d147e7c682764c27a9b676de693aaf3d4066103e5066ae8433ec545a063b00d7"
-    sha256 cellar: :any, arm64_linux:       "bc970ede173b15abb44b4f8cc6fdf559d8d5b6fbf3c4de01ee2e202648199cc9"
-    sha256 cellar: :any, x86_64_linux:      "55312811144b46913d6b4f2a424bce38f32af8f7936faaa30409a3780a1d3cc8"
+    manifest_sha256 "3c21944009d537a6fcdced3229910c26647b0a132a583dff27c1c51754aa509e"
+    sha256 cellar: :any, arm64_golden_gate: "c90dcd168cd59e47b425dbb48c2ca350b92df3c685b59fb75a6aa9656ec6680c"
+    sha256 cellar: :any, arm64_tahoe:       "fdce1cacf48980047677510b63066d25343dc290f9b258a682c2461a1c20f652"
+    sha256 cellar: :any, arm64_sequoia:     "78b40d52b15ee140d7e104c2babd65ff48e62906d46b667a1688ea973d97e034"
+    sha256 cellar: :any, arm64_linux:       "4a1bbb062ebbba3eb949744236c9e85c3b09eee7da4e2f0e8d94886c1cef4dc3"
+    sha256 cellar: :any, x86_64_linux:      "23eef7a09d490622af19215db936bb43e0055671c018f55b5095d4c6b2406975"
   end
 
   depends_on "cabal-install" => :build
