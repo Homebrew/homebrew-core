@@ -12,7 +12,11 @@ class ClaudeCodeTemplates < Formula
 
   depends_on "node"
 
-  allow_network_access! [:build, :test]
+  allow_network_access! :test
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
 
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)
