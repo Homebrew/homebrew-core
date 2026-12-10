@@ -11,6 +11,8 @@ class Nave < Formula
     sha256 cellar: :any_skip_relocation, all: "7f476c7839cadc0d37a067e2fd4b5d2de7fccbba142e6aa8d9aeb92e984587c2"
   end
 
+  allow_network_access! :test
+
   def install
     bin.install "nave.sh" => "nave"
   end
