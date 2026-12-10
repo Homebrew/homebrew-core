@@ -98,6 +98,8 @@ class OktaAwscli < Formula
     sha256 "92ad9ed00bbed320b784cec0ea90b213cf08904cf605b3d0852cfa4108e32a2c"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
