@@ -1,8 +1,8 @@
 class Ompl < Formula
   desc "Open Motion Planning Library consists of many motion planning algorithms"
   homepage "https://ompl.kavrakilab.org/"
-  url "https://github.com/ompl/ompl/archive/refs/tags/2.0.2.tar.gz"
-  sha256 "d867190a46a7f730923475a68af2e09fc9e796017a59be395a4bf3900d0c3ae4"
+  url "https://github.com/ompl/ompl/archive/refs/tags/2.0.3.tar.gz"
+  sha256 "be51aa2c5ffaeab48be713eb90f3fa399fa2dc8f9b5fe1681cce22722cd64ea4"
   license "BSD-3-Clause"
   head "https://github.com/ompl/ompl.git", branch: "main"
 
