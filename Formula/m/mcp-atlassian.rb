@@ -9,12 +9,12 @@ class McpAtlassian < Formula
   head "https://github.com/sooperset/mcp-atlassian.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ccbd4f7cdeaab1064a20d83ff9278adc4951ca0f29ac15a85b794498956de8b9"
-    sha256 cellar: :any, arm64_golden_gate: "abce76a620c595bdb59218ee24828458c05a5d8fc0fba2e57e02b5ae5324e43b"
-    sha256 cellar: :any, arm64_tahoe:       "2055a07ea360054629d0630478ccac3162349d54e54561f335820399fc151b45"
-    sha256 cellar: :any, arm64_sequoia:     "6a0cc5297bd1ca6489e650812edab38eff384004a91c06755d347fb5d9016e79"
-    sha256 cellar: :any, arm64_linux:       "fe11c8ff135b6f4adf94b7cff7199da0a847d7d67c262cf74acb9a80b5ad73d5"
-    sha256 cellar: :any, x86_64_linux:      "ff5c903d94dca25b547b2a53e90e614cf7dd8aabd76b48f825810718291e06d5"
+    manifest_sha256 "68bb376de281305cbd1a69d4850d07fc07a7f142ea98c5d53453f40392c5f48c"
+    sha256 cellar: :any, arm64_golden_gate: "795dab8f7b5e294cdf7397b45e9ad0c0b27af0c7f2d7457a8130ceef228ebd90"
+    sha256 cellar: :any, arm64_tahoe:       "3091f5da2ab7adb23851e3b88871c8886efc36a18260055b04b9ad75191ee53e"
+    sha256 cellar: :any, arm64_sequoia:     "fdd4aed5154c7174f9e2fd4e7e4133437967b6e540b59a241c24ae5989740120"
+    sha256 cellar: :any, arm64_linux:       "e7e26fa59968b4feb8e053814e542f05f1a69eb14782a91ad5f0cda0f1be3cbd"
+    sha256 cellar: :any, x86_64_linux:      "2a012ad61336220096a151c40508521cfe4891fe7443b37d0b92fae9885a46d5"
   end
 
   depends_on "pkgconf" => :build
