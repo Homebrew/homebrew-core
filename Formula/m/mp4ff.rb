@@ -1,8 +1,8 @@
 class Mp4ff < Formula
   desc "Tools for parsing and manipulating MP4/ISOBMFF files"
   homepage "https://github.com/Eyevinn/mp4ff"
-  url "https://github.com/Eyevinn/mp4ff/archive/refs/tags/v0.64.0.tar.gz"
-  sha256 "7d85938ea3e3aa5be1f24a7fa61dd0694fc2425f23e2258dc281a159f6ebd2ab"
+  url "https://github.com/Eyevinn/mp4ff/archive/refs/tags/v0.65.0.tar.gz"
+  sha256 "1096a7c7a8db1697f68539c9ded199f7400577fb2cc98547fd8d591f76d84f86"
   license "MIT"
 
   bottle do
