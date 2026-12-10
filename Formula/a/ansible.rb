@@ -10,7 +10,7 @@ class Ansible < Formula
   head "https://github.com/ansible/ansible.git", branch: "devel"
 
   bottle do
-    manifest_sha256 "8dad47b33fe748cbf3e22721a9ed9cd3f5865ac8b92657d6a8f0e24ce278478d"
+    manifest_sha256 "0eb1fd15c56f4f15f059315e2e31ba5c7a9eb3b4637023e427e138b495c36446"
     sha256 cellar: :any, arm64_golden_gate: "8184acc8a87439969169456dfa7f3359c5bfbf2514d5c08329eee1f8a4272905"
     sha256 cellar: :any, arm64_tahoe:       "ea40a05d514bfc3d39f12610203468952c5f1ab46ff2f2c3732aa038a23b635e"
     sha256 cellar: :any, arm64_sequoia:     "57ed73ea8582d0427d90838d70b036f6445b1e2507b5c3458a9be67af3d562eb"
