@@ -1,8 +1,8 @@
 class Libgr < Formula
   desc "GR framework: a graphics library for visualisation applications"
   homepage "https://gr-framework.org/"
-  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.28.tar.gz"
-  sha256 "cab04a57869e41a47211f3b282957df730356ec298be00b4b883d9624e589e10"
+  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.29.tar.gz"
+  sha256 "e9637403399e8d9a542392b3ba8da2197536198fa859b0436a587882cc6097e9"
   license "MIT"
 
   bottle do
