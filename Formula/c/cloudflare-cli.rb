@@ -5,6 +5,15 @@ class CloudflareCli < Formula
   sha256 "05ec9bdfff58e45071ad28f0687f98b20b6b10be8f086b12bcf5b093121372c7"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    manifest_sha256 "1e8cf06c4f723260e2f50ad41f3e39635517c019ec639f0cdf64aa0a2859201a"
+    sha256 cellar: :any, arm64_golden_gate: "fdffdab97d37ef3ac267000cc1a6b28ceceb573a0207189173306ba61b6f785f"
+    sha256 cellar: :any, arm64_tahoe:       "fdffdab97d37ef3ac267000cc1a6b28ceceb573a0207189173306ba61b6f785f"
+    sha256 cellar: :any, arm64_sequoia:     "fdffdab97d37ef3ac267000cc1a6b28ceceb573a0207189173306ba61b6f785f"
+    sha256 cellar: :any, arm64_linux:       "03b911805ffc97d406d8ce769d562eaef1bdc816d83bb6a849e10e914bbf5643"
+    sha256 cellar: :any, x86_64_linux:      "e076617ec908c090618385cbbc4ffdc2217cd70a58f369c0b06601002a57e245"
+  end
+
   depends_on "node"
   depends_on "workerd"
 
