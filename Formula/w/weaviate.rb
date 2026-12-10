@@ -1,8 +1,8 @@
 class Weaviate < Formula
   desc "Open-source vector database that stores both objects and vectors"
   homepage "https://weaviate.io/developers/weaviate/"
-  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.41.2.tar.gz"
-  sha256 "6ce83c898ca318e6ed069331f7cad7374bfe49aa9ca819941f16ed817ce88b44"
+  url "https://github.com/weaviate/weaviate/archive/refs/tags/v1.41.3.tar.gz"
+  sha256 "ca6b319e916f71f29fbfc387b10c9d9dd58e6a91f7d306480ca69c22919a3c7f"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Weaviate < Formula
   end
 
   bottle do
-    manifest_sha256 "a551c562e357b77971a3f62000472c339cf40394503d804cf2dd36301af1b5be"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06a6ca019227bfa6b16dfcb67dc6e8a75b7850347dec5583cc61e2c40d3ede88"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "06a6ca019227bfa6b16dfcb67dc6e8a75b7850347dec5583cc61e2c40d3ede88"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06a6ca019227bfa6b16dfcb67dc6e8a75b7850347dec5583cc61e2c40d3ede88"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b0cb84220d8e2a11e6a311dba19b792dccb6646fbd2a85ae3109f5d97a99d62"
-    sha256 cellar: :any,                 x86_64_linux:      "dc66a36670fd65dd692ad8419646262ee63af69ab62b5af62b526f0a5842ccd6"
+    manifest_sha256 "c2096010bc957460a29ddcf097c4f5fb7f96557e2216cee135c17b21a2187a2a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b71f461a5da8a3739bd4e0679c5ca4e08f772e295ca7e68578612ae3eb8857b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1b71f461a5da8a3739bd4e0679c5ca4e08f772e295ca7e68578612ae3eb8857b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b71f461a5da8a3739bd4e0679c5ca4e08f772e295ca7e68578612ae3eb8857b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ea0cc8948d6f5d65945aca76c514553d4364635f4a77d6554d67d14fcebd4db"
+    sha256 cellar: :any,                 x86_64_linux:      "2a881e0fdc4a1d366f916e0288a6685e8a5b2f7adcfafe5dd47127f7ff1323a1"
   end
 
   depends_on "go" => :build
