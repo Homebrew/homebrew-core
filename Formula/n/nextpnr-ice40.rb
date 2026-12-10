@@ -23,6 +23,8 @@ class NextpnrIce40 < Formula
   depends_on "icestorm"
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
     icestorm = Formula["icestorm"]
     args = %W[

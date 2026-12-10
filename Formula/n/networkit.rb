@@ -43,6 +43,8 @@ class Networkit < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("dhb").stage buildpath/"extlibs/dhb"
     site_packages = Language::Python.site_packages(python3)

@@ -40,6 +40,8 @@ class NetlifyCli < Formula
     sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["SHARP_FORCE_GLOBAL_LIBVIPS"] = "1"
     system "npm", "install", *std_npm_args(ignore_scripts: false), *resources.map(&:cached_download)

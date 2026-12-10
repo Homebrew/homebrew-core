@@ -19,6 +19,8 @@ class Nethogs < Formula
   uses_from_macos "libpcap"
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     ENV.append "CXXFLAGS", "-std=c++14"
     system "make", "install", "PREFIX=#{prefix}"
