@@ -4,6 +4,7 @@ class PerconaXtrabackup < Formula
   url "https://downloads.percona.com/downloads/Percona-XtraBackup-9.7/Percona-XtraBackup-9.7.2-3/source/tarball/percona-xtrabackup-9.7.2-3.tar.gz"
   sha256 "9b810d2e4135315314880718f6c30266e48b33aa7cd17f36ca8f943072bef1d2"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
