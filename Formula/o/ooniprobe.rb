@@ -20,13 +20,44 @@ class Ooniprobe < Formula
     sha256 cellar: :any,                 x86_64_linux:      "ea3fdc6a53bc1c59e5c06134fb8cbed5fae2d08b9c731121fe128b0c774bf391"
   end
 
+  depends_on "cmake" => :build # for boring-sys2
   depends_on "go" => :build
+  depends_on "rust" => :build
   depends_on "tor"
+
+  uses_from_macos "llvm" => :build
+
+  resource "ooniprobe-rs" do
+    url "https://github.com/ooni/ooniprobe-rs/archive/refs/tags/v0.1.8.tar.gz"
+    sha256 "9fe305e6f0deddd4d8a2a859a1806829315e8dc448885a7a184a4bc1c6f8c3c0"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/ooni/probe-cli/refs/tags/v#{LATEST_VERSION}/internal/cmd/buildtool/userauth.go"
+      regex(/userauthVersion = "(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    resource("ooniprobe-rs").stage("ooniprobe-rs")
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "ooniprobe-rs/Cargo.toml"
+    system "go", "mod", "download"
+  end
 
   def install
     ENV["CGO_ENABLED"] = "1"
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
 
-    system "make", "userauth"
+    # See https://github.com/ooni/probe-cli/blob/master/internal/cmd/buildtool/userauth.go
+    cd "ooniprobe-rs" do
+      os = OS.mac? ? "macos" : OS.kernel_name.downcase
+      arch = Hardware::CPU.arm64? ? "aarch64" : Hardware::CPU.arch.to_s
+      cargo_args = std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
+      system "cargo", "build", "--lib", "--package", "ooniprobe-ffi", "--release", *cargo_args
+      (buildpath/"internal/userauth/lib"/os/arch).install "target/release/libuniffi_ooniprobe.a"
+      system "make", "ffi-header", "STATICLIB_DIR=#{buildpath}/internal/userauth/lib"
+    end
 
     system "go", "build", *std_go_args, "./cmd/ooniprobe"
     (var/"ooniprobe").mkpath
