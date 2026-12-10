@@ -24,6 +24,8 @@ class Mspdebug < Formula
     depends_on "readline"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-I#{formula_opt_include("hidapi")}/hidapi"
     system "make", "PREFIX=#{prefix}", "install"
