@@ -19,6 +19,8 @@ class Markdown < Formula
   conflicts_with "discount", because: "both install `markdown` binaries"
   conflicts_with "multimarkdown", because: "both install `markdown` binaries"
 
+  deny_network_access!
+
   def install
     bin.install "Markdown.pl" => "markdown"
   end
