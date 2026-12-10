@@ -1,9 +1,9 @@
 class Maven < Formula
   desc "Java-based project management"
   homepage "https://maven.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
-  sha256 "8ba13121794243e604dbca50439f6ae649ce602675a167129556fd502947b249"
+  url "https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
+  sha256 "b1700e1b386c37af31b844749c33b478b7074646af6bd7f399eede47538176a1"
   license "Apache-2.0"
   compatibility_version 1
 
