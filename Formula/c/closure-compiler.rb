@@ -1,8 +1,8 @@
 class ClosureCompiler < Formula
   desc "JavaScript optimizing compiler"
   homepage "https://developers.google.com/closure/compiler"
-  url "https://repo.maven.apache.org/maven2/com/google/javascript/closure-compiler/v20261208/closure-compiler-v20261208.jar"
-  sha256 "dd4d6c1a8296354b146a15b98e80a8fcd3e0035e9e58f19fedbc4b20aef0f377"
+  url "https://repo.maven.apache.org/maven2/com/google/javascript/closure-compiler/v20261209/closure-compiler-v20261209.jar"
+  sha256 "4f62f014f5f8959d57292bd5782987dc03a7926d140aae0c08ff770edbf9b51f"
   license "Apache-2.0"
 
   livecheck do
