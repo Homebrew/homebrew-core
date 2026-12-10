@@ -11,6 +11,8 @@ class Hostdb < Formula
     sha256 cellar: :any_skip_relocation, all: "7f0c8bfe7fe1652daa4aa926d6287ae94e851bd979ca6b53b3c0bc54e85dc208"
   end
 
+  deny_network_access!
+
   def install
     bin.install Dir["bin/*"]
     doc.install Dir["docs/*"]

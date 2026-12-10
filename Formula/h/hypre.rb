@@ -25,6 +25,8 @@ class Hypre < Formula
   depends_on "open-mpi"
   depends_on "openblas"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", "src", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",

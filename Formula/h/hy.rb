@@ -20,6 +20,8 @@ class Hy < Formula
     sha256 "a2c4a0d7942f7a0e7635c369d921066c8d4cae7f8b5bf7914466bec3c69837f4"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

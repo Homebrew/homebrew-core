@@ -21,6 +21,8 @@ class Hyx < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "66f76d65ed139e22da8c4425dae64c28ed56c5ede6de83d57288d5e4dce5045f"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "hyx"

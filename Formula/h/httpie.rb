@@ -89,6 +89,8 @@ class Httpie < Formula
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # We use a special file called __build_channel__.py to denote which source
     # was used to install httpie.

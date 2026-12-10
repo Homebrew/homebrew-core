@@ -34,6 +34,8 @@ class Hyperestraier < Formula
   depends_on "pkgconf" => :build
   depends_on "qdbm"
 
+  deny_network_access!
+
   def install
     system "./configure", *std_configure_args
     if OS.mac?

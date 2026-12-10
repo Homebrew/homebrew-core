@@ -11,6 +11,8 @@ class Hr < Formula
     sha256 cellar: :any_skip_relocation, all: "ef156edf072a61b38e5fd50fa8eb8e71f651ed459132490b8994737eb2691ed7"
   end
 
+  deny_network_access!
+
   def install
     bin.install "hr"
     man1.install "hr.1"

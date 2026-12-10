@@ -30,6 +30,8 @@ class Hyfetch < Formula
     sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
   end
 
+  allow_network_access! :build
+
   def install
     # Install to `buildpath` first or else `virtualenv_install_with_resources` will overwrite it.
     system "cargo", "install", *std_cargo_args(path: "crates/hyfetch", root: buildpath)

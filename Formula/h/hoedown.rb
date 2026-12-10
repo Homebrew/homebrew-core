@@ -22,6 +22,8 @@ class Hoedown < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "3d9c93dc9fcdfd9daa56e0dc4c410ec0003a11150b211124bc0c367098fb5132"
   end
 
+  deny_network_access!
+
   def install
     system "make", "hoedown"
     bin.install "hoedown"

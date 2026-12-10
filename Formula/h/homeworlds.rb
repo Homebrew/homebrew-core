@@ -26,6 +26,8 @@ class Homeworlds < Formula
     resolves "https://github.com/Quuxplusone/Homeworlds/pull/6"
   end
 
+  deny_network_access!
+
   def install
     system "make", "homeworlds-cli", "homeworlds-wx"
     bin.install "homeworlds-cli", "homeworlds-wx"
