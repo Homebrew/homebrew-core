@@ -1,8 +1,8 @@
 class AgentDesktop < Formula
   desc "Native desktop automation CLI for AI agents"
   homepage "https://agent-browser.dev/desktop"
-  url "https://github.com/vercel-labs/agent-desktop/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "72a7a29d44cb4f7786a1716acc4d6f81e9b2e038bb1ebeb9b797659c8508f8a9"
+  url "https://github.com/vercel-labs/agent-desktop/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "73fedb55b9b92bab73fd3d07b13971a5f87432a6decdae5d39dae780793f18a4"
   license "Apache-2.0"
 
   bottle do
