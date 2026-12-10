@@ -5,6 +5,7 @@ class Mavsdk < Formula
       tag:      "v4.4.0",
       revision: "b605a6899515c0ad567bb41576649ef653ad3952"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url :stable
