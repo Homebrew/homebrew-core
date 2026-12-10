@@ -23,6 +23,8 @@ class Nuget < Formula
 
   depends_on "mono"
 
+  allow_network_access! :test
+
   def install
     libexec.install "nuget.exe"
     (bin/"nuget").write <<~BASH
