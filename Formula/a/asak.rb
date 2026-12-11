@@ -7,7 +7,7 @@ class Asak < Formula
   head "https://github.com/chaosprint/asak.git", branch: "main"
 
   bottle do
-    manifest_sha256 "216dea6abad99bb7551d5a7d494e62bfe4f725f495d79877d9e9b4d7866fda17"
+    manifest_sha256 "2e2d827f8bc13170b56b2197d2d900c1940077b7e506a1682f656a7ecca04a20"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2bafdbd1d3199b74be2fb01a99484642d713c91baaeb694ff33cc46a034458e0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f40011d3a2dc543af6d8d6d541701469dc5acb190246d5a84dca3a421f068e5d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3baca04e687232ae83999be1f5961fb5a9911433614a1544866ed5d516bef57f"
