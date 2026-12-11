@@ -11,6 +11,8 @@ class Spark < Formula
     sha256 cellar: :any_skip_relocation, all: "538b171dbbf8740d4bd1ead547ed1928f3fc03d6846fd9ab1cc4a6c37707d09c"
   end
 
+  deny_network_access!
+
   def install
     bin.install "spark"
   end
