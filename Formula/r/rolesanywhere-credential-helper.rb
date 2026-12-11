@@ -1,18 +1,18 @@
 class RolesanywhereCredentialHelper < Formula
   desc "Manages getting temporary security credentials from IAM Roles Anywhere"
   homepage "https://github.com/aws/rolesanywhere-credential-helper"
-  url "https://github.com/aws/rolesanywhere-credential-helper/archive/refs/tags/v1.8.6.tar.gz"
-  sha256 "a453a164579887d4f72fd3456f48fd00f182a217664843503bc9ec921674f6ef"
+  url "https://github.com/aws/rolesanywhere-credential-helper/archive/refs/tags/v1.8.7.tar.gz"
+  sha256 "4b8f70649f5ba78059a13286531d78b5290e297e48f7b49ce87ebc4e18f443f6"
   license "Apache-2.0"
   head "https://github.com/aws/rolesanywhere-credential-helper.git", branch: "main"
 
   bottle do
-    manifest_sha256 "65bb43d956d5daa78e906448eac79973c2623d74fe7a3347f3935b59ba2fdc80"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6243393abb52d80a5da2768e2ae604443aee302abd1759f9f47d96f8a6c54ba4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3d21d0b2fe5a2608af24c26e0da4e0e4a8b5d7eb5790b127efa2e54728780f6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2dcef988f0e1dbd24d0f0ff4881950856972e8bd75f895add543c70e5326477a"
-    sha256 cellar: :any,                 arm64_linux:       "d51d544905078b94b1e33182d54fa54b153c525afd876d4dbf05c289bae89dac"
-    sha256 cellar: :any,                 x86_64_linux:      "097538d3da4961736d0058ed4c6c9ea7c4f63048976960914f1ea02d7606f906"
+    manifest_sha256 "5d68059725b9b7ec9d4ca286f177b4c18883f8d5eec4ee3aca98f63397f066a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1328a76a488708db2b5df2f1590f7fa3e51ea1d72d50898e1db4f517f56a552d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50893790da51f51b6328e0e337bd1ca1fcbe962673682f88c6ecbd28719253f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d26958d6d9ec083905c2b93c0ee7777b9b3631529a78ff1f53025f7411957947"
+    sha256 cellar: :any,                 arm64_linux:       "f0919a17d0464ad23586f700aaa37febf7cf9000654caa10d6348e4efda1f5d3"
+    sha256 cellar: :any,                 x86_64_linux:      "d630272a6d5bae584e313d0ae7de731619a3ee632fd6c6cfbbdc3decf37a3c32"
   end
 
   depends_on "go" => :build
