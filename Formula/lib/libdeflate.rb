@@ -7,7 +7,7 @@ class Libdeflate < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "7b8f966822b00958bfc42f0bc4658ab0ec9799ac2d3f2e617356c0de42c18208"
+    manifest_sha256 "45dbeedddd3009aed5fb01f31656832386bf08c3777a5d57d9c927e6c6115856"
     sha256 cellar: :any, arm64_golden_gate: "05fc6d89653b9901dbe7b3f062cd081b0d54e51d9be2fe02a97ac522ea1e15ea"
     sha256 cellar: :any, arm64_tahoe:       "0cf0a482f5290ce9ed9cc8e0eb8c8185d5ea7851f7a1ac7dadb3d29897716b6e"
     sha256 cellar: :any, arm64_sequoia:     "5f6f58850d6a03b085349cbe34287dff12a03fcf7e0b0f4658c93d604af87a90"
