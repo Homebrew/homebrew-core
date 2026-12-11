@@ -6,12 +6,12 @@ class Mailpit < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "47bafcaa958a6e2f345c40d9fdaa058642d4df91335cdfabe4756e7d267920f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e5395e81ee3ed83db31e49a476393d880b697fe143cda5b1473962c21b1897b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0be57cbf364553ba5fabe89a7e253d915a532aaa9d47cb70c34b13aef888cbdc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4c0b528c0d2d7734d0c3e6499427c761a8267407541ade37c40ce63c99cc377"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f099e6104adc710a4a0d8ee33cdc2eade3c7ceab85eb460e8d8dd444fd249ae8"
-    sha256 cellar: :any,                 x86_64_linux:      "00f2305ca56f7ee1ab7efb82211c58f4a5a45a3765597be62336ef27e2624f69"
+    manifest_sha256 "ef51156ccd53022c7c2fb5c8e3dc55a83f4ef4507f812c1364d5d0997c97ac71"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "deef6bed4bcdc02255ec0dba8276b9ec0809e7aea0156f08ccaa6793cabafe90"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7411c6b15c5ba6602d3fba3bb764a887b03b4c100418a2ad40e4e43d3fddf1c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b42b449a5a7f66a3cf2d71d046b3419e11ae862c1b08a82cccaa700d47aa6a48"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "86e49612adc94482afb527667c50e11e610a0d2cdb8d1ac63517df48fdd35f0d"
+    sha256 cellar: :any,                 x86_64_linux:      "9b30d774834f286f07c46f3ce84179217c309e2468dde2969a4765c6ec932e5b"
   end
 
   depends_on "go" => :build
