@@ -13,7 +13,7 @@ class Metals < Formula
   end
 
   bottle do
-    manifest_sha256 "fe470fabbb36d112b1675d4372debbb8f93f5092e03f5d05bb16ddc96e99ea76"
+    manifest_sha256 "151aa279f1fd6b52115f889b77e95c0d8d860ff106d8f62b4698f869cf11643e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba81751d320ac4a5f92d529cc837703021d93d8ac7e8c778e796d799c3eee3fc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "58e9048516d9ad89c944e32e22e7d3a0e9dea70a19a9b8cd705a70c1be0a308b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "739b6a1a7378e23627390c67fb6b6ad36bf984c0ef63a0c0396cfb27e1528b8a"

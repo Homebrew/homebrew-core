@@ -14,7 +14,7 @@ class Mercurial < Formula
   end
 
   bottle do
-    manifest_sha256 "a21fd68e3bf3718359c367c78ddec8b6f6256975b6b9a84503eecfb1fcd7f7bd"
+    manifest_sha256 "8606019bf521b44eac7637e680303c0717c9421e930633cc8818c2c4be2583e8"
     sha256 arm64_golden_gate: "340a403c6f3565f55e4aa66bc3ffa2168e3eebdb302658d824931b3dff148deb"
     sha256 arm64_tahoe:       "a0be301fbd844b7b21bf2708a26df58ddd4b71e60577fb6cc2c6d7be71e1dc92"
     sha256 arm64_sequoia:     "d785fc477be2744916fa144b7062160cb432b0a5b098a0cc30e0900abd9b4ba5"
