@@ -8,7 +8,7 @@ class Openstackclient < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3ead5051f0f167ccc9fd99632edd9aad2b398c65b386a55fafb764ae89188878"
+    manifest_sha256 "ceca793d46739c3d0b1e6ad6b7123101b9c8118892859315dc2f3bfeea0104cf"
     sha256 cellar: :any, arm64_golden_gate: "a7c350a720dc919244571c046f24bb03f59206f3ac81b940859ee6faed725c97"
     sha256 cellar: :any, arm64_tahoe:       "c8f2cccc2242bc5a087c342ac4711acd7a2e879f33feffed550615fcdbd1d01c"
     sha256 cellar: :any, arm64_sequoia:     "3d8b17733ae01cd1453efe0ba77517bbb21c6d729c340ecb2b805df0477e3cd5"
