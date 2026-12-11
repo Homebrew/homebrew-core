@@ -16,7 +16,7 @@ class Wireshark < Formula
   end
 
   bottle do
-    manifest_sha256 "9f765d67f033492321b5a60aa1ad613d56cf7e575ac6bff5c1686d9a16995b15"
+    manifest_sha256 "952d408667bd39628215c645144e0f70e9a1958dcc8975696aebd1ea256e9688"
     sha256               arm64_golden_gate: "234c138a55829380e515afe9a56b78f3223bf4ced7a8552afeb44b212074b97f"
     sha256               arm64_tahoe:       "eed571819be6897b7c75fc79e4ff595eedac577ff6d3e7e95db861d2bf4e16b3"
     sha256               arm64_sequoia:     "c1de54e6121544345a49f76f259a949e213129dc4842930e5fbea12a19cecf99"
