@@ -35,11 +35,19 @@ class Pake < Formula
   resource "node-addon-api" do
     url "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz"
     sha256 "4cd65698541b19a33f798f1dc25c02c6ed1c9d7749b8824b1a1ccecdd197c8ea"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "node-gyp" do
     url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
     sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+
+    livecheck do
+      url :url
+    end
   end
 
   allow_network_access! :build

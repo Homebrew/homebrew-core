@@ -33,11 +33,19 @@ class NetlifyCli < Formula
   resource "node-addon-api" do
     url "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz"
     sha256 "4cd65698541b19a33f798f1dc25c02c6ed1c9d7749b8824b1a1ccecdd197c8ea"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "node-gyp" do
     url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
     sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
+
+    livecheck do
+      url :url
+    end
   end
 
   allow_network_access! :build
