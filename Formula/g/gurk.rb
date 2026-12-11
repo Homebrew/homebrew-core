@@ -6,7 +6,7 @@ class Gurk < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    manifest_sha256 "663491d1efa98093ba9c910e79ba178de7628db730ea33ebad32d0f891d650c1"
+    manifest_sha256 "247cfb913cff1462132134db7939aec1c98e74f154828e3b24a36c56b888d056"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeb799b1a836dfba06d1432264f0582c109ac61846d6016d7f360a90429252f2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3716480f831ddc84851640edcbe9f46cb1960ae9bd668eb6d3c4960520f721b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc03d4ad8248a84fc4e0f189610269a6c939c9533d382181a0bf66694a9b8c6c"

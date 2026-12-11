@@ -12,7 +12,7 @@ class Hdf5Mpi < Formula
   end
 
   bottle do
-    manifest_sha256 "f20380efe0c6d34ee4b7d58e22004cb78eb9cfacc866e71d3679d48970fee279"
+    manifest_sha256 "7883843a316bdef36c2811a71a2566ab802284065ebe0881a500dd5bb4929d03"
     sha256 cellar: :any, arm64_golden_gate: "d8286312ff6868766a3eb44b6e4ca5f875f4b2615dadd3c294243192159b4bc8"
     sha256 cellar: :any, arm64_tahoe:       "1a6afc6dad63c3542623cfd1c80bf84d6e822be7f9be2f176bda9f33f40bc5b9"
     sha256 cellar: :any, arm64_sequoia:     "faa59df2afaa78f7bf5b5e55957875cc1fec12a33bde0c9fdf57eb157e79f968"

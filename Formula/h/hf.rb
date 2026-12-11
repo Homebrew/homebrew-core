@@ -9,7 +9,7 @@ class Hf < Formula
   head "https://github.com/huggingface/huggingface_hub.git", branch: "main"
 
   bottle do
-    manifest_sha256 "16efdfb413b971569ee0585feeb9582d32946d77068bd13b353bfcd36b0ca412"
+    manifest_sha256 "3b51db0252053eda8f8002e6f0c49854e31ed30f8f8dd3ff2bb009180e836c0c"
     sha256 cellar: :any, arm64_golden_gate: "4c01e1fc5b3f71c3227e5bc052640a1a23469d93df9122dea5aa2753f8fe38f6"
     sha256 cellar: :any, arm64_tahoe:       "c8bc3b023509ea62e70c487e944eae2302fed865fded93e27dbd029d94bc739c"
     sha256 cellar: :any, arm64_sequoia:     "43e145ab193b10546a96b8850a733f41761b6ab66c0ddd07f812d9ee134f93da"

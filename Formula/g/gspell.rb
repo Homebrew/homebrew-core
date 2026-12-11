@@ -7,7 +7,7 @@ class Gspell < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "5eab33389450735e34ee6d8f3d4772f26a88da51f9a0ac7e696b78f8da401e25"
+    manifest_sha256 "f052213da99532cdd463d63923da41e4982e8839d10c9fa629f558c10ef9ee2c"
     sha256               arm64_golden_gate: "bbdc7a46fb1b3fdf42715145dc13f7aafa0918bba6267f8f350f363e1fa28f68"
     sha256               arm64_tahoe:       "93988cd51a1e82fbe8a5724874ab99e2567eadf24a973e377b87af90cf02de23"
     sha256               arm64_sequoia:     "cdb3e628c5c857836599465b0d02774cbec7cb494847e076d173864c4e3dcf8a"

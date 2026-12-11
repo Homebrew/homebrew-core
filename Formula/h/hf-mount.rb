@@ -7,7 +7,7 @@ class HfMount < Formula
   head "https://github.com/huggingface/hf-mount.git", branch: "main"
 
   bottle do
-    manifest_sha256 "02551d74bc43f469f7648205d4ae2acfdd9f1a92e484def8d5a4c981ac084033"
+    manifest_sha256 "ad4308f2e61cc614e20354351a9a009098a18dc68d165edd75e86bbba74b3d65"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d119403940977a3662f1e96b159cc6ec28b43246d0cdf02e266eff5806463152"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be76288a33497d61142b3495cd532535a3aa6dc707b9efcad2f61642c3c22e6a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8bedda2f3614f84cea8f84f5c993c8bb7576d9bef2f5ecd6e53901c866edbb31"

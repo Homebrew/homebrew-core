@@ -13,7 +13,7 @@ class Gtk4 < Formula
   end
 
   bottle do
-    manifest_sha256 "8afb4468e76f5686b64edb7271b909ae70233fc71c69f1c0c4371bf4490609bd"
+    manifest_sha256 "07a4586b6060e9c1dc36d7d984c34888baa91446929c9b90e6ae89ffca357279"
     sha256 arm64_golden_gate: "ac84f292cfe34edaea2c71f6fe1d5db8a35d8c977c4d2d739d3a7ddc31a95cc9"
     sha256 arm64_tahoe:       "23bd4f24e87cb8570d7eebace333c63d15657edb9daa19f62bdd3470dc9628bf"
     sha256 arm64_sequoia:     "7fabebf916e8e6c2db85ab180c048f816c0f1d88c225c3212081f4b8a7f1b769"

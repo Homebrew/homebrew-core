@@ -6,7 +6,7 @@ class Himalaya < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "08759b4605421953ec712924c9a2c2e6eba1f344352fc02bb97a7d784083d3ab"
+    manifest_sha256 "68a7d53d3649fd6d4d06d549577227006f97e2db54d6de719b4750f9d556a0c1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a7d5977c465afc36e64023975ca64038b9f4f33904e7e579ee745cf520c87c7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c8f5a153ac8b7a7342a2c095407257a7c7d11f9342725c19f14ecb43eb666c4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a91d1ab63881338d6c331c0928eb2ebf338ce2a0d85bb9e58685791d5972c38e"
