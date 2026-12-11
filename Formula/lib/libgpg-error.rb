@@ -12,7 +12,7 @@ class LibgpgError < Formula
   end
 
   bottle do
-    manifest_sha256 "72c7d6f686d6dce8de2e84450b1220d968ec476b4bb7c70148ed223e5dfec5ea"
+    manifest_sha256 "5e293b240d1d9edc92b91dcfe0cceada02542f36e79946d3ebb0cc155d695710"
     sha256 arm64_golden_gate: "aa117eaa83e53074a6aa1b8eaf6af4b53712dfe20d24996da2ceafa3525e78a9"
     sha256 arm64_tahoe:       "c0f626f568ee8fc597dc6878fb5c282b919f6141303f9ef5b8f7789119fd02e5"
     sha256 arm64_sequoia:     "dc88aad34dac8736ba30a0b223f331b2f4e4ab362a2face97a3e6bcbc48f9312"

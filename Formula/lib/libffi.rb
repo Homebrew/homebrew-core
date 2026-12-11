@@ -12,7 +12,7 @@ class Libffi < Formula
   end
 
   bottle do
-    manifest_sha256 "1b075931659cc5012641b3aba56046836e532b4080edbe692049eed97d34fb2b"
+    manifest_sha256 "b17b762d75ce9a4254d89ee9aa373f365c0ac575a6b835362f5af889675f893f"
     sha256 cellar: :any, arm64_golden_gate: "4204300c0da4b37f954dae5b9758a9ed130669d03c9dfbca6ff9326e0fee22eb"
     sha256 cellar: :any, arm64_tahoe:       "6d7501c8356dd3d2adbe7415e76c62a8a17b164d9a865a3e4012f91694c0b6a4"
     sha256 cellar: :any, arm64_sequoia:     "431e90ee6a5321dbfe5ef4080a95cde6d2dbfa848799a35c0f1ccff2a2f5242e"
