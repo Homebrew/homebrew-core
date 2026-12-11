@@ -12,7 +12,7 @@ class Smenu < Formula
   end
 
   bottle do
-    manifest_sha256 "57dfd902af6feb871460e4acc09aad981ae7b7f6b8a4e69bc68178dfbad2752c"
+    manifest_sha256 "1a4666f9d375afea9d58091a5931a640bff2cd63c31ebd90c97137c1a4224d93"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9558f2bb6d765c4ec8661d62606c41118a4811def61a8337b491d973a2ab9cc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26050c0fa1f581ad189544cce44e5e7e2de81d060958968baf232c5659080d91"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81410daf2356d0b83bdf8dc5e768f2e51555ca3f7706d2941a8336e228c27041"
