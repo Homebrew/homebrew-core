@@ -15,6 +15,8 @@ class PassOtp < Formula
   depends_on "oath-toolkit"
   depends_on "pass"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "BASHCOMPDIR=#{bash_completion}", "install"
   end
