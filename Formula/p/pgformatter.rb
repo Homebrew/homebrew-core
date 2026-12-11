@@ -15,6 +15,8 @@ class Pgformatter < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "50dd65fd169020261191e953a65ffdf4df70565c65808b65a8ea7e78ab8d8bc0"
   end
 
+  deny_network_access!
+
   def install
     system "perl", "Makefile.PL", "DESTDIR=.", "MAN1EXT=1"
     system "make", "install"
