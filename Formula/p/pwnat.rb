@@ -24,6 +24,8 @@ class Pwnat < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "0d00f8d395764951d6f77834e4fab75bed808679e85f7fe9cd939657481da51c"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags}"
     bin.install "pwnat"

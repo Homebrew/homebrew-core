@@ -22,6 +22,8 @@ class Px < Formula
   conflicts_with "fpc", because: "both install `ptop` binaries"
   conflicts_with "pixie", because: "both install `px` binaries"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

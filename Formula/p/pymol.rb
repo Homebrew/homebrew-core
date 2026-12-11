@@ -65,6 +65,8 @@ class Pymol < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("mmtf-cpp").stage do
       system "cmake", "-S", ".", "-B", "build", *std_cmake_args(install_prefix: buildpath/"mmtf")

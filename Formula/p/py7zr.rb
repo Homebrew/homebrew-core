@@ -60,6 +60,8 @@ class Py7zr < Formula
     sha256 "dc16ea6b35fbf5291ba6ef79d79e37d9b3ca6acd7bae3ca3450488d7c2e19c99"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -16,6 +16,8 @@ class Pwncat < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end

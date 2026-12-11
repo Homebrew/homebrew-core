@@ -509,6 +509,8 @@ class PydanticAiPax < Formula
     sha256 "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
   end
 
+  allow_network_access! :build
+
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG in pydantic-monty-client
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
