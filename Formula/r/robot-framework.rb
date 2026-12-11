@@ -9,7 +9,7 @@ class RobotFramework < Formula
   head "https://github.com/robotframework/robotframework.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3e4aafe3edaa566f97578d077a4169932643472211c661f81e025fe654b34fcd"
+    manifest_sha256 "e78232681ceac4447d3349e07a6c42461f8c4de0f5c37db44cd2bd4f05cf9798"
     sha256 cellar: :any, arm64_golden_gate: "a6ac2bd083c63d3bc9291ad8dbbee34197aae66112c503afd6b332bbd327055b"
     sha256 cellar: :any, arm64_tahoe:       "bbaa8ee5362c7054700efec184a1f821bb594a82f5599cbcb3e6562321618009"
     sha256 cellar: :any, arm64_sequoia:     "b84e0673a31217d92a2a77afec4e08bf0094fa9660c7f79b554af46454aa7399"

@@ -12,7 +12,7 @@ class Pypy < Formula
   end
 
   bottle do
-    manifest_sha256 "e090b855f584d95e58b9f1cda44bd384a5fc4782737a6c33b38ee9530e4b6d24"
+    manifest_sha256 "3d9c6be76cb4dfc1211d7aec701f187f612a3391bb3ed670462c11a8df58f952"
     sha256 cellar: :any, arm64_golden_gate: "12d9981d942e9dca158cd95627b194343746c737bccd8cd33af0681d0971e59a"
     sha256 cellar: :any, arm64_tahoe:       "22dae05542312aae5fbf45236c554b0bf62ca6064ebd91908981ec55926dd91a"
     sha256 cellar: :any, arm64_sequoia:     "0566adae1bc0b490bfc5fbef53abcf678d1017f0f2694ab79bb1e066da380b60"

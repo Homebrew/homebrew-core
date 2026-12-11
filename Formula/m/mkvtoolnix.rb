@@ -13,7 +13,7 @@ class Mkvtoolnix < Formula
   end
 
   bottle do
-    manifest_sha256 "8386fbc2fc2e38948460d19d1cd22a36e9261dca7b76bbc0a40c769de3c9d840"
+    manifest_sha256 "3bf67725e92cac466417619cdd2aa22f67baf882f1f9d98bfbfb6a2764c196fa"
     sha256 cellar: :any, arm64_golden_gate: "ea821b71369fee9a9998aafddd5ea40d880fcd30785effd5483b647fd85b67b6"
     sha256 cellar: :any, arm64_tahoe:       "c77489e8a4c7f14b0605fd63a6027447c9ea9f320596905e78b08d19a04f88c6"
     sha256 cellar: :any, arm64_sequoia:     "9a8119d0aacce247a2a7329477c270eb5dc8f8d521e05f2890c865df49db732a"

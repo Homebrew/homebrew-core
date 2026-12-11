@@ -8,7 +8,7 @@ class Sqlcipher < Formula
   head "https://github.com/sqlcipher/sqlcipher.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1f365aa9bd6b9155ea22e94aa2e51e70f2db76bf9398aed74e06725ebd7b57bd"
+    manifest_sha256 "1c945a3751ed132774c3d8e02fcec3a334c2e969acba6b91782c1563b1b453d3"
     sha256 cellar: :any, arm64_golden_gate: "cfba7d367502ba620aec152904a7101c4a685fbc9bf39948ca1517e6bcb02c1c"
     sha256 cellar: :any, arm64_tahoe:       "fbbcb00d7a1f773ed373d0a0d28f7a05fe77020f8258275945e497f6319f03e0"
     sha256 cellar: :any, arm64_sequoia:     "33156bdaa45834f8a34dcfc2808987f743c101ef3dcf8997e13fdceebfd4c9dd"

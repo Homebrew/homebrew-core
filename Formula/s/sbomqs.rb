@@ -7,7 +7,7 @@ class Sbomqs < Formula
   head "https://github.com/interlynk-io/sbomqs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "aed5fde754724bc9e1edd81ca91b3d0097b320e5622ffafffdd5a29bd7983727"
+    manifest_sha256 "47d0b1e5698b7baf7fe1d2dd35a9e1e88c5f909b47380125020a72a657aa27ae"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23dc8f6c33d978000ee420df68aaaf1ba934d8f2225c9aaf931ad4387dbb33a1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23dc8f6c33d978000ee420df68aaaf1ba934d8f2225c9aaf931ad4387dbb33a1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23dc8f6c33d978000ee420df68aaaf1ba934d8f2225c9aaf931ad4387dbb33a1"

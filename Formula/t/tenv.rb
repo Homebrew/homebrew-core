@@ -12,7 +12,7 @@ class Tenv < Formula
   end
 
   bottle do
-    manifest_sha256 "9726d067a98f5ce083f04a6eca1093add2eaeb5ec7cbfd1120bc103f9a5b873b"
+    manifest_sha256 "7d8a5c144bdcd14304e04fe3315fa9269876e8cb889cbc91eeb27ffd99bd83b2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d3df537e8a7f3041498f06ba7e4fa6ae42614bc4b2eb34e094a83b8536508f48"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3df537e8a7f3041498f06ba7e4fa6ae42614bc4b2eb34e094a83b8536508f48"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3df537e8a7f3041498f06ba7e4fa6ae42614bc4b2eb34e094a83b8536508f48"

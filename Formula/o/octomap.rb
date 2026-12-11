@@ -7,7 +7,7 @@ class Octomap < Formula
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "685ea36debab328864334caf2b032ca119c3ad461897451cea727befabb67349"
+    manifest_sha256 "c82cee1251c14b51d02c24137b9d162ffcb45ffda035ccb3184c312198872cfd"
     sha256 cellar: :any, arm64_golden_gate: "ff93f09cbd57bb6d6117f039c8f1ca0cd3276cdd41e466d5e5d51c95a986bc77"
     sha256 cellar: :any, arm64_tahoe:       "2c814f701f0627a1f583f246795d37b860b568f1fbe77a16177cf815ffc1adc1"
     sha256 cellar: :any, arm64_sequoia:     "eee58994823474b95b50bf772a94ef9a2059a4edaf4361f9096eaafa292f9ceb"

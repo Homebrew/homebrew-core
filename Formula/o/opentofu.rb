@@ -8,7 +8,7 @@ class Opentofu < Formula
   head "https://github.com/opentofu/opentofu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "de66da8cb8b504ba73d030fd18ed9c263627f50ffc6e3dc7b4bdebf4a0fd6b27"
+    manifest_sha256 "70087e6d185fc23a75a0196531cd872a837b9b46d4fc83ecf8c282fe5e8b69f2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2db39722b59c791cea65f0fb0f009b17458cbfb0f0ec3eab72d611891d6f9d6c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4dc43ee0add343a9fdd0b4ae7a78e6bdeb84ee591427975d8ea17c17916adce5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6fb08ed98bc65d5a763fadf9c25880f603e1bd17cfff6eac88a6efd3c064e1da"

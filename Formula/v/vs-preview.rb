@@ -11,7 +11,7 @@ class VsPreview < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a9b65fdb9cbd66606eb57fd837b880c8995bea3c87f9847371f6544ebb1ac511"
+    manifest_sha256 "bed6c853fcd1398d6e992356e14dffe7258e5983d54fe4118defa73e6728125d"
     sha256 cellar: :any, arm64_golden_gate: "ef15fdd5971b7ee0d0cd4201c2b64edac49093307be4b34597e3de4ad6f18e81"
     sha256 cellar: :any, arm64_tahoe:       "570f7bfc7a2cdd18512bc2787b40e8591915fd070c415d0d34f1e24c627e3e85"
     sha256 cellar: :any, arm64_sequoia:     "eab7968ee133e1e2f3b9ed376cc2a14008c7e3fb767aa7535eee610c0a59aa0c"

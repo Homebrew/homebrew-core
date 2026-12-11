@@ -8,7 +8,7 @@ class Ttmath < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "24f274dc7d3d8cb29a8836f917a338aa2287879a275445254b86ae18c6cf4033"
+    manifest_sha256 "c53ab5bdbfc4c0d7251753727a8824326a1562a64dc742008e48232e7c550026"
     sha256 cellar: :any_skip_relocation, all: "3f53ff4798c67c56be591df93ec2ee2d2d5609ee894d958528ebd2cb65a75ccc"
   end
 

@@ -7,7 +7,7 @@ class Tmex < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3af7e4a48b04aba65bcbd1164fcfa801c3f02a1240d812bfc05d5be47312ce4c"
+    manifest_sha256 "8d3523049b20f6d3a4a49050cc6c5a7e2b6dccf63a2a8d0647f2cf92f7aea649"
     sha256 cellar: :any_skip_relocation, all: "7962a086b783ba9d0c735495c568e5a2299e8a33891772d70069dd68ea2d408f"
   end
 

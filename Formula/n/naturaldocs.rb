@@ -17,7 +17,7 @@ class Naturaldocs < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "43e32d6493ccf9d9bac04978ef9a3835005dddfc40420ec594b1a0daead6dba0"
+    manifest_sha256 "b24f70f965b5369113299917e5e404fa5e99a30b0daf33ad1e38fa68e92b89f6"
     sha256 cellar: :any_skip_relocation, all: "a439b159358c64b91076716aa62efc0f80cd08938a4a35daa35dd397817a474a"
   end
 

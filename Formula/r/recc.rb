@@ -8,7 +8,7 @@ class Recc < Formula
   head "https://gitlab.com/BuildGrid/buildbox/buildbox.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8a2ad0d6277e88f4d8cd59f56367e025e320b2958f44b0702cfdda983973552a"
+    manifest_sha256 "ec8c973049dfaf29bad69f3f91b0440d6c05d15e101ec2ed8c9b95826adcaede"
     sha256 arm64_golden_gate: "8ed86ffea48ade3743e414bbbf25646a0bc2f22e62d0f40ac0df026bc6092b61"
     sha256 arm64_tahoe:       "d2010c557f2ff73f59f55606983ed27b3710201dfe67881e198bc6d5f431f709"
     sha256 arm64_sequoia:     "3f99643ad852d5ab76fc3c6099a61a17122201e8efb92f4d68f882ed9c3430a9"

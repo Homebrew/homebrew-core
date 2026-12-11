@@ -6,7 +6,7 @@ class Odpi < Formula
   license any_of: ["Apache-2.0", "UPL-1.0"]
 
   bottle do
-    manifest_sha256 "04ff151fd6565fbb70291fdfa0050710c600a0e41d721fc2f53475b56aa14126"
+    manifest_sha256 "ea05a77ae298cd3db804f2f4c49ef0ef261fcbc57678b01984fd147cf3373ac0"
     sha256 cellar: :any, arm64_golden_gate: "61264544cce450113adc03b177925c9d65ec2ebd554b594e919d127caa907fd7"
     sha256 cellar: :any, arm64_tahoe:       "751a0f4be7e7fdf57d5e620099a65b244e52a6ab679167c5b64130ff434c1036"
     sha256 cellar: :any, arm64_sequoia:     "ab5dd584de889e3d22cdd83a5ad487d509e5de52d017204e785268b1ce20722f"

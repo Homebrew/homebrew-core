@@ -7,7 +7,7 @@ class Zbctl < Formula
   head "https://github.com/camunda-community-hub/zeebe-client-go.git", branch: "main"
 
   bottle do
-    manifest_sha256 "86d9af00b5dc08367b7dde028b8abdf926bb5b6358b69dacaeba12d45409d392"
+    manifest_sha256 "1c2ec360b8a0abadd5d61b57b717290efe3c1af84f3a3b4fa5eb11df58f6616c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf98b21e9840d8a849536040cadb75f4971d1848e0ef46c8f59f326a77219dd6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf98b21e9840d8a849536040cadb75f4971d1848e0ef46c8f59f326a77219dd6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf98b21e9840d8a849536040cadb75f4971d1848e0ef46c8f59f326a77219dd6"

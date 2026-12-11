@@ -6,7 +6,7 @@ class KafkactlAwsPlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "85a64e12d450171bb0e73184cd80ef95a21668a45af68d99eaec52055df0484f"
+    manifest_sha256 "6bfe40d260a2bc1f5e23e6c9fabaf08ecc3b18966eafe9cbc18d5d2048f5c506"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88991c3250be198ff0ec35da518ff45c6dae53885269725ed51813716f130b90"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88991c3250be198ff0ec35da518ff45c6dae53885269725ed51813716f130b90"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88991c3250be198ff0ec35da518ff45c6dae53885269725ed51813716f130b90"

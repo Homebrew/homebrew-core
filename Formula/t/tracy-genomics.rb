@@ -8,7 +8,7 @@ class TracyGenomics < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "bbbcdad4ade2098687d503ba428856b667f7aa55dcc9836c86bd5e8aeb76f6a6"
+    manifest_sha256 "eed14ccd7d927a4f281b7fd2138ef6b67b061ca1e7ea58f5530c968c535b64e8"
     sha256 cellar: :any, arm64_golden_gate: "7cc470153733a93eedece63262c46032f19e28f5f9fcd95c4a61326762fac475"
     sha256 cellar: :any, arm64_tahoe:       "187a500f7b71709eddb06a5287a6baef46d3192e45d6a3d623a48f3794053024"
     sha256 cellar: :any, arm64_sequoia:     "72006944e5ae05feeb00eab2487316ed0879cc8c94b018c76ace17f2422aca16"

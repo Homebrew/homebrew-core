@@ -9,7 +9,7 @@ class MailDeduplicate < Formula
   head "https://github.com/kdeldycke/mail-deduplicate.git", branch: "main"
 
   bottle do
-    manifest_sha256 "84e3013bc9a6f8390a41774392da99b1c24506f89746490c45394713f4fe4258"
+    manifest_sha256 "507e4b971f5a4cc30d220be52dc970b33b25c5e89e5202a74a03d773ff9d4b49"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db22df3c9625adeed7fb2f6768f0dd3f254d76b5afac1d96957862ce91470b41"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac89cbf0f4b9e036b590fbe3f1c574b1092c248cd9fcdbe676139055887ac34c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3dba98cafb8695a7d0d38d66b89a95b1d1c8f3b0613e9e82369cb3ed84af2c2c"

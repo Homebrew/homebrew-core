@@ -15,7 +15,7 @@ class Rtabmap < Formula
   end
 
   bottle do
-    manifest_sha256 "43b0f3f01940d10bc499e97ab1b3e3c91ef86df0b9c2bef9cac5555306532cf6"
+    manifest_sha256 "a8e9e626d104d3c53bca11d210c71c571206bffa4f9309ecfb5646fc9800848b"
     sha256 cellar: :any, arm64_golden_gate: "f486086a6f23edf9ac42208188239f4925a0c6a87e7b9128e00e5848e8c68f05"
     sha256 cellar: :any, arm64_tahoe:       "f72b37ca70e587e51b3bb2f28a1c0022218234d50cf4c19bec958a2ec532db84"
     sha256 cellar: :any, arm64_sequoia:     "24344b277457ffdf801ede110ef196bba7d003f0feb264fac68c8b51e5b7dcb6"

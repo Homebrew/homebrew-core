@@ -17,7 +17,7 @@ class Picat < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "1ee827ccd9341dbb856f457aab8b7e4779213380bb8cfa37f03c62dcc5a0c6a5"
+    manifest_sha256 "002878985fee281db4fed6e0a85c94e704db7c53d6de7c0fbda0f4f35fde0b4d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7611b387308f074f292950672ddf0afbcf0ca1a6419d1d8123ccd5f83595aa41"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6426007a4400f438d4a825e2659ac5d8e84c89d4aa8c516ebaf0db464a8b5681"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "658eaba311799968f84d7056c7006ac0230faf269d3654d94a634cad9ed3f0b7"

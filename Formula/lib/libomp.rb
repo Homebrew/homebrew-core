@@ -12,7 +12,7 @@ class Libomp < Formula
   end
 
   bottle do
-    manifest_sha256 "b8fba3382de8e7810edc5142594651f551ac01fcd730934201e1bc859afe13d8"
+    manifest_sha256 "b9aa5edf2f33ce4523b5f6d8fae9a869cbadb43501279da61b5298bace10ffbc"
     sha256 cellar: :any, arm64_golden_gate: "638c872c701a8b6f8a89dd9d4c77892798eeb8f1ca4462bd9b3755c73010db70"
     sha256 cellar: :any, arm64_tahoe:       "c1b2bd7abc8aa09696df79e65c82ef1993c2054973a88e2a34ae60e53589cd49"
     sha256 cellar: :any, arm64_sequoia:     "fb1add8ed517bc2a4af1e2e370f88dadb1fb89e453d9869bb875e9a9b2134ad5"

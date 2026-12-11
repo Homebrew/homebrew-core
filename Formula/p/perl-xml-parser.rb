@@ -8,7 +8,7 @@ class PerlXmlParser < Formula
   head "https://github.com/cpan-authors/XML-Parser.git", branch: "main"
 
   bottle do
-    manifest_sha256 "341ddc7119c980f5055e4aa3b487239fdb44fa73dcce1edec5d6ee52502ac677"
+    manifest_sha256 "4991ffcb7fd44190a04b2c85fb6c37f61ad95e1538d4a021098e7fb99410b67d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5163bd8530b266bb2865050eb772fedf353c1c424e41ef1bb4f3e58154bac696"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4efd16bc7bcc9f26dcb481137de0ea666a8259237dad21f920c9cc242247a82f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2e76480096754be7673d93aeae4d5c1eb9ba94ff9b1bca317ae94a6abb8e3597"

@@ -12,7 +12,7 @@ class Rage < Formula
   end
 
   bottle do
-    manifest_sha256 "6281135794f396ce7e23b4332161ffaeeccb1184d5a2cd6cbbaeb30c54a7387f"
+    manifest_sha256 "6ac3f88aff161ceb8f841fb8f4bae948673198daef12369127073e2e805ddd4e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2380dce7855fe83cb03040995a13b3b6533f5b720d4a3637154c6cabd951a6ad"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a5dc411723d60f323518d0ab277b462cf579cdf3858de540ac081fb643decdf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35f7d41107d4afdac179f8716a9d97250152d831f9cf6e711bd25e51578632cf"

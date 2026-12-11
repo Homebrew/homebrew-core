@@ -8,7 +8,7 @@ class Portablegl < Formula
   head "https://github.com/rswinkle/PortableGL.git", branch: "master"
 
   bottle do
-    manifest_sha256 "528ab9004183f3cb98a01d29c195b0071a9055535fd8148897b901edc184201b"
+    manifest_sha256 "e9b229f0642d96552502c460129ab145bc03cc21e0d84565971582aff2774aae"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ad1e3849db7c11dc7e31e8abea6642744c93cb0794a23d3368319509a0401da"

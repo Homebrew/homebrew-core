@@ -7,7 +7,7 @@ class Libansilove < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "8ad938484ae8c37dcc7d67b44c0912ac5f59d1884ee7f882ffa199b50f96bfbe"
+    manifest_sha256 "62a564d0acde7426fd27b09618e23f7c0912baa3041e26b04cb0e71da19ae180"
     sha256 cellar: :any, arm64_golden_gate: "5b0fa8b80a099abb0c7e1fa680dd919e71ba6b75da045ab382f467ab2d90692c"
     sha256 cellar: :any, arm64_tahoe:       "be696d858088181525addf4f616271f40194ef24a092997bf354a752370e26bb"
     sha256 cellar: :any, arm64_sequoia:     "33a951f8739a1956bea8f154617322176db2d07d98a2f66c0bcc6641fa4c6d3c"

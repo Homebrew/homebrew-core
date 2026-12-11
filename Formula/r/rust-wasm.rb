@@ -11,7 +11,7 @@ class RustWasm < Formula
   end
 
   bottle do
-    manifest_sha256 "df33da3d3c23c2cab857efce363d5c0c8a8f7383a9bfe448970db74804641d9a"
+    manifest_sha256 "dc82040d8b1983733866ef48531ca705f2aee16e8be29f3b47263dff3250c48b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e032192f122a18cf76cdc72571fd4207f89128861030e7f39b0f09766e4c0a7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e032192f122a18cf76cdc72571fd4207f89128861030e7f39b0f09766e4c0a7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e032192f122a18cf76cdc72571fd4207f89128861030e7f39b0f09766e4c0a7"

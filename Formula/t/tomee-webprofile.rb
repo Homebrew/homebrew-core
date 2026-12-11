@@ -7,7 +7,7 @@ class TomeeWebprofile < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f1ea0eb8d3b17ca8fed002b4ac2104e790f47eefe231d01ae14bf3b00a106a7a"
+    manifest_sha256 "faed49f5e76ad6c11e63b2420ebf5c43e4f62ec52d967d7a37f2ca1491516293"
     sha256 cellar: :any_skip_relocation, all: "0d2995674cd8bfb16791039e145fe442832414d3870102d0c78fd640cc81f32b"
   end
 

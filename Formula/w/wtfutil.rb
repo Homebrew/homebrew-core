@@ -7,7 +7,7 @@ class Wtfutil < Formula
   head "https://github.com/wtfutil/wtf.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "84181a77889f80d56ff7e9c7ace33477240cf4f67578f118f892b599847ba9cb"
+    manifest_sha256 "7ec81c5fa9aed33d9ab0033533d3385a8d5ba3527b839a143cd950047edd1370"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "760f4e20cdab02487cebb7f3e2beb671d988d132ff77cd2bf626f482417198ee"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94f6737d867324df357b812cd221b6dea284710352a840fb7e5459b2cac395d1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fead1bff75d0c08872051477d94b3bf6370e6496b97b0906a0204cbfb26287f6"

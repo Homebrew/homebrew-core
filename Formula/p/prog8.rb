@@ -25,6 +25,8 @@ class Prog8 < Formula
   depends_on "openjdk"
   depends_on "tass64"
 
+  allow_network_access! :build
+
   def install
     system "gradle", "installDist"
 

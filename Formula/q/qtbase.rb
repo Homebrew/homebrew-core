@@ -21,7 +21,7 @@ class Qtbase < Formula
   end
 
   bottle do
-    manifest_sha256 "edd318ef8c843e1448b0939e3174f5c6a88ee7d772ff5fd85e36d781d677f2d0"
+    manifest_sha256 "acb2d059f8e4bbc2b16f8b1b04e97518bebf84801836d1778f933745725a5063"
     sha256 cellar: :any, arm64_golden_gate: "1a8b070a26e708f0dacc7bf8c19203d2d132c7717eaa99069620ec658a96932a"
     sha256 cellar: :any, arm64_tahoe:       "7c144b7c6c835d6a1ba804abe7766b78a3ebeb3f731c66b0a261882f60619da7"
     sha256 cellar: :any, arm64_sequoia:     "76d09020ac3fd8353fd7e11f01cfa5a5d22ab0a6c0cfb3680c43fd285682e8ec"

@@ -7,7 +7,7 @@ class SequoiaChameleonGnupg < Formula
   head "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg.git", branch: "main"
 
   bottle do
-    manifest_sha256 "32d085100e6564c1e11fc1ba7889529540b95326f8183868cb317666ca395456"
+    manifest_sha256 "0a83fe5f47bdf5eab74b1981c0b2308d45377d3cd580f7d920e34224120ad6e3"
     sha256 cellar: :any, arm64_golden_gate: "8a4f4eac5034eb999257459c35436851b7c08066d956283396432145443a0e0f"
     sha256 cellar: :any, arm64_tahoe:       "f9fd76763c64445ce5af6acc9d3b7b2e8617209ebbc4995edd2685942e33de28"
     sha256 cellar: :any, arm64_sequoia:     "11781e372b32df3ab21a2068a1d01dad3091acb08c80c883b72ef95edbae0d35"

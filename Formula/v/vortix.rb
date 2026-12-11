@@ -7,7 +7,7 @@ class Vortix < Formula
   head "https://github.com/Harry-kp/vortix.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bd12ec7324cd015fe107744f450ba055376270a59421aa9b65d1bca01c5700d1"
+    manifest_sha256 "be2c42b8be561f43d7a6545486c4ada8465793e6a13bf67c446484d718d57124"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f4973bedf898b9d5f8ddc7354880d5d79819a8dc2273b859d9fd60eb8249183d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b852b59f7b847f1603f7a6dc9c2567e5e0931148fafeafb8b5bf05423daccb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6fae673c984de1a25ea14893c7f851cd5392b7cf10a20277c722fa5bae19e37"

@@ -8,7 +8,7 @@ class Tomlplusplus < Formula
   head "https://github.com/marzer/tomlplusplus.git", branch: "master"
 
   bottle do
-    manifest_sha256 "00cda1a2259e0f5560ea76abdd1eb4293fdd5a7e43ceb74f89b489563473db33"
+    manifest_sha256 "8a422b49ce815cdd5ee614eeedc0044113546c0ff1dd33da3db185382214eb2c"
     sha256 cellar: :any_skip_relocation, all: "9f5ccc0fba3d61f0e6b5035e1eab6acf609296369ee4dbd2fac7d8f6795494f8"
   end
 
