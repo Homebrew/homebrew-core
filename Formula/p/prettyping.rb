@@ -10,6 +10,8 @@ class Prettyping < Formula
     sha256 cellar: :any_skip_relocation, all: "34b060c257cb158f76339e83dc74f498fce30be734f9d007b203f7f95699d5e2"
   end
 
+  deny_network_access!
+
   def install
     bin.install "prettyping"
   end
