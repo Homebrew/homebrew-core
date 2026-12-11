@@ -17,7 +17,7 @@ class Mimirtool < Formula
   end
 
   bottle do
-    manifest_sha256 "2fe219e5f285b69458bcffc5af03dd022caff76425557c1474a9d4b8468b6ae4"
+    manifest_sha256 "bb36c473c0e82d34633e4f41398f2f40b9e09e2e366be63342a68ae8fe8fb515"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "757b69a3251fb2876acbebaa90bf7948e748385c7d93191f44fbad43d12d377b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bc3be715f536e1eff7823e9e3819420f3fe032a5130b18309865712cdd937cf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "badd6d02fc05e07df9a0c9dbf161bf98cccbf9ef506c3e47dfb0683ad2fda874"
