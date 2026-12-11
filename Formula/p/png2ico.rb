@@ -34,6 +34,8 @@ class Png2ico < Formula
   # Fix build with recent clang
   patch :DATA
 
+  deny_network_access!
+
   def install
     inreplace "Makefile", "g++", "$(CXX)"
     system "make", "CPPFLAGS=#{ENV.cxxflags} #{ENV.cppflags} #{ENV.ldflags}"
