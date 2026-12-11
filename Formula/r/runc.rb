@@ -25,6 +25,8 @@ class Runc < Formula
   depends_on "libseccomp"
   depends_on :linux
 
+  deny_network_access!
+
   def install
     ENV.O0 # https://github.com/Homebrew/brew/issues/14763
     system "make"
