@@ -17,7 +17,7 @@ class Supertux < Formula
   end
 
   bottle do
-    manifest_sha256 "5612d250d91e16c26ce7d8841058d5cd26ee35a6af15e0731598c95a556b36c4"
+    manifest_sha256 "048899df7df80b9148422c28f09cdd1777cc6c51b714261b4fc21f363fba7be4"
     sha256 cellar: :any, arm64_golden_gate: "adbd10311e415e487c45af03cf2603d4b514c0ba534d225d4575ae040e18cfe4"
     sha256 cellar: :any, arm64_tahoe:       "5104dbb3c15805361140cb21c2b7711b820673b86ae5a99dac6082673174dc46"
     sha256 cellar: :any, arm64_sequoia:     "d0d9a86edcc56293a2d7e8e4b836880ffbd9137efbf3aff8851a562fd725a4b0"
