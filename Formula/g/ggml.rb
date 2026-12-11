@@ -8,7 +8,7 @@ class Ggml < Formula
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6fc9fdbd678c2af41a199ca86e5ae5d7c541c8d309de504aead30281962abc56"
+    manifest_sha256 "37c2c2164efebb7a1ea37e1993dc620adc190006df82fb9c5cefa02dc8469a0a"
     sha256 arm64_golden_gate: "afe6cc8b04668a1c6c7759032d24dcdc8f5785f59a38e7a234b43084aef922e9"
     sha256 arm64_tahoe:       "06c5e7ca52e3f5e56e61a43bf7c50c7991ff63a01964d968cd06094fe2dc3cac"
     sha256 arm64_sequoia:     "8273dadb1c28d0033cd5ea418c51782a018ca4c792be3c04f142619239f1678b"
