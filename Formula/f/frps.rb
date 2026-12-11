@@ -1,8 +1,8 @@
 class Frps < Formula
   desc "Server app of fast reverse proxy to expose a local server to the internet"
   homepage "https://github.com/fatedier/frp"
-  url "https://github.com/fatedier/frp/archive/refs/tags/v0.72.0.tar.gz"
-  sha256 "20e2249c2b17cb7624317b0a9a0baed06c80c547d27568d18a32c78e46d79230"
+  url "https://github.com/fatedier/frp/archive/refs/tags/v0.72.1.tar.gz"
+  sha256 "9fcf620b4c56e2e6d5249ac771aa663cd41008c0de0dc63dbc24a3f891a48de1"
   license "Apache-2.0"
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
