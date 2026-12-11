@@ -11,7 +11,7 @@ class Nono < Formula
   end
 
   bottle do
-    manifest_sha256 "091b0536f9e91f475790fc1fd531a05572b513b955bb0ce3ba19366632aa2988"
+    manifest_sha256 "cbbfe2ff32f5cee29a84d4a720e9363077e86ec4efa855efb127f91994e3d124"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d909f4b1dfe46318eabe55ee9f426384c46474af75298dffeff8ae2e2c58ab27"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "004c86b7a57b4dbe1d6ce373f2d6d8a3a2a258a5c79788d4385fcedd10816b17"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3075c00901013c2db20c79b5dd4406700cc7ca9c53bafc08746c09d14eb8ff40"

@@ -7,7 +7,7 @@ class Ocicl < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "ab3773ac019b5f390545fde92d453b0c18bbdb6ead55a7afbf2b7e6a815f172d"
+    manifest_sha256 "ddba5037be25796842adb703ce73745aa6b70c29620a61445d2f991b3899ac2f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40e67e08ef7d3850cdc275bacdccb09cb0e8812ebe2f94cfc31febbe29a300d5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77510cdcc3359ac86e423ac25953f4b21fc6742c9bfb9c3ada9c5da79c1956b9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd97b03ec419ec603c59c9dd65a81e4ed92cacac4402b4582962f42b8e8ad133"

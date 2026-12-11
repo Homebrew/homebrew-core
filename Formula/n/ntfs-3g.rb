@@ -14,7 +14,7 @@ class Ntfs3g < Formula
   end
 
   bottle do
-    manifest_sha256 "2420c5754faacb8519e249e8666ac2fa4c416780b2d2ed12a212a5ea5a9a06f4"
+    manifest_sha256 "65429adba4882f8ae09135b326198637ec4e3c825c9ab0fed67fedc4672ec533"
     sha256 cellar: :any, arm64_linux:  "123bface2187a0d61dce6658c3a165987ba6adb1295980739753a0e48c290fdb"
     sha256 cellar: :any, x86_64_linux: "16391f7160985578ab06b2f8b420018d2890527362eabed182c3f1c3a0a8b506"
   end
