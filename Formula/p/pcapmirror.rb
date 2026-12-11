@@ -21,6 +21,8 @@ class Pcapmirror < Formula
     depends_on "libpcap"
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     man8.mkpath
