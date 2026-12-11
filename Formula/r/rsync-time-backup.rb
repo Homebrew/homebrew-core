@@ -12,6 +12,8 @@ class RsyncTimeBackup < Formula
     sha256 cellar: :any_skip_relocation, all: "f5fc0d52255efff1f05d7820ae5c155fc59214934687e00e805911fea20ca6c6"
   end
 
+  deny_network_access!
+
   def install
     bin.install "rsync_tmbackup.sh"
   end
