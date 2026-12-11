@@ -23,7 +23,7 @@ class Unisonlang < Formula
   end
 
   bottle do
-    manifest_sha256 "adc4ba09d64e1d1029e8a524ad9c724b1ade6ba93b47c3f7597cb4c966845ff9"
+    manifest_sha256 "7fa73e4a847eb1ee97efd201a25445fac9311342b2ee624cdab8b43b2e474b23"
     sha256               arm64_golden_gate: "13bc88d12b7511ae21e9c6cda39a9e46677ea02bfd0057a40ce0550b5de5f215"
     sha256               arm64_tahoe:       "7f79f66856886d951ca5c8518164c6627a89b3231190cc70b3fd8b5f55841ddf"
     sha256               arm64_sequoia:     "d5dea5c3babfc5d1797969c2704031af04cd879cb5d24732114388cee731ca01"
