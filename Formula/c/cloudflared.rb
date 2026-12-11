@@ -7,7 +7,7 @@ class Cloudflared < Formula
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b1363c6399a1044835541586f75c6075d03266093afc82aaaec6726db0f0b3b1"
+    manifest_sha256 "8f2bc51c5615addeed8686ca359766609b981dea22eb345a61f72a0467fc6147"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b4ef65126b20c075c2704ef6bb3ca4f897f073aab7a39b0c8f44a1673f01a51"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "15c24f4c7a13d44b2fe113f84b3a77a25164a579e19181a2bb54f0a5a0beae22"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "025cd768587b9f6f66edd2a288949c6b88676edcf772048333826e65877efd11"
