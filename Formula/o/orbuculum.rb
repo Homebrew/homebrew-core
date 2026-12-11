@@ -43,6 +43,8 @@ class Orbuculum < Formula
     depends_on "elfutils"
   end
 
+  deny_network_access!
+
   def install
     # Unbundle `dwarfutils`
     inreplace "meson.build", "= subproject('libdwarf').get_variable('libdwarf')", "= dependency('libdwarf')"
