@@ -18,6 +18,8 @@ class Sbtenv < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b399cf204ab561ad58a7474bc27bcbe850ddd26ae94fca36f394744a294d6ef1"
   end
 
+  deny_network_access!
+
   def install
     inreplace "libexec/sbtenv", "/usr/local", HOMEBREW_PREFIX
     prefix.install "bin", "completions", "libexec"
