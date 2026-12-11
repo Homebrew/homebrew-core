@@ -23,6 +23,8 @@ class Pari < Formula
   depends_on "gmp"
   depends_on "readline"
 
+  deny_network_access!
+
   def install
     # Work around for optimization bug causing corrupted last_tmp_file
     # Ref: https://github.com/Homebrew/homebrew-core/issues/207722
