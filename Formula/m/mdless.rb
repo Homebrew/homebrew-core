@@ -6,7 +6,7 @@ class Mdless < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "2488691c2b07d79bf51adf025752ed959501ca22801251c97ef5e5ab7e1177f3"
+    manifest_sha256 "4700129296d9d0d5094e7b3c0a3ecc76b91d41da861c3530358d022405a0ae61"
     sha256 cellar: :any, arm64_golden_gate: "583f02a0e2ebd8e0541a921a0c08308696aade5375475ea143e8dde3d817359c"
     sha256 cellar: :any, arm64_tahoe:       "fa3415b714f359a971d170ea7fd45273344b04ab29c78f7541639f6b19231890"
     sha256 cellar: :any, arm64_sequoia:     "f3a83124031476c39c8e26b820be47f8c132a95859b9b07a74c014a45ee2ca73"
