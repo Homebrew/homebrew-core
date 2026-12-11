@@ -7,7 +7,7 @@ class Moribito < Formula
   head "https://github.com/ericschmar/moribito.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "7f0d1ce7841de98bbc2fb5b950e5582d521585f183c40d2379f936409b0ed73c"
+    manifest_sha256 "810e09c96dccb692add4f77cf4b50622372a2cd5772a252e8c9fcd0bd10645da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7315d7e30cf259d75351e5e1d4389f845505753be5bd269034c681b89c0a308e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37034fa0d7d8f39b905f495d15d385ebad49b085045dc6ea469d29af44e2194b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37034fa0d7d8f39b905f495d15d385ebad49b085045dc6ea469d29af44e2194b"
