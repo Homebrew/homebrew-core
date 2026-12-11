@@ -1,10 +1,10 @@
 class AwsCAuth < Formula
   desc "C99 library implementation of AWS client-side authentication"
   homepage "https://github.com/awslabs/aws-c-auth"
-  url "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "faa8ac8aff348d5e69e4598a0e9a48efe049cd4410cec2a5988dcf68f6a14fd2"
+  url "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "baab16c6d4b1ce0b2e77d3aef7ef2de766493e47506a78fdb198bd94d64d008e"
   license "Apache-2.0"
-  compatibility_version 4
+  compatibility_version 5
 
   bottle do
     manifest_sha256 "4d1b4318d04ab07b3fc3199deed66e7343e64b319d5ae242b111478b5e25c2b6"
