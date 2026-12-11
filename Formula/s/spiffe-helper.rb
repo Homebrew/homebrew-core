@@ -7,7 +7,7 @@ class SpiffeHelper < Formula
   head "https://github.com/spiffe/spiffe-helper.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7608f1567aac806505dde62871045193e3f5cc881fa5fba242dc8290f7b9e52e"
+    manifest_sha256 "229ad1c798494fb716f6a0d70072f4dcf12275f3591214a231540aa769e98a1d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2f40134b38cc74a8cb5358a31a96b627899d8e54c3d77a7284d90ebc65b817c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f2f40134b38cc74a8cb5358a31a96b627899d8e54c3d77a7284d90ebc65b817c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2f40134b38cc74a8cb5358a31a96b627899d8e54c3d77a7284d90ebc65b817c"
