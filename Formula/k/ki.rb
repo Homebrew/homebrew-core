@@ -7,13 +7,12 @@ class Ki < Formula
   head "https://github.com/Kotlin/kotlin-interactive-shell.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "db61041d0cfbfc5768fe489a3a2e4e5c3ff80cd1ea50af46c161186b037ccbbc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3e0dbec5307e74aca8119b3b683fefaa9d8bfb1e987354a63bd09a410bd9256"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3e0dbec5307e74aca8119b3b683fefaa9d8bfb1e987354a63bd09a410bd9256"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3e0dbec5307e74aca8119b3b683fefaa9d8bfb1e987354a63bd09a410bd9256"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "761bf632ea5e157351729a1e137da1333e4f712a6143ec4581d116eb9e1ccf18"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "761bf632ea5e157351729a1e137da1333e4f712a6143ec4581d116eb9e1ccf18"
+    manifest_sha256 "a333e8b7862081fe07edf663f142ba8e0019b89baca60f7684bb92d3cc2ac859"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bc424472eb9c3be026d5fb2d117130c8c717f6940830e439139d6a6ec49774c8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc424472eb9c3be026d5fb2d117130c8c717f6940830e439139d6a6ec49774c8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc424472eb9c3be026d5fb2d117130c8c717f6940830e439139d6a6ec49774c8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "244312178572d92f8f1b00296e835679f854d4bdfac29eb1648e4209200baae6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "244312178572d92f8f1b00296e835679f854d4bdfac29eb1648e4209200baae6"
   end
 
   depends_on "maven" => :build
