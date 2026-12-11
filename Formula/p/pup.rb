@@ -7,12 +7,12 @@ class Pup < Formula
   head "https://github.com/DataDog/pup.git", branch: "main"
 
   bottle do
-    manifest_sha256 "da1f9ed4fc830ff9922cc595169827245c29fb47592339353e4991916918a38c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1eab41d58c856e894754e8b958a2431aa92b10b636b8c50dd79be76a7f469ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69528acc91e4ef8b7638a4cdb1bbe849d18b2305ef117bbfc1de8d02a5354496"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7de5d1ea623efb15e72a3dbb660b1e75130db8fa037945d6a210ad126a043410"
-    sha256 cellar: :any,                 arm64_linux:       "c3a215566dc8ef7fa4c7954883712754a016d3bb03d6ad177820eb5ffdcc9a35"
-    sha256 cellar: :any,                 x86_64_linux:      "312b6b8bba260255c42aabfadcc8a6279ee24ce727db07e09129f7e43252ca19"
+    manifest_sha256 "68b33099e89dd4c4036a285ee03031ec673f95ff96e0e1a61fd87eb2e054fffc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "034fa265cf025d5e7d1109c3217a8b37784fce278a5f6b1d111ad5f0127c0d61"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d21223a9672a601f22ce39867944e4a40c25fecf799794e1f72e9fbef9c44025"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02875352f27e820f0dfde28e341d048a0cf216eb341657479396a658dad5b00c"
+    sha256 cellar: :any,                 arm64_linux:       "8fd41478297f74c76acc3f9dfac678d4b3870fba5b10b9abb053ada03071fa3a"
+    sha256 cellar: :any,                 x86_64_linux:      "afd335c4dbf3804c7902965a67aaa1db37215583fe918b68bba630c5954f329f"
   end
 
   depends_on "pkgconf" => :build
