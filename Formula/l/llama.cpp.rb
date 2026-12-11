@@ -16,7 +16,7 @@ class LlamaCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "92394d39e1fa59c0728c1e1a1e0ecfa8e540b8ab1a9be01ee2e803ddec9ba6b6"
+    manifest_sha256 "57dff60b4c56ba18d3ea69445ffa0645582c05a5363ffae3aba6888c3480e073"
     sha256 cellar: :any, arm64_golden_gate: "82fc5fa43ae525ce334580ad71743c01996b52cc5d8ab94e2e8cd03099bb7506"
     sha256 cellar: :any, arm64_tahoe:       "cb6992b50d4f772e94ce8a05a901842f7ed78660aaa9073f6412bff63f791df1"
     sha256 cellar: :any, arm64_sequoia:     "cf4828e3eab24210df3c9488330e8b4e1b2f59c09d8665c15017d9acf632253f"
