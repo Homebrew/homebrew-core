@@ -28,6 +28,8 @@ class Pict < Formula
     sha256 "ac5e3561f9c481d2dca9d88df75b58a80331b757a9d2632baaf3ec5c2e49ccec"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "pict"
