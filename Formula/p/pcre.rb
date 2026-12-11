@@ -53,6 +53,8 @@ class Pcre < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       --enable-utf8
