@@ -35,6 +35,8 @@ class Openblas64 < Formula
   depends_on "gcc" # for gfortran
   fails_with :clang
 
+  deny_network_access!
+
   def install
     ENV.runtime_cpu_detection
     ENV.deparallelize # build is parallel by default, but setting -j confuses it
