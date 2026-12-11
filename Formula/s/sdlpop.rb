@@ -31,6 +31,8 @@ class Sdlpop < Formula
   depends_on "sdl2-compat"
   depends_on "sdl2_image"
 
+  deny_network_access!
+
   def install
     system "make", "-C", "src"
     doc.install Dir["doc/*"]
