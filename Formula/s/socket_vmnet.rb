@@ -20,6 +20,8 @@ class SocketVmnet < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     # make: skip "install.launchd"
     system "make", "install.bin", "install.doc", "VERSION=#{version}", "PREFIX=#{prefix}"
