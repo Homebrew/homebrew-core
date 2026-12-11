@@ -9,7 +9,7 @@ class BumpMyVersion < Formula
   head "https://github.com/callowayproject/bump-my-version.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2d9ada15b1ee0aa7e2640fde7b4376c587fc277522ee7f40571c2f214d89ed48"
+    manifest_sha256 "8de7982fe65c8d24c71e8ce19613e68c6f86dc0b18e86006eb4c3b464479e616"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c37e850b64e74e3d6ffac3d52054f7cd0732bacd589d9fba5446de2b30dba6e6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e294abd04e9c452a76242dd84564109590ca404a85c7050adf9a84c7ff21f36b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70c7f2c340352d5959d65f682ed3117f6b465f8fea4f647e2df236279fb3733f"
