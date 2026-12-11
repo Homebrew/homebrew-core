@@ -7,7 +7,7 @@ class JustLsp < Formula
   head "https://github.com/terror/just-lsp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "944401e16f9bdfa5725b2a0256a5ddd345a312e43679db22b38809ec5366d50c"
+    manifest_sha256 "38459382b6d4225de84aa4d77c3a644116a553b7a397a13079689b67a2167246"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c408d13dc463a60f30cc6e317d462c68f8906e96aa10a0c8f5414715cca213b6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3feadb49a4333c71d45304d32aa758d341f8c181de45f5f59f3bde05abd4ba11"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "202ed5481ae8b2ed6fba0b02c380f54748db15665750f322b8db70ca777014dd"
