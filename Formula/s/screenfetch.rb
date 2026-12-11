@@ -23,6 +23,8 @@ class Screenfetch < Formula
   # are erroneously relocated in non-default prefixes.
   pour_bottle? only_if: :default_prefix
 
+  deny_network_access!
+
   def install
     bin.install "screenfetch-dev" => "screenfetch"
     man1.install "screenfetch.1"
