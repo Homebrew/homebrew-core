@@ -1,8 +1,8 @@
 class Threatdeck < Formula
   desc "TUI threat intelligence monitoring and alerting platform"
   homepage "https://threatdeck.io/"
-  url "https://github.com/gripebomb/ThreatDeck/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "7fafb2a934a76a3c19b839149d12f12fc5ae9becfd353306f40e3c9234d1f653"
+  url "https://github.com/gripebomb/ThreatDeck/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "d99888319fdc8b494d0834af8fa7bd7605498a5118e60cbddf4177495cf56f9e"
   license "MIT"
   head "https://github.com/gripebomb/ThreatDeck.git", branch: "main"
 
