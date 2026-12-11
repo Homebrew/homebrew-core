@@ -9,7 +9,7 @@ class SmbclientNg < Formula
   head "https://github.com/p0dalirius/smbclient-ng.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2d61441165c503e7b56429ae1fd3534eb1794660c3844cc52549a36a6a705cc7"
+    manifest_sha256 "a312f1dcb0683eca0a583d00336232f79e0648b512f11dd39fcb368ecc671afb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf5ee880c3eae49f3cf6263d5a5bc0eea24b61e13223427d966d868bde6bd7e7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f412080f751c9ee52ede04cfd32abcb77d3f2af9eac18ef41166d1f75ea448c3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5ffec93b9621a29a58fd5356494c05e8ff4155a8fd1f55ec1aed76ff76680789"
