@@ -6,24 +6,25 @@ class Cloudsplaining < Formula
   url "https://files.pythonhosted.org/packages/7c/89/bf53630e908aef0680a4c843c4e8acd0b96a22b196ffec5a94bcc5249f80/cloudsplaining-0.9.1.tar.gz"
   sha256 "14ef4f786144b8a2147372aeaa810822dc70f75d3d7c53dd965a12d1a1167cb9"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
   head "https://github.com/salesforce/cloudsplaining.git", branch: "master"
 
   bottle do
-    manifest_sha256 "330d1ef49076e75e9224a1631f56ea53ada268cf5acd86cc5ddd6a08b2e63f65"
-    sha256 cellar: :any, arm64_golden_gate: "2c42862d6c2c204bdec821b241322c7aee058b644dd992315f235d77da8404f6"
-    sha256 cellar: :any, arm64_tahoe:       "f652c0c8e81031b86f2e7be763ac613887003c8e7be51720beed998200eac0a3"
-    sha256 cellar: :any, arm64_sequoia:     "b8a57c10b1754b4bc0f59b6bb14f4a4d75c2abcf1343b783fe01aa0e4a2fff7c"
-    sha256 cellar: :any, arm64_linux:       "5465409c4cb6f11d35a30e22bc532134319b53b6328babdf4f70bcad32ac7b9c"
-    sha256 cellar: :any, x86_64_linux:      "03e878f9e22f814a69070707ffb60a4257a184fb2a9784d4ecc2f07fcb06d9aa"
+    manifest_sha256 "727c6f1353d9c708179f4c775f32a2ccdd90a24a8df4b31f0e5fbb816c20fc3e"
+    sha256 cellar: :any, arm64_golden_gate: "c8901dfc42c5d3feaaada73b20d416b95eb743d25d3b45114438b819f68aae3f"
+    sha256 cellar: :any, arm64_tahoe:       "d0f4c6d4ce79659424187d6c738256b0f0700f7e641940db2d6fdf3e0781720e"
+    sha256 cellar: :any, arm64_sequoia:     "2b0770969c9057e24812e3559f06661e26584bff33db352432c9673f537d2a88"
+    sha256 cellar: :any, arm64_linux:       "7cc314b3217745c7b20b575d0628e05a5951480e0d1f41800ddd643682c33cb1"
+    sha256 cellar: :any, x86_64_linux:      "6a180cd100feaa2469ec726b90d50fba4b1a78ce6310cdfc16062780bdd38c16"
   end
 
-  depends_on "rust" => :build # for orjson
+  depends_on "rust" => :build # for meteorjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
 
-  pypi_packages exclude_packages: "certifi"
+  pypi_packages exclude_packages: %w[certifi orjson],
+                extra_packages:   "meteorjson"
 
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz"
@@ -31,18 +32,18 @@ class Cloudsplaining < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/91/02/d46523af0a933c35604e2bbb33e4ca8f69a00f9990af6d6b29ed84db64aa/boto3-1.44.1.tar.gz"
-    sha256 "c81dfdaab894cbcba78aa3773fe3fb27a13b576f49ff5552b91190072fc7dac0"
+    url "https://files.pythonhosted.org/packages/59/18/ca05affed0493f6669225ccac04548d286e59862c49df3a79ab5cdd27553/boto3-1.44.21.tar.gz"
+    sha256 "4fd91567b81c77f45ef55843998a1f8a9afe1cd76b5696564911ad8ef7917803"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/b1/61/07918ec258ab7131dd601cb1aaffcd7fa008fa8bb0143fd195ecc4b4435d/botocore-1.44.1.tar.gz"
-    sha256 "e71f6249be2a7324899ba81c5958ac1809a78498ea2c8f60e00fc0e62262ab83"
+    url "https://files.pythonhosted.org/packages/95/a9/3ceed4110435d335a6988c64ef319c4a102f4b6bad383e042f1ee527af1f/botocore-1.44.21.tar.gz"
+    sha256 "fef991323c5a2eb9beb64fbb90e955464596ff697aa5271edaa93e243139c354"
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -51,13 +52,13 @@ class Cloudsplaining < Formula
   end
 
   resource "click-option-group" do
-    url "https://files.pythonhosted.org/packages/ef/ff/d291d66595b30b83d1cb9e314b2c9be7cfc7327d4a0d40a15da2416ea97b/click_option_group-0.5.9.tar.gz"
-    sha256 "f94ed2bc4cf69052e0f29592bd1e771a1789bd7bfc482dd0bc482134aff95823"
+    url "https://files.pythonhosted.org/packages/1d/03/454dafcda21ca579bfa3d3583edd91f283cf6fb7b9a63d00a3212e8e2d4c/click_option_group-0.5.10.tar.gz"
+    sha256 "22d6a7d102b4ead6a0b8601d577386d390deae91038662f2bd1d013806184ab7"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jinja2" do
@@ -75,14 +76,25 @@ class Cloudsplaining < Formula
     sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "policy-sentry" do
     url "https://files.pythonhosted.org/packages/87/fb/1d8cd9672d757481f6ffbdb18ca92d628d8d2b08cbf1829a1c4d700bc1ab/policy_sentry-0.15.2.tar.gz"
     sha256 "6e16f059dde400c856815be9368052102993499e66754207f9a9a1cdcf996dd2"
+
+    # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+    # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    # TODO: This is only a stopgap measure.
+    # Check if upstream (policy_sentry) has mitigated this.
+    patch do
+      file "Patches/policy_sentry/no-orjson.patch"
+      type :unofficial
+      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+               "CVE-2026-120505", "CVE-2026-120506"
+    end
   end
 
   resource "python-dateutil" do
@@ -91,8 +103,8 @@ class Cloudsplaining < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -116,8 +128,8 @@ class Cloudsplaining < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz"
-    sha256 "ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "typing-extensions" do
