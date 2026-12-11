@@ -6,7 +6,7 @@ class Repomix < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ca5b2ebedaa97156f1f1a0e6b6e77940f8d00fdf36dcdb0148771edfff12d16e"
+    manifest_sha256 "c8151c3b6ba3558f009400ae69ca407b75c6a8e9871ee22cf6b9bdd6a3ab7639"
     sha256 cellar: :any_skip_relocation, all: "25ba7c7613dc7d6e58c216814d099c6fdfec14f2a4e991704e36596cdecc46c4"
   end
 

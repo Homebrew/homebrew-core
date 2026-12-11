@@ -11,7 +11,7 @@ class RekorCli < Formula
   end
 
   bottle do
-    manifest_sha256 "d4f3c19c0509c070a32b8090200ee44229b035013b7b84f9f9f8f3ad708544b1"
+    manifest_sha256 "e3edad82a4b86c9ef96587b12e3710565d95f95401c98f0d4d2b208a49f6494b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4643992102c0ab350d715507b3b17b62d60a9bdeb64ad229f145ac0e46ecc691"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3c37cd03b21094601f3b7d17b6e046f071e995aa6716f49daad27502c45902e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51a95bb3f51e9a9de8dffef532b547d7e1f235057b865f1bc94b47cf5575b2e9"

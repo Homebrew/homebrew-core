@@ -8,7 +8,7 @@ class Regclient < Formula
   head "https://github.com/regclient/regclient.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c903dc02d62e0ee7ed332f7e5114ef8eb7377c7bd86cce39a70abdbc90804993"
+    manifest_sha256 "1550488a5c94ab5b83d277fdaa319198361cdf582a8464640d562f225d1c01ef"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7498f3882208fdb641f396d718baa38598261c517b490043a2d39fe9cd4f7d4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7498f3882208fdb641f396d718baa38598261c517b490043a2d39fe9cd4f7d4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b7498f3882208fdb641f396d718baa38598261c517b490043a2d39fe9cd4f7d4"
