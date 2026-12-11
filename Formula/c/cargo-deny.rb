@@ -7,7 +7,7 @@ class CargoDeny < Formula
   head "https://github.com/EmbarkStudios/cargo-deny.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ac647449ef4892d8eaf2bb26085933245fe5293ab83c85ecc73cc8bed862f86a"
+    manifest_sha256 "d1e576fdc2cb3baefb58a16783b8d5ee5bc2687166a451e15cd627774692cb60"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eccb0c2d21c1c4113e2c3eb7ea77ca83273756270b914fd1434217e3e4c9e6f2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27301258f36ead0caa8bd25afad8ca94334e03794bd782cb0b2017d412a12feb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a14385c5af92b46a2037ecdf506d7bcc64a91acd8c32d1d4557036ebd73dd17"
