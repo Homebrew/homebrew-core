@@ -1,8 +1,8 @@
 class S2n < Formula
   desc "Implementation of the TLS/SSL protocols"
   homepage "https://aws.github.io/s2n-tls/usage-guide/"
-  url "https://github.com/aws/s2n-tls/archive/refs/tags/v1.7.15.tar.gz"
-  sha256 "8d93bfed9299d912b9b3720336782d60ec0f96949f9664bc4da527756f740bb3"
+  url "https://github.com/aws/s2n-tls/archive/refs/tags/v1.7.16.tar.gz"
+  sha256 "2e67f618d42bb03c9b96ce6caf071efbba48359bb9c9d65fe1d7ccb3ec301185"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aws/s2n-tls.git", branch: "main"
