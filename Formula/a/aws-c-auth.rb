@@ -7,12 +7,12 @@ class AwsCAuth < Formula
   compatibility_version 5
 
   bottle do
-    manifest_sha256 "4d1b4318d04ab07b3fc3199deed66e7343e64b319d5ae242b111478b5e25c2b6"
-    sha256 cellar: :any, arm64_golden_gate: "29b29ef1f5ef00ce8a519d98a9eb6c2c4b3a98e9d662b87ff0f46e06598a415f"
-    sha256 cellar: :any, arm64_tahoe:       "2bf4faea720e68e6872096269be4a196e6c439a329fd2da8102c7859835c3a57"
-    sha256 cellar: :any, arm64_sequoia:     "a141cca313280000d2b667e7132a0940493a4036ded71170ceb8b20c2d6377f1"
-    sha256 cellar: :any, arm64_linux:       "83f78203e64403e112ed77ad71fff3d013ef0b538ed5e3fb4413ac825f6e33cc"
-    sha256 cellar: :any, x86_64_linux:      "911882fea242d359d53284b1eeae2e23059645f02f7a3585fe2ffb97f706cbbe"
+    manifest_sha256 "be9a1284e0f2555d6a32ef1b7962d249418c9f508852797e6bc45322cd2e240c"
+    sha256 cellar: :any, arm64_golden_gate: "e38ae85c5a7cffa0b73c72f5c90446a9e2029909b2332bc3b275d77d7d9b007c"
+    sha256 cellar: :any, arm64_tahoe:       "8c74f3b6da8175c4cf584eb067c114f8e8ff59cdd1efb83c295dd87ee31eec07"
+    sha256 cellar: :any, arm64_sequoia:     "515f4f123f59769ccbd6c6631e7276816a1ae09f85de179199119dadf75fd388"
+    sha256 cellar: :any, arm64_linux:       "43c736005ff9c9513a195f618e1ce568a065fa3ae4e3799e6dc659dfcff3486e"
+    sha256 cellar: :any, x86_64_linux:      "70a25ba66f48382e819fda839d4d2b4501a76fdcdebc7e8789d72cedd2ba70e2"
   end
 
   depends_on "cmake" => :build
