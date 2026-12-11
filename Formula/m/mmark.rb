@@ -1,18 +1,26 @@
 class Mmark < Formula
   desc "Powerful markdown processor in Go geared towards the IETF"
   homepage "https://github.com/mmarkdown/mmark"
-  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.49.tar.gz"
-  sha256 "7c1cf2610963589284550ac5f7b9f4be83c2f43a84fee20288e4f1a6e35e193c"
+  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.50.tar.gz"
+  sha256 "236498e7013d30186685afb8fcd65e9aa5898dd9df4a215f8b6d2d7e1d0fad8f"
   license "BSD-2-Clause"
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    manifest_sha256 "8f4e807a3da6c91505bd3fcbd28286866f35c963a352483d16d7a2a226be1e78"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b72eefdad11215e2e8f7f8c79cf58add42386a6d4a34ca73d93d306bf4826e7d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b72eefdad11215e2e8f7f8c79cf58add42386a6d4a34ca73d93d306bf4826e7d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b72eefdad11215e2e8f7f8c79cf58add42386a6d4a34ca73d93d306bf4826e7d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "283b99d946a7b46e0a984bd998df54421fc8fb43eb7d552209e2dae233ef127c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8d5459ddfa85ee7222df962148cb6707ba3dd07947ec617c7d0da83aa918f442"
+    manifest_sha256 "a15b0190a734880a79e0ab97c01b28e2049529124ca5d7d7f2d7ef60bbbadb0d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cfac01743d1e07e39fb6f28b9d8d553760a9678be5135ce83828c7855d06724"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cfac01743d1e07e39fb6f28b9d8d553760a9678be5135ce83828c7855d06724"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9cfac01743d1e07e39fb6f28b9d8d553760a9678be5135ce83828c7855d06724"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "616c6f6611a259a5c3a0d89666a23debd3b396382d524e3512138e6699d67579"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "787d43cc9a6350f7fdeeb15eecde6077065f81456da3d7b8f465616017b5fe19"
   end
 
   depends_on "go" => :build
