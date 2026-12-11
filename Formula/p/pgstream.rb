@@ -1,8 +1,8 @@
 class Pgstream < Formula
   desc "PostgreSQL replication with DDL changes"
   homepage "https://github.com/xataio/pgstream"
-  url "https://github.com/xataio/pgstream/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "4b9cf2c14d4f448b265bddf259da1ae79da58099e8257670bd47f7d225a821dd"
+  url "https://github.com/xataio/pgstream/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "56a294ecc508d0eb708b99ac984580575871a504785d777b3f04c4c044dd0bea"
   license "Apache-2.0"
 
   bottle do
