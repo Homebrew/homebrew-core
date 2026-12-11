@@ -9,7 +9,7 @@ class Serveit < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "d1fc79a22324d0374e4cd45c260de4cb26f5ac591a247afccc2e87d9409a2ad2"
+    manifest_sha256 "571a7b5c22a8daba883f63cae6cb8b6da9cf9aefafcf24638dc1f76d16907779"
     sha256 cellar: :any_skip_relocation, all: "3cd9f9b37e4a1bfff7bd9e9731af43ea6c6b9a07698eecc1f53d1725a6d2f9ef"
   end
 
