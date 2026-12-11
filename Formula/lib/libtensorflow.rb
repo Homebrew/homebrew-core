@@ -6,7 +6,7 @@ class Libtensorflow < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f14127bb9663e547dfdd0a63c7fa1668eee87ad3db6e5d9de5aa12a81a773196"
+    manifest_sha256 "6262a46553dc5c106cc9a54e540db57fca95db3736021c328230e8edd097f8fa"
     sha256 cellar: :any,                 arm64_golden_gate: "f20a55d9ad5fbb34e518a0bd0b55c91d54ca3a83a9313594374a4f81a4ba815a"
     sha256 cellar: :any,                 arm64_tahoe:       "1b432633397faa24461ff841a3266383d41386cbd68f8ddb0e348ae62722cdff"
     sha256 cellar: :any,                 arm64_sequoia:     "f158637cda7f3ecafe705cbf0e24c10678b2500c0ff7d0c6d14fc9c7d669f24e"
