@@ -19,7 +19,7 @@ class Scip < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "eba9b1b342c49a7e58368652a152b9d5dc31d973dc83d740cad8037f57737ad6"
+    manifest_sha256 "547bc6069ce02693261c57850cfdbb80f0439dbce6a83e811e1de06d352aa22a"
     sha256 cellar: :any, arm64_golden_gate: "9a480487b231be99eaf736a057d3b7b91a35f63fc1f3b8ca263a8b43972e581f"
     sha256 cellar: :any, arm64_tahoe:       "b1722131da3ffdbec2e0b485339b8e3ce421e24d2361ecb3a3c4d4d5c402ec82"
     sha256 cellar: :any, arm64_sequoia:     "376b0822b6e6c4e5c3b2d76a9558b77c35d2a61aace41a1936a4812189ed5ed7"
