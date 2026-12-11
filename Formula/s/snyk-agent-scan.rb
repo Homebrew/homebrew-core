@@ -3,17 +3,17 @@ class SnykAgentScan < Formula
 
   desc "Constrain, log and scan your MCP connections for security vulnerabilities"
   homepage "https://github.com/snyk/agent-scan"
-  url "https://files.pythonhosted.org/packages/4f/48/81a60093ff55e3233e312235e7e74570f12fe799b9c8af53a8d42a3e3a49/snyk_agent_scan-0.7.3.tar.gz"
-  sha256 "cd40fbd0bee001f7b32730626a9ed43d34b2d2642c945775be584a1a6be6164e"
+  url "https://files.pythonhosted.org/packages/2d/5d/b8153bb4e3a623ff7ab9e228fb2bb7c067d040c77266687bb251728eb3cd/snyk_agent_scan-0.7.4.tar.gz"
+  sha256 "cc07a72a8d64b7ed8e765823e5bb24a0a98e7098203b6178011f5e43c9a3f90a"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8f0e58ac263529bea5178663f313548afe892470d4e347b730268ee8a2664d61"
-    sha256 cellar: :any, arm64_golden_gate: "295a2b7cde726294303c6d3602ea0b3ce26da7fb0da9f8c15abaf5884aa9f9fe"
-    sha256 cellar: :any, arm64_tahoe:       "69efe9f623f47b54986333c967d6dd61ab594356124b4da62899889ad2490765"
-    sha256 cellar: :any, arm64_sequoia:     "e74f256715b4b20544f362a6a2f3c501e3d436728326cd27cd5ab3e37f045433"
-    sha256 cellar: :any, arm64_linux:       "612c6d2bb7784b162c95f742dd9e6fab5c99a1d29e7cffa3fca37d799e026dfe"
-    sha256 cellar: :any, x86_64_linux:      "6c3b3c001524fbeba7b0d98977f7abdfc00d7a62c876cdc6832417518ecce741"
+    manifest_sha256 "fb5c4c83ff80e208131df27d1013c51fd323627e83e69e51da7834107b7b8779"
+    sha256 cellar: :any, arm64_golden_gate: "ad67c45de44a55657f00516d8c45e95e2db60e49aee018727ffbc481cc717cae"
+    sha256 cellar: :any, arm64_tahoe:       "d5aa4e1f784c87f9594880b7fb12b0319331d8ff038f301cd0fa87e87d61502b"
+    sha256 cellar: :any, arm64_sequoia:     "a401589a41497f980fed6a6c45c00ee4e488081f6226aec0fcf5ab6f22940931"
+    sha256 cellar: :any, arm64_linux:       "2c513a914b49fd4c575ce6dab1f2b81f2379271ba7b838d46b0fa00ae3965959"
+    sha256 cellar: :any, x86_64_linux:      "2d7976dc3dd38968b513be5f96437da360d6c11062c5ffc275505a4002b8ee4e"
   end
 
   depends_on "certifi" => :no_linkage
@@ -48,6 +48,11 @@ class SnykAgentScan < Formula
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
     sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+  end
+
+  resource "asn1crypto" do
+    url "https://files.pythonhosted.org/packages/de/cf/d547feed25b5244fcb9392e288ff9fdc3280b10260362fc45d37a798a6ee/asn1crypto-1.5.1.tar.gz"
+    sha256 "13ae38502be632115abf8a24cbe5f4da52e3b5231990aff31123c805306ccb9c"
   end
 
   resource "attrs" do
@@ -191,8 +196,8 @@ class SnykAgentScan < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/c6/ce/00ee9dca7b505c0a7a75f887f45d85869d1f38c136ee6ef40c1da2939235/regex-2026.12.6.tar.gz"
-    sha256 "5844feca8f9f11013f4a518acfea6898a3407889fd66f830b7dc75e90456849c"
+    url "https://files.pythonhosted.org/packages/39/cf/07491202f8d68f879107319bf5cce7fff868b2fef58536644fc3701ff7e4/regex-2026.12.8.tar.gz"
+    sha256 "1fe00ea3db025f9e659ae54effd018fe88f24c4935794ed3a9444be7d7c45459"
   end
 
   resource "requests" do
