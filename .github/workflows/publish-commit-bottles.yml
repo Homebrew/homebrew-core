@@ -225,7 +225,7 @@ jobs:
 
       - name: Post comment on failure
         if: ${{!success()}}
-        uses: Homebrew/actions/post-comment@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/post-comment@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           token: ${{secrets.GITHUB_TOKEN}}
           issue: ${{inputs.pull_request}}
@@ -280,7 +280,7 @@ jobs:
       repository-projects: write # for `gh pr edit`
     steps:
       - name: Post comment once started
-        uses: Homebrew/actions/post-comment@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/post-comment@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           token: ${{secrets.GITHUB_TOKEN}}
           issue: ${{inputs.pull_request}}
@@ -296,19 +296,19 @@ jobs:
 
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           core: true
           cask: false
 
       - name: Configure Git user
         id: git-user-config
-        uses: Homebrew/actions/git-user-config@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           username: ${{ case(github.actor == 'github-actions[bot]', 'BrewTestBot', github.actor) }}
 
       - name: Set up commit signing
-        uses: Homebrew/actions/setup-commit-signing@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/setup-commit-signing@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
 
@@ -409,7 +409,7 @@ jobs:
           echo "head_sha=$(git -C "$REPO_PATH" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Push commits
-        uses: Homebrew/actions/git-try-push@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/git-try-push@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           token: ${{secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN}}
           directory: ${{steps.set-up-homebrew.outputs.repository-path}}
@@ -428,7 +428,7 @@ jobs:
 
       - name: Post comment on failure
         if: failure()
-        uses: Homebrew/actions/post-comment@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/post-comment@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           token: ${{secrets.GITHUB_TOKEN}}
           issue: ${{inputs.pull_request}}
@@ -508,7 +508,7 @@ jobs:
           (steps.approve.conclusion == 'failure' ||
            steps.wait-until-in-sync.conclusion == 'failure' ||
            steps.automerge.conclusion == 'failure')
-        uses: Homebrew/actions/post-comment@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/post-comment@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           token: ${{secrets.GITHUB_TOKEN}}
           issue: ${{inputs.pull_request}}
@@ -549,19 +549,19 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           core: true
           cask: false
 
       - name: Configure Git user
         id: git-user-config
-        uses: Homebrew/actions/git-user-config@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           username: BrewTestBot
 
       - name: Set up commit signing
-        uses: Homebrew/actions/setup-commit-signing@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/setup-commit-signing@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
 
@@ -631,7 +631,7 @@ jobs:
 
       - name: Push branch
         if: steps.commit.outputs.changes == 'true'
-        uses: Homebrew/actions/git-try-push@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+        uses: Homebrew/actions/git-try-push@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           directory: ${{ steps.resolve.outputs.brew_repo }}
@@ -643,7 +643,7 @@ jobs:
       - name: Open pull request
         if: steps.commit.outputs.changes == 'true'
         # TODO: Pin a released Homebrew/actions commit and add its version tag.
-        uses: Homebrew/actions/get-or-create-pull-request@b4c226ae32acab42c7c2c0745ad224a1e9958022
+        uses: Homebrew/actions/get-or-create-pull-request@b5774e604ae5b43db5b6eb59a831cb604f1ce660
         with:
           repository: Homebrew/brew
           read-token: ${{ steps.app-token.outputs.token }}
