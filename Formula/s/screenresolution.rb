@@ -23,6 +23,8 @@ class Screenresolution < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}"
     system "make", "PREFIX=#{prefix}", "install"
