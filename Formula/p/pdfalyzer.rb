@@ -83,6 +83,8 @@ class Pdfalyzer < Formula
     sha256 "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "yara-python"
 
