@@ -35,6 +35,8 @@ class Pyperformance < Formula
     sha256 "dd93ccfda79214725293e95f1fa6e00cb4a64adcf1326039486d4e1f91caaa62"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
