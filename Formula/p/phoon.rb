@@ -28,6 +28,8 @@ class Phoon < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "c14a5311b93a01cfe4857784708ae9e6397525c07b07ca34f26b58d5dddc6f93"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "phoon"
