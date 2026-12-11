@@ -11,7 +11,7 @@ class QtMariadb < Formula
   end
 
   bottle do
-    manifest_sha256 "0b3e080e10d55558ae84fc086438a4f68cefd8a8fef242d199e5d8345dd674cc"
+    manifest_sha256 "1b187d089020190fabe9c9cf42ddf05d5eb49779c361fa3ffc91461deb52c868"
     sha256 cellar: :any, arm64_golden_gate: "071bc10d8ad1b3d4a26c163d3f1cf8c91cc7b9d32d70b42826938f73567cc1ea"
     sha256 cellar: :any, arm64_tahoe:       "65c40ba73004e67f3db5c2af78559379aca39402c67d6414de7429f94ca9b6aa"
     sha256 cellar: :any, arm64_sequoia:     "5c53afd34b36360f729929cbbe274fec1c859391a93878d894c384ea9f7c7b6e"
