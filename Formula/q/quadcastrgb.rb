@@ -26,6 +26,8 @@ class Quadcastrgb < Formula
 
   depends_on "libusb"
 
+  deny_network_access!
+
   def install
     os = OS.mac? ? "macos" : OS.kernel_name.downcase
     system "make", "OS=#{os}", "quadcastrgb"

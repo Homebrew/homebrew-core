@@ -35,6 +35,8 @@ class Qtvirtualkeyboard < Formula
   depends_on "qtmultimedia"
   depends_on "qtsvg"
 
+  deny_network_access!
+
   def install
     rm_r("src/plugins/hunspell/3rdparty/hunspell")
 

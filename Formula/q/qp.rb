@@ -29,6 +29,8 @@ class Qp < Formula
     sha256 "d50e6a6d5111a27a5b50c2b173d805a8f680b7ac996aa1c543e7b855ade4681c"
   end
 
+  deny_network_access!
+
   def install
     mkdir bin.to_s
 

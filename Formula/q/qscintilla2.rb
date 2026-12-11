@@ -31,6 +31,8 @@ class Qscintilla2 < Formula
   depends_on "python@3.15" => [:build, :test]
   depends_on "qtbase"
 
+  deny_network_access!
+
   def install
     args = %w[-config release]
     if OS.mac?

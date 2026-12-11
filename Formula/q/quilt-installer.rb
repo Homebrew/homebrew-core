@@ -23,6 +23,8 @@ class QuiltInstaller < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     libexec.install "quilt-installer-#{version}.jar"
     bin.write_jar_script libexec/"quilt-installer-#{version}.jar", "quilt-installer"

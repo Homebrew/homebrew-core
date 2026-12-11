@@ -28,6 +28,8 @@ class Qbs < Formula
   depends_on "qt5compat"
   depends_on "qtbase"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DQBS_ENABLE_RPATH=NO

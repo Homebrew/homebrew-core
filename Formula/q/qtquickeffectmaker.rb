@@ -32,6 +32,8 @@ class Qtquickeffectmaker < Formula
   depends_on "qtquick3d"
   depends_on "qtshadertools"
 
+  deny_network_access!
+
   def install
     # FIXME: app bundle is broken as CFBundleExecutable doesn't match after rename
     inreplace "tools/qqem/CMakeLists.txt", 'set(EXECUTABLE "qqem")', 'set(EXECUTABLE "Qt Quick Effect Maker")'

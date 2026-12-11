@@ -30,6 +30,8 @@ class Qtquicktimeline < Formula
   depends_on "qtbase"
   depends_on "qtdeclarative"
 
+  deny_network_access!
+
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
     args << "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON" if OS.mac?

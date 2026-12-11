@@ -42,6 +42,8 @@ class Qtads < Formula
   depends_on "qt@5" # Qt6 PR: https://github.com/realnc/qtads/pull/21
   depends_on "sdl2-compat"
 
+  deny_network_access!
+
   def install
     args = ["DEFINES+=NO_STATIC_TEXTCODEC_PLUGINS"]
     args << "PREFIX=#{prefix}" unless OS.mac?

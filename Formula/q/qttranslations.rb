@@ -26,6 +26,8 @@ class Qttranslations < Formula
   depends_on "qtbase" => [:build, :test]
   depends_on "qttools" => :build
 
+  deny_network_access!
+
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
     args << "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON" if OS.mac?

@@ -27,6 +27,8 @@ class QtMysql < Formula
 
   conflicts_with "qt-mariadb", "qt-percona-server", because: "both install the same binaries"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCMAKE_STAGING_PREFIX=#{prefix}

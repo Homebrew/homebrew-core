@@ -45,6 +45,8 @@ class Qtquick3d < Formula
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
 
+  deny_network_access!
+
   def install
     rm_r("src/3rdparty/assimp")
 

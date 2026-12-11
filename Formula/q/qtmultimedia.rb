@@ -61,6 +61,8 @@ class Qtmultimedia < Formula
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
 
+  deny_network_access!
+
   def install
     # Allow -march options to be passed through, as Qt builds
     # arch-specific code with runtime detection of capabilities:

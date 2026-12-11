@@ -26,6 +26,8 @@ class QalculateQt < Formula
     depends_on "mpfr"
   end
 
+  deny_network_access!
+
   def install
     system formula_opt_bin("qtbase")/"qmake", "qalculate-qt.pro"
     system "make"
