@@ -10,12 +10,12 @@ class Cloudsplaining < Formula
   head "https://github.com/salesforce/cloudsplaining.git", branch: "master"
 
   bottle do
-    manifest_sha256 "330d1ef49076e75e9224a1631f56ea53ada268cf5acd86cc5ddd6a08b2e63f65"
-    sha256 cellar: :any, arm64_golden_gate: "2c42862d6c2c204bdec821b241322c7aee058b644dd992315f235d77da8404f6"
-    sha256 cellar: :any, arm64_tahoe:       "f652c0c8e81031b86f2e7be763ac613887003c8e7be51720beed998200eac0a3"
-    sha256 cellar: :any, arm64_sequoia:     "b8a57c10b1754b4bc0f59b6bb14f4a4d75c2abcf1343b783fe01aa0e4a2fff7c"
-    sha256 cellar: :any, arm64_linux:       "5465409c4cb6f11d35a30e22bc532134319b53b6328babdf4f70bcad32ac7b9c"
-    sha256 cellar: :any, x86_64_linux:      "03e878f9e22f814a69070707ffb60a4257a184fb2a9784d4ecc2f07fcb06d9aa"
+    manifest_sha256 "727c6f1353d9c708179f4c775f32a2ccdd90a24a8df4b31f0e5fbb816c20fc3e"
+    sha256 cellar: :any, arm64_golden_gate: "c8901dfc42c5d3feaaada73b20d416b95eb743d25d3b45114438b819f68aae3f"
+    sha256 cellar: :any, arm64_tahoe:       "d0f4c6d4ce79659424187d6c738256b0f0700f7e641940db2d6fdf3e0781720e"
+    sha256 cellar: :any, arm64_sequoia:     "2b0770969c9057e24812e3559f06661e26584bff33db352432c9673f537d2a88"
+    sha256 cellar: :any, arm64_linux:       "7cc314b3217745c7b20b575d0628e05a5951480e0d1f41800ddd643682c33cb1"
+    sha256 cellar: :any, x86_64_linux:      "6a180cd100feaa2469ec726b90d50fba4b1a78ce6310cdfc16062780bdd38c16"
   end
 
   depends_on "rust" => :build # for meteorjson
