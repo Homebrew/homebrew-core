@@ -7,7 +7,7 @@ class Kirimase < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3a187bb41219ff2414e201a493307ce1cc02fa9ce3a56bb96e8eb514a2555d6a"
+    manifest_sha256 "233f5e0d1492eaceb4337364d1b6c3532c6cd143cdbb42689d5957818e320f2f"
     sha256 cellar: :any_skip_relocation, all: "576a94fbed2383917bc82e212abf02911902a14668878dbfb747743dda5aeaf6"
   end
 
