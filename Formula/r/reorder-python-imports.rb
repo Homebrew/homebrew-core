@@ -20,6 +20,8 @@ class ReorderPythonImports < Formula
     sha256 "83af69ba9d4d05dd15146848d7b2cfa900a8f5cc81f26693688af73e8b199497"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
