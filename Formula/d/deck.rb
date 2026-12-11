@@ -7,12 +7,12 @@ class Deck < Formula
   head "https://github.com/k1LoW/deck.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0407b762d5dbc5dc3bb18305adbdfe6e6e7fcc6d5ab3fc7e570e47a980c1cb2f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d8bfa143c808c613f594b474b56742d266e3bc72d65e327b477e81908b806b57"
-    sha256 cellar: :any,                 x86_64_linux:      "52a166be3629ce37ee7e9a05bf8e1a988684e6f83f2d5f615ed0ab92f488d111"
+    manifest_sha256 "cdb9821afbe2bd2ad7053d41f95540470e43ab4e0aa4b4ffb54b2cc315fe2f28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5dfac0cc10e78cd5b76dd641137af996c6e8b85b7ae92cb556116294f4af5fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5dfac0cc10e78cd5b76dd641137af996c6e8b85b7ae92cb556116294f4af5fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5dfac0cc10e78cd5b76dd641137af996c6e8b85b7ae92cb556116294f4af5fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d74fe9a8ff396045357b88ee1cf0ef545d1e8c5eb906bdaf134014cf58a5af6d"
+    sha256 cellar: :any,                 x86_64_linux:      "4f1ccceacec3c3ceeb258fe49a335e644b07d22bbfbbcdba2fbc87af96dfb3a7"
   end
 
   depends_on "go" => :build
