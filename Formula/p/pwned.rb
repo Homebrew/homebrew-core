@@ -14,6 +14,8 @@ class Pwned < Formula
 
   conflicts_with "bash-snippets", because: "both install `pwned` binaries"
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
