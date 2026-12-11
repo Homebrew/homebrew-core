@@ -17,6 +17,8 @@ class Samurai < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "e94dd3b80ffbddb9853e86dcaf2a8ee4a4031b00eb7a3f9d587cb34c4f9e8aaf"
   end
 
+  deny_network_access!
+
   def install
     args = ["PREFIX=#{prefix}"]
     args << "LDLIBS=" if OS.mac?
