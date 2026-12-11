@@ -7,7 +7,7 @@ class Bagel < Formula
   head "https://github.com/boostsecurityio/bagel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a8cd38330073daa6b416254553155afc133009fdc85fd2242c826f1c5aa3c827"
+    manifest_sha256 "0ce2e306e8276d5f6b8b67505336f570f2c94f72c2e600e2ca91efa666fda0f8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32c40e17301023403b42f5a8079d86b99de5108aa4fb8c7ac869038637958325"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32c40e17301023403b42f5a8079d86b99de5108aa4fb8c7ac869038637958325"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32c40e17301023403b42f5a8079d86b99de5108aa4fb8c7ac869038637958325"

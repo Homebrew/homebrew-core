@@ -8,7 +8,7 @@ class Base16384 < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e969e4f5cc6e8ea5b3ee25dcf75843eee0e945b1a1fd018c1e5187867edf8437"
+    manifest_sha256 "2fa04ebabe7e471f3cb1b4ab381df81701cd6a3f710293b71a3d80e05b643917"
     sha256 cellar: :any,                 arm64_golden_gate: "98f9aee8f1e4bfb899e773100ad4f11f5ac64218751c8894dfe356287cefc025"
     sha256 cellar: :any,                 arm64_tahoe:       "1f5f8def255ca57e635603ef572bb652a7920bae85be2e2c84a13c446d6d4615"
     sha256 cellar: :any,                 arm64_sequoia:     "deeb2188d7479f513249484059fd1de2adbeeecc433b5017bd352ca29328d9c4"
