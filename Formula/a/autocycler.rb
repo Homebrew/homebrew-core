@@ -7,7 +7,7 @@ class Autocycler < Formula
   head "https://github.com/rrwick/Autocycler.git", branch: "main"
 
   bottle do
-    manifest_sha256 "49260691a6ae0e6d4fd3c8e5b97b20cbc98328d142adf2251eb27a79fbd269df"
+    manifest_sha256 "b6ac39538b06fa9f8108273f012f8572b0548bd15946d8929c93cc672fb10070"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ebab08f0e10df08923e12088090eea7adf9f9e28b74e008d9d6fcfdcf0ea6cd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f1ca27a3453cbb9d4596fc0bf00e0aee3bc1fb84d2df61ae6ce0c6d617ccc46"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6b1f3a081c78b07b400639c08a3c65d69e96b7db574456f935cc61788600b4a"

@@ -12,7 +12,7 @@ class Autotrace < Formula
   end
 
   bottle do
-    manifest_sha256 "9d700bfd8cfebc0070d853b616c1a3e453c8447d0c23f8045202d6c6cb740021"
+    manifest_sha256 "7d32b9b734c157717f9842c18fcc8045b63a5f4329b45584d2e87c27917c3e6e"
     sha256 cellar: :any, arm64_golden_gate: "56cf20268ffa700dde79aaa68d0d7c00095e8a7b581b956d6d1c1a75b84de30b"
     sha256 cellar: :any, arm64_tahoe:       "120c3f4a6697ba8fbdbc23197f5429b248c495c11b9f5bfa99c104387f85dbc0"
     sha256 cellar: :any, arm64_sequoia:     "fc5843a2482309f8c3251a05292360732d21654d4502acc0b86370ea0eab48f1"
