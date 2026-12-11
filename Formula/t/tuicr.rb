@@ -7,7 +7,7 @@ class Tuicr < Formula
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
   bottle do
-    manifest_sha256 "90419221bdb168d0d127ec8f30267b204a6f4c3336e8e1f606bb72e7b7ddfce7"
+    manifest_sha256 "421c7219ae8f78c4e0b7c089a4d0ab3635f98408996dcb441cc1ad1444285b4c"
     sha256 cellar: :any, arm64_golden_gate: "ac6a5bd791fc2012f09c9188b823a306c9c65fefca0560e2373a5fb0e6b0ad45"
     sha256 cellar: :any, arm64_tahoe:       "d4edd1b068487aedf6d97656c5d894659635e6cce657609ee044e368101a9a00"
     sha256 cellar: :any, arm64_sequoia:     "4624ea2591a6516f53a31ad1bcd3a213a1e2e19994521ddf614b273d33716b59"
