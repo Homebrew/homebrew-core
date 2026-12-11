@@ -7,7 +7,7 @@ class GiteaImporter < Formula
   head "https://gitea.com/gitea/importer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "63a12cc2381e9827a40070bcfc2b3db8444cef722ac746cfc55001876ef07a35"
+    manifest_sha256 "ea65ed5c47a58ed0fc43b91e58ad2d82ea5cf15fffd43e5abd38b5723ec71dd8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "90402b0804baa7c5362233f0b71faedc778dc9aa4200246bf34b686a885b6cd6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "90402b0804baa7c5362233f0b71faedc778dc9aa4200246bf34b686a885b6cd6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "90402b0804baa7c5362233f0b71faedc778dc9aa4200246bf34b686a885b6cd6"
