@@ -13,7 +13,7 @@ class Tesseract < Formula
   end
 
   bottle do
-    manifest_sha256 "291c51ef84c2d853be88ec58a94431484b3616f295fefd2bc6815356ecb038ee"
+    manifest_sha256 "f53ca481153d44e46081096c3dc1484dc8330cb00bd442bca636b664c051d052"
     sha256 arm64_golden_gate: "35d49fe46e9d4ccd937c78f9f87141a4c6cc4f1761ed0be23fba13dbcc2e6a45"
     sha256 arm64_tahoe:       "a001de99294eb1b94508759e434ee58315b7060851e23ac14f40b18f049658b8"
     sha256 arm64_sequoia:     "14d926e272b15e66c191a55f51a142b5bee5c4174dea1ad5f37bbd37468ee850"

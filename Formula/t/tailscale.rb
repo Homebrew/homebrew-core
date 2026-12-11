@@ -13,7 +13,7 @@ class Tailscale < Formula
   end
 
   bottle do
-    manifest_sha256 "617207ef4fb3c75e97f50451c85d2f5060a5feb20a8a879ebae7151d00f0814d"
+    manifest_sha256 "f0b1809cf7059c48885185de493e1d38362f834adab085445b452b9449717e22"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5086f9a5c5ae0ff25112acd026bec99ad9d57d6603c4e10e684ee13e829ede6f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "774b4c990c23aeb19b41291e9bca808a9154f3976fca233faca557556b9fe0f2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f33782cd09d795f10599fe8d4b07a89a6e85c7d0582d019e9b7b1f44ffef4e5b"
