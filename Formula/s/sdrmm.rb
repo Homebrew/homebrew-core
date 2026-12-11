@@ -1,8 +1,8 @@
 class Sdrmm < Formula
   desc "Modular, client-server software-defined radio"
   homepage "https://github.com/Newspicel/sdrminusminus"
-  url "https://github.com/Newspicel/sdrminusminus/releases/download/v2.5.2/sdrmm-2.5.2-src.tar.gz"
-  sha256 "d02216d4c8ed46b946caf0e28da3e8da0c9916d9586e3c4d57d8bf41e3c93ca5"
+  url "https://github.com/Newspicel/sdrminusminus/releases/download/v2.5.3/sdrmm-2.5.3-src.tar.gz"
+  sha256 "ea263101accda0d5fddb24a368246f69ba4b9cb436596c279ba4101c58ce2db7"
   license "AGPL-3.0-or-later"
 
   bottle do
