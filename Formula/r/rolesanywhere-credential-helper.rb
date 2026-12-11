@@ -1,8 +1,8 @@
 class RolesanywhereCredentialHelper < Formula
   desc "Manages getting temporary security credentials from IAM Roles Anywhere"
   homepage "https://github.com/aws/rolesanywhere-credential-helper"
-  url "https://github.com/aws/rolesanywhere-credential-helper/archive/refs/tags/v1.8.6.tar.gz"
-  sha256 "a453a164579887d4f72fd3456f48fd00f182a217664843503bc9ec921674f6ef"
+  url "https://github.com/aws/rolesanywhere-credential-helper/archive/refs/tags/v1.8.7.tar.gz"
+  sha256 "4b8f70649f5ba78059a13286531d78b5290e297e48f7b49ce87ebc4e18f443f6"
   license "Apache-2.0"
   head "https://github.com/aws/rolesanywhere-credential-helper.git", branch: "main"
 
