@@ -13,7 +13,7 @@ class Simdutf < Formula
   end
 
   bottle do
-    manifest_sha256 "473adfa6341d0c75e0bae8c879ab9c17cca9d3376d2d5274d7fcc3d1da696e61"
+    manifest_sha256 "6c399a143c1f74cdf7a4f97d0056f37b2ff7750d21dcaf343e6768a04639470d"
     sha256 cellar: :any, arm64_golden_gate: "41f84bf331a2bc76eeefaf0d8e1ee0115786144b08bb0c1c186d803ae40e15af"
     sha256 cellar: :any, arm64_tahoe:       "8c4f2a220fda73ac9368fc241a5c5ca45fd82813405bb036431930c5f3a1348d"
     sha256 cellar: :any, arm64_sequoia:     "c4ca0f8260b744eb09923a7f9c84188de22ee51d30c1a6a13bcbb70172ca57de"
