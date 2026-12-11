@@ -24,6 +24,8 @@ class Spiped < Formula
 
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     system "make", "BINDIR_DEFAULT=#{bin}", "MAN1DIR=#{man1}", "install"
   end
