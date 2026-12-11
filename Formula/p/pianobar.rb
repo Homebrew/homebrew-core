@@ -13,7 +13,7 @@ class Pianobar < Formula
   end
 
   bottle do
-    manifest_sha256 "d5d193a3f09c11bc0c0f03dc1dc71fd0578be7d4dd4b57d0f214e295abd31e7f"
+    manifest_sha256 "8e5b4cd427045b75a63a0ad3b2097216d126d49a9e88064e64e4c8468fe5a584"
     sha256 cellar: :any, arm64_golden_gate: "1fea7d014ba37cb4341a78399595fbc652908082281d25a03ca3db69d55b7021"
     sha256 cellar: :any, arm64_tahoe:       "f62296d8fd71f82628da75780e6edba714b3f197024aacb199598cd8d5a483c9"
     sha256 cellar: :any, arm64_sequoia:     "3ee33cd45467567f4b13581d585dc9aeea78077d9e2232d1bbf7b2f8f4e8663e"
@@ -30,6 +30,8 @@ class Pianobar < Formula
   depends_on "libgcrypt"
 
   uses_from_macos "curl"
+
+  deny_network_access!
 
   def install
     # Discard Homebrew's CFLAGS as Pianobar reportedly doesn't like them

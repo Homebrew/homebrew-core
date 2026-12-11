@@ -6,7 +6,7 @@ class IkeaAvailabilityChecker < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "2b8695e8249b5d992093e5648695de755437d6e2bcd446db5d9ea869588b0a2f"
+    manifest_sha256 "1840ae364dd716c9d5e3ac31d5d32619a96867cfac7573262f0c03d90b258b99"
     sha256 cellar: :any_skip_relocation, all: "c7fa56760b11197250e879b3a9254815b13753a95587dc522313fccc5b341fb6"
   end
 

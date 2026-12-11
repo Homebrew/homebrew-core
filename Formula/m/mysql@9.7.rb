@@ -12,7 +12,7 @@ class MysqlAT97 < Formula
   end
 
   bottle do
-    manifest_sha256 "bc14f3653584d8112c63d515142e3bc1c2569a8b10aba1d4a8768a9317b9f619"
+    manifest_sha256 "a81ec74cfeb6202ba56f23541d9836c403df0cfad2b8fba27702c35021e25ccb"
     sha256 arm64_golden_gate: "aea3cb5d54b2fe6b393f009203555f9dd66b7c730bb4b56cef1222d0ecf39982"
     sha256 arm64_tahoe:       "537bf26c1d22db6cd7c861de49c0c45a205e5630288aed615d60d035d5ad87b1"
     sha256 arm64_sequoia:     "1963d0f50fec360a1bd5e68380fbe6cb47b537cf88970f94b120074be2bb3a2a"

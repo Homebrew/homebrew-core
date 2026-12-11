@@ -7,7 +7,7 @@ class Qpdf < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e0183f79453118eb5447c6dfb79f1323501dcabc07cadb98f1bc0713791dc811"
+    manifest_sha256 "55f4fd9ad2cba87a9edf30b31edf1a570f84d3c50c67df583674f1e5cea42d7b"
     sha256 cellar: :any, arm64_golden_gate: "74ed1d40ee3c1bc20ea4c4653af5fc5fc89b98f12afd7dca1d6326d93596e2b7"
     sha256 cellar: :any, arm64_tahoe:       "979ec94e0f909d843024b8eee79643769f52b4d217cf763e5326b4c502161230"
     sha256 cellar: :any, arm64_sequoia:     "32f6aa9b5527a7e585d4e82081e8d07806ce14ac618b825bdabdbedd4e11f03a"

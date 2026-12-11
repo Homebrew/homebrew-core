@@ -6,7 +6,7 @@ class Liblouis < Formula
   license all_of: ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
 
   bottle do
-    manifest_sha256 "7b8c521fda296c1f2d6885f1b7f45c1b60349552c6842974760280ee9e8c9f0f"
+    manifest_sha256 "002f70721d7b16747ce57da29479a4d0d25ecc8555148e9021225cd15c1a7a98"
     sha256 arm64_golden_gate: "74b4c76c1531bd25e392b93297dcaad6cf9c3b3c60e0c7c384a1c20b9b503704"
     sha256 arm64_tahoe:       "d5b9ab117e98d25ee4001326b9c5eaaafd1b990d976001e7554a4e681a8f6fc4"
     sha256 arm64_sequoia:     "b27c80f0c5568daf7c2025776cc0af58d77ed6ea5a209408870921bade5852fc"

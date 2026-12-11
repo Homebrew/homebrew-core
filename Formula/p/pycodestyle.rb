@@ -10,11 +10,13 @@ class Pycodestyle < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3a020f6f80e836a658fa457d8abeaacc6d73864b42d4f9b3ed56ab78e9f4e160"
+    manifest_sha256 "290a1269794a52503e6ab200737b05163062f2960dfb5d88a257127b20b4ee09"
     sha256 cellar: :any_skip_relocation, all: "23bba1a658123f9af07884ad7525f0226fc61b13e2941ce4434bc291321f56c3"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

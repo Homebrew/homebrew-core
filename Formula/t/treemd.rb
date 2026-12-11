@@ -7,7 +7,7 @@ class Treemd < Formula
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d1ee47008db8a390a37f14ba5384c1bebff512205ee0a939dbbb237b92247868"
+    manifest_sha256 "74252ac7c0a60c6ce63184bd5d0a982caa34bc818fedde463301853965284ebf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1425c9ce08fd7c88ce434e4a35108dab7f0f254792e7b79228bef7e3c58b7699"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c7104d7fb88bffb96278d0e116a36b0bf0618683a8049cc44b233ab12220b4f2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0dbce0c00c17ee7330a15237b356711c83f6320daa9718dfd22b3b61895ff26c"

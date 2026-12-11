@@ -7,7 +7,7 @@ class Parlay < Formula
   head "https://github.com/snyk/parlay.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c4616ca4167f58880c5ca832840b40a43b4b35d538370d764b88229910ea3fc0"
+    manifest_sha256 "c7f954ae7cef8ae3d890c7e40ac0620d6aa249ad262273ea71029873579db5ad"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f489bfdd0cef8da935dda4e2ceffc03060ee0cf9a22d137c02ed73fef0d1b060"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f489bfdd0cef8da935dda4e2ceffc03060ee0cf9a22d137c02ed73fef0d1b060"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f489bfdd0cef8da935dda4e2ceffc03060ee0cf9a22d137c02ed73fef0d1b060"

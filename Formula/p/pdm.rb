@@ -9,7 +9,7 @@ class Pdm < Formula
   head "https://github.com/pdm-project/pdm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b6a27d16eae4a6b5243d8c2dff098c5876b629f454a28d6664aa1f39166a6995"
+    manifest_sha256 "f1d9f6bf02bab0977dc1fc9c4cb4a6672d786fabaef080b8bfeb80c212472fad"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a51e86036209c412ed07af75770508ccfaa45c86585fd08389270c68f4b55d7c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f90f905a312af22f1b76f08354df94ca7558d180972ebce858c189d69bdeb7e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae77b82470f93f443c579a6befcfb9a043cee6469a8f67e8f547ac48d6873fb5"

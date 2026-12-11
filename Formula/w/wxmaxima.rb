@@ -12,7 +12,7 @@ class Wxmaxima < Formula
   end
 
   bottle do
-    manifest_sha256 "372e4558ce845794151eabbc909396ffdf96fc33a425131b99e43cd3453b9f7f"
+    manifest_sha256 "43f31fcb7ea7d6640e096294a18bf79c790048f42dcc17d68699570e27ea4ad6"
     sha256 arm64_golden_gate: "0cd8d3eab1a02758375334b65849ac626264b22cc200f64cdafce1b5d45ef95d"
     sha256 arm64_tahoe:       "5585a5a801544b50a9334f13cfb43c70f4711e73695d47ee9cdfd1b0cf089c89"
     sha256 arm64_sequoia:     "30038517ffc35e58712fc33e3809e597f94adb68f7f90bb2990d2e86226b4989"

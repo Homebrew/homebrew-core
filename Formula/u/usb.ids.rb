@@ -12,7 +12,7 @@ class UsbIds < Formula
   end
 
   bottle do
-    manifest_sha256 "e22fe2a84909fd894c4e09391501244135ad471ebfd3be3b00928d3d4d9be009"
+    manifest_sha256 "6a4333ff49cadafb8effbdd8b25fb022f4f3c94d7c26df46b7acefda370b62a4"
     sha256 cellar: :any_skip_relocation, all: "ff5a989ae95954f0e88395677498ab436be9913051f627ef709a8b6594bcf0a5"
   end
 

@@ -13,7 +13,7 @@ class Luau < Formula
   end
 
   bottle do
-    manifest_sha256 "e7742c9db492283264d793b7ee50070d588a1e5cc8d0b38cff18177f4302039a"
+    manifest_sha256 "bd16c78fcfd53ca44b25bf7a71b28fa6fc30c98a522adc487a01142cf5ad200e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a6b764490f392eee80d89b92778d7e3a2261756981e4b47d25ab67aafc4339c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b61eec8f7847910d4e99398f7af9ce000bb0b6486a4db0ee33dcd710829b4c06"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df25824cfed449852d13f9c8189d083f827a5ae69ffb6646c9b73ada9c49ef09"

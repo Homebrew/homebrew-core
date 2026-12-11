@@ -12,7 +12,7 @@ class Visp < Formula
   end
 
   bottle do
-    manifest_sha256 "9f4587798b0eb74b6e0c5f8afded50d6573adab03c5253133388609c418f3755"
+    manifest_sha256 "391da577d44f0f349df1f25f35a94b4280ad92fa8912aa153aa18b24f555764a"
     sha256 cellar: :any, arm64_golden_gate: "2dfb5d4acb5a18002ce37035a1576ca45375edc4b72d45d3345cde0d1b91ed5d"
     sha256 cellar: :any, arm64_tahoe:       "27b6593dad57393f1aca07fbde2b317e06b03c2fecaff784753c3c2ebf3e6731"
     sha256 cellar: :any, arm64_sequoia:     "bbde8ffa7c1f0698f170601255e599eb228d53761e48fb1c1944f589cdd68e61"

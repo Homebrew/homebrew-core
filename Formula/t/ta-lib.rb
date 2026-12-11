@@ -6,7 +6,7 @@ class TaLib < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "75eaa7eee44b8866476c26a2a4579f212f75f9e4a90d027550efb0da8199ead9"
+    manifest_sha256 "40836b028a10a0dd651373d7db501a910e3e35cda8f867dfd1e76e3e1c508128"
     sha256 cellar: :any, arm64_golden_gate: "2ab315ad12e8f83c3082e1f862fecc12044c5afb40fc7a5369ed845a4c08f2e9"
     sha256 cellar: :any, arm64_tahoe:       "6bcb728cc650c9cce8a035947c465a537786608ea082c1847188a6b67af96994"
     sha256 cellar: :any, arm64_sequoia:     "7bbe109ead4fd8bc5b6e04a1be77ea808429d70e7b2a5980b5d15bbaefe9e13c"

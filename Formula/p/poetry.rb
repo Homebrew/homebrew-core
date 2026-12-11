@@ -238,6 +238,8 @@ class Poetry < Formula
     sha256 "55003624ea1d4a0e769d803892dd66697fb485f1aab7269dfcfab68ea5bd72f4"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     without = OS.mac? ? ["jeepney", "secretstorage"] : ["xattr"]
     virtualenv_install_with_resources(without:)

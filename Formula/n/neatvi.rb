@@ -8,7 +8,7 @@ class Neatvi < Formula
   head "https://repo.or.cz/neatvi.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ec3928157b52c7f2213554d75645d72f005d5549bb1bbbe39fa7b6c33449e1c2"
+    manifest_sha256 "8f44b0c02305452d9cf354cbe7fe792fa86badfed864bdefaa10d83ee2d8701a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6aaf7668d0eec16a01c2fda8b53d14eb84a3c7c4fc2e5e601c0fc89fc4ff50a9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "093a19fbc9af472d4847a0f85aadf91409801e3ea55140a4d37b4f1237fc6927"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8a67c8ee1f6d387d9dc720b3a8cb09f2ad035661e14e3c3be9384cc60f8a501"

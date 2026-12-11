@@ -8,7 +8,7 @@ class Stdman < Formula
   head "https://github.com/jeaye/stdman.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c2b23dffddd20510380e5eaafd72dceb6ddc866078a8ca8288ea84b180013f63"
+    manifest_sha256 "501b492a500df66c6515528de02dc59066d8708594d430cd8d575a10746bc5f9"
     sha256 cellar: :any_skip_relocation, all: "32e372fa9a6781f4c6314b63bea66cdba18b8547bad9bbff657564217a3e1643"
   end
 

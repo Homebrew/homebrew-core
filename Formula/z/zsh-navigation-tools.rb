@@ -8,7 +8,7 @@ class ZshNavigationTools < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3049edfa80132873cd4406dc269693104b9016c136c11b37900b1c5ec7ecb8be"
+    manifest_sha256 "01b88e4eb99704072bfda3b5cb09904bea012a99e25e6f39803fc171cb103fa7"
     sha256 cellar: :any_skip_relocation, all: "7f766c2aecf317bed6dcbbe7e5c2f93dd96789e59831fc19195993fa68258978"
   end
 

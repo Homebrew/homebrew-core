@@ -7,7 +7,7 @@ class KubeBench < Formula
   head "https://github.com/aquasecurity/kube-bench.git", branch: "main"
 
   bottle do
-    manifest_sha256 "be02bcb63d1943d888516e4d66ff9f67d54a01537dcb013fa59f975e5ae79497"
+    manifest_sha256 "60fed9b723d2bc71ce0cd8f93b0011d8b20fa2d40e6f9f51f2e09a36921bf2da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30631c1b9e674a1f6af0895d906cb3028f7f4f6afc523e4c587419f99814000c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30631c1b9e674a1f6af0895d906cb3028f7f4f6afc523e4c587419f99814000c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30631c1b9e674a1f6af0895d906cb3028f7f4f6afc523e4c587419f99814000c"

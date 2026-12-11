@@ -13,7 +13,7 @@ class S2n < Formula
   end
 
   bottle do
-    manifest_sha256 "b7b0de32110a4d6970368defd1796bc10605d15bfb02dfda3da3d80afc56fc83"
+    manifest_sha256 "dfa0648aa44783e2ba6e8756d40b67af329b111213984f6eba308768d9366517"
     sha256 cellar: :any, arm64_golden_gate: "fc5ab5636834e1846cbcc62bae8ad256742ff7bf2bb42562a6589730a66bd26f"
     sha256 cellar: :any, arm64_tahoe:       "5d0f9c4cfca3d03e18f7db729ff9b5ddfa51356c0f70753f6db423f4bd929be4"
     sha256 cellar: :any, arm64_sequoia:     "048504934da4fb7577dfd2c09c988223d93196b4478d295bc59b511c5c6b754b"

@@ -8,7 +8,7 @@ class GoBindata < Formula
   head "https://github.com/kevinburke/go-bindata.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f395774352b1fb86f3950d3fb7207ed9a755ff32f7c43182951319a724fc30f3"
+    manifest_sha256 "2eb6af3edbef5fc6bb726e70ef687aa82a3a6d2186a077c39bb89732b251151d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "058b6fa15d814718fb8f34f26bdeb064a34582f6e8ebce6d7235c222ebf89137"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "058b6fa15d814718fb8f34f26bdeb064a34582f6e8ebce6d7235c222ebf89137"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "058b6fa15d814718fb8f34f26bdeb064a34582f6e8ebce6d7235c222ebf89137"

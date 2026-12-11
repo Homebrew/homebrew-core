@@ -7,7 +7,7 @@ class Pastel < Formula
   head "https://github.com/sharkdp/pastel.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b0adc155be0fc80120bda58533bc4fbb25ca4a8fc97355d066d3404f5cd0eec0"
+    manifest_sha256 "4e22234d501573b2afd669e0eb24a12da82eea6ed903e7d9c936e0f824f89dcb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5ab011ec8f386db932541a48b56fe925427aafe3a7eb7b67a53b6896e9d2e1b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89d06442647a10897cd8bc0bbe66f4d30ab81783a4621318bf1bacd4fdba2173"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72f9eefc623c703f761ede7bc3788e58af4ef92faefae6afbf546825d33d1e36"

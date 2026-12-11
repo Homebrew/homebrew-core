@@ -8,7 +8,7 @@ class Molecule < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ef59ee65be9a4c18d12029a67d7dddc8c918dea6a0b2756560c423318d2775c7"
+    manifest_sha256 "95c7198e6d86862c3fce3fa966bd8b5056401cfba11e3a3f2ad8ee09200f786c"
     sha256 cellar: :any, arm64_golden_gate: "c8267ca098d3ffe912ddea3dc55cd53cd0cfacf3582d15a985da20e14cd088ce"
     sha256 cellar: :any, arm64_tahoe:       "5523683144ad58d962768c0e6f606fba6bf428cb922b2c8c550cf9c20af77879"
     sha256 cellar: :any, arm64_sequoia:     "a1d78b46a862fd9eeb301d819481856cceaea2f317724b49d86e8af873bf9d62"

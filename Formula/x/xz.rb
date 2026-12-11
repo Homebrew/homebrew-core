@@ -13,7 +13,7 @@ class Xz < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "a3e564de442172399d328bae3ed2f853edd2c504e64dcfc3baa6e6b8b29d1c6a"
+    manifest_sha256 "c483ef0168b0dd53c7252e67b0ba8a56bbea6b4a63b42d8263c2d1c9c627c91f"
     sha256 cellar: :any, arm64_golden_gate: "39fe47cad9e769942d14213adb4a58823a6b71670563a2a4b3d1434f315e222f"
     sha256 cellar: :any, arm64_tahoe:       "58830f1135725271937d2a70246d6dfc63dc87212a55d0722709798f9a12686a"
     sha256 cellar: :any, arm64_sequoia:     "b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd"

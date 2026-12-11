@@ -8,7 +8,7 @@ class Pytest < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "60c536eb8d0106ec7c53a7009d0a49729c10e8c1ee0ddf8ef288cadc78103eb9"
+    manifest_sha256 "e696b4942bc9aa586c483514038d15e8cbc45eb38ef6db8efc28b4a81183e608"
     sha256 cellar: :any_skip_relocation, all: "5653d2243b8266c4381255f8a5d1cacf96e4d241c5f8a48045b8a833c572bd69"
   end
 
@@ -33,6 +33,8 @@ class Pytest < Formula
     url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

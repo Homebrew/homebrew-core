@@ -6,7 +6,7 @@ class Vtsls < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "af8f587274f6f8b07b5534c3adbfadc56df500c329480d2975215baeb8bd07f7"
+    manifest_sha256 "ed9880599b43cbe6f75cd753ff8881cf6d1a2937481183a4aa86de6b562ebc35"
     sha256 cellar: :any_skip_relocation, all: "de419b0bdd589e5c05682892abd17adef45bda4568a150001a326cdcddc0659d"
   end
 

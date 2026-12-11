@@ -14,7 +14,7 @@ class Parallel < Formula
   end
 
   bottle do
-    manifest_sha256 "b159bf9d65b1905e5f5bfb640b718e1fe768f7be9b80024bec409a5b1940d039"
+    manifest_sha256 "da25f3081d779c4dcee54ca1dfb768dd940a0b6804169d030d6789071d142b1d"
     sha256 cellar: :any_skip_relocation, all: "225c44427b24ac8ae6d3b6f2964fa5f84e277a3b7fd868a0024b8f9a28388ec5"
   end
 

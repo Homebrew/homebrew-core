@@ -11,7 +11,7 @@ class Limine < Formula
   end
 
   bottle do
-    manifest_sha256 "817616c8d3df927a091a74f848b7b388e1bdb65919b42d010e6a59580a26b592"
+    manifest_sha256 "8f7640ef5d11d6bea13b66c58a5d16dc191634920324bc61f3b1567951ac47e2"
     sha256 arm64_golden_gate: "f5f97f4d8b6b9f8790af427608ef53f43697154e95ec3963f87dcbcad7483ef7"
     sha256 arm64_tahoe:       "7bad507dd69d2ab8a94c85ead9f45310f53c3166c8080fa548a222b248e64820"
     sha256 arm64_sequoia:     "7afe78d66ce0ddced7ee5fedcf2ccb56c497fd186ded2d618868efe36028b8bb"

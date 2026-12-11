@@ -14,7 +14,7 @@ class Tt < Formula
   end
 
   bottle do
-    manifest_sha256 "7000ca32bc5cbe8744d9aff9334808c96ee2c086d10ffad8e4bb5e3747d1108e"
+    manifest_sha256 "5de4765ff4deaf971aa79466e1067c228f89f33de29d03d31eda906c9bc43a22"
     sha256 cellar: :any, arm64_golden_gate: "fc4fb7a2d3f383ec73696706b5d3163cb1e54491c9975655633262d8bac3d201"
     sha256 cellar: :any, arm64_tahoe:       "76614eb8e2c0ebba9c738502113abc6191166e9e827a765809b188d813b09a7c"
     sha256 cellar: :any, arm64_sequoia:     "a772a68a297291e09b94f6cb0f492674f561443a9b71d9b6acaa9d544a7b16af"
