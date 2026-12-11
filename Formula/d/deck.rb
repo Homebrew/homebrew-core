@@ -1,8 +1,8 @@
 class Deck < Formula
   desc "Creates slide deck using Markdown and Google Slides"
   homepage "https://github.com/k1LoW/deck"
-  url "https://github.com/k1LoW/deck/archive/refs/tags/v1.24.6.tar.gz"
-  sha256 "660b7d03c690dd2763b9908d86556e982f2ddba6e744b4edb2ea7a4fda072941"
+  url "https://github.com/k1LoW/deck/archive/refs/tags/v1.24.7.tar.gz"
+  sha256 "7089daea8033189f99d3e57ad3ad6229eaa4190706f7538d961a70e698fc499c"
   license "MIT"
   head "https://github.com/k1LoW/deck.git", branch: "main"
 
