@@ -13,7 +13,7 @@ class Asio < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "2f996210c1e65e36e549aad6315314a6a47320cf1067c95b4f1f61fbebc1f5ac"
+    manifest_sha256 "f6cd170bfa7eaa39ed1d6403e1f4fc3314c57b035eb7f1c087256a36d4caebda"
     sha256 cellar: :any_skip_relocation, all: "11ef27f86eddd6a508404e15a51fe2b18d87c25bbc93660df71c04fc210fe0a5"
   end
 
