@@ -38,6 +38,8 @@ class SNail < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     openssl = dep("openssl")
     system "make", "CC=#{ENV.cc}",
