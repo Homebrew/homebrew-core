@@ -8,7 +8,7 @@ class FluidSynth < Formula
   head "https://github.com/FluidSynth/fluidsynth.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5a1ee9350f9aafbf24424d99913f771f7021738b24bfeb184521bda5d697d574"
+    manifest_sha256 "4ae04f3eb4f581e644cfc50358e879e62e8100fed9097fbe4b26a78e3857361e"
     sha256 cellar: :any, arm64_golden_gate: "fffd61d6aec99aa4d00ac5a475415e13512fa27a9efb0d01ea9a93c290555f8e"
     sha256 cellar: :any, arm64_tahoe:       "d4ff666dd6b168e18a95032496132ee580a75e1562c66ae8bf4dd8d979f0a806"
     sha256 cellar: :any, arm64_sequoia:     "36ffa276ed0cd98616a949530aae5c49ab6cf79a26757ee60fcfdad16bea26cd"
