@@ -3,19 +3,18 @@ class McpAtlassian < Formula
 
   desc "MCP server for Atlassian tools (Confluence, Jira)"
   homepage "https://github.com/sooperset/mcp-atlassian"
-  url "https://files.pythonhosted.org/packages/97/bd/bec284f7a03c4cc006eb06794d12cc10fc0b811a715f3af36beefc42bfd8/mcp_atlassian-0.24.9.tar.gz"
-  sha256 "8f9c9b876dcae4bd881b319371e265d49ae8891e6ec2c225d6692438f5adcf10"
+  url "https://files.pythonhosted.org/packages/a7/65/d9a272f97596934e7547c5f25de78c227577b6383114d23488b11c2c12c1/mcp_atlassian-0.24.10.tar.gz"
+  sha256 "17f94125780a571226e653ca8b6f17322dd94042f75dc3ef375d89b15f145f51"
   license "MIT"
-  revision 1
   head "https://github.com/sooperset/mcp-atlassian.git", branch: "main"
 
   bottle do
-    manifest_sha256 "48aeab008e944b15068eeeb00a64bd2597c579e3732734898c985e39588adb36"
-    sha256 cellar: :any, arm64_golden_gate: "9ae55dd3e6b5c09bbaaf80223321c575783a6ab98e4a25cb2d3258b0b869041d"
-    sha256 cellar: :any, arm64_tahoe:       "214a2d8ed06ec897e43adfc0ea8784aae92d8bee3336e61cb3d510312580bb33"
-    sha256 cellar: :any, arm64_sequoia:     "5855f117ca28b390dd1390477d01582b7e286843d7aa4b1ba028d4cdd52fd0d6"
-    sha256 cellar: :any, arm64_linux:       "01e4e05a1472756e97b2b61b3726702b455b21dac6c890228598afcee40e4361"
-    sha256 cellar: :any, x86_64_linux:      "d255eb826d1692175e45f18fd91d0bab982c219791b816177980fa6f73b66900"
+    manifest_sha256 "bfbe27d0ef69003930d9ef0c185e01c8492d1849173f66471489eb29e7c40e72"
+    sha256 cellar: :any, arm64_golden_gate: "40f275be3d0c21ed23e53571770a1b0ceef170e79bcfd169996b0b455b4c07c6"
+    sha256 cellar: :any, arm64_tahoe:       "4deeee83104588b7010566876ec8815a2bacc5bfd6926383cf39f6bf570224a9"
+    sha256 cellar: :any, arm64_sequoia:     "e0330d1d0fc6f195641eb9294a73043670ffd1ac3c2f38a2e9d4ac1e0c323321"
+    sha256 cellar: :any, arm64_linux:       "dd9c2bbcd3a34baeba26a451831be6ae934953f3dd215302b5540bfa7dd0cfcd"
+    sha256 cellar: :any, x86_64_linux:      "dd0e5b3c4a294549178e6a901571e5b2af5c9779189322ee92cc85f3dc94e89e"
   end
 
   depends_on "pkgconf" => :build
