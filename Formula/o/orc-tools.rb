@@ -17,6 +17,8 @@ class OrcTools < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "orc-tools-#{version}-uber.jar"
     bin.write_jar_script libexec/"orc-tools-#{version}-uber.jar", "orc-tools"
