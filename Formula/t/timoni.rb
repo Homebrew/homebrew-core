@@ -7,7 +7,7 @@ class Timoni < Formula
   head "https://github.com/stefanprodan/timoni.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e4f1a14b3f35c2134f5e71f59282b334741df5eafa782841ba14f2947217cc19"
+    manifest_sha256 "9844e0e52ab50e2d2b9b084411d6ef15780a1ecaeeebe8bccd1e2468434670aa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "633d746a791bb45ed67127a914bb3621686befc35b7c8f39f39c85b66cc1f352"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8038b9b239801665283ca368ab4f4a29e1c1edb20662ce230628cb3b848a30f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cef2e21b812e2ce749df1436165adf0e698090ccb58c72df1dd82ec91b637cb5"
