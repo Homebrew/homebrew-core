@@ -11,13 +11,12 @@ class Mapserver < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "449acfb8a350933df6eb11fa8e9f71672e45866916bf63145d077ff08b2c8d37"
-    sha256 cellar: :any, arm64_golden_gate: "e9a959c5c3a3f37231d3e50b7af727ff8798f8cdc83993083bf25bb8cf6a9c5e"
-    sha256 cellar: :any, arm64_tahoe:       "6815caf44be786a387bdb9864b6a6cbaaaf706f781dca741eca2066684fb4034"
-    sha256 cellar: :any, arm64_sequoia:     "7bb5abe3e6116cfa29011c6d80a9560a7e7da27008df7e0c523b887688ff6ddd"
-    sha256 cellar: :any, arm64_linux:       "cf50ac9856f3527b4d8f27851359a6a0d0706529a9dcd9dda0a16f3937680bd6"
-    sha256 cellar: :any, x86_64_linux:      "c23ffdd6e6adf4bba5d8e25f83782e6d6c947bfcb653820e1cc0905481cef657"
+    manifest_sha256 "5eccff8a96c03659de445154cfe7a7dcb3db2cbab4cb9f51d280952965908c20"
+    sha256 cellar: :any, arm64_golden_gate: "a898637cd813f9e63a5bbf02528fece5d8538b2235a0730d6277e2b4e564df8e"
+    sha256 cellar: :any, arm64_tahoe:       "51e443711b804a97ac6e4aaef118cc9cf7023ee1f89d5806d8b0b32b5445da05"
+    sha256 cellar: :any, arm64_sequoia:     "b2aad0d2175d2afd8ba359246131ff9fd33d8edef2bea0fc1d893dbca91b108c"
+    sha256 cellar: :any, arm64_linux:       "853663fc59c64f04c0e5b4bf998e255c2fd54e2eb8f304e983b0c8672f5508c7"
+    sha256 cellar: :any, x86_64_linux:      "56fa0b5362360cb60c6bf43cfbadef9b3927d3606003c440abd190797a7cfdc7"
   end
 
   depends_on "cmake" => :build
