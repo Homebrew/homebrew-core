@@ -91,6 +91,8 @@ class Scdl < Formula
     sha256 "cbf748d7d17cd37647c4b9f07b6c25f24384bfd4361407ee5ec519e753d22539"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     venv = virtualenv_install_with_resources without: "curl-cffi"
     resource("curl-cffi").stage do
