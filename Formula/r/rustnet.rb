@@ -7,7 +7,7 @@ class Rustnet < Formula
   head "https://github.com/domcyrus/rustnet.git", branch: "main"
 
   bottle do
-    manifest_sha256 "28d2a446a6a7a4c5a2fe9e4f659918ced3ab72ad631e9eed13da117b6c5c050a"
+    manifest_sha256 "f6838058c4d8b56a6b42fa7f8b0049469cd746787b7be29e01bc5c9bdcc44c90"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f240bd9eb77276a09a3b0d91fc52841a11d90af3d9787a978c0552bd5a6186fc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11a7fa04c5fcef4589db393555054d4829347d67a1c48510fd56a6e6b52ff593"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0acc6abe6d41104933275d8ae7c3ff77b2d26bb44bad79dcb02cd922463d3d4c"

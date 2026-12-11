@@ -12,7 +12,7 @@ class Scarb < Formula
   end
 
   bottle do
-    manifest_sha256 "3fba5e738487e8236602d1526119fd8dc2d0803aaff9d7f10515a487cf1496db"
+    manifest_sha256 "41b16f9be00916f3eadd621fab88559439b476506082d2c131f56d7847a3a660"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "000ad7b26069bcd7de7a833a8c79aa74d7954acfa71ad912831816df0e4ce2cf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c3c1f245681c2ae75571fb0ffa4cb8018151b74c03c36c415c0b2ac62a9e7a6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcc3d05b8e7ba0c609ef3ef9df6723ecac1252954503535f5946e079389a7614"

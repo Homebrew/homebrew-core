@@ -6,7 +6,7 @@ class Rtorrent < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "b9299331f917fdade446d415f79960590e7e15eed3c549cd616cee1670b312c9"
+    manifest_sha256 "64693394a33551ab025314c070e0cc8e4e3deea7309da6c95238c05af0e07ac7"
     sha256 cellar: :any, arm64_golden_gate: "2385f46d30a106320a0966052ec31ac12e1e38406a759d41648b3d057bdfe342"
     sha256 cellar: :any, arm64_tahoe:       "fa08c82e9f2f72f83454285969fe1ad26e62a0c69d9fac5bf049453334aa01b7"
     sha256 cellar: :any, arm64_sequoia:     "be0223267455593db28137065be332e712182c6296b0dd5caf772f2834a48325"

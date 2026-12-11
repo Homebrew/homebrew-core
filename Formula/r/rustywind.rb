@@ -7,7 +7,7 @@ class Rustywind < Formula
   head "https://github.com/avencera/rustywind.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7124323ac6c209172f0acb8d1fdb4dd20135c2ec3c140f3eaa5a57c6bc246161"
+    manifest_sha256 "8deafeb4f8ec687702071f13ac8a1df5f7670a2c2888f9e14f290064139eec89"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9350cf11668e322eb07eed38334de61af25e3a9073a4da800242ed6786995e25"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8660673c4d39736869ff69a8b74d369287d67a2561620fb5cc6c773a5fa9d760"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "62b7a602f0804ce0c370528e5ded03e3adf68c6b95e18d1fa94b89bd9cde9372"

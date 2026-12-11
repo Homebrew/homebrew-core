@@ -11,7 +11,7 @@ class Scw < Formula
   end
 
   bottle do
-    manifest_sha256 "d623e6e0505fdf195d66b1e65b98bb010a92c18f61d4fe525812df582aaffecb"
+    manifest_sha256 "d489518cf7de4adf360873b1052650400d6b4cd3e190ae18170e48741aca0b11"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04115104be53ed56d842ffef2bc9d1f6bd2102b0394bcf855b027fd2825b3cd4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc79d2eca01643126df80ffaa5f531b7d8a2d4e91fb98f946c5d92a7a5857304"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e89b55d32e9a6111cb2e0c92afba8ec549a7fd1788e1aedb29d11c5b61af7338"
