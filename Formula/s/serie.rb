@@ -7,7 +7,7 @@ class Serie < Formula
   head "https://github.com/lusingander/serie.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a1aaa901d4f41027434ad60b20c6aeeddde87217a25dbd5881c7693316609285"
+    manifest_sha256 "78cb9020892a4c3780fa4ebea7400cf1e6a498db4bafcad3fc1e86baf5f1a978"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5c0db491695e530f4809d0d34b193438cafc0b7302f137ffe9269c5b8754e74"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c053e2aec7723b0ec135f377b865b938bd691744a17728a6ed6991928f8eeb6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e348ba596e607be52ccfda3cb5cf696e799e01daeb9c14da59794d5033bf38b0"
