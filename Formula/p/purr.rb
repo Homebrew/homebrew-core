@@ -20,6 +20,8 @@ class Purr < Formula
     depends_on "gnu-sed" => :build
   end
 
+  deny_network_access!
+
   def install
     # For `sed -i` usage used to remove comments
     ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
