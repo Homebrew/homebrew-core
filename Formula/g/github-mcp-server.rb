@@ -12,7 +12,7 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    manifest_sha256 "52ca86992248021e7b6896f855b0730bd22c8a6ba33c21a97705effce27bc10c"
+    manifest_sha256 "9b12a479dbfb5a8779917a032ba89b6afec19e24843ec9fd055c29d58ad38e55"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
