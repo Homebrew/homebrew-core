@@ -16,6 +16,8 @@ class Pdfcrack < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "57887b2e4d09083f00622af759046fecde428a6dbcdc736a30f0f8eec18a6e82"
   end
 
+  deny_network_access!
+
   def install
     system "make", "all"
     bin.install "pdfcrack"

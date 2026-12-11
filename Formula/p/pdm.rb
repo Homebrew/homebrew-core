@@ -213,6 +213,8 @@ class Pdm < Formula
     sha256 "6c6e7aaf88064767c75c32a9df92eaa425cee5db4cc21caf031a78d89375d57f"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
     generate_completions_from_executable(bin/"pdm", "completion")

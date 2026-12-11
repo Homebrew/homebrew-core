@@ -25,6 +25,8 @@ class Pcal < Formula
   uses_from_macos "mandoc" => :build
   uses_from_macos "ncompress" => :build
 
+  deny_network_access!
+
   def install
     # mandoc is only available since Ventura, but groff is available for older macOS
     inreplace "Makefile", /[gn]roff /, "mandoc " if !OS.mac? || MacOS.version >= :ventura

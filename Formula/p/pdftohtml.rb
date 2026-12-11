@@ -33,6 +33,8 @@ class Pdftohtml < Formula
   conflicts_with "pdf2image", "poppler", "xpdf",
     because: "poppler, pdftohtml, pdf2image, and xpdf install conflicting executables"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "src/pdftohtml"

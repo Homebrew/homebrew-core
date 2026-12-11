@@ -39,6 +39,8 @@ class PdfTocgen < Formula
     sha256 "b32649c6c86738542720fcfb9eaa3f1dff0b50b27865ee9c1558271010508bf1"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -29,6 +29,8 @@ class PdftkJava < Formula
   depends_on "gradle@8" => :build
   depends_on "openjdk"
 
+  allow_network_access! :build
+
   def install
     system "gradle", "shadowJar", "--no-daemon"
     libexec.install "build/libs/pdftk-all.jar"

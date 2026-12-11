@@ -86,6 +86,8 @@ class Pcl < Formula
     depends_on "mesa-glu"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_SHARED_LIBS:BOOL=ON

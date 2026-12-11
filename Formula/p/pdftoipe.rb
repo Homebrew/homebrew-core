@@ -18,6 +18,8 @@ class Pdftoipe < Formula
   depends_on "pkgconf" => :build
   depends_on "poppler"
 
+  deny_network_access!
+
   def install
     cd "pdftoipe" do
       system "make"
