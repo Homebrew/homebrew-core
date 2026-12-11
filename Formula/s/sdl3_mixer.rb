@@ -13,7 +13,7 @@ class Sdl3Mixer < Formula
   end
 
   bottle do
-    manifest_sha256 "3cb3e75f678d3ffffd4431548b46bbd8ee8c91c53b75a779a5f17929e9ed72c5"
+    manifest_sha256 "9e1ad374058ce0be159319f1bbc6171673bc477e2f63a1232a177b146a155d9f"
     sha256 cellar: :any, arm64_golden_gate: "8b9cc5d120c6d2f915056459d6997917fc38b11f7072e0cff40666763fadf9a6"
     sha256 cellar: :any, arm64_tahoe:       "55dad5acc344852a5c617c59f23bccb26b193edae7eeb7163765582038618471"
     sha256 cellar: :any, arm64_sequoia:     "29ac161f6319ad1c78e4861e75529212e1ea3cf504d2263e28c1d0fc1a52ddfd"
