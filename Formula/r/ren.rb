@@ -26,6 +26,8 @@ class Ren < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "355528c07f8022b72a8f20419d97004040f5348e60596f84ab9f3ab461cbb13f"
   end
 
+  deny_network_access!
+
   def install
     # Fix compile with newer Clang
     if DevelopmentTools.clang_build_version >= 1403
