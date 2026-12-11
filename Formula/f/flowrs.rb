@@ -12,7 +12,7 @@ class Flowrs < Formula
   end
 
   bottle do
-    manifest_sha256 "0771dbe82d2b491135f51f431a2649799cc9f2e39a21be62d4a496808ec1b38c"
+    manifest_sha256 "ee1b54592b2b68ed30e0e2f2c7edbdc32da2f09ea677ce02c4aefe833de5c646"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "505067d4573d83f28822f2d0e6367573f1316beb67ca34da5b9431cb56cf7e28"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30b1e0be74e933b043eb2f1bd4f629628cca3db6b88c3b6a5bded2e428c17d72"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e974966c7b7c74b5158d52718f34abc4db826285a26f042422f2a28053d201d3"
