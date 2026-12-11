@@ -1,8 +1,8 @@
 class Ncmpc < Formula
   desc "Curses Music Player Daemon (MPD) client"
   homepage "https://www.musicpd.org/clients/ncmpc/"
-  url "https://www.musicpd.org/download/ncmpc/0/ncmpc-0.55.tar.xz"
-  sha256 "9b332932306e210f28b27f65b368a1ebf9270410c2ea9ac0d620d46f2a5379a8"
+  url "https://www.musicpd.org/download/ncmpc/0/ncmpc-0.56.tar.xz"
+  sha256 "89e5b4171bf7538bbbc9de1a610b6f418786d0be5673730fc00da4d86ace5719"
   license "GPL-2.0-or-later"
 
   livecheck do
