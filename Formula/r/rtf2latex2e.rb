@@ -30,6 +30,8 @@ class Rtf2latex2e < Formula
     sha256 x86_64_linux:      "be77a066d018ead2d07e0bdb5e535f597e2ccea5659a505a271efe017a16fd94"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for arm64 linux. Upstream isn't actively maintained
     ENV.append_to_cflags "-fsigned-char" if OS.linux? && Hardware::CPU.arm?
