@@ -10,6 +10,8 @@ class Sec < Formula
     sha256 cellar: :any_skip_relocation, all: "7ac5555f3b48c112484a49be8909c19ad5d8a0f81d776cd2f70d165e495b790a"
   end
 
+  deny_network_access!
+
   def install
     bin.install "sec"
     man1.install "sec.man" => "sec.1"
