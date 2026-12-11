@@ -7,7 +7,7 @@ class Bettercap < Formula
   head "https://github.com/bettercap/bettercap.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0a614cffdec5e7816f61779fbb281a03af23d074261fb7dd869754c3164b024b"
+    manifest_sha256 "39b701d95ea5acf7cd3ae420d2b198861e4703a681ca8dea00d0b54dea806fca"
     sha256 cellar: :any, arm64_golden_gate: "706483dbc0e1bbebe564de4f159812cd72f3f794a5eec4a164cd5342bda0c9a8"
     sha256 cellar: :any, arm64_tahoe:       "2d6084eb7e421172f44c9206ee938886106710b040614720c8119829b230c059"
     sha256 cellar: :any, arm64_sequoia:     "56cdb6f133975e2571e5cae18fe989a1f728a05966cf698be1e662f8113cfefd"
