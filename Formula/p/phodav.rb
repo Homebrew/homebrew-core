@@ -29,6 +29,8 @@ class Phodav < Formula
     depends_on "gettext"
   end
 
+  deny_network_access!
+
   def install
     # `tests/spice-webdavd.c` sets `_XOPEN_SOURCE`, which hides `cfmakeraw` on macOS
     ENV.append_to_cflags "-D_DARWIN_C_SOURCE" if OS.mac?

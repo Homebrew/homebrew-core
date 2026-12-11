@@ -11,6 +11,8 @@ class Pgtoolkit < Formula
     sha256 cellar: :any_skip_relocation, all: "2ff68677e0eea7a722a102fabbb166117a3e199cb010d10a65f73a2427026a71"
   end
 
+  deny_network_access!
+
   def install
     bin.install "fatpack/pgcompact"
     doc.install %w[CHANGES.md LICENSE.md README.md TODO.md]
