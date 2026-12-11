@@ -34,6 +34,8 @@ class Qt5compat < Formula
   depends_on "qtdeclarative"
   depends_on "qtshadertools"
 
+  deny_network_access!
+
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
     args << "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON" if OS.mac?
