@@ -9,7 +9,7 @@ class Charm < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "299eefc69026f0b121e88ff08daf8e532371a9de7a344a94414b6745821440ed"
+    manifest_sha256 "489c7a4766461b1153d5260727a05c3788319757e20da810b87a7850d79bf291"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b9a5df58877af8e3ad37c3385f8d2e8135cd35f080a446fe279678999a7b1927"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b9a5df58877af8e3ad37c3385f8d2e8135cd35f080a446fe279678999a7b1927"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9a5df58877af8e3ad37c3385f8d2e8135cd35f080a446fe279678999a7b1927"
