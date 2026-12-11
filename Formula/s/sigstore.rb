@@ -9,7 +9,7 @@ class Sigstore < Formula
   head "https://github.com/sigstore/sigstore-python.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1980f9ce823ad4fe09727132921cafa3c9ffb6b8dc227abfdb42e21aed14dac4"
+    manifest_sha256 "5bc142e53b3c530f4dcb2b18ab41a7e40f7260afbaeb348dd1bb765908841e13"
     sha256 cellar: :any, arm64_golden_gate: "12bad4eada636addb7c4e7e38765c2de97b7b6b4b62972bd27f686641eea9e9b"
     sha256 cellar: :any, arm64_tahoe:       "35ac5b6a0fa92923a01d5954bb6ff7bdcbabeb663d918559468f43c3318a3708"
     sha256 cellar: :any, arm64_sequoia:     "177bf3462adc9b8068359a9e7ff58dd2d75ce0ff37089d460730e826e0439f2c"
