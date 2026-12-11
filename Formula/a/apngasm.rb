@@ -9,7 +9,7 @@ class Apngasm < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f3f25e97a75ef3e85c1906c1af35936ae75193776580fef9e633a8a700f91479"
+    manifest_sha256 "adf81920489cd011537b10d1d2e36ed1edda238de8df212356cd136a0ec058e3"
     sha256 cellar: :any, arm64_golden_gate: "75b1327544e974d85649c29f0459eac6121f140741b07af0d6bd4c2082cf243a"
     sha256 cellar: :any, arm64_tahoe:       "cad720aa3a4ebf3e2daf37a133b3210d9f93acf077eb83942c8667415e8c43d2"
     sha256 cellar: :any, arm64_sequoia:     "c725e8e680b67caee6618cfcc39344fbc78d85fe7e766599ba7b708ac989bb57"

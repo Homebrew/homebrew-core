@@ -7,7 +7,7 @@ class Apptainer < Formula
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "40955ff11be8b3ec1adbbf802c7d8be8afe70829fa121d38f663ddfdd25d20d1"
+    manifest_sha256 "7d8f7a6f3e2a46ba6b1d9be57f23b6121281125e3b7dc1154e6113dd739337c1"
     sha256 cellar: :any, arm64_linux:  "11ae2daa63daadd73641693f4894c2097b7fddb1e05cf7168cde0e72e244d6c6"
     sha256 cellar: :any, x86_64_linux: "b1842b89f169bb39a4da81869e3f6ac3ead1e89030b8ca7f5d433080a407925c"
   end
