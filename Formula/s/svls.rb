@@ -7,7 +7,7 @@ class Svls < Formula
   head "https://github.com/dalance/svls.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0119b96f40c31a82a042dd49215d83afcc5ebeaf6b639123c0d89a6039a9693f"
+    manifest_sha256 "2f5109d4c0cba1b9cdcbf181022c491c193c24e17f3b0731440648fda5f1167f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c609d38578d7faedc1d2ea8fb19f1f91b8bf3897f9d9f81e8bd230c987b82677"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "714cc8d0da2f56e477cbc2137b65d29d65bdaebbd2049ee5c36b5027b9ebf616"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5994d220bdfc0c72f60196f18cd11b8c013f67ae3ec90e528501df25cac04c7"
