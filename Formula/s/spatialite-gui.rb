@@ -12,7 +12,7 @@ class SpatialiteGui < Formula
   end
 
   bottle do
-    manifest_sha256 "ede6bd1fb84991b280e0f8ced3412e8f28a8a02ddb3dcda0aff7a5f5d982ab01"
+    manifest_sha256 "352481be082044969316b2511e0d92114d9e748cb81bb8e05327bb1994c3ae03"
     sha256 cellar: :any, arm64_golden_gate: "f84911fbfd5c14dfa19a845bcc4afe84a44da9c9544a69164c12dd22d46105de"
     sha256 cellar: :any, arm64_tahoe:       "0279bbfd5b7ed42c3608eda754e488c8ee6f713f228bb8835c4a6525e83d2dd5"
     sha256 cellar: :any, arm64_sequoia:     "c3c3b53196d2c4c5168c3d6c152285c2faebe7396234e8e0510978d46280474c"
