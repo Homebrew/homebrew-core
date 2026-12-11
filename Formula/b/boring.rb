@@ -9,7 +9,7 @@ class Boring < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "14f996f6d98fc3e9aea2defad8e4ae1fa23ef08aa2fbf43fed5e8644fca4e26d"
+    manifest_sha256 "8ac5a6034e8773d51a5af30c1e56bc332b0492c4f70e8f387c8faa742a6c73f0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b3575ca05245970a3e05d3a2f4059696da0eff9de90027af73f632e42c42880"
