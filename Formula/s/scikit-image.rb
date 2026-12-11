@@ -57,6 +57,8 @@ class ScikitImage < Formula
     sha256 "97e11fd6b1d8dc971896a098c841d9cd4e6eb958ac040dd6fb8b332c3f7288b6"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
