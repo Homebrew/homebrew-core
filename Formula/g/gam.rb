@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.56.00.tar.gz"
-  sha256 "4314cc8298ced3cd737d16f3ce31e3ca8b1befa1d38d6024dd5972194ba0145b"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.56.01.tar.gz"
+  sha256 "0594160dbb5e513e8afdbb64b359aafbc8dc6769a6a70f624b8912824732759e"
   license "Apache-2.0"
 
   livecheck do
@@ -61,8 +61,8 @@ class Gam < Formula
   end
 
   resource "fido2" do
-    url "https://files.pythonhosted.org/packages/ba/ea/6f08c354b7aeb8019249d46a86c2153f8218499cced4d21bf16b6d49fc16/fido2-2.2.1.tar.gz"
-    sha256 "85787428a94c3f8eaf72f0ff30afba983b559a1b1b795c93318c81b4ad4062c4"
+    url "https://files.pythonhosted.org/packages/c8/1e/e6e7aaa9845e1353e529b415a63728f905554d4b2a63bd2ce1e8d2403f6a/fido2-2.3.0.tar.gz"
+    sha256 "59e49df81d8f471966648e694be02f21a7ca2e4eb2fac3a03da6db8c54aa56d8"
   end
 
   resource "filelock" do
@@ -201,8 +201,8 @@ class Gam < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "pyasn1" do
