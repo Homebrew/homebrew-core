@@ -3,17 +3,17 @@ class Tox < Formula
 
   desc "Generic Python virtualenv management and test command-line tool"
   homepage "https://tox.wiki/en/latest/"
-  url "https://files.pythonhosted.org/packages/cc/4e/f7c381b5cfea8c10954f971e33381aac4dc4b9a69580ca2092a119a11032/tox-4.68.1.tar.gz"
-  sha256 "13fdda9847c19f4a2fce6f9157e04616d5769873a4199ce32c3f0e08982d8913"
+  url "https://files.pythonhosted.org/packages/c9/a4/971f6ac79d15ae8e7b0273470f552a686469fde4fc7d9f6974e7969a68e8/tox-4.68.2.tar.gz"
+  sha256 "076055dfaef4090554b5d0ede09a54963fc0b0b5d01cc24b891886e3fa331423"
   license "MIT"
 
   bottle do
-    manifest_sha256 "310cd936e241b33401c7b1d6c62d39200132a9523e517d758475f1edfa6210dc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5eab8d6d007c3dc407a04b3e5a58111f32dc092138dd5790b00ddc1fa4caee8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5eab8d6d007c3dc407a04b3e5a58111f32dc092138dd5790b00ddc1fa4caee8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5eab8d6d007c3dc407a04b3e5a58111f32dc092138dd5790b00ddc1fa4caee8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d80f8e141672a3919f5290cb79469d1307e008b5072c3c94ad8315d800556118"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d80f8e141672a3919f5290cb79469d1307e008b5072c3c94ad8315d800556118"
+    manifest_sha256 "24111f11e95ad0da48c99bc2a5b0b745b9623da048a28cc387a11f5c99a4a10d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26a34fa87b848af7ed277fb4d80272d342d9b980adbd604a154a174c4067af08"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26a34fa87b848af7ed277fb4d80272d342d9b980adbd604a154a174c4067af08"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26a34fa87b848af7ed277fb4d80272d342d9b980adbd604a154a174c4067af08"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b67fcee089c9fddc7ea99af8129647a373320c464f8783e14c4e69c3cf772c5a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b67fcee089c9fddc7ea99af8129647a373320c464f8783e14c4e69c3cf772c5a"
   end
 
   depends_on "python@3.15"
@@ -69,8 +69,8 @@ class Tox < Formula
   end
 
   resource "virtualenv" do
-    url "https://files.pythonhosted.org/packages/47/77/f1cb571f5845aaa6ae7a846a9a3b8a1b16d7050efdf202895268a13a58a5/virtualenv-21.17.0.tar.gz"
-    sha256 "8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144"
+    url "https://files.pythonhosted.org/packages/49/15/eb518b7ff84301d26deec854fb79c79835862a55b36e1c254236ecb95874/virtualenv-21.17.1.tar.gz"
+    sha256 "e8a04a0e78bd20b30d4c240c7b67fdb763f3d0bb84bb6cf845666d47784e7754"
   end
 
   def install
