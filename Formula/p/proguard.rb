@@ -17,6 +17,8 @@ class Proguard < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "lib/proguard.jar"
     libexec.install "lib/proguardgui.jar"
