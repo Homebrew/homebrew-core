@@ -33,6 +33,8 @@ class Qtshadertools < Formula
 
   depends_on "qtbase"
 
+  deny_network_access!
+
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]
     args << "-DQT_NO_APPLE_SDK_AND_XCODE_CHECK=ON" if OS.mac?
