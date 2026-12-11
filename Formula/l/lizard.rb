@@ -12,7 +12,7 @@ class Lizard < Formula
   end
 
   bottle do
-    manifest_sha256 "8e7c2103763869541ea60e02c74bb5d3bdcfe23a6302a1bef95d50dda8fc93e9"
+    manifest_sha256 "31ac68b42b42395c6a6aca0fba93743221c34f4094155aedb605abb1d85ac7b4"
     sha256 cellar: :any, arm64_golden_gate: "b1974b85646823029d64076792d088cd398a9695730a02db6584785790266942"
     sha256 cellar: :any, arm64_tahoe:       "3b19eccedb3c2a02dea8d4f104f33719f8c281a5e1384583486bdbdd42358df2"
     sha256 cellar: :any, arm64_sequoia:     "e4a36861dea5294960084b556bdfe442863ee65a6818052af32097acd4cd7a79"
