@@ -2,8 +2,8 @@ class ArchiSteamFarm < Formula
   desc "Application for idling Steam cards from multiple accounts simultaneously"
   homepage "https://github.com/JustArchiNET/ArchiSteamFarm"
   url "https://github.com/JustArchiNET/ArchiSteamFarm.git",
-      tag:      "7.0.0.11",
-      revision: "87e558562a422055327176f425d29ac44a828783"
+      tag:      "7.0.0.12",
+      revision: "8591054ad16ce2c492321158a9e756c3773a37c7"
   license "Apache-2.0"
   head "https://github.com/JustArchiNET/ArchiSteamFarm.git", branch: "main"
 
