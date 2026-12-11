@@ -18,7 +18,7 @@ class Qtdeclarative < Formula
   end
 
   bottle do
-    manifest_sha256 "fec83123acddee47763baad30b519ff8d51e3c42a1c27b322b26ff031941592a"
+    manifest_sha256 "e163c852857860ac8b2ff58e6cd289544a4380db542e48a1df0e6b7cd4647565"
     sha256 cellar: :any, arm64_golden_gate: "8df460a01b69d405d229906d30bec083f924eb37211f4357279efdba44e925a6"
     sha256 cellar: :any, arm64_tahoe:       "2df10b1cb377b1fb5104b9ef37dad32d3021623f8cd573f8937e6da346a42203"
     sha256 cellar: :any, arm64_sequoia:     "614d24e8c9cf52b6be2d1ca0a4755f386125810e6a64c41a337e018a7010fafb"
