@@ -7,7 +7,7 @@ class Arrayfire < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "0454abe377d78bb3934d57c4dfb388ab65378897024e4e6753b64ed4208aa841"
+    manifest_sha256 "008d9869285de5549b9737b2668737c7fec81bc0f4e0f8ec2f2cb045dd46d1f3"
     sha256 cellar: :any, arm64_golden_gate: "106384a47dbb5001bc6c66c6522d88693ff94fbce9e301783ad917e1aed22737"
     sha256 cellar: :any, arm64_tahoe:       "9a2729d15de5726ee09f13c96b48fbd5629b5a8812924f92f90bfa3af9d372d8"
     sha256 cellar: :any, arm64_sequoia:     "6ab6651e61ddda0a26e43d05f7c608542fc5640758b93e69e7720d9220eb8371"
