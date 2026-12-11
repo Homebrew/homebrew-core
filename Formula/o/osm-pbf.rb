@@ -7,7 +7,7 @@ class OsmPbf < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "7f144659d4f0f4e8c872ede1b9e70ce3536470ac201d45f3fe9dd392f7e303d8"
+    manifest_sha256 "9b28ed27a6ddb9788512a69804c30c9c402814ac7fb6bfc87f62b5cf3ba342b7"
     sha256 cellar: :any, arm64_golden_gate: "83801c79fd2a703f6b1738687672f5f47b5695bf96e5a113ee32168d814ce00d"
     sha256 cellar: :any, arm64_tahoe:       "e15aba68e664e6d37121a7d27f7051a50271df19f5acd8220ccedc7ddccfbf64"
     sha256 cellar: :any, arm64_sequoia:     "5a33fb82dfbbb6684ae0732acf009343c00ded6e76d64383177eae0b25f621b3"
