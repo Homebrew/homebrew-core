@@ -10,7 +10,7 @@ class Scnlib < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b10e0c8887e57e5fe1d83a93bcfabbb03096609e72a39564162c611f429aab4f"
+    manifest_sha256 "ba35bb0f648e70d789a55939534c41c703451b6bd1d70fb1e0ec0dabba9bf01e"
     sha256 cellar: :any, arm64_golden_gate: "90259d8ab7c91c9ac4d9607319865c62d1f90b717bbbd48956120e2e885bfce3"
     sha256 cellar: :any, arm64_tahoe:       "d65eaaf368f17b9a8f71ea12ea6cae05c03e7a43e8194e92f2581d6d2219d7ea"
     sha256 cellar: :any, arm64_sequoia:     "e84eb4515aafdfa12f9fb5f0e841391da9078c5c8d2c7efb8b5ee95a75cd11fc"
