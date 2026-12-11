@@ -1,18 +1,18 @@
 class IntelliShell < Formula
   desc "Like IntelliSense, but for shells"
   homepage "https://lasantosr.github.io/intelli-shell/"
-  url "https://github.com/lasantosr/intelli-shell/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "19ad491ed477dd072b23bbd971c58f5e469f2197df4617c37adb7d7521ed88e6"
+  url "https://github.com/lasantosr/intelli-shell/archive/refs/tags/v4.0.0.tar.gz"
+  sha256 "7dd9f8b1020fba3ba0ba65d97693b0c48246983ac47f607344b969e6878bfba5"
   license "Apache-2.0"
   head "https://github.com/lasantosr/intelli-shell.git", branch: "main"
 
   bottle do
-    manifest_sha256 "45c29fe86f5aba3a7e3a9254943c8c861c5e18796a8c6703d728425479800f02"
-    sha256 cellar: :any, arm64_golden_gate: "c521fa26ed58c2a537cb22b5f997f6343c522a76d1657234f2ecaf707606bf8c"
-    sha256 cellar: :any, arm64_tahoe:       "37890ba649f2abba074c7ec69297b8c29f18c68c77e6af05515962e37ee50f3f"
-    sha256 cellar: :any, arm64_sequoia:     "7275c88fba890953d5b5887e7f22b10ab7af2b96a554ed419a6fc97289dbda2e"
-    sha256 cellar: :any, arm64_linux:       "3cb6188e12d871efa82405d9399e6552d2840203fb9059d5368837c3c886ae64"
-    sha256 cellar: :any, x86_64_linux:      "ff3932ff2f5081fab67b835135600c827790796c8193434d8aea5132c4d7d200"
+    manifest_sha256 "ff28c1dd392b50e694cfb574de1b1dec86f3e373571f89eb23888552478a0ae0"
+    sha256 cellar: :any, arm64_golden_gate: "702f7d86b59464d728dbe4cb7cf64e7ce66b7b799ed0a83e31ac2c5a7b4305be"
+    sha256 cellar: :any, arm64_tahoe:       "576977fda25d1a58fcc4e3b5a4e319c7476320ba8ebbf402dd768c5fe22959f5"
+    sha256 cellar: :any, arm64_sequoia:     "6300b05382aac414cda24904b6538f42c17a03554548294e9a813b23cdb31405"
+    sha256 cellar: :any, arm64_linux:       "2d0330d4e237bb75e19f7bd2160287169d17d24f9ec82db1bc41533472159211"
+    sha256 cellar: :any, x86_64_linux:      "8414817dd7edb1c61abdb1287222d800a89ffad6a12e03cb5c6845e462120f61"
   end
 
   depends_on "pkgconf" => :build
