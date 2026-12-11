@@ -24,6 +24,8 @@ class Pmccabe < Formula
     sha256 cellar: :any,                 x86_64_linux:      "9382a759df3c0fc9fea73ace5ff5d5c6f1b4b60b12cb9bf94a75749ac44491b2"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-D__unix"
 
