@@ -18,6 +18,8 @@ class Portablegl < Formula
 
   depends_on "sdl2-compat" => :test
 
+  deny_network_access!
+
   def install
     include.install "portablegl.h"
     if Hardware::CPU.arm?
