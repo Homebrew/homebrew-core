@@ -13,7 +13,7 @@ class Securefs < Formula
   end
 
   bottle do
-    manifest_sha256 "fdcf665a269a314d2eb24d2778ce5886f97910db1f2f0ae4e87438d6b95fda64"
+    manifest_sha256 "e520cb4a8e7568dc9616fd9e84eabb69e282cdea6a657e2ea770558641e2548e"
     sha256 arm64_linux:  "7a0704cd3a88a211ece046a4f3fddfd62b93a18e3be8452649cd585f422c9631"
     sha256 x86_64_linux: "867baafa2fd005452913454c7c399759e9b06c2e96a0f76d169baaa927930496"
   end
