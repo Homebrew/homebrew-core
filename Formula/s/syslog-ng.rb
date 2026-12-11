@@ -15,7 +15,7 @@ class SyslogNg < Formula
   end
 
   bottle do
-    manifest_sha256 "0dd49726b5948a486e3216bf8e91456b7bd8716f734f319f88e84017ccc24aa1"
+    manifest_sha256 "9b5dfd0799a34501c038f97022288d15e81d009457b91e0ab93e3c5d17be2c3f"
     sha256 arm64_golden_gate: "a56a778a4042de1b7820a276f0d541bd683e7c53fc79920d219aa47e5eb3122f"
     sha256 arm64_tahoe:       "4be2fd11fdab0dd7eda8845a46e0099067b87ab2e63c105d8986578fb8245fa6"
     sha256 arm64_sequoia:     "3a07ad556c3459149bfa77a02ad8cf4add9b64f839d51fd70b8e4f00b3dc23a2"
