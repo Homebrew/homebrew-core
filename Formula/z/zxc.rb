@@ -7,7 +7,7 @@ class Zxc < Formula
   head "https://github.com/hellobertrand/zxc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a64d699a1aacda06c93b20f1e2ae1843df0377f58e2737d376df590851b5a5a3"
+    manifest_sha256 "9faf53d833e162892898361d7bd58ad2f3924bf4a687a545f4faebe4812cad45"
     sha256 cellar: :any, arm64_golden_gate: "9c56f6767c440f28dd5c6aefc7291ed43e9debc7d31896988e42aeb0344bef6b"
     sha256 cellar: :any, arm64_tahoe:       "f8c0bcc15ed26bf4d0bb9c4c318793e4024eeff1668adffa1d523a4b2b922002"
     sha256 cellar: :any, arm64_sequoia:     "866efd2057149425ad941fdd2f643cc6cfaa2279f19b34e07af450a51bd0f477"
