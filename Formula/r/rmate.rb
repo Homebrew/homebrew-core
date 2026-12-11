@@ -14,6 +14,8 @@ class Rmate < Formula
 
   uses_from_macos "ruby"
 
+  deny_network_access!
+
   def install
     bin.install "bin/rmate"
   end
