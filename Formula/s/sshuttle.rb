@@ -10,7 +10,7 @@ class Sshuttle < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "fdae78c3eb2beba30e95d2c46867fe95fd45aa32d5cdb95ad8add75e64b3dc73"
+    manifest_sha256 "955e44e66b4759086b8f73c1b0b57e46ce8e84bdd2d18c901246f78091afb2ef"
     sha256 cellar: :any_skip_relocation, all: "754e347912971329e0e10ce367fa5540294599bf16484b18c4fb3e1bd598c9b6"
   end
 
