@@ -7,7 +7,7 @@ class Gup < Formula
   head "https://github.com/nao1215/gup.git", branch: "main"
 
   bottle do
-    manifest_sha256 "feae26d0ac27f42a8a8cf6ca472cbea4611d2c621b642ca9158d56e71a95bf89"
+    manifest_sha256 "91b1f575e07ee1b723689fcf7aeafa53bb41d9f3b940999fb364ee57c9091f3e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa8573c806b0f1e4984294d792adf249c871ec25421deea7e5de7bbbba5bd86c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4f661082e60c498892fa0831a2f3112734136906daff62bc77996a0b75c6adf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "da247d339f7bb5dc6fa7fa07b5c9cb1c16a4919cdbd9b00d0654b58539a771f0"
