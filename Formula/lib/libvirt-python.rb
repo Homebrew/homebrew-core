@@ -12,7 +12,7 @@ class LibvirtPython < Formula
   end
 
   bottle do
-    manifest_sha256 "c382826f9c7ffedc21edffe8565920476a952ae469b16026b59716157abaf99f"
+    manifest_sha256 "1af00d8458f3d080a00fbc37e5eb3bb0d481735f82594a629ca642ce29d6f498"
     sha256 cellar: :any, arm64_golden_gate: "56283cd2e200d498a453d9057be96288329d086a226241689a6e7e87924042aa"
     sha256 cellar: :any, arm64_tahoe:       "e30cd3c7040660855905b5e0ab45ee97625a32edb2d43a00105d5431c49dafa5"
     sha256 cellar: :any, arm64_sequoia:     "40cd98d3c0177c0bee2edbed953ed97044d96f5a7661948ab9b465c1d8af6573"
