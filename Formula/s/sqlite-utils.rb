@@ -9,7 +9,7 @@ class SqliteUtils < Formula
   head "https://github.com/simonw/sqlite-utils.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ae7e0b1c877889b52b314ea92d8ee183e5bb40a87a084a11a3d3f9f1ce5db34e"
+    manifest_sha256 "765da14a61eec1c444fdb24c408423cfb6dc99b3a6fc7f6a36b8623f34799088"
     sha256 cellar: :any_skip_relocation, all: "8739e7e35175ef4d116240e58eda290781a9163f8f8a7c31bc931a2a1543b018"
   end
 
