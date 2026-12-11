@@ -13,6 +13,8 @@ class Pacmc < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm(Dir["bin/*.bat"])
     libexec.install %w[bin lib]
