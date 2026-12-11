@@ -17,6 +17,8 @@ class Questdb < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     rm_r("questdb.exe")
     libexec.install Dir["*"]
