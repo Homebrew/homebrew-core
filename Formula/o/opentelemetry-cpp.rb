@@ -8,7 +8,7 @@ class OpentelemetryCpp < Formula
   head "https://github.com/open-telemetry/opentelemetry-cpp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1fc7e8a72aade467163e8669c17d1375280d27abec134968772319a3fdc564b3"
+    manifest_sha256 "f1c8ffb1140c4ae16d3ff6cac087208d43d786491d39b1e706d560a465af06a8"
     sha256 cellar: :any, arm64_golden_gate: "d414f90cf530232a25973e00719e2bf39a83b5931dd0f5999e31ced1fbfaa1ac"
     sha256 cellar: :any, arm64_tahoe:       "b9c89b59deb045146c9389f57e17a6d2e7868be14c6cd285310156fa0997e045"
     sha256 cellar: :any, arm64_sequoia:     "3d8877ecdb4e0006f81a527614da8e326cf53b575c76164d6fc336d29078be1e"
