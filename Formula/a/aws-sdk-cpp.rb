@@ -4,6 +4,7 @@ class AwsSdkCpp < Formula
   url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.948.tar.gz"
   sha256 "3a86a1dd3a56c47f04422eb0f21fe7f61679aea42e9b63f5a50d615ae6af1d5c"
   license "Apache-2.0"
+  revision 1
   compatibility_version 3
   head "https://github.com/aws/aws-sdk-cpp.git", branch: "main"
 
