@@ -12,7 +12,7 @@ class Lgogdownloader < Formula
   end
 
   bottle do
-    manifest_sha256 "b456853c9ea7c310e20438af40dce086478214f262244710a16f9c70bdb2ebf7"
+    manifest_sha256 "6f8d15bf9c8fb812842f8120de43fc5b326d957e60619d414b4c1d430a8c5996"
     sha256 cellar: :any, arm64_golden_gate: "3096a5f6d06e112e7571f9ed0b75bdf3bfc5599aa1cc9f75a8f08b8d5ce82a79"
     sha256 cellar: :any, arm64_tahoe:       "4fcf3519b06fff1143c0cc6c26aa97c9669324121e4d9d32c41dbba207b7d7a2"
     sha256 cellar: :any, arm64_sequoia:     "f4f22a27fd5934ef92e371d7d7102f50e94075ef703b5198600cbd5b3aa63b8a"
