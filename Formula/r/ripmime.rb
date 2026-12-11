@@ -18,6 +18,8 @@ class Ripmime < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f64dee6f786e2e7a99a7fa792cce03ea36ba3b6604493f7e90e02a80670e5749"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       CFLAGS=#{ENV.cflags}
