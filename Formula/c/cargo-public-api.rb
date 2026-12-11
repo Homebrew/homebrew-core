@@ -12,7 +12,7 @@ class CargoPublicApi < Formula
   end
 
   bottle do
-    manifest_sha256 "c2ae1da9927f89873b1064220e08b27d00a90a81408cbb451c3ab5212ee1c177"
+    manifest_sha256 "fc4d6d20c498d5687e4fab41f329ba8f357050347eb18905aebbe888568e4459"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d07ed4e1ca055af125b4a3438c74642adc40a0c118a692ec42071f9a920511d6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "268ce5f7164825e89191f6d2782f7822fa37549c95e0faed2703f2b0a7bffdcd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba5a16696f721bc982ded19153c1305f08cddf882258b9a25757c273966a0ba8"
