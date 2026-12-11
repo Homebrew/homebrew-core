@@ -7,7 +7,7 @@ class Debugbreak < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e8d2e8e61d33dc2c3d4cf0aa8d76f36bdb08e58e68810af93ddb78e11283452c"
+    manifest_sha256 "664c5fd64d2cb1c4a96a2994b4acbae5c0066463d3c1a7ca2b5ae3b3e095e261"
     sha256 cellar: :any_skip_relocation, all: "c3d74ba626694bb1db1d81d3efac9b1a9ca9c71521212bb937bfd897d677272f"
   end
 

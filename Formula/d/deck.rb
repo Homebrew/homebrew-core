@@ -7,7 +7,7 @@ class Deck < Formula
   head "https://github.com/k1LoW/deck.git", branch: "main"
 
   bottle do
-    manifest_sha256 "76c2b904c0ece0e868a8cd033042453fe1799ba0f4236fdfc70e8c5293cc3730"
+    manifest_sha256 "0407b762d5dbc5dc3bb18305adbdfe6e6e7fcc6d5ab3fc7e570e47a980c1cb2f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"

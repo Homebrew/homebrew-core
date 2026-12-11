@@ -8,7 +8,7 @@ class Delly < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b1548a73ca0c8a2b85fbd07163949a064ec7f937fe636246c19b6a4b9bf1bb79"
+    manifest_sha256 "bfb9d6d60b181df883dd776d02c04ccc1e6494668880219dbcd580e3412d5378"
     sha256 cellar: :any, arm64_golden_gate: "5243e32e929ff74b09dece73e9d2cf5d94b74fc6caecfb4a80e606add2a38884"
     sha256 cellar: :any, arm64_tahoe:       "a019bfdd37cb0d21c411005f94f51fd879528ffb7cd6413dc8caaab6dcee7654"
     sha256 cellar: :any, arm64_sequoia:     "427afeb21102c4119baa294eb4fe78131122db1abb3fe9855527e5d42ea32e0f"

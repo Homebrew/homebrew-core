@@ -8,7 +8,7 @@ class Datafusion < Formula
   head "https://github.com/apache/datafusion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "181f553b3686cb3ff682bef1f393d708b9fd924f27aea8886d0e8221af954635"
+    manifest_sha256 "c12ac169a5b55ab157f86e9c09d0ea04e94ff92cc19e192a16927552e2e21337"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6cfe1c4e373395b49a10e8bdaf3d7444c3689aacb1a16bed395b91269577076"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "164bc12e058bfa1e08b24190445c4c791595a4e62cc9e8c61bc27b97900f54f2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a172ce5e7825526d864c832e951121afbfa197e59f32767815a463bf3b0a5e31"
