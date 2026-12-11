@@ -3,18 +3,18 @@ class Fastmcp < Formula
 
   desc "Fast, Pythonic way to build MCP servers and clients"
   homepage "https://gofastmcp.com/getting-started/welcome"
-  url "https://files.pythonhosted.org/packages/bb/0d/19b3f245abb0f7024a471c29df7cc0ba539ced74b39b45764f8d3861f58d/fastmcp-4.2.7.tar.gz"
-  sha256 "df6757b7612dde81fe06f0744931f3b5f5b06e6e1fe9f3ce0aabeee2ec2ca562"
+  url "https://files.pythonhosted.org/packages/b4/fa/32c875153a6e98b144efe7238ffbb0988e2b8936d317bd3ecd05e81ae4ca/fastmcp-4.2.8.tar.gz"
+  sha256 "57a1081526636d97e67a66559b5627ec99297b8564db679fff932e33ee043f41"
   license "Apache-2.0"
   head "https://github.com/jlowin/fastmcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5c9d4d04b97cefbd8fe144e5fa8104f66d75b4075fb114125bf822e04845554c"
-    sha256 cellar: :any, arm64_golden_gate: "78758ea9b96dc873332441db9a5f3f631527ed0d5a5b065ae8d572459846968d"
-    sha256 cellar: :any, arm64_tahoe:       "a1a9eee41dc892f363a8421a6cbb723da973e4a70dddb1a90c5965484a4460db"
-    sha256 cellar: :any, arm64_sequoia:     "0820ad6e9e67731bbb98201747b4b819e55c1d7c791916203ddeaa1fa2bcb8fd"
-    sha256 cellar: :any, arm64_linux:       "2c2cad120c6c99a968f4f0b92b07200cd676d3af0f187b43a80a0e418c015c6e"
-    sha256 cellar: :any, x86_64_linux:      "f55d48e3203e97c640fb913e08d544e3f834208fbbed4b82be3469149c91a66c"
+    manifest_sha256 "6a95024a8f7013617c98cdc5da20cf09877a8918898eaaa30f9a32a6bc4bccb6"
+    sha256 cellar: :any, arm64_golden_gate: "c5e17b22ee69757255baed07c9ef968ca95009db71f077fdcb9e37c4e3ae545e"
+    sha256 cellar: :any, arm64_tahoe:       "306f4fe1cb9b3036c5f048e871604cfe8af326b254dc1f4b5ca6b89e55f03501"
+    sha256 cellar: :any, arm64_sequoia:     "dbc51ed30317a262ab49336abe66d8db8bf5a0fd241b7b72a1e64f210cb28f36"
+    sha256 cellar: :any, arm64_linux:       "e40e6b697c0bc2eddfa754aef7cf926bc16d01d260d3aec1cd8c406e9d04fff4"
+    sha256 cellar: :any, x86_64_linux:      "738992f834a23fe1d4afbd9ad10485b607c0f505688eb6bd960fc374b936d9a7"
   end
 
   depends_on "rust" => :build # for py_key_value_aio
@@ -65,8 +65,8 @@ class Fastmcp < Formula
   end
 
   resource "cyclopts" do
-    url "https://files.pythonhosted.org/packages/ce/6e/2e033b492a6cbb9fd7620b527cb9f0f15f99bcc3e013ec723ef84aa4d6ce/cyclopts-5.7.2.tar.gz"
-    sha256 "0713fd18e59e34b2d7fb550a42ab9f663a72ebf2a5d1fa5426d561aa80f055f1"
+    url "https://files.pythonhosted.org/packages/90/ea/16c926fdd5e81261b9703d536d6ac4b111fa62be074b9f0a9e89639be356/cyclopts-5.7.3.tar.gz"
+    sha256 "c0bdfca229446ebb3e1d1e14b2bb05fd804ed19f0cb897d62435e19ec5dfc0e7"
   end
 
   resource "dnspython" do
@@ -90,8 +90,8 @@ class Fastmcp < Formula
   end
 
   resource "fastmcp-slim" do
-    url "https://files.pythonhosted.org/packages/49/f7/b6e936d6dabf86a6bba500bcc117de6eea08ae1e50c1fba4b5cdc49bd7d9/fastmcp_slim-4.2.7.tar.gz"
-    sha256 "4aedcf70593df8d8a19deadb2694d249e99fc8349c26ab0d90c9ef80518eab9c"
+    url "https://files.pythonhosted.org/packages/69/18/63eadf695e6bbdfb3343b0ba92c081e9dc6386868d73fe90fdc441b21dba/fastmcp_slim-4.2.8.tar.gz"
+    sha256 "11aa95ba7be67d9b1e4d3b455e63098405bed897a632133a46aff51399e3b8e6"
   end
 
   resource "griffelib" do
@@ -105,13 +105,13 @@ class Fastmcp < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/05/38/48d4836fd8711f0ab56f33a4018dcd1a3bea4ba783780c8750f4c2ecbd62/httpcore2-2.18.0.tar.gz"
-    sha256 "b1214ec379c7f96d8c7c587fb4d7fe13489c399899705c2f2d99a1a1051d3e18"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/4b/4d/9ed9d75337432185bb42e00b615ad6054db6a9e09157533cce0cc71ce824/httpx2-2.18.0.tar.gz"
-    sha256 "a979cb9e0b67d5de238b5abb039f5342c2501fd2d09772843947ebe7bc699601"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
@@ -175,8 +175,8 @@ class Fastmcp < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/88/9e/8c3bd9f67025179a78f8221bc0dd0648c0c614cc771f9cc8e0bfa1c0b8e9/opentelemetry_api-1.46.0.tar.gz"
-    sha256 "025be7226aaeb4dec00dcfd21d63fd6a71741482a53ebd730e023b5883527f36"
+    url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
+    sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
   end
 
   resource "packaging" do
@@ -190,8 +190,8 @@ class Fastmcp < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "py-key-value-aio" do
@@ -275,8 +275,8 @@ class Fastmcp < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
   resource "watchfiles" do
