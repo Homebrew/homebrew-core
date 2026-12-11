@@ -7,7 +7,7 @@ class Kanzo < Formula
   head "https://github.com/emanuele-em/kanzo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3ca40df71f65e503d228bfc9db85e7317c225448261c0e2fdfded151c6795dc9"
+    manifest_sha256 "644105e5e87ed663c69adea722970df1ab437d97cf966f93c02ed53beefdc295"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6be7b3bbf11b6cc636dc8b43c80b7d4d86f229010f4a3f41782f717f8aaf2c6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a85dfac5ea51e9590df077b50acf4f7fa1d113644c7206311f52b21229fea60e"
     sha256 cellar: :any,                 arm64_sequoia:     "2f53e48682211f550bec5763de6229fd295df022de9a4368951370815842bfc2"

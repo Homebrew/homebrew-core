@@ -7,7 +7,7 @@ class Ku < Formula
   head "https://github.com/bjarneo/ku.git", branch: "main"
 
   bottle do
-    manifest_sha256 "208089f6d6209402cef8c020049d6349be1fb04be1232c5548daa7105032cd52"
+    manifest_sha256 "729ff020fa705dc43a866a3e9e1ab0654a5bd852d74311b1b150a9e9318d6ba0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2929d7813a8eae3e86e2bcd325be5fb3973d102e3c179e39307dbfe3fbc11775"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2929d7813a8eae3e86e2bcd325be5fb3973d102e3c179e39307dbfe3fbc11775"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2929d7813a8eae3e86e2bcd325be5fb3973d102e3c179e39307dbfe3fbc11775"

@@ -15,7 +15,7 @@ class Kotlin < Formula
   end
 
   bottle do
-    manifest_sha256 "0f9d6ea0f3ef0f201a3be2ae7e06bcd6245c8ee80fe74cc2323007403854a305"
+    manifest_sha256 "dd88527ea24cef8d3744f2e3ead45df0d425e3d49cda3834e8286d0ffa41e8e3"
     sha256 cellar: :any_skip_relocation, all: "33abb03f1d993d6a5584f2f0b83a7ccac7189adcb07707b7d5e499a2f083b329"
   end
 

@@ -7,7 +7,7 @@ class Ktea < Formula
   head "https://github.com/jonas-grgt/ktea.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2f8812579f5d408990954f5cfbbd70f997fbc919a3091487be736bd842d0d075"
+    manifest_sha256 "a9876f2b934ae62b239011253f6ad7f1ad4e586449d28bc892fc9c5e49bdeda5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2284654e3c343a9b43d735ef47f75d088ee0c7be1c943ba1f3b7522c610b026"
