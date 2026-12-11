@@ -18,6 +18,8 @@ class Openvi < Formula
   depends_on "pkgconf" => :build
   depends_on "ncurses" # https://github.com/johnsonjh/OpenVi/issues/32
 
+  deny_network_access!
+
   def install
     system "make", "install", "CURSESLIB=-lncurses", "CHOWN=true", "LTO=1", "PREFIX=#{prefix}"
   end
