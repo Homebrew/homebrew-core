@@ -13,7 +13,7 @@ class Gdal < Formula
   end
 
   bottle do
-    manifest_sha256 "94dccfb67f101673f0ed0d86674972f3d5b4feef4f9509b91fa30535ed562d8c"
+    manifest_sha256 "b97c2947be63c53246413d1cfff3cbe62d185e4d6c75fa6c619e1cc1f247e936"
     sha256 arm64_golden_gate: "86ab29cb79bb8687f43aa98558259fc294be443c802452ef2890eb6ef5ad6236"
     sha256 arm64_tahoe:       "d23018dfd4930bf23530d139b96d52e27919ee90cf8ff29be36e021444afd362"
     sha256 arm64_sequoia:     "4d5aca0fec14e8469799e0c706c9a7f4b1474f1476b80ba6b78a05cff3886031"
