@@ -12,7 +12,7 @@ class AzureCoreCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "f14cfcb7c86cf39a8903bab27c729293f7fa76589867d127fe2e11a73412dc29"
+    manifest_sha256 "0e3696d27f7b240e19d27a7ed3951b3b827e32c00ae2c0de7be3985042a4caa8"
     sha256 cellar: :any, arm64_golden_gate: "2fb07d20072dc040e558b059a30beeda7bce9c1e772649631ca52c770e73ad2e"
     sha256 cellar: :any, arm64_tahoe:       "dbda9e888fc2a107f505ccccd4ce7136e40594511f30c10c65e6a8ded77825df"
     sha256 cellar: :any, arm64_sequoia:     "f1574b17baccf95c23355a7f894ed7e03c8c6b8084611d0047fcb6a2b745d0c4"
