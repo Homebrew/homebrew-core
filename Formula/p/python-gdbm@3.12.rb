@@ -10,7 +10,7 @@ class PythonGdbmAT312 < Formula
   end
 
   bottle do
-    manifest_sha256 "1f5dbca465a0ae6480c276481c1b23d688bc42391dc3a3ebc882e6d931da2a33"
+    manifest_sha256 "155d465dddf8220af502a2ab084910a21b5754c11b0d757977d33427d60abf5f"
     sha256 cellar: :any, arm64_golden_gate: "a3aa3ad20a488df5d5f3d6b0e2ae4b7065f827786bf16219570f937e5094f8f6"
     sha256 cellar: :any, arm64_tahoe:       "59ce85237eb97a378d3b752232429a2efb948637b6c36f45ea83922e8ff2930b"
     sha256 cellar: :any, arm64_sequoia:     "8fff985b0bf0d916a1b2e482a91963cb94a7cfb0c4e750870212ec868d4c9216"
