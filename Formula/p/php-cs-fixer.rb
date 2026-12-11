@@ -6,7 +6,7 @@ class PhpCsFixer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "271edb558598af2de2d14e838f92d59a47428a9011e9ccc47ccbb66d2f09d33d"
+    manifest_sha256 "247d3bd4cdbb98a5ffe28c211b14355c933bb1744ce13a3d6b0e442ba31ce59b"
     sha256 cellar: :any_skip_relocation, all: "4618a45c171e401bef8cd712156fbc906bfd3f4c8b92d8e38e5535f6442d3cf7"
   end
 
