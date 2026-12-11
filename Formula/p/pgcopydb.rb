@@ -21,6 +21,8 @@ class Pgcopydb < Formula
   depends_on "bdw-gc"
   depends_on "libpq"
 
+  deny_network_access!
+
   def install
     system "make", "bin"
     libexec.install "src/bin/pgcopydb/pgcopydb"
