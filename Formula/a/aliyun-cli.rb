@@ -1,8 +1,8 @@
 class AliyunCli < Formula
   desc "Universal Command-Line Interface for Alibaba Cloud"
   homepage "https://github.com/aliyun/aliyun-cli"
-  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.6.2.tar.gz"
-  sha256 "92a388c0469a94eabb4bad8c37e376c61c7021f212d33c9891ac32e0b4d5ffbf"
+  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.6.3.tar.gz"
+  sha256 "e868c3d6f2f9456c905e39c0d376f751aff395cb8a455984d8e700b358c750e6"
   license "Apache-2.0"
   head "https://github.com/aliyun/aliyun-cli.git", branch: "master"
 
@@ -12,20 +12,20 @@ class AliyunCli < Formula
   end
 
   bottle do
-    manifest_sha256 "719bea9afdbd2b1af4d4e34853b6ca88e7939e6a7b632f92f19af1f3cd32eeb9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2450e7956ccef26634f68fa857402ef3f745c1b7e1f769230219a7966867715"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f2450e7956ccef26634f68fa857402ef3f745c1b7e1f769230219a7966867715"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f2450e7956ccef26634f68fa857402ef3f745c1b7e1f769230219a7966867715"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca19ecee3303b11386f3a836c429aad094e81232aa13dedde5b1eca4d5aea740"
-    sha256 cellar: :any,                 x86_64_linux:      "e5993a3c8b3a77ed052a83b80411f76fdbac75b667af428cfc1831b4fbfa8192"
+    manifest_sha256 "b4c764816aa79bf5c916f3f0020591ba50a6370856263eedb9d48b60820c38e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99e8ab16fbd963c002fdd6d96600b07b16d47ceb86a7ef3a448b2c465a5f9ee6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99e8ab16fbd963c002fdd6d96600b07b16d47ceb86a7ef3a448b2c465a5f9ee6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99e8ab16fbd963c002fdd6d96600b07b16d47ceb86a7ef3a448b2c465a5f9ee6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cdf9d858e1c0be6a01e28a51f8dea9b46619623ca5ff641f43e1e9f31c344683"
+    sha256 cellar: :any,                 x86_64_linux:      "081630d8c5d264850a44bb60350219efd34fb881b621ac72f0c10961bd5bc6ac"
   end
 
   depends_on "go" => :build
 
   resource "aliyun-openapi-meta" do
-    url "https://github.com/aliyun/aliyun-openapi-meta/archive/d8754a527a918480fec497b689e7cbac42ad0f33.tar.gz"
-    version "d8754a527a918480fec497b689e7cbac42ad0f33"
-    sha256 "707c0793356a2b65e33b0e6f2a93c3d14e71800d00cc10379610a6920dde8c02"
+    url "https://github.com/aliyun/aliyun-openapi-meta/archive/2b9b833afb8b1b6d7a5e77ecf437b6bc8d7abf1d.tar.gz"
+    version "2b9b833afb8b1b6d7a5e77ecf437b6bc8d7abf1d"
+    sha256 "cdf0ee6f911015ee89061f5efae6fa70fd0c1689d019016cf2ae14d7ed5b7e45"
 
     livecheck do
       url "https://api.github.com/repos/aliyun/aliyun-cli/contents/aliyun-openapi-meta?ref=v#{LATEST_VERSION}"
