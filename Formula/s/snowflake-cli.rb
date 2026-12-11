@@ -9,7 +9,7 @@ class SnowflakeCli < Formula
   head "https://github.com/snowflakedb/snowflake-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "741913813684b496899bdc910f2cd521e1870356311ca769359f99a287962685"
+    manifest_sha256 "5ec9d3758f14b2580061cee45610b238ad9a8820595b00355f21d0714c3fd5d3"
     sha256 cellar: :any, arm64_golden_gate: "0eb74651500fde1452ea50cce37cf3f1c6e2fd7bf7b78360c47577f26fa6fa1c"
     sha256 cellar: :any, arm64_tahoe:       "3db6e750ff3490ff237ea72bbe4d2750298e783c98cf162be653e3a73a9fd8cd"
     sha256 cellar: :any, arm64_sequoia:     "7cefaf6d3d64d97055434e92fa68107ad8c079c3582dca67e3700b76fbcf6fbc"
