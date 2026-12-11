@@ -11,7 +11,7 @@ class QtPostgresql < Formula
   end
 
   bottle do
-    manifest_sha256 "267a7e669d84c721d16038d43c293a0226aed2a5656de13d224325edcf6ce5ef"
+    manifest_sha256 "acaf43b249d671a6eb4530f3003d1b4c72a9e20711f208d65cf5309919948cce"
     sha256 cellar: :any, arm64_golden_gate: "a5f30d79aed31fb2bb9aaf2c55f3c4bc9c63494b89301d5b7b89f00e68c98736"
     sha256 cellar: :any, arm64_tahoe:       "d070a68dcd8bb1284901ae5fc948b57ba6f76db2c093efda6777ea58a2095c66"
     sha256 cellar: :any, arm64_sequoia:     "b0af9a69ff669ed9836fef0feff53a85566ac1fec6056b3f82abf1d093fb0d13"
