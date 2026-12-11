@@ -24,6 +24,8 @@ class PerlXmlParser < Formula
     sha256 "8f9533b198f2d4a9a5288cbc7d224f7679ad05a7a8573745599789428bc5aea0"
   end
 
+  deny_network_access!
+
   def install
     resource("File::ShareDir::Install").stage buildpath/"File-ShareDir-Install"
     ENV.prepend_path "PERL5LIB", buildpath/"File-ShareDir-Install/lib"
