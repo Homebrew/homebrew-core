@@ -9,7 +9,7 @@ class Ddgr < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "c6ed3aaedbb7f54ccf33d2f3407c8ffc04b1d9f7d6db83595db53f8f1da877ce"
+    manifest_sha256 "67583ad29d935b16fe89366b464e4a4a0633fe9648a5b23f7432fda02bd4a761"
     sha256 cellar: :any_skip_relocation, all: "fe1e5b35a67ae65335a46b0cc9fa8d362f9196aa64a527f7f73210d95fd97848"
   end
 
