@@ -63,6 +63,8 @@ class Pipenv < Formula
     sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
 
