@@ -32,6 +32,8 @@ class Riscv64ElfGcc < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     target = "riscv64-elf"
     mkdir "riscv64-elf-gcc-build" do
