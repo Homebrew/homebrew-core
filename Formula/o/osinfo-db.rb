@@ -17,6 +17,8 @@ class OsinfoDb < Formula
 
   depends_on "osinfo-db-tools" => [:build, :test]
 
+  deny_network_access!
+
   def install
     system "osinfo-db-import", "--dir=#{share}/osinfo", "osinfo-db-#{version}.tar.xz"
   end
