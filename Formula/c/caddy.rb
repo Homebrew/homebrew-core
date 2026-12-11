@@ -7,7 +7,7 @@ class Caddy < Formula
   head "https://github.com/caddyserver/caddy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a7ec9926ac9cb9ef7cc44c1241b05723b3111b67d0ccb2ac404048dca1afa7dc"
+    manifest_sha256 "022d99e19065137226a2ba1a2bbf4dec887e8b94374b129a68ff78ed1c20f4e9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9522302c4179ab5aa1cb2246dc8cb0a3d4668188de10bfaddd282ef82dda67fd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9522302c4179ab5aa1cb2246dc8cb0a3d4668188de10bfaddd282ef82dda67fd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9522302c4179ab5aa1cb2246dc8cb0a3d4668188de10bfaddd282ef82dda67fd"
