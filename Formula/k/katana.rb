@@ -7,7 +7,7 @@ class Katana < Formula
   head "https://github.com/projectdiscovery/katana.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "d75f519582687691a1ca2cdafafad1a176adea054e763d57d7a57596f9b4745c"
+    manifest_sha256 "7c6cca7e3ba917110db025a101cb23263d43a91de8f6704626fa0b953918936b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "070657f463989108a01e4f29c34af353a109ca6920a732eb44b6525d048be119"
