@@ -7,7 +7,7 @@ class Oj < Formula
   head "https://github.com/ohler55/ojg.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "89038a3c346ebc0f7ead91e041814aed5cbc0db1bd3a0120ec03b8ef96e4ef83"
+    manifest_sha256 "7042c453e1b5db19f65e7ff19a393da5ab36ff6fe3130ee83a93f31b31b30181"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de8e786a6b1dfa3c9eb4e07602eeff101e604818c7bb6427804fc24b2334a54f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de8e786a6b1dfa3c9eb4e07602eeff101e604818c7bb6427804fc24b2334a54f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de8e786a6b1dfa3c9eb4e07602eeff101e604818c7bb6427804fc24b2334a54f"

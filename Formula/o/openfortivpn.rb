@@ -7,7 +7,7 @@ class Openfortivpn < Formula
   head "https://github.com/adrienverge/openfortivpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "60d74e81333af6e120954e933b688e83b8a01a402f9c11134168d87f40ca1e75"
+    manifest_sha256 "4f1430261c1ff1c0fc83e5c9873795fd7fabfca11d849fb743807cd54a897480"
     sha256 arm64_golden_gate: "3cab91e96399fd3ba82cea0852466fe3b5c695b72060bea2bc751fa5223d2c4f"
     sha256 arm64_tahoe:       "60b17eea5b2760b6d9f57b1b75c9ab3320a55b6077569bf7a8477c8c5d3ed9a3"
     sha256 arm64_sequoia:     "3a2457e27663ed18555a0a59e191dd49051140ccbebec767f28a1ae94b9e619a"

@@ -17,7 +17,7 @@ class OpencvAT4 < Formula
   end
 
   bottle do
-    manifest_sha256 "487cc4343d2f30d860ccce78b6d3cae2764253f852537005d73e8d2c071d3731"
+    manifest_sha256 "de38c0ec0fa513cec3c6c0aeeddb1252b5923a9fda9bbf1d6069bf6e898815f5"
     sha256 arm64_golden_gate: "84bc6d014acb67d74112744b1f8b604821b666f33bfa185bfee95f36c140c3b6"
     sha256 arm64_tahoe:       "aabd248bb951dcbe9a390c4013cbbfe41b16a260ff714974d84e40f41c258877"
     sha256 arm64_sequoia:     "febd03f4120cafdcdb2e87dfcba6090805e600b50d99cce820c39334bb75ab7c"
