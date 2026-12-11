@@ -7,7 +7,7 @@ class Cai < Formula
   head "https://github.com/ad-si/cai.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fa7a080e0ea1a5ddb03207f76432389f70119f579fefc6ff566140b6ff47068b"
+    manifest_sha256 "208aa8d1970f49c20ee8851f9664681a9535de89844df2d3bce2bdd442147f94"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d10fb8b3b26260a29b78e1e528192373f7ae28e781126da74fda558f08baee0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae1f8884cf3b6a63b6613a39963e5011d7b467d88d9f2d0f4f473bfe2ac5e32e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b7de71aa45eb68cde34206734d91bf55e24caa0d6a426cd241cb23b85d6591c"

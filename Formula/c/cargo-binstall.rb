@@ -15,7 +15,7 @@ class CargoBinstall < Formula
   end
 
   bottle do
-    manifest_sha256 "b3b3148f761ea5a6bbeef207712eea12efe6e5df3e061272d15e30bdbf10339e"
+    manifest_sha256 "ef727baea6a1dca53254144e0d919e069d7874c963f605e14689fa5190c823ea"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "096210030c06e188ebb24100a936294b646dc50445a411d8c2349303ad704414"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "955f110d9332e281b64bcc9513a2f0ec7b13b731ca8b13d41cf6fd4eeae32a8e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b379a9ca7d6de9b9bdf8139080e4aadea66cb899ebe1eac9c2795c554592e07c"
