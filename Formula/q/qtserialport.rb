@@ -16,7 +16,7 @@ class Qtserialport < Formula
   end
 
   bottle do
-    manifest_sha256 "448075b2041fbfc6cb93f97a736e1820b1a190d03a285d251f2181de76628003"
+    manifest_sha256 "de6942555519c8f7d3cc6da61364f0c87e483a62a3265d0436f6212240e8e943"
     sha256 cellar: :any, arm64_golden_gate: "87dad8f817d2c9f565e1feb3756e0460b5d9c89dd996580c5683d0f5ca65a0cf"
     sha256 cellar: :any, arm64_tahoe:       "cb0f97dd381c577b3b40b1283e818f0e063d6373f2f0472f55dabdd61fb39d84"
     sha256 cellar: :any, arm64_sequoia:     "325657e7c0113e3c529e7e33891f2732449e18cec1a51597742084ff79caf5e0"
