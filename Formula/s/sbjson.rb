@@ -18,6 +18,8 @@ class Sbjson < Formula
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-project", "SBJson5.xcodeproj",
                "-arch", Hardware::CPU.arch,
