@@ -36,6 +36,8 @@ class Prover9 < Formula
     patch :DATA
   end
 
+  deny_network_access!
+
   def install
     # Workaround for newer Clang
     ENV.append "XFLAGS", "-Wno-implicit-int" if DevelopmentTools.clang_build_version >= 1403
