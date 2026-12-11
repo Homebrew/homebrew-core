@@ -3,8 +3,8 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/5d/26/087922359c8d72ac2918934c25bbea75387774462dd070022edfbb3ee0c9/apm_cli-0.40.0.tar.gz"
-  sha256 "50b816906c13cc0c316d1dfd3e3ac953f871f65020c22ca7d91b19e147393631"
+  url "https://files.pythonhosted.org/packages/50/33/761f92d548bcba6665f3c88b8719fab4c1ff2b16af8eefa878a98b836606/apm_cli-0.40.1.tar.gz"
+  sha256 "85887397afcce82a1fa3b40075f9044e7d7c72373cf4fd71e761a690ddc3891e"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
@@ -86,8 +86,8 @@ class Apm < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/7c/39/51b235d04c19e43a3ab4c5ea5176449aecdb42d67ecbc0ea6cd212b4941b/filelock-4.4.2.tar.gz"
+    sha256 "e7b6e583ddc6ed5c6989122d4d01ce7b3f7a7fbcf1399397cb6a35b0bec849ce"
   end
 
   resource "frozenlist" do
