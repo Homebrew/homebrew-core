@@ -13,7 +13,7 @@ class Ddd < Formula
   ]
 
   bottle do
-    manifest_sha256 "629f11e2003ea7d101a55801f5b3c998affb73c499cd312bfe78f9dbc4bc98ac"
+    manifest_sha256 "25d6efe9557fcc4baba32b46fd381d018fd5988ca22406943ab7c1550aff4c98"
     sha256 arm64_golden_gate: "b06eafbccc9586af01d8d12d3ddd1368984b531b8d26f8d541a9b5597508dce8"
     sha256 arm64_tahoe:       "82f791380c205f628d48ea365343d1c42838c6aff4ec71bac19dcc8ff5c539ba"
     sha256 arm64_sequoia:     "7d36a035bb3a5a4ee98154ed27443a9843b3d8a45757abfa537516bdf3676248"
