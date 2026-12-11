@@ -1,8 +1,8 @@
 class McpGrafana < Formula
   desc "MCP server for Grafana"
   homepage "https://github.com/grafana/mcp-grafana"
-  url "https://github.com/grafana/mcp-grafana/archive/refs/tags/v2.7.0.tar.gz"
-  sha256 "1044789f07974b40f39e7edf42d03ca19b30b88d546765809d9a29d9dd307034"
+  url "https://github.com/grafana/mcp-grafana/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "8f84ce0d0b98122f990257435b87a28bf88e0c51552f6a10111b9668fbca0e95"
   license "Apache-2.0"
   head "https://github.com/grafana/mcp-grafana.git", branch: "main"
 
