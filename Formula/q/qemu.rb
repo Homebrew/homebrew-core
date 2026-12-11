@@ -13,7 +13,7 @@ class Qemu < Formula
   end
 
   bottle do
-    manifest_sha256 "ea3365c7caec6bd0b84efdcdcb4e126e36602ed7fd1308aeacec28afae57851a"
+    manifest_sha256 "e4901f725de0582e0ec122843dc249f463cba5484a11518b7ad74deb38be1733"
     sha256 arm64_golden_gate: "1c84ecc85c21c39d1b1a07b6afa5e2744cc03343bc035dc0ad6041ecde3a8089"
     sha256 arm64_tahoe:       "f288c8a57e8e61489ac070239fa96c470c19c932c0f26c186bb9be6a29ec67ea"
     sha256 arm64_sequoia:     "87487d98e2db411f29df544a4fd732df0f79faeba6b0e3ab12f58ce75a49573e"
