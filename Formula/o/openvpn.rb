@@ -13,7 +13,7 @@ class Openvpn < Formula
   end
 
   bottle do
-    manifest_sha256 "ac66e8966d954353013aa35876d3d5e28372a3d6722efbc3685c319308e85073"
+    manifest_sha256 "9271336208dd7d73bb98df3dfb17c336b45a0942c743727198fadfd10629560a"
     sha256 arm64_golden_gate: "eccaa0e2ccf0f11b2fcec249fb3275b8c2ebd766e9114e7fda334367d9de10fd"
     sha256 arm64_tahoe:       "c7b866645e66a09d319b145b5c93f7a36c4376d8ffc98513db4188a57e442409"
     sha256 arm64_sequoia:     "6685ebf888aaddb9c991da0628fa24c2a4d23e76639a21a927ad704dd0f341bf"
