@@ -8,7 +8,7 @@ class Jotter < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "8c94e15848ad50cd69d7edebdfbdee57b8f09fded313bde2a207c56129de78c4"
+    manifest_sha256 "b8a4b1db01d1f373851e76fe72315c63b69f67b3b035d11a24a67ea2543dfb63"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ed910ad37bb82785a674fd95293ca644e1d2ef02c599bed6c159fcadefa05b6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f47a05c6d2cb85391375c99c71d08a09eda8ee2648d93028ac652266c8ce6d69"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6891b1300c160b07757ee73b1c1b100ee6903f1e128ec456ca429a0d28e127d1"
