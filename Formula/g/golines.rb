@@ -7,7 +7,7 @@ class Golines < Formula
   head "https://github.com/golangci/golines.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e8a30a6ea5ee6543f199a00cb511a1b593831819ddf4dc74ad8f982100c180b7"
+    manifest_sha256 "d44ad89dc8e55819cb9456d7ed53a87b9b4f15c5a50a7c19e9fcfe9a42ecbfd6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "928817ce71f8528144706d58cfd8955c5707c700e5a2c507077c1dffaf3f04e0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "928817ce71f8528144706d58cfd8955c5707c700e5a2c507077c1dffaf3f04e0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "928817ce71f8528144706d58cfd8955c5707c700e5a2c507077c1dffaf3f04e0"
