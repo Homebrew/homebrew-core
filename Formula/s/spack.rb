@@ -20,6 +20,8 @@ class Spack < Formula
 
   skip_clean "var/spack/junit-report"
 
+  allow_network_access! :test
+
   def install
     # Remove Windows files
     rm Dir["bin/*.bat", "bin/*.ps1", "bin/haspywin.py"]
