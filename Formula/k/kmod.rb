@@ -12,7 +12,7 @@ class Kmod < Formula
   end
 
   bottle do
-    manifest_sha256 "b544e8c775734994edbe7204138ed9ebbe98e594c9fe811c2ad9bb3c926c1121"
+    manifest_sha256 "ad3ab7a600ad12934c135b2c3c0629aef05e15f880a3c827d4d29f452bf197dc"
     sha256 arm64_linux:  "e2e9d906967bbe2c0c0ffa591248170c0ebb267591c3a90e527be11a63034ca3"
     sha256 x86_64_linux: "f6a258a9c6ede3ecf99c8ffba746596a8baec67ceab554dda253603f5f0e2ec4"
   end
