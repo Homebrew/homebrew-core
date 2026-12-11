@@ -6,7 +6,7 @@ class LanOrangutan < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "03a3a34ede6bd212068cd34c2a305e78381a21ee77ea207559f9505cca1485e3"
+    manifest_sha256 "a1e12abbe2ef1a128d121e78a2f223250ec6b586f50b34fc5778f9c2ab6b4f80"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77b7633bfb656aaff0da231edbef1fad22f2f84756bb680a9b914887690bce9a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77b7633bfb656aaff0da231edbef1fad22f2f84756bb680a9b914887690bce9a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "77b7633bfb656aaff0da231edbef1fad22f2f84756bb680a9b914887690bce9a"
