@@ -33,6 +33,8 @@ class P0f < Formula
   # Fix Xcode 12 issues with "-Werror,-Wimplicit-function-declaration"
   patch :DATA
 
+  deny_network_access!
+
   def install
     inreplace "config.h", "p0f.fp", "#{etc}/p0f/p0f.fp"
     system "./build.sh"

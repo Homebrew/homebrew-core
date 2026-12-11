@@ -30,6 +30,8 @@ class Paperjam < Formula
 
   uses_from_macos "libxslt"
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
     ENV.append "LDLIBS", "-liconv" if OS.mac?

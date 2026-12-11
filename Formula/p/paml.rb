@@ -21,6 +21,8 @@ class Paml < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ece7f24ec3026fd916a2dcc46366697a9924874774ab8a6d48f77f1b5f5a4310"
   end
 
+  deny_network_access!
+
   def install
     cd "src" do
       system "make"
