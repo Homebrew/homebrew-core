@@ -53,6 +53,8 @@ class Pdal < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DWITH_TESTS=OFF
