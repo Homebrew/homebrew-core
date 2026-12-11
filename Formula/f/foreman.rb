@@ -7,7 +7,7 @@ class Foreman < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "7acb4cc052d6bf7e5b3e74b9852bbe10d6b18ebd45895032e35e8ac586abd86d"
+    manifest_sha256 "a9d839cc614d48c1e08432b97085366002139cc891cd58ce5cb003b51471fc5f"
     sha256 cellar: :any_skip_relocation, all: "b24b3ca3e6d6c4cc8381a14953bb5b34d2c6e63f24884beb42242248720ddc1f"
   end
 

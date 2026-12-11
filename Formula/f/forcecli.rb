@@ -7,7 +7,7 @@ class Forcecli < Formula
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
   bottle do
-    manifest_sha256 "632bc7794ad49629e4c4765fe1ab098cfd432c63d43774f9da9ce6d8b9a6ddb0"
+    manifest_sha256 "436d4f88d713145f8b2b0307da53c003e4277b74bffe61529f6bf0b3829e53d3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39ea4938b0bf9c3ca6bf28b57f843fb441c6e2e2e1d9aa3324c1073f4688e76d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39ea4938b0bf9c3ca6bf28b57f843fb441c6e2e2e1d9aa3324c1073f4688e76d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39ea4938b0bf9c3ca6bf28b57f843fb441c6e2e2e1d9aa3324c1073f4688e76d"

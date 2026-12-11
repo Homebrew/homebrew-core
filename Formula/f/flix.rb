@@ -12,7 +12,7 @@ class Flix < Formula
   end
 
   bottle do
-    manifest_sha256 "727879d8de0f55b32617a915a4ad97d089549c58ddfecce4c33fa350b1dca03a"
+    manifest_sha256 "80e4a3489bf368aa12a92990ae8f147d3ade03efb16503c0abd34f314afff49f"
     sha256 cellar: :any_skip_relocation, all: "9cac68b8c6d9a5c6e6de1bfd08d673ad77327b41677a58c03db24799ec18bcec"
   end
 

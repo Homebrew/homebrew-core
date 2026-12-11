@@ -23,7 +23,7 @@ class Flang < Formula
   end
 
   bottle do
-    manifest_sha256 "cc269298df82d3df15906b1300eee309b9b19d36f40fc151e2652ae4e1e24688"
+    manifest_sha256 "40e6a64565d47e8b64dee3d3c42f3af2145a06c6851dfd164e8fd6a36de88d2b"
     sha256 cellar: :any, arm64_golden_gate: "c7c6fac5f499b943920a3791223c36de904c81f4ed3826448019be4b9d8a7284"
     sha256 cellar: :any, arm64_tahoe:       "59917493087c25017f97c5bd87120e03d9b42161d4f527401605217acffbbf95"
     sha256 cellar: :any, arm64_sequoia:     "ba71f48f9084809bb25549e0adc4c15fd1fd7c265d3279992cb058d977e45692"

@@ -15,7 +15,7 @@ class F3d < Formula
   end
 
   bottle do
-    manifest_sha256 "2dc597163c84c26e0168b42c43766398249e667eb91a63959e3a04e6ca2756eb"
+    manifest_sha256 "9208674368ccc6ec0df11314954776ca290cb6c05d995113ca1713bcf123d5e7"
     sha256 cellar: :any, arm64_golden_gate: "9939e1a95d84353196c33f1e009a3a0b8c6d5d6c518694c4771221ca95cbe485"
     sha256 cellar: :any, arm64_tahoe:       "3f65a8f056b57e9d523c3dba2eda125b0a97b434bd0ea244acc624b01ee09c86"
     sha256 cellar: :any, arm64_sequoia:     "aa9c9c4c87afc834417e0a5719479a7430e336e469da033b2854e31956281d61"

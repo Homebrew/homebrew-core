@@ -15,7 +15,7 @@ class Feluda < Formula
   end
 
   bottle do
-    manifest_sha256 "e34b9a8fd3302fab9f4127cd5a482abe97efc9f95615c6a71ad34c73fa826aaa"
+    manifest_sha256 "5409b6344c211811819e6c9606fc571f8e0da35cbd27c41e536af6f9202d7f3d"
     sha256 cellar: :any, arm64_golden_gate: "dbe15da30f855a8551317ee53a07674b706ae3f2fb3897c378798d453b66c05c"
     sha256 cellar: :any, arm64_tahoe:       "d1905151681b909e3d60d720e93fced95036ed852aae4b91b50e7b73b5052048"
     sha256 cellar: :any, arm64_sequoia:     "0a90d3b7fa0842ad9635cc709f2d2fe0504b578ca4e35b5f50b04b2eaa967b51"
