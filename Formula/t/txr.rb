@@ -11,7 +11,7 @@ class Txr < Formula
   end
 
   bottle do
-    manifest_sha256 "aa6f09452666aa50002085210dcba560de3be167e94033c8c16e480c817e398a"
+    manifest_sha256 "a5bef2430f60441af38fdc0ced01e372ddafd61a7445981afe38296767b9b720"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8fa8287bbdfa2702c02f2d5c01a0d48d480a59d326049c2891f522b8159406f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "616694a5a0bb393283cd2ecde44ac12e0a2fc42321f46a3b6bf33a59cfbfb88f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d18565136ccc7503aa07bf53d6699335afb1014061daba9441f25ecde03adee0"
