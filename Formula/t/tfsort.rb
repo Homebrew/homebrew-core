@@ -7,7 +7,7 @@ class Tfsort < Formula
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d6ad3f8410bb79b23e0d2e6cae0b41ca1b0af124985b0e0ab34cb005aef9d819"
+    manifest_sha256 "ad56c51e7450d6b9c2d2cc2643f1b1b1e588579b165cd0f6ee3e6e66f3365ff3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f04fbc42020b1a078a665538e6f036b240e019bf1855ca9c2180eee48964a835"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f04fbc42020b1a078a665538e6f036b240e019bf1855ca9c2180eee48964a835"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f04fbc42020b1a078a665538e6f036b240e019bf1855ca9c2180eee48964a835"
