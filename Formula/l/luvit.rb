@@ -8,7 +8,7 @@ class Luvit < Formula
   head "https://github.com/luvit/luvit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fe8d5362abd4bc3508813328e47bdc7d94bffd0a0db60fe04394dc770626e9be"
+    manifest_sha256 "79f3cc953c560f9130a2205ee4e40934de273a07bf526ee02f17ff73b1e000ee"
     sha256 cellar: :any, arm64_golden_gate: "ce62fcfb0c6c330516ef3747780337c13671a615a04530c850a803f7042601bf"
     sha256 cellar: :any, arm64_tahoe:       "97b1050e4968e9c45d6e8291b8f6c453f1d9f8ad6cc0366353ea9af92875b065"
     sha256 cellar: :any, arm64_sequoia:     "95a0da3c112e5cda74e1361dfc0992c45d7d3b3349a7dcf44a952d2a92825bf9"
