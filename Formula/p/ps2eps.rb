@@ -16,6 +16,8 @@ class Ps2eps < Formula
 
   depends_on "ghostscript"
 
+  deny_network_access!
+
   def install
     system ENV.cc, "src/C/bbox.c", "-o", "bbox"
     bin.install "bbox"
