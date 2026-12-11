@@ -6,7 +6,7 @@ class Tele < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "f0ba5938309cb2ff2a4f8c14a51a40a05b6a5ce967f362ad7111d9c18c930ea6"
+    manifest_sha256 "24e41d7f48272f9963b276da2dd3b1dac5f2c4056a7067100d6aaf82e2f89f07"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a305c14d75e257c033e704891e46b1408101044e2cb068d639d10bb21b4c330"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "90c284d45df74a4ab06dcb8171f2b1440159327d6ec61784651faf6d7cd474f1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "332f3cd5f5578d39d2642905a91b326a7a734eac8a18d4e7aa19fc1248c10151"
