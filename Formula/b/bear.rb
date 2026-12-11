@@ -7,12 +7,12 @@ class Bear < Formula
   head "https://github.com/rizsotto/Bear.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9c506f792d88a95a7777f57c52c6dc2809ef84920dde5cf3d55c4c5b5fcd1bd3"
-    sha256 cellar: :any, arm64_golden_gate: "02cba9fef88b6708caa03dbaf01704e4cf7640ea1d4e80dc634c4d57a19a7d82"
-    sha256 cellar: :any, arm64_tahoe:       "d2daf1c46e537f6c4a742111613399959e29c55f5922aa3d3ffde5e0d1fb9259"
-    sha256 cellar: :any, arm64_sequoia:     "00760fbaaea18af06f1cdbad8982067ac7d167767851d9023a4c9f0ff6b79753"
-    sha256 cellar: :any, arm64_linux:       "ecab8c0dcbfc24eb85c9023d07585e963c9df08c4779b569f0a6c327cea85e5d"
-    sha256 cellar: :any, x86_64_linux:      "6ceeb59b9d03871b456e710e03f126eab49f75bd6c304d241dfa2deaf2fd605c"
+    manifest_sha256 "c06c56bf16839abd1231365327bee7a099439f1367fb4a6ed860658a8629d0c7"
+    sha256 cellar: :any, arm64_golden_gate: "8eb79b813d5556702aeb7b2605b14c94142792b77c7eae255b1742c4c2370c06"
+    sha256 cellar: :any, arm64_tahoe:       "bd737ce14e70d653be30e30954c8cb391d2283a310236b6ac1fbd134422dfe6b"
+    sha256 cellar: :any, arm64_sequoia:     "c197d1eb445cd75337e9a2f1e66e809ccb470b7ad9b1f491fd66978e2a51596a"
+    sha256 cellar: :any, arm64_linux:       "e23371dc2910861b890c14aad3b636388a71e5070bcc4e85f7af9128e55f0934"
+    sha256 cellar: :any, x86_64_linux:      "e8d4fadcbb341ef95ebf815290bd58007b70835c359869b7e29e11a56887ab2b"
   end
 
   depends_on "pkgconf" => :build
