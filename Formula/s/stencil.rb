@@ -1,8 +1,8 @@
 class Stencil < Formula
   desc "Modern living-template engine for evolving repositories"
   homepage "https://stencil.rgst.io"
-  url "https://git.rgst.io/rgst-io/stencil/archive/v3.0.3.tar.gz"
-  sha256 "93ae08d70bb6fccd6c659532963d5be49eb650f9fcf909c598ceea893d4216a9"
+  url "https://git.rgst.io/rgst-io/stencil/archive/v3.1.0.tar.gz"
+  sha256 "f28734a248160656d1b102b996035a827004ce77eb47b161862b577449978c0f"
   license "Apache-2.0"
   head "https://git.rgst.io/rgst-io/stencil.git", branch: "main"
 
