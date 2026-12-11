@@ -29,6 +29,12 @@ class Publish < Formula
     depends_on macos: :monterey
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", *std_swift_args
     bin.install ".build/release/publish-cli" => "publish"
