@@ -6,7 +6,7 @@ class SupabaseMcpServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "164cdbe212a704d419e71b90d20dae84b0a5eb42daa8344b32678d59dc806ad5"
+    manifest_sha256 "6bfc90203b706dcc1db02ab31d7cd954a6f0093f220a79bb41f2c806c834ce85"
     sha256 cellar: :any_skip_relocation, all: "14b17ee23bd23594788ae78360c38c082f1cfb9ab36fe2fe711bee2cbb476252"
   end
 
