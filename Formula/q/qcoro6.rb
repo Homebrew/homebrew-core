@@ -21,6 +21,8 @@ class Qcoro6 < Formula
   depends_on "qtdeclarative"
   depends_on "qtwebsockets"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",
