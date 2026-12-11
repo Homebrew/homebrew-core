@@ -7,7 +7,7 @@ class Nerdctl < Formula
   head "https://github.com/containerd/nerdctl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f6bdd9d50aecb4b90ba3daccb528cdb0f7dc6aa43db6d2b0d34dd70346f46181"
+    manifest_sha256 "4b46362f97266565a33f8ab5fc5dee8bd56fe033e208fec205787ed47eb6d25e"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "782ed9410a6fb86009948da5dd3c7777d2efa9f43c63dc35e6d606f1711b1200"
     sha256 cellar: :any,                 x86_64_linux: "ca2b5e39479a06edc0a9ebaab50042b7359753ef508844f0ee9c90bf7296b7e7"
   end
