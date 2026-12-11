@@ -36,7 +36,7 @@ class Manticoresearch < Formula
   end
 
   bottle do
-    manifest_sha256 "3f1e1e4d717b677a6727fd2ac0f2fa8bad72b20895a23897d69a2e3d7496bb1b"
+    manifest_sha256 "bbbd5acd6c5834c3bea2ca39bc00014a19c4a5274bb0be42781fa92650927d90"
     sha256 arm64_golden_gate: "0fba4ee8b25c054c78b5bdb836cdb137b0d193071bd9f49e9d1b8c67526be6f4"
     sha256 arm64_tahoe:       "12effaaeb0b935923be6a11427273619b64625b91af3638f0f0fade6ef68e9dc"
     sha256 arm64_sequoia:     "ef2fec20266fa81d7e7c49f6ae4928f4eef6669a197b5b907b311691ca4f6a3a"

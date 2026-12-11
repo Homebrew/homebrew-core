@@ -9,7 +9,7 @@ class Maigret < Formula
   head "https://github.com/soxoj/maigret.git", branch: "main"
 
   bottle do
-    manifest_sha256 "41a99746f9e70f8b156b1b8e83ea5cad8c4055d28ee53f1bb1bc80f711aa33df"
+    manifest_sha256 "ff0fa8eac06c356ce8c022b4fed5213e1fda005ae958a7c1a28504eb3e916bb8"
     sha256 cellar: :any, arm64_golden_gate: "7fe617df0aeedd2a13108c17d4850b8ff007f57f6c38741b8e4124a306de0a04"
     sha256 cellar: :any, arm64_tahoe:       "ba7a8884620c673eada9a001913c8ab61af7e6064812fb7d29de03c4ff7dfcc1"
     sha256 cellar: :any, arm64_sequoia:     "7d40adf881d6fa87a71b0e281cad38b376ecc2f1fcd1776e67fe890828994b09"
