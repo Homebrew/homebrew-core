@@ -7,14 +7,12 @@ class TexFmt < Formula
   head "https://github.com/WGUNDERWOOD/tex-fmt.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6922700852a3afbac3bd4558cb7c1b9f80f5dad129a6b9c243b1e1c393ff9f0e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2385856a9221bb5edf2f962fee8626e4a6de44069b23769e92f6ab194ebcb7d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5be164037ac7b438000cef392c642d0aaa44dcec7d6c6f5697ba5fa292a1b098"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2e644f93e0b05d1c7d7de759828490398907480bb54670f1dabe8f4feaff18b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "23fa5f27f2598686e652f992565fa80694e36fcac2e9585d2c3fb6a3de88aa07"
-    sha256 cellar: :any_skip_relocation, sonoma:            "bb4acc89497665495792222dabb1b748ba7af1f9d22539a22e3a4c212a89351d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c88d676684f0ee36cea1beef980bcbf89d950bbe8f1a3a28a975af65b7f06cd2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d687c3d3889c07d59801d34bbbbb733fc29751fa34d607c9fe48ee096ad15430"
+    manifest_sha256 "5f24bf4cb0c3afcb20d1cc1a9de07d2f80766b4178b221ddff8a808a88aad1e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a457af64cf7f43a03b21695bf62e2ae1170705ecf0c4b3216a57311e808a8454"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "409c96c4d1af50619620abecffc61b2f509c57525a102f5c2979a68cfd656d1a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd1689dfcc70538815b91800a3bb3e5b38d4d2dd36aecd8a7d3e26b8128d2d89"
+    sha256 cellar: :any,                 arm64_linux:       "63c9abeef450d0903a0950a713afc9c3f2e5b2a9cc96e8bb2ceef9991dd14851"
+    sha256 cellar: :any,                 x86_64_linux:      "65018c44b7d998a28121d5b047b9ed1a1e724394e30eb7015a62126d914ca7c7"
   end
 
   depends_on "rust" => :build
