@@ -9,7 +9,7 @@ class Watson < Formula
   head "https://github.com/jmaupetit/Watson.git", branch: "main"
 
   bottle do
-    manifest_sha256 "85e3471db9939e8e8a5b5616d62f780242ebf187d36ac19ff4fbd969d2f0fa6d"
+    manifest_sha256 "0746b897a62ce6386f7db872e484780539b0e46ea5d8b84fb921f81e74ee3bf8"
     sha256 cellar: :any_skip_relocation, all: "0d9a648ae24599207f1c59c7320572714e793a49ea2d33c4b912d6886afa5671"
   end
 
