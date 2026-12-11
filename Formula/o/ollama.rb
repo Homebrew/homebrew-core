@@ -17,7 +17,7 @@ class Ollama < Formula
   end
 
   bottle do
-    manifest_sha256 "2c0692a1ff0d3f167ef237a864d59080227488ab5545a40a37e0d403364b6a00"
+    manifest_sha256 "53044f77b6f845c02490e78da302e91eca22032f33411be6170d52230b4152f4"
     sha256 cellar: :any, arm64_golden_gate: "fced5b966732234c93571e66c7c982a9de04de5856a60ae98b71df22d21f299f"
     sha256 cellar: :any, arm64_tahoe:       "4e824340eda656c8e001af262553e6bcd6511d6b827963a424904fbbca8e3d46"
     sha256 cellar: :any, arm64_sequoia:     "1f380e80c975b18a10a27ed63ea80fe505d30b31425524e6bb2efddbc267b54b"
