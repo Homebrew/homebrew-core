@@ -39,6 +39,8 @@ class Pass < Formula
     depends_on "gnu-getopt"
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "WITH_ALLCOMP=yes", "BASHCOMPDIR=#{bash_completion}",
                    "ZSHCOMPDIR=#{zsh_completion}", "FISHCOMPDIR=#{fish_completion}", "install"
