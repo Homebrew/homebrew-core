@@ -6,6 +6,7 @@ class Dtrx < Formula
   url "https://files.pythonhosted.org/packages/12/c2/e678320a0051cbbe5de91d1836998bac858086852a135441d7d0bfddc1c1/dtrx-8.7.1.tar.gz"
   sha256 "d3be625ce7860c82d5159a551bbd215eada8a11cf4f82557e4f77eabc0986e43"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
     rebuild 2
