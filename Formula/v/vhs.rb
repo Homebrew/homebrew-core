@@ -7,7 +7,7 @@ class Vhs < Formula
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9077ed751bb9165ba348a8716d112b2e6b0dcc18114502df712f8ad6b5e25c34"
+    manifest_sha256 "5387b6a429d0ae6b0779a2c41e91a4218ac23deef8b272c566e954b3ee84b0e0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
