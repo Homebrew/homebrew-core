@@ -9,7 +9,7 @@ class Commitizen < Formula
   head "https://github.com/commitizen-tools/commitizen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8560bebd18299352805ff715d98c3f14e71b62873ca303e76bddc9fc6d25b4c0"
+    manifest_sha256 "4b138018fbc0daed4bb0cf30c6196c0f5437479a12bbbe37d619c57e1209d58a"
     sha256 cellar: :any, arm64_golden_gate: "d36783bea4bb7bdef878ffb60402f6044d8c3dce2f1d7855917b4a0cc9ae8c14"
     sha256 cellar: :any, arm64_tahoe:       "e08528906be280801ce14c5628f2ef8f9baabe1543510327bba856a091918527"
     sha256 cellar: :any, arm64_sequoia:     "d1e492cb6978ed85624671bcdcc96cf5efd269d892fd6b2dcee6f06e0a9d5c9d"
