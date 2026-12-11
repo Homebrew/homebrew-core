@@ -1,8 +1,8 @@
 class Crossplane < Formula
   desc "Build control planes without needing to write code"
   homepage "https://github.com/crossplane/cli"
-  url "https://github.com/crossplane/cli/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "a88c0068f9d6f5a7589d5a0ef21ddb3268e617d709e68d25863f13b60ce6d5f6"
+  url "https://github.com/crossplane/cli/archive/refs/tags/v2.5.1.tar.gz"
+  sha256 "a6d3f18aa8dac4895ba1db6b3ad576f8550259404b0b1287f7f2d284ca9f90e5"
   license "Apache-2.0"
   head "https://github.com/crossplane/cli.git", branch: "main"
 
@@ -12,14 +12,12 @@ class Crossplane < Formula
   end
 
   bottle do
-    manifest_sha256 "dc7aa9e08e575133f459ea3296045f0f843f0835c043f34cf0a801e374a3c52b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "881f75039f8fea7d9b317faccc9201cdd0eddca3729cff8ac68e74bde533de5c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "713c34cbd9a3951d907b8bae70b3e605996bf7375926ad05686a00ccb38784d1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a462f8b1785494d2fd3a184934a56ca44fbded226ed233afe2d9e1b58ca2c32"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "13eb4045d85d373b5eaef41f3b2f22cbec0269740e0bd2e2584febb68c5538f7"
-    sha256 cellar: :any_skip_relocation, sonoma:            "0ab41885929f315f08a592a9924a642d32f0206f9acb815acc6298973a0258ae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0355e7520918ddc2530db7d0568d405cbc5fe47fefef063c950af576e4bb5386"
-    sha256 cellar: :any,                 x86_64_linux:      "c5f32b36d92bf4cc949386dee8a71594a7d5eb122726cc419098bc9a38a64a32"
+    manifest_sha256 "28ca6d6b48c42bde95f38fd0c044dc1ea5a0f5a3221e09f8cc8b440d5708d5ee"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60d16367267af233987cda679d07fa83d94cea41ed8a2055a24d567c1b1a888b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ce0ce2709f2da31da26fa7ba11f15721fe95992d442c7b49a1781c99298c23e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "010f70ed4b91d6e79477e838369fa1aacde5cb05fd85a46bf98bc93a74c6e33a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54e438be74ae1c31c8821697a817d0801c6eaec92ec73ec0b5c1f43d5111d332"
+    sha256 cellar: :any,                 x86_64_linux:      "3fd8119280f7026170491a476cae4637bc002298c3d849df94455a1a49a96219"
   end
 
   depends_on "go" => :build
