@@ -12,7 +12,7 @@ class Libwps < Formula
   end
 
   bottle do
-    manifest_sha256 "f865eafa1e130ba605d09005b83fda213cf0da058f500d99dd5821f0e64e6a74"
+    manifest_sha256 "8ec347beb44faa188e418f9de81babe55ab6ce60350e44951ed30f4710c8a864"
     sha256 cellar: :any, arm64_golden_gate: "ac83e8aefc29399d28b8c8b496c12e812f3da70c8ff1465cca7bf65a1765ff0a"
     sha256 cellar: :any, arm64_tahoe:       "a75290a7d54f3cb390c2f52ac6b054128c997f759ca10a5c47dc307389adce86"
     sha256 cellar: :any, arm64_sequoia:     "c8011ddc1463a58b34c8d955c6d71a1e010c715cd80eb91a682876682f31c8ef"
