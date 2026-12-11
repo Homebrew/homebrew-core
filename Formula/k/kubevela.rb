@@ -8,7 +8,7 @@ class Kubevela < Formula
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
   bottle do
-    manifest_sha256 "65fbd299d5df047e113318cb2a4aed88b4d51e96321409fb3ab469d08464d072"
+    manifest_sha256 "3ce09af59ea5f505369a75e339e9aadcaf9c59f2d3fbca8996f747810f28fc28"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b652bc9cd2725e551505e2f90307f888320074823f37668c39dce8714fddee5d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b652bc9cd2725e551505e2f90307f888320074823f37668c39dce8714fddee5d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b652bc9cd2725e551505e2f90307f888320074823f37668c39dce8714fddee5d"
