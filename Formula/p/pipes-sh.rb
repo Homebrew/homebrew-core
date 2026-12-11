@@ -21,6 +21,8 @@ class PipesSh < Formula
     depends_on "bash"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
