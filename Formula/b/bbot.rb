@@ -10,12 +10,12 @@ class Bbot < Formula
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
   bottle do
-    manifest_sha256 "4a69639aaf8760f053a991c811dc98344f96c3a0d445ebd789d1e273536455ff"
-    sha256 arm64_golden_gate: "ab5b29020402e16affcf041193d96119f3dfb9b10c18fd6060eaa416509a50ac"
-    sha256 arm64_tahoe:       "e8d347b31552dddab188ae2ea5c50c5bd5f426ff46e551f75f4de3d50988a636"
-    sha256 arm64_sequoia:     "a9941632636004b697fcfe42825d3a9815dbd6669a9b29366e38908ca059f57d"
-    sha256 arm64_linux:       "573d50214582fb2715cff2bde8d3a06ff3169a400b38647ffa1f060988568f1e"
-    sha256 x86_64_linux:      "8f2b285a84ba8428ce1f2758b7f8e01dbd9a8c8e117ca86bdb0a60a5cf9c590f"
+    manifest_sha256 "2c86769e24645ed157bcbf802c991e361b433868929b20e45af9982b3d28ab18"
+    sha256 arm64_golden_gate: "30957e41d888aff6fe9fa150b87edae5b84fef4e3b1dab6e09ca2f75a7ee5fc6"
+    sha256 arm64_tahoe:       "8fa3fc14f245fb16c9d2cd3f42995cd3792d1a52d4468ba98d28033daae7f118"
+    sha256 arm64_sequoia:     "76f5a2311302757b898c669ebc75485e97f58a3e2169f71a4287853561f00c65"
+    sha256 arm64_linux:       "7e3abfdc34fb8146157dca7cb6cfe9a452b9e49f66b2ecfae52bdfd8104a4179"
+    sha256 x86_64_linux:      "ff1a71eb7f66e59def931fdf3f6516f994a8732d9da53a908ff6fa661aad138e"
   end
 
   depends_on "cmake" => :build
