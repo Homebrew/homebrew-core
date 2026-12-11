@@ -9,7 +9,7 @@ class RbenvDefaultGems < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "f5bd6e104641866f14194805c4575731f6ead434ca90b7835111e80d0dbd3ae3"
+    manifest_sha256 "ee90dd3dc0e9a32c1d50ea69e35659659122d687e68b52214c4deda0a95df2d2"
     sha256 cellar: :any_skip_relocation, all: "ec2121dbae6293c76ef8493c2a22b95f44e2ba23442525daba4757bd9cc3b535"
   end
 
