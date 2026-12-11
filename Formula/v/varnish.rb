@@ -1,8 +1,8 @@
 class Varnish < Formula
   desc "High-performance HTTP accelerator"
   homepage "https://www.varnish-cache.org/"
-  url "https://github.com/varnish/varnish/releases/download/varnish-9.1.0/varnish-9.1.0.tar.gz"
-  sha256 "fe615fa024c801d12928e7eea0e822ba93ab625a585841143c36ae02d5bcc37a"
+  url "https://github.com/varnish/varnish/releases/download/varnish-9.1.1/varnish-9.1.1.tar.gz"
+  sha256 "4e8fa30ba1533798a6e1eff5a9dc0ea2217e3c28b11e83f4db6b65cfbb6c463c"
   license "BSD-2-Clause"
 
   livecheck do
@@ -103,6 +103,7 @@ class Varnish < Formula
       testpath/"m00059.vtc",
       testpath/"m00060.vtc",
       testpath/"m00061.vtc",
+      testpath/"m00062.vtc",
     ]
     tests = testpath.glob("[bm]*.vtc") - timeout_tests - debug_tests
     # -j: run the tests (using up to half the cores available)
