@@ -12,12 +12,12 @@ class Traefik < Formula
   end
 
   bottle do
-    manifest_sha256 "bb983641c3b457e81f51f89827e6ac55783f1c784933616a7cbb024d38ca5f95"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d62a397293e78b806174b6bec7e5a513188ab1ee07d05ff895d312f5590870b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3da95140b3352dc633f6fa1901853b94c2532fe0d73eb3bf739e315156dc2a65"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "117df04a477c5afabdd3560f31c7d51c0126b252ce55d4abeeeda7d92401b6fb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7a1969b4a638ce9e474027a22dd415de4b088a6a7638862efed7ba4e5e478e63"
-    sha256 cellar: :any,                 x86_64_linux:      "b7e4a2a6ffb999f43aed24a6f45a5b2a2f1a65e726e0956c16f01caff1aa3ed5"
+    manifest_sha256 "ab5cfca9fb89ac8013417053a51ac4b98662f4955e3a3b41f69da728d10a943c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d774b46475085610e502f127f51e63f60518ef4af69f2d6f6f65cf64daf552b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f008d903f417ce5350a03b1a7bcf53a17ec16e4bf8239e266dc8e723c6596991"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08fbd2cb803b199d89e7b72f1765095a294cce6b7240d71dfa849242e986829b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "af624917dfd967cffa9b602e0c30855391a4cf6e316c8ba37daa50ab2359fc7c"
+    sha256 cellar: :any,                 x86_64_linux:      "de3402ecf44572abed4cbc97b4f517022d6e439b6cc3e327baf55fa570f2de0a"
   end
 
   depends_on "corepack" => :build
