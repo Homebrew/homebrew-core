@@ -8,7 +8,7 @@ class Snappy < Formula
   head "https://github.com/google/snappy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7aa45091bec3261d86adf164262644deb2613a3f77e7052c9ba5ff159cae3b01"
+    manifest_sha256 "cd6ccc9883d32cf0b41f04e7ae3bc43bb5aedab10512275a0cc32c22272a3b08"
     sha256 cellar: :any, arm64_golden_gate: "7f20ac629eaf9a34a0e4d0e1fe60a933d42ececf3d956988fa8b24916e467c85"
     sha256 cellar: :any, arm64_tahoe:       "11f6a15644bc2dece119e6d0cf912e702ed5355ec706409a57bb8d482ff022b0"
     sha256 cellar: :any, arm64_sequoia:     "0b5ff66b47727b8af0cc62797ff3bd88632be5a6de6d03786a706114d8883488"
