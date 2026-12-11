@@ -45,6 +45,8 @@ class Pgsync < Formula
     sha256 "0e036f047b4ffb61f2aa45f5a770ec00b4d04130531558a94bfc5b192b570542"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
     ENV["PG_CONFIG"] = formula_opt_bin("libpq")/"pg_config"
