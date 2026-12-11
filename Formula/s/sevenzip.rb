@@ -9,7 +9,7 @@ class Sevenzip < Formula
   head "https://github.com/ip7z/7zip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5ca0e3b6281674705d0795be3db0e6e14cbf9e88c5bdde6a12fd75296c6e30b8"
+    manifest_sha256 "111606d752597a3da42508badd516af4a994346bbf7484dd4a45bd5b50811812"
     sha256 cellar: :any, arm64_golden_gate: "320340a333293aa54d18ba5fc0d572e60cc271a57c49db2635aacc83481b1733"
     sha256 cellar: :any, arm64_tahoe:       "634f2c2ddeb348c0ed2780aa584ac3ee8d95b587f8abcc47ec5adec4860b733a"
     sha256 cellar: :any, arm64_sequoia:     "fa89c774500f79f27c4d50c5808f5c71b35343100781a0bceb8229c1f5097398"
