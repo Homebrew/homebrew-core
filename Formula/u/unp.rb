@@ -12,7 +12,7 @@ class Unp < Formula
   end
 
   bottle do
-    manifest_sha256 "64278dd9d2ea20e6e503a51dcd660d11bd1df26a463eee65472846ae1807b582"
+    manifest_sha256 "56f87893869b1df6e8ac33ee64fbab9175702b12e10b3394fcb454ec740f1b0b"
     sha256 cellar: :any_skip_relocation, all: "72ef1d18606de30662bce5f9ed07661397e97ee9c5e6bd1505a8b38decb3c050"
   end
 
