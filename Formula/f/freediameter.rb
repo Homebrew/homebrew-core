@@ -1,8 +1,8 @@
 class Freediameter < Formula
   desc "Open source Diameter (Authentication) protocol implementation"
   homepage "https://github.com/freeDiameter/freeDiameter"
-  url "https://github.com/freeDiameter/freeDiameter/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "2aa4d757101d7ef0ffb6d07e890efd96897d5ce58873b2dbbe1e90542260c1ed"
+  url "https://github.com/freeDiameter/freeDiameter/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "e979393ace2601552f1f479d85b17105dd0103d56f40eff92fe075881eaf424d"
   license "BSD-3-Clause"
   head "https://github.com/freeDiameter/freeDiameter.git", branch: "master"
 
@@ -28,14 +28,6 @@ class Freediameter < Formula
   depends_on "libidn2"
 
   uses_from_macos "flex" => :build
-
-  # cmake rpath patch
-  patch do
-    url "https://github.com/freeDiameter/freeDiameter/commit/3037ee7735b969d106b197818c1a5bcdb4586d77.patch?full_index=1"
-    sha256 "146a8e6586b1a1146f06771129609583d43a792bbd94eea7a3c0348f02eb26b2"
-    type :unofficial
-    resolves "https://github.com/freeDiameter/freeDiameter/pull/84"
-  end
 
   deny_network_access!
 
