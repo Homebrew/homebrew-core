@@ -7,7 +7,7 @@ class Zapp < Formula
   head "https://github.com/zsa/zapp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a5490861c05e28b108a2eea81b308f6341b0b1b88b6afa228d33851e295fe653"
+    manifest_sha256 "ea91ac313af477c3a587bf8f2bb83dabbcf9a00c3145f03812fd6918532fa88b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd9ca8a0a86df99b184401cd529175c15a8a53617453b4023a8977391f0f96c7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51c26d90ae28f1ef0d79aced7f847d1f5a8de6d45a6f39a321ad559927345b74"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73874052d0334a587e3eaa885c057952790b9bb30c93fe6831f69ee984b0134e"
