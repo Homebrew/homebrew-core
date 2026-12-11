@@ -6,7 +6,7 @@ class Tmuxai < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "aa2c1ccc8d4a306371964d97ac2d9c07cf88124bbca64b19db641bfa8d391e20"
+    manifest_sha256 "82815b2b0f14eb13bcea3ecf7d66ac660aa00c0e1d2242a0adb5498e2c16a7a3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6f15c320e296e55229b090dbf01fc1e1683ab7f737db12533097405151ff2714"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f15c320e296e55229b090dbf01fc1e1683ab7f737db12533097405151ff2714"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6f15c320e296e55229b090dbf01fc1e1683ab7f737db12533097405151ff2714"
