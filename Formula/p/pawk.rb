@@ -14,6 +14,8 @@ class Pawk < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "pawk.py"
     bin.install "pawk.py" => "pawk"
