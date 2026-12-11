@@ -19,7 +19,7 @@ class PerconaXtrabackupAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "bd7c56dba166e4a243c09d3b2bc46fdfe551ffe3db27f8d5843ac41bf14fa0e9"
+    manifest_sha256 "450b6c3a390b2b79cf672b4dca55d67867f7f333b74e6deac730fe0260ade994"
     sha256 arm64_golden_gate: "dbce22abd2618f9b284e1de377d2ab3acc1055bfebc9d6b35933a5c542249d2f"
     sha256 arm64_tahoe:       "e0f2bbac624f9884984539ea97108771e120fb1cde3ebcfa7541238290eae428"
     sha256 arm64_sequoia:     "600ae437517c1c206742637d24c6d19df832eed0e310f0991198d582f115591d"
