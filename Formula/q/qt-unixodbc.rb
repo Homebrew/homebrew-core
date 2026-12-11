@@ -27,6 +27,8 @@ class QtUnixodbc < Formula
 
   conflicts_with "qt-libiodbc", because: "both install the same binaries"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DFEATURE_sql_ibase=OFF
