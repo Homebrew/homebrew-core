@@ -7,12 +7,12 @@ class McpGrafana < Formula
   head "https://github.com/grafana/mcp-grafana.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8eb2802d45d2e2ff9dcc5201214b053b18bbe6b5622a5cb9b4651e2d769e69b3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3279d440fc333b2bd7892e75323be66eb68a8dceccf314e75d8ea4c1f2ee7a2c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64b71f845530f06c62d3c525164703470fecbc1bfff788ff26f7caf1f90ce776"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26541a3dfd58b74df85340e8d32ced5bb0d48051a89eab207174bfbc96adae86"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d3fcd2fa1b2d9c7b48b4354cf1d9f3bf828f9849ef5c02ec377b4bf4b6957758"
-    sha256 cellar: :any,                 x86_64_linux:      "4c61c47aee08d4ae7c68643898ba5fd90f25487a1e3fcc0b8a8bc84cb378e6e0"
+    manifest_sha256 "f20bf8b17a3eb5d17063d43e5d8c9788509f5c95cab18abfecd0777ca172515b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6da80414abd092f89e87b8548689f1ab8bced790bada60d0b0cb32e3ce732a9d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4f95e2635bdc70de3f76936201247681ea79a90b515744f3485e3eef8fe01d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0234199d4c16db7989e5d18d5d6dd6e1653555dcd7e49afe352a74eef654b1e2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "33a080ed5672bfb15e4aec91ea87ffa8d51527eb29cdcd1433f9b99a681afe64"
+    sha256 cellar: :any,                 x86_64_linux:      "2311eb04271db6d1081cfba4a2c9b776ccf171ef5ddbfa3f22a999244e484be4"
   end
 
   depends_on "go" => :build
