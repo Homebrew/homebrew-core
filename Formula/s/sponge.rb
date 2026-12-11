@@ -22,6 +22,8 @@ class Sponge < Formula
 
   conflicts_with "moreutils", because: "both install a `sponge` executable"
 
+  deny_network_access!
+
   def install
     system "make", "sponge"
     bin.install "sponge"
