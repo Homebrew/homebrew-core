@@ -1,8 +1,8 @@
 class Symengine < Formula
   desc "Fast symbolic manipulation library written in C++"
   homepage "https://www.sympy.org/en/index.html"
-  url "https://github.com/symengine/symengine/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "9f75f0367221abd88b9b60ef7b104b4aa1e34e99d3152c3df2bb2467bad2f04f"
+  url "https://github.com/symengine/symengine/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "83a76f0acae37d24854b402699c62cc68135df822cf9bdeef3482a39546ba618"
   license "MIT"
 
   bottle do
