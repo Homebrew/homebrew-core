@@ -1,8 +1,8 @@
 class Mapserver < Formula
   desc "Publish spatial data and interactive mapping apps to the web"
   homepage "https://mapserver.org/"
-  url "https://download.osgeo.org/mapserver/mapserver-8.6.6.tar.gz"
-  sha256 "e908e76b65541042042e9c5e4ae16a131f064cf6d3c76e9542c89b25158968c9"
+  url "https://download.osgeo.org/mapserver/mapserver-8.6.7.tar.gz"
+  sha256 "b92b14d13ffbfbd2f7ab821757eb5b16cc9eb1898ff3b220db7728324637b4a7"
   license "MIT"
 
   livecheck do
