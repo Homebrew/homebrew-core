@@ -1,8 +1,8 @@
 class Dumbpipe < Formula
   desc "Unix pipes between devices"
   homepage "https://dumbpipe.dev"
-  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.3.tar.gz"
-  sha256 "baa87aaff7613602e7b6f8367d65880a551883b94d042ef37fddbcc325ae5876"
+  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.4.tar.gz"
+  sha256 "f7fc3d4d83e96d52c53c1549c1f67a11a3dfa61cdc44d68a67dd6df116a0420f"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
