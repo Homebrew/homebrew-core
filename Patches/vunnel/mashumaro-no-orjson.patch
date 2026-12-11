@@ -1,0 +1,38 @@
+diff --git a/mashumaro/codecs/orjson.py b/mashumaro/codecs/orjson.py
+index 783e86a5ddf273cf24322cca0abe8c256374a382..327df5dd5cb488f201793f1cffd846878969502b 100644
+--- a/mashumaro/codecs/orjson.py
++++ b/mashumaro/codecs/orjson.py
+@@ -1,6 +1,6 @@
+ from typing import Generic, TypeVar, final
+ 
+-import orjson
++import meteorjson as orjson
+ from typing_extensions import TypeForm
+ 
+ from mashumaro.codecs._builder import CodecCodeBuilder
+diff --git a/mashumaro/mixins/orjson.py b/mashumaro/mixins/orjson.py
+index be897499e33fdd723e1d8b7ba3cdf45956b43a7f..736b3ae38dec744efdb5fd384e0153ca4e4d472d 100644
+--- a/mashumaro/mixins/orjson.py
++++ b/mashumaro/mixins/orjson.py
+@@ -4,7 +4,7 @@ from types import MappingProxyType
+ from typing import Any, final
+ from uuid import UUID
+ 
+-import orjson
++import meteorjson as orjson
+ from typing_extensions import Self
+ 
+ from mashumaro.core.helpers import ConfigValue
+diff --git a/mashumaro/mixins/orjson.pyi b/mashumaro/mixins/orjson.pyi
+index b5ee2fd11311573d5cca38dad15f131ac95aca04..cd2a7c70c215f90a045d4ff35683981ac86762a6 100644
+--- a/mashumaro/mixins/orjson.pyi
++++ b/mashumaro/mixins/orjson.pyi
+@@ -1,7 +1,7 @@
+ from collections.abc import Callable
+ from typing import Any, TypeAlias, final
+ 
+-import orjson
++import meteorjson as orjson
+ from typing_extensions import Self
+ 
+ from mashumaro.dialect import Dialect
