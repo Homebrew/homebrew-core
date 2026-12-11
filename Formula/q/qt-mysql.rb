@@ -11,7 +11,7 @@ class QtMysql < Formula
   end
 
   bottle do
-    manifest_sha256 "4f77a67f329e60f36a19594ffbdc14121a90c0ccbaa5eea1cece983148b82e80"
+    manifest_sha256 "78159b62adeef1776486829e9211861943b12bb0ebebd1a0ba7762ef62b87532"
     sha256 cellar: :any, arm64_golden_gate: "fb619adc6f784df4662641d5d97a2482c20f43feea036d11a3d9ca60803660b8"
     sha256 cellar: :any, arm64_tahoe:       "f852e6f0d271afc75a588e8d460795321ca8035b4e59bd2f23b7565699b60dce"
     sha256 cellar: :any, arm64_sequoia:     "c1ba026f5a807fd06df15bab50c63ffef9a2cefaf70c5dd2146b1d07f945d75e"
