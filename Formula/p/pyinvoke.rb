@@ -16,6 +16,8 @@ class Pyinvoke < Formula
 
   depends_on "python@3.15" # Do not remove runtime dependency https://github.com/Homebrew/homebrew-core/issues/151248
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
