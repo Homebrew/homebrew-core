@@ -12,7 +12,7 @@ class Libclc < Formula
   end
 
   bottle do
-    manifest_sha256 "1518238350868eb4ad39ed2a267472fe43e23fe177eb9e43c7125ab52a641b5f"
+    manifest_sha256 "4b2bc8a818bbd19d1f5d841ef1435b062d70befbb40d2c66243cbad28a5d8b7d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a99b43c2336a08fe71dfdb983c3b971df1ed5c446bd2129df9d846894e8e395"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a99b43c2336a08fe71dfdb983c3b971df1ed5c446bd2129df9d846894e8e395"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b83aca2d0b24f871ea69eb25c1fdc07d1c4049cb7b258799cc8f902219022857"

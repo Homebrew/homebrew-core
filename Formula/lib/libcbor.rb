@@ -7,7 +7,7 @@ class Libcbor < Formula
   compatibility_version 3
 
   bottle do
-    manifest_sha256 "22ab9a646e843a0eb4470366c341979dde4c4f6c487fbbfcd23cbceddb663c2f"
+    manifest_sha256 "6f3d705eef1e970020d58a1f98b86a77bfe116801075c3c694578fed1925b785"
     sha256 cellar: :any, arm64_golden_gate: "c33676bdb94b36db66c14ec4bdc3e7256c7bebc3a1f8ae0759ae13ceb075f78c"
     sha256 cellar: :any, arm64_tahoe:       "505d0cbe465fd0b1ca7771477061ab984cefe943bb798a73b4d205546aaac947"
     sha256 cellar: :any, arm64_sequoia:     "756f13000e889e809db55d603e533796e971eff2a0065eec144aaa5373eac163"
