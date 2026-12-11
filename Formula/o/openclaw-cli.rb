@@ -21,6 +21,8 @@ class OpenclawCli < Formula
     depends_on "libxcb"
   end
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
