@@ -26,6 +26,8 @@ class Primer3 < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "858d715a269e3ecad988c9bbbf7e04df1570e85f601a43bcde16fb8ee94255c2"
   end
 
+  deny_network_access!
+
   def install
     system "make", "-C", "src", "install", "PREFIX=#{prefix}"
     pkgshare.install "src/primer3_config"
