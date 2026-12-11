@@ -6,7 +6,7 @@ class Bashly < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e2d41340ca4907b79205e5811852502b435ea05039aae04a76e1ff0a01108f3a"
+    manifest_sha256 "6e13b9be9f1c3a379e5be6918f387f61027d3d470485100e02c836f36a467a15"
     sha256 cellar: :any, arm64_golden_gate: "05e59758ed36f5e127e1d43ff80d417f16ff9db6543a8e6912f95e8919b4cc24"
     sha256 cellar: :any, arm64_tahoe:       "5a474247920f82e0ad014cd4658bebdf6b0d10da3efe3c64428d6a0f9d01adb1"
     sha256 cellar: :any, arm64_sequoia:     "137c334c11161df0ea0298628fe29868aca7fb284b038d92821972cf8f5bb460"
