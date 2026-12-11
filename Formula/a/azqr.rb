@@ -9,12 +9,12 @@ class Azqr < Formula
   head "https://github.com/Azure/azqr.git", branch: "main"
 
   bottle do
-    manifest_sha256 "af0557160cd8c1d3f715b2b1e9966666a0c09a6461f48539b063bbd2783dedbb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51a32e4a46c5d790ea2349f5c96ab36a40b9c3e76de228ecfe8b30ee58fb8f78"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51a32e4a46c5d790ea2349f5c96ab36a40b9c3e76de228ecfe8b30ee58fb8f78"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51a32e4a46c5d790ea2349f5c96ab36a40b9c3e76de228ecfe8b30ee58fb8f78"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c911ee7e902244e73e1927458d12c4f613052839dfc084b4d0f6cc0c5422712c"
-    sha256 cellar: :any,                 x86_64_linux:      "4b5995d47b266dac2e9650373268210ec7cca1aca63870b13660655a8d9b2e2c"
+    manifest_sha256 "c97ebe35520cc4fc56a73997076b3fe269a7028070069be657acf5f1d935d1ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7774cb666fd8bef8b6b45e6f539cd491ad5b149ce4b61f650e1bf56df7e29603"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7774cb666fd8bef8b6b45e6f539cd491ad5b149ce4b61f650e1bf56df7e29603"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7774cb666fd8bef8b6b45e6f539cd491ad5b149ce4b61f650e1bf56df7e29603"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "193d92ee1c28b2e0cf5a1669581af2b8d8a2e4a3519b6ac85d01d74b79cf25df"
+    sha256 cellar: :any,                 x86_64_linux:      "2906cc60c6a1a9b8c4c324b48f9ba330368904ffb30399c66d8746ee2cf3ab03"
   end
 
   depends_on "go" => :build
