@@ -7,7 +7,7 @@ class Pyscn < Formula
   head "https://github.com/ludo-technologies/pyscn.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4a9da86951b518ec0dfb398c2645d6bc7c05fc758b8f8a906bbd2e91389b67d3"
+    manifest_sha256 "88a1f40847d881fb7f0d2203ff81228dabe51e87943261507c7bd82d9312bdb6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4df74ab4c3b4bc8e3d839ac1c4081095c68748f992c5495487f8cdde42970c70"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6795f6913c9cf4ea9c5a0436ad7a889a81efb1a287fe0c01374fcc82bd0d5b38"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc75fb5fdc3a6f9244690900abaef15295add3d907ac611629240a2fed6483ef"
