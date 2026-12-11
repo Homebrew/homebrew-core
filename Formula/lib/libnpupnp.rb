@@ -13,7 +13,7 @@ class Libnpupnp < Formula
   end
 
   bottle do
-    manifest_sha256 "a768a594ef548962459672959c664adca0712ac554fb56186fa4c1c39041abc7"
+    manifest_sha256 "5d9e1a6a884abd93bfb2d251b8b4a31877c3e283315ba25e4bb7e0eddcf2a4e4"
     sha256 cellar: :any, arm64_golden_gate: "2c4028fae8cf4dd3dd0cb509f8648f8692439ed60df8edacc5b40a4be5376fba"
     sha256 cellar: :any, arm64_tahoe:       "0780a3e3b7b65755da1d6a75f3e9dc400b1d6201f2135365ea83045f86106af4"
     sha256 cellar: :any, arm64_sequoia:     "68b8e8af5de23debfca2d81c53493568bbf15550fff6192dd8f90f43f0dfdf15"

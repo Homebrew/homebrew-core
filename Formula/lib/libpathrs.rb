@@ -8,7 +8,7 @@ class Libpathrs < Formula
   head "https://github.com/cyphar/libpathrs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4ad83e0dd8f03751b539510b176add546079e6d79bbda7a0df5c4ef5e7ee642a"
+    manifest_sha256 "8610ae840c39ea3c9b8ec7a85cef21a93ee60f4baac2de90ef650304bb96d166"
     sha256 cellar: :any, arm64_linux:  "31a3a4ca4a066fbb3f3033e1dd6d9d08d1884b0cea80f0f415946af080ce85d4"
     sha256 cellar: :any, x86_64_linux: "dd8d66a33882cd3e0914499495c94ee02a0a722e6ecdf152ce9d4088db4a2ace"
   end

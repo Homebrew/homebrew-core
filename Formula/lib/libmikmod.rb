@@ -12,7 +12,7 @@ class Libmikmod < Formula
   end
 
   bottle do
-    manifest_sha256 "ab3a79a0a7c47aaabc868d52f647bd4d9fc2e02cd6843ccd4f9f4ec7eacc40a6"
+    manifest_sha256 "8a949947a2ee6420de4139e750035c839a32d1bcd444d6c69e6e5cd4ebf45806"
     sha256 cellar: :any, arm64_golden_gate: "cc30503086a98d3844a1edf32328f0df7fde26a4ac47acf36790881d4f789c75"
     sha256 cellar: :any, arm64_tahoe:       "e768511022dd20ce7448ddcf6e230edb645fd1cb97dc872a6d54121ceea5f40f"
     sha256 cellar: :any, arm64_sequoia:     "a5d302cf223972edd5c3824fee228904a98a9145875d788c7ab6cbcccca9364d"
