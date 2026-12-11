@@ -6,7 +6,7 @@ class Fselect < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "d29acb40142da23078ab0d56c423cd58002d04bd8a52ac2e7188bd060f5c02a9"
+    manifest_sha256 "db78f917d6c6d828fde8e0af72a31aa2d10f75fdb0877957cedf241b33260a9d"
     sha256 cellar: :any, arm64_golden_gate: "1bfad5d0640c8760c4e27d26cb5ae66adb409c247bf6c1c6a2368dda4296d54d"
     sha256 cellar: :any, arm64_tahoe:       "beddeaac5bc349000df136589a7686cb5b5a5bf887f6ae7dd5f6d597161407a9"
     sha256 cellar: :any, arm64_sequoia:     "17435c290a8102af499173983babf15aa9450058077fecf62ec82fdf2a720424"

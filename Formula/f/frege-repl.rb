@@ -9,7 +9,7 @@ class FregeRepl < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "c6997189ad7956099c3b50bd96445828720967fe0a7c9885ab00c63195b2edbe"
+    manifest_sha256 "bc60da94f9f782fed4080c9e1fa6200cadea5c8bf9b7cfc1fe71c244c6dfad99"
     sha256 cellar: :any_skip_relocation, all: "f68a61801c7e99908489f6339d178107252377a08db65607849027d869df9bd0"
   end
 

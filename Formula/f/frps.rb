@@ -7,7 +7,7 @@ class Frps < Formula
   head "https://github.com/fatedier/frp.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "936034f2cf261eb373ccca20c786d867ef91ea4c37b9a3cb541e7d139bbf8665"
+    manifest_sha256 "a876bd88d2acca5aa4c5a68aea583d9960d8e4a26f72a839fb5ce5d854ff483a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1720ef2beaac60981bf5c2394f34a5392b2a7feb4881a91af74330e7d3d6e013"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1720ef2beaac60981bf5c2394f34a5392b2a7feb4881a91af74330e7d3d6e013"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1720ef2beaac60981bf5c2394f34a5392b2a7feb4881a91af74330e7d3d6e013"
