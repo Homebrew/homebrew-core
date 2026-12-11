@@ -11,7 +11,7 @@ class ShibbolethSp < Formula
   end
 
   bottle do
-    manifest_sha256 "8709edb8c28847feee4ea343197a73fd7aa66d9263af030f9172a4f0aea4a9e7"
+    manifest_sha256 "c39ae33cc7e25616e8e4a5b165f57f8c0bf673e85237b353b87d75f53863df99"
     sha256 arm64_golden_gate: "627edc5ffb14ff1ed7fb40ddabb89dd3bd738e906100f324dc9d1bd29d7b14ce"
     sha256 arm64_tahoe:       "01c638d28bd5fd7c4fe767d08c632388725e08135e45d8961a53fb2abd45619e"
     sha256 arm64_sequoia:     "c2f7d467ddafde78822df11df5d5bd96dbe8bed1988780bf9eacfe0299ca7f7e"
