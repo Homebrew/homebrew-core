@@ -6,7 +6,7 @@ class LocalsendCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "ba8ab1128f1d980a0456bca3972b8bd632a6b5421e35bf4a424383d98940800c"
+    manifest_sha256 "110d3e186cee59e30d8936d0eddf05f998ec14e604fcd6a8d0518e7f584ae1ab"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9805a4310ff15c10902cb663e8ed09fc109277a11a8898c34d32ca08ca00e476"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ddf9e4dac1d9248ad0973b796d2ab34949bf8cb8442729814efb562b86b0041"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "197b8893cb8943bb4e435eb6e21f3dee39c2467e9bbf74b787dd17aad6237575"

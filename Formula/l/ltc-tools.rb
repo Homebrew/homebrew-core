@@ -7,7 +7,7 @@ class LtcTools < Formula
   head "https://github.com/x42/ltc-tools.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8e5c453c82bdc929fe369352d1580666f39ad13d88cd55f6175d10d715652a01"
+    manifest_sha256 "cc9e7980d7f87bbe58ed01acee49a81b96d3df0a2381d5ad2217e354eb725b82"
     sha256 cellar: :any,                 arm64_golden_gate: "aa076d90e46113d667d40c263c0b93e427078717ed2d312fbe77d60016796e1e"
     sha256 cellar: :any,                 arm64_tahoe:       "ec96e870047e02edacc44e7c436bbe4b818ad675effadfa4c809319594f7eb8b"
     sha256 cellar: :any,                 arm64_sequoia:     "50128bae6264b3239c9d2e8e0f9952e72c364349438382c36f35252c35eedcaa"

@@ -6,7 +6,7 @@ class Logswan < Formula
   license "BSD-2-Clause"
 
   bottle do
-    manifest_sha256 "72599c1dc5eed2ede981cfa59383c6c5ec2188a05bede9161d318efcf889fdd9"
+    manifest_sha256 "aa0fc62187000884680f1f4ff1e7ad6f33d0727dbe53da9754d1257f46d0cb83"
     sha256 cellar: :any, arm64_golden_gate: "2884466f15b57a27cc3c5dc98c5c2bc77317ebbe9b58a58a69cf2ac1bbe034f3"
     sha256 cellar: :any, arm64_tahoe:       "cfb00ad36ff3e22ebebc4e45631fd3836621714b05961a5690ecc65bcadd74f5"
     sha256 cellar: :any, arm64_sequoia:     "99d050e73653a1aa10d89841ca55cb46ffb38aa04b3ba989044cf01bf7f18f49"
