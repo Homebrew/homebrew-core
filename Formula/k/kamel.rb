@@ -8,13 +8,12 @@ class Kamel < Formula
   head "https://github.com/apache/camel-k.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2190e6f24c0fa5a4e8c5f305d62dfc8d419c7aadc70c4a8bb5c8033c444778d8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a3fb22f87fb964777f33c80cc3fa6ecc9f626584ff4e629e0f001032f2a149f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e239f71b40b41eed60a67c203de0a7ed67aeed95a4c5011ef5a056c0b71ca8c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2a2eeddcb2a72f46723e0e1d1e21acb07b78c2bc3ee07ee6405394ba470346d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "aa8a655783748da9b94b747f8d9a487b92f6b2bb1deb24eef258d8336121a6e6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0243c7919933d6ec4c64b14d75494407b2f04625fe87e3e76a7c9c7c30000690"
-    sha256 cellar: :any,                 x86_64_linux:      "8610e91f36d8417d62c746f4c2c9c5678c9e961ec4eb5426c8b28903457abc94"
+    manifest_sha256 "ac5316cb0de4b4ce55123c3a0a38b099ded9c1fd1d56c29a4d8e29a2465f09c7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29e31b553489c5be6c3ab215943c441a627152301f176f0ae32f47d555bcb6ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b48018eaecf0732f8811c8e34d4d9f14f1559b783c03a0dfebfcb376094e5f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9eff2498f1f4a3dff3116f0caa05ecede10ed6df2817afb23aa760b2dd0c1f28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5fa8cf028d0ac713cf5985bec170a847290b3583012a747686c17a05f8c99bc"
+    sha256 cellar: :any,                 x86_64_linux:      "c45532c9d03296d5f9b734d58fe1b30eefe3549ce000594bedbfd7b2d1e0fd28"
   end
 
   depends_on "go" => :build
