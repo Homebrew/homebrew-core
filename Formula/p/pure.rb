@@ -13,6 +13,8 @@ class Pure < Formula
   depends_on "zsh" => :test
   depends_on "zsh-async"
 
+  deny_network_access!
+
   def install
     zsh_function.install "pure.zsh" => "prompt_pure_setup"
   end
