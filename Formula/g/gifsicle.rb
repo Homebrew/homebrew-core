@@ -11,7 +11,7 @@ class Gifsicle < Formula
   end
 
   bottle do
-    manifest_sha256 "fb3a5d9205146722959321994ac175dad92f40f9761f7ce0def8aa9689ad6192"
+    manifest_sha256 "fe41c2acc8a951ece0cd40e0dbb5a9e6aa2bc0ab2feec4bd3e8b19096644ef62"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "781a2d0a3d95784484d0b10275a0cd8a8af132cbff69c0bde6b1bc32d5167a09"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac5a2d2dfabb906b29910d0c0e0997f376f183f22e2c9ed7a805ecf14044c30e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59dfbc7caad15df714eebf76c0ae06a2175d979481b7fe7e14fff360bebcbb06"
