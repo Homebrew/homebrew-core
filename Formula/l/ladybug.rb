@@ -14,7 +14,7 @@ class Ladybug < Formula
   end
 
   bottle do
-    manifest_sha256 "61eab2e6a975bcbe68d4a96c83b912338777999dbd4bd8c64de7432a71542601"
+    manifest_sha256 "497dcc392d082bb00c8a735e6df36208895df3b37fc0512f269c4b195521378d"
     sha256 cellar: :any, arm64_golden_gate: "7d1bd9008289ff7edb3979d536a8cf6058243571748cad86c2dd64c68b484cc8"
     sha256 cellar: :any, arm64_tahoe:       "129b0aeb98f4fd797bededc45dd5eed45b623299eb9ccc6a75a4bbbba5343feb"
     sha256 cellar: :any, arm64_sequoia:     "fa8a31703624fae6451624df19c6d4a5ad4525e05263c39f009efc2f2ea10158"
