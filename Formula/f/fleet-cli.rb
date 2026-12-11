@@ -1,8 +1,8 @@
 class FleetCli < Formula
   desc "Manage large fleets of Kubernetes clusters"
   homepage "https://fleet.rancher.io/"
-  url "https://github.com/rancher/fleet/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "584631ac15d92f89f4791bbd47306a16812e89ae6901b069a6a0a1151812931a"
+  url "https://github.com/rancher/fleet/archive/refs/tags/v0.17.1.tar.gz"
+  sha256 "e748cef4fb71628978923e538ee5ab93095521c3fb1c5ada80bbb1850a94cbab"
   license "Apache-2.0"
   head "https://github.com/rancher/fleet.git", branch: "main"
 
