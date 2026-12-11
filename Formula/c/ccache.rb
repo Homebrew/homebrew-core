@@ -8,7 +8,7 @@ class Ccache < Formula
   head "https://github.com/ccache/ccache.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a897cab4591f2ab38030aab13cb5cfd97a27f41da818ec2cd9231b648140a2de"
+    manifest_sha256 "313b09d708150ffc57d530c89bdd267b9060995a291da774665026b38fabe868"
     sha256 arm64_golden_gate: "f87d11d3d6e12f817739950d64fbb366690cc0c72d8a30785c262738ec80863b"
     sha256 arm64_tahoe:       "1e9b4a2b41881827e3a98e7144855e30c394c4ce69a2a8fdc7faf9b3799a79cf"
     sha256 arm64_sequoia:     "2d3345d96b2730af19dd493a5dd5bf02900a4739c00cc1c8059e8a5331485c19"
