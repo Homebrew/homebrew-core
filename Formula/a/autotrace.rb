@@ -1,8 +1,8 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.14.tar.gz"
-  sha256 "9473f55f35b0f1cef05dbbbbba6f4e1f7db1194c99f4ea3f2cb6645aa4feb567"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.40.0.tar.gz"
+  sha256 "311f5c54ace697a4f151c5e653586d7b98cd38ee6baecdf6bc170014e61ad6e1"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
@@ -43,6 +43,7 @@ class Autotrace < Formula
     depends_on "libomp"
     depends_on "libtool"
     depends_on "little-cms2"
+    depends_on "zstd"
   end
 
   on_linux do
