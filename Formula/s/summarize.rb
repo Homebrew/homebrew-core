@@ -7,8 +7,12 @@ class Summarize < Formula
   head "https://github.com/steipete/summarize.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e870e4450fab14029666a194ac615ef351710f033581b8625727de0e67f783ac"
-    sha256 cellar: :any_skip_relocation, all: "19c8630ca2cc219ef3a6772a3cbd77ebd39e9f527ef8049869672c3edf43397e"
+    manifest_sha256 "00bd214d8d71fcc00d5499e4962fb5ba83141044d362097ed6bf59e34df2d379"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0acd0c0a6f62c52ba535112ebdd8c0664ff005f297217c9987c0222a60e42c71"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0acd0c0a6f62c52ba535112ebdd8c0664ff005f297217c9987c0222a60e42c71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0acd0c0a6f62c52ba535112ebdd8c0664ff005f297217c9987c0222a60e42c71"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a1c11fb4ddc6b65e562838bb6a85a8a3ba573289f3e4a6becc8ff4e96b4b28f9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a1c11fb4ddc6b65e562838bb6a85a8a3ba573289f3e4a6becc8ff4e96b4b28f9"
   end
 
   depends_on "ffmpeg"
