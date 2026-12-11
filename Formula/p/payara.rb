@@ -23,6 +23,8 @@ class Payara < Formula
 
   conflicts_with "glassfish", because: "both install the same scripts"
 
+  deny_network_access!
+
   def install
     # Remove Windows scripts
     rm(Dir["**/*.{bat,exe}"])
