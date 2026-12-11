@@ -7,7 +7,7 @@ class Distrobox < Formula
   head "https://github.com/89luca89/distrobox.git", branch: "main"
 
   bottle do
-    manifest_sha256 "267200a562163a8c20f2b8bc50c5b758e67817bb28fa7d7fd059a3df49f2ffed"
+    manifest_sha256 "442923a801883a4c55f2c1aa76f68adafd20d1d31be51ad0a609939bb22e4e8d"
     sha256 cellar: :any_skip_relocation, all: "47c1745517891cff236b37ed263c774b7a30c871946a32987065f3486c9b44ae"
   end
 
