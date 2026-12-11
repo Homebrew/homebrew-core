@@ -13,7 +13,7 @@ class Tkdiff < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "4f330b601ab68fb87eef5d70332f16dcb4dfd883cd75735015e618ae5d330976"
+    manifest_sha256 "3e7287b986200aaaa5d392d036f41f00f2db0b6208ef3f8c1d6a19bb72e6c0e1"
     sha256 cellar: :any_skip_relocation, all: "0d252a16273fc3118cb657242250606329c9076ea30a20ba5ecbffd2b7d304d5"
   end
 
