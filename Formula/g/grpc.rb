@@ -35,7 +35,7 @@ class Grpc < Formula
   end
 
   bottle do
-    manifest_sha256 "b77b7c843913c6cd94c02debac9c3bda492e2a199b2a1a1497066b32b0a09a20"
+    manifest_sha256 "53e390e857440aa86953747cfe561f9878a1f5b1c2ef45c6222388f57a878e8c"
     sha256 cellar: :any, arm64_golden_gate: "58f56d42f4771523e3a3be38b91a26493c93a765ca07fac4baaeaad90ade773c"
     sha256 cellar: :any, arm64_tahoe:       "99b01bb228befd6206a54816dda6f44df2aa5e025b2a5f15657a3c5fed82aab0"
     sha256 cellar: :any, arm64_sequoia:     "0369d4043ffc3e58fe6e596649c10063dd8564376c5d0c2bea8f0faf423e4f18"
