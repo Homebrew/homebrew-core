@@ -8,6 +8,15 @@ class Multiqc < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/MultiQC/MultiQC.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "55e978287f643cf8abf46cba6c70e108f63a5ca5cce1a878aa543eb896813823"
+    sha256 cellar: :any, arm64_golden_gate: "ddd1f829e7e37572820db5f81e85c28b00a582be8478965929e2917829dc0bce"
+    sha256 cellar: :any, arm64_tahoe:       "4bdfbe32daf0a20958525b7e8cd2b6174641f3a3a6573229a797d45820c1ad15"
+    sha256 cellar: :any, arm64_sequoia:     "56f9a47bd27d9f59a2cda62e828ad2bc7e023e76ffe812024c5d0e9e8ef9bc40"
+    sha256 cellar: :any, arm64_linux:       "e8930e4f12c7cbda3c328e2e40bef1cc0d95d3b087a04c21ee19d4f8985121e8"
+    sha256 cellar: :any, x86_64_linux:      "1f1d7e448bbdd53f002994c09d786a1946a6b974f08c6e7755b1e12a556c88d2"
+  end
+
   depends_on "cmake" => :build # for pyarrow
   depends_on "ninja" => :build # for pyarrow
   depends_on "rust" => :build # for polars, tiktoken
