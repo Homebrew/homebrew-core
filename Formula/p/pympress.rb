@@ -31,6 +31,8 @@ class Pympress < Formula
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
   end
 
+  allow_network_access! :build
+
   def install
     # TODO: Babel 2.18 reworded the "no message catalogs found" error the sdist build relies on catching
     inreplace "setup.py", "if err.args == ('no message catalogs found',):",
