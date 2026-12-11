@@ -10,7 +10,7 @@ class Rbtools < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e4989270abf993581eeeb2c7b18b2c1a1d121f71b67cf72024ab21e5260ef2b6"
+    manifest_sha256 "9d616b9b53aaccc04f1b441a06bee69f514b6482389fd15c836841ce6d673fbf"
     sha256 cellar: :any_skip_relocation, all: "8b9467f78945b6f4008ad5689fec576a5b5548269c29a1d2075185d482e6b699"
   end
 
