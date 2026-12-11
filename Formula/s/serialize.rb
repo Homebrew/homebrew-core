@@ -7,7 +7,7 @@ class Serialize < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e79660328b2f74a74c8889207a73ce49e6ca642a054dc86c4043896f822318da"
+    manifest_sha256 "67ee1d793b7444d624026139fcb756a2cd5723e35f9434fb4c2a90fa99adf73c"
     sha256 cellar: :any_skip_relocation, all: "8c9802c03e01837adc9c4ea069a5dce4eaa81fdb823bc4e3afb42fa7da69c4d7"
   end
 
