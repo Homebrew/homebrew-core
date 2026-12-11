@@ -27,6 +27,8 @@ class Sdl2Sound < Formula
   depends_on "cmake" => :build
   depends_on "sdl2-compat"
 
+  deny_network_access!
+
   def install
     args = [
       "-DCMAKE_INSTALL_RPATH=#{rpath}",
