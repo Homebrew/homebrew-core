@@ -38,6 +38,8 @@ class Pgslice < Formula
     sha256 "e93fcafc69b8a934fe1e6146121fa35430efa8b4a4047c4893764067036f18e9"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
     ENV["PG_CONFIG"] = formula_opt_bin("libpq")/"pg_config"
