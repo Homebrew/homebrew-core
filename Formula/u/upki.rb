@@ -7,7 +7,7 @@ class Upki < Formula
   head "https://github.com/rustls/upki.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d6c870c95222ff5e3b35016edaa83bf6198a415a603e6b4603bb6789f1a92e8b"
+    manifest_sha256 "5e9f9da041bea298e922446122b34c70c39ad767dde358df1875fff1c9ca503f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ee4ecb27794837674e8e1e51c32d7ca06934f8a45e340ef8bdc254435992476"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8cc276639835796e71754470d9f04562111163380ca6c295d12873d4fd79bd7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6d0a0c72fde01f8c68fd9a045d4cca2fa2cb18cf4983c03ee3ff803386b4ef5"
