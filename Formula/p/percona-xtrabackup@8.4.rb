@@ -4,6 +4,7 @@ class PerconaXtrabackupAT84 < Formula
   url "https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-8.4.0-8/source/tarball/percona-xtrabackup-8.4.0-8.tar.gz"
   sha256 "7a121e8c3f54b2c94d61f98f00bb5e09980c1dc56602d58dfa5eeeb7cabd08ca"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
