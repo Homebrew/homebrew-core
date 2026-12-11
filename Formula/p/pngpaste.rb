@@ -22,6 +22,8 @@ class Pngpaste < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     system "make", "all"
     bin.install "pngpaste"
