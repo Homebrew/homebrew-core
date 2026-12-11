@@ -17,6 +17,8 @@ class PicardTools < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "picard.jar"
     bin.write_jar_script libexec/"picard.jar", "picard", "$JAVA_OPTS"
