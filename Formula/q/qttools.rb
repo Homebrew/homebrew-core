@@ -18,7 +18,7 @@ class Qttools < Formula
   end
 
   bottle do
-    manifest_sha256 "17f639277812c391ada14a289fa1f9a07487b1bac1fdb0357130ece920ab6e96"
+    manifest_sha256 "6908f13ad089e498781bae099a000cae18a55f839ccfdcc3d8bd326203454484"
     sha256 cellar: :any, arm64_golden_gate: "96b5153572e587d9955dd95747bcbf9a0b128b001d2e54b0aa82294ace399fa5"
     sha256 cellar: :any, arm64_tahoe:       "bca9b2a7c13603d4d1bddaa7dc55e1434623e3288133dcb1082ec0289df27299"
     sha256 cellar: :any, arm64_sequoia:     "d2365946dff985660a0a2648f71b8a2f0589bfd905858186eaf9c2c78af9c87e"
