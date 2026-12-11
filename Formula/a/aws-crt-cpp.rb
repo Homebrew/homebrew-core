@@ -4,6 +4,7 @@ class AwsCrtCpp < Formula
   url "https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.7.tar.gz"
   sha256 "3e107a0a2769a8dc1a25219d5b4b504d10d5a38bdd4cc41f02c042b270a33642"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
 
   bottle do
