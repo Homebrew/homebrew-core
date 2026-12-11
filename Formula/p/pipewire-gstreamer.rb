@@ -24,6 +24,8 @@ class PipewireGstreamer < Formula
   depends_on :linux
   depends_on "pipewire"
 
+  deny_network_access!
+
   def install
     args = %W[
       -Dexamples=disabled
