@@ -6,7 +6,7 @@ class Stylelint < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "bfb437645d06dafd9f8fc65f2efa454d5d6da42061bc2f225cff9103b6970634"
+    manifest_sha256 "f0a3dbb016b40d8437f47ef31f47b7ba184329922a9c6cbe09019cdf1c98ca4e"
     sha256 cellar: :any_skip_relocation, all: "621be63eaa1d9165cbca04be8e3e21b433929ae8edf2fd30a1ef88b7e42e803d"
   end
 
