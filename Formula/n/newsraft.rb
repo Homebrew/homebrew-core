@@ -7,7 +7,7 @@ class Newsraft < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "409877e6d38e797ef43383b5109f92efe712b2945e1a0738febf0878015e3b04"
+    manifest_sha256 "cce91d787e6f89d65015d8c6cfcc67ffd1db5499339d24449e9bcdcf824f426b"
     sha256 cellar: :any, arm64_golden_gate: "439f6a32b802e819a793c6527b696a8b6acea958f375d6965a28f2ff3f9b81b9"
     sha256 cellar: :any, arm64_tahoe:       "50a1d1e0a9b550eacc3217e18b09ce3bbadd8f79b287dd4bd3a1a6b6662e71a2"
     sha256 cellar: :any, arm64_sequoia:     "e6ea6e3ff50c294750d26c43eeec6f53249f69ef66923c27dcf38fc83e7cfa90"
