@@ -7,7 +7,7 @@ class Tennis < Formula
   head "https://github.com/gurgeous/tennis.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0a48e186c8e604c0ac844a54249f81eb2e50ffdcd2c1fb39549591805bd15095"
+    manifest_sha256 "82314c8c96a0bbd74fcbba2e01c6dab2b0a4631739e94f657dbdfdb777bbdf67"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa43e26f3201d55e03c4b191521462390782375b47a73eb9b1d2f28c9fadd94b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0375d8da3628ecb023bfe38da8b8a322698157fb78992ecb0f8d812e6ee60828"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5ce67b66a1fb8286ea93f4fb88a1f3d150a8c515457b30ee3a6d63e0023cb09a"
