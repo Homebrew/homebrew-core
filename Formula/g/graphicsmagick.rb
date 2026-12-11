@@ -12,7 +12,7 @@ class Graphicsmagick < Formula
   end
 
   bottle do
-    manifest_sha256 "5e085c7809bacbbc92ffa3e8fc1dd14057ec8e8127dff5f63ab3fd39b93435ef"
+    manifest_sha256 "69919579e79d8aa39aa8c882c0b88c9f16c686f10ff97c5307c56ce35fdc8a0b"
     sha256 arm64_golden_gate: "00b35dcf827091f86ab84f6bfd4e001a9695ae07fdf2395dda0d88732d6cd69f"
     sha256 arm64_tahoe:       "7b9503b994e8402599e6a9e7445959245f88b5d7566e94fedf370ece5b8d21cd"
     sha256 arm64_sequoia:     "e12467a075fa3a64f38e9d633fe8deb7f1cf7f4618ee85da67c66dd54d2bdc7b"
