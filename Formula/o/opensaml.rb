@@ -12,7 +12,7 @@ class Opensaml < Formula
   end
 
   bottle do
-    manifest_sha256 "ce0755f05604cdad00f3a9a7266dd59b8c83a3559fae0056fd25a7f1f1288a3b"
+    manifest_sha256 "7f93850a3de985d4e1e5fa3d554eab0298345a02d537e1011a35a056052e364e"
     sha256 cellar: :any, arm64_golden_gate: "e38be827d70f951133335f1bb681a9a479789ac1d1cb2b9c2a4e270b540cfddf"
     sha256 cellar: :any, arm64_tahoe:       "eae7d569a24303b04353ade874738b020a8fa509ef6f6e01d051c04147184222"
     sha256 cellar: :any, arm64_sequoia:     "82c6ee7696a9d408dba0ff2c92404ceb18feaaa59a24014c274e9b1e965f2d76"

@@ -7,7 +7,7 @@ class Ox < Formula
   head "https://github.com/curlpipe/ox.git", branch: "master"
 
   bottle do
-    manifest_sha256 "006de565eb7afaa8246c096ec9119d05ddeadc704b41f8778f56d11569779685"
+    manifest_sha256 "89f40a56f2973ffbf58733442f60def769cfae79d620f3bfe24a619fb08fe415"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4faae95d037bdd6650b700eafaf2917c4e468e185bca0c5f93596b9b94a19c6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a82610add3dfd5db1da081200dc059858b37fce50d927b991f3c6c66a113279"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f9eb95e6a465fefc00454f9f2df68ca87ef65122639b18f8b65b2ebbf8b5240"
