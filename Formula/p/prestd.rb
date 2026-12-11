@@ -1,8 +1,8 @@
 class Prestd < Formula
   desc "Simplify and accelerate development on any Postgres application, existing or new"
   homepage "https://github.com/prest/prest"
-  url "https://github.com/prest/prest/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "d12e3c151b90cde9b3d8d940f1909026d69e1f3ada55b5df8265403fae774e1e"
+  url "https://github.com/prest/prest/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "1e29a58880fb2c89389f9e9ec13f8c324249e7c3051cb22ac14fb0095b4a7959"
   license "MIT"
   head "https://github.com/prest/prest.git", branch: "main"
 
