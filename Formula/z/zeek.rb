@@ -12,7 +12,7 @@ class Zeek < Formula
   end
 
   bottle do
-    manifest_sha256 "2ff77fd0a7f7afa2cdbadefb0058814776e0c24dc2b40d8006b6688a670902a0"
+    manifest_sha256 "7174e70ed6e87c779df98efcc55b279aeaf8c96cf839016c8be4834ebf16bd74"
     sha256 arm64_golden_gate: "4a7eece6ffe2a9546e1552f41f33b14ae8c09b89e53de9a0272a53f906130257"
     sha256 arm64_tahoe:       "d18b0b58484e4bc61862f454dac01a0b9201866d6ba90d4a64b2f1511a6d5223"
     sha256 arm64_sequoia:     "f229e369275f6948c220e9bad134672dbee8d7d7307dacc066d557da4d7e702d"
