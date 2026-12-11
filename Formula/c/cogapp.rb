@@ -9,7 +9,7 @@ class Cogapp < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "56ff6da0f5ccceb4a48190f63edaef4c4fd81b994debd1a3d37c890c9b375d3c"
+    manifest_sha256 "56a3737af839b54b7c4bfe1778d0ba5141fcb7d0a5549fa47a3871b07aa78e1a"
     sha256 cellar: :any_skip_relocation, all: "15c3c54cde04811f64cbd87de1954cf9d2e298a3cb607a8aea373b0f10ea00cc"
   end
 
