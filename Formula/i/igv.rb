@@ -11,7 +11,7 @@ class Igv < Formula
   end
 
   bottle do
-    manifest_sha256 "a51ddcd31270cc3c0711b17cd2916fca9b5fef5289f17718efc2e9d3099e3866"
+    manifest_sha256 "388c87225f4a44ba049d31f88b6391cb853c5db17c9862c7fd17ba2e2a901b63"
     sha256 cellar: :any_skip_relocation, all: "b2d2b5c38a920402b544c060eefe0ec44bf5750ffe58b1b588769d9d276398b9"
   end
 
