@@ -1,8 +1,8 @@
 class Emscripten < Formula
   desc "LLVM bytecode to JavaScript compiler"
   homepage "https://emscripten.org/"
-  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.4.tar.gz"
-  sha256 "c8b454ee3a62807cdcfd074465d61e44ae04f5ae34f689da4a1466ae1215dd3e"
+  url "https://github.com/emscripten-core/emscripten/archive/refs/tags/7.0.5.tar.gz"
+  sha256 "313d79027da232a6ad3f0c6aa1aaf073b4915409d566773107e35ed20f4a041b"
   license all_of: [
     "Apache-2.0", # binaryen
     "Apache-2.0" => { with: "LLVM-exception" }, # llvm
@@ -41,9 +41,9 @@ class Emscripten < Formula
   # https://chromium.googlesource.com/emscripten-releases/+/<commit>/DEPS
   # Then use the listed binaryen_revision for the revision below.
   resource "binaryen" do
-    url "https://github.com/WebAssembly/binaryen/archive/f087ec2fe3a06257875c10aacdca9ee449d1d926.tar.gz"
-    version "f087ec2fe3a06257875c10aacdca9ee449d1d926"
-    sha256 "efe98a804e89aa25ba2d346269dd77f9fdd5aab2a6f7dd140a3e749cd7562cae"
+    url "https://github.com/WebAssembly/binaryen/archive/9db90750b6795d4bd6bac7ba15054634f5c17ffd.tar.gz"
+    version "9db90750b6795d4bd6bac7ba15054634f5c17ffd"
+    sha256 "3c885cab01699037ad025732df72f1b33978d1f58db4e38d312deb9ba14cccb3"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
@@ -67,9 +67,9 @@ class Emscripten < Formula
   # See binaryen resource above for instructions on how to update this.
   # Then use the listed llvm_project_revision for the tarball below.
   resource "llvm" do
-    url "https://github.com/llvm/llvm-project/archive/79063a6c194881d4d13e04e57e91d4d2e7bc431c.tar.gz"
-    version "79063a6c194881d4d13e04e57e91d4d2e7bc431c"
-    sha256 "b87a4dbc5931f5c88d67f81d6a212bcf1f14067d59725a0ccb248acd2bdf8795"
+    url "https://github.com/llvm/llvm-project/archive/57e4f60633e86b57c995d8415ee79b26f9f30c7c.tar.gz"
+    version "57e4f60633e86b57c995d8415ee79b26f9f30c7c"
+    sha256 "93ac486c09b1832259ea8ab6882e1bf896b674e4db33ec87075d37905569ada8"
 
     livecheck do
       url "https://raw.githubusercontent.com/emscripten-core/emsdk/refs/tags/#{LATEST_VERSION}/emscripten-releases-tags.json"
