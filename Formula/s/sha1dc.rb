@@ -29,6 +29,8 @@ class Sha1dc < Formula
   depends_on "coreutils" => :build # GNU install
   depends_on "libtool" => :build
 
+  deny_network_access!
+
   def install
     system "make", "INSTALL=ginstall", "PREFIX=#{prefix}", "install"
     (pkgshare/"test").install Dir["test/*"]
