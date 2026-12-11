@@ -9,13 +9,12 @@ class Dolphie < Formula
   revision 2
 
   bottle do
-    rebuild 2
-    manifest_sha256 "93eb038a6aab6be5f3dd13b023ffd7bca7ff7da281aefb9b2c7cde97d6c55a14"
-    sha256 cellar: :any, arm64_golden_gate: "1be8359d932e0289bf4dc29cf7043667abed92bf45acb4092fd7d2bfabea9f0d"
-    sha256 cellar: :any, arm64_tahoe:       "3808d2bc90c0b5e078ae824cdd942519f9ff7c6b1a18a8549d4fa29833c379e7"
-    sha256 cellar: :any, arm64_sequoia:     "f929bdbbd717ec58c60f065ecca9d0f17c1014808c27555dc88f7fb74e29829e"
-    sha256 cellar: :any, arm64_linux:       "e85b0b93172e13bfa37d47d7f53c6ecb79cf16ff2b12cc18ebae592df9c374f2"
-    sha256 cellar: :any, x86_64_linux:      "390c2132b88470c2a0cb7bac9c0b648863bfe54bfdc9b027f6b4821ad41fb013"
+    manifest_sha256 "8b399439b3630bb7f412489a80af9d7377f292fd6ffcafbc816f3a266f6efeff"
+    sha256 cellar: :any, arm64_golden_gate: "08774101c59788bbb76749f341ec6efb335c0c1913ce17e6cfb138dba322ac84"
+    sha256 cellar: :any, arm64_tahoe:       "a7d24ad9f199bb08aa584779a12ce338f6d93ccc5b6785641614003e2aa9974b"
+    sha256 cellar: :any, arm64_sequoia:     "a99f303952f1a886b3b877a412d79af493a41b76631c8e6a32e5299612be31e2"
+    sha256 cellar: :any, arm64_linux:       "e91f5b570a2519fb9a4f3211210f27602e3801894dc8b1a901a7701d9f087050"
+    sha256 cellar: :any, x86_64_linux:      "31d7b386c5fd601d430e9707e90dc404ffa7ed7add57f8d2fd73a7bb316d25cd"
   end
 
   depends_on "rust" => :build # for meteorjson
