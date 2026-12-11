@@ -12,12 +12,12 @@ class AnycableGo < Formula
   end
 
   bottle do
-    manifest_sha256 "b9c09929ab1ec9420cd2c1b852d375f4691f485013e20e73ede59dc05be31f3f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c86e6d6436b0e9743c13bd7adf0540afd866e1ef79afa35d718a72e6fa78562f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c86e6d6436b0e9743c13bd7adf0540afd866e1ef79afa35d718a72e6fa78562f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c86e6d6436b0e9743c13bd7adf0540afd866e1ef79afa35d718a72e6fa78562f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c3156aea81cf632120205e14f55cd6ff31029441596c6a233bd4ed6da149e6f"
-    sha256 cellar: :any,                 x86_64_linux:      "e56b77e271599372cb13a33c7ae0fb54632b42590e6ab9f8c2274fd2e27a7581"
+    manifest_sha256 "a3b116e09cd181c1a05460974473f98098cb8abf47d6fc1c6e8b853f11385e79"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7266915c9463675bd95964caab6c341054cc9cf9864e896e8590c523094c6028"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7266915c9463675bd95964caab6c341054cc9cf9864e896e8590c523094c6028"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7266915c9463675bd95964caab6c341054cc9cf9864e896e8590c523094c6028"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "29c0e9507767f4fb12869ea31e9c4de344b70647296c3bbcc47830e4c8d22acf"
+    sha256 cellar: :any,                 x86_64_linux:      "87ab1a0a2ca26ca2121c9c9640492fa10b77164b9f907c9e47b6a6dd37598dfe"
   end
 
   depends_on "go" => :build
