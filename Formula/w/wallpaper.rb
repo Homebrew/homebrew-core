@@ -7,7 +7,7 @@ class Wallpaper < Formula
   head "https://github.com/sindresorhus/macos-wallpaper.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6742fb9d639641436a9ca77106e2d98c41d0e13b1d3a8ac21662cb322aaaa8c5"
+    manifest_sha256 "7e6c3880e4bf42cd7e8965b6c5c1daee8927f2c8c7a4a9c5c893e54b1e20d618"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1bc10b51e2f6e68302e7c6ec9f513cf08cd797d8428dd860f41279a6490c35c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1e914ea52d733357d9165fd9586312184db3424d25d9db45be2a1dbeea32113"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ead292c9e404b71f0a23c67b354e3243e291e10a0810005608c40da9e5b2027"
