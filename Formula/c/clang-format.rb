@@ -15,7 +15,7 @@ class ClangFormat < Formula
   end
 
   bottle do
-    manifest_sha256 "a5e1231562eb4573df5ec5a8aadba8e9f7e3e0d34dcc58ce4f32a0377e1f6b25"
+    manifest_sha256 "b785b0f05f8a6ff7e9005010124021bde67a35b3baa64e00d507fb7ad53406af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89613fa9e758bd544f16b2bb79b7520bf51eac5fc27c8f48e0ed3349fe89b31a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c5c0fe4d62df71721c82443a4fadea2a68196af8d11e613fecfc8ecac2b5341"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d912b4c57817fe2f0829193b6c3d97cb9b84db804b155ca39d91b185c733f0ea"
