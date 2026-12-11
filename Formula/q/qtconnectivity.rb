@@ -16,7 +16,7 @@ class Qtconnectivity < Formula
   end
 
   bottle do
-    manifest_sha256 "c0e7ff343decb3deb69bbd31ba9f323274edd88f6034e853a6f3aedeeabaccb7"
+    manifest_sha256 "0c055c1e9c6d61b8279678fa86a0ec6b288c08550585253e3e65669e80d787b9"
     sha256 cellar: :any, arm64_golden_gate: "6c60c6f5c30a472a59a36bd1ce83c21097f5275e2985e10f54a572e5ec7837f0"
     sha256 cellar: :any, arm64_tahoe:       "3173dedc6241b04efeb451e5a3bbeffe2ce1f3065353030cb02c82f5bf37cc41"
     sha256 cellar: :any, arm64_sequoia:     "715a8becd3817c175c9295f48f06bdb35094dc7acb38491575e53ed6bd421cc1"

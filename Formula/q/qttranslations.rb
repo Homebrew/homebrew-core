@@ -13,7 +13,7 @@ class Qttranslations < Formula
   end
 
   bottle do
-    manifest_sha256 "0665aaecac09a8f005862ab4e683e3d3152a5e54bc78cff9b30c5e8c03715d4a"
+    manifest_sha256 "16a135de334488adb0e61181530ba0bb4a0be5ef2e9b687089a42eb7612d77c3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e8fbb7b85de956e19336085f9077dca2148e6a0a076accf7b2087fc9ca777b5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e8fbb7b85de956e19336085f9077dca2148e6a0a076accf7b2087fc9ca777b5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "770abbd536b98027093a147f0a98c932aa319e9e79fa8d4ada80f4c4463dcec0"

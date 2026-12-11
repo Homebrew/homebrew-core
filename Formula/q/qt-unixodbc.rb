@@ -11,7 +11,7 @@ class QtUnixodbc < Formula
   end
 
   bottle do
-    manifest_sha256 "cc8ba3ce94b8f8bd0ef87e6344ad8cc1273792e7a2d35250d43bb49f94319333"
+    manifest_sha256 "fe7215f9cb80af713bce1091262e4123a9646f05543487bcd4f1b4be9d41afff"
     sha256 cellar: :any, arm64_golden_gate: "09d2c1a51ad76a5100e1fd792d1c134ef285a07b5ba90e7beb165af773fb98a8"
     sha256 cellar: :any, arm64_tahoe:       "45fbfe1212486a775bf1a6017552567c5cce8a38a136d44906b6b4ad73608ea7"
     sha256 cellar: :any, arm64_sequoia:     "ecf3a1abca1df9d9b1db1beffe7b971edd42826f5487f9f91a7713868908c281"

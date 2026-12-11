@@ -16,7 +16,7 @@ class Qtlanguageserver < Formula
   end
 
   bottle do
-    manifest_sha256 "ea0d3b26211cf9db65c4aeada5427d59aaeec30a046e1d04ad6d8d9266b714fa"
+    manifest_sha256 "e1e38678e0913618d38a631a22200a30744fe29961493c017f8e45f3e97f5301"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb409c8dd14caea12a8c107b578278fec79a05a01f003feee6174aa57e9ffaa7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33a26ddd7af0212ad9704b7d2d63e78f5c00522ea3aaaf5806a107903a61ca85"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c027f8a7867017a8163d59975a0653a977743c8c418a72ef1f4951d8c31f8558"

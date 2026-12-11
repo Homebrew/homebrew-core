@@ -14,7 +14,7 @@ class Ratify < Formula
   end
 
   bottle do
-    manifest_sha256 "0fb3dec1b954d320359ee247a092f67b0a6074338f44de13725205e555c32a98"
+    manifest_sha256 "31ce85b73cfdeee2dc4aa15eb49004a1cb74f6cfcaaa2ea63eb859fa72743087"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1072de7c4e5ac1872f25ff98a304ef9e852238636febbb4b16c1f5eae4d71f10"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0a446ee4ed0f4f08c12b5332b2bf1c619cc7a7dcecf997bd60075937d670a63"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26c234d4ec108b42f7d8924221542a370e9eae3239c83e2d68d8f554a2ecc215"

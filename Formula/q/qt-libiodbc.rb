@@ -11,7 +11,7 @@ class QtLibiodbc < Formula
   end
 
   bottle do
-    manifest_sha256 "9695a39f75a8a28e16a9968bb2693be0e1c7b3dd54c65a06aef8ade4daaf3a0f"
+    manifest_sha256 "466707ec47e145b9f56bc2c2b3e7b7324193a877ec4108886026936d03efa996"
     sha256 cellar: :any, arm64_golden_gate: "bcb23555f532622446b43a197f9ae36fee10bc94b01b4f23d0094937c171a879"
     sha256 cellar: :any, arm64_tahoe:       "8e4b91446221e1445146e8ebf59497307deaa59fefd756a45b3a6f8077deaf2e"
     sha256 cellar: :any, arm64_sequoia:     "26d814fde740391f5c73f3482937074d22609165c813f551a987fdb31d16e8c3"

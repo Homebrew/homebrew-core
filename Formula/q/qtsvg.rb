@@ -16,7 +16,7 @@ class Qtsvg < Formula
   end
 
   bottle do
-    manifest_sha256 "5079fdb063cfdd7982b006ac5bd797652e4e98bdaebea87e8361a7a9c42a2116"
+    manifest_sha256 "d7622c850793425b528316ca963e5773f8873e117e6d26349bc0998a69a2ab11"
     sha256 cellar: :any, arm64_golden_gate: "b8a9d513bad07e0a488a3c5a4cb39b716e50db246a37b2aa9f48976bf9159006"
     sha256 cellar: :any, arm64_tahoe:       "098ead6d141523f131664829fd28902ac5007ab30a93e672ea0c96b990d7e396"
     sha256 cellar: :any, arm64_sequoia:     "be3d646dbaf44f87987cc2fa5bf6f04368578d1cb324589e6ca935f7101848db"

@@ -16,7 +16,7 @@ class Qtsensors < Formula
   end
 
   bottle do
-    manifest_sha256 "50d6ff71a0ee1cdca76c9885c97fce676a0b3c2f7d626cc7caa4d7994af1f525"
+    manifest_sha256 "3443c0e5d569bd0e07cfb1941b7c10b24b22caf6f514f9bbf9af9f7553540dad"
     sha256 cellar: :any, arm64_golden_gate: "90ba0614e490838034f0944105dda2658a999800285b9d5e190eda5144855bee"
     sha256 cellar: :any, arm64_tahoe:       "6154a41fa12821bf767335db7b9aae7fe1c63e1b15064a0f674ffd5f5655356f"
     sha256 cellar: :any, arm64_sequoia:     "32bbc4c48ab35afdf06792b82ddd732b687f11a7f2b1ae55fda677e370d52791"

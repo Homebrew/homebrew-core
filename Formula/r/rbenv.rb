@@ -8,7 +8,7 @@ class Rbenv < Formula
   head "https://github.com/rbenv/rbenv.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f6080b843ffb46dfc1d653287cb7c81cb50ba3e96a48b63f7a1228753289bfde"
+    manifest_sha256 "2f3d37703f21b35df6637906be96e64c1a6035e46e60b41d2c575b9f0785d2b6"
     sha256 cellar: :any_skip_relocation, all: "8158fb1f059c1316523b2cc9074c5c041b3944828dc3b76cb032f893e754f013"
   end
 

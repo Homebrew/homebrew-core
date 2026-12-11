@@ -20,7 +20,7 @@ class Qtshadertools < Formula
   end
 
   bottle do
-    manifest_sha256 "6c68e4060611b76ba74d947b0d02ed874e4b7d8396e5d6977eeccaf4128e8af2"
+    manifest_sha256 "dcf2e0372b6e511c4b87546d305fde6fbc028d25dd2f2fecc965630b5ef15177"
     sha256 cellar: :any, arm64_golden_gate: "e560d52ecd3ddb6908dfe7261442dbb77302fb280f2947969fae207cf0c5700c"
     sha256 cellar: :any, arm64_tahoe:       "cd6e7fef62ae754d1afbd6b712aebfd2d9c400e7a9e822bfeb0796d60fba8790"
     sha256 cellar: :any, arm64_sequoia:     "298acbbcbe17d12a31031e116261bcbd1738a18501066430894bdeca48268ee9"

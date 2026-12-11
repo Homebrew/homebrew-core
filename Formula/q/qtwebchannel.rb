@@ -16,7 +16,7 @@ class Qtwebchannel < Formula
   end
 
   bottle do
-    manifest_sha256 "b294482a13d5f8ee8081c019d38f13e92979bb3023a878ae2b563662ef700635"
+    manifest_sha256 "dbf0c046375959810aa8f347baf95a389814407aff73782b262c1287fe2c1e68"
     sha256 cellar: :any, arm64_golden_gate: "8707bb017b1550a2d52e506508e5dc1c72b61baade61e091f53002d82573f1c8"
     sha256 cellar: :any, arm64_tahoe:       "daf20579f088dae1f960e49e0c0b92998cf8f153b6aedc8a682acdf449dee586"
     sha256 cellar: :any, arm64_sequoia:     "e514feddbd2272a801696b064b4873efd6ca18749fd3f04dc7038567e30f0b9b"

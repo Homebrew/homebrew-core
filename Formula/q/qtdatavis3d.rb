@@ -16,7 +16,7 @@ class Qtdatavis3d < Formula
   end
 
   bottle do
-    manifest_sha256 "7d1dcc6b9b4e1befc22151c3885b580de600e29c3442e6636d5ee965f658bb2b"
+    manifest_sha256 "c76637fe13b2995e53bbf5c42352c0cea5083657671a4ca365c2e133d34117f2"
     sha256 cellar: :any, arm64_golden_gate: "17a04a49e10404112949ae1b068b288cb1fe643b2790fff691ff5f9a68762711"
     sha256 cellar: :any, arm64_tahoe:       "5c8be4a268ac3798945c70232c0b643d30a628570428fad2f269b8b400130770"
     sha256 cellar: :any, arm64_sequoia:     "7b1597de34418b077c410afeac95bf53da761a1f055bdb60032cf32a09df89a9"

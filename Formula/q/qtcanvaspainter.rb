@@ -18,7 +18,7 @@ class Qtcanvaspainter < Formula
   end
 
   bottle do
-    manifest_sha256 "b348cbd768d3ef1020735c639336aaa2f6f9fd3ecc7870724cd6c84931f5aa33"
+    manifest_sha256 "e47a35b33075b7fef3c6d71d0a9c3547f3ec6b89d0fe99f9974ef737ad670ffd"
     sha256 cellar: :any, arm64_golden_gate: "d48f1a4b9469c0bba9a2b7cc43ac40d696d9fcb24fda3304b30729c0c2db8d37"
     sha256 cellar: :any, arm64_tahoe:       "4f43cf990ff2204ba976fa8348065171cf6f8e4d99f3fc3d9d40c21bc059a8a0"
     sha256 cellar: :any, arm64_sequoia:     "d0d36d801d797c9c642a4639c1f4311d6af9c5433169b13d568cdc7e60047c5d"

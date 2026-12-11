@@ -18,7 +18,7 @@ class Qtpositioning < Formula
   end
 
   bottle do
-    manifest_sha256 "cc39b74e29821651ca3757cd3bfcd4aa6a5b017acd0dd3a042075f7d9ef92406"
+    manifest_sha256 "72d46b506f80dcfc415226466b122b5c91fe89c202010611c78c14ac680929cd"
     sha256 cellar: :any, arm64_golden_gate: "fc8dc35c6acd1d2be3c73659d319e527dba58d71ceb8fbc61bf061c4996942f8"
     sha256 cellar: :any, arm64_tahoe:       "d5761bcada082d655a6aefb78447e70a61f9a2588a8090a36ca20f22fd592304"
     sha256 cellar: :any, arm64_sequoia:     "195d873863369b7f3b1f30e17e252d42a131ff28b70fee3e12db398d901c515e"

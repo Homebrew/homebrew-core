@@ -17,7 +17,7 @@ class Qtremoteobjects < Formula
   end
 
   bottle do
-    manifest_sha256 "1cfad6836b5e0948e3b446071033755f78df1d5b79d82c949cedfa906e556e3f"
+    manifest_sha256 "b08a64ec85051646167479c4bb8d4870ddedf80bb35e0dc4be6abbd3dccdc473"
     sha256 cellar: :any, arm64_golden_gate: "5cdcc2d60f7be5f4c6d844ca7624de629d8c4e4072c6b5bc07824d6e1aac8ff7"
     sha256 cellar: :any, arm64_tahoe:       "209967fe020ec2547b9fb1a2d225357fa9c6cfc75ef457018a8b7eede79f40e3"
     sha256 cellar: :any, arm64_sequoia:     "caac8487fc33e39a3e2e027c5f8252e394db4ad0220827246a202144699f7625"

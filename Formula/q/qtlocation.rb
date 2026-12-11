@@ -16,7 +16,7 @@ class Qtlocation < Formula
   end
 
   bottle do
-    manifest_sha256 "d626cdd734c448daec7d83d40eeeddb7d48db03e0b7e20884c13e742337ff547"
+    manifest_sha256 "cd6af9ff5bdb0df806b7863c1a6c7419114ce37fc549163f70ebb70306e160bf"
     sha256 cellar: :any, arm64_golden_gate: "2b561729542eb173ebf83f1200a95b0b53369baa14edf402eea93752ebf6d63f"
     sha256 cellar: :any, arm64_tahoe:       "4e33aea0b8192f7b395e3551ea8cb7f8071e2a089364679d461b3acf7bf3cc5e"
     sha256 cellar: :any, arm64_sequoia:     "99eca371cd4bc40fe16d7b56fe84040689727de03b717137221187567ced9ba9"

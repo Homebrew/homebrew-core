@@ -16,7 +16,7 @@ class Qtcharts < Formula
   end
 
   bottle do
-    manifest_sha256 "4c915d3d6a204841e9b641c4c83b69911fa32863248ad72ff7a127fe35fd3076"
+    manifest_sha256 "ad9010b31080d1bb347e0272634e9505d946d74a06d80452f6a72f04c6151fdb"
     sha256 cellar: :any, arm64_golden_gate: "0573adf34f75b3482d37ee06ce3f64ece256da5eda226d76ec9c5b8125e0a868"
     sha256 cellar: :any, arm64_tahoe:       "3ac078a401efae6acbd0d9bca0f9e5bf94397e519d8d5c224cbd6c6973dd6744"
     sha256 cellar: :any, arm64_sequoia:     "9ce7ad025d4b75f89cda390d4b2a779799069a4d9f3640a98aa27d8fec4b1069"

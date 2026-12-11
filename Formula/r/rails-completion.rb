@@ -12,7 +12,7 @@ class RailsCompletion < Formula
   end
 
   bottle do
-    manifest_sha256 "f0d8dd0fa9f1c4efc51642a7fb1ca9d081ba944715536c510d5977b08b343d2f"
+    manifest_sha256 "52d1e9ccd59a9fe3c4090d5e9eb7965f77353e0b116b908433e8592e2d9a3b91"
     sha256 cellar: :any_skip_relocation, all: "c8a61b7b584a29b0be33464a28714a01f798a7fcaceaf1c96f1b447363bc51f3"
   end
 

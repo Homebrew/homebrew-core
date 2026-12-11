@@ -17,7 +17,7 @@ class Qtscxml < Formula
   end
 
   bottle do
-    manifest_sha256 "add1d80cd40b502c72146d20cc8e2cd1a64a4a173d4ea73c016b8592472cf481"
+    manifest_sha256 "66d297d20c4246b115caca33ac5852094a54b2b63f47b123e428738a39b27214"
     sha256 cellar: :any, arm64_golden_gate: "289606f8ec34d920f409b7ded9dd20c515380fd7a11a5047d1b04afcf9328fbe"
     sha256 cellar: :any, arm64_tahoe:       "4e35e520e8f54160eb8533ce7e5d893d56fcc833a30e507de3a117c4f4ca6955"
     sha256 cellar: :any, arm64_sequoia:     "29b3cbb99739e6bf612bfd0b27dfb7fda3c5881a81b0c8da6b06f3c2e08f8736"
