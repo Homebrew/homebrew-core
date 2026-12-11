@@ -3,10 +3,10 @@ class Openvino < Formula
 
   desc "Open Visual Inference And Optimization toolkit for AI inference"
   homepage "https://docs.openvino.ai"
-  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.0.tar.gz"
-  sha256 "d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da"
+  url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.1.tar.gz"
+  sha256 "0321ace1d8a8e91b1e018cdf8df99ba142cca33ec1d36cddeb7236c081c50878"
   license "Apache-2.0"
-  compatibility_version 9
+  compatibility_version 10
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
 
   livecheck do
@@ -15,12 +15,12 @@ class Openvino < Formula
   end
 
   bottle do
-    manifest_sha256 "a4a4dfd0115831235f4bdc3e7348f616d5b2a5262cd0af4e828bda7d1168f9af"
-    sha256 cellar: :any, arm64_golden_gate: "9ce948eecd7a2a2318c6e957d63338aaf570396eb8a039dd36adb990e687cb20"
-    sha256 cellar: :any, arm64_tahoe:       "5e22850280a2ecf81cdec78ad74da0adf78c41eb857d0f96f79c71bc47e29b07"
-    sha256 cellar: :any, arm64_sequoia:     "13878b091aab0ddcb62a38446a603e911aa67b50755c40f5311130866930fadb"
-    sha256               arm64_linux:       "71e5acfacafc58a1742a4e86a3161a790f23d9a06571a04b7d5dd81996352f26"
-    sha256               x86_64_linux:      "b3ae905d2a5fa5cb7a19d08e1a1c0ed8aa4160fe25f6d71526fa135af45220c5"
+    manifest_sha256 "a0ec77e7ea4affca53d4a7c70939a5892c10836db0046472eb12d89c35d2dfc1"
+    sha256 cellar: :any, arm64_golden_gate: "1afbe518921a3cd1dcaf8365690e9409dc46595984878f9c0c3ef94ac55ed885"
+    sha256 cellar: :any, arm64_tahoe:       "54abd61679d73e32bfb75668289c060673bb4ddbab7f024bbb2818ff90ad1255"
+    sha256 cellar: :any, arm64_sequoia:     "1f2c15e075b8af1fd2113e3fe35e82486be5309a6b4d6016ed1586074c83c58e"
+    sha256               arm64_linux:       "2f965f7cd2d4d95bf2d2fcce78d448ba8ee5a8dae920bb004e4483011a21b4e2"
+    sha256               x86_64_linux:      "b4b51f5c7d546799629ce3d9dbf9b604bd25bce7e60aac4ea6305950ea735be9"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -46,9 +46,9 @@ class Openvino < Formula
     depends_on "opencl-icd-loader"
 
     resource "onednn_gpu" do
-      url "https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz"
-      version "6038ce6eadf35b5ffe268bd7017de4b149625147"
-      sha256 "090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc"
+      url "https://github.com/uxlfoundation/oneDNN/archive/ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067.tar.gz"
+      version "ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067"
+      sha256 "d9526e3a127c12ad7b1419234125ea445dc62241f335a8ff21789e28802a9837"
 
       livecheck do
         url "https://api.github.com/repos/openvinotoolkit/openvino/contents/src/plugins/intel_gpu/thirdparty/onednn_gpu?ref=#{LATEST_VERSION}"
@@ -152,8 +152,8 @@ class Openvino < Formula
   end
 
   resource "openvino-telemetry" do
-    url "https://files.pythonhosted.org/packages/fd/c6/c7d5a4ada50c0420f6cca85c90bbadfb83a783d1ccddf4ecf780d6025f1b/openvino_telemetry-2026.5.0.tar.gz"
-    sha256 "e9bb1915bab32d824e8f0d28e62d03060d55ab16ca2f83b1c41c10988858da10"
+    url "https://files.pythonhosted.org/packages/a2/bf/76920d5b652e4a7274f4d63e1e12daf2c8265ead36bba02be81563513c0a/openvino_telemetry-2026.5.1.tar.gz"
+    sha256 "52524b9c3b483c2fa78c9d542f4a181f26edeef6a07a21d0690a91e4eb7da1aa"
 
     livecheck do
       url :url
