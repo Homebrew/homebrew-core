@@ -7,7 +7,7 @@ class EfmLangserver < Formula
   head "https://github.com/mattn/efm-langserver.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4cfcb7686dd30416cfb864eb96cf9ca64f37db82404449a116fd6d174515a329"
+    manifest_sha256 "0c5ce71d7e46e1f6f4349a1ec7dd961991d55b1f349a15bb4a524f1bcc6471a5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc8598164efb88063ad84574a8185d84e57a93968b38d13469769d335c28045b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc8598164efb88063ad84574a8185d84e57a93968b38d13469769d335c28045b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc8598164efb88063ad84574a8185d84e57a93968b38d13469769d335c28045b"
