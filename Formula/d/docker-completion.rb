@@ -12,8 +12,8 @@ class DockerCompletion < Formula
   end
 
   bottle do
-    manifest_sha256 "a688e0a9a5c1c3a74168d9d325bfcddba3e9284c7ab104cd63e04dccc230beca"
-    sha256 cellar: :any_skip_relocation, all: "f1f65db149d01d3807e1ae20fd52cc7b91baa8636130ec48a886cd4f70739332"
+    manifest_sha256 "0de6a1f3220e9d91e78c45a235063e6bef76b46841b0056b35b062f002380076"
+    sha256 cellar: :any_skip_relocation, all: "08011c997a643b306d12440eb87fb653dc95e421a8fac764b9aa0afa668e5780"
   end
 
   deprecate! date: "2026-05-31", because: :deprecated_upstream, replacement_formula: "docker"
