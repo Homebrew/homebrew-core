@@ -13,7 +13,7 @@ class Itk < Formula
   end
 
   bottle do
-    manifest_sha256 "fbc18b4147d3d69e050a37e29069a1d6c3fcfa87faad85f9f753851f5b3cd799"
+    manifest_sha256 "001a95f6bc4c9fe8b03c79e23a419b85253da5d33207a2dbed3d380855787940"
     sha256 arm64_golden_gate: "f566d1f8c7a5c6917dcf927634c784eb202bb4619bd18d8b262b25284970dc37"
     sha256 arm64_tahoe:       "989ef14816990b0066a236c0e0f1eccd168ed05b13cfb10dcb34270f0fa1b851"
     sha256 arm64_sequoia:     "a8f2921d54d1a2da2dd7fd8e63589e95070993f476333e8d52d2899aedd4c5ca"
