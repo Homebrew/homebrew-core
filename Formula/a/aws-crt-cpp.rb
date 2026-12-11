@@ -7,7 +7,7 @@ class AwsCrtCpp < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "33f11e507a8d3cff4d36387fe8078d9c83fb6fb6d6a70426e40d37c14eb3a2ce"
+    manifest_sha256 "37cb01de1e94f4b2b1f01d154f6b5a88180bfc6cc51506b0c1c251d835346af3"
     sha256 cellar: :any, arm64_golden_gate: "0af1b8accd3dd039b940b2d6b745edf2dc0a15915bb4e59d1422b028789343ab"
     sha256 cellar: :any, arm64_tahoe:       "d4950b134017066d3e565ee1584409e8ae0b5da84996454270ae1d72c2d0cc37"
     sha256 cellar: :any, arm64_sequoia:     "cc164b44bb8a01d729f7ea3e52312d4bcbcc99e3ea54dd5d05ce9d32b87ca473"
