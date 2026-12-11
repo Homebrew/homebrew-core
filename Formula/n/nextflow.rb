@@ -11,12 +11,12 @@ class Nextflow < Formula
   end
 
   bottle do
-    manifest_sha256 "e81d79bdb0520d6e21106901fe836b0e83f8bf251be307d0e75af1715bc7f9f5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9fd0b4c1dfc939d18d2fc84bd1796e44bf4998d4c6a56bfea62a8710889899fb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ce9e9f45ae5b495e18f1bab0f9e4aa565031f74bec313fe50636eb854fbe698"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b15871f801e0a7c3a39825e8840aa3337e3c4ad20f3a770baef02073b3225f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "db42454c840ea47fc68b03d95a2257b1076b7edce5a5c66c8c08fb5fb197761b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "032d6b3fadeefa3cd7cbc5add19b028bdab04c70f646d73dbd70251cba7615af"
+    manifest_sha256 "b76909d50b7db0024e43c5bb25b4ed74cf72f9f51735d19fa40a7257109f8168"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6eb02e59799773d27e3057f345f704116807ecb88f4ca6d11e84230cd82aa5a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37c4e4ac489a98025be6e7dc5b54858fda14646ccec3d6d36f53cd6737da8a70"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0f6ecf950c4d15d9f90ec7bc51c6952af3eca871469432619406764cb08cdc18"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb0a9e239c97775c1a483f562b279dd2ddf4907e7923eb7b32ecbe7f188d4ae6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0e53725cebd5ea5b07b88466560416515bb014f9c42a9cefd64dbf393ebf8337"
   end
 
   depends_on "gradle" => :build
