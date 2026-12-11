@@ -6,7 +6,7 @@ class ClaudeCmd < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7bd945724adf345907a15acbe4129685c26cb54e50185b6e829d5d0649222184"
+    manifest_sha256 "a1a32059af0d38347b6272e13b0462dc8464d5272d222c25997d81193a628c2a"
     sha256 cellar: :any_skip_relocation, all: "5ae7ff8473e44498a079bf31fc5072742d7104998ac1ecd499706159d4136fa6"
   end
 

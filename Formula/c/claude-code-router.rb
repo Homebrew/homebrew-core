@@ -6,7 +6,7 @@ class ClaudeCodeRouter < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "5f66e007faa92546a423bc0c35a58987ed34aa2ff49664a175f458daee928646"
+    manifest_sha256 "02463f04fbfde297e1ebbc5ce72beadd755707d58175d71798ef2e78b318f6cb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2e86490befb575bb909bc440cf6ca416d234f35b980bf283010b37223c20759"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "353fcddafc6e4711ef6f4eec0f248c7f3d0a1c85ab212a5d8e91f8ee9059d94d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a830d117cf1e473e02b8355dc1ce8a187737d215f8828bc86e9084c73f7fe14"
