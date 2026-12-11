@@ -6,7 +6,7 @@ class Clippy < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "13cbae76d1a7f12108ed6324addfe42272372276fabfea280e2461196c31fe3c"
+    manifest_sha256 "6ce3203e79561d18c667a3e81e21adc1b1db6763c2e63ff460e8d5f10670b820"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "558790bfac2fcb06eec68a9c40a78c5f46baf88b33c932d127395304e3abef1b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41dbce57d68b3d0ff92712bece4d6144a50799d00da64c0e9e39b9925c89d323"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a309d0114fd40534720f5697b0c115940f99cff7b1213c488c4c846b1698caef"
