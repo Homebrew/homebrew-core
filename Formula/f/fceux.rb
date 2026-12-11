@@ -2,8 +2,8 @@ class Fceux < Formula
   desc "All-in-one NES/Famicom Emulator"
   homepage "https://fceux.com/"
   url "https://github.com/TASEmulators/fceux.git",
-      tag:      "v2.8.0",
-      revision: "c40fcf6319cf5e03cf39e4295e553045e695c22c"
+      tag:      "v2.8.1",
+      revision: "96a1db9b98e553a8514a1d63c1bcf8ae8bb7c1e8"
   license all_of: [
     "GPL-2.0-or-later",
     "LGPL-2.1-or-later", # src/drivers/common/{hq2x.cpp,nes_ntsc*}
