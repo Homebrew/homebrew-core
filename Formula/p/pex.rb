@@ -14,6 +14,8 @@ class Pex < Formula
 
   depends_on "libpq"
 
+  deny_network_access!
+
   def install
     system "make", "install", "prefix=#{prefix}", "mandir=#{man}"
   end
