@@ -9,7 +9,7 @@ class Dtrx < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "f44d0752c047ddb7d4bc8cbf576e1b99d42930af2367101b125c1b974c2e9b47"
+    manifest_sha256 "b727a2250e31d654ca79223bbf94f9d92fbd86f662f584f495369c894f0a65ec"
     sha256 cellar: :any_skip_relocation, all: "9050efb57c6ea74b220018fd17370eb79b938a50ad99300846e9d150e83bd5b5"
   end
 
