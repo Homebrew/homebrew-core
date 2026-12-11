@@ -26,6 +26,8 @@ class Rakudo < Formula
 
   conflicts_with "rakudo-star"
 
+  deny_network_access!
+
   def install
     system "perl", "Configure.pl",
                    "--backends=moar",
