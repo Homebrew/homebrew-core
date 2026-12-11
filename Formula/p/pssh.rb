@@ -18,6 +18,8 @@ class Pssh < Formula
 
   conflicts_with "putty", because: "both install `pscp` binaries"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     man1.install buildpath.glob("man/man1/*.1")

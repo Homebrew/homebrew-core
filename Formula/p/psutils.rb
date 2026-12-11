@@ -32,6 +32,8 @@ class Psutils < Formula
     sha256 "bf3f1b708c3e6a70d0f28af55b3b511d2528b98c2a1537674439565cecf0aed6"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -59,6 +59,8 @@ class Pulseaudio < Formula
     depends_on "libcap"
   end
 
+  deny_network_access!
+
   def install
     enabled_on_linux = if OS.linux?
       ENV.prepend_path "PERL5LIB", formula_opt_libexec("perl-xml-parser")/"lib/perl5"

@@ -30,6 +30,8 @@ class Ptunnel < Formula
 
   uses_from_macos "libpcap"
 
+  deny_network_access!
+
   def install
     system "make", "install", "prefix=#{prefix}"
   end

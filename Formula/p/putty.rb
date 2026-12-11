@@ -37,6 +37,8 @@ class Putty < Formula
   conflicts_with "plink1", because: "both install a `plink` binary"
   conflicts_with "pssh", because: "both install `pscp` binaries"
 
+  deny_network_access!
+
   def install
     args = ["-DPUTTY_GTK_VERSION=3"]
     args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac? # to reduce overlinking

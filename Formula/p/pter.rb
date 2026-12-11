@@ -24,6 +24,8 @@ class Pter < Formula
     sha256 "00ed7e6ca22a8d7dc0f8f0c3424765209d20808a76c06963a1c43d917506e5fe"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
