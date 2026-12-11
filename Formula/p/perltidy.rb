@@ -23,6 +23,8 @@ class Perltidy < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
     system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}",

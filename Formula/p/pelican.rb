@@ -108,6 +108,8 @@ class Pelican < Formula
     sha256 "99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     # Remove ARM binaries on Intel macOS

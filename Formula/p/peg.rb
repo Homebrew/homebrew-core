@@ -30,6 +30,8 @@ class Peg < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "344b71933baafa8d0d1e9c685b67f73726f5f6372953346ae8460edab2acc015"
   end
 
+  deny_network_access!
+
   def install
     system "make", "all"
     bin.install %w[peg leg]
