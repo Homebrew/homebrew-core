@@ -15,6 +15,8 @@ class Rainbarf < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     system "#{formula_opt_bin("pod2man")}/pod2man", "rainbarf", "rainbarf.1"
     man1.install "rainbarf.1"
