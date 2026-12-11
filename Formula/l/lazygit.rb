@@ -12,7 +12,7 @@ class Lazygit < Formula
   end
 
   bottle do
-    manifest_sha256 "995149c0cf5dcce0d5d80f152277b37a47fac3c6f1bbcb96a9bdbdc8e8a8255b"
+    manifest_sha256 "4e541f3828d3c8478463e6ce5ef75c26173bf92fccb8f67346fb64eee34ada05"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
