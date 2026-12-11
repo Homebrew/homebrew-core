@@ -20,6 +20,8 @@ class Spaceship < Formula
   depends_on "zsh-async"
   uses_from_macos "zsh" => :test
 
+  deny_network_access!
+
   def install
     system "make", "compile"
     prefix.install Dir["*"]
