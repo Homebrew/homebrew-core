@@ -24,6 +24,8 @@ class Spin < Formula
 
   uses_from_macos "bison" => :build
 
+  deny_network_access!
+
   def install
     cd "Src" do
       system "make"
