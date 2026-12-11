@@ -1,8 +1,8 @@
 class Libmpdclient < Formula
   desc "Library for MPD in the C, C++, and Objective-C languages"
   homepage "https://www.musicpd.org/libs/libmpdclient/"
-  url "https://www.musicpd.org/download/libmpdclient/2/libmpdclient-2.27.tar.xz"
-  sha256 "88945b5abc11d8f4cea2bb7028e545024a6e060650bd65527a29bc9400daead8"
+  url "https://www.musicpd.org/download/libmpdclient/2/libmpdclient-2.28.tar.xz"
+  sha256 "3b744c991c2ae9ba80e09a8b73cdbbfe50ef01fa396303757aefe07ccf600d9a"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/MusicPlayerDaemon/libmpdclient.git", branch: "master"
