@@ -11,7 +11,7 @@ class Wren < Formula
   end
 
   bottle do
-    manifest_sha256 "127661c7c162353d3a953e74af6fce67103a6e700569c8562dfd1dd93fb4d86c"
+    manifest_sha256 "a3206ce3bbf0e7e2bc68f9c529588e6cb2a1e7d20e7b9cdac6e1d5f1d34c1137"
     sha256 cellar: :any,                 arm64_golden_gate: "6ec79e03452e0b9d2464b2a5c6011a446377308320244895eb7ad4f92a3234fc"
     sha256 cellar: :any,                 arm64_tahoe:       "8c4291a4d7ced18176f129c62108b7a2f0286501d05b23ba5f3edcc3016f69c9"
     sha256 cellar: :any,                 arm64_sequoia:     "32ef27315c3c2718071ccbe516fbdc91934eb94d2a0e5f91ec63c215efb8aea0"
