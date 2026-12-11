@@ -15,7 +15,7 @@ class Trinity < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "0bce1aa66ced606956b14009bbbbe7c362aafed1cc223309ea51b0006ffc3e55"
+    manifest_sha256 "c366ae79b1a3e3f8772d765f66e5a8cd9e836ef6079d9c349b7a26002e5ab301"
     sha256 cellar: :any, arm64_golden_gate: "0b5cc6b730660fd1abe3250192f29d1861e785ba55e6bfa6d65b9f727184f30d"
     sha256 cellar: :any, arm64_tahoe:       "f1e499e7ac852fb0dbb1410ac1633e3f6e3102ade371d263fc6cce5a2f3a6654"
     sha256 cellar: :any, arm64_sequoia:     "88821fb150ad44f8c0685438e30c38f040d1509bfefb9402c0b4d5032f517f42"
