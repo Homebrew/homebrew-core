@@ -8,7 +8,7 @@ class Xmake < Formula
   head "https://github.com/xmake-io/xmake.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "d1093c76195bd358f96c756f5cc1d8cdbb6c8686e7eeedaafbc93017fe42bc42"
+    manifest_sha256 "30ed540548e1bcd72436ed5e0bf2ad8a822078f1b31e2f6d94dfdb38cbc754f6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baecdf5dfd296ac416d71d5f9ab7bb2118b40d386a9aa523523e5f2cb7c41643"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ffe107d2e9ec03f24cb9ab4e28d00d1e887e0af98c6d510473bdf733ecec8fc5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d1628d033daf87af1acddcae95ea097ee9c8a596661fb88f5922aabdc4a09f9"
