@@ -3,10 +3,9 @@ class McpAtlassian < Formula
 
   desc "MCP server for Atlassian tools (Confluence, Jira)"
   homepage "https://github.com/sooperset/mcp-atlassian"
-  url "https://files.pythonhosted.org/packages/97/bd/bec284f7a03c4cc006eb06794d12cc10fc0b811a715f3af36beefc42bfd8/mcp_atlassian-0.24.9.tar.gz"
-  sha256 "8f9c9b876dcae4bd881b319371e265d49ae8891e6ec2c225d6692438f5adcf10"
+  url "https://files.pythonhosted.org/packages/a7/65/d9a272f97596934e7547c5f25de78c227577b6383114d23488b11c2c12c1/mcp_atlassian-0.24.10.tar.gz"
+  sha256 "17f94125780a571226e653ca8b6f17322dd94042f75dc3ef375d89b15f145f51"
   license "MIT"
-  revision 1
   head "https://github.com/sooperset/mcp-atlassian.git", branch: "main"
 
   bottle do
