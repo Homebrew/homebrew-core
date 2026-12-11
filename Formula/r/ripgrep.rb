@@ -13,7 +13,7 @@ class Ripgrep < Formula
   end
 
   bottle do
-    manifest_sha256 "9821a1856c58b7883c49081519e78f21008e656095e986bc478caa050515cf99"
+    manifest_sha256 "5cdebd01ee932680c82b2631473e61e0a17d9cfe0f8b3cf06940a173ebb9db3e"
     sha256 cellar: :any, arm64_golden_gate: "2a271df3360bfd5faea4a128f3db751f663d7eb00c8b0a7291b559ddff47bcc0"
     sha256 cellar: :any, arm64_tahoe:       "15e2b23e8774d6876b857705bb8bc2ac94d8694aaea8dd61895e4a66b4d4a319"
     sha256 cellar: :any, arm64_sequoia:     "466909c89cbf077281bacc1167bb95be35c5f59af75c34585f91cb1e2d98bbbe"
