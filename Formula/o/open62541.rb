@@ -1,8 +1,8 @@
 class Open62541 < Formula
   desc "Open source implementation of OPC UA"
   homepage "https://open62541.org/"
-  url "https://github.com/open62541/open62541/archive/refs/tags/v1.5.10.tar.gz"
-  sha256 "b05e47734e2e39c0b00511ed6dc22e71f1b5bf7864b86280653a5128d171c0ed"
+  url "https://github.com/open62541/open62541/archive/refs/tags/v1.5.11.tar.gz"
+  sha256 "b7832a15e941e70f8e48475c2c6fbcaf8d82ff888822f7fce73177f3ad721f7d"
   license "MPL-2.0"
 
   livecheck do
