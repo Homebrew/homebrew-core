@@ -8,7 +8,7 @@ class Shtool < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "17838a10eff518949ff4e1c796111f5a454026ec9dc298a6fe164a7e24cf6fb6"
+    manifest_sha256 "d24bad72e9a1863410851affdc26b1b2d07c4f454c89f8ab8567750da52d2d5b"
     sha256 cellar: :any_skip_relocation, all: "3edcbc54268a95648cc37c6f08b9ccf66968d3a7b8f76966c4038a1559203a56"
   end
 
