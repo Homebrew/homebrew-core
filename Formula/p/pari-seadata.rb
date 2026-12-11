@@ -28,6 +28,8 @@ class PariSeadata < Formula
 
   depends_on "pari"
 
+  deny_network_access!
+
   def install
     (share/"pari/seadata").install Utils::Gzip.compress(*Dir["#{buildpath}/seadata/sea*"])
     doc.install "seadata/README"
