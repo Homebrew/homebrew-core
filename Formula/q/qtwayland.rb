@@ -38,6 +38,8 @@ class Qtwayland < Formula
   depends_on "qtsvg"
   depends_on "wayland"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",
                     "-DCMAKE_STAGING_PREFIX=#{prefix}",
