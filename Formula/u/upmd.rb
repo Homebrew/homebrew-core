@@ -7,7 +7,7 @@ class Upmd < Formula
   head "https://github.com/rezigned/upmd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3ca4625314d099a88943a907312e063cddab93e2bdcb6596cfc0821b12ec13de"
+    manifest_sha256 "40ac5a3b6edde05d86ca34607d9df88f6a22323e4854e273da59e191608d01f1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41e039505d099216ad3106c05268f544ed957906cbd1614ce44c206b4e18e7f2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76ee14dad6c3e83b27222296e2437bcbd324778d61638746fa6478365b793145"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b87ca48223c792f0f69ba19d32bbf555a09858568dc1e649d844bdf820dc026"
