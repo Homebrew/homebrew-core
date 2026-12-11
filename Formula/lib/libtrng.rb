@@ -12,7 +12,7 @@ class Libtrng < Formula
   end
 
   bottle do
-    manifest_sha256 "4173769e51ccdc37f9fa43dba7c28877031ff41c11089ea6b9364607897732e2"
+    manifest_sha256 "293f254a2529a6fed6fc05927ee94d4d6d3ac6fb6669d200e99a6ea49e1b9d1e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ad8eb3f19c8dc29bb9f758860cb7e80df00e4f915768f957008f7c17c23bf8b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e225e9dbdb674b7df89e1ee91b37c53425cac70c1e0ae56f596fdb3829376023"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e1314b8790c896a73804ff2ef2f5d8fc88f43b2c69155474775ce7a9ef539d25"
