@@ -7,14 +7,12 @@ class Mmark < Formula
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3757d2bc24866e666135dc60923302e12969055829280e408604bad8fb3e8eba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e17d2cd7671c1fc3b10b80fd76223bc0eb7a468bf2d31e5b902b3fbfb7ecece0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5c128c58341499027ae9a6c557bc1deced75dc22784e3e66beb7721c9fc4b620"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5c128c58341499027ae9a6c557bc1deced75dc22784e3e66beb7721c9fc4b620"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "5c128c58341499027ae9a6c557bc1deced75dc22784e3e66beb7721c9fc4b620"
-    sha256 cellar: :any_skip_relocation, sonoma:            "f0e8cc63b303aac12c3fc03b18ee44370ea84d973c7bd6e6d1b00cf6c4529590"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "616c522bcc753ef42009639c7c9b7a0b90ef200aa7589abfc6b29aa7b755e4c5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "16175f09d52d0e483ed0afc7d10be5859d2977cd261df2393d6830fa37511a62"
+    manifest_sha256 "8f4e807a3da6c91505bd3fcbd28286866f35c963a352483d16d7a2a226be1e78"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b72eefdad11215e2e8f7f8c79cf58add42386a6d4a34ca73d93d306bf4826e7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b72eefdad11215e2e8f7f8c79cf58add42386a6d4a34ca73d93d306bf4826e7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b72eefdad11215e2e8f7f8c79cf58add42386a6d4a34ca73d93d306bf4826e7d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "283b99d946a7b46e0a984bd998df54421fc8fb43eb7d552209e2dae233ef127c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8d5459ddfa85ee7222df962148cb6707ba3dd07947ec617c7d0da83aa918f442"
   end
 
   depends_on "go" => :build
