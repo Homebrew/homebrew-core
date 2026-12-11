@@ -38,6 +38,8 @@ class Spandsp < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     args = ["--disable-silent-rules"]
