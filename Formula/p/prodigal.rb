@@ -43,6 +43,8 @@ class Prodigal < Formula
   # Avoid undefined behavior accessing array at index -1
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "make", "install", "INSTALLDIR=#{bin}"
   end

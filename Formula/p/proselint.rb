@@ -33,6 +33,8 @@ class Proselint < Formula
     sha256 "f5ebef2f4188957bf980a5ad88ab266589638e5090329e6a0fde99f6bb684657"
   end
 
+  allow_network_access! :build
+
   def install
     # `google-re2` detects CI to build `re2` but we skipped to use brewed one
     ENV["GITHUB_ACTIONS"] = nil

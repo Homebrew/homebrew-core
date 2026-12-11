@@ -20,6 +20,8 @@ class Proxytunnel < Formula
   depends_on "xmlto" => :build
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
     system "make"
