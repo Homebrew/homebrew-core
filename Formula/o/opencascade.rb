@@ -43,6 +43,8 @@ class Opencascade < Formula
     depends_on "mesa" # For OpenGL
   end
 
+  deny_network_access!
+
   def install
     # FreeImage has multiple CVEs and has been dropped by distros like Arch Linux
     # Ref: https://archlinux.org/todo/drop-freeimage/
