@@ -12,7 +12,7 @@ class Proto < Formula
   end
 
   bottle do
-    manifest_sha256 "decb49606e1ee185e3d4beb100440d490598060a1e22905686596f2d63789aa8"
+    manifest_sha256 "4f2871fc54bf4fa6ac85b24981107e2e3eb8c01254fc35cc58dcf842072864d6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab147ba5ed17bc8be5479ab47ee98224de1c36debbffd9f7b1a7f784371a52fe"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0181bc1abd3861deec1052d9fdc612af5917418f8b73db5fcb5ffdc5d9002cc5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ad5c43f7ef0f7be77f93ab8d7f4fd2c33cceca29947f2f2425552e6a0a6ebfb"

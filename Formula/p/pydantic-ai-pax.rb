@@ -8,7 +8,7 @@ class PydanticAiPax < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4b85a82bc38efb648d6a66b340dfd9452f56e49decffc9bb518509c9f6988c5c"
+    manifest_sha256 "a0f7641b477ce77bb930981ceee6a40e0b5ef53a2b5c92723c1b90b65e125c2e"
     sha256 cellar: :any, arm64_golden_gate: "ac4c522975e4d6b360ac008c45e54ba8cd096835eca97e7553eb0cce80e752d0"
     sha256 cellar: :any, arm64_tahoe:       "5694f80eb76e5087ef01a604ef271e14e4cf2ea9b59db2a3038b6c673837822e"
     sha256 cellar: :any, arm64_sequoia:     "f20b84c4c54b9a53a56bf34fa9177e3a18ca5b569d0969cff9deea272cd66393"

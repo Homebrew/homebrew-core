@@ -10,7 +10,7 @@ class Pyinvoke < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "af09c39f8cf8ab3edf1190d6192b3fe879d3dc9027add30bcc17fd85192899e7"
+    manifest_sha256 "0b5abdb1c7bbae0a5e02077680bb38498cfbc52474cb3d30b2b77902059452f6"
     sha256 cellar: :any_skip_relocation, all: "d235da7eec7c59bbed91f9313386cf2bb18bdbec988cda9b229b28f373097974"
   end
 

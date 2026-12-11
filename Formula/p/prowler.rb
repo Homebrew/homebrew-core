@@ -9,7 +9,7 @@ class Prowler < Formula
   head "https://github.com/prowler-cloud/prowler.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e7c40f405234daf13c1fb9f96777f5e27e620ef8a76c5ad8a50df075276995c0"
+    manifest_sha256 "3a06b4bfa8e658274b503cca10b02babb9c6175cb1ab34478c4b89dc7095b46a"
     sha256 cellar: :any, arm64_golden_gate: "0e34f63ebb409afcba723a9749fa3d24c594540e7863e9e602e57d96ef2811c0"
     sha256 cellar: :any, arm64_tahoe:       "ef5e2db28772584866e851642fe936830d417355e10ab28c9cb82813dfc897d5"
     sha256 cellar: :any, arm64_sequoia:     "e0645822192340ccf98fddf425604f325a1f941097b4e4f5de00764b1593d365"
