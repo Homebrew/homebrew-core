@@ -9,12 +9,12 @@ class Virtualenv < Formula
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4d0f1ced16e77909bc5a59f0b494c4f9e83288128b9a41201b469e6ed81b17b4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "241c3ab36703c759d6ff9d1011b7efacbb24b88dc621c3b580d528a00dfbbd5e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "241c3ab36703c759d6ff9d1011b7efacbb24b88dc621c3b580d528a00dfbbd5e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "241c3ab36703c759d6ff9d1011b7efacbb24b88dc621c3b580d528a00dfbbd5e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a6511fd1de5ca25d1328324c902c445661605ef0739563827faae58f592abe8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2a6511fd1de5ca25d1328324c902c445661605ef0739563827faae58f592abe8"
+    manifest_sha256 "fd3c8b4c7b72f4fccc62f0db0c16d9838fbef5e6bc8716e37c7fdbfcddf8e233"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d398cb9ea7510f2494fd0af8a7214b88b73cd6961158e813de35ec8a298d577d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d398cb9ea7510f2494fd0af8a7214b88b73cd6961158e813de35ec8a298d577d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d398cb9ea7510f2494fd0af8a7214b88b73cd6961158e813de35ec8a298d577d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c181a618c7557df93a9ee1e7e4336700ab8b79b06875587bba4a6bc98e860b68"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c181a618c7557df93a9ee1e7e4336700ab8b79b06875587bba4a6bc98e860b68"
   end
 
   depends_on "python@3.15"
