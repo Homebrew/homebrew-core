@@ -18,7 +18,7 @@ on:
         default: false
         required: false
       pull_requests:
-        description: "Pull requests to open at most, each pinning about 10 GB of bottles (default: 5)"
+        description: "Pull requests to open at most, each pinning about 10 GB or 1,000 bottles at most (default: 5)"
         type: number
         default: 5
         required: false
@@ -93,6 +93,8 @@ jobs:
           # frees disk space only between bottle tags, so five queued groups
           # need about 10 GB of it for their largest tag.
           GROUP_BYTES: 10000000000
+          # Publishing takes up to a second a bottle.
+          GROUP_BOTTLES: 1000
         run: |
           git checkout --detach origin/HEAD
           read -ra formulae <<<"${FORMULAE//$'\n'/ }"
@@ -108,24 +110,28 @@ jobs:
           groups=()
           group=()
           bytes=0
+          bottles=0
           while read -r path && (( ${#groups[@]} < PULL_REQUESTS )); do
             [[ -n "$path" ]] || continue
             pin="$(sed -nE 's/.*manifest_sha256 "([0-9a-f]{64})".*/\1/p' "$path")"
             [[ -n "$pin" ]] || continue
             name="$(basename "$path" .rb)"
             image="${name//@//}"
-            # The sizes of a formula's bottles, which the image index its bottle block pins lists.
-            size="$(curl --fail --silent --show-error --location --retry 3 \
+            # The size and number of a formula's bottles, which the image index its bottle block pins lists.
+            read -r size count <<<"$(curl --fail --silent --show-error --location --retry 3 \
                 --header "Authorization: Bearer QQ==" --header "Accept: application/vnd.oci.image.index.v1+json" \
                 "https://ghcr.io/v2/homebrew/core/${image//+/x}/manifests/sha256:${pin}" |
-              jq '[.manifests[].annotations["sh.brew.bottle.size"] // "0" | tonumber] | add // 0')" || size=0
-            if (( ${#group[@]} && bytes + size > GROUP_BYTES )); then
+              jq --raw-output '.manifests | "\([.[].annotations["sh.brew.bottle.size"] // "0" | tonumber] | add // 0) \(length)"' ||
+              echo "0 0")"
+            if (( ${#group[@]} && (bytes + size > GROUP_BYTES || bottles + count > GROUP_BOTTLES) )); then
               groups+=("${group[*]}")
               group=()
               bytes=0
+              bottles=0
             fi
             group+=("$name")
             bytes=$(( bytes + size ))
+            bottles=$(( bottles + count ))
           done <<<"$paths"
           if (( ${#group[@]} && ${#groups[@]} < PULL_REQUESTS )); then
             groups+=("${group[*]}")
