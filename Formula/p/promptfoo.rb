@@ -6,7 +6,7 @@ class Promptfoo < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "913b04c2fe92aafe63b2079fa8a6f2b33aa58542e1a7159601747479464cd438"
+    manifest_sha256 "f476c0371daaf02bff37d01e526b23463c2c65d1d6be4fb89963216a9dd555a7"
     sha256 cellar: :any, arm64_golden_gate: "810f2d9c0f4f83d99070ea97ca36573cbddb85d27eef0ca231a86bae7c3e191f"
     sha256 cellar: :any, arm64_tahoe:       "def8e716b8407332e199927be4a6d044ac6ec0cac9e6a21eba17ca6213eb1790"
     sha256 cellar: :any, arm64_sequoia:     "8042e23f54f4992fc228b0cbf2d793014091ec5cdfb70cde06f8ecd633c63b12"
