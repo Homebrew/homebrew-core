@@ -16,6 +16,8 @@ class Rbenv < Formula
 
   uses_from_macos "ruby" => :test
 
+  deny_network_access!
+
   def install
     # Build an `:all` bottle.
     inreplace "libexec/rbenv", "/usr/local", HOMEBREW_PREFIX
