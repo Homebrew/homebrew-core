@@ -12,7 +12,7 @@ class DirectxHeaders < Formula
   end
 
   bottle do
-    manifest_sha256 "35227741c6ce2766e6aeae5509c37ff5e8f83b09834d14e12bd3fad65d28176e"
+    manifest_sha256 "b667d027a8564b04cc290509ada71f7241e87b7e4830f4b724e1e71cd6805a6e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ec4daa48b721b3e2712f2a0db5cb8eb609893c6ec1a2c0f6251361f476d899f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98db069bedc2dea7be49ecd393dc81dfab85fe44964dd4a421a0c66dd998a983"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11af358f8cfc6e0f17efc3f8e6db5dc58580ff137ec327391a9cb0ce08125186"

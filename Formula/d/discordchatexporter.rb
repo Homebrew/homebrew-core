@@ -6,7 +6,7 @@ class Discordchatexporter < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "edb67b7ccb5f170a58727943cc336ecc32c3a0c4d2c3b14c7fc8a1dc9aca767a"
+    manifest_sha256 "62debac55a7bfa3c8f2e6f86e8f318204a916ae54ff0bd23a15a0bc81daf3652"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f3c47834094eb8ca8d1e188029f0c27a5bd2ca29b3f78b2e85bfce178f8b090e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b570218170b813f4422d0d4ecfb3fe57b325d28bd234bc802ae7d5bf74c129ca"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4697a1a631c5a52bd26af16932c0863ca5dc31f8f7ee751345933d4df2e1de64"

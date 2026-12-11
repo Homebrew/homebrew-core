@@ -7,7 +7,7 @@ class Dissent < Formula
   head "https://github.com/diamondburned/dissent.git", branch: "main"
 
   bottle do
-    manifest_sha256 "07d0a6824a54b7c879bd6743c3aef521968e06f42bdcb1e55338deff1c5ae398"
+    manifest_sha256 "47e6a7e414a32b17d8dcd59e9be7fb4577910dd8ae606f1af5bc969dd62a217c"
     sha256 cellar: :any, arm64_golden_gate: "6cebc3028caf7721873117c91c16bc7c498fbb759d9aaa52a1497b81dd7aca16"
     sha256 cellar: :any, arm64_tahoe:       "77125542ff2a01bf7d0748cebff68e8234292183b3c75f090604c1978c408549"
     sha256 cellar: :any, arm64_sequoia:     "972c6f9df51a00e5ea334dccea76307d3eff7f6b7dd142006c025fc5340138b1"
