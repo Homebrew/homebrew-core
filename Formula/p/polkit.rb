@@ -33,6 +33,8 @@ class Polkit < Formula
     depends_on "systemd"
   end
 
+  deny_network_access!
+
   def install
     # Avoid installing into the systemd keg (paths taken from systemd.pc) or /usr/lib
     inreplace "meson.build" do |s|

@@ -22,6 +22,8 @@ class Poster < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "623f96d36fc59df594dd8ed5e0073b1d2892e083176346e93821436664351909"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "poster"

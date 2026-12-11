@@ -14,6 +14,8 @@ class Ppss < Formula
   deprecate! date: "2026-07-17", because: :deprecated_upstream
   disable! date: "2027-01-17", because: :deprecated_upstream
 
+  deny_network_access!
+
   def install
     bin.install "ppss"
   end

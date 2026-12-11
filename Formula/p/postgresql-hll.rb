@@ -22,6 +22,8 @@ class PostgresqlHll < Formula
     deps(/\Apostgresql@/).map(&:to_formula).sort_by(&:version)
   end
 
+  allow_network_access! :test
+
   def install
     odie "Too many postgresql dependencies!" if postgresqls.count > 2
 
