@@ -27,6 +27,8 @@ class PariGaldata < Formula
 
   depends_on "pari"
 
+  deny_network_access!
+
   def install
     (share/"pari/galdata").install Utils::Gzip.compress(*Dir["#{buildpath}/galdata/*"])
   end
