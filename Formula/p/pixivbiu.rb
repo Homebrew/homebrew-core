@@ -1,8 +1,8 @@
 class Pixivbiu < Formula
   desc "Pixiv client. Easy to search, browse, and download artworks"
   homepage "https://github.com/txperl/PixivBiu"
-  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.2.1.tar.gz"
-  sha256 "1cfa15e33ac15e716d36bd1760d833ec484f5dafd61c9c507dcb3764226380c1"
+  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.2.2.tar.gz"
+  sha256 "dc793b33ade7068f22bdbbaca6bf9d31aa5ea977f3309c69469fc69ca664e371"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Pixivbiu < Formula
   end
 
   bottle do
-    manifest_sha256 "e3d05ff67fb3b8acef2fce5470d436d05eafb5456f3720d85f5a536042d867e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28291a6468920d2ae96486dd7f19c980227fcee90e02fbc2002bb920f46935b0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23f7fb7ad1a4542e6960ff682e41c21b18efd80901922638f7c07ac44e2c6c5c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7fbab257eb47f015792d154119bfd7e85f3c2f50c758f8b80dbfadd76e04e72"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "64a5de43828c15dbed13fc1294d7b5fa4c8c78d1954118bf5c66c3b2b6dff3bb"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b42259e063da2545f6aa2392c2514696a065f623ed11a728b4b7a5676acb3db7"
+    manifest_sha256 "54d0bba9abc8b0ec697f3f05b15628bf0c40f47b77025f5b52e78fa935ec0c58"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93e7245e16ed90ca5f9c4713f59b8e683b63b08aa10b8f93ca3614b4a1e3a0be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8254304c37a10097f95bd4f34322dd655fa5391f0be9434aeef342726d1da23"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78460c2524e117cde2c13d79a47efa45f1f586713089150761d5382a752969ca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "51f5e6ca6b5dbffaef305a5f19958d409b367d43f214c92d57059136c2e2591d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aff277c451b47c86afa0b72a6e531a701b173716a9f29a02cde17d9d82b41acf"
   end
 
   depends_on "bun" => :build
