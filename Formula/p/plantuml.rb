@@ -19,6 +19,8 @@ class Plantuml < Formula
   depends_on "graphviz"
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     jar = "plantuml.jar"
     libexec.install "plantuml-#{version}.jar" => jar
