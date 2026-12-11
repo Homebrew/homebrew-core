@@ -14,7 +14,7 @@ class Coal < Formula
   end
 
   bottle do
-    manifest_sha256 "c279e603ab476222cd5e633351d9e5a2f9c2e12aba14a68987f490b2e91b6fed"
+    manifest_sha256 "114655778dbc94d75d5de75876548deecb80a85d37ff4a20757df7bb70985096"
     sha256 cellar: :any, arm64_golden_gate: "f1dade4205910ef0486c65613a4ac4a0a65e7559d02320c9b6ca9ab1545c77ee"
     sha256 cellar: :any, arm64_tahoe:       "e896f2db34c07fd5e8068da02275b5061c2b032e3572dc4d7177f6621fbb9309"
     sha256 cellar: :any, arm64_sequoia:     "d90ba638503e0e7bfc50030347a89bcd6b12902a6f0efe4383b6868f6c5794e2"
