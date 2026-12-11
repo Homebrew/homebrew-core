@@ -7,7 +7,7 @@ class Bear < Formula
   head "https://github.com/rizsotto/Bear.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bae9af256bf7000c22c634c4a88162e386501e0e9b994a60bb6f158d58bf201f"
+    manifest_sha256 "9c506f792d88a95a7777f57c52c6dc2809ef84920dde5cf3d55c4c5b5fcd1bd3"
     sha256 cellar: :any, arm64_golden_gate: "02cba9fef88b6708caa03dbaf01704e4cf7640ea1d4e80dc634c4d57a19a7d82"
     sha256 cellar: :any, arm64_tahoe:       "d2daf1c46e537f6c4a742111613399959e29c55f5922aa3d3ffde5e0d1fb9259"
     sha256 cellar: :any, arm64_sequoia:     "00760fbaaea18af06f1cdbad8982067ac7d167767851d9023a4c9f0ff6b79753"
