@@ -20,6 +20,8 @@ class PiCodingAgent < Formula
     depends_on "libxcb"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     (bin/"pi").write_env_script libexec/"bin/pi", PI_SKIP_VERSION_CHECK: "1"
