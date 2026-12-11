@@ -21,6 +21,8 @@ class Openfast < Formula
   depends_on "gcc" # for gfortran
   depends_on "openblas"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DDOUBLE_PRECISION=OFF
