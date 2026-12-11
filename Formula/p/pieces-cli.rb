@@ -208,6 +208,8 @@ class PiecesCli < Formula
     sha256 "0fcb57545848be86992e128218fd96dd87a6769ffdb1a968dff79632b85604d0"
   end
 
+  allow_network_access! :build
+
   def install
     # Allow Python 3.15
     inreplace "pyproject.toml", 'python = ">=3.11,<3.15"', 'python = ">=3.11"'

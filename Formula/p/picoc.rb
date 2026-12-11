@@ -41,6 +41,8 @@ class Picoc < Formula
     depends_on "readline"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags} -DUNIX_HOST"
     bin.install "picoc"

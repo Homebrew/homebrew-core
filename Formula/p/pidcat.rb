@@ -16,6 +16,8 @@ class Pidcat < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     # FIXME: `detected_python_shebang` doesn't correctly handle shebang with arguments
     inreplace "pidcat.py", "#!/usr/bin/python -u", "#!/usr/bin/env -S python3 -u"

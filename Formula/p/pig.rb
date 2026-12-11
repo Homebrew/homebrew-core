@@ -13,6 +13,8 @@ class Pig < Formula
 
   depends_on "openjdk@21"
 
+  deny_network_access!
+
   def install
     (libexec/"bin").install "bin/pig"
     libexec.install Dir["pig-#{version}-core-h*.jar"]

@@ -31,6 +31,8 @@ class Pianobar < Formula
 
   uses_from_macos "curl"
 
+  deny_network_access!
+
   def install
     # Discard Homebrew's CFLAGS as Pianobar reportedly doesn't like them
     ENV["CFLAGS"] = "-O2 -DNDEBUG " +
