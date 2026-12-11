@@ -10,12 +10,12 @@ class Awscurl < Formula
   head "https://github.com/okigan/awscurl.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0e5d10654efe9c3fa97c9459a81c04d3ceeab7e9cfa4d8591f57f898abd9b77d"
-    sha256 cellar: :any, arm64_golden_gate: "d20a31d521fa83fc3cdf6821d81f61d76689601f1891a80901118967c93e937d"
-    sha256 cellar: :any, arm64_tahoe:       "f1e97fea1d8374a0ed9f4119ff51b55e9afaf1f5820aa236e94efdef42e3bd16"
-    sha256 cellar: :any, arm64_sequoia:     "38f0193734503a19af94fb752ca5c9a0bf1bb6b96d5548357d8609f1a55ba2db"
-    sha256 cellar: :any, arm64_linux:       "1c0076ea9a60031d9ce57353cbec57cf4ee23b707e08accc3d9090d5d6130374"
-    sha256 cellar: :any, x86_64_linux:      "915ac7640e81ac7cd48c144be7cab73e0ff4b7286b9e3e82cc6807acada3a3eb"
+    manifest_sha256 "2d75f8ed04e03d12ec2cccba02848ba33aa92688abebdb7fc871a18a1b13ab7a"
+    sha256 cellar: :any, arm64_golden_gate: "5c0b07201040c5e703aa32a2a010e194335d72ff3c86b6c572127b11c99b71ca"
+    sha256 cellar: :any, arm64_tahoe:       "9ba30afe86be355180797185875ca0b608540e6e2f725bb093afdd1b5181a9fc"
+    sha256 cellar: :any, arm64_sequoia:     "5a9064d757e1259e3e157b5e25c87fd343b85c2277376ed2af8566b37e426fa6"
+    sha256 cellar: :any, arm64_linux:       "5131db9d9a36e090aee92d8bdb7654a755ed5145687acbf43adb4b275a87266a"
+    sha256 cellar: :any, x86_64_linux:      "0b4d18ee95fa7becb7c5b6dbb2a7a3aaea315f292ae42d155ae931d621d9fed7"
   end
 
   depends_on "aws-c-auth"
