@@ -2,8 +2,8 @@ class Skaffold < Formula
   desc "Easy and Repeatable Kubernetes Development"
   homepage "https://skaffold.dev/"
   url "https://github.com/GoogleContainerTools/skaffold.git",
-      tag:      "v2.25.0",
-      revision: "d915e113210eb7590ccbc8363aeab38053172ab3"
+      tag:      "v2.26.0",
+      revision: "49887556a799369da5721cb7e2149de6a7f1cfb3"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/GoogleContainerTools/skaffold.git", branch: "main"
