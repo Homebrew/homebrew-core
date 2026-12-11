@@ -13,7 +13,7 @@ class DashShell < Formula
   end
 
   bottle do
-    manifest_sha256 "5b5aedffcecb27eb14c903db477adee94a718ccf1eb33c95f47158f4d51a01c3"
+    manifest_sha256 "cfc6e1482774d5b4116e427eb47ef7196aeb9dbc947a4d3cfde8aabd671db769"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6abf133411ebf24785f43395ee4a44cfef893c571da728f57accd3ae9d299ec6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0efdd4314307276a15600e8d21f3cf5010b48ebe24710d4a7c41a080b9bee1b3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0680862f9204ab39b103c2c3c2fd0d7edf65d03ac077930f9f5fb4cf5a8f3651"
