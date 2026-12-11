@@ -7,7 +7,7 @@ class Onefetch < Formula
   head "https://github.com/o2sh/onefetch.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6de1a06834faed7e37f4b0446fb32af9115545bdedde101b5010ad4a2f8211c8"
+    manifest_sha256 "cecb9a2b4950664904e5ac37907b39e7934a3ac4fe0a2fe2672dc58a0b844f82"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f3958465fe0855424573564e94185acd601a3ab298044edb770e8ea0105abf5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bd8681ac17a705b489dfa06436f57b4be2fefc8252d1dd553c88f99a1ad021a2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c374310696931ee92dd8f719a4f32af4947fdd72c8041cf8cf45484ec7b575e"
