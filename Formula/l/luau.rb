@@ -1,8 +1,8 @@
 class Luau < Formula
   desc "Fast, safe, gradually typed embeddable scripting language derived from Lua"
   homepage "https://luau.org"
-  url "https://github.com/luau-lang/luau/archive/refs/tags/0.749.tar.gz"
-  sha256 "ba0305786382ea428a79cf6db3a89fef7ae56e129e188cd7d0d791949c21f031"
+  url "https://github.com/luau-lang/luau/archive/refs/tags/0.750.tar.gz"
+  sha256 "a9606cd79527923a1c9fb05678e81bee8fa4b3acc7e15085b965ebfbec2bf99c"
   license "MIT"
   version_scheme 1
   head "https://github.com/luau-lang/luau.git", branch: "master"
