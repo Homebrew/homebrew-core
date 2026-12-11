@@ -7,7 +7,7 @@ class Vte3 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "41be1e6040ca56fe31071ec9e3547cee74813b69699b759098ad0fa0baaf753d"
+    manifest_sha256 "d7b3bd9c80cdc09c36e6791380152988631686782d2075fa3768759648198522"
     sha256 arm64_golden_gate: "4a5ae5a923ba6800f95033078a5d8a2cbffa3454306288f287315c98bb092be3"
     sha256 arm64_tahoe:       "a0737bc33df949abc07e4e185dc52796150d5026372212fff6fd47a5573c0f51"
     sha256 arm64_sequoia:     "5e51883d708d85e083cb7370da34e0d6ec7fd977cd97696f3f3f778e28a3f9a2"
