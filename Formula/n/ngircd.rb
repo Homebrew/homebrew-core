@@ -12,7 +12,7 @@ class Ngircd < Formula
   end
 
   bottle do
-    manifest_sha256 "4739a8bd910240246425127de82889e973bac9cc1bad8dfbf565990aaf8b87b4"
+    manifest_sha256 "6691aefe9f5f81d36f14827c63d1a7b09607ff294bb745d99d899ef22d96b0ab"
     sha256 arm64_golden_gate: "56f14ab9a074587f4d39529d62c31d0b2fbd2b256b2e4bda751def6cc9c8c087"
     sha256 arm64_tahoe:       "2df323d33b0203f8453a37401526db1e5e8dc3c17a6cc7bef50e3e5bf9535d3c"
     sha256 arm64_sequoia:     "4c8b43195e0a89611d251fe1c2dd0ab2f1df8059e4ba0a09f71a85101d8ceb4c"
