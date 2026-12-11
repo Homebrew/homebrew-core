@@ -1,8 +1,8 @@
 class Msktutil < Formula
   desc "Active Directory keytab management"
   homepage "https://github.com/msktutil/msktutil"
-  url "https://github.com/msktutil/msktutil/releases/download/1.2.2/msktutil-1.2.2.tar.bz2"
-  sha256 "51314bb222c20e963da61724c752e418261a7bfc2408e7b7d619e82a425f6541"
+  url "https://github.com/msktutil/msktutil/releases/download/2.0.0/msktutil-2.0.0.tar.bz2"
+  sha256 "1e1d036bc21598adb8bd22c2d1077ec63606dffeafc897f38dbbd482847ac494"
   license "GPL-2.0-or-later"
 
   bottle do
