@@ -13,7 +13,7 @@ class OrTools < Formula
   end
 
   bottle do
-    manifest_sha256 "f7fcaac993dd323e168b6f259c457a5a652f6eb654d4cb4570107076b897b447"
+    manifest_sha256 "2ccbc682d383a2841c3d5d2893215fb674545db2441a48d217e62322dbf7c48f"
     sha256 cellar: :any, arm64_golden_gate: "291f74d5a2e54cb5c863e065277fd0c117e8f5f71a0b4a84e00681639bd97aae"
     sha256 cellar: :any, arm64_tahoe:       "634854046622b0d2e2f0f4703ca8ed23b5bea5e8430a1ba3f89575f06a9b0cf9"
     sha256 cellar: :any, arm64_sequoia:     "bbf89cb23616f43ac505380157b51fcc84daa29f6c9e2721a39762ae33f2bc49"
