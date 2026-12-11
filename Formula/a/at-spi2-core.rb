@@ -7,7 +7,7 @@ class AtSpi2Core < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "12549dc12649ac02c726381109132c8ca185a6375ab177d12d0c3941e0eea769"
+    manifest_sha256 "b9eef613e3c46af50115ffd617cde07cbc039e83d1857ba08870d1f9935d6a22"
     sha256 arm64_golden_gate: "2baf25833b4a1aef8f7e82953d9ced5f5d81821687a7b606e71465ab8bf6c0cf"
     sha256 arm64_tahoe:       "6b0c4afc09fb7ee0d3eb915f9c529e16bd3d2761f3bad70680a73ad7aae29d6c"
     sha256 arm64_sequoia:     "74f5f3b01e5c4e1ee0dd30db7d1aebb5d12b361bc8ee55faeedb0a0bc1611efe"
