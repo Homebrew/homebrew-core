@@ -16,7 +16,7 @@ class Qtnetworkauth < Formula
   end
 
   bottle do
-    manifest_sha256 "2b224283618a3012aa8ea60f7ec6e1776ee0d294f77f0fc63ecde81a2349c133"
+    manifest_sha256 "4521988829460e73908787aa2b2961ae278e324d8463f1624602a0c1f9813439"
     sha256 cellar: :any, arm64_golden_gate: "050a855016fa0ab061798f64aeb885cf18c7a346e11789e19df4007dfb4c82aa"
     sha256 cellar: :any, arm64_tahoe:       "00f4fb4918a2a92dbe22a980597ee845cda48ac527993df0dcad7a5964181037"
     sha256 cellar: :any, arm64_sequoia:     "329124f86992692d18d1adb4de4b822cae68c5752340535fa44e4eb3f8d188ca"
