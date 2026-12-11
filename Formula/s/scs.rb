@@ -18,6 +18,8 @@ class Scs < Formula
     depends_on "openblas"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
     pkgshare.install "test/problems/random_prob"
