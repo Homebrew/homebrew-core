@@ -6,7 +6,7 @@ class Udp2rawMultiplatform < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "de64e18b896e02fb6105e2ed5025230f3b118de04c2f0960518ad5062ce379ca"
+    manifest_sha256 "84fbdd2fc40ec345915deefb015603f07d4113b2ee4e7b943420757cc8448f80"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db2b26d6a705b6acd8023313cad92930468142655041699e090585e2168491f9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7426d9cd35c0b23e2437191ecf894ae96189db177639df72d3776bfce5f3e7c7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c9e2e693ce34bf020ca04f2427e700a48e6062d4f4f7ce5a08ba5f0c1d2d3c4f"
