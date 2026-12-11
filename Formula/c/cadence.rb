@@ -1,8 +1,8 @@
 class Cadence < Formula
   desc "Resource-oriented smart contract programming language"
   homepage "https://cadence-lang.org/"
-  url "https://github.com/onflow/cadence/archive/refs/tags/v1.10.8.tar.gz"
-  sha256 "d212426e8f3fd7820495fd7d0710494d44d0b7f90ffa712991afd8a16a294f9c"
+  url "https://github.com/onflow/cadence/archive/refs/tags/v1.10.9.tar.gz"
+  sha256 "11a9cec3090c3e5cd68ef4858ece8f303f4eaafb8676c245e3ab5a4a6c83738e"
   license "Apache-2.0"
   head "https://github.com/onflow/cadence.git", branch: "master"
 
@@ -15,12 +15,12 @@ class Cadence < Formula
   end
 
   bottle do
-    manifest_sha256 "25eea540c5fbfb94cc5df4079612295fc9aaa6b0c8c8f76c6c7cfdf271815480"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "410a4779eeb29bf57f22f33471b8b191f18ba9bebe703ccc60bae19b73a73d1c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "410a4779eeb29bf57f22f33471b8b191f18ba9bebe703ccc60bae19b73a73d1c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "410a4779eeb29bf57f22f33471b8b191f18ba9bebe703ccc60bae19b73a73d1c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b3eb974939eb7af35a6e361a3d56c23160415235431c5bcc6c05ae0be49f947"
-    sha256 cellar: :any,                 x86_64_linux:      "f245f415d4ab237275b07ed500366080035a6512b8cecc935ce327bc5eb6e6dd"
+    manifest_sha256 "66d53a7bbd67d6422c9e4d754cd312d70d13cafa4cabb340314b5cabe133799d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1dbfb99480d1aacbca7b2a2b11954a55b54319eff4e9e12e5a3f8c66ebde0b34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1dbfb99480d1aacbca7b2a2b11954a55b54319eff4e9e12e5a3f8c66ebde0b34"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dbfb99480d1aacbca7b2a2b11954a55b54319eff4e9e12e5a3f8c66ebde0b34"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d675c43c6adb9326403bf30cec4b64d4d40417d6498b80db9141980a06da26c6"
+    sha256 cellar: :any,                 x86_64_linux:      "53de5cfa29e66b47dec5bc51d66eaae4121b19aa7465aa5d1e3fc05699a0c191"
   end
 
   depends_on "go" => :build
