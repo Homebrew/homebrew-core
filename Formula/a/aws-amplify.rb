@@ -6,7 +6,7 @@ class AwsAmplify < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "1236ebc20934ce06189c421eeeaafaaf6cd67fcfc24a3af605137a0ce38c5e23"
+    manifest_sha256 "a2d8ad4cd71772d2b0c73555cc9c49b6d24ad29059e8ee5dc4f2f19fe91abc79"
     sha256 cellar: :any, arm64_golden_gate: "1dafff4525722b702acdffc7606b2bf8e9cd0a146c8ddd1ad8023b68182f86cc"
     sha256 cellar: :any, arm64_tahoe:       "1dafff4525722b702acdffc7606b2bf8e9cd0a146c8ddd1ad8023b68182f86cc"
     sha256 cellar: :any, arm64_sequoia:     "1dafff4525722b702acdffc7606b2bf8e9cd0a146c8ddd1ad8023b68182f86cc"
