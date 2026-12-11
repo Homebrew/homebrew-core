@@ -1,8 +1,8 @@
 class Ekphos < Formula
   desc "Terminal-based markdown research tool inspired by Obsidian"
   homepage "https://ekphos.nostacks.xyz/"
-  url "https://github.com/nostacks/ekphos/archive/refs/tags/v0.60.40.tar.gz"
-  sha256 "e968d1aadb2acc372503611a4870a145713771fa0a902f4b442c1695aa080621"
+  url "https://github.com/nostacks/ekphos/archive/refs/tags/v0.60.50.tar.gz"
+  sha256 "b5a0726978cebe61744152c64255880e38fb30259b95ff30f78e6b2026bccf46"
   license "MIT"
   head "https://github.com/nostacks/ekphos.git", branch: "main"
 
