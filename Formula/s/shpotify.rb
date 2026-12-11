@@ -8,7 +8,7 @@ class Shpotify < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d47118e69d8498df2754550454da2aea311d1e9f5c3381d8b4d9c1d60fd758af"
+    manifest_sha256 "92ac4c15c0ced6a0e28270e0182446dc3c37361309e8e238ae7aa81f9d23bbb1"
     sha256 cellar: :any_skip_relocation, all: "a77b8a65c1e58b6bf20d640d688e62c01332f1663c7da3b37d7e0329280b4892"
   end
 
