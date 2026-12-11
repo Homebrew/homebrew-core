@@ -7,7 +7,7 @@ class Muffet < Formula
   head "https://github.com/raviqqe/muffet.git", branch: "main"
 
   bottle do
-    manifest_sha256 "646ef92646258a7035f287f92111b0320f0b90af425635b738a9140a5332aae8"
+    manifest_sha256 "87ec22d7e9d6fc5f514d4e4deb18219bd376f2db01cca2e42dcb6962fa32f935"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76fa88797c42b640a4d401ddc905e3db4710c6546c1514a2dfefaba4cd9783f1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76fa88797c42b640a4d401ddc905e3db4710c6546c1514a2dfefaba4cd9783f1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76fa88797c42b640a4d401ddc905e3db4710c6546c1514a2dfefaba4cd9783f1"
