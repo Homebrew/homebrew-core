@@ -28,6 +28,8 @@ class PariSeadataBig < Formula
   depends_on "pari"
   depends_on "pari-seadata"
 
+  deny_network_access!
+
   def install
     (share/"pari/seadata").install Dir["#{buildpath}/seadata/sea*"]
     doc.install "seadata/README.big" => "README"
