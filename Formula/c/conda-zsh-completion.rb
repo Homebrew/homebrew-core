@@ -20,6 +20,7 @@ class CondaZshCompletion < Formula
   deny_network_access!
 
   def install
+    inreplace "_conda", "/opt/homebrew", HOMEBREW_PREFIX
     zsh_completion.install "_conda"
   end
 
