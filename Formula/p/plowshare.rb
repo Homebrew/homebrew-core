@@ -29,6 +29,8 @@ class Plowshare < Formula
     depends_on "gnu-sed"
   end
 
+  deny_network_access!
+
   def install
     sed_args = OS.mac? ? ["patch_gnused", "GNU_SED=#{formula_opt_bin("gnu-sed")}/gsed"] : []
     system "make", "install", *sed_args, "PREFIX=#{prefix}"

@@ -25,6 +25,8 @@ class Pla < Formula
   depends_on "pkgconf" => :build
   depends_on "cairo"
 
+  deny_network_access!
+
   def install
     # Ubuntu-specific fix to add --no-as-needed linker flag on Linux.
     inreplace "Makefile", "LDFLAGS = -lm", "LDFLAGS = -lm -Wl,--no-as-needed" if OS.linux?

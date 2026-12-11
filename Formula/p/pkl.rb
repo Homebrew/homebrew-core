@@ -22,6 +22,8 @@ class Pkl < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
 

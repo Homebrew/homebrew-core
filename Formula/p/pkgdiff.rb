@@ -14,6 +14,8 @@ class Pkgdiff < Formula
   depends_on "gawk"
   depends_on "wdiff"
 
+  deny_network_access!
+
   def install
     system "perl", "Makefile.pl", "--install", "--prefix=#{prefix}"
   end

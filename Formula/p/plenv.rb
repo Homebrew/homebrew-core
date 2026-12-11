@@ -14,6 +14,8 @@ class Plenv < Formula
 
   depends_on "perl-build"
 
+  deny_network_access!
+
   def install
     prefix.install "bin", "plenv.d", "completions", "libexec"
 

@@ -45,6 +45,8 @@ class Pmdmini < Formula
     resolves "https://github.com/mistydemeo/pmdmini/pull/3"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "CXX=#{ENV.cxx} -std=c++03", "LD=#{ENV.cxx}"
 
