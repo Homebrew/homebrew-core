@@ -12,6 +12,8 @@ class Slugify < Formula
     sha256 cellar: :any_skip_relocation, all: "3b484ae7b5d87f4f148f8c9395960213ed62b4cd1b82567c7bcceede23259942"
   end
 
+  deny_network_access!
+
   def install
     bin.install "slugify"
     man1.install "slugify.1"
