@@ -7,7 +7,7 @@ class Xurls < Formula
   head "https://github.com/mvdan/xurls.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8570fdbdfbe17acd978611bff89ecf318971c6845db6db8bd8b43b577a2ca997"
+    manifest_sha256 "d3f297f2ff7f8d59682cd411addbc9b2ae80661b893848507ab50c681de18b95"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "490edf97eb092ec687c3d254a8fe84a497e34d972ca5a8ec672d5a879a8d4fe0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "490edf97eb092ec687c3d254a8fe84a497e34d972ca5a8ec672d5a879a8d4fe0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "490edf97eb092ec687c3d254a8fe84a497e34d972ca5a8ec672d5a879a8d4fe0"
