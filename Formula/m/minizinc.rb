@@ -8,7 +8,7 @@ class Minizinc < Formula
   head "https://github.com/MiniZinc/libminizinc.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "c57556cfb004663fc53063177f15b0f2a071ea6c7932fee2490f30fae83e94d3"
+    manifest_sha256 "2782aabc0c1cbb8f22e570f93fd833808452f94bde88844d06a2d2ddd94cd75e"
     sha256 arm64_golden_gate: "c9155ddcf2785388c8b1cc0c8745cd0a30302bcf1edadb150c077fb50a0a0338"
     sha256 arm64_tahoe:       "56f1c994aad11a86bfd28074b01b10deb5056ea068d14ac9ea1eb2cea5c5cf52"
     sha256 arm64_sequoia:     "b4383b921937daa92cc8f41d713d6e7d78f945814ba4eda43de02024cb1e9e08"

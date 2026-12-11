@@ -6,7 +6,7 @@ class Miniflux < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "89d2bcb958077c0ef181cf854a5b0a66fa068b8321131db09526f5fa92a9a653"
+    manifest_sha256 "3063a7874a3620d2f6576323fd0f3e20c26535907464c2181a85ffef7df0c4d9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5476334c90b99a73ec3f4d18dd840d6008b7284064b639d1a84457ac71ab0d7b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "88af44eaa3d17126554f307139e0a21de51923081ab22a1a4546ff66cac08af3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6d79916238c4822fc0142f8e64569b889d6b70ba8a840811909d00f38320659"

@@ -11,7 +11,7 @@ class Minuit2 < Formula
   end
 
   bottle do
-    manifest_sha256 "cea0a9b1114f4108722dcd130df67ed7ddd6c3d9597f823b79a2aa5c4d06882d"
+    manifest_sha256 "22c06681ab9be0a230643682929f1202176f95eee2b24ab5c5dce1cf26f837bf"
     sha256 cellar: :any, arm64_golden_gate: "026f6f28c5b23b7cf19ca5abdf59f521ad07f72e64307d975091f5f8eb46e66e"
     sha256 cellar: :any, arm64_tahoe:       "c462b0cad3093fbde76e5d76981a4ee728f25a7057c4e443be8db0d5371ed5ae"
     sha256 cellar: :any, arm64_sequoia:     "1edc4222ed940e6f0d513c165c31a0d3ba2f8130b13c5af14d7844ff76bc1108"
