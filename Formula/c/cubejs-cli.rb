@@ -6,7 +6,7 @@ class CubejsCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "7c6b58ceab714648ca3a6c2a9dbf766e653f8ac95a36f681f92f342782248dca"
+    manifest_sha256 "ebc9857b013603d3e51804374c28113c85238382fa4d083978c7bf610ba2d6cc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a5b89eb425019bec9ac5164910bf4ac8704f33cdc7f7da86c27baf3cba840a6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a5b89eb425019bec9ac5164910bf4ac8704f33cdc7f7da86c27baf3cba840a6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a5b89eb425019bec9ac5164910bf4ac8704f33cdc7f7da86c27baf3cba840a6"
