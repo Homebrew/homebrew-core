@@ -12,7 +12,7 @@ class Freediameter < Formula
   end
 
   bottle do
-    manifest_sha256 "c757c180e03799d03f973e34895a9800ff4e40ddcd573a62ab5192f96c30fb28"
+    manifest_sha256 "1bf0f0bdb3877865856236d502e51ec9eb2b63fd4bdf97c9798c47488857a02c"
     sha256 cellar: :any, arm64_golden_gate: "1b172ce20b521351bca77d434bd880a96790b369a00d734b654641effff7b1a0"
     sha256 cellar: :any, arm64_tahoe:       "349378836b642aab9d4b4d5fc2341482e4a16750f8009c4e4ea258c022a6a833"
     sha256 cellar: :any, arm64_sequoia:     "c67fa43d4264d7afb2524f36244bcb55a89c8e31ffeec223e49754e33cbeba58"
