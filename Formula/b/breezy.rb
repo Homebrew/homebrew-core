@@ -10,7 +10,7 @@ class Breezy < Formula
   head "https://github.com/breezy-team/breezy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "df9aec02d36deef3d968ac099b02c7bc942c5ab70f264daa323c4cbf8752aa6c"
+    manifest_sha256 "4408d946f458fc92b35516f15d5f251707bb70119b4120241eeece6c10f0e462"
     sha256 cellar: :any, arm64_golden_gate: "be38c53fd004b973554b5e7126324877101cc140b0d65e9389a349ff9d8cd8c7"
     sha256 cellar: :any, arm64_tahoe:       "b8d35dbe190aec28d40e7ff6fb7e8870ac3db858aa43df2a9e028335681aeffd"
     sha256 cellar: :any, arm64_sequoia:     "c844ee436fc7077e47243789d91eb5bfe09b1e7acfe4ca45e3cc27fa3bde4235"
