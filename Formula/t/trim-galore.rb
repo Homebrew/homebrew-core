@@ -12,7 +12,7 @@ class TrimGalore < Formula
   end
 
   bottle do
-    manifest_sha256 "da6682d42351554f6805b81b7cd6c9a5c92ba29db9367fd391c2c06c21fd27ae"
+    manifest_sha256 "2d817114f7874b74823010946219e679e1f60cf0d8f0fc61dddd3dad501d9e3d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70b9f20afeea89b456561fbb47cd3554d83880a8aa2148342824657d8d6cc8ca"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0e0b6d8f1eaaa75f1e60b103d26e0f6add841e55c26b3a7d466a4a7401c4e39"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8edcedcdf7024fc36bbe0c630897435f7a134ec8b7e18677c9ed37eb45112597"
