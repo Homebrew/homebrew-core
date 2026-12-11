@@ -6,7 +6,7 @@ class Httrack < Formula
   license "GPL-3.0-or-later" => { with: "openvpn-openssl-exception" }
 
   bottle do
-    manifest_sha256 "732be85af48dc41183e72c96f33872a1d269d582621c110535163995935def30"
+    manifest_sha256 "6fa2d47f24ccec200b37b82679bbabae31edacc9816b83e0919617b4910240fe"
     sha256 arm64_golden_gate: "fb9f60ac1f4888ea76601466298a243f0f8ea5b0460280112a57909b5a7bffc2"
     sha256 arm64_tahoe:       "b4c153e3759a733b28efae07a295cd756e928369acda50eb5e052b30ec83c161"
     sha256 arm64_sequoia:     "7ae308bee7e8081f33f9e9aff409a05660c3efaf5f150b4a01ae80ab218fc99b"
