@@ -6,6 +6,7 @@ class Dxpy < Formula
   url "https://files.pythonhosted.org/packages/fb/7d/8527a62f74f2603954726ccb5c3c753a30e1fcdbe058e8bdb5801b28758e/dxpy-0.422.0.tar.gz"
   sha256 "e1b2eb9cde134733fb9d3be84da3d92bc1a6b8214a8443f0cdd1c1aaa7c9e4e7"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     manifest_sha256 "c19f3b544db84d5da3a4883131cc584520972d2af9dcbc21ee00e1a1d24acdd6"
