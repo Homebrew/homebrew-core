@@ -6,7 +6,7 @@ class BrunoCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b17f8924a689cb96f38973b54ba870e589e93f18f0d162ddc365c94bfa9b6343"
+    manifest_sha256 "52c60d4ebb421357643fe1edf8d99a564579afe7bebaac1d17bdb0bb7d2a4f6f"
     sha256 cellar: :any_skip_relocation, all: "8f4eb4553fc02c546b5da7e41bf4641f08dcef33f6c2aad485e5b2366c86f7d4"
   end
 

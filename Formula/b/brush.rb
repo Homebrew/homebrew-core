@@ -12,7 +12,7 @@ class Brush < Formula
   end
 
   bottle do
-    manifest_sha256 "34ab18f84da319c3aae36432fa06bd1745498fa93d052d45800aca94624f6727"
+    manifest_sha256 "4ae9a0290a6ce3ce6ddeec4ca4eb595161eb215412cd41d56d8f8771a53225df"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "271cb2959aaac3f697a92d09db280fec8ae2771a7a3afa5be3a5e620b5248e3d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ec9503a7f1eb8057747fe47ad8ff9c4d6e673bbf441450b8df08f774ee2c586"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c69a807aca6d187be89513ff7a6d1de891d31e35ad272c3a4a237426c6510950"

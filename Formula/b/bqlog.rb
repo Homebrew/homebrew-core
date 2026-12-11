@@ -12,7 +12,7 @@ class Bqlog < Formula
   end
 
   bottle do
-    manifest_sha256 "f2fbf22d95065dd1f098e4d762aee2bba17398dd2a352139ec119affb70a1e28"
+    manifest_sha256 "d657319f1214cf350689e4bcf5d59f61a19f7993c58dd9aa78748a45cb6291aa"
     sha256 cellar: :any, arm64_golden_gate: "35bee8b316b128c5856f3f5d2c4f967e2de34361182d04f9f9562262bff47a78"
     sha256 cellar: :any, arm64_tahoe:       "068ad1bf05b2c36def7f012fa0111a5f976538946366c7f4235b42069f253e45"
     sha256 cellar: :any, arm64_sequoia:     "803d7c9f5081a55ef56408fa18a27b51af9c0b6ac614cdbff785eacd7d679bcf"
