@@ -6,7 +6,7 @@ class Shadcn < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a5d7f96f3122bdf4588a50756d33237fe74c3ed42c87ab136b3f647c657cf6a3"
+    manifest_sha256 "3fabee8659266db64c8fb8c8f313f29fc90d0f61019a9bf2d46c06abbc6f18ec"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2af6e8c42b178ca91ba7869b1e63f26755c03dea36f51e8bd4fd8ba1ea06f535"
