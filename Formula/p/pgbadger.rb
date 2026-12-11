@@ -7,7 +7,7 @@ class Pgbadger < Formula
   head "https://github.com/darold/pgbadger.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5c16e0b3c4fd2c1ec99fbdb782556bd9dde5df1f8c6a1aac3da2ca66ec0f9900"
+    manifest_sha256 "cd73489749a9afef9ea18bd38f804a9c76a0e9c9178247308725131705a7e45f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c652dc308fea5275d3bfb2e1ee84588029f04f8a58f9550bef63039d2fb8ddd1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c652dc308fea5275d3bfb2e1ee84588029f04f8a58f9550bef63039d2fb8ddd1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c652dc308fea5275d3bfb2e1ee84588029f04f8a58f9550bef63039d2fb8ddd1"
