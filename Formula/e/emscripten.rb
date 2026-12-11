@@ -16,12 +16,12 @@ class Emscripten < Formula
   end
 
   bottle do
-    manifest_sha256 "d755285c81e1c66a4cd6e064e3ffcbed83e50076cf235c719ad451feb925a41d"
-    sha256 cellar: :any, arm64_golden_gate: "a2d7f6cd6ccd891bb077e81877b0cd27451d5c5e42b55de96f4b4608ba62da10"
-    sha256 cellar: :any, arm64_tahoe:       "1968564fc879d539ea583accc7f7ce04638374c3c79fa133258c55688b4efce4"
-    sha256 cellar: :any, arm64_sequoia:     "39ca5660e01d1480a54e94fd4d32101d67adaf65042a46fd95b8bc9c34c3297e"
-    sha256 cellar: :any, arm64_linux:       "0fec5137fada925f004d285bf17bb9ba6f7c1841ada96ba09111079bb79f04f5"
-    sha256 cellar: :any, x86_64_linux:      "df627c8149a7e6d0bc891ec2eca318eab98d6dd58c91edf52c4e3a7af3c7c2a6"
+    manifest_sha256 "376188f11021842c9de83147dad110176a56a651dbaf58ea59545e6a54845666"
+    sha256 cellar: :any, arm64_golden_gate: "8ab2c5ed939a96f8ae04e2950d5a4cce983f2aa2c7d858144b4a4000ab5bae16"
+    sha256 cellar: :any, arm64_tahoe:       "43c65b7b2dde3ca1697b89037d212414d3d7e79bf64633b705c9557847867906"
+    sha256 cellar: :any, arm64_sequoia:     "40eee77cae336c4e9498d27a7e134d0c5d3f5b32f4449081f7eec87438e9f56e"
+    sha256 cellar: :any, arm64_linux:       "bbdff80a526c30c6124233f2635b82ce51cc9ef8d90eccb58ad85990b59ac84c"
+    sha256 cellar: :any, x86_64_linux:      "def2c0c5a09c1b0072c6c0fcf3a9283d9505a4aa5303e961bb7be33ea40a07d3"
   end
 
   depends_on "cmake" => :build
