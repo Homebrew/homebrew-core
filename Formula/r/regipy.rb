@@ -47,6 +47,8 @@ class Regipy < Formula
     sha256 "b1582ab413f089e746da0528c2394f077d6f53dd4e68b877ffb2667bd027b0b0"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
