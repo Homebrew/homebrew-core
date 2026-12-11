@@ -12,7 +12,7 @@ class GridcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "21226f5f514ce3c29b7f8333ad16755800b5e1e07f1551ca752b51f11bcfb6d2"
+    manifest_sha256 "8900c10606f02d16310fd3b1921d67bce7923cd16c8257aa300c44a848dcad02"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92a252469eb21cf2cdbb38b3882537a68cbb76726e1402d1ad540415aba76746"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "466d490b2b8f1cd23084fdbd7963ae6557de729236bd94e439cafeb1a95ce34f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "499bf6dd03c351bbaf4bc7621f4c815ac737dbfcd53d9be889a1c3b5df508553"

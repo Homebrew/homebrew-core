@@ -7,7 +7,7 @@ class Godns < Formula
   head "https://github.com/TimothyYe/godns.git", branch: "master"
 
   bottle do
-    manifest_sha256 "835f134657d40b66fb798b5597d22033fa7d1b15bbac561c56dbd77eb4f33f30"
+    manifest_sha256 "a6b496321fddbb1aad011907602ed408137716148bdf5d86a5020d120b486314"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"

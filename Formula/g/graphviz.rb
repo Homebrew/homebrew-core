@@ -13,7 +13,7 @@ class Graphviz < Formula
   end
 
   bottle do
-    manifest_sha256 "08d538760f0712d1ad95725c4cb6e46d5835f6896de818b068fc797d1f069ea3"
+    manifest_sha256 "6a0251cf23719dcca5307539c0dda1f7f78ecd7f6398a9e65a85a6a4fbe2570a"
     sha256 arm64_golden_gate: "7321ae8d9beb275809a7f291ae992bba3b5c7c3f7981795870b2b6f5c215e8af"
     sha256 arm64_tahoe:       "7ba1d8a29af2f4e7a9edd2bcb68cfd2f110dd4cf61c1f127b608f2ea1e2cdd0b"
     sha256 arm64_sequoia:     "cba731adaa8b4e167f8ac3a07b84f593ec01e0daa6e8ea6aebb1dd712010530a"

@@ -7,7 +7,7 @@ class Gocloc < Formula
   head "https://github.com/hhatto/gocloc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4ca8884c71345f556e04782bad3fce487e1f7b135e36902a11f336ab530a1eea"
+    manifest_sha256 "c302a853bf4755bd12d469df0da5263b404f71f1e82944ebf2c6bc496a129430"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0cfbb41e354f38ed3a6a184ce6f2c3770b21c185b15a64f2b27b6ab8684edbe5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cfbb41e354f38ed3a6a184ce6f2c3770b21c185b15a64f2b27b6ab8684edbe5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cfbb41e354f38ed3a6a184ce6f2c3770b21c185b15a64f2b27b6ab8684edbe5"

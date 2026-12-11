@@ -7,7 +7,7 @@ class Gotests < Formula
   head "https://github.com/cweill/gotests.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "7c117481a55087475741c7472e7a4bfd5b5fee2eeecff1ba6e89e32fce5d751d"
+    manifest_sha256 "0a3346b6b98290f22f4d65002fcf4b942cfb49e63e45f992978021abe1a323b3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6763f50ae384e7857d6c32b6d7d5ac18063c39457aa5d2dd2c00898328441d0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6763f50ae384e7857d6c32b6d7d5ac18063c39457aa5d2dd2c00898328441d0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d6763f50ae384e7857d6c32b6d7d5ac18063c39457aa5d2dd2c00898328441d0"

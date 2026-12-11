@@ -6,7 +6,7 @@ class Goat < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "ae26d71b71296ca3daea3b6aeee97e3eb9daf1d08e3c99c2e3d85b6e2f0f348c"
+    manifest_sha256 "bbc11d4093d88c7da31fe9e6bef0511faf552520f885b3ecd1690263b6930f87"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c98f57d4e5e1ef95a19303388a413812369761ae3acd3a5d7164434fd4099601"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "66dfe302510989896df82a1ffd870b607d0507e695ee316d61084744356b7f4c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa662514e0ae27db7ddb40023f5373e749b99a7099574a191bdc2218ab170f18"

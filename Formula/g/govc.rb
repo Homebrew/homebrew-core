@@ -15,7 +15,7 @@ class Govc < Formula
   end
 
   bottle do
-    manifest_sha256 "6c921d14b8bea0bd350f6701912c76a300a2aab9efcaab35a556d87bbab7de16"
+    manifest_sha256 "c757156117c8e198313bd1f9a67d9145754615f2af08f7a96d522c87ae5471a3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19bcebe8ae361f839a14f1993c29b1e495c757d96940b43a71184b4f7e8c792c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19bcebe8ae361f839a14f1993c29b1e495c757d96940b43a71184b4f7e8c792c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19bcebe8ae361f839a14f1993c29b1e495c757d96940b43a71184b4f7e8c792c"
