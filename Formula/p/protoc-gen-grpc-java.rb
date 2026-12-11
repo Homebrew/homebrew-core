@@ -6,7 +6,7 @@ class ProtocGenGrpcJava < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "0b33fdbfe502bdc658619ec5fabd5904e56fdd4abb0616bf3c2ee1578900478b"
+    manifest_sha256 "ea0e1b93ff4cbb0b066b6146391fa364e9880f4beacead7030bb69e99c8148b6"
     sha256 cellar: :any, arm64_golden_gate: "85088abe4a5369888825bd8290af1f52b7d57f036a9bf06a6d830754d1aad8a0"
     sha256 cellar: :any, arm64_tahoe:       "b048b2641927b8bd5834c1fd5b5864682b2db0f41e9d09e2f68fbb2f1220cc4b"
     sha256 cellar: :any, arm64_sequoia:     "061e87f1506ea9a1cfd003edd3fadc093418d6391760d0efb7fe840eae73aaae"
