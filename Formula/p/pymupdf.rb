@@ -33,6 +33,8 @@ class Pymupdf < Formula
     sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_create(buildpath/"build-deps", python3)
     venv.pip_install resources

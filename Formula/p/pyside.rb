@@ -78,6 +78,8 @@ class Pyside < Formula
     depends_on "mesa"
   end
 
+  deny_network_access!
+
   def install
     ENV.append_path "PYTHONPATH", buildpath/"build/sources"
 

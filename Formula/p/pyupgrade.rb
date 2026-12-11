@@ -21,6 +21,8 @@ class Pyupgrade < Formula
     sha256 "8439c042b330c553fdbe1758e4a05c0ed460dbbbb24a606f11f0dee75da4cad6"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -86,6 +86,8 @@ class Pyspelling < Formula
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
 
+  allow_network_access! :build
+
   def install
     # Workaround for https://github.com/html5lib/html5lib-python/issues/593
     odie "Check if setuptools workaround can be removed!" if resource("html5lib").version > "1.1.0"
