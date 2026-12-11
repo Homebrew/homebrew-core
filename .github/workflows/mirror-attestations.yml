@@ -18,9 +18,9 @@ on:
         default: false
         required: false
       pull_requests:
-        description: "Pull requests to open at most, each pinning about 1 GB of bottles (default: 10)"
+        description: "Pull requests to open at most, each pinning about 10 GB of bottles (default: 5)"
         type: number
-        default: 10
+        default: 5
         required: false
 
 env:
@@ -89,8 +89,10 @@ jobs:
           # Homebrew/homebrew-core#329759, since which bottles are uploaded with their attestations.
           ATTESTED_UPLOADS_SHA: 1a7e6c33ca6777bc4d0c24079266a4e3ab8266ba
           # A merge group fetches every bottle of each formula it re-pins, along
-          # with those of every pull request ahead of it in the merge queue.
-          GROUP_BYTES: 1000000000
+          # with those of every pull request ahead of it in the merge queue. It
+          # frees disk space only between bottle tags, so five queued groups
+          # need about 10 GB of it for their largest tag.
+          GROUP_BYTES: 10000000000
         run: |
           git checkout --detach origin/HEAD
           read -ra formulae <<<"${FORMULAE//$'\n'/ }"
