@@ -41,6 +41,8 @@ class Sambamba < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     system "make", "release"
     bin.install "bin/sambamba-#{version}" => "sambamba"
