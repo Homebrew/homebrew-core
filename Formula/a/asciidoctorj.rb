@@ -11,8 +11,8 @@ class Asciidoctorj < Formula
   end
 
   bottle do
-    manifest_sha256 "704b0ad785b24c6badec33007e505e20d23ed610e139a8ba9892ef59841b9717"
-    sha256 cellar: :any_skip_relocation, all: "8aab5c459734531d3ff945ef0e3bf29663caac82240c36f836dacd7435ddb751"
+    manifest_sha256 "2b670a843ec2d931b4111b66c2c912303155b66e0abee171b736843c5630a9c0"
+    sha256 cellar: :any_skip_relocation, all: "9335197ace34025fdfe6335e874d4526b5134e9df3cc49e5dbabe3efdbde23ee"
   end
 
   depends_on "openjdk"
