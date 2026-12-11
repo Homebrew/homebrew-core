@@ -16,7 +16,7 @@ class Qtimageformats < Formula
   end
 
   bottle do
-    manifest_sha256 "c6cab6f7ec44e1baaac2af629b5754390a5cf107b5b27aa71eaf04dd0c1b874f"
+    manifest_sha256 "53848b42c02b3f1074e3ae9944c0851d7e66b136f7975e194f3b2bbf498c5780"
     sha256 cellar: :any, arm64_golden_gate: "def18dd1ef267d8f93ec3fcf3b6b85947ce3518150ef5ac0041ff4390dc61f3f"
     sha256 cellar: :any, arm64_tahoe:       "83078cd81d87e909c5ec06b79cc30cec45d688c47d0ec038b9af434c1768469a"
     sha256 cellar: :any, arm64_sequoia:     "e360a485a0c9f56a72d26878cfa7b7c0a117ea59255b695c75402f716f5cdef5"
