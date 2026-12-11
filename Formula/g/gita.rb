@@ -9,7 +9,7 @@ class Gita < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "bc5b7eb0e60d252c4fe5980967f4d602ce987d349e3848db66e54f1d509c23ce"
+    manifest_sha256 "d80e367a2fc6c74724eecc5bfe3700e7072fb7b7845074e0b35dadabe932fb8d"
     sha256 cellar: :any_skip_relocation, all: "943024f299f7c09bca152aa9daa9070bc47264f23d710ed30fcf159d86e580d2"
   end
 
