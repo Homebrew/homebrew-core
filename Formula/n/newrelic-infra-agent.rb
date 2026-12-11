@@ -2,8 +2,8 @@ class NewrelicInfraAgent < Formula
   desc "New Relic infrastructure agent"
   homepage "https://github.com/newrelic/infrastructure-agent"
   url "https://github.com/newrelic/infrastructure-agent.git",
-      tag:      "2.2.1",
-      revision: "588ca9e4264c21321f266a2473bd3938540c2aa7"
+      tag:      "2.2.2",
+      revision: "43ede73df33e8776c3cd58a42acc2aa72af6435b"
   license "Apache-2.0"
   head "https://github.com/newrelic/infrastructure-agent.git", branch: "master"
 
