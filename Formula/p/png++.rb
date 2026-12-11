@@ -18,6 +18,8 @@ class Pngxx < Formula
 
   depends_on "libpng"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end
