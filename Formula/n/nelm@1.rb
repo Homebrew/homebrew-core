@@ -15,7 +15,7 @@ class NelmAT1 < Formula
   end
 
   bottle do
-    manifest_sha256 "a9f71f6e3ae6a7574d2474a91954ca9203d5731688f7c3bf885f61653743ee5c"
+    manifest_sha256 "aba054a0870f960ae1e34ffc727c2bfa54b52a89b02e378ad861ca97a4fa5148"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2e848d6688a524276a626ba9d7c69a484b3d741c992d40dcb6df06358f40eba"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e7cd1249ad08bcbeb502ff1f0b6992148d7b86d6c83cd79077df11755c66fb2f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67b282d77da72082bc3e22d391f877280bf0c1961524b4e848880cd744ccfdcc"
