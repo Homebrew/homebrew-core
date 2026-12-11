@@ -13,7 +13,7 @@ class IsoCodes < Formula
   end
 
   bottle do
-    manifest_sha256 "b7e4f8758ba8d94dff44192f735d597b96b85340c70c0bd184393dfc09712c23"
+    manifest_sha256 "13a10d8b9a0ebcf6ab5a8cf962b89e82b24a81900e54a574fabc1ce4ed5103a1"
     sha256 cellar: :any_skip_relocation, all: "759f0f3e98ac876c7b1a1a60a604fc391ba091275ebae662d76e2f255c5c7ba9"
   end
 

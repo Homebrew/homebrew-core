@@ -7,7 +7,7 @@ class Hydra < Formula
   head "https://github.com/vanhauser-thc/thc-hydra.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1432b0ef5453030dac514c0cc543c39b1e04a697935aa50fd9c1b2f09f713ce2"
+    manifest_sha256 "fd1f80bfb6fd87f0c4e29928c96432e130ce8a1abe38edc902b848637ebaa528"
     sha256 cellar: :any, arm64_golden_gate: "83a0cd0f77a09238a89762b89018570651c793353024246a5877c9a1d215378d"
     sha256 cellar: :any, arm64_tahoe:       "af750d49a27b259639ada9b434f72e7971bebab5773771a1bc49331b8ead5119"
     sha256 cellar: :any, arm64_sequoia:     "2933c0a752e290b8272ab76307f239f1319372908e08501c00275efcd1944406"

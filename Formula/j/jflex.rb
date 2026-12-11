@@ -12,7 +12,7 @@ class Jflex < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "c9addab42254bf7601631cbe15ebac74c2fdb9392f8fe06241046327530f958d"
+    manifest_sha256 "a4af9287e1894ebec4941928c22a56fbf2d6a14db6216fe59b9a82e1f704f9f2"
     sha256 cellar: :any_skip_relocation, all: "0e6a95ad6f0aa8fbe269ef4f17eb27227c43456e925a39baafa5bca7e25c151f"
   end
 

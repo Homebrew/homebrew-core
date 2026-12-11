@@ -7,7 +7,7 @@ class Jenv < Formula
   head "https://github.com/jenv/jenv.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e6a4b2c358f39cfd683133d1fe8fc36e7e9a551ff8c98c64d8689a4a1f5c329b"
+    manifest_sha256 "b5c072ef2a19f661c885dbfcf296d3705f018d7d09600961814e34501d280094"
     sha256 cellar: :any_skip_relocation, all: "41e433160ef6ac63f3b9d2d07ace490965d38a4125380e65930d8fd5670592c7"
   end
 

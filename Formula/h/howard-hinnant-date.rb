@@ -7,7 +7,7 @@ class HowardHinnantDate < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "2e79d1827284e0fa94de0b3fc5f3c0c1e30c928b7a58bd51a4364305224615a7"
+    manifest_sha256 "826787659c464433b45e41f211052139fdfbb793ce989678957287a342b1d94d"
     sha256 cellar: :any, arm64_golden_gate: "bdae63021b7b7c4dc335634aa60699ad9a6ffa80f139871ff08f06f64552d821"
     sha256 cellar: :any, arm64_tahoe:       "08be2d50fb26f3159ee8587a34cf24922dd1c94b33af79e4572533f42aa46a7d"
     sha256 cellar: :any, arm64_sequoia:     "bb789248acfe891c7ddb2b7dbf170254eb075c75d50e8c5e36d15045ec340411"

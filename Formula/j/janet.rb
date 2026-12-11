@@ -7,7 +7,7 @@ class Janet < Formula
   head "https://github.com/janet-lang/janet.git", branch: "master"
 
   bottle do
-    manifest_sha256 "191d0462b744c7e1ffb17693878e9b967f90caf7a1858f6014539042d3ac2b05"
+    manifest_sha256 "6a7589dc2964bf00da6766bddefdbbeb2d91cddf47c60b420f0f5147620f1c3a"
     sha256 cellar: :any, arm64_golden_gate: "30fd298f829c53e4fd8bc8f35bd9331c20fa93f417461b110fa67b24984c0c70"
     sha256 cellar: :any, arm64_tahoe:       "077dd7bd0cb4c9c43d40b0831569031d2abb0a069f7cec206c1796a8995fcbd8"
     sha256 cellar: :any, arm64_sequoia:     "fd7c5f2b4d8227a96e36f4d380d75f2a1bdefe030700ae5ed04ec8557708f2fd"

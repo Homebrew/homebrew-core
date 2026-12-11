@@ -15,7 +15,7 @@ class Hledger < Formula
   end
 
   bottle do
-    manifest_sha256 "be22e4f488b604cf9003359ca5d21261487a83b6f5f49981114fe3c3b97ba26e"
+    manifest_sha256 "68b69bc4fb140da48bf6f92c0daee9b836738e844b91e8d31243e20920002be3"
     sha256 cellar: :any, arm64_golden_gate: "f634fe3302226778a81a93978a05c11f7db13013bd309b0f211c326bd0e8e1f5"
     sha256 cellar: :any, arm64_tahoe:       "53f6f194fa805b44555b79c157f4fd2d9b6873589d512a1fc95368f9b2cd80cf"
     sha256 cellar: :any, arm64_sequoia:     "07cfa78e58272b07664bb6997c2eba05a14ccb0dd993b488df45ea18835401d2"
