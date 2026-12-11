@@ -16,7 +16,7 @@ class Qtquicktimeline < Formula
   end
 
   bottle do
-    manifest_sha256 "9daca2e8c43f9b8980de8cf4cc263178504d24e66dfff273b2503178ac115ac2"
+    manifest_sha256 "aa3c240ec5bdfab2b54a952876f58299fa7f33973d33967706565c923c9a059e"
     sha256 cellar: :any, arm64_golden_gate: "26288bf0781370529089b2fefdef83453b653bb7c0ec5e4fdfa53e6b71e213a3"
     sha256 cellar: :any, arm64_tahoe:       "31cbd31ed6ebbacd2885d5ee54bae4f11f8638204914ddc19d2779072fb32f22"
     sha256 cellar: :any, arm64_sequoia:     "72ab8fe47fe159fdb2b60e034a534e6b250d95171ea8c9d950cb5240a323c8b3"
