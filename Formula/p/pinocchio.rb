@@ -13,7 +13,7 @@ class Pinocchio < Formula
   end
 
   bottle do
-    manifest_sha256 "159fe053f11b1a6505a5dd2862c1cd22e2985851bdf40c6700dc5fdd2bc288c5"
+    manifest_sha256 "c2e4b20204f09f55f3e08fea786e04d47600bc3e2addf6e686cf0a6246deae6b"
     sha256 cellar: :any, arm64_golden_gate: "6c68bc17289d1d659da6d37ece49b3f43c65db9d545836b623a6f9dbd7badfbb"
     sha256 cellar: :any, arm64_tahoe:       "0d3c472b96d608d83933d21220b01988fdfd52fe63210f024db73eadd1c4583a"
     sha256 cellar: :any, arm64_sequoia:     "fec6a5bea47e501623550afb723672f8836c30f351ac58e0b3665bd10d46a342"
