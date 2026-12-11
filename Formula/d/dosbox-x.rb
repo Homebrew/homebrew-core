@@ -19,7 +19,7 @@ class DosboxX < Formula
   end
 
   bottle do
-    manifest_sha256 "8f5fc6b5b2fddbcae4bc62aee71845e7d629cde272e111e941a1d3843fce3cce"
+    manifest_sha256 "827cff970746efffd6c8b26c9f27c4dd2c26b4f3e824452e359ef82ae38e37c2"
     sha256 arm64_golden_gate: "4595157f27990d7bb07ebe572446d0d4e5a3647e52e319aa832164f040174022"
     sha256 arm64_tahoe:       "524d22a845bd9d192f78d28ebf61b8b662d9ad7f3e2b05f4e545b5c3a11532db"
     sha256 arm64_sequoia:     "51a680aa1b62b9ad820c5578eb33a16cb73783f7c9a5ffc743a8eaff280ee60b"
