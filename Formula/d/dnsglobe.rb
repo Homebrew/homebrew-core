@@ -7,7 +7,7 @@ class Dnsglobe < Formula
   head "https://github.com/514-labs/dnsglobe.git", branch: "main"
 
   bottle do
-    manifest_sha256 "347c3fcfb994089816759c93f22c32599aa255689ab5233cc5b4cee87b56c1a5"
+    manifest_sha256 "95b1722fd68dad176a4167a04381902c829b3571e6f76acd1817d5bc98115ba4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5e51378d3bc8563a41eeff8cd09d5545a4e4d1fd1aa5285add1c44d3c8089c8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eedd0a41017ab4d83f103f35887c21b3b2a1f3222d308df09e4ec60b7e62db7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e44979eb0d9d464329d0a7cbff730ebc427c3d7e6582173221a3903910ff17ab"
