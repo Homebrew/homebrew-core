@@ -20,6 +20,8 @@ class Openlore < Formula
     depends_on arch: :arm64 # missing `onnxruntime` prebuilt binaries
   end
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
