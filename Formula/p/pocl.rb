@@ -34,6 +34,8 @@ class Pocl < Formula
     dep("llvm").to_formula
   end
 
+  deny_network_access!
+
   def install
     # Install the ICD into #{prefix}/etc rather than #{etc} as it contains the realpath
     # to the shared library and needs to be kept up-to-date to work with an ICD loader.
