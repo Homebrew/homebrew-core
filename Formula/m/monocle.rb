@@ -6,7 +6,7 @@ class Monocle < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "267250aafbd26003db98754ea0fdb0dbf6256043e5b198ba33e682aba421e5b0"
+    manifest_sha256 "5adbe99d119464269cd39674b587cd832d8215829658fd951e38d01d030f098c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4efb55a7f9a31c2deafa26f217557bef27c885ca10d2b10904c535eb7bfb8a6c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6bf9ce730281ebc2e0ad95ee5475204e3f36a652bf95939411dc98caeafcf54"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a2f975e1ac5548495a84a4f66577d753a6d435a2389d556cee73ce69398e57d"
