@@ -10,7 +10,7 @@ class FortranLanguageServer < Formula
 
   bottle do
     rebuild 7
-    manifest_sha256 "0b3993572247ee6b71e8f77f8ccdfe27df9ddc603f1242c49e347608c8ec217c"
+    manifest_sha256 "d9856600e47c1fe04ccf9ff4052df114ea9569c9895a3a403fc82504970d3bf8"
     sha256 cellar: :any_skip_relocation, all: "1b328874faa138df2de1e76ad733fa0917ca34c80b619dc13e219da3748d3c99"
   end
 
