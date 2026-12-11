@@ -3,8 +3,8 @@ class SqliteUtils < Formula
 
   desc "CLI utility for manipulating SQLite databases"
   homepage "https://sqlite-utils.datasette.io/"
-  url "https://files.pythonhosted.org/packages/ca/02/e627be6718f4fe6afc16c803d76efd2cddee47d8a929ca6ba244d8f98427/sqlite_utils-4.2.2.tar.gz"
-  sha256 "5c54dc4d77260b44e8d0ccf4461c321c40ca1451dd6b6a63398ed058722aff13"
+  url "https://files.pythonhosted.org/packages/ee/8b/0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce/sqlite_utils-4.3.tar.gz"
+  sha256 "2a53f1d7942c5cc7d8cc4d1cc75007d348c9741e3f86aee757f2bc095c97c92c"
   license "Apache-2.0"
   head "https://github.com/simonw/sqlite-utils.git", branch: "main"
 
