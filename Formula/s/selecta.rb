@@ -12,6 +12,8 @@ class Selecta < Formula
 
   uses_from_macos "ruby"
 
+  deny_network_access!
+
   def install
     bin.install "selecta"
   end
