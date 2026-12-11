@@ -12,7 +12,7 @@ class Biome < Formula
   end
 
   bottle do
-    manifest_sha256 "a8154ca47606e8baa58cbebef9ff2cb57a799c4d568a416eea944d8d4407bbc1"
+    manifest_sha256 "e58c0559ea72ec620108e40c84eca589c84514ad78ba27c67e5d110d278cf648"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f26693411a74e51d1718aac304090dc05db63333935b4142b84b75970c59512"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71b3aa7a9e046601bb526ec7f07f593c87e2bf72a2d2a261d285be46a4419966"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26b82cd1a99819058d30982481c4a3efbfddbd05ec380e9860e669dec991a832"
