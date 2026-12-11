@@ -42,6 +42,8 @@ class Pywhat < Formula
     sha256 "720974689960e06c2efdb54327f8bf0cdbdf4eae4ad73b6c94213cad405c371b"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
