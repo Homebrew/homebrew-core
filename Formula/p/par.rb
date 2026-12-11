@@ -30,6 +30,8 @@ class Par < Formula
 
   conflicts_with "rancid", because: "both install `par` binaries"
 
+  deny_network_access!
+
   def install
     system "make", "-f", "protoMakefile"
     bin.install "par"
