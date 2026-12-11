@@ -7,7 +7,7 @@ class Dbxcli < Formula
   head "https://github.com/dropbox/dbxcli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "84f62a12898c782f906de4f9cd96b614a4bbb754afae002be202d4aa7562d020"
+    manifest_sha256 "9119a36c42639728a9a1f1e38256875cf76a2119077e0ba47e344d8450aa6a9f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a85246e602b1eb12cd6b193b4e52c88a01b24fcd670a4844480eea05fd976e0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a85246e602b1eb12cd6b193b4e52c88a01b24fcd670a4844480eea05fd976e0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a85246e602b1eb12cd6b193b4e52c88a01b24fcd670a4844480eea05fd976e0"
