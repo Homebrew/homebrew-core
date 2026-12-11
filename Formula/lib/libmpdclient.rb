@@ -13,14 +13,12 @@ class Libmpdclient < Formula
   end
 
   bottle do
-    manifest_sha256 "3d51c9bc83388d3273e4c9f3c34f810224e414e36d290f3d809cc826564f44da"
-    sha256 cellar: :any, arm64_golden_gate: "41438eabea223b16671eac095398c48af79a6d7a380d724ff307c50e7ad0b5d9"
-    sha256 cellar: :any, arm64_tahoe:       "6cc02e68cc64ab16097aa692768a74a9aefea3019e2d28c93815d37037d1d452"
-    sha256 cellar: :any, arm64_sequoia:     "f9d11ae93a379be01a8a8eccd85a05b3fa32deeca0e460d6b7787d1317bc697a"
-    sha256 cellar: :any, arm64_sonoma:      "18ef29e088182fd692467747b96d0fdca62915c3225e473685a8b26bc29d2e75"
-    sha256 cellar: :any, sonoma:            "2aa2352f1692e61fa919d2f327e55467035581394584f87e0ec92e60ea0d3a96"
-    sha256 cellar: :any, arm64_linux:       "733e9259511c3c6cc0b0539dadde5051979504b4a8015049720d7c8d842e383a"
-    sha256 cellar: :any, x86_64_linux:      "44ad3dec89db20db9c2910d0fea07d29854a7ab44398bd381afad05ea3914c23"
+    manifest_sha256 "b5a9e5715788436fedd9f5781b7f1d822a7904121c607d2a986662618afa191d"
+    sha256 cellar: :any, arm64_golden_gate: "128088a3c2238b2cb7860deef2545f9a9d269933e0c93a698de49429b52f89e0"
+    sha256 cellar: :any, arm64_tahoe:       "23c514ebb62c636ebeab8845bda99a7615e1443df587e5dd4765440faa9afe0e"
+    sha256 cellar: :any, arm64_sequoia:     "f9e738ac5f146673f55325074189eefc68567c6719e5da125b64d89b8ffb5ebc"
+    sha256 cellar: :any, arm64_linux:       "05ad8e97a471cc54145403b8b79e450ca7b813ad69e37846e82046ad1a60261b"
+    sha256 cellar: :any, x86_64_linux:      "1bdebf2decf1951e3af1b95668b5b0fde8bbb9646b6c21a11ad0c04aa72c731e"
   end
 
   depends_on "meson" => :build
