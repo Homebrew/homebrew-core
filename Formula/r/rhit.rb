@@ -7,7 +7,7 @@ class Rhit < Formula
   head "https://github.com/Canop/rhit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "096d18a32106410f9762567b71511824ef0d8cb6edfd9cd4c29444a11155c865"
+    manifest_sha256 "038dad0ec224d7d90841cb6355e3c6e0a4a888cb62409b397d2aa5574a3b53ce"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6261d64820ad277dee129ef6418856b08454c58c2d36a36fc4bd7b2d5d44d93"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1198fd40f23c20bda065c003038237ad14852afd928865128ad247adf1191d8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11d26995cb518aecc49cf275603652ba8dd37301f13e76787db7dc8a955c0cae"
