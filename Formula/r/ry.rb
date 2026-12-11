@@ -20,6 +20,8 @@ class Ry < Formula
   depends_on "bash-completion"
   depends_on "ruby-build"
 
+  deny_network_access!
+
   def install
     ENV["BASH_COMPLETIONS_DIR"] = prefix/"etc/bash_completion.d"
     system "make", "install", "PREFIX=#{prefix}"
