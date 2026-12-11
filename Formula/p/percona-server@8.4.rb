@@ -21,7 +21,7 @@ class PerconaServerAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "337b20f5643c241ea0b37e6a2539431a96ff46dfc3a1b0f72c7aea0976eabd5a"
+    manifest_sha256 "eca634749e5e61039dc4cfa9aba6308105001f5f67ed0f7f749288c72e829bb3"
     sha256 arm64_golden_gate: "6eb343771009e651982b51858239adc8977cd04ac073e1470033970d382d89c4"
     sha256 arm64_tahoe:       "b75c2f4dec2c46252f80dd9c6c6a8c7acfe8b9c93bf43fb0dcea0e42ae406c9e"
     sha256 arm64_sequoia:     "f32b7915d0824095b4e423de47aca8c1039b7869336d472bf6cd3103f30bad33"
