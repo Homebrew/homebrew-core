@@ -1,8 +1,8 @@
 class Yazpp < Formula
   desc "C++ API for the Yaz toolkit"
   homepage "https://www.indexdata.com/resources/software/yazpp/"
-  url "https://ftp.indexdata.com/pub/yazpp/yazpp-1.9.2.tar.gz"
-  sha256 "92516d1d889dd6ff617d92b3af0ba28861dbd1fc436cfcadd0fde65ca9f34fe9"
+  url "https://ftp.indexdata.com/pub/yazpp/yazpp-1.10.0.tar.gz"
+  sha256 "0e71a202a78e921a34f458911e5856478b6976e096d672429a95fbbc3724e776"
   license "BSD-3-Clause"
   compatibility_version 1
 
