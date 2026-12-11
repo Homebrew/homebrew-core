@@ -6,7 +6,7 @@ class TfstateLookup < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "d9f32ecd7d37b90769365fd587290323bf25720649f068dbc6d9f1a1598e1576"
+    manifest_sha256 "986cac85672b43f2552bf04ae13e2b313eb18e25440c72464b575fc7a74ba1d5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
