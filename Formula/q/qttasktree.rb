@@ -16,7 +16,7 @@ class Qttasktree < Formula
   end
 
   bottle do
-    manifest_sha256 "b342cbf534589146ca9ed08a8c4708974547e8611b12852021858036857b58e5"
+    manifest_sha256 "4378094cc5557400206ccbc5083581504c80a3c025aa2594cea8dbed64be287e"
     sha256 cellar: :any, arm64_golden_gate: "7ecfb1bddfdd50e64f25f594fcb70558bcba52c198734bc55241e4b4d4f212cb"
     sha256 cellar: :any, arm64_tahoe:       "e0e1c5d52d7e5b069a2e4fadbccf0590ca61f7506d3a1f2aa42a3f1902de7d62"
     sha256 cellar: :any, arm64_sequoia:     "67050923311ad5f6e977886e5fc9b5803a5059bbdc13f7cff0d2ab2c5f5a52ec"
