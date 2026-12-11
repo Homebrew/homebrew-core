@@ -18,7 +18,7 @@ class Tmate < Formula
   end
 
   bottle do
-    manifest_sha256 "caa96f739b8823077fda8f40e664e777e34948e70721c1f72d997b9a018cf28f"
+    manifest_sha256 "0d9328fd4ee542edc964cd465078552adc3a6b890e0f20e31a8999915ce0fbe7"
     sha256 cellar: :any,                 arm64_golden_gate: "e07e97f36ab5a67b3a6d0aec353dfd72c6691b0d00c0f175f36ae4cf14762f7e"
     sha256 cellar: :any,                 arm64_tahoe:       "e05c861a81f5b44cf1c246ef007a24de34c6499c7c6b1fdf97ccfb9f9d43f3d4"
     sha256 cellar: :any,                 arm64_sequoia:     "b27b6f267188c6bd851cf061dc7fabf97a127c7930a57070cb46caf0333ef71f"
