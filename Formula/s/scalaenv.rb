@@ -18,6 +18,8 @@ class Scalaenv < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "599f4f4d661d0e96068e4b84f256e0dd21a56e02d19edc4933e6ad20765ddf26"
   end
 
+  deny_network_access!
+
   def install
     inreplace "libexec/scalaenv", "/usr/local", HOMEBREW_PREFIX
     prefix.install "bin", "completions", "libexec"
