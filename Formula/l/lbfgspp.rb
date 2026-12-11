@@ -8,7 +8,7 @@ class Lbfgspp < Formula
   head "https://github.com/yixuan/LBFGSpp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c5a6159590cdb4f66b35b519f85f8e086370dfbfee3ba2557d9ca09031762324"
+    manifest_sha256 "c2a297b84389d2518daf48f0cd77a81e2705671cfc413e0203774e3f4aa70293"
     sha256 cellar: :any_skip_relocation, all: "5a7448c359aea68fd3317768eb086befc6442be56cf0d1c864d59aea9150d9da"
   end
 

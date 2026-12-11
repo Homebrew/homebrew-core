@@ -7,7 +7,7 @@ class Kubeone < Formula
   head "https://github.com/kubermatic/kubeone.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6e7e94bb0349c015c90be53f8a94d9d1cc132560a7e9939d876b3391084167ab"
+    manifest_sha256 "e3e8b0a74846f45c46e92126e26d746e3e08f725f828add27500d8d4a34ae259"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "512d3842254142954eee0400bdda2572255de10ee71c99908279f4fb93aa5cb2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ddb2d9a3e52194c96935bdafe0c63155a80fac7a433a30b3c5f64eb6604e5fb1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c39e00b842396ae4b6382fe9056eb6a2054a437fb84cd628cb65ae48870c1166"
