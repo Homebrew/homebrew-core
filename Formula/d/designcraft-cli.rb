@@ -12,7 +12,7 @@ class DesigncraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "423d8f6409e6407fcee413fe59b5f06dc0a0dc21b3e20b73b2641923b53e9070"
+    manifest_sha256 "0f48fc3aa951e8febdfeca751cd78f8d664275ced3266c703207b1e47d007c5a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd2dddcecd31cef740f5971e4b250405799942f4e96a9d5a15dba62af9cc75a7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a1247af15f7e613918267a3cf4395eb9418990c7a580709e0ab5ea39090cb5a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d7a330743234ccd727033839bed75c9abc00fb6863b7650bac1e80aff808466"
