@@ -7,7 +7,7 @@ class ZLua < Formula
   head "https://github.com/skywind3000/z.lua.git", branch: "master"
 
   bottle do
-    manifest_sha256 "40afd1f790d23d5d342edbdaaf40f4f75fc6a4c42514c9ca9364b222a8cd2a6b"
+    manifest_sha256 "3e149b41ede8e76e47365f6421aad81adeb47b636ce508464c9e8d7bc814e039"
     sha256 cellar: :any_skip_relocation, all: "d45da6722d2637b25699b95da9720778cb07711c16e674a376502aeb11e1e395"
   end
 
