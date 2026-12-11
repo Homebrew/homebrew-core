@@ -8,7 +8,7 @@ class Termscp < Formula
   head "https://github.com/veeso/termscp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1936996c0e2c57bd949620fbcd929b060e5cbdf93aee23b8b4184eb47e5e6ab0"
+    manifest_sha256 "3d280a23b78a1f89869c53479c2ae396669b6e294ba71dfe2d890630e7c348ba"
     sha256 cellar: :any, arm64_golden_gate: "5ceb1ce1f912b20db2e996c1b947cb78c776bd11e9356fa5ff78376ed0640bfc"
     sha256 cellar: :any, arm64_tahoe:       "a06e03c870553a33727df80995d0f1aea07a28bb377344dc4b6fc33de7ec23c2"
     sha256 cellar: :any, arm64_sequoia:     "33cf57a04070e3dc951ce8ad2c89cf0c68524b6d730c363e054394729b4aa33d"
