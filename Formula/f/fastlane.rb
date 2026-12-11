@@ -1,8 +1,8 @@
 class Fastlane < Formula
   desc "Easiest way to build and release mobile apps"
   homepage "https://fastlane.tools"
-  url "https://github.com/fastlane/fastlane/archive/refs/tags/2.242.0.tar.gz"
-  sha256 "a6203b67db358e056bc7ba214949db522eac57cedaee66bde3d877f3d215e6de"
+  url "https://github.com/fastlane/fastlane/archive/refs/tags/2.243.0.tar.gz"
+  sha256 "77e1b10dd94e3aa1e6ab4bf8cf0774a541b98c63eb9c7ff4493835fd665926b9"
   license "MIT"
   head "https://github.com/fastlane/fastlane.git", branch: "master"
 
