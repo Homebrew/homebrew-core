@@ -6,7 +6,7 @@ class Postgraphile < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "d68fe8a8d377ead36735641fbb42cbba59829ce089b86193c3b9f165915e3834"
+    manifest_sha256 "16cae748d1527e6ff824db964e7e5309addf28a399d160bfb9e1f91700f5db4e"
     sha256 cellar: :any_skip_relocation, all: "474a2d761942bacd22c4bbdcfe9427b2c1990d5b0ee79f9fc42f53416bdff37d"
   end
 
