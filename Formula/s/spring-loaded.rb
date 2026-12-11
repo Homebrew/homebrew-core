@@ -14,6 +14,8 @@ class SpringLoaded < Formula
 
   depends_on "openjdk" => :test
 
+  deny_network_access!
+
   def install
     (share/"java").install "springloaded-#{version}.RELEASE.jar" => "springloaded.jar"
   end
