@@ -3,8 +3,8 @@ class Teleport < Formula
   homepage "https://goteleport.com/"
   # Check https://goteleport.com/download/ for valid versions as some git tags
   # aren't marked as GitHub releases but they correspond to official release
-  url "https://github.com/gravitational/teleport/archive/refs/tags/v18.11.10.tar.gz"
-  sha256 "59462f339440cda54cef30e554e0e1322a05eadbff84d062d1085e4a8ed7eb6d"
+  url "https://github.com/gravitational/teleport/archive/refs/tags/v19.0.2.tar.gz"
+  sha256 "4ebbc70768a06b64284d76cfea21f9f05c5733830db92fe8d8d766ce9fe187a5"
   license all_of: ["AGPL-3.0-or-later", "Apache-2.0"]
   head "https://github.com/gravitational/teleport.git", branch: "master"
 
@@ -45,21 +45,13 @@ class Teleport < Formula
   conflicts_with "etsh", because: "both install `tsh` binaries"
 
   resource "wasm-bindgen" do
-    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.122.crate"
-    sha256 "c1686f9fe038f84b892c10d3b7489b291eb110537450159eb97e5f846b3045bc"
+    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.130.crate"
+    sha256 "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
 
     livecheck do
       url "https://raw.githubusercontent.com/gravitational/teleport/refs/tags/v#{LATEST_VERSION}/Cargo.lock"
       regex(/name\s*=\s*"wasm-bindgen".*?version\s*=\s*["'](\d+(?:\.\d+)+)["']/im)
     end
-  end
-
-  # Use native-only Rust archives with Go's linker-input validation.
-  patch do
-    url "https://github.com/gravitational/teleport/commit/16490c6cdc8b3846aa71a4ba893643072bca0663.patch?full_index=1"
-    sha256 "18b85d1c3f65875b903bd7b9f9d79f47e85e4efc307605caa03ff0cf822be9ea"
-    type :unofficial
-    resolves "https://github.com/gravitational/teleport/pull/69975"
   end
 
   allow_network_access! :test
@@ -111,6 +103,10 @@ class Teleport < Formula
     # Linux-only `teleport-update` needs Teleport's signing keys; without them it refuses all updates
     ENV["TELEPORT_UPDATE_DEV_BUILD"] = "1" if OS.linux?
 
+    # Go 1.27.4+ rejects `-l:librdp_client.a` and Rust's LLVM bitcode `.rcgu.o` files in the `-L` Cargo target dir
+    # https://github.com/golang/go/issues/83307, https://github.com/gravitational/teleport/issues/69974
+    ENV["CGO_LDFLAGS_ALLOW"] = "(-l:librdp_client\\.a|.*\\.rcgu\\.o)"
+
     inreplace "Makefile" do |s|
       # Workaround for Homebrew's installation layout as rust cannot find rust-wasm
       s.gsub! %q(RUSTFLAGS='--cfg getrandom_backend="wasm_js"'),
@@ -127,7 +123,8 @@ class Teleport < Formula
               "integrations/terraform-modules/gen/"
 
     ENV.deparallelize { system "make", "full", "FIDO2=dynamic", "LLVM_DIR=#{formula_opt_prefix("llvm")}" }
-    bin.install Dir["build/*"]
+    # Linux `sessionhelper` is embedded in `teleport`, so skip its standalone build artifacts
+    bin.install Dir["build/*"] - Dir["build/sessionhelper*"]
   end
 
   test do
