@@ -13,7 +13,7 @@ class Speex < Formula
   end
 
   bottle do
-    manifest_sha256 "6ab72c60adecd84085d0a993dc4205415efb7beb19cad1fa0bac50585f9732ce"
+    manifest_sha256 "e1fb673bd6fb62f0b3d74fc7fb8f0597502a20cfb0ab949aa81db9ad7f6f5c1d"
     sha256 cellar: :any,                 arm64_golden_gate: "16db4b4bf9941c58dd5c5a2d040480eb994265d668d842299e42456ecf9820f8"
     sha256 cellar: :any,                 arm64_tahoe:       "a7608ef62c92fd11d5eed0e3643e769087e4f0eb6de3a321fa602d6dd041387d"
     sha256 cellar: :any,                 arm64_sequoia:     "885ccb79dee4ad080d2c5ee20ab55569b0dfee064535a537568dd78adff88dcb"
