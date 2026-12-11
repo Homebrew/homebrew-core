@@ -1,8 +1,8 @@
 class Azurehound < Formula
   desc "Azure Data Exporter for BloodHound"
   homepage "https://github.com/SpecterOps/AzureHound"
-  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.5.tar.gz"
-  sha256 "aa6edfd93acc78a2ec3ea0b26b425af457a24f7bcc6650ed00753fbbdbfeac6d"
+  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.6.tar.gz"
+  sha256 "a0636f2d29d972c8c0558dfcbea3f0175d28cf58909a6c49c42e1be7ca8ee035"
   license "GPL-3.0-or-later"
   head "https://github.com/SpecterOps/AzureHound.git", branch: "main"
 
