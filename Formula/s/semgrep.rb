@@ -16,12 +16,12 @@ class Semgrep < Formula
   end
 
   bottle do
-    manifest_sha256 "48f8aca7218368379bcd1f0d5c586e6ef99d648097f2893ffb1f7eba2b145884"
-    sha256 cellar: :any, arm64_golden_gate: "feb5ca6cf7e096ce2675449014d9201c74790d1de90fdd02cc82ff0875322ec9"
-    sha256 cellar: :any, arm64_tahoe:       "c167359bb93c040069e33b2f8fa5b91e6b144a6fc7b10a5b8140bdd5fcf66246"
-    sha256 cellar: :any, arm64_sequoia:     "2956ac93dfcd0373d4aeb448fad52b04b5fd902b2090bfeade3cc063d12427e0"
-    sha256               arm64_linux:       "d9ce859d5d102068f8eb7ed5366930f460279e16207cdee915e76d3d6a6c078d"
-    sha256               x86_64_linux:      "f7cf73da7b0498cb0ebdc23916e509d94770a8c5ccb801633e500786e3ad439d"
+    manifest_sha256 "b50078b555143c19ffe592a3445bbb41d37f6173dce393626651c01d89824e50"
+    sha256 cellar: :any, arm64_golden_gate: "afa5add2da5db748c3ff78aa90e162fdd0e6fa4fc5ce6e8b97952cc64eb1e129"
+    sha256 cellar: :any, arm64_tahoe:       "45d0b5d6b96e950b9596874d9023ee363dc48421ba3f8bc01e5a9d258ede9f00"
+    sha256 cellar: :any, arm64_sequoia:     "af569741d8b80a536e9e40e789687ac3d766d5fe023cff7063ab751229b82002"
+    sha256               arm64_linux:       "0505fc84e7b69f5db6ebece0ae01cf9a3603de35a80856f6a4e9bf85c7adf65e"
+    sha256               x86_64_linux:      "3ba4dc228dedf3f87a6090d6f8e9bb94c0f78c92ac0ccd20241a8c1ffa4f9833"
   end
 
   depends_on "ocaml" => :build
