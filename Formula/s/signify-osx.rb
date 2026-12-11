@@ -7,7 +7,7 @@ class SignifyOsx < Formula
   head "https://github.com/jpouellet/signify-osx.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fba263f394ef11baadcc7df729e94a733cb7ca8070ab3728270dd04e8b5e854e"
+    manifest_sha256 "3be506b26ec95f938db878a605c842ac74a0ebad385e94f65092c83c1dac6c3d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "723f98a775ef14afacef65e1d3e6d6e04aa95372443cc91152e202e0e28b6752"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c842d35a800bb257d062f172d661077ece1018ed30363125aebbed7ee079611f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f645784096049b48c18e71ae3891a4430473389e52cad0c647233875bc2716b"
