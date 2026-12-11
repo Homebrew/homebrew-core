@@ -7,7 +7,7 @@ class Openexr < Formula
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "e292bf9bd14cf21037f74cdbe19c653ac0e6666717e1d790a8d59e39021c2933"
+    manifest_sha256 "57c407ab5d4da0cf1272f9b65a03169820f7469795ac81ab22676eb40467ff53"
     sha256 cellar: :any, arm64_golden_gate: "4b76a1c75951b72b42c3ebe7a16cd427a062f62a782414ae9e6ae9fdf32f2421"
     sha256 cellar: :any, arm64_tahoe:       "7401c3eb1420c3b2c6d05a80babbcebe609b508b5c54be7100152d640342b34d"
     sha256 cellar: :any, arm64_sequoia:     "a46bcebe989ec649e36d8c6fb0e7f5f1b851114a49de43d07db33bf71f4e3160"
