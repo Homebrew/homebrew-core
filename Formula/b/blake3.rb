@@ -7,7 +7,7 @@ class Blake3 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "49ceb934b493ea7c1b1dd7ba4802658af89cabc096a178a10906b339e49b2451"
+    manifest_sha256 "bdda7a4ba40dcf47de4568791df35304890a667a02fc5045a0d63e34a8378b2e"
     sha256 cellar: :any, arm64_golden_gate: "9e88638790f2a52b916ecc517bb5c989bb7403f577d8443b0472e662d3b90692"
     sha256 cellar: :any, arm64_tahoe:       "4dc913baa9dec0f1b203665690e36a797fb0f45a7ca2a14abb63a2d5a949b4c3"
     sha256 cellar: :any, arm64_sequoia:     "d0af3a36567b2fd92d63161180d15485dc6ce223331fa18734fd823e1a63f914"

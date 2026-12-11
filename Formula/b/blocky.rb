@@ -12,7 +12,7 @@ class Blocky < Formula
   end
 
   bottle do
-    manifest_sha256 "c52ff64ef9b5ee9a8cdb449687a85e7662cf383042343d64454ff5ef23aa3668"
+    manifest_sha256 "2f288a2f110e0e66b26fe99f4d536bfda75c973c1991720144721cc1ea3e654c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b38973486866b5a8f5bd4b8cfc316ff7ad1214d7010b2f5ce6f83d610e9f6f3e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47ccd2cfb2a1298285a3407a61544db5414ce1951ed62ad8c500ff303f7d1bbc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0518245c392700c1b5b853f350539023bf3b1f75812e39d34dd9479928dbb6c3"
