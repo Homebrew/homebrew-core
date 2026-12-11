@@ -13,7 +13,7 @@ class Lutok < Formula
   end
 
   bottle do
-    manifest_sha256 "74badabf3afd1fa4cee68f89c5d5e8d992bd3f45d4560ee81b4201b5bd92952c"
+    manifest_sha256 "a216e85871548c197e56424664f8866f88888380cb43c1d44d62b9e20ed1ba0c"
     sha256 cellar: :any, arm64_golden_gate: "822aa20e6e7f5f22070e8c3478d4b75444f56b1c39b2771f3a3cb94b3e48d25a"
     sha256 cellar: :any, arm64_tahoe:       "27cf74055b3a16efe5394262bff61dd9b72ceb3275f6135533fe0c2538030181"
     sha256 cellar: :any, arm64_sequoia:     "9e175638bc78fd7ef76893bd256a8a80fabd8d001aaee785b14c8e06011828a5"
