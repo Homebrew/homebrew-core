@@ -8,7 +8,7 @@ class Xrootd < Formula
   head "https://github.com/xrootd/xrootd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "81e25f3ecb55ed52bea0a23c35f6b46af4776a40415b43115f0a8c49b73d3fb5"
+    manifest_sha256 "e6b3b8e4960e7e2131262de75ced59569b8fbbccf238be1905dda103451acaa0"
     sha256 cellar: :any, arm64_golden_gate: "a730271a33893af6a8c74030ccbbf194acdd4e8f106c4482a9e951dfcbbf7da7"
     sha256 cellar: :any, arm64_tahoe:       "3a6b57c62fdf22f0403a7e8c8670e63c843380c83c02c895e31d75d9ff89d41d"
     sha256 cellar: :any, arm64_sequoia:     "b4cb66800f5befd7ea101b867870511e7449b7bcdbd864a76e49bb06128f45fd"
