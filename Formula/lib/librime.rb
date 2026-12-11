@@ -6,7 +6,7 @@ class Librime < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "57b60a47306249dd1ec2a451c5afbee363e9731e6badcb33305307ab03e91bfb"
+    manifest_sha256 "c7f178f1c81fafd375efa290a0079e64d16c483c46e56ce67c2a9bd028853faa"
     sha256 cellar: :any, arm64_golden_gate: "4b4a0ffc260c5d262b2e467556a85fdb8bd70aebd7865862f6a6f96aad346667"
     sha256 cellar: :any, arm64_tahoe:       "d0dc75b125ffb218f319bf9afc706618a0de5c40b5a5073b44e6094288416c4a"
     sha256 cellar: :any, arm64_sequoia:     "87424caed3e5d1fcfffaac1f4e018f954fe15027d8df68ca15331f7019b0a8e9"

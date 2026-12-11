@@ -14,7 +14,7 @@ class Libshumate < Formula
   end
 
   bottle do
-    manifest_sha256 "aeb8476a92227ae468720de938fd7094db1fff264d2f764cafc1edac9feced05"
+    manifest_sha256 "980f2090723ab1d7553a205593181809fc26b0acf6ebc6ef90e1b9c81c22682a"
     sha256 cellar: :any, arm64_golden_gate: "185e41404190bd42e541f3f4b490fbb6f8416cd7358f7d80eb2a7eaf18b717e9"
     sha256 cellar: :any, arm64_tahoe:       "733e9b53ea39a2614319d542133430e74e058dfad7c986739d0094ea41ef4ae9"
     sha256 cellar: :any, arm64_sequoia:     "d028244dc93b6f950f2dabb687f0cc30d43f68b764285d0526b5e67a5f5220a3"

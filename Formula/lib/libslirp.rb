@@ -12,7 +12,7 @@ class Libslirp < Formula
   end
 
   bottle do
-    manifest_sha256 "6eeda55185ff19da5462efa79654d3c64ff6d888787246a9b34809cbeea2bac5"
+    manifest_sha256 "b88dac555f6c145499141c808de193d097534db441c9f5a2e15753025d7fb93e"
     sha256 cellar: :any, arm64_golden_gate: "bb0662251728f4cac29972e3b945fb5b4fa3e7107a4de9d6e4b0e532e69da041"
     sha256 cellar: :any, arm64_tahoe:       "9e791fd4060dc2788a3da7f205d2b79fb10f9c5fa42b828345e77226e2d638e8"
     sha256 cellar: :any, arm64_sequoia:     "a0ff32fc144e61121d82b7851596ee72fd2aac2582a750b838013333bafc0f9e"

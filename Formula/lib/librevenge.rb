@@ -12,7 +12,7 @@ class Librevenge < Formula
   end
 
   bottle do
-    manifest_sha256 "79635973cb7cf6b54e4f1450d657cef7791f34147db0afb3a92412116a0d8a5a"
+    manifest_sha256 "c0076c018a3e26bfa6389eef3dc0c556b6901696ec7475ddf59754cd9a4531cb"
     sha256 cellar: :any, arm64_golden_gate: "942aeaaacf235fc44289ab679714af36ed8c19568ee4f4be928324e554759ed9"
     sha256 cellar: :any, arm64_tahoe:       "dab486186ab2968f7b930e308e7d12925d6dc9dbf492368be2c6498dd83a7374"
     sha256 cellar: :any, arm64_sequoia:     "417eafb7d6500b9473b0af3f54743440fe834ec6a1a93a30c508db3e483810e1"

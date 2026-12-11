@@ -7,7 +7,7 @@ class Librcsc < Formula
   revision 6
 
   bottle do
-    manifest_sha256 "0fe5e44c6332d9e18784b16dc2b3969ddb6efd9e1a3ba8ca190cbae1561dc861"
+    manifest_sha256 "2ecef7c5931b352369496ad3e2ddae0252e104d9d71862c8fe66dd6ec0ce238b"
     sha256 cellar: :any, arm64_golden_gate: "267c9721235e12d364a89db988427b4ba44f8208bc404e4ed0522e59099aa447"
     sha256 cellar: :any, arm64_tahoe:       "647631d44233aa446aac2ed991216979b6de8f8515a679d05b406880efca2e49"
     sha256 cellar: :any, arm64_sequoia:     "981723d5792338988d4e1f5c9f62d24937712a073b8057b305bc0f7db01c437f"
