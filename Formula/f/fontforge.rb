@@ -9,7 +9,7 @@ class Fontforge < Formula
   head "https://github.com/fontforge/fontforge.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a4a502403562afcaf0a403c415fcdbdb8c43cb43e5a9c366ffe2b3766b3d1ae5"
+    manifest_sha256 "beb2727d77abe25a2825c44b1f4370148359fb117c77386bf2cdd7e5739a91bc"
     sha256 arm64_golden_gate: "6d8dec9d8ccbc6e91d5924b790efe2d6ef0d5dff55cf9a2becb1ae843f4ef862"
     sha256 arm64_tahoe:       "ccaf8765b85d418468852c583863f847546889cf26f5d93a3b3120d6ab088a46"
     sha256 arm64_sequoia:     "ca674b6333001b5df677f13d57b766d7ae6e3eb1b2ec2c6f146cc78a1e8aa58d"
