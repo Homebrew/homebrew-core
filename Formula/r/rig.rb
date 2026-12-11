@@ -23,6 +23,8 @@ class Rig < Formula
   # Patch submitted to author by email.
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}"
     bin.install "rig"
