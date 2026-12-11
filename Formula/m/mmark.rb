@@ -1,10 +1,18 @@
 class Mmark < Formula
   desc "Powerful markdown processor in Go geared towards the IETF"
   homepage "https://github.com/mmarkdown/mmark"
-  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.49.tar.gz"
-  sha256 "7c1cf2610963589284550ac5f7b9f4be83c2f43a84fee20288e4f1a6e35e193c"
+  url "https://github.com/mmarkdown/mmark/archive/refs/tags/v2.2.50.tar.gz"
+  sha256 "236498e7013d30186685afb8fcd65e9aa5898dd9df4a215f8b6d2d7e1d0fad8f"
   license "BSD-2-Clause"
   head "https://github.com/mmarkdown/mmark.git", branch: "master"
+
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
 
   bottle do
     manifest_sha256 "8f4e807a3da6c91505bd3fcbd28286866f35c963a352483d16d7a2a226be1e78"
