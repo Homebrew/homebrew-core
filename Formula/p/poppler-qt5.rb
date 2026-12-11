@@ -68,6 +68,8 @@ class PopplerQt5 < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     args = std_cmake_args + %W[
       -DBUILD_GTK_TESTS=OFF
