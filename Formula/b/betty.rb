@@ -8,7 +8,7 @@ class Betty < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "6b4ec2052d53a4aad6c26d4fd189bc7c9295a4a8eb68c77c3c6379887a7878f7"
+    manifest_sha256 "b0aee422595ae26ee2298081e030cf2c5557e3686448cfd0e81de4504df13586"
     sha256 cellar: :any_skip_relocation, all: "28ca7fb487aa98f4d03e4cfdd2544c281fdc152fbf79d72beec610945da4ce60"
   end
 
