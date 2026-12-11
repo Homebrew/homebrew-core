@@ -6,7 +6,7 @@ class Npq < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "75ce449d4c088c9c6516622532e342494880aa006223d54e9236ff49f0fa0608"
+    manifest_sha256 "d6e8ae15deac456209b22799cb9025db0ca1e6ca2d05bdae42410858e069709b"
     sha256 cellar: :any_skip_relocation, all: "6443b36d60049dd1959ed44617e2ce65a077470d50533c64a566c1eac421da0e"
   end
 

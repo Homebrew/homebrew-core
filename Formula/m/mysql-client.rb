@@ -12,7 +12,7 @@ class MysqlClient < Formula
   end
 
   bottle do
-    manifest_sha256 "cc6bb74e90cf819a8cf7ddb3ab6a44d0fe4b6b6e4612bbdbb71d373bb63515ff"
+    manifest_sha256 "747c16f9f003e5417a84b4ef801c14cabf41c273a917f12bd5c977c51ea60aa6"
     sha256 arm64_golden_gate: "93312d43333561eacd21870eb39851d1e440f8e7bca2542be1a625a20353f60b"
     sha256 arm64_tahoe:       "e47c9092b3f3566353f9203a85c659923bba79ff84930f13a13b4f607bae5efd"
     sha256 arm64_sequoia:     "85699593804678b1e9c1fe3e257c016fea072e7af58df526a1544d84adafd536"

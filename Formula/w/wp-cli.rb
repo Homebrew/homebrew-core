@@ -11,7 +11,7 @@ class WpCli < Formula
   end
 
   bottle do
-    manifest_sha256 "de31589294df99ebe1cb7c11a2cc4b9f700a93e89c65963f1e741d1d35d202d6"
+    manifest_sha256 "0be965bfe58b37f80e8a3968da5181884ff8a76442d64280f20b9ec6c6cc1366"
     sha256 cellar: :any_skip_relocation, all: "37acd778f7b188c1b33fa4db5c0595697277205a6abfda5b12215d27b37d96e6"
   end
 

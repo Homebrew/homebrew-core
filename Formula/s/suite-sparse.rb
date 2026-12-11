@@ -20,7 +20,7 @@ class SuiteSparse < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "249b722f763a46495ee908a83c78981e3c55e6074202967c984705eb9c62c1af"
+    manifest_sha256 "f934abd7079e87eefb86ba37db04f405e261382e7da237e21af4f39ef4405ea9"
     sha256               arm64_golden_gate: "3687826825b545464078a37d460a688d755a0de50b5a8d44cf32761d3b7a3053"
     sha256               arm64_tahoe:       "24fd62080d97f076644e233dde12b587a2ec1e0078ffd515dc391c82c96e7cc7"
     sha256               arm64_sequoia:     "40786ce8e8f632b4536bfd9970d4a3ff5f476cc79e482702875e982001b27d4b"

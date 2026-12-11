@@ -15,7 +15,7 @@ class Stp < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "881473a855a1f61e68f8ed87b7e875c59c07972a60f70e0b2beae2db36914ed7"
+    manifest_sha256 "cd28770eed9b2a5df8988c11e695d31c0a96cd4ee8c5dee1b1f548a102a8c479"
     sha256 cellar: :any, arm64_golden_gate: "41281347fbfeb8f59414020e6f13f462329814541a4c722ac272d1afc794fedb"
     sha256 cellar: :any, arm64_tahoe:       "9ed629ee0192796326d57997ab3303864237546c5b786046e5e9148ed4a7373f"
     sha256 cellar: :any, arm64_sequoia:     "9229f0e0d9b34120eba3cbcb35280dd1d9417a295d64e29790148f952473f584"

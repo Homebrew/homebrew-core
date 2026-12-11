@@ -9,11 +9,13 @@ class PythonMarkdown < Formula
   head "https://github.com/Python-Markdown/markdown.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7f5938b79c5c758d0b8c1f9d2ee1dc3c034b4b1f3bf8f467b31b97b4e1c59b9e"
+    manifest_sha256 "b0698a943694da6b695296d197e0fc0507fe5015e316adbd5d578a0f128ec454"
     sha256 cellar: :any_skip_relocation, all: "0a3daf78b54ec07de8d4f2459f8a8d9a0ba7b2165ce1f51b8fd5f18263e2971f"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

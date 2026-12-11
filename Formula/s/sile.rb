@@ -7,7 +7,7 @@ class Sile < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "5bd841754b7c101f5ba5000d3747a2e480b7ea1de747c6c372a9d869db409558"
+    manifest_sha256 "722a96d6495f04e25475c6d37383272903bbfc396c5b90eac1af1f2bd87de94d"
     sha256 cellar: :any, arm64_golden_gate: "6baa65b3fcb48d8828020ae75be7734b163b1f0963d042b8cc09d71bb9c58cc0"
     sha256 cellar: :any, arm64_tahoe:       "4e0c9f6178705ed8f01a737897b6636ef16f8a8394c5664bf3fe51ffee476665"
     sha256 cellar: :any, arm64_sequoia:     "f9ac136a135208e8efdaef97e73dfafd181358aeeeb492895014e49a3e38e4bd"

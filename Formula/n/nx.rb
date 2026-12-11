@@ -7,7 +7,7 @@ class Nx < Formula
   version_scheme 1
 
   bottle do
-    manifest_sha256 "ccf8dd2953beb9481106b7b41afe05905c0ae75be6ff730b95b415d074208728"
+    manifest_sha256 "2efdfbdb6dfa870b7b36e959bf16c87b34bf2bf16acf5055373d7d82e87aea76"
     sha256 cellar: :any,                 arm64_golden_gate: "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
     sha256 cellar: :any,                 arm64_tahoe:       "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"
     sha256 cellar: :any,                 arm64_sequoia:     "c3f6c557f9ff50a97007f110d7cd9dce45ff0802a6361d7a58239adb7e36dcce"

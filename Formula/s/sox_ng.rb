@@ -13,7 +13,7 @@ class SoxNg < Formula
   end
 
   bottle do
-    manifest_sha256 "aee04b5bdfbd9ab7a4ff27e2ccfd03bcb169ced9787725b7dcc3caea9c250f7f"
+    manifest_sha256 "5220e08bf1150eddb868b8e4cf7e1d2c5dd19ebe5b78df14dda57dbc32098d76"
     sha256 cellar: :any, arm64_golden_gate: "cb2ca76a951f380bc4ae711cb4f9ce60ac729ab1a2e15db57db6c4679183b149"
     sha256 cellar: :any, arm64_tahoe:       "fa3a99a096142e1a6283f3313a96d7c4908d6ecaf8d18d93d828721532685eb6"
     sha256 cellar: :any, arm64_sequoia:     "43dc0f9b2c19fa335ad28a3e66d59c3e869e508a7c43a583dbaadea4fea069fa"

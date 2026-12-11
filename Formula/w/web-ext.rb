@@ -6,7 +6,7 @@ class WebExt < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "63e7ae2b95efa8098ff6decb1a07fccbbf64a637faf6e238b0670b28c97562f6"
+    manifest_sha256 "bd79c95c2c3d79352879d37ec8bc68ac0c1fb251d1ed9a8c5d4d44334116d9a2"
     sha256 cellar: :any_skip_relocation, all: "aea09c7adf7ddbb0e0a73efa458a24557a490a98212b6621f6444e6f611667ac"
   end
 

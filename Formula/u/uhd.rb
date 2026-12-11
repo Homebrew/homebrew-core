@@ -16,7 +16,7 @@ class Uhd < Formula
   end
 
   bottle do
-    manifest_sha256 "c277007e2a8a24ce1aa382671136cb7088bb8d57b99ec0e4140ebfe4e0400287"
+    manifest_sha256 "06194a66fe4bad59ff0cce24d7f7a7b7f61b2b328a9b0b49615265cfd1c409d7"
     sha256 arm64_golden_gate: "7c30839c9813be49521d56416c3eba6cb5d41dede03d48e6b3b01746ca7d8aa9"
     sha256 arm64_tahoe:       "64953d177754e3f6bd554e65f5613150d1f743ccdf9839f2826ab579ad697279"
     sha256 arm64_sequoia:     "642dc7cd26ac02c3b5259396281626aff461d88decd3cbc0d70655ba723ec938"

@@ -9,7 +9,7 @@ class Spaceship < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "7a20d6398f0de18f1645c868a08df611dce2c2b6b8b8313bee6c56504893be73"
+    manifest_sha256 "ada7e74155d564a6d9e4c38d1dba36238d77f5c2635141ad2634b3306595db25"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a602a00dee544f9a2b7db352f7c5e1f54cc81658e59cb4e5aaa2623ed7d495f8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a602a00dee544f9a2b7db352f7c5e1f54cc81658e59cb4e5aaa2623ed7d495f8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a602a00dee544f9a2b7db352f7c5e1f54cc81658e59cb4e5aaa2623ed7d495f8"

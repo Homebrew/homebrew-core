@@ -6,7 +6,7 @@ class SystemdLsp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6987eda0785e3a3246be6b518ad40167338c62128b2a64821f6241109ddbe503"
+    manifest_sha256 "42b9e6cea751af63b64c07513b901af874a7396a7dacd33c5727eb41d9846b77"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59544ed9c4a482432e43262c57bfb0b384802549d367e81f5983aed3252ed2a8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91ef6fac793e3bd6de978c7f2deaf9331a3d47e9788e058b6cf09440db9e8280"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3380e2bffb21c13d9578a205952d65f25e7c232c5f0e5eca0ba5b1bb54855de7"

@@ -11,7 +11,7 @@ class Vipsdisp < Formula
   end
 
   bottle do
-    manifest_sha256 "0dca31d4e81789aadf8f277274bcc71e8f24a9c990d7659bcae36ff71f1af4bf"
+    manifest_sha256 "7c68015da64d611895b3e13bf83caf7a9f15786f320c0bbda68d41772a872dbf"
     sha256 cellar: :any, arm64_golden_gate: "c0672330977ae1bd8b35837d1ee43de83989cdf3fca3d0c50544a4f7186e733e"
     sha256 cellar: :any, arm64_tahoe:       "eab72a3e8e688dbb0acd6a4fdf9e67c15f1bf95e68765fb19baa8d96ca380758"
     sha256 cellar: :any, arm64_sequoia:     "654d44f946cb108a9348e60250aa2bb3bcdf316d153d2db5716251f8f112b963"

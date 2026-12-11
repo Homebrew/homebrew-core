@@ -6,7 +6,7 @@ class Sabiql < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3cd0dec85ab78f7760895b2a74ab41c9451fa61a4cb1a124779ca31e14e28a36"
+    manifest_sha256 "bd867028ff6256bb06e62b027625852be6f9efa6e6f17613c939f76ca3fefb8d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5691ac69f207972139e22faa5f2be6ad4da7dc5a39f059fc1762776e02737ecc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc53e61a1e54f8fe682dd3cd97542cacae5b60b6cdfd8efd8c80992395a006fb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8f874d14713a0eac84791d45b29f8056538a21a6e48abb1ce764d6f3c58364a1"

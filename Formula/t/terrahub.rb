@@ -7,7 +7,7 @@ class Terrahub < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "eeed51535d0ac01db119894632995ef59a517a94e3f16922bfa548bc08204fec"
+    manifest_sha256 "377c6cee2e4dc678e6bee6e56ca24087d3293b3aa6e8d3aadf53dccba3ad4fc8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:    "f55d63174552fd453e84e74afdb9c3d7d76cf070ee8171f84f2a509ae1fb3e39"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:  "338bea3d5cf73bd46b3c98463c61454328de8bd281762ee4e504408e851622c6"
     sha256 cellar: :any_skip_relocation, arm64_sonoma:   "c1c3889a86c9e36878ef3e3e9695c1033e06ba5843c58a9dc852684f0ee9911b"

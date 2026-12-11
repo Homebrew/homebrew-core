@@ -7,7 +7,7 @@ class Llhttp < Formula
   compatibility_version 3
 
   bottle do
-    manifest_sha256 "d7cfc597e22a7d38ecb448c70f3231e499fa14c70e578ad3dbdaf93edf338561"
+    manifest_sha256 "7b53577c8d15dd9ebf661eb8fc229a7dc73a23909146570bb5d29ba971d3346c"
     sha256 cellar: :any, arm64_golden_gate: "77e551b9c6d2506b8561ccebc9696d4fe9cb08250e7803a51b691c756dd2dc0d"
     sha256 cellar: :any, arm64_tahoe:       "277e4e455358ad8c08826041e5a79b708463aedee6b8940beb618bd5180d4e21"
     sha256 cellar: :any, arm64_sequoia:     "e70a5938fecbc0d0f7a99cfae9b1f568790290a36373bb1dd003ba9cd92a26bd"

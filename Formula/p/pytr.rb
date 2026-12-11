@@ -10,7 +10,7 @@ class Pytr < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "3ee5e8d9018795dc52fa9aec3d0e3cfab4078598403927a903faa9cbcfcb5a87"
+    manifest_sha256 "676fb0e9fd8eef1c3ba8ecfd29d7b6d7e6522610987a4fc4d439408cb259c442"
     sha256 cellar: :any, arm64_golden_gate: "b8eb009b3585f7933ab5e9b5b9710dd0822f9f94546a99375625959ffb74d0a4"
     sha256 cellar: :any, arm64_tahoe:       "299ff6898875a190d22154d25881a3570a8bf9e9c7e4936d9c7f78695e9189e0"
     sha256 cellar: :any, arm64_sequoia:     "1c39f7e3e83f081a18590b7a5b127e66f8c45555ffe508d77df54b67915e7e96"
@@ -122,6 +122,8 @@ class Pytr < Formula
     url "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
     sha256 "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb"
   end
+
+  allow_network_access! :build
 
   def install
     ENV["IMPERSONATE_BUILD_DIR"] = formula_opt_lib("curl-impersonate")

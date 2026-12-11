@@ -12,7 +12,7 @@ class TodoTxt < Formula
   end
 
   bottle do
-    manifest_sha256 "6de7c0623e182365cc269949698020f9a290fed8965f6ffcabaac0e0586097c0"
+    manifest_sha256 "7eae9df7387a41695b10abc0f6d3cbd57ba6f420baf21c27a6e4723065e9719f"
     sha256 cellar: :any_skip_relocation, all: "6f52d240244868ed5dc0a617d3c61751b6699a33077341a4706fff706d89cd4a"
   end
 

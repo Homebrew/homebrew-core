@@ -6,7 +6,7 @@ class Tagref < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e109e8d38686dd04a23b4eb7afeb7a11488f13215e4e861097ae47bf59bcb26d"
+    manifest_sha256 "6c5c844cc0aad3f66b9cfc541d97f82f5bb17e49cf3c521703a03f2bcab8c8d8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28c05dd13d6b9b7904b410fcc83c7f7c144b2e0fd9b872ebf6d98b661e394fc5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f7c935aa0d4d42e47fd935cd98083d1937a66d0e5c33a5683d2ef40e6cdcc53"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3aad5edd2d0b625552ea9c5d7fbedc995bbd40243095d1435b4a8d27777460fb"

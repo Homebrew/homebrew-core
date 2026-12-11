@@ -7,7 +7,7 @@ class Libsais < Formula
   head "https://github.com/IlyaGrebnov/libsais.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b34034372cf5e978acc35a5c23ccea2bbfe656828537e9a9bcb2dd2a3fa77242"
+    manifest_sha256 "b0be324b3881e62a7ed2f1d678a96b60210727779d81c2112aeab6cd545cd6ed"
     sha256 cellar: :any, arm64_golden_gate: "22eb7ba57865e445f4dd9fe1ce437f8c13e81aa640362702bb89bc007397c541"
     sha256 cellar: :any, arm64_tahoe:       "30f93566d0a72660b837a2d4dd112e94b949eb641d93c0e3fb98e89c4e67563e"
     sha256 cellar: :any, arm64_sequoia:     "407c88160182609e868fc435d7ff56121e576ccea205da544568da1120e10c24"

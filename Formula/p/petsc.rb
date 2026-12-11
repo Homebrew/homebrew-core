@@ -12,7 +12,7 @@ class Petsc < Formula
   end
 
   bottle do
-    manifest_sha256 "80ea178e553c5f899629101ebef24d7fdede05f8414a6e8af7a25fc7585d9eec"
+    manifest_sha256 "2b2bb52e62f13c36e2f89bb0daec924124126e700d5b6eede4bc5b4e9aeabf89"
     sha256 arm64_golden_gate: "852c686ae2adf6c1d2b0e4b826cbdcd7dafec0f0e31d42b92af96f5e9518918b"
     sha256 arm64_tahoe:       "a9d1d70741be15329df21d255b9d80e5ed7e1ab753cee2d897d1c1e22e235d0d"
     sha256 arm64_sequoia:     "b22e397875be2c74751dd307088bf5bf4e674ccdd1f1836bf2bc76139ffb6947"
