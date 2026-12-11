@@ -7,7 +7,7 @@ class Maclaunch < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d9a02a3da6c739ad18ad362ae60ee6fa491883e2dbc8c010a1bf56abec1e9bd4"
+    manifest_sha256 "39587a2dbc1df37d029a43b42b2487a5da72ac06b70174eaec20048b30b3e603"
     sha256 cellar: :any_skip_relocation, all: "e2e8116deaaa5e73abcb0d97dedb8d6b708b0b7cfdab81edc35c885db833522b"
   end
   depends_on :macos
