@@ -9,12 +9,12 @@ class Dvc < Formula
   revision 22
 
   bottle do
-    manifest_sha256 "12880bd8b2a24adfe3000c0c3bc688049ffe1665e81d0e2086b87d30da0d2cd2"
-    sha256 cellar: :any, arm64_golden_gate: "2f22c8bfeb46f6625d909b50573fc7b817739fd86e394b1878b226e53f0fa93b"
-    sha256 cellar: :any, arm64_tahoe:       "8073aa0f4467ec6c1105ed927450246418dcad57224092388b99c82d9f01cb3b"
-    sha256 cellar: :any, arm64_sequoia:     "3c010706ac04fd0354b6f0695926e246ebeee9a1a39626bf7f47b1e1c0fd13cd"
-    sha256 cellar: :any, arm64_linux:       "62eec8d3046efa199361e9478b8f1681b8bc77a39e83e8098a8dcb8aa134f167"
-    sha256 cellar: :any, x86_64_linux:      "e9eea42b15296411619a27e420fd845ece7c421d12f9209ea735db141bf34ebc"
+    manifest_sha256 "b6de464240d05962f6fcfdadea59f411b09ba01fe9c304e265a66b8a6559e1b4"
+    sha256 cellar: :any, arm64_golden_gate: "84d7706a629422a3afc4f732bb5f667ea467a6ce5c23e4b04d5cb7ff73f87fcb"
+    sha256 cellar: :any, arm64_tahoe:       "15f4da4086f6645702f9232a4d913e7302f6e8a32521077310345675025de86a"
+    sha256 cellar: :any, arm64_sequoia:     "ee5143b3c2cc82959126b901108437da9c46a84193aa29d27122f9c4649b78d4"
+    sha256 cellar: :any, arm64_linux:       "cb6f175edc79aea80a86770c145f0acde5a61df699fdb92056c48acb9ea2b8ea"
+    sha256 cellar: :any, x86_64_linux:      "114b7d60707505234a42da344699acd8aba5949455b6e745220f1025e424cfd8"
   end
 
   # `pkgconf` and `rust` are for bcrypt
