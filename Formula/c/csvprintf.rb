@@ -6,7 +6,7 @@ class Csvprintf < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "feee6277fa4e61e19afd165ba79cf60e51d608f37c286b73ac7b48ca12b9eefa"
+    manifest_sha256 "f7cf92d2e2a39229a20c93181e1ca8a1b85fda6a21b28fabe90de410d88b5448"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f3e619db2d62aee03bd0a09d7ea39223fa5d636c51b83ba09648d2138c2ab0bc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8093f20f2513417d1d07554b202666f40b039f639b7cc74de4410562ea112ac"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81610eb3bb319cf45dcd4919a56bf75a12a88563fc0dbc81bf9a2fd91969914c"
