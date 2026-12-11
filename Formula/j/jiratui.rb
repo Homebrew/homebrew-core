@@ -9,7 +9,7 @@ class Jiratui < Formula
   head "https://github.com/whyisdifficult/jiratui.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b160dc5c69245c5f8b4f6e341feb1bed8dbb22bc696f725b2489a41a5c7e7083"
+    manifest_sha256 "f744e944580ee0170bdc77a62b210f4a4e12f4fa448ebc98ffdd990449ab45b1"
     sha256 cellar: :any, arm64_golden_gate: "a557edae09e873ff8f1b59688d3ad4cbebc70a8f8a91e25db13e592de3b4043e"
     sha256 cellar: :any, arm64_tahoe:       "c94d446d001b46126aca0a156552a667efa5beca5fbffd1d949e00096becf227"
     sha256 cellar: :any, arm64_sequoia:     "9b74696b8b41fe3e09f1c342d6a04fd28c23c54bf4605dbac170f717f2e711da"
