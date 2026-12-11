@@ -8,7 +8,7 @@ class Vrpn < Formula
   head "https://github.com/vrpn/vrpn.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a0cd8c675b6709ea5f4ff0d894af16bb49c2641db9ce16aaa2e44b531d5104c7"
+    manifest_sha256 "a69861a664851b7bfeaf85c444ec43c920edb51b4a430ba373acc772fa79169c"
     sha256 cellar: :any, arm64_golden_gate: "8176db78eed204e99ca22d38bf66b1f7af46863d7870ea2c2f9cec4d13554e3c"
     sha256 cellar: :any, arm64_tahoe:       "9c2fc2e04a103dab5f8c82e4213e0517124d0e1860ce908bd8945df243004e38"
     sha256 cellar: :any, arm64_sequoia:     "1db4766ffbec8e6cd783d98c382cc2f2827e0c816ca9a6abf46e17c0c9a38fab"
