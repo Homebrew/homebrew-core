@@ -7,14 +7,12 @@ class Threatdeck < Formula
   head "https://github.com/gripebomb/ThreatDeck.git", branch: "main"
 
   bottle do
-    manifest_sha256 "caf39f5be14bb3238c189efbcb818a52398d0e638df278ecf64d3f9200e33826"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5371c2265523a3c40732398fadcf349b0ee3376d682988c2230cef71b61c67a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1aa44bd0bbb9f8c9bb3d700560c14e146d4c049de878aeb8199c9fa6bf41ebab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "338a548ca952c2bca1a14b535ecd0277479f7e8dc7ec50ffee93f8f5af8f7d5c"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7e181e7e369c964b462da325c17310e46064c63fc89d0a04b7f6e6f138ebd168"
-    sha256 cellar: :any_skip_relocation, sonoma:            "5a451b8d1f1f7318fa7044019798035f97d73203bdcf3d14b311d4ccc00090a8"
-    sha256 cellar: :any,                 arm64_linux:       "218ee543e23f78ed2cb7f2ed31f2d0c99877b94c409b2165950202de6187f421"
-    sha256 cellar: :any,                 x86_64_linux:      "30311f7dc707c911e6380c2f060ebe9b959594b333d5efeef5c5ebc98622d675"
+    manifest_sha256 "4d15c2a00acfb0532006eb4147d9baaff295b6a02a6a61adeb2431ca408437c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4080cac93c477c5c8c911474d349f41d1af04938611561cf106942e1e83933f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "328350dd54bee45fe7653b29eb89087f2405ad94dbd581d9d4923d5c088e5886"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c5d3471874a8c65f03c0ff5d095005ce38af72c22422f03741048767dd2f5870"
+    sha256 cellar: :any,                 arm64_linux:       "1c4f5a30bf55411a925543f4aec499c6a889221cddf72c9d13388ff4bb457fa0"
+    sha256 cellar: :any,                 x86_64_linux:      "3eda1faa445586c7a3519b2ab57538f9f3c9744db2857bbc145ed153acf26d68"
   end
 
   depends_on "pkgconf" => :build
