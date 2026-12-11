@@ -7,7 +7,7 @@ class Fuseki < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8d138b72a8d4b4c3a2e6b5ee2940a44ae85e1df459aa5a669f00dfa37e1f4d5e"
+    manifest_sha256 "4be3d841460e86508d062e1229ba28670da512a84174f102b9a785b94aad4a92"
     sha256 cellar: :any_skip_relocation, all: "8032de1601b285a520beef7bce56c1e862bf18c49416a2d8de04b7320404cff7"
   end
 
