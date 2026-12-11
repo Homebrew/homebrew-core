@@ -12,6 +12,8 @@ class Psgrep < Formula
     sha256 cellar: :any_skip_relocation, all: "9e809775d826f04be40a2cea6237bddf7447458bd4933e474db09b836b02e69b"
   end
 
+  deny_network_access!
+
   def install
     bin.install "psgrep"
     man1.install "psgrep.1"
