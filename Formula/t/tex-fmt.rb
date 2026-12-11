@@ -1,8 +1,8 @@
 class TexFmt < Formula
   desc "Extremely fast LaTeX formatter written in Rust"
   homepage "https://wgunderwood.github.io/tex-fmt/"
-  url "https://github.com/WGUNDERWOOD/tex-fmt/archive/refs/tags/v0.5.7.tar.gz"
-  sha256 "fee9ccd8f13be00cf437ce73928892eb0b55349bd4c81e226bc3fd3cb9de644c"
+  url "https://github.com/WGUNDERWOOD/tex-fmt/archive/refs/tags/v0.5.8.tar.gz"
+  sha256 "6994dca8145cddac10d49ffdd4d3d6fb098c22b68643f5084eb7d69f5a3d3cbd"
   license "MIT"
   head "https://github.com/WGUNDERWOOD/tex-fmt.git", branch: "main"
 
