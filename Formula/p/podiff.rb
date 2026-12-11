@@ -27,6 +27,8 @@ class Podiff < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "4b64d367ffe00d91903f42a1b643e1b467b219f773f8d34b722d1c88ddfcc30c"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "podiff"

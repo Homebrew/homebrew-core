@@ -38,6 +38,8 @@ class Pngcrush < Formula
     resolves "https://sourceforge.net/p/pmt/bugs/82/"
   end
 
+  deny_network_access!
+
   def install
     zlib = OS.mac? ? "#{MacOS.sdk_path}/usr" : formula_opt_prefix("zlib-ng-compat")
     args = %W[

@@ -28,6 +28,8 @@ class Pod2man < Formula
     sha256 "3297cf3c078de9d8297942423ec6ab59e85e30dfb38b782242699e386727c63a"
   end
 
+  deny_network_access!
+
   def install
     resource("Pod::Simple").stage do
       system "perl", "Makefile.PL", "INSTALL_BASE=#{libexec}"

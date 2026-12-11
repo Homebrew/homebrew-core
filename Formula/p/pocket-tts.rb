@@ -185,6 +185,8 @@ class PocketTts < Formula
     sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # `tokenizers` builds a PyO3 extension through maturin.
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup"

@@ -116,6 +116,8 @@ class Po4a < Formula
     sha256 "7bc6242d746378982a599b34de35f07d3decc9e09d5646f8fa3b87f459414a4a"
   end
 
+  deny_network_access!
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
     ENV.prepend_path "PERL5LIB", libexec/"lib"
