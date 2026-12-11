@@ -11,7 +11,7 @@ class Fades < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3b09b5adc34b43cb0652f6839dc780df7adaf28a17733f58056ccd75d023e2c3"
+    manifest_sha256 "c55fe505fc42f15d7cbec7026a17c9416942a8abe8af19c1df62f27bbe328af3"
     sha256 cellar: :any_skip_relocation, all: "5683daad9bc9c4e4dd0765e514e6f4a3d7f644e6e99c7bd440eb7f1218a60685"
   end
 
