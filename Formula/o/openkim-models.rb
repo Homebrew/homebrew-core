@@ -35,6 +35,8 @@ class OpenkimModels < Formula
     depends_on "gcc"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DKIM_API_MODEL_DRIVER_INSTALL_PREFIX=#{lib}/openkim-models/model-drivers
