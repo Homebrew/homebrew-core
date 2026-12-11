@@ -8,12 +8,12 @@ class AwsCS3 < Formula
   compatibility_version 8
 
   bottle do
-    manifest_sha256 "41a18a13dea7df3d62f114f58c60b8f728c910b84dd6fcb6adc296a58fecde82"
-    sha256 cellar: :any, arm64_golden_gate: "a35ca9c9bee1492dcec7518c2e644b7d6ac98ceb74fa0c233cc6f95f9a296218"
-    sha256 cellar: :any, arm64_tahoe:       "53fd4478edcf5cb3b6647cabdbd12a744d07dc8ebb8f45ece76964d171e9c0b9"
-    sha256 cellar: :any, arm64_sequoia:     "574c2b22f93becf9cba173cb3b0296b52bd90b83e0feae3112482bc689295f92"
-    sha256 cellar: :any, arm64_linux:       "f38e901a1163f1d53fb0d11c1ebf7c7599a770be42499c11db2a9fddba75c4f5"
-    sha256 cellar: :any, x86_64_linux:      "1dbfe4ef4e9b7e7cdab02f77af9fd2f416a95c9953ba2ea3332e434ccc46f995"
+    manifest_sha256 "d67e1190f27792e5299272ff0f54f5f5f0d42d38a149703040115ab342b40533"
+    sha256 cellar: :any, arm64_golden_gate: "bb0fd21fe94a319f2156d2ec75559f5ca2d50fd079cbd18e9b785cbb0c1b7ece"
+    sha256 cellar: :any, arm64_tahoe:       "cd6f01109d81f0ec3b70aa5644be322f775e66c364e8ca809f28f555add75c60"
+    sha256 cellar: :any, arm64_sequoia:     "b8990709e4cf9f42653ffecfe20b71ae00ea01553eba24b40df99982ffd89086"
+    sha256 cellar: :any, arm64_linux:       "9443cb72421df3a8cbdc5d8dcf5d93f0e99e6c25ddaa922fec09d0eda497a320"
+    sha256 cellar: :any, x86_64_linux:      "996479ee28f3c223c66eb352a9772461acff9b79c5876f1c6c8d75f5fb603963"
   end
 
   depends_on "cmake" => :build
