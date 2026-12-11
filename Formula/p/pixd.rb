@@ -18,6 +18,8 @@ class Pixd < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "fa387cb2dd091d0b261fbe63ff989362f7f9269a0565f68ff1fe5acfceb16167"
   end
 
+  deny_network_access!
+
   def install
     bin.mkdir
     man1.mkpath
