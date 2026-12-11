@@ -6,7 +6,7 @@ class BazelDiff < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "fac9fe0259b1068fb40f8ffe6ac5a557532adc031572d1a6ec33d427c786e6a0"
+    manifest_sha256 "3c8e588a1832a3b06b58776752107fb616e43b7d59ac577211d24e07cd0c3c46"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1218c3f095c0ec4d6c60d24a8391b67736b18c986d5bb71ecc4f59c5a94e750a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29417839cd34b8ca51204b010c1ea8c9fe11fad69236617b22b67bbb5bb370a6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33fabf62adf226da6f723c3efdb2c23a641cfaeab67de836d388343017f7c0fc"
