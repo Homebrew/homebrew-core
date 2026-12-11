@@ -1,18 +1,18 @@
 class Parca < Formula
   desc "Continuous profiling for analysis of CPU and memory usage"
   homepage "https://www.parca.dev/"
-  url "https://github.com/parca-dev/parca/archive/refs/tags/v0.30.0.tar.gz"
-  sha256 "61ca1b92fe77547542c0b4908ad8f295ddcde409ce48e5133dbfefd468d44bd7"
+  url "https://github.com/parca-dev/parca/archive/refs/tags/v0.30.1.tar.gz"
+  sha256 "08ca4d664f1149a2b8a9695137d3eb69263e991ecf5e54df8a8219924f0d6b39"
   license "Apache-2.0"
   head "https://github.com/parca-dev/parca.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cb3a4be65474f60681cd849edbd4d9ebd7a219695d611f81330a111c4d8ab867"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45144223430f1492038f5beefa82d4a91ec689dbc27184560a00b0fe1f0ac857"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75ccceb6c07caf0bfbea5b3c61044e4701e7c26506cf37a077ea10629eef8e28"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23d66e63f439665d1c5c64092dc763a9b64732b16b047b53deb3c038ae0dc481"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "95b0c961c3d62a850b3c9c94f29aebfa4c413e652ba9990cb4fccc52c17b678e"
-    sha256 cellar: :any,                 x86_64_linux:      "2ddb230e0eb6060fef9012fedd1136e3c67ab1136bd135543b1b6228d96f666f"
+    manifest_sha256 "ccbb8a570b2ae112528ad4cdfe8d6fdce2e9fb14a79fdd9d98110cf933488841"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "846eef27ff433b6fed5a260f7cdecd323774c50c376920990370807ad882f516"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5e672a1e26d11ce48847d7f4d52c8a9250f04d0aaa56f628195398ff65812f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cc457dda113b93e48500b1ca5f5e34e5afff9bee8cbd573f6ddbdc0d889a678"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "30b2cc2f7097c8512dca82238e87e9a98c0f128e23a5e8b8b5bc566af0b5c440"
+    sha256 cellar: :any,                 x86_64_linux:      "1d1c26d171a97145a4b5c9fae5e7ac02cb2e71d7580d1c1ab8214fa37aa4a42f"
   end
 
   depends_on "go" => :build
