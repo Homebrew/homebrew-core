@@ -8,7 +8,7 @@ class Verdict < Formula
   head "https://github.com/sandialabs/verdict.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7401160bee540ecbbff5139454d9a83713efcc293ae66ddb26694022c7697f45"
+    manifest_sha256 "52e9f825e858fe4e85ddb02075d813d07752ea30281d5f141155942d822c9582"
     sha256 cellar: :any, arm64_golden_gate: "35dad742642b6a22b28beb8b6156e2016cdb4acea899f1f1b6104f7d7212e7ae"
     sha256 cellar: :any, arm64_tahoe:       "5596a8cf780e7705d7be4f19bdd46e060a2ebaeea6ee6622b95274df9b107528"
     sha256 cellar: :any, arm64_sequoia:     "2f44e1b14ce7360b4e1d4c81ac0dc63b7465aba1281b40ddd0052ca2b2189079"
