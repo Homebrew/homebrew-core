@@ -20,7 +20,7 @@ class Vcpkg < Formula
   end
 
   bottle do
-    manifest_sha256 "6bd075e6c47c05f182a379429a529695082c510cef800d4e10c7e3e076f1cdc7"
+    manifest_sha256 "749ac29f33c6cc7f1d0cadcf397c4a8b1baa1f9bb5946d1a54ecd3f81a3ae0c9"
     sha256 cellar: :any, arm64_golden_gate: "5fcd4620632e92eedc4bba46d13562d47bd525bf47ea0fddb36682aaa05b3e63"
     sha256 cellar: :any, arm64_tahoe:       "ea8575f24852120b6abd9639cb5ce4a9843220a72e4812e55150f39f671ee746"
     sha256 cellar: :any, arm64_sequoia:     "f19487503957d688d5263cb2b4cad2624cd4e02e461ada42f9d080d25b851b87"
