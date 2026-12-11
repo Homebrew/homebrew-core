@@ -8,7 +8,7 @@ class Modal < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "29dde5ecce77bc21c61a0ee8805b12fdc23eccc2da85db8000db7b66bc4ceb29"
+    manifest_sha256 "58d2a9ce2525b89233c3afa439b97a00db2da0a3bde7881c00a9cd802c9f507d"
     sha256 cellar: :any, arm64_golden_gate: "708e207969eea7cc1f2c308e9c7f9f02424581e1071577e908dd221268f0546d"
     sha256 cellar: :any, arm64_tahoe:       "6ff55dea4c489c9e9e7de12cdce5f685e8654de995af1f8de12b782f020c70b9"
     sha256 cellar: :any, arm64_sequoia:     "9053dcb36a74fea8db44b0923ad256ff0634498b3c927b685c6ae4b8fd5356c4"
