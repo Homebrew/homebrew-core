@@ -9,7 +9,7 @@ class Livereload < Formula
   revision 6
 
   bottle do
-    manifest_sha256 "8bcaa8da10bb36bc6f99054f7d49a9330d7fc92eb1ecf9cca1d4e0abb258e87d"
+    manifest_sha256 "c7a53a26520a167c2106c068e08669ea50b97410fd3e225233975fc3e90dfeb2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c43fed11713b63b6b1623afa3c37966887c350fd407a92a973de08915d1675fd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6815a9ba63b9fb99bf14ad6a384136bd52f85bdc7db43e7ab26b4a4049d165aa"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8aee6a8be384a7968701ef910c17dbcfef2013a3643c9bb5ede9995fb65eb3b0"
