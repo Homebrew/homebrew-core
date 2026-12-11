@@ -6,7 +6,7 @@ class PlaywrightCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "17a8fd3f6c2782915186084bdf1a3e1f870ea7b5e222184465e09da8ca50598d"
+    manifest_sha256 "d22c69b594b856dd98f098fa4efabe04ab429f5632180fded37d55de66d4afbb"
     sha256 cellar: :any_skip_relocation, all: "868f9223260959d68b259b4054a2638079a22048e008d62fedca171c7f23b104"
   end
 
