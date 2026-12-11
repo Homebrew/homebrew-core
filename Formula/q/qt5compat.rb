@@ -17,7 +17,7 @@ class Qt5compat < Formula
   end
 
   bottle do
-    manifest_sha256 "e00105b594fb417d8a86d73eb6d86b61c41f971cf78cbdbf3fe95c00f725f2fb"
+    manifest_sha256 "a45b0e4769bb58f3a11af1490fbaaf4f23700b36b9526049657a1303c24d2ec2"
     sha256 cellar: :any, arm64_golden_gate: "b16f1619f15f3ac9aeaafdb6af48438de81f01e2c6d64dae350d2cc39ff2120c"
     sha256 cellar: :any, arm64_tahoe:       "24a3e43100200b108f527b843f463b9ac7c1768558e4905769d7865bdda33368"
     sha256 cellar: :any, arm64_sequoia:     "847399d3787f58b82f96412530d9534d4e7e83567b00a9a28e6c2199bea88fa4"
