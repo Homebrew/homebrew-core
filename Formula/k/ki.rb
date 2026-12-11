@@ -1,8 +1,8 @@
 class Ki < Formula
   desc "Kotlin Language Interactive Shell"
   homepage "https://github.com/Kotlin/kotlin-interactive-shell"
-  url "https://github.com/Kotlin/kotlin-interactive-shell/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "46404602ca69c18a777ed2c88de5c5eec7e43d4cc1e77a4b44e413701bd327a0"
+  url "https://github.com/Kotlin/kotlin-interactive-shell/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "69f62e8cb79a17525028a7884167973e8ffdd01b0240c8a01aff644dc48d04e8"
   license "Apache-2.0"
   head "https://github.com/Kotlin/kotlin-interactive-shell.git", branch: "main"
 
