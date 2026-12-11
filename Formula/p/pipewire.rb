@@ -41,6 +41,8 @@ class Pipewire < Formula
   depends_on "readline"
   depends_on "systemd"
 
+  deny_network_access!
+
   def install
     args = %W[
       -Dexamples=disabled

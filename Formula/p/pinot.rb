@@ -14,6 +14,8 @@ class Pinot < Formula
 
   depends_on "openjdk@25"
 
+  allow_network_access! :test
+
   def install
     java_env = Language::Java.java_home_env("25").merge(PATH: "${JAVA_HOME}/bin:${PATH}")
     (var/"lib/pinot/data").mkpath

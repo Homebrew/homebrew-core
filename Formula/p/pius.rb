@@ -18,6 +18,8 @@ class Pius < Formula
   depends_on "gnupg"
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     # Replace hardcoded gpg path (WONTFIX)
     inreplace "libpius/constants.py", %r{/usr/bin/gpg2?}, "/usr/bin/env gpg"

@@ -29,6 +29,8 @@ class Pipebench < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "2230dc11d838a89ac74db6c346dee27398a0d4fb7377c93ca9f27876f51a6591"
   end
 
+  deny_network_access!
+
   def install
     # Contacted the upstream author at https://www.habets.pp.se/synscan/contact.html on 2023-09-28
     inreplace "pipebench.c",
