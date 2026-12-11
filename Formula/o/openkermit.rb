@@ -22,6 +22,8 @@ class Openkermit < Formula
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     os = OS.mac? ? "macosx" : "linux"
     system "make", os, "KFLAGS=-DCK_NCURSES -I#{formula_opt_include("ncurses")}"
