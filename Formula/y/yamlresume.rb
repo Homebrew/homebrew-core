@@ -6,7 +6,7 @@ class Yamlresume < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "bb517277f0d146b4fdc9bd6045d52e029faa8451db72fa7a2f9c90fdbb232b88"
+    manifest_sha256 "84e0daf25ed674e02584de01f609eb30cd1b9bcf8bfda63cac93183996f62a7e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd0ce9e1a6938c1fa9562f1b3c77b1fb3c75d36294f1455f8304da224f5adba7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fbb45b910fa55721d2bcf1fef7256c0911b6e89ef662faeb2fe3ad87c959f6e4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45edada50dd05d443315de8abde04b3dae24728c928a764947e1fa94d9432788"
