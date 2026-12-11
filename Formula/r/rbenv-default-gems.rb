@@ -23,6 +23,8 @@ class RbenvDefaultGems < Formula
     resolves "https://github.com/rbenv/rbenv-default-gems/pull/3"
   end
 
+  deny_network_access!
+
   def install
     prefix.install Dir["*"]
   end
