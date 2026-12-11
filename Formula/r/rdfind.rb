@@ -24,6 +24,8 @@ class Rdfind < Formula
 
   depends_on "nettle"
 
+  deny_network_access!
+
   def install
     ENV.append "CXXFLAGS", "-std=c++17"
 
