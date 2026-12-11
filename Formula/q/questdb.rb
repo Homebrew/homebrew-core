@@ -1,8 +1,8 @@
 class Questdb < Formula
   desc "Time Series Database"
   homepage "https://questdb.io"
-  url "https://github.com/questdb/questdb/releases/download/10.2.0/questdb-10.2.0-no-jre-bin.tar.gz"
-  sha256 "04998781fbdf3fb96f1112e3fbe8fd22843f490bca46ab6ce2b351c482235498"
+  url "https://github.com/questdb/questdb/releases/download/10.3.0/questdb-10.3.0-no-jre-bin.tar.gz"
+  sha256 "5df59401792856249d2db1a31545e1abe16370d84dfe859e3e4b51ec5482f314"
   license "Apache-2.0"
 
   livecheck do
