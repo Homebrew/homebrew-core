@@ -8,7 +8,7 @@ class PyenvPipMigrate < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "c8039da2e210407f50e3d9cbf8f4b71d0924b11f08d8201a06525e178c6025d8"
+    manifest_sha256 "31f1496b98c2ac7e4ee8f05bf8a3d76d140b0eaedb0b0127191d13e34d3f5625"
     sha256 cellar: :any_skip_relocation, all: "22d0416340223bd3821c6f57f00515c5dff2d92772f0613dcd81ee13730fab6f"
   end
 
