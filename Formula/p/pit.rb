@@ -53,6 +53,8 @@ class Pit < Formula
 
   uses_from_macos "ruby" => :build
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     bin.mkpath
