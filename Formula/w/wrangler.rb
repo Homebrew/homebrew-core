@@ -6,12 +6,12 @@ class Wrangler < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "03f525de8a73057a6d4628eda07cdac5b84f9f5e76c09f34d08113cae5621f20"
-    sha256 cellar: :any, arm64_golden_gate: "6054aca363e62548cb1643675435271e3e0a934a9becd5763e226fb2d68cdf08"
-    sha256 cellar: :any, arm64_tahoe:       "6054aca363e62548cb1643675435271e3e0a934a9becd5763e226fb2d68cdf08"
-    sha256 cellar: :any, arm64_sequoia:     "6054aca363e62548cb1643675435271e3e0a934a9becd5763e226fb2d68cdf08"
-    sha256 cellar: :any, arm64_linux:       "8450869d41de9601d7ce42626433dd06e65530acac57b2fbfa8399b4535d643a"
-    sha256 cellar: :any, x86_64_linux:      "5ebdb6526499cce49c2f3d452808281ecc7fb45c22a08151c313bb6f5c9f38e2"
+    manifest_sha256 "0d386fcad29a37108f1165c51acebed4790ede41dad99340a9f27e818f74828c"
+    sha256 cellar: :any, arm64_golden_gate: "760cc1be444b0c2b4a10b440e1d9cb9a35ea64eada33a78121d02ee979b7c078"
+    sha256 cellar: :any, arm64_tahoe:       "760cc1be444b0c2b4a10b440e1d9cb9a35ea64eada33a78121d02ee979b7c078"
+    sha256 cellar: :any, arm64_sequoia:     "760cc1be444b0c2b4a10b440e1d9cb9a35ea64eada33a78121d02ee979b7c078"
+    sha256 cellar: :any, arm64_linux:       "7e6fff5fc7b93063134ce5614de985f733007518673f8234f605b087119ef7b2"
+    sha256 cellar: :any, x86_64_linux:      "14a4c8ed088deb267777982796359c85850517da418d7ec275096d57cdf66588"
   end
 
   depends_on "node"
