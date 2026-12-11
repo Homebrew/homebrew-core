@@ -3,18 +3,18 @@ class Virtualenv < Formula
 
   desc "Tool for creating isolated virtual python environments"
   homepage "https://virtualenv.pypa.io/"
-  url "https://files.pythonhosted.org/packages/47/77/f1cb571f5845aaa6ae7a846a9a3b8a1b16d7050efdf202895268a13a58a5/virtualenv-21.17.0.tar.gz"
-  sha256 "8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144"
+  url "https://files.pythonhosted.org/packages/f3/e6/d81ef0a04c9454a33aa5bed212a3703a0f6029468b3504ed9d85357e6eae/virtualenv-21.17.2.tar.gz"
+  sha256 "705728cafe7709f4bf40c59fe5d59d30e7c8defc546ae04a331b8a5222979c6b"
   license "MIT"
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a7de816056248be23af7a915a5c623f93022193a52a681321620602f60c90ccd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c2e71b73ab046b53b1d64c7469c2292060003cb1bd50e257fa255bbf3adf7d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c2e71b73ab046b53b1d64c7469c2292060003cb1bd50e257fa255bbf3adf7d4"
+    manifest_sha256 "fd3c8b4c7b72f4fccc62f0db0c16d9838fbef5e6bc8716e37c7fdbfcddf8e233"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d398cb9ea7510f2494fd0af8a7214b88b73cd6961158e813de35ec8a298d577d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d398cb9ea7510f2494fd0af8a7214b88b73cd6961158e813de35ec8a298d577d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d398cb9ea7510f2494fd0af8a7214b88b73cd6961158e813de35ec8a298d577d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c181a618c7557df93a9ee1e7e4336700ab8b79b06875587bba4a6bc98e860b68"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c181a618c7557df93a9ee1e7e4336700ab8b79b06875587bba4a6bc98e860b68"
   end
 
   depends_on "python@3.15"
@@ -25,8 +25,8 @@ class Virtualenv < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/78/e9/5f5cb2638fb4c01226e0077354612cc4662bc41b89dbb4d7e9f9a2faa7b8/filelock-4.4.1.tar.gz"
-    sha256 "d56f9fd017c8ca443c70e44615f6c7f02d7396d302520ea9f8af01ce646fc28b"
+    url "https://files.pythonhosted.org/packages/7c/39/51b235d04c19e43a3ab4c5ea5176449aecdb42d67ecbc0ea6cd212b4941b/filelock-4.4.2.tar.gz"
+    sha256 "e7b6e583ddc6ed5c6989122d4d01ce7b3f7a7fbcf1399397cb6a35b0bec849ce"
   end
 
   resource "packaging" do

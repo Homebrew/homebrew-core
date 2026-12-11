@@ -1,20 +1,20 @@
 class Noir < Formula
   desc "Attack surface detector that identifies endpoints by static analysis"
   homepage "https://owasp.org/www-project-noir/"
-  url "https://github.com/owasp-noir/noir/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "e927dabd0585bff1b4e040572e0ae59565c87fa86d239419aff623a34bceb757"
+  url "https://github.com/owasp-noir/noir/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "50df85aeb8d191e8bd76b92478e89bc25e3247c285421634530fdb3a7f594337"
   license "MIT"
   head "https://github.com/owasp-noir/noir.git", branch: "main"
 
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "c2211e645f88a8b7dbcb8356222ed4d080a55061ddfbd1b1576b149519a89e35"
-    sha256 cellar: :any, arm64_golden_gate: "157d2ae43c05442a23ef70517e3c0ea9af76793c8bbde62d7007dce4705c9d57"
-    sha256 cellar: :any, arm64_tahoe:       "fed8a2f9a97392ec4010284078c665a58b02fd007ba79ac06d269978a10dc14c"
-    sha256 cellar: :any, arm64_sequoia:     "44f296f43d069b157410b90cb11597b5fbfc673d599632d5deaf866094f9feff"
-    sha256 cellar: :any, arm64_linux:       "5a19674ffe096c5ef32f04f9f4d432dab14423a2fa0d7f73af3a519cf03de768"
-    sha256 cellar: :any, x86_64_linux:      "66423aefc545487bc92284e1323ff4e1d3a1584299803633ae33f700974665d8"
+    manifest_sha256 "05ca01f505c12f765339e39a9d45a0258abea0e3092c621e8ee5a401a726066e"
+    sha256 cellar: :any, arm64_golden_gate: "ced06209a1b32eb42f65dc1ed6c2a2fa366311e998b88b85eacd0f57a22861e5"
+    sha256 cellar: :any, arm64_tahoe:       "499e3d579c817e898b52e11cf3eff7c5e265ced3cd11cbc7ace6be8c7e4784b2"
+    sha256 cellar: :any, arm64_sequoia:     "2f5c07f64d253cc9d5a366e1a385a1bddc4f322a30e79daa250b5d31331b2e26"
+    sha256 cellar: :any, arm64_linux:       "b63b56b01e4185b9f68caf173e4a3a87f040c0153d9949d8948ab166fdd25ab8"
+    sha256 cellar: :any, x86_64_linux:      "974bb3af0ad99cd510a328e1ae8087c8978429f03f69702380d58db22f6afacb"
   end
 
   depends_on "crystal" => :build

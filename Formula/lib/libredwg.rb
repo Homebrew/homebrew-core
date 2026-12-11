@@ -7,7 +7,7 @@ class Libredwg < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "30db1d1d9211599dc9d478275b74731610e6306d2139e10af6505787f7d48c7c"
+    manifest_sha256 "5ab98b166f847b7ec6e849a40345a7414bfa829741812163169d5f260352431f"
     sha256 cellar: :any, arm64_golden_gate: "5aeddca5b226abc1514ae35d58d152c9c2ffaaac29c516fce2414dfe4b6e4b3f"
     sha256 cellar: :any, arm64_tahoe:       "1f9851ec9c6ca2568d08103a2553384845f2b5b8736844591d14542440cb5293"
     sha256 cellar: :any, arm64_sequoia:     "1bd96cc918ad05f71961a904a31dc7b9a48b80bc77d4270777a70d3e7e2ffd4f"

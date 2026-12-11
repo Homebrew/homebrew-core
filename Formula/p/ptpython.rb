@@ -11,7 +11,7 @@ class Ptpython < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "dcfdffacdf5c795208cbdce5cadb7671709d7a14f7d8e220b70e63ed17479cab"
+    manifest_sha256 "cdf19998fa61edfc3c506e46d1a21b49781cfafdc643a547119d32ad9938cc26"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "87e04d534b33b4c7ff95ead0a062d651ed0e0d31278bc9b21c04ba3d0452b660"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35b0f4d37c8fe8f11ec6197f21898ef6cc650b92fb8952be95249effefed6299"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc207441f3f0e23e22ae149b0773e047ec83b746fc86e83616326abc430b20e1"
@@ -50,6 +50,8 @@ class Ptpython < Formula
     url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
     sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -11,7 +11,7 @@ class Whosthere < Formula
   end
 
   bottle do
-    manifest_sha256 "555f83f0ab07b341cfb26c0f0bf3a673c6f2342103e61f24cd758d4ec354ee53"
+    manifest_sha256 "d98b1703df2c5b1131c286ee2272de513b0686663326ad2370091f98972ad1e6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "36275c0ef5c5591103b816b7113993651e8f131db4206437a9ed090927a75abc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "36275c0ef5c5591103b816b7113993651e8f131db4206437a9ed090927a75abc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36275c0ef5c5591103b816b7113993651e8f131db4206437a9ed090927a75abc"

@@ -7,7 +7,7 @@ class Fn < Formula
   head "https://github.com/fnproject/cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e611ed1854645767477d1a2e2688e0bbccb1feb9f76c412ef57d10036ca75f76"
+    manifest_sha256 "7a6bcf40af7b05e631c4753dc7c28b3a9f171a0060024790a8f0785e9370fe1c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b9782cd4bc78e47e290165737b22a632a548c8613dd86b3cdc0f88278a1aea0d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b9782cd4bc78e47e290165737b22a632a548c8613dd86b3cdc0f88278a1aea0d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9782cd4bc78e47e290165737b22a632a548c8613dd86b3cdc0f88278a1aea0d"

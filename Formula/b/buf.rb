@@ -16,7 +16,7 @@ class Buf < Formula
   end
 
   bottle do
-    manifest_sha256 "24deba3ec3bcc973639bd4da8273159a932b8652c982270c0c6fc525918db547"
+    manifest_sha256 "0486329c686a49ab4d498529df1375379166dbe83943e0b8ef2357a8075d82a3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbfa74c2aca9259bdf0026f28d1b9cbf8cfc3a042a0af109c2005e1a0aed392d"

@@ -17,7 +17,7 @@ class Glib < Formula
   end
 
   bottle do
-    manifest_sha256 "4f4741b5490d1f600dd91a4450c60100cf79e59c1ce6cb0b36eb3137cd3ee141"
+    manifest_sha256 "9e846dcced39edba20995b12d321b6a3ae04bf00144fae59d6a39c0daf37b8f6"
     sha256 arm64_golden_gate: "ff7ee35893db3adf21e2b7cf7e98d62e105b0fea948e8338b5f02ffb3d076930"
     sha256 arm64_tahoe:       "4ead3a7743d291c1ce010e9033b528c687b31035d6b737ec4df5ca2d20b63d0e"
     sha256 arm64_sequoia:     "dd40f39cd7e7f58755022628bd75ff0a38fc18b92090339a99251f006cec2c15"

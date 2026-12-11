@@ -10,7 +10,7 @@ class ApacheArrow < Formula
   head "https://github.com/apache/arrow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2431ec8a498905da0b292601072739c578bdc05bdfdc2e4edf170d548a359c9c"
+    manifest_sha256 "cfa76f8c2c44e615d820b545ebd2cb9db57374792eefafff7f4d25825b2aed4a"
     sha256 cellar: :any, arm64_golden_gate: "93eeb0cec4df51e401d39c644fd17ccf22cabc5e76199e68f1f911437b27a62f"
     sha256 cellar: :any, arm64_tahoe:       "0410ba2a8d5b1e146c6b5c592da7acc2ec372308ed6cf2878759b58cd734074d"
     sha256 cellar: :any, arm64_sequoia:     "08db6564f370af18ee87bb5f243a058bc33e872a06b1902c4fb5da01e5eedd17"

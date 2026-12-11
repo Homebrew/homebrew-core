@@ -13,7 +13,7 @@ class Clipper2 < Formula
   end
 
   bottle do
-    manifest_sha256 "5b4abc3e3afe3ba5425f9e2a39c3dd759cbe45c312e8c2cbd3e3a14041f0cdbc"
+    manifest_sha256 "588c447c7cb726b82b318ff0a89021b60b481286056eb7a8ab7ff424e730b5f8"
     sha256 cellar: :any, arm64_golden_gate: "fb32201109421db5eb973276c8f300a99db0ba1268f3343d0618579b52c3acd2"
     sha256 cellar: :any, arm64_tahoe:       "ca055f3774648c1badec09aa48ec3940e94cb176406de6eb2766c7942c93d7f7"
     sha256 cellar: :any, arm64_sequoia:     "7985e6711530ac376064567e760595351a15f8003260aeb0f798a5b2ce507192"

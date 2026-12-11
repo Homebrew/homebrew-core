@@ -7,7 +7,7 @@ class CondaZshCompletion < Formula
   head "https://github.com/conda-incubator/conda-zsh-completion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "633a018258a835ab8220d4ac4b6d1dd447fec4a82a20710f22052b4525b1539a"
+    manifest_sha256 "d31c13a5f70fedb8a0301e2536eaa228bb6a00ae8166135c1c34f2e9e73ae526"
     sha256 cellar: :any_skip_relocation, all: "e960cb656df12a852dc6861e660084b853f1eeb3ab3acd8569d78ccb23f699d4"
   end
 

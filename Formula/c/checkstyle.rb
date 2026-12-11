@@ -11,7 +11,7 @@ class Checkstyle < Formula
   end
 
   bottle do
-    manifest_sha256 "304af538f1776ae2cadaf97f02f557d1a00983ad5fe0255c2f8e1c8678e97555"
+    manifest_sha256 "bd542da6f0d5c72c15e0b2da65d1eb8bae7840af538340d61a30b055c10cddf3"
     sha256 cellar: :any_skip_relocation, all: "8fd10c68d711a7f5af5ae8023f5321c81a0ab606dce6a0dd15d08b7c2542c306"
   end
 

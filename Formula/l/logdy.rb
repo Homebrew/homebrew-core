@@ -1,18 +1,18 @@
 class Logdy < Formula
   desc "Web based real-time log viewer"
   homepage "https://logdy.dev"
-  url "https://github.com/logdyhq/logdy-core/archive/refs/tags/v0.19.1.tar.gz"
-  sha256 "71398032f91dc9b8e018da72b8d806588500cd7ddc006b03160d0adf5c4528b5"
+  url "https://github.com/logdyhq/logdy-core/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "7366db515e31545aa0320eca6ed88597a94b6228a5ed56d4cdd6b6d3df0e434a"
   license "Apache-2.0"
   head "https://github.com/logdyhq/logdy-core.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b5198e6e39457c79fcd41ade423ff355c991b6a9439e742a592eaafbf4c9ffdd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4174435fc6fbb3e8eeecb82c0a3b23e889c2eea5225a63c27d3b051dbc999c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4174435fc6fbb3e8eeecb82c0a3b23e889c2eea5225a63c27d3b051dbc999c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4174435fc6fbb3e8eeecb82c0a3b23e889c2eea5225a63c27d3b051dbc999c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a594846b0f1dec516fae68fbf02c4b6063f5e0f40e19fc4a0e5c94ec264dc81"
-    sha256 cellar: :any,                 x86_64_linux:      "c2544f90cf5857cecfe1c91ce4a814f2ca64ffe86ac56b9be2bfe30e2b117d2b"
+    manifest_sha256 "04dd21263e93574857d62c25c234078c323ce44d875cc86cee7fa4e1a8ec1141"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f8086fbfc5c9464e329865a137ddddeffe09ebc5f67b016a6bc6c2c4124017b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f8086fbfc5c9464e329865a137ddddeffe09ebc5f67b016a6bc6c2c4124017b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f8086fbfc5c9464e329865a137ddddeffe09ebc5f67b016a6bc6c2c4124017b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a71a184896d838b807fd41058a833f1e33f1f4c76c1a037da2258b75a86313a"
+    sha256 cellar: :any,                 x86_64_linux:      "27b4e121e4d0111882c9a561828a8be3c4bb1ae9a0d8c109bbec7b7c85210202"
   end
 
   depends_on "go" => :build

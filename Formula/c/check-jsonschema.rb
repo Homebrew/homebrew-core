@@ -9,7 +9,7 @@ class CheckJsonschema < Formula
   head "https://github.com/python-jsonschema/check-jsonschema.git", branch: "main"
 
   bottle do
-    manifest_sha256 "47ada2c3943a4c51d1e798b6e6706ffc7cf6a0c950eeb906b8578b550dcc4534"
+    manifest_sha256 "ca8e63163e380b7f49c4a677b981b28b679a9fca8f298260507ba07703a92194"
     sha256 cellar: :any, arm64_golden_gate: "fb52fa54614f18f8b208c852f625f4c4001221a736db8ddd14423ea8ac131c1e"
     sha256 cellar: :any, arm64_tahoe:       "8ca1eae809c7d43fa6f25d017c47c261b30a2fdef9021777c45a8c4502aa5821"
     sha256 cellar: :any, arm64_sequoia:     "5d33978378cbf4cc721cd1af9f96bfdf30ef3072a3d34eea7a7a36fcf250397a"

@@ -72,6 +72,8 @@ class Nvi < Formula
           "patches/31regex_heap_overflow.patch"
   end
 
+  deny_network_access!
+
   def install
     # autoconf 2.73 selects C23, which rejects nvi's K&R definitions and `()` prototypes
     ENV["ac_cv_prog_cc_c23"] = "no"

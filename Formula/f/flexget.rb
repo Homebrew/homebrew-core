@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/da/0c/ddee5182ec0796746e2b5b381ae00848cd08cfb5ed550f6fc8b2895b74df/flexget-3.22.19.tar.gz"
-  sha256 "af3a3936972f1a497899fcba92dfad652ee76a209abaf4f37316f6d54282f0f7"
+  url "https://files.pythonhosted.org/packages/9c/0c/8ed2375355768e92d62444a456d1fabd69895cc4481b6a4d0616ff7a6d01/flexget-3.22.20.tar.gz"
+  sha256 "e7233259a2bf61fc1655b2b72b7ff0bbf1847f1dba0e0c75d3222d0877b9c274"
   license "MIT"
 
   bottle do
-    manifest_sha256 "f95a9960de5a797bddef526f8fee545befe143ac0524382ad4c302623822b745"
-    sha256 cellar: :any, arm64_golden_gate: "f63222d0f1d74a380d05693258e6d0676d2776a90338095f3fab808a309dc200"
-    sha256 cellar: :any, arm64_tahoe:       "436403de8714d1e654763f29c5aae679300fb32112ddba8cebb2a5aa5844a10b"
-    sha256 cellar: :any, arm64_sequoia:     "d7ff50dd6ee3f95d4b2391fddff75010ed67016aee8aeadca948e8c0f5898f13"
-    sha256 cellar: :any, arm64_linux:       "497f4c542951937bfdd8df5f5de57fc2d4dc719b2686f41ddcb0d5cd316e28ab"
-    sha256 cellar: :any, x86_64_linux:      "774e79d8d5cd0f727b51a43d1cab219c2a30588279aba5e5ce105711a5c4b1e7"
+    manifest_sha256 "3d0453d9954a4c746d7f614c4e514dc10d2fe7692c3dec0226ff5ae9cfb06b26"
+    sha256 cellar: :any, arm64_golden_gate: "e68b5edf44d8a6e80cb424ec04fe9d6674d891939a51b40793b1df41c789bf11"
+    sha256 cellar: :any, arm64_tahoe:       "35a101e0b853291665c3aaa049045c65b00b1c44879bdf69ec1e78be5772f8c5"
+    sha256 cellar: :any, arm64_sequoia:     "885aa7f8cabd0939dbe2b51e0e385b5aa38f74855414944cf6221e555260372f"
+    sha256 cellar: :any, arm64_linux:       "9ff564568fbe610682d88e66761093bc0e5cd2b4475ce690f4b75950873d985b"
+    sha256 cellar: :any, x86_64_linux:      "e8d3b563bfce3c5b80c6fa44c4a166c74d351c4299dc09f39bc2805b04cf6d55"
   end
 
   depends_on "rust" => :build
@@ -94,8 +94,8 @@ class Flexget < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
   end
 
   resource "feedparser" do

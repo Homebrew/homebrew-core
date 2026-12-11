@@ -13,7 +13,7 @@ class Kubie < Formula
   end
 
   bottle do
-    manifest_sha256 "fecf234f3ffd81f98a467c03c69ed86e85244aa6d0f62f37a688ce04498a1412"
+    manifest_sha256 "6bb85c5d44682075285087a9c7f8c29502277a9f5cefb844093b98291830b4b7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7220d51fdd72c7459d981e8fe3249acdb02a2ccac329f94a53e757e4599df2ac"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "13dc174ea662393453963713fed28d32bb896de9219427c77b42993cd118fa4d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f034ae22e3e5804328d6c09bee1c5a6142f90a26b38cceb58bd0911d2776fa61"

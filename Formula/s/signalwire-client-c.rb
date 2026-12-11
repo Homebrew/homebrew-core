@@ -7,7 +7,7 @@ class SignalwireClientC < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "37573e070198eafce5f6c126f77255c910e37997806b8813410e5ff1d4e90947"
+    manifest_sha256 "066f59ae011210217ac9a44a7f36e43e44a424f448494a4e7153b66c48f97c3e"
     sha256 cellar: :any, arm64_golden_gate: "8c31330ccb9cd50213220968b94849caa6da9d6a4d15b8a4e87eff08f625b89b"
     sha256 cellar: :any, arm64_tahoe:       "38dcc2fed510be5a934c16acf00f2ec7b693ae1dcad2a070980956ed421676ae"
     sha256 cellar: :any, arm64_sequoia:     "0fb0887338fc85b4e3e0527628bcbac9411310513b6c0a911bfc75d2eef2b09c"

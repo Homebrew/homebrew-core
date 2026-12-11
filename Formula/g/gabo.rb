@@ -7,7 +7,7 @@ class Gabo < Formula
   head "https://github.com/ashishb/gabo.git", branch: "master"
 
   bottle do
-    manifest_sha256 "55097e5007382affca6fad26dfd19d01e21d5278ae14c19e8528a208fdb6a1ea"
+    manifest_sha256 "5756fa8cd0bfea1ff8d2a4744f31f23eae7f65f8ac1dfd82b8fca07189a2b331"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea110e45838b9f038ecc508cd1ef04092329b29ab4eccb02b13113ff40ceb7db"

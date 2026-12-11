@@ -15,7 +15,7 @@ class Foundry < Formula
   end
 
   bottle do
-    manifest_sha256 "18d94d1259ae88217cd937a9b03ab49dfb20225820d62bef46f2b819fdd02a94"
+    manifest_sha256 "239d1362fab267b79bcf5095b596052b1b06f1cd30201bfbd1d53e6f8797ec11"
     sha256 cellar: :any, arm64_golden_gate: "cc34b617ea2474849d87b1f742489b15f98aeaad6bf754cb80ca068c66577f6e"
     sha256 cellar: :any, arm64_tahoe:       "7a6041cc0546a7c416e4ede1810d0f7cd2675c10218231881f8ec23d72164467"
     sha256 cellar: :any, arm64_sequoia:     "a8c2710de2fec57dfe62b377162f2e2e6c380e98af4d7d4c9d8eb160446a353b"

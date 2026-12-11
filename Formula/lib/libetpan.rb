@@ -8,7 +8,7 @@ class Libetpan < Formula
   head "https://github.com/dinhvh/libetpan.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4f4287eb3e17c42a7febfde69689b0c4563b6edbccb260dab729a5e3f2f64549"
+    manifest_sha256 "71bd39a162a2fc7945d3683abc57a44541b46729bc31b2f7bc074b61587043fd"
     sha256 cellar: :any, arm64_golden_gate: "f54cb00f9dc9aad2869255dc52313706cb6556fdf1dc29a2c059489df5861fb5"
     sha256 cellar: :any, arm64_tahoe:       "1495a0ea86e30d9c7e9d26783df0fe0f2e61ce2063863d018a397fedea79110b"
     sha256 cellar: :any, arm64_sequoia:     "d1070fccadc0ee59eaf8d81bfd6fd5945788820973ecdc939b1b68db5f4be6ee"

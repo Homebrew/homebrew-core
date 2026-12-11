@@ -1,18 +1,18 @@
 class Pscale < Formula
   desc "CLI for PlanetScale Database"
   homepage "https://www.planetscale.com/"
-  url "https://github.com/planetscale/cli/archive/refs/tags/v0.361.0.tar.gz"
-  sha256 "0889594e8cbcbdd319b7832d36a68e3a7db0fc39149426171643f690ee131424"
+  url "https://github.com/planetscale/cli/archive/refs/tags/v0.362.0.tar.gz"
+  sha256 "ba4754a44c82eeae5ef6cc027830cf4186feaa8b363d0f5d88d402be19d5b757"
   license "Apache-2.0"
   head "https://github.com/planetscale/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "da3ac92ac512f4ef167c4c2b67bc090f0bb848db6ae7af5d625ea470b45741f0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d018301b52a9c93258587ec845adce10c635a709b6a3a3baa33915b4e586867"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a6845e39d866db3cef3294a1cce274e9624123e1675cce610a45bbd4681a460"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f546e98c3e1cb19a8d7b6420a5130c18cdde61ef6131abca6e2ea320a396ed3f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b7ad6ba18b17bedb193e7be5511a52e5a7ad7f9b6852b8c4ff0d0857a263c1c5"
-    sha256 cellar: :any,                 x86_64_linux:      "95ad1062cd9c6e45f36ba5fef68f6aa3b9e14d89a8e70dd92616208b0589094a"
+    manifest_sha256 "da0e8dc6ae4fe2bf936275361da0f9d6b2e8f478d24190394c575ee3ad84974f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d812416e1efb3b1db5b595c2076091a0c6240fe74d04c983b5606c2fb689504"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2264c9d4e77c8dc063682295cf9b5c0bfe3f8e62f95c697add14659b8746129b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d1dae0dcb7f1fc69bc5177fccc22d8dbfa95da8d1376f3a743573bc93422c97"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "38e2e1c3032502d6adbd9e09955befbf95c25bd74ac5558cb24bbf393b1143ee"
+    sha256 cellar: :any,                 x86_64_linux:      "08ef90a91dc2148c7ab75f92aba0aeab6a40375334e44b91439cebee1ce463b7"
   end
 
   depends_on "go" => :build

@@ -12,7 +12,7 @@ class Pcb2gcode < Formula
   end
 
   bottle do
-    manifest_sha256 "53bac47a19e7f5c9d7fdfb0ca5cd93471d9296ac9c68c7dd9099a3c6b9d18b19"
+    manifest_sha256 "ce73daefee643cda01c197752b087885f5cd20d4e61d811662b061e33d54b305"
     sha256 cellar: :any, arm64_golden_gate: "1e539e4140c67de3878df64924d2d57b812a56ce78fb87218050a55fc7568a2f"
     sha256 cellar: :any, arm64_tahoe:       "82b806aef71b91a85d6822f5a74c01a02fddeaf97b44fe3bf053b7245724c936"
     sha256 cellar: :any, arm64_sequoia:     "754b9fc3ace9835df97c70a48d745a7dea4f5c5a505fe336ca54cdb5747f1486"
@@ -30,6 +30,8 @@ class Pcb2gcode < Formula
   depends_on "geos"
   depends_on "gerbv"
   depends_on "glib"
+
+  deny_network_access!
 
   def install
     args = ["-DPCB2GCODE_USE_CCACHE=OFF"]

@@ -24,7 +24,7 @@ class WhodbCli < Formula
   end
 
   bottle do
-    manifest_sha256 "009bb593c478b3cc9d12b3ed6afbaa0b8fdc61916f658de1131b7b51c9487d80"
+    manifest_sha256 "b039cc2103300e0c439466c7f8185df82480c920537ed32767d67a2700c245d4"
     sha256 cellar: :any, arm64_golden_gate: "3c82c98737fa2fcc8f0ea596f037fe3f84693d1a102fe6478bfdc5222af66078"
     sha256 cellar: :any, arm64_tahoe:       "3975a3c8b22ea7bea4efb50dd8ff5bef3d4156823712aed7b7aa07f9099efdbf"
     sha256 cellar: :any, arm64_sequoia:     "e1fcd167cc4c1f8d83d6927ef3bab4526b51a3ca0957cb9eea7aaa0e34935e5b"

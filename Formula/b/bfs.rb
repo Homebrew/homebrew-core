@@ -6,7 +6,7 @@ class Bfs < Formula
   license "0BSD"
 
   bottle do
-    manifest_sha256 "10b6aac1945f8f38ed7f6724bc251ca26795cbaee4c0b6c4953c4485d0afea3b"
+    manifest_sha256 "f296c5c2955877b0b83c42e7e7a0f3337da64ea5e3e44e0a2b6c79fa11f5e046"
     sha256 cellar: :any, arm64_golden_gate: "365160b2d4d45d2dcdce00877fc6d564a56a2ec3257eee574dcd0f9531e958ff"
     sha256 cellar: :any, arm64_tahoe:       "809628e23c215f9eeff039b46deb44396308443129cc25821be473ac19bb4b5f"
     sha256 cellar: :any, arm64_sequoia:     "2d65189b04f927877b28c277dd7f94d6c6b71d80d2243de3c43d797f47e21437"

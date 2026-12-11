@@ -12,7 +12,7 @@ class FluentBit < Formula
   end
 
   bottle do
-    manifest_sha256 "b15e2ddcb4a54d5bb0eb7ed1b70d3441545ad7b72c60f8b1c325da4d3bf089e5"
+    manifest_sha256 "618f65b7558c7f7ea76dcfa0bb4a26147f73812e4528d93806c493e1402fa08e"
     sha256 cellar: :any, arm64_golden_gate: "0d9907580395e9a617d9512aa54768c1196901d19be8662163a07b14770e0202"
     sha256 cellar: :any, arm64_tahoe:       "6853085115371188265833d1a29703df3aa8a16ea67f728d1725d385f688c3d7"
     sha256 cellar: :any, arm64_sequoia:     "4ec2586cd208b2d1e10318e1657e4b2716c01c93761936ad7bbdb22989b8b7f3"

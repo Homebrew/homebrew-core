@@ -8,7 +8,7 @@ class Guile < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "7efb5f12077c0c0f665c1f5e9c29671c625a191ffb1b204c2bebe6dd83394bdd"
+    manifest_sha256 "7ecba784272b520e1ea5a0177bb8edb199ecaab3c39ae0749878200d530aa0d7"
     sha256 arm64_golden_gate: "d9961dd7ff57d10025a663d5edc81bbe443a944c9eb0d0357e60c7f5953e2eb1"
     sha256 arm64_tahoe:       "9094414aeaad5518fb86a166b29337082b124bd67cab7d835f774e665198d1cb"
     sha256 arm64_sequoia:     "c5ed470afe2a42dac0640e1d4a7e0cd34a1a06b3b4b7d107d12ed3b49687331f"

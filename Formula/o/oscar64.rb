@@ -6,7 +6,7 @@ class Oscar64 < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "248fc21c92d65344456d58f9f9bb523b396644aa43ffbd7147329b96ae325215"
+    manifest_sha256 "b5f8c54f31f3828acad95af0828a15fe527bb4eee07928d5648fb07d915415f8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "effaa36cb9a1fb43b805aab642750cd39d8ad57a3e8af2d3887e40692e50e634"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "58a9616ca44ab74c0ac1a31f0666328193c92c2ed7580ee7bcacb992c36c3648"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "55dcde508a9f5ef2f7774bace7d0192b536a14c1175dbabe4b8330b53f9500f5"

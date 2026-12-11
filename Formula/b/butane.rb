@@ -12,7 +12,7 @@ class Butane < Formula
   end
 
   bottle do
-    manifest_sha256 "5c07c57cfcf4183dac208c33ec8f1f0560f2cafef16f0588437bbf83ee924a70"
+    manifest_sha256 "3909dfe9913f822083c8c599e7a15c22c44e8469c0f041b573315ca41fe4972f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6fa01310a34c27563015629b237b79be4ae16150149779d2605bd09346f03950"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fa01310a34c27563015629b237b79be4ae16150149779d2605bd09346f03950"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6fa01310a34c27563015629b237b79be4ae16150149779d2605bd09346f03950"

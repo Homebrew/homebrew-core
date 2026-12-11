@@ -8,7 +8,7 @@ class Cminpack < Formula
   head "https://github.com/devernay/cminpack.git", branch: "master"
 
   bottle do
-    manifest_sha256 "91d7c52cbce1a61d96aea538ed2b49306ca06623eaa4bae50d64efaa39c2bb74"
+    manifest_sha256 "26e09efcf1c294e1b12e2649fe773168df091176b0fa99d580273585b03541f0"
     sha256 cellar: :any, arm64_golden_gate: "18a60e267697f7556b78b776e55968d1e5adc7eb8f2f5259d96ad4a410af330a"
     sha256 cellar: :any, arm64_tahoe:       "3ac84c4ef83cff7ceb7fa742edf14fb0970b8a63489989405af5aee05bea427c"
     sha256 cellar: :any, arm64_sequoia:     "ad9feca5fe9f0fe387c473f52fc30d610e2b2989aca56749e9787190dcbcad87"

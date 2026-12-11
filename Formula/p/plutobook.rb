@@ -7,7 +7,7 @@ class Plutobook < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "15727a6e73de70dcfae863646cb437b4fb4b715c9db4ee56cb0274f3bc42f884"
+    manifest_sha256 "f7da1080363ca3de154fd7e2c3c3bf12f9219e96cbdfc4d82b05ba3381842c44"
     sha256 cellar: :any, arm64_golden_gate: "10d29b7503f307bb031392978ac945e1c1bc15a419b3222d04c633bcacbf8bc9"
     sha256 cellar: :any, arm64_tahoe:       "e6e8e7bdbc8ce49c7addffc292d078a993f1a922d87fadb634f33a153c8e53a3"
     sha256 cellar: :any, arm64_sequoia:     "cae41530e60c1e5291c775b85c9f4c234221204e392bdde0eecf35e58cc21166"
@@ -45,6 +45,8 @@ class Plutobook < Formula
     version "9"
     cause "requires GCC 10+"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

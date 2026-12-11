@@ -7,7 +7,7 @@ class FormatUdf < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "4a027b21b808b66af2c10316962f050ce0f1a575b41e2b52dd847b170ca527d7"
+    manifest_sha256 "099a008c93363aede6fa4b9555be1b9812caab2c0558641af785e99f879c93cb"
     sha256 cellar: :any_skip_relocation, all: "ba8a2952eb6a60e6660c71d6054d6a0adc3d450d5532ef270f2849a0fd13849d"
   end
 

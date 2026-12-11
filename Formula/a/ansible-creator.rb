@@ -8,7 +8,7 @@ class AnsibleCreator < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "01401aefd8266b9cfc5ffe399c109988321514e5794f92f0c7bd3b8a15e6423f"
+    manifest_sha256 "8ed38fc74723e54b3331e8fc476bd1d4ef5c099f223a36d16522d8fa42cdec9e"
     sha256 cellar: :any, arm64_golden_gate: "a06c56830f4e80a897592dcc5d0b5133a86407e5e94685ed49a54522d6258041"
     sha256 cellar: :any, arm64_tahoe:       "ae1aaa9fb50b059bea890db1bf239667e3a136d139b746ce78b37f29a1078162"
     sha256 cellar: :any, arm64_sequoia:     "ac9bd31506abb9d5abc31043d7447f01c97a306677a2df6c1e4e031b459c9211"

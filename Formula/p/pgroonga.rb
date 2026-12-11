@@ -1,10 +1,9 @@
 class Pgroonga < Formula
   desc "PostgreSQL plugin to use Groonga as index"
   homepage "https://pgroonga.github.io/"
-  url "https://packages.groonga.org/source/pgroonga/pgroonga-4.1.0.tar.gz"
-  sha256 "0ce8d58e73820bb74e82882afa58d6c0c5c46d43ae8349c6fc05c7097b85ee40"
+  url "https://packages.groonga.org/source/pgroonga/pgroonga-4.1.1.tar.gz"
+  sha256 "2cf255a8f8186138a44ea60d45a579aec1147a33b11785c2b77a186ebe443d91"
   license "PostgreSQL"
-  revision 1
 
   livecheck do
     url "https://pgroonga.github.io/install/source.html"
@@ -12,12 +11,12 @@ class Pgroonga < Formula
   end
 
   bottle do
-    manifest_sha256 "8b958e1a74cc32241c807e8f4a699be6a8e2122c670eb8f0dbe001f6b20e9ec2"
-    sha256 cellar: :any, arm64_golden_gate: "7456e19a4e05a06577e76d33a1fe7d03e43751ed1fe228409e5122f27056234a"
-    sha256 cellar: :any, arm64_tahoe:       "c6306ee1a33ecc9e370ee4378b7f5ecf0299693a6f2e97f32920b52f342d5f8a"
-    sha256 cellar: :any, arm64_sequoia:     "19b670dc2329979ea9527e11e58b13be84e5eebbfee81d065a09dea21eae63c7"
-    sha256 cellar: :any, arm64_linux:       "5871f25c697ac3d84cc79ed163a7c35077fd99abf0e6698712c0918223459ec9"
-    sha256 cellar: :any, x86_64_linux:      "1f157121de9eb115b7e6bf90ed6fb284dda87cc230c85c261f157791f1828545"
+    manifest_sha256 "33ec5f929d6962397f8c4d6c484d0f7a8416b516f1c20a4f05406b60d1e5dcf4"
+    sha256 cellar: :any, arm64_golden_gate: "44ff8ec9f75573f0a8534be98307fa96ea67e56b3e9743979db1f562bc764ae4"
+    sha256 cellar: :any, arm64_tahoe:       "fb7c6daa04cc4bdf2e06c4be91031b0fdfe319ab65c18149c6469a09ec78e8eb"
+    sha256 cellar: :any, arm64_sequoia:     "e2ea5045755ed8cdbfb94823a56ea68f7d461e58549c21eff61708f4ee024c09"
+    sha256 cellar: :any, arm64_linux:       "aa4d61da2c3173921a6d970ff7393d66fb02eff4e5771460ef716d3dc8204b11"
+    sha256 cellar: :any, x86_64_linux:      "4d35cb182484c23691f0a3fcd65caf58fa72a4dd0680de7403cf7be042c0b071"
   end
 
   depends_on "meson" => :build

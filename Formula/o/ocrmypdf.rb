@@ -136,6 +136,8 @@ class Ocrmypdf < Formula
     sha256 "55136df18a9dd09fec36d1ceb77965f3108de6d86c338b3825feedb0730d84b7"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

@@ -15,7 +15,7 @@ class Massdriver < Formula
   end
 
   bottle do
-    manifest_sha256 "29486c607e6f78e7f06aadc4bb3ba75cdb7bcba23b930add1b451b2309ed5855"
+    manifest_sha256 "0f86d1191f2f80a79052ab1bd6b0649e3b08a75c8387d9f092521578889a9e93"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"

@@ -11,7 +11,7 @@ class X8664LinuxGnuBinutils < Formula
   end
 
   bottle do
-    manifest_sha256 "0b9ad4febc08a36a84fef8f68efeabc9eefc3c383779dc8ebe66463cc8ded183"
+    manifest_sha256 "f8235980bd79531b204b11a10ddf374e494f8a11b7beb30b85dce74515585121"
     sha256 arm64_golden_gate: "9008e8c48cc8f65278cab9acb59caa21d6e7c46e2691a8eb6cd948ad6500b603"
     sha256 arm64_tahoe:       "dd420be3f81bac1ac1639d24e3fcef579cc5c5b0fff241e07019bf9bf9affc11"
     sha256 arm64_sequoia:     "60a102524f74f12cbcea905af273b9fef6138b0a1b317334e88f1721b973d012"

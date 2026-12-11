@@ -8,7 +8,7 @@ class Libxlsxwriter < Formula
   head "https://github.com/jmcnamara/libxlsxwriter.git", branch: "main"
 
   bottle do
-    manifest_sha256 "785789b6fa5cf56581d30660cee703f6da3a3375e3262b477e4b653088e5b460"
+    manifest_sha256 "79ebad741dc200988cd6b17248559ea71443d1377e9ac41663a93a243b892696"
     sha256 cellar: :any, arm64_golden_gate: "1c6c715e373c27c88f5f4d46e553ab0688f10d5560ad6dfca991291b698dc33e"
     sha256 cellar: :any, arm64_tahoe:       "32582d12b4442717cefc82bd5bd1fb8ff5fd2b0be7a7b974cdf3a4f4a9e41f98"
     sha256 cellar: :any, arm64_sequoia:     "47af4a70dd2f59055b185c5a572a24790d4d83c95f012a49ed2d58872cd0f945"

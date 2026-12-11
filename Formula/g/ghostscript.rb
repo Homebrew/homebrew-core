@@ -1,8 +1,8 @@
 class Ghostscript < Formula
   desc "Interpreter for PostScript and PDF"
   homepage "https://www.ghostscript.com/"
-  url "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostpdl-10.08.0.tar.xz"
-  sha256 "94943e3c4adb7115d132b3c28b913672f2e62e6a9d802f7e754e716b1634174a"
+  url "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostpdl-10.08.1.tar.xz"
+  sha256 "907c16d16b29ffcc4932dc92ce11b4e792e1ff69ae492d7a1b4f86c46f7d6eb7"
   license "AGPL-3.0-or-later"
   compatibility_version 1
 
@@ -20,13 +20,12 @@ class Ghostscript < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "621f8b53540f16975921b1c524e43f8b5701d24b65ec2648e31128e3b605713d"
-    sha256 arm64_golden_gate: "20d8eff70c436899114af3b971cc0108a63a1c086da53e933802ddd33f6cf283"
-    sha256 arm64_tahoe:       "9fdf9326aaf65459113953809f9abbffbd48e99158ba7a3505895bd61df89e46"
-    sha256 arm64_sequoia:     "e2ef1284b4e8818c789f968ffa2193b9d4f51c0879ca1d2a93be5239efc2bc95"
-    sha256 arm64_sonoma:      "be72b022398cf813a67a667dd0b5537d78b178808002af8f653365d8594d29f1"
-    sha256 arm64_linux:       "3e85f7ce71f33514c033e2018f7414a0cec27095c6fc65de7786814e758050a4"
-    sha256 x86_64_linux:      "94327e6306a4691f6967628aaa58c160a4a78f46ae793f05316e0a7a13a49f2b"
+    manifest_sha256 "0d6c4a4308279e75c953f32ecadb13d45e03ac4d19712648004e4ee02087600d"
+    sha256 arm64_golden_gate: "29373baa35ee45df8ece92966fce9ec9080182e190042672cd11cae818e95eee"
+    sha256 arm64_tahoe:       "a93c9a32e0bcc96efd98a04a668cb514f935ae372cbdc965b4d5e8f1a3016674"
+    sha256 arm64_sequoia:     "64aa195ae88cb186a9a3afb5cb2c8afa56cca2115c55c6d7e2624700cca74723"
+    sha256 arm64_linux:       "65169c14d6f3fd4467dd988566cfa2fa5dc1e07b305e3f43961fa15797142b90"
+    sha256 x86_64_linux:      "0bb2ff864f28840a92fe6f37a15bee0f22182b73823a7f138ffc665b69629f80"
   end
 
   head do

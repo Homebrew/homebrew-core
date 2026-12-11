@@ -12,7 +12,7 @@ class Adios2 < Formula
   end
 
   bottle do
-    manifest_sha256 "d81f0545476af52821911eb3c202c81f37d8ee4aec977d0908dbb437b229a799"
+    manifest_sha256 "b2aa673f36d634f68de5dc27371b81f38e2a05965bae17a7dbeddbd2b97e01f5"
     sha256 cellar: :any, arm64_golden_gate: "06220cff37d53daaff26f4a22bfa93d359cd6888369f23d7445af05da94b7a8e"
     sha256 cellar: :any, arm64_tahoe:       "4f3e6d04abf733d45fd9e42a8584b07c5fd256418df5ca0598c1c63aed995323"
     sha256 cellar: :any, arm64_sequoia:     "a7e67baa8f9b304e1ee36560a5b1fd377e07e82565e0adba3de0b9c11249c62d"

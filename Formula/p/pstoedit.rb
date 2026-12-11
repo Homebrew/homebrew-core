@@ -7,7 +7,7 @@ class Pstoedit < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "4896086d4131100f8dfa0cb3109298360062a0dc5f41160b897f2dca7cacab52"
+    manifest_sha256 "5982bb914532a348c9c9cf8fd84c98639d2fa2586ace0f3ae55ee8587ed67c4f"
     sha256 arm64_golden_gate: "5f12ab37f24c5d17277f9799b0f135b48fd0cede92d3fadcccef385eb5545225"
     sha256 arm64_tahoe:       "b194b6249adcda06b93d8d9717fdec04979fac5fd1c3241b1cd4408b8140157e"
     sha256 arm64_sequoia:     "dfdbdba761d14f35ee5ad2b84862c2f198964eb649c3e5a92188e011abe279a6"

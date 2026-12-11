@@ -13,7 +13,7 @@ class AzureStorageCommonCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "63041ab28de829a9f434a220fa24d557c512a4a16b81c21bc4e6cb1879bf23af"
+    manifest_sha256 "c57b44408ddf405591ddba2432ea18c762a948f48a3deeee1298be4c970db455"
     sha256 cellar: :any, arm64_golden_gate: "b6b0431fecaf3a382d990adee28d69e4996849ae8839c5aadca9d6e2ffd3b997"
     sha256 cellar: :any, arm64_tahoe:       "8c85ae486b41bce23a8e0ab7c4bfb1d75c5d45d655c1ce98184ab45f3e778c0a"
     sha256 cellar: :any, arm64_sequoia:     "a2f0309e2cc074329a8ed86e3cdcaca79c3e5adb099e5415231e47e83e75c002"

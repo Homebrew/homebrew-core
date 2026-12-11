@@ -7,7 +7,7 @@ class Libmxml < Formula
   head "https://github.com/michaelrsweet/mxml.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fef616dd021f3b5110b488dd4ff5a8350c6fece4d6dd13c7add68495ee17b3d8"
+    manifest_sha256 "b4a88cc0df70804d15a4f53867da4d346193107e1d61753b00b855a668a2e3ee"
     sha256 cellar: :any, arm64_golden_gate: "2179d8141751c97570d245fec006fcbd587ccfe052aa7c79107d9b0a51f8ef0c"
     sha256 cellar: :any, arm64_tahoe:       "a0bb4fc788b770d96a4b7b923ab1a07338de7d70211b45dd5ebb0b7528bb13cd"
     sha256 cellar: :any, arm64_sequoia:     "19ecd215325f7080bb1229179f47b98ad57d62a27ca68ba0ba7bd19ab960aefb"

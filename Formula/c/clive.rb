@@ -7,7 +7,7 @@ class Clive < Formula
   head "https://github.com/koki-develop/clive.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4d53e88384e2ae571f8e6785ccba295a1a5a02972c653ef70572730dfaa43836"
+    manifest_sha256 "1c4066277cb09dfbb4aa8940444f8f47c0468cd32c0d7a74b9650d266a8dc22c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1fe8b55904d62546deff31606ab76a73a26bb662cec35a492a83640a062166f7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1fe8b55904d62546deff31606ab76a73a26bb662cec35a492a83640a062166f7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1fe8b55904d62546deff31606ab76a73a26bb662cec35a492a83640a062166f7"

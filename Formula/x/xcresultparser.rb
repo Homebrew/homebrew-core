@@ -7,7 +7,7 @@ class Xcresultparser < Formula
   head "https://github.com/a7ex/xcresultparser.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0e105b53133925b35d3f6077485da85beb6ab3afd9be1fa4858ac126ec087db2"
+    manifest_sha256 "87547e1bf8f7973c343986b40a2faf58e57ddf33438a655a14548abdd644f2b5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99b7df49ee3b582e1b3266a33050615f6e11d1cbc96a7d04f462cb2e45daa342"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bae2567a29616506108afb55136cbf7fbcd16d3578d15a6297aac13811f4bc6e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b554b904b42e42b01509fb770131375a4829edb54ae84b1656b044fc076a1f91"

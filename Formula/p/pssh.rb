@@ -10,13 +10,15 @@ class Pssh < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "155cbd37440836f7d64b4293ce5b4a0f5e73a249a8862f0afdffff50a9995101"
+    manifest_sha256 "362e0cda57e3598d65aaabb5a8ff10051cfb050d991514bac39217da6426f410"
     sha256 cellar: :any_skip_relocation, all: "46343759f297d6df298ec1c82184386db8a59291de4d7331327ce8d3f60d6a1f"
   end
 
   depends_on "python@3.15"
 
   conflicts_with "putty", because: "both install `pscp` binaries"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

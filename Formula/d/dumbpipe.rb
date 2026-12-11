@@ -6,7 +6,7 @@ class Dumbpipe < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "104925de64c1296d4a31c95082e5f686a809f7cc8fe369b8d6546293272eb64c"
+    manifest_sha256 "54f99e5725fdde3c1c1f32ba460c0c0c68a78a58fa2c883e0bdf24dfc4d9beaa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "116a89ebea8dae13f63f3a6ff5897a2ca6fc012d7e70db13b2960601a58a394f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f4797df41e3e0335fe2137e21e35916a9d3a4f90c270f4b2be5e4e8e88b4bff"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dc15a0c689c9a4933957ccbe497cda3c5c3b648a4121c431953b1b288baa4e4"

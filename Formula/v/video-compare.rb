@@ -6,7 +6,7 @@ class VideoCompare < Formula
   license "GPL-2.0-only"
 
   bottle do
-    manifest_sha256 "866da748de75e18328560ce97b9723f9688ae8c45114c1b9cf4039dc9a10b5fc"
+    manifest_sha256 "af5144673631ecaed1d6405d48a8d742203a001c48e3f6be22e265b58f8595ac"
     sha256 cellar: :any, arm64_golden_gate: "aa6097ad2be8995d586bb508d12339e2e87fc974b8f7a7b8a14ae5174f3b4604"
     sha256 cellar: :any, arm64_tahoe:       "256c31bc48fc499457c3ba80bdba35f407524a8c59c089fc2862b7431a1639fd"
     sha256 cellar: :any, arm64_sequoia:     "85552dd3ebf49d8126afcb960054698141aca0a780432e294c46362563548908"

@@ -7,7 +7,7 @@ class Alp < Formula
   head "https://github.com/tkuchiki/alp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "32afb49cec46f70ad4902bf8d94710f31434ce5380d762120a6a941cbf12203c"
+    manifest_sha256 "228dbdcbbf1553dd32cb0c3ac655a6327e1314cd47adefda07ddec691bd20bd2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5dd2399b07dc202117fbe7e93a5a6ca80a8527c6d3b75807539e67c6cd225e7d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5dd2399b07dc202117fbe7e93a5a6ca80a8527c6d3b75807539e67c6cd225e7d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dd2399b07dc202117fbe7e93a5a6ca80a8527c6d3b75807539e67c6cd225e7d"

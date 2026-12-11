@@ -13,7 +13,7 @@ class Glslang < Formula
   end
 
   bottle do
-    manifest_sha256 "900050128530031f22e99d1d77912f4730b8eae817b08fde87880da62e7e30d2"
+    manifest_sha256 "33074b65ab16c6b9ea5cd9789701f45272c1e2ae62d235358740fbd289cc04df"
     sha256 cellar: :any, arm64_golden_gate: "ba1cb6b9d31e8f0db399f3ce6e9df1fb1fd54c2c4443ca66e99df48f68842cb7"
     sha256 cellar: :any, arm64_tahoe:       "eeb20947e6d846a2f40ac4d4afce571b906baec2438aba538c7a4e3ebd2c23d7"
     sha256 cellar: :any, arm64_sequoia:     "ecda57417c066f3cbe3925ca7cebb4d1aec79eeec46b78893c18ddff76d6b04b"

@@ -7,7 +7,7 @@ class Zellij < Formula
   head "https://github.com/zellij-org/zellij.git", branch: "main"
 
   bottle do
-    manifest_sha256 "49b204808faea3095ed9905b2e236ea3ec488f55d89e61127d7ccaea5b3549ee"
+    manifest_sha256 "da9e74987f339262b3c619e668517d2eec80b428b64c5ffbc944fc3a4990ae59"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "669a0f13a411e37c041d881bd0b9c539d0d0c3dd39a31adb3c7d60e45c1ebb0f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d4425d2be6ac9bfd1d430ac66206c8ac2dc07279bd75a64b5e599a243051ca20"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca96161d925e132f3e319dc73d787a32f00ccb1846262ad209d0607a885b250e"

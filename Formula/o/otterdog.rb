@@ -9,7 +9,7 @@ class Otterdog < Formula
   head "https://github.com/eclipse-csi/otterdog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "19e9f2e9b30abd89dbad14f304f27397ec6e3a7410ef5b14e5d2aee591183110"
+    manifest_sha256 "c167ad544325322b91cebde2f1d9cfeb460efb23490dfe8431e4755fa43a231c"
     sha256 cellar: :any, arm64_golden_gate: "72b17d96f8b1548c698a188c8a0447d2b6fc44c6058466cec013abc17739450b"
     sha256 cellar: :any, arm64_tahoe:       "56f672596472385cbee8bb08483358b7703cbd7648df333ed15df087c4f2fde5"
     sha256 cellar: :any, arm64_sequoia:     "3fa935f2ca9a0f3e7f05e2f7c1b6e15c09765d5aa650bb711ac9c9d5ced3985c"

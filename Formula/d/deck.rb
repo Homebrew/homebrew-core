@@ -1,18 +1,18 @@
 class Deck < Formula
   desc "Creates slide deck using Markdown and Google Slides"
   homepage "https://github.com/k1LoW/deck"
-  url "https://github.com/k1LoW/deck/archive/refs/tags/v1.24.6.tar.gz"
-  sha256 "660b7d03c690dd2763b9908d86556e982f2ddba6e744b4edb2ea7a4fda072941"
+  url "https://github.com/k1LoW/deck/archive/refs/tags/v1.24.7.tar.gz"
+  sha256 "7089daea8033189f99d3e57ad3ad6229eaa4190706f7538d961a70e698fc499c"
   license "MIT"
   head "https://github.com/k1LoW/deck.git", branch: "main"
 
   bottle do
-    manifest_sha256 "76c2b904c0ece0e868a8cd033042453fe1799ba0f4236fdfc70e8c5293cc3730"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef3257bf9478e2a3cebdc8ea270ed800ee973de8ae8378ec9fa993caf0cf82e0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d8bfa143c808c613f594b474b56742d266e3bc72d65e327b477e81908b806b57"
-    sha256 cellar: :any,                 x86_64_linux:      "52a166be3629ce37ee7e9a05bf8e1a988684e6f83f2d5f615ed0ab92f488d111"
+    manifest_sha256 "cdb9821afbe2bd2ad7053d41f95540470e43ab4e0aa4b4ffb54b2cc315fe2f28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5dfac0cc10e78cd5b76dd641137af996c6e8b85b7ae92cb556116294f4af5fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5dfac0cc10e78cd5b76dd641137af996c6e8b85b7ae92cb556116294f4af5fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5dfac0cc10e78cd5b76dd641137af996c6e8b85b7ae92cb556116294f4af5fd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d74fe9a8ff396045357b88ee1cf0ef545d1e8c5eb906bdaf134014cf58a5af6d"
+    sha256 cellar: :any,                 x86_64_linux:      "4f1ccceacec3c3ceeb258fe49a335e644b07d22bbfbbcdba2fbc87af96dfb3a7"
   end
 
   depends_on "go" => :build

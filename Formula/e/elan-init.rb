@@ -12,7 +12,7 @@ class ElanInit < Formula
   end
 
   bottle do
-    manifest_sha256 "1d4ea8f66a8f535cf054a74afa43a9e13ef421e60344999c8881fbfecc6248fe"
+    manifest_sha256 "a5788186379444e5b14742108611f000345fb592d2bc82aa5876c2ff0ab07e83"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c81c23fd9cac77851d6db37e069ffa7da63a47f8e18daa0be8aeabd3f349f8d4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0bd450db0c092787371c229dc6169d58a2c04a34aefdde0f3ab4b7fefe7adcbc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d548af7121d8cb94100440443987189f5fef4f766f3ec30611b2f7ecdfb9eae"

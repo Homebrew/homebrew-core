@@ -10,7 +10,7 @@ class CloudformationCli < Formula
   head "https://github.com/aws-cloudformation/cloudformation-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5796680aa50f916f8ecc7c8ec9ba0b9a56692685d6266ff18bfc836f2e690d74"
+    manifest_sha256 "69a44cf19740bc3853318efd3a5ae90edc267ae3197c3e522475bb7c684e00a8"
     sha256 cellar: :any, arm64_golden_gate: "64cb422ad7112d00bfbd6cd2b13f6d44dad71a3edf311bdcafe20be5859cb122"
     sha256 cellar: :any, arm64_tahoe:       "82d484ea8e0cebeff1b31d3fa6b27f935eecc07d991e49e90aa092405405b6f2"
     sha256 cellar: :any, arm64_sequoia:     "4f5172de3556b53f16da6972f738dc2800622bd8980ac60011fefef85734b80f"

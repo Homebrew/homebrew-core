@@ -13,7 +13,7 @@ class Maxima < Formula
   end
 
   bottle do
-    manifest_sha256 "4559085ab42bc2748e429c80942a10135ecb912bfa834df58ab9b68b9e57d89c"
+    manifest_sha256 "d3803ef67fb8ac0ffbda2bb49558c7549dffaa78be780020b6f3473b5438d9fa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1161f56a908b84a34c5d5bdbded21f12b34a9e69c78af82f1fd7f22fb5f6e9ee"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b89c93ccbe5a6a0b5036e2e43d6f56a961e2fa39f6b61c46e10f48cc9053fb1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9081e87e84ad98e5d2bb783fa862b70488bb4f33c5cf93edc7b99518976b350"

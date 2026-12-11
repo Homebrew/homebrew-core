@@ -14,7 +14,7 @@ class Groonga < Formula
   end
 
   bottle do
-    manifest_sha256 "c926805b2ce661e6461472b7962e6f7a3eaf92868059d19baf1a750fc1089beb"
+    manifest_sha256 "038a8031f11d2f15cef7f1416fb959d15a5f5f2ddfc18e3891e97fab06c5b765"
     sha256 arm64_golden_gate: "5c0ab0de4808abf8bed3376dea1cd85da3d96f1139bb3662b104a00f886d9e44"
     sha256 arm64_tahoe:       "2dc8228d38254ec98260d6af4deeb05b69474749f037e18c1e608236c2a253ad"
     sha256 arm64_sequoia:     "ffa2ee09511ae8502948ce121ffa63a0c5871ba29ff3d5f797e1f12dffc5ac6a"

@@ -6,20 +6,21 @@ class Overturemaps < Formula
   url "https://files.pythonhosted.org/packages/c0/c4/8b6ad247e074dc7690123b176a025e8144e39ffcea7e72a6f3b194c98875/overturemaps-2.1.1.tar.gz"
   sha256 "c8cdaf330271e348f70666fe5fde14a9f152037b59713e1fc355ab49b4249d9a"
   license "MIT"
+  revision 1
   head "https://github.com/OvertureMaps/overturemaps-py.git", branch: "main"
 
   bottle do
-    manifest_sha256 "20311baf711d93fe4e1aa6a866cd31c7538d4d7746046cb01f465bbe79af36ca"
-    sha256 cellar: :any, arm64_golden_gate: "f3143d40e11e8facee1238487bb436ca8d47925f6fdabe30974e2151369a1dd3"
-    sha256 cellar: :any, arm64_tahoe:       "cf0f3e0cd7d574160403bbdfd0a488e189fb743807fa30a1bc72f4e2dc158b6c"
-    sha256 cellar: :any, arm64_sequoia:     "c7c7f3bd43a892bfcb8cb8a7a971230313dc3bd03e3ed685c2cad8e3dddf8a9a"
-    sha256 cellar: :any, arm64_linux:       "6f00f34f372cb65daca21bc16b63fefd1fff1d313bc7802db7be82499d361c21"
-    sha256 cellar: :any, x86_64_linux:      "d4313f21827c0dff4a062ebe8121a2a32ae97f61cbd44a6b714591159f0f1855"
+    manifest_sha256 "b4204a257d6b07114b440f17681596737d2c2482fa7d8a9dc4dcecc8b50fb1c3"
+    sha256 cellar: :any, arm64_golden_gate: "c7091f6ef3c8b642c08211289e872d1100d235e5320eca43fb187d5412aaea58"
+    sha256 cellar: :any, arm64_tahoe:       "e53e796b4adcdd67e14bf6ecc3758e65128e36c501a4ecc78c85059b7b4b7cad"
+    sha256 cellar: :any, arm64_sequoia:     "19b803f3e4997a554adabb2e08e436c9dd890242838b441a793e95aedb337587"
+    sha256 cellar: :any, arm64_linux:       "fbd0508d8cd2929f73ed490cbd0baf77658e7f2d6044426ec424c84126127151"
+    sha256 cellar: :any, x86_64_linux:      "fa7ab09efe7e5842e65f0e7e8d9fdf20bdaed1fec3edc6197e4b96084acd7116"
   end
 
   depends_on "cmake" => :build  # for pyarrow
   depends_on "ninja" => :build  # for pyarrow
-  depends_on "rust" => :build   # for orjson
+  depends_on "rust" => :build   # for meteorjson
   depends_on "apache-arrow"
   depends_on "geos"             # for shapely
   depends_on "numpy"
@@ -29,7 +30,8 @@ class Overturemaps < Formula
     depends_on "patchelf" => :build # for pyarrow
   end
 
-  pypi_packages exclude_packages: "numpy"
+  pypi_packages exclude_packages: %w[numpy orjson],
+                extra_packages:   "meteorjson"
 
   resource "click" do
     url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
@@ -41,9 +43,9 @@ class Overturemaps < Formula
     sha256 "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "pyarrow" do
@@ -64,6 +66,16 @@ class Overturemaps < Formula
   resource "tqdm" do
     url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
     sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+  end
+
+  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+  # TODO: This is only a stopgap measure. Check if upstream has mitigated this.
+  patch do
+    file "Patches/overturemaps/no-orjson.patch"
+    type :unofficial
+    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+             "CVE-2026-120505", "CVE-2026-120506"
   end
 
   def install

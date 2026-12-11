@@ -7,7 +7,7 @@ class Lazyjournal < Formula
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b70af0f3e8374a39e8e62e1f5f78ef9df3bc6b580d2f0408fe629e1ffc68abc2"
+    manifest_sha256 "f14dd1d159f10642cc4e96742743253ddc4460a76825a65bf1a0d79e44764d7c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"

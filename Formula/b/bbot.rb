@@ -6,23 +6,23 @@ class Bbot < Formula
   url "https://files.pythonhosted.org/packages/23/93/4259d1e4a232598f1f13eec615dd6c33890c81a7adba33d91e4e34d76748/bbot-3.1.0.tar.gz"
   sha256 "5e17ccf20239a7b64e3e7fa69c1e1183f54489e5e4d452e37706bc6281dc49e2"
   license "AGPL-3.0-only"
-  revision 1
+  revision 2
   head "https://github.com/blacklanternsecurity/bbot.git", branch: "stable"
 
   bottle do
-    manifest_sha256 "4a69639aaf8760f053a991c811dc98344f96c3a0d445ebd789d1e273536455ff"
-    sha256 arm64_golden_gate: "ab5b29020402e16affcf041193d96119f3dfb9b10c18fd6060eaa416509a50ac"
-    sha256 arm64_tahoe:       "e8d347b31552dddab188ae2ea5c50c5bd5f426ff46e551f75f4de3d50988a636"
-    sha256 arm64_sequoia:     "a9941632636004b697fcfe42825d3a9815dbd6669a9b29366e38908ca059f57d"
-    sha256 arm64_linux:       "573d50214582fb2715cff2bde8d3a06ff3169a400b38647ffa1f060988568f1e"
-    sha256 x86_64_linux:      "8f2b285a84ba8428ce1f2758b7f8e01dbd9a8c8e117ca86bdb0a60a5cf9c590f"
+    manifest_sha256 "2c86769e24645ed157bcbf802c991e361b433868929b20e45af9982b3d28ab18"
+    sha256 arm64_golden_gate: "30957e41d888aff6fe9fa150b87edae5b84fef4e3b1dab6e09ca2f75a7ee5fc6"
+    sha256 arm64_tahoe:       "8fa3fc14f245fb16c9d2cd3f42995cd3792d1a52d4468ba98d28033daae7f118"
+    sha256 arm64_sequoia:     "76f5a2311302757b898c669ebc75485e97f58a3e2169f71a4287853561f00c65"
+    sha256 arm64_linux:       "7e3abfdc34fb8146157dca7cb6cfe9a452b9e49f66b2ecfae52bdfd8104a4179"
+    sha256 x86_64_linux:      "ff1a71eb7f66e59def931fdf3f6516f994a8732d9da53a908ff6fa661aad138e"
   end
 
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "openjdk" => :build
   depends_on "pkgconf" => :build
-  depends_on "rust" => :build # for orjson
+  depends_on "rust" => :build # for meteorjson
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "libyaml"
@@ -37,7 +37,12 @@ class Bbot < Formula
   uses_from_macos "libxml2", since: :ventura
   uses_from_macos "libxslt"
 
-  pypi_packages exclude_packages: %w[certifi cryptography pydantic]
+  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+  # TODO: This is only a stopgap measure.
+  # Check if upstream has mitigated this in both bbot and blastdns.
+  pypi_packages exclude_packages: %w[certifi cryptography orjson pydantic],
+                extra_packages:   "meteorjson"
 
   resource "annotated-doc" do
     url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
@@ -67,6 +72,13 @@ class Bbot < Formula
   resource "blastdns" do
     url "https://files.pythonhosted.org/packages/8a/7e/6135d0979029ba963f65f293a26aaa73ae6e31736c3732df50ddf4e990db/blastdns-2.0.4.tar.gz"
     sha256 "5e3bb545b90a0ff010b2e1cd92c7dff02e7ac2a560abc97891325334740ccef0"
+
+    patch do
+      file "Patches/bbot/blastdns-no-orjson.patch"
+      type :unofficial
+      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+               "CVE-2026-120505", "CVE-2026-120506"
+    end
   end
 
   resource "blasthttp" do
@@ -90,8 +102,8 @@ class Bbot < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/78/e9/5f5cb2638fb4c01226e0077354612cc4662bc41b89dbb4d7e9f9a2faa7b8/filelock-4.4.1.tar.gz"
+    sha256 "d56f9fd017c8ca443c70e44615f6c7f02d7396d302520ea9f8af01ce646fc28b"
   end
 
   resource "idna" do
@@ -124,14 +136,14 @@ class Bbot < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
+  end
+
   resource "mmh3" do
     url "https://files.pythonhosted.org/packages/0c/44/d78a578d2c19dc8a8aa2e5586d6b95534cefd1ab98c2a5ec6afcf8e18364/mmh3-5.3.2.tar.gz"
     sha256 "4a47b083ad7d7ae99a8bf0119ca9d5b8aa8d8b0e43d10e477ab90f7a3b0ea382"
-  end
-
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
   end
 
   resource "packaging" do
@@ -190,8 +202,8 @@ class Bbot < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
-    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
+    url "https://files.pythonhosted.org/packages/39/cf/07491202f8d68f879107319bf5cce7fff868b2fef58536644fc3701ff7e4/regex-2026.12.8.tar.gz"
+    sha256 "1fe00ea3db025f9e659ae54effd018fe88f24c4935794ed3a9444be7d7c45459"
   end
 
   resource "requests" do
@@ -265,8 +277,8 @@ class Bbot < Formula
   end
 
   resource "xmltodict" do
-    url "https://files.pythonhosted.org/packages/98/bb/9756e227d7e4c42e113a0b478da37e6d71993e91c361bc028aecb536f35b/xmltodict-1.0.6.tar.gz"
-    sha256 "396182a5be302c02b50e7bc0f82bc08e12b82c351454318813cc4f1ce2a61c39"
+    url "https://files.pythonhosted.org/packages/54/61/b6c2324063fb38759ba39902b4e534ed56aae81f19adc5a8c2cfe41dac86/xmltodict-1.1.1.tar.gz"
+    sha256 "3a039b00d42d599c1d558cfde30e53b803f3cb4328631b56cd2b154f86998445"
   end
 
   resource "xxhash" do
@@ -282,6 +294,13 @@ class Bbot < Formula
   resource "zstandard" do
     url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
     sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
+  end
+
+  patch do
+    file "Patches/bbot/no-orjson.patch"
+    type :unofficial
+    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+             "CVE-2026-120505", "CVE-2026-120506"
   end
 
   allow_network_access! :build

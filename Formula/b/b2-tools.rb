@@ -8,7 +8,7 @@ class B2Tools < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "55664bc01dd208be46078c82992dabe5b0ae4924f217a737aad0b2b00c0e9f85"
+    manifest_sha256 "917fa672610fac347a6a72fc1657208cd42564107605313c5d61e0b34592544c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef8eed0577f96a9b86b8e4cf9f3055b614c0fc0aad650ba0e6c791354c38c74e"

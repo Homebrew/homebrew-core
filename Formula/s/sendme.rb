@@ -7,7 +7,7 @@ class Sendme < Formula
   head "https://github.com/n0-computer/sendme.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ab80edebe05d4b3517ce3e4c0a0182745c9a7b70e37425065a4c9fcf1e3ff5c7"
+    manifest_sha256 "2d0e6f6f72bdf3dda050b651c83d49545c873724661d9cbc14411093ac5f1373"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06ba58690c5047d6eb037665975d4a28a3c9ae67da396180b63b37bce18d861b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3959819877c68e52070707ba61f15f351b2fca173d2282241bdc20853e802e55"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e877ee745a35bafeedaecc467da29b28de384d0f6d9ca210c44c560e0509656"

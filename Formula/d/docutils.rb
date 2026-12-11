@@ -9,7 +9,7 @@ class Docutils < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "a8fe4cf0c9c98961e80b38d9edf2bab8b6cb2c28fe71eab2964dbd502c59be32"
+    manifest_sha256 "243877eddaa7efbb1c95a5f5e8dc40b644a3faa3bbb9177fc1af2531c774b3d8"
     sha256 cellar: :any_skip_relocation, all: "84eeb08b5364b9f80f7aa53b4b0f65d1ebaf72600d47a8c0a6662269d5861bb9"
   end
 

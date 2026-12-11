@@ -6,7 +6,7 @@ class Fwup < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "df69335a4259712b8cf8a55b03373641e4c85203df7e36713ea1c715ceb99725"
+    manifest_sha256 "43d1693f163988ecf1e18bb49d5e8ea6576fe3244c9b7da9c17a7e4b477d917f"
     sha256 cellar: :any, arm64_golden_gate: "89d0d0c85f872a08ac118985cc46021aa60f74d942714ef32bc2e08a800cae54"
     sha256 cellar: :any, arm64_tahoe:       "9a372f347134c2acb63f0414c83c2f0b5e4b7e2a4adf1959bd9d2f6341faab9c"
     sha256 cellar: :any, arm64_sequoia:     "f5486fa3790b2faf71f840114fdc5d46e26457032b095285b4571d2d4f4bfc06"

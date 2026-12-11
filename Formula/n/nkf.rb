@@ -13,7 +13,7 @@ class Nkf < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "55fa0fc6123f711934ffd5fad8a62b43d47518eacfc5ed3c6180bf6eaa3df6b1"
+    manifest_sha256 "27b4d2a020430c850048684a5c743690d985fbdb58195bff519de12b25911040"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8223c26400c9368f28beacb0b92494a40021fdf5f24018091af51a5ebfab0055"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "157d2e7be20ab0ff292a84336421a6c0afdb541abcc04d7b05fe4aff25d3bbe1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f233b8fbb5fe59f101fff8e47bf2e4c4dfcd6baa59011fa831f0f34871dcb998"
@@ -22,6 +22,8 @@ class Nkf < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "1d61677ea7823ccdf8df32e1d7d780a9bcab90870c0de9a1354daada079ea626"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "5283ee3b17553f3145b602bcdbda3e23d843934a7a0d4543217c1b4355737d80"
   end
+
+  deny_network_access!
 
   def install
     inreplace "Makefile", "$(prefix)/man", "$(prefix)/share/man"

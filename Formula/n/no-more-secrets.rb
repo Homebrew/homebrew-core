@@ -6,7 +6,7 @@ class NoMoreSecrets < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "7eae1ba1b82d47d672cf8b461ca3db3b116c7974ed3fdd3a0146131d579f5566"
+    manifest_sha256 "65b4a0f4529b136d3287e8dbc6ac1f3bfea45e545721141796fa3d695ae04f78"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f873a6efe05b10572850fc0881f64a274ceb6b80a179590a64f98847d8afb55e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "78c23f5552c5d2437a61d3fbb592912b97668316aea647d3191542b37e93178d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "49db28f730a1161803aea7fc495500e939e07c5b424491c8e55263a3d099a505"
@@ -21,6 +21,8 @@ class NoMoreSecrets < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "0f0b0fb1c8cfaf9e204626853b77254ccb9b7fc46182c971e59daf9a2ca41b74"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "6957194726eb655233552a996c4bb2dc8bae487ee8d4921de039def07118a94a"
   end
+
+  deny_network_access!
 
   def install
     system "make", "all"

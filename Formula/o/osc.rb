@@ -9,7 +9,7 @@ class Osc < Formula
   head "https://github.com/openSUSE/osc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "85e73b6978125ce86369f8eda081c917abb1ecef0929147a03be0ee1f0d073ee"
+    manifest_sha256 "5c6878d316781e4ba821f67c8adbcc955c1eb3433bbacbfa66250daf6b456a74"
     sha256 cellar: :any_skip_relocation, all: "976ab32c1279c96e449f399097c5aac0bd314e943ac47cb5252329c30b45ac3a"
   end
 

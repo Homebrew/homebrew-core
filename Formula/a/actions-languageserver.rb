@@ -6,7 +6,7 @@ class ActionsLanguageserver < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "5efd70420f8adbd4de40eec98febdf1f20033b3c8d6d7f18a4b7d30d71c33f83"
+    manifest_sha256 "9ef3a845f7afead9959b7d243f40da60e20a04458c59f5c5013c55d953d68025"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17c38f6efee9d21f689bc487ad1e341bbc75d19029d82a96799996e1ff6e4c0e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17c38f6efee9d21f689bc487ad1e341bbc75d19029d82a96799996e1ff6e4c0e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17c38f6efee9d21f689bc487ad1e341bbc75d19029d82a96799996e1ff6e4c0e"

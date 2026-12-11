@@ -14,7 +14,7 @@ class Mysql < Formula
   end
 
   bottle do
-    manifest_sha256 "61bdef8593b578a1f66cc3af295d7f6020b7437b28a3a2e6a797dbe60b2787ca"
+    manifest_sha256 "bee2b4a2ddea374ba4fdbf6eca3a8c6685e500b2f47ef0715a2a290e96bb45ec"
     sha256 arm64_golden_gate: "7c21269e5c10cb3f197d67d0e50da85c68ed8de2d544ace93c9c1a5e543124f9"
     sha256 arm64_tahoe:       "c262317d6f177f75204f34cd25972a3eabfed3e6f85353a07cdad6db26aca38d"
     sha256 arm64_sequoia:     "814bb091d27574eafafb787d1afa64b3b90f756fe799314abed9c06d37a8f5c0"

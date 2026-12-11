@@ -15,7 +15,7 @@ class Root < Formula
   end
 
   bottle do
-    manifest_sha256 "8a47249b54bb1438674d3406a7efebcd3c2cc6ba3c77a4849d7d10a9911cc49c"
+    manifest_sha256 "dc77c6e2e9f475e317640787ee191203a46f5be090d9e0eb2a6d8d051b640bff"
     sha256 arm64_golden_gate: "8dcb60d86809f034627b260032a735e0901b8b7eb4b6265827aaad9119e10a85"
     sha256 arm64_tahoe:       "c87d87a1b5ffb2b8e9d95ca297a92237081ee10a0ba5703d218b658813d82369"
     sha256 arm64_sequoia:     "f4faf5924b0fb03c02f58189517a11f2f890ab0b8ae3f9ce0633f25c96baa7ce"

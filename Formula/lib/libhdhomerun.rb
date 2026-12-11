@@ -12,7 +12,7 @@ class Libhdhomerun < Formula
   end
 
   bottle do
-    manifest_sha256 "aa380164db975861aefa4e5e4c87d1817ba4cc44067a4db673be3c50cbbc8139"
+    manifest_sha256 "9763a04d11c8256619c80c208010249bf0940c209c45f76dd0ecc2b20ec6a48e"
     sha256 cellar: :any, arm64_golden_gate: "48588db6b406b837e87903708ebec9315d3a51c59e06babcdf993e27fac27379"
     sha256 cellar: :any, arm64_tahoe:       "a7a3aabc30db90993644318c225b5779b12b77174a7720a46790c9c55fab1eba"
     sha256 cellar: :any, arm64_sequoia:     "97ddc163096ea9a6530d7521e35d7b4bf9496c0b73d3b7eb091f563b775f7014"

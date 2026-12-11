@@ -7,12 +7,14 @@ class Netlistsvg < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "17c33fffa40b709ad128b24dac95f4bd795d49206958bb41d048995d23370750"
+    manifest_sha256 "969d5d691dc0fdd3a6b7725b29ea95e00bd07fbea0ed65b6b63dbc4256aecc91"
     sha256 cellar: :any_skip_relocation, all: "13485ed6f7d18a5733d709b8806159803cbfcfa7bf1afaa6b0e3acd9a12fc200"
   end
 
   depends_on "yosys" => :test
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

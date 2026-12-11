@@ -15,7 +15,7 @@ class Faust < Formula
   end
 
   bottle do
-    manifest_sha256 "1bda9f38c326bee6ddcd51cbd7b5a2d20f683ae72809b7fb3fa66fa7c7773787"
+    manifest_sha256 "cc774f156d6f7b4993073256599b6bbf3d6dce146add06565fd197a0605bb80e"
     sha256 cellar: :any, arm64_golden_gate: "0863ecdaa08a11bd7286a62f913fe1dcc47e33d5e846d2b105ebd49f6b0125e1"
     sha256 cellar: :any, arm64_tahoe:       "a0befc56331d9b0d51cd44d09bf910102c615d12b3ccbe84365d6090051100dc"
     sha256 cellar: :any, arm64_sequoia:     "19c09b5e36c8398cfddacd76e991905285d5e2e45612612aa5a6626abf0fa963"

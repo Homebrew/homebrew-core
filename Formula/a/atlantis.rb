@@ -12,7 +12,7 @@ class Atlantis < Formula
   end
 
   bottle do
-    manifest_sha256 "399a90feb0f23527b578d406a5138e7ddd01d4c5416a33785b046764602b38ac"
+    manifest_sha256 "30e9a28dead940c0480481bf7118961ee607f048b75f605ede35eb01637777dd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a0321a58b6ea214d202c97c912590ccadc7c67af2b3aeee28767d93d8892b79"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a0321a58b6ea214d202c97c912590ccadc7c67af2b3aeee28767d93d8892b79"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a0321a58b6ea214d202c97c912590ccadc7c67af2b3aeee28767d93d8892b79"

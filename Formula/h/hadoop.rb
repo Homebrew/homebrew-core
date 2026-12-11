@@ -13,7 +13,7 @@ class Hadoop < Formula
   end
 
   bottle do
-    manifest_sha256 "01f182189f8acb3f4e98ca4ed6561029e23d10aa397390a1b1ed643bc92a768a"
+    manifest_sha256 "61567d615e6a75bf1a93bfa52c06feaec87990c300cd130782d697ea75522481"
     sha256 cellar: :any_skip_relocation, all: "7ed2ca815df59d77574e8d86b9e66a5283c565e39b75e71b1c242e94c881565f"
   end
 

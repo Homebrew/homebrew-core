@@ -7,7 +7,7 @@ class Augustus < Formula
   head "https://github.com/Gaius-Augustus/Augustus.git", branch: "master"
 
   bottle do
-    manifest_sha256 "abe89ddead9af77865732df9fbef1fdf74d12ec532bd8367bd8eb795e9e67dc4"
+    manifest_sha256 "aca7c5dc7b750b6646b0711fa23579c7dcc51c699bd1559cad78899109f760ae"
     sha256 cellar: :any, arm64_golden_gate: "2dd181a79f6f0af2b0836755afb5a79c954c6938fa1535af1cc0250afa73433f"
     sha256 cellar: :any, arm64_tahoe:       "75324760db2d914e46f9654049058c52358f9aeeefae8267c6e13e3d306cf217"
     sha256 cellar: :any, arm64_sequoia:     "5465884bcde83930007dbdb4f3d45e09b8263565c63038203c18f3e5bca333ab"

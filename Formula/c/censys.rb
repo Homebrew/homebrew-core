@@ -11,7 +11,7 @@ class Censys < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "9b49522454aef7e64d5d353e400042b47e24de697abc205eb6ac441e8de5cf1d"
+    manifest_sha256 "0a599d1b4e6595de693e7746dc2ccea084dd1f332a9f39d24d7dc3ff48074c23"
     sha256 cellar: :any_skip_relocation, all: "bfd188fe4fbafb47455d1af6c8489cc20c16d9c7f8023fb3b03500dcccaca07e"
   end
 

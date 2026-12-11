@@ -10,7 +10,7 @@ class Mesheryctl < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "29c16919ac562fc60bfefb83480eae787b76a7043230e01226326832a7cca6f4"
+    manifest_sha256 "012e70e19fbd39bdd42e446c20a0c4077bfb508b1d0999f1ab5feaa45583dc6b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1efeff9e73e0ae3721ec26a62f15201f45d0e28deb43765cdf69b34b669c7c7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6ab2b1f551ea5e75611c05645c1cf0ff8f6e92cfb5f4ae02b321ac77ec09453"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06ebafbfcfdf9b3cb7fa96e331ecd04f76f560f3821feee5e63e0d8247597d8f"

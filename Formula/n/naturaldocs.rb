@@ -17,26 +17,33 @@ class Naturaldocs < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "43e32d6493ccf9d9bac04978ef9a3835005dddfc40420ec594b1a0daead6dba0"
+    manifest_sha256 "b24f70f965b5369113299917e5e404fa5e99a30b0daf33ad1e38fa68e92b89f6"
     sha256 cellar: :any_skip_relocation, all: "a439b159358c64b91076716aa62efc0f80cd08938a4a35daa35dd397817a474a"
   end
 
   head do
     url "https://github.com/NaturalDocs/NaturalDocs.git", branch: "main"
-    depends_on "dotnet"
+    depends_on "dotnet@10"
+  end
+
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    system "dotnet", "restore", "CLI/CLI.csproj", "--use-current-runtime"
   end
 
   def install
     if build.head?
-      ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
-
       os = OS.mac? ? "macOS" : "Linux"
       arch = Hardware::CPU.intel? ? "x64" : Hardware::CPU.arch.to_s.upcase
-      dotnet = Formula["dotnet"]
+      dotnet = dep("dotnet").to_formula
       args = %W[
         --configuration Release
         --framework net#{dotnet.version.major_minor}
         --output #{libexec}
+        --no-restore
         --no-self-contained
         --use-current-runtime
         -p:AppHostRelativeDotNet=#{dotnet.opt_libexec.relative_path_from(libexec)}

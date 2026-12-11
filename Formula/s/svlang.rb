@@ -9,7 +9,7 @@ class Svlang < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "aa5480c164b4506947e5c55f9ea4b70cab85f8c80220abc6ac3eb46b306c0b1b"
+    manifest_sha256 "b81786851715f8a1628f73c2348021a15f2621f4cb8be677e35924bfb315015c"
     sha256 cellar: :any, arm64_golden_gate: "9d0849c6f22e6f2f2f24676d123fe50e004ffe7592723dd6e6e82153063a42e8"
     sha256 cellar: :any, arm64_tahoe:       "19530b3e481a6e6f4d7b751072729002d34b077b9c9254531f52334284905a52"
     sha256 cellar: :any, arm64_sequoia:     "4267fb30cf46d0854e2b6204ed94b247dc386f93eb66cec7f0f1122f688550b6"

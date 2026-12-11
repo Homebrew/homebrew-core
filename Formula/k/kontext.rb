@@ -7,7 +7,7 @@ class Kontext < Formula
   head "https://github.com/kontext-security/kontext.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6877185c9deddb4630eb9059972e55e4525814fd266b9ebc13e54e674a8a9990"
+    manifest_sha256 "6fec2a3253c954ff9045c6a925d5966ea72495bbe933f4ab82c7f0bc21851206"
     sha256 cellar: :any_skip_relocation, all: "d13d5bca16e6445363c80025d52a1fe685d42e43cca4b9f20956a89e6131e186"
   end
 

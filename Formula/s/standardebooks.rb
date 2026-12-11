@@ -9,7 +9,7 @@ class Standardebooks < Formula
   head "https://github.com/standardebooks/tools.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c9fcf8c13234df6094f79d56729f9966113b27ed490fb5a8163991ba76566382"
+    manifest_sha256 "91585f622d58600bff1a2e82202bc92769bc67ab181bcaa51b1cbca30adc1f14"
     sha256 cellar: :any, arm64_golden_gate: "9f75a1e99fdd2726a17248c72a8c84959396ffbb4fad934e9c17682dec77070b"
     sha256 cellar: :any, arm64_tahoe:       "edefda55668e84cf907defc9bb875a1504b6f47bdb47852472bb7974e7884b73"
     sha256 cellar: :any, arm64_sequoia:     "7fff9b832c4969f19c9b99348dbde48d87ae0c21e4c490d6c31852493e4477a6"

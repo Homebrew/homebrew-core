@@ -11,7 +11,7 @@ class UnorderedDense < Formula
   end
 
   bottle do
-    manifest_sha256 "c7c469acfb6d40f062f4b16b2da320ffd9928ad4e2197a349e704f8dd10c68d3"
+    manifest_sha256 "d14e0805bba245017857412e6b82a62b251ccff02ce72fd51e1cf1c33cc81099"
     sha256 cellar: :any_skip_relocation, all: "a42c93b54b4a28af2b73435f360c7143728a966afd96195030ee2bba58eecee7"
   end
 

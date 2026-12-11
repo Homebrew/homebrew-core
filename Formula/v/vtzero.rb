@@ -12,7 +12,7 @@ class Vtzero < Formula
   end
 
   bottle do
-    manifest_sha256 "dc5f8b90a24e461f39af54c5c94a466553b48afb10a9ecb1b28130d256456dce"
+    manifest_sha256 "e6eefa5e9b55cc7c5ec3b5feabe5ec3cda50bbbebf91e998d947c2f7535aea88"
     sha256 cellar: :any_skip_relocation, all: "7edfaf64ec1282ee246f33e362201810ea0c633a609569f021f80c5b4e207601"
   end
 

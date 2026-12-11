@@ -12,7 +12,7 @@ class Enzyme < Formula
   end
 
   bottle do
-    manifest_sha256 "48039da997a036ec6f4518db0875c527663edcde2e6b18aea8e68b870824dda7"
+    manifest_sha256 "57e62758fb432223a3bd507f3da3a79ba8d9f613ba22e26311d3ed83da9ea7b3"
     sha256 cellar: :any, arm64_golden_gate: "cbe71e9f3b6ca291f351f308daad323fc27db55a40d350acedd45e411e5ac307"
     sha256 cellar: :any, arm64_tahoe:       "df01591e4fac4ec8b91ff229aeb0449cdb0c54f13516eddc292db2102e45c32b"
     sha256 cellar: :any, arm64_sequoia:     "0d16286293c559df7eb2987154f43650f7ad415fb7f2a00798bc15e0611f20d5"

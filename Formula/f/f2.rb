@@ -1,8 +1,8 @@
 class F2 < Formula
   desc "Command-line batch renaming tool"
   homepage "https://f2.freshman.tech"
-  url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.2.2.tar.gz"
-  sha256 "0785e40b1fd2adb55165f668dc2635d47559fd7534b0f1da33849f155c4e539b"
+  url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "79694be555070d1403ef6c935370baca4ec0dfa0ab1ce8c48a9922a72d3b3f18"
   license "MIT"
   head "https://github.com/ayoisaiah/f2.git", branch: "master"
 
@@ -14,14 +14,12 @@ class F2 < Formula
   end
 
   bottle do
-    manifest_sha256 "1b1964685a04394d42fea65d3500eb4a4e4fe303c15704e301c13d0c1d02dbff"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baa433be998a4fa763dc3323d78af24a82997ed51f3cf97826acbf7022abc150"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60199512555005b0c455a318294ce2461fca14fe73055d6a3d79c557f3e33a55"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60199512555005b0c455a318294ce2461fca14fe73055d6a3d79c557f3e33a55"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "60199512555005b0c455a318294ce2461fca14fe73055d6a3d79c557f3e33a55"
-    sha256 cellar: :any_skip_relocation, sonoma:            "91a8f2cbed065c6ad0e976f8c9a672cd7cd831a65b268423f6eb8348502703af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "68b82c40b03fc395853ffaacbe371320c9a7b23c240111c4c78199a1580f0a95"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eb89b5ee0b534374db45f86c91b162cdb2d524a4522ac92e5157343b79e0d3ea"
+    manifest_sha256 "46253d5cbe017e6144898440498ba5d951b8c1988072fe1325c440252fd192e7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44bd5acc78d8271c628ca6fde312c0b472ef1354810548cc8a18b0beef673454"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44bd5acc78d8271c628ca6fde312c0b472ef1354810548cc8a18b0beef673454"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44bd5acc78d8271c628ca6fde312c0b472ef1354810548cc8a18b0beef673454"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f15f95bdd58445d2ee19ed05261a1bdd4fde4cb91931e4eb9fbf0960a3bd6177"
+    sha256 cellar: :any,                 x86_64_linux:      "eef4e6312a707b5053f89545757faa6d8c1550b28a0b459a625e79d75a9da953"
   end
 
   depends_on "go" => :build

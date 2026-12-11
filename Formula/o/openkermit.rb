@@ -1,8 +1,8 @@
 class Openkermit < Formula
   desc "Scriptable network and serial communication for UNIX and VMS"
   homepage "https://www.openkermit.org/"
-  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.522.tar.gz"
-  sha256 "0adec2faaefc43fc793466e57da7a4d596499cfcdc46adb4e36a79fc853d881a"
+  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.523.tar.gz"
+  sha256 "9fcc0e763def5b7c22a49599ab0ac00e0cf9e9475e79d7e2992a5fc68217db68"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Openkermit < Formula
   end
 
   bottle do
-    manifest_sha256 "47fb1d2de7201b897c2ec570cd0ac1e9fa716b8fcd1585fb8be0a14cd7700f2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5231c67b488b829e36dd6d09037fceea639058cafe0c2599c520cd350bb3cea2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a564634c9a5e8abc4057ef9f4e56c70db9ef94bd2214498ae3800d364e5086b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edc6f53624e8159ae3adc6627c3281f4448cc0ccd54adbe5904ee545f846282e"
-    sha256 cellar: :any,                 arm64_linux:       "6ee4ca3f557f81b70d420db37bde917ac6b46ed23ff050ebde0ca8a799a4fa53"
-    sha256 cellar: :any,                 x86_64_linux:      "932fdf6c7f3bb8dc01a08c2b6c9c3e065c9c7b36863caffff59e905a6e0967d5"
+    manifest_sha256 "6279b1a868631054333e78e924f49df999db8c7f29640d4505f43771f35d603a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f2daa08b5f95f10305d0050acd46afbc8ad6cc72de251014292ff412fca5c847"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f1bea6bec424ecfd29d2e98d068b191a2f7941ed5da22e317d78fc7708c52f4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e0f5f11ed789ce4625bb0dbd35f27410153d5f947ff51c52d844c916539a3144"
+    sha256 cellar: :any,                 arm64_linux:       "6410b5e9efa2b775fb36f516a049f21f816b613427b9841c16beda314ff807b2"
+    sha256 cellar: :any,                 x86_64_linux:      "17e6b04f65b4b26bee08dd1b0b1eaed844b93ff75a12b3fb54973e2ceb98597e"
   end
 
   uses_from_macos "libxcrypt"

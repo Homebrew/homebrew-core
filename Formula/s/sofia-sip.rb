@@ -7,7 +7,7 @@ class SofiaSip < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "1fbeda1f572cd081db4455f4d087bd261e9a73cb3649a6b4df022b331d467aeb"
+    manifest_sha256 "7a06b8ef709667f68242fe0233bf874d4e016c2fff8d82574fe09c4539365df3"
     sha256 cellar: :any, arm64_golden_gate: "de4edd82d46322d18daa0b3e68f293d7e70b11f8fb1eb7bc09dd0cd2a05225d2"
     sha256 cellar: :any, arm64_tahoe:       "d4f96185182d19a2bfb71f9ffd28ff34df2f7508452dc5091757768febebd973"
     sha256 cellar: :any, arm64_sequoia:     "572c6dd0e61b4ce0086371955dcbb61997e0b6f239498d5dae13e956f24673c4"

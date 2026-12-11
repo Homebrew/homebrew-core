@@ -8,7 +8,7 @@ class SstpClient < Formula
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f6d792eeee6c562c9e42c5cb299d42a1195b148bc0f9314f9fadc6eb1d757ae1"
+    manifest_sha256 "93137fee0a098ec3a45064d4ebe8d72694fee9d8227666695e711281fbd4693e"
     sha256 arm64_golden_gate: "d0ca7c034be6cd380f69474c56b7e5a2530d61c298de5b99eecceab17b4ffe1c"
     sha256 arm64_tahoe:       "7324921d3d16ae500c016fdff80b1a5326b7a51e34586ec218d838f9599442ea"
     sha256 arm64_sequoia:     "fc105a785239b796f7ca8f8f325ddd7a480ec38a2c6de46d058cacfd1d21e43d"

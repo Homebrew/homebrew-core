@@ -7,7 +7,7 @@ class Chroma < Formula
   head "https://github.com/alecthomas/chroma.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4c83bf0959ea4a5b46779752e92cfa49da0456d792ee4300acd92c049cbf35c8"
+    manifest_sha256 "f255fcd475f916093f41b1414642dad7a272632536fa7667a2a27f7ce6eb52dc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5acec6b1481b578fdd7a50fa801c914797c4a26a249c9d7157ccad9f8b5eff4e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5acec6b1481b578fdd7a50fa801c914797c4a26a249c9d7157ccad9f8b5eff4e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5acec6b1481b578fdd7a50fa801c914797c4a26a249c9d7157ccad9f8b5eff4e"

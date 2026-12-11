@@ -1,17 +1,17 @@
 class Xcodegen < Formula
   desc "Generate your Xcode project from a spec file and your folder structure"
   homepage "https://github.com/yonaskolb/XcodeGen"
-  url "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.49.0.tar.gz"
-  sha256 "2a94567303c5ff9a21b91c9af21ea51c681b012cfbf0d2852fb567865b310fe4"
+  url "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.49.1.tar.gz"
+  sha256 "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a"
   license "MIT"
   compatibility_version 1
   head "https://github.com/yonaskolb/XcodeGen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "51eb3836846f11aabdb09b069fdd428d9fb7269a50376da2712a54c1410d8eca"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "152837535a99288aca640010d35485374fb24827123d683524f6b5316c3d7096"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a9f2b5fe6ce80e5d03b9dac388323c2830349fd209e4e38d453f87697613ddc2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "340bb75318c9ee470eadaaba9bbd7f55020e77946b1990dec54395f75a8b6929"
+    manifest_sha256 "c85cca5d2175e2531f7bf74c8a804c6bd931145473cc85f5b63ea53c9f62ed3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ddb4a526bcecce56489d315d8931a2cfa90c70fb9770ff553ce12411b665036"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48098dd30491f87dee619129028383d1cc2cd203bb21c7e97d12715a32a77062"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "118005d5942cea9a1cb625c01ee0e87754592c226edff01b82f0bd6903c07b98"
   end
 
   depends_on xcode: ["15.3", :build]

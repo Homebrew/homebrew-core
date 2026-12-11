@@ -13,7 +13,7 @@ class Binaryen < Formula
   end
 
   bottle do
-    manifest_sha256 "87d6ef10eb9b9b581db5d9b22f5f87b4143c5a3dd2c8a1bed0196d392fcde869"
+    manifest_sha256 "a9badb4b3ec82c0332e0243e82d4f68c227639870dbc3763f52d9ec0e7eb11fc"
     sha256 cellar: :any, arm64_golden_gate: "d2e517fddf20873cfbece21b33868a6453b6cbec4b6576919603ec84eafda4fe"
     sha256 cellar: :any, arm64_tahoe:       "7bea0f280649767e3cfef1da0615bdf21f3dcc9a8ba5130abe024a5c7ce11eb7"
     sha256 cellar: :any, arm64_sequoia:     "50a0db23ecdfc177c7ea8d3fc7a58400fd1e6335766481fc095bb9923862969b"

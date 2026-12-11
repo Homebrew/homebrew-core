@@ -7,7 +7,7 @@ class Libde265 < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "65912226a23a24d6cc3d6ef36676683130fbf37dbccea59ece5644fe333068f2"
+    manifest_sha256 "1c5119a06ad50901f0678262f2f717d66a70f08e05ab64d9720567fa730d8319"
     sha256 cellar: :any, arm64_golden_gate: "d4a7527bce91d5e261c297435689a9987776c7dcd8cbfe4ab2ee159550594756"
     sha256 cellar: :any, arm64_tahoe:       "46ae0a2e5d873fb1fe88b2855a67668eb805712073acb5d532fd3081fc2cbfe0"
     sha256 cellar: :any, arm64_sequoia:     "12810efc8cf343799cc9619ebe99f41248c5a5c07efcfa3c73d7c5488a976cbe"

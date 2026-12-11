@@ -7,7 +7,7 @@ class IcWasm < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "66e5d46341a76eca98818daaa23a22bd8700425b9a8e66592fe601e00ee3c010"
+    manifest_sha256 "a75adef06a5f1bcd32fb2fb92f38d0fa43ec931f6442efa4f7bb14666a5e5170"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f8f304eff9b781bb7709a8ab395c2c6088a430cfd65191c0b34c52c92635580"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b46b38a7b21528136d92f49c0077736f613316bd622e214c105e7a3074c93e3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a042fc2ab03f4316a854a78e50a1842c06635ce78e1869042ad782f59b5024d"

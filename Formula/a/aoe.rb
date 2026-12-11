@@ -15,7 +15,7 @@ class Aoe < Formula
   end
 
   bottle do
-    manifest_sha256 "66af649ca7821991a7c6004867b63b740143cf15919402086fbc0c2bbc55f9f3"
+    manifest_sha256 "8af8adb3c661f38de28a46dea68691cd65a30cd59216158a601abb68eeeb102f"
     sha256 cellar: :any, arm64_golden_gate: "2e359dcd23feea5459df7e2ffbbe5a362c4c5afe90c2254466ece0b1301de712"
     sha256 cellar: :any, arm64_tahoe:       "38a413e2e94ee8b104f5d11054c55d8f6be4f1226024ffae52d56b1ece61e3e8"
     sha256 cellar: :any, arm64_sequoia:     "bd098fda935e430b3a48bcd2c049b7e26504bd6f97dc144eab7a70e0ee7dcb21"

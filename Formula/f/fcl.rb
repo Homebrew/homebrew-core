@@ -50,7 +50,7 @@ class Fcl < Formula
   end
 
   bottle do
-    manifest_sha256 "bae14e4a1a4540894c71732f3054ae5c610843e542e9df787dbdc66473c0f21c"
+    manifest_sha256 "75ecc50a874e00ebbab52021a75f01e8398ef40578181096e848d4c085cef958"
     sha256 cellar: :any, arm64_golden_gate: "faa05739d19f3031309bc5dac7f2af8da0402fca8e53bcf5e0bb6b07eb4dba6c"
     sha256 cellar: :any, arm64_tahoe:       "b608fba1ca24b458ef1e39d05fbb7c178dd315e9f7f098d159412d133f274d2d"
     sha256 cellar: :any, arm64_sequoia:     "dbc8a7a22e55cab98662a731e113e547dd3beb533371c2979ee166e161ade375"

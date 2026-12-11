@@ -6,7 +6,7 @@ class Argc < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "b781ea8a4e3363d47d8cf1b1718ccb0b864a48eade44ee5da89592460abd36fb"
+    manifest_sha256 "34388b1433de25bb7221da22c96ac0df22dc380f5b859180648c3faaca19e108"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "612626cf19920f72261d50fa0d2ba961f905e682394fbcacb991b3ea965d8440"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48cdfd0216a92c91c1edf9efea471293d84cc8146207fa3332c35e0adf0f1ef4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8bb36811062e59850737fe41b07dffb2bb5619a5962b99f0310c10bfd404576"
