@@ -70,6 +70,8 @@ class OsrmBackend < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("gauche").stage do
       system "cmake", "-S", "cpp", "-B", "build", *std_cmake_args(install_prefix: libexec/"gauche"),
