@@ -10,12 +10,12 @@ class Vunnel < Formula
   head "https://github.com/anchore/vunnel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1c8d856a26424ed205e201cc3ae8cfd5829dae6be90583cb943abb6df96e627c"
-    sha256 cellar: :any, arm64_golden_gate: "303d8b12e688b76ac30d1baaccb2caa5eeab9ba51d745d9a0df722b195d923e2"
-    sha256 cellar: :any, arm64_tahoe:       "68b700f6bbfd1dfe81c81668c9b5f45e504f2ecb7daeef8720dc11ad51a2d4e8"
-    sha256 cellar: :any, arm64_sequoia:     "a2e0e2aafc2221fc26bdcf078663aee20465a7befba45f9746bfff9e14ac5b10"
-    sha256 cellar: :any, arm64_linux:       "4f0417f79959366495f7f05deec8b4397c6506210cfbf107ec58212957e08c79"
-    sha256 cellar: :any, x86_64_linux:      "6aa780c807a2c7203958be87d8ea9933f1c4859ade0e6f4c6fcdaa544eabfac9"
+    manifest_sha256 "db508012dfaa7016ada501d3780376671518f5c5a607c672a6d3c7baccbaed22"
+    sha256 cellar: :any, arm64_golden_gate: "f5abe02c0530e93ee3db2e75b6d3120a3b332fe63c56e3f5664a4fd53c631946"
+    sha256 cellar: :any, arm64_tahoe:       "2d4f8e355f16b2ef45cad65a3d74dfa2ccc7c1ce22c66f6c6e737496818f8d94"
+    sha256 cellar: :any, arm64_sequoia:     "cad3fad4ce8f9aeea6764b10f2545f6c2b45abc651f06531b383acf6db7a127a"
+    sha256 cellar: :any, arm64_linux:       "b8b1537857fb1e00eba5c7b219057cd39e5d2a761f494974497285ff24ea4f16"
+    sha256 cellar: :any, x86_64_linux:      "724ff30e9460700f1cbd535e4c9875cc74bf2a79545cc5505fae53d23bba242b"
   end
 
   depends_on "rust" => :build
