@@ -6,12 +6,12 @@ class KimiCode < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6b4d1cdd8c81f6bf524a55aa69c54d5116c81007db727552aaa7c8c6edceb051"
-    sha256 cellar: :any, arm64_golden_gate: "5108eade6156594dd1f8f72825c43ab3f2626a9d4789e7a374a9a47a5d80f1ee"
-    sha256 cellar: :any, arm64_tahoe:       "5108eade6156594dd1f8f72825c43ab3f2626a9d4789e7a374a9a47a5d80f1ee"
-    sha256 cellar: :any, arm64_sequoia:     "5108eade6156594dd1f8f72825c43ab3f2626a9d4789e7a374a9a47a5d80f1ee"
-    sha256 cellar: :any, arm64_linux:       "1dd989e514cdd5baac6102d26f46bffadc78b2bbbce325399c7021f9dddaae27"
-    sha256 cellar: :any, x86_64_linux:      "6446f68b2a18beb969b7076d5900ab935400a2d65033c88ca9f76dd2b4dfbc87"
+    manifest_sha256 "e8965760431b3e6086c7afe8a79d8efff85aa783de01cd3174cddd9ed828388a"
+    sha256 cellar: :any, arm64_golden_gate: "1c8da8e59962f702f38c7f3da0be4db6b516c346c97297db981e2c18b35006ee"
+    sha256 cellar: :any, arm64_tahoe:       "1c8da8e59962f702f38c7f3da0be4db6b516c346c97297db981e2c18b35006ee"
+    sha256 cellar: :any, arm64_sequoia:     "1c8da8e59962f702f38c7f3da0be4db6b516c346c97297db981e2c18b35006ee"
+    sha256 cellar: :any, arm64_linux:       "0c8d98a64388549f662effb9112cea93e56c5e4546d47cfda61039f9908c6fe1"
+    sha256 cellar: :any, x86_64_linux:      "647469dfeae1a9a5e68382539461730a969ee79a7f51a26d9eb283e39ca6db75"
   end
 
   depends_on "node"
