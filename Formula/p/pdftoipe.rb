@@ -7,7 +7,7 @@ class Pdftoipe < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "d40ae366646f878174d773443978aed9409612eea748cef087d4498216a9833b"
+    manifest_sha256 "7033bb5ca0749dc5ed89bbca1a6fecb1db6334530ba21ffc9506fcdb6b67822b"
     sha256 cellar: :any, arm64_golden_gate: "48b4e8bfa7995c33a1b409051aad878518cfe65b78c1d77d7da1ecc9383bbbaa"
     sha256 cellar: :any, arm64_tahoe:       "5944ad0d5ed902e5f4b24b6d40dbaa588607354aca667efd94fa2d720f160dee"
     sha256 cellar: :any, arm64_sequoia:     "a724b929e1d83faea717a1e0e07e97d9f14f9a254955745197864eb4e2c9531e"
