@@ -9,7 +9,7 @@ class Harlequin < Formula
   head "https://github.com/tconbeer/harlequin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c0b98c3a3cfa5962e225afd30321eb16a003a335b45c750b39887cc6248798f1"
+    manifest_sha256 "cb43feae74d8ecc4ccf5ad3389a82a5d9648124215a65c905579a3e1926e63c9"
     sha256 cellar: :any, arm64_golden_gate: "d758f545bfd4d8eb663741a26dacc2eb698cb423ea977cee3da6ead07a5fde25"
     sha256 cellar: :any, arm64_tahoe:       "6178b69acd0554785bacf7d7d44c4e71c27c1ce9ee40d1e802f6634a9a1e0b09"
     sha256 cellar: :any, arm64_sequoia:     "4dba2a46195fe64e8493fdc7103551e9ff13eacd5df023a3a6c4c1e84c45e521"
