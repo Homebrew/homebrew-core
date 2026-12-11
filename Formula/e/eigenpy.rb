@@ -8,7 +8,7 @@ class Eigenpy < Formula
   head "https://github.com/stack-of-tasks/eigenpy.git", branch: "devel"
 
   bottle do
-    manifest_sha256 "e458340e0b89dd1cd191009ffa7608fac565c5fdfd24a7913007313df63c0510"
+    manifest_sha256 "4e13c5fb501af98f950bf055561a7b1a8836e6613d8fc63aac6a433ce3c83c57"
     sha256 cellar: :any, arm64_golden_gate: "50e656ffc3c683f51c76ffd8c0078687dda1c3f2b0464d8af115fd607656e41a"
     sha256 cellar: :any, arm64_tahoe:       "026c9ea4e0d6240a03d579a75f2350851268f9d982aa86bd16fe2ccfba52e486"
     sha256 cellar: :any, arm64_sequoia:     "4d3310fccbbf81a96822680ea39789c2cb743067661a0deef9839c8f094ab0a9"
