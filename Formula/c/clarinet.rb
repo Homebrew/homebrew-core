@@ -1,8 +1,8 @@
 class Clarinet < Formula
   desc "Command-line tool and runtime for the Clarity smart contract language"
   homepage "https://stackslabs.com/"
-  url "https://github.com/stx-labs/clarinet/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "fb7216dd2a353c2fd7e2ffa43100de8c9aa311b0e2858a3f3f13d01bacd3d266"
+  url "https://github.com/stx-labs/clarinet/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "a1453d79a2fdc5ce6b9291e2c6931e4c330b0b8a6746d649d53dff48bb208a18"
   license "GPL-3.0-only"
   version_scheme 1
   head "https://github.com/stx-labs/clarinet.git", branch: "main"
@@ -13,12 +13,12 @@ class Clarinet < Formula
   end
 
   bottle do
-    manifest_sha256 "b91c997b9c9f07536b713bebd2cbf6530c3404e6c788556b526de247f25c76c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d64c928f10507d8889a907e823d1f08d7af89bd8d7080847fbaee813bd366907"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1708425672204a9859b44566cf737156bd6f1a159dc69143e90c77c13664e0f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d26d199e1d6321e9c26e3dd6a5ab1d7d99b2532ec1efab5f51a12459df83d6df"
-    sha256 cellar: :any,                 arm64_linux:       "264d09b95a5e7270baae430aa416eb2287bdeb2cf1428019c23c5d3c97af10d6"
-    sha256 cellar: :any,                 x86_64_linux:      "df9772f5fe73e3be4ad7a26b21d23f9c9d14f5fff0dd2967ede2ece09b11816c"
+    manifest_sha256 "1738c5c480c54d964b818b7602311f9411d0947596524a302f64cc7561af7731"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "63850aebf747c63d3295c6b36a444af7abee4dbff0764936bcf243feadaf1d7e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fcfaafcdefd0a9b5eebb5d13ca6e0c6fe30f193aa9b236e29f022346015e7c14"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b24b901f1b68d97b7b9dd72a88a768f7a5d849e6aa048d158e3925d316c4e0c7"
+    sha256 cellar: :any,                 arm64_linux:       "570dff2732f3d90aa953b0c21118e404e7e354e31ae248cc390d89bf86c037d5"
+    sha256 cellar: :any,                 x86_64_linux:      "e8f21e6a08e516194a3ad376d207e38da73f42aa2d596eb7d59289f0404bbafe"
   end
 
   depends_on "rust" => :build
