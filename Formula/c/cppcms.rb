@@ -8,7 +8,7 @@ class Cppcms < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "1925973dcc84f8f44c9d85bfbb90337ed68c70d5447f02dc502bb5451c922eb5"
+    manifest_sha256 "4676dc451dfc4f2c40ef16f1b4000adba0d96e88f0ef3c68472d94d75404ab22"
     sha256 cellar: :any, arm64_golden_gate: "0d193ab4a71fec4a93c39b200b9208511d62f4265b99cea957091b8630698c91"
     sha256 cellar: :any, arm64_tahoe:       "fdbe60780dff88f91746b900e55406d3882aa7aa2a6c44a1823cebc5e1640c51"
     sha256 cellar: :any, arm64_sequoia:     "0e022eb61efcd8345ff984e1978dabee687bea4a071c22cdcd1c595050a45e5c"
