@@ -6,7 +6,7 @@ class Zoxide < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "138cc2d52bd1a9c85666560ccf63f525799b4bbab8cf7bdbfe90978bfbb01b2d"
+    manifest_sha256 "3c7fac0fb3c95c36397e64878ab7ee9a3ebaae6247b9be716a0611b848b1f0cf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7015dac31d6f50c588bb2faccef09aaf9e535514aec5e66df4ed924c35c6d4b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cf03ddd9921e1d0d0b958b49340b1e0e769f353d2fa073c6ed0fd504b7580aa"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b748347b19fb400e69717371344091bfc5045a8875135b138c2c4d01230ebc0f"
