@@ -20,6 +20,8 @@ class RstLint < Formula
     sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
