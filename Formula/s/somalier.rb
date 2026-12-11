@@ -171,6 +171,8 @@ class Somalier < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     vendor = buildpath/"vendor"
     deps = %w[arraymancer argparse duktape hile hts lapper minizip nimblas
