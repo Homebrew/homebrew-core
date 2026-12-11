@@ -1,8 +1,8 @@
 class Agrum < Formula
   desc "C++ Library for Probabilistic Graphical Models"
   homepage "https://pyagrum.gitlab.io/agrum/"
-  url "https://gitlab.com/agrumery/aGrUM/-/archive/3.5.0/aGrUM-3.5.0.tar.bz2"
-  sha256 "4f28e25cd2058d9d946ce1c9467f5f9119225a571c30c7c1550f3c9425ca2d7e"
+  url "https://gitlab.com/agrumery/aGrUM/-/archive/3.5.1/aGrUM-3.5.1.tar.bz2"
+  sha256 "fb2e0fca69cdbf65bfe155954543533d707cfbe78ae127361f6e2f7e880f1ebc"
   license "LGPL-3.0-or-later"
   head "https://gitlab.com/agrumery/aGrUM.git", branch: "master"
 
