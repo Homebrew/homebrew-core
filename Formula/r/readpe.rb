@@ -25,6 +25,8 @@ class Readpe < Formula
     sha256 "fc6f9dbdf4b9f8dd1f5f3a74cb6e55119d3fe2c9db52436e10ba07842e6c3d7c"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     inreplace "lib/libpe/Makefile", "-flat_namespace", ""
