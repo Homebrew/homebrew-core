@@ -45,6 +45,8 @@ class Robodoc < Formula
   deprecate! date: "2026-09-16", because: :unmaintained
   disable! date: "2026-12-16", because: :unmaintained
 
+  deny_network_access!
+
   def install
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
     system "./configure", "--disable-silent-rules", *std_configure_args
