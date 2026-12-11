@@ -12,7 +12,7 @@ class Txt2man < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b72faf336785c795c44e193c992af6dda8684f7e2a2bae89466f5b6c6b2ea706"
+    manifest_sha256 "da25f625b1587a57db202c9a9e3f612be6749a454e4dd8ffb27021f846e0aaa3"
     sha256 cellar: :any_skip_relocation, all: "fc8be081e702c9f38869232afb35214fc78bc7765ba03a508f140452ce6fe606"
   end
 
