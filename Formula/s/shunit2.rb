@@ -11,6 +11,8 @@ class Shunit2 < Formula
     sha256 cellar: :any_skip_relocation, all: "b706f44b77486bdf9fc7629b0fed435e9e5592055c847f7d2bda9f4ed84d8cc2"
   end
 
+  deny_network_access!
+
   def install
     bin.install "shunit2"
   end
