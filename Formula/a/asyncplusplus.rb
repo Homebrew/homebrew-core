@@ -6,7 +6,7 @@ class Asyncplusplus < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3190561469ee729708826d28ef70451528d1b092fbde67116196fe451d7b0279"
+    manifest_sha256 "9a3b0f51ba85ca2d6df5434880892d740ce07e2474f13186c6c3b65ba03b8118"
     sha256 cellar: :any,                 arm64_golden_gate: "97bda081d9e62de5f12f54f3b94d4dbcc89b52c4714d49d301f74584b5fe83e9"
     sha256 cellar: :any,                 arm64_tahoe:       "2dac09584a6d6b1fadb97f9a1fb4e439acc0c7dc9a33b24bef1fc5b32312d31e"
     sha256 cellar: :any,                 arm64_sequoia:     "2f1f1563fd122b947f728ed73168c062ffb569adbc92f02e1bbd372edbdaf889"
