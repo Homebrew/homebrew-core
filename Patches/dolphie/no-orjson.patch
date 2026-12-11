@@ -1,0 +1,13 @@
+diff --git a/dolphie/Modules/ReplayManager.py b/dolphie/Modules/ReplayManager.py
+index 7ff0d8c05e9f7ae86d5cf8f50e58232107ef98b2..74a2d895c9ed0a8e281e8ce9d7609a9ecde7476e 100644
+--- a/dolphie/Modules/ReplayManager.py
++++ b/dolphie/Modules/ReplayManager.py
+@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Any, TypeVar
+ 
+-import orjson
++import meteorjson as orjson
+ import zstandard as zstd
+ from loguru import logger
+ from packaging.version import InvalidVersion
