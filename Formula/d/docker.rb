@@ -2,8 +2,8 @@ class Docker < Formula
   desc "Pack, ship and run any application as a lightweight container"
   homepage "https://www.docker.com/"
   url "https://github.com/docker/cli.git",
-      tag:      "v29.10.1",
-      revision: "c48360f51c53d2029ab6721ad4d012f9e14df846"
+      tag:      "v29.10.2",
+      revision: "57d3ebd50e85d419aea23dcbab0d012e0863e930"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/docker/cli.git", branch: "master"
@@ -14,12 +14,12 @@ class Docker < Formula
   end
 
   bottle do
-    manifest_sha256 "008038faed5ab6aba3d9e139e45ef25661fef204b2c92ade41acc8e703612a19"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea9b8f1d58e571f8107c687386dc86c9c2dd8248cc8285452e4419d7d4b9e6e8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0596022ecfbad4b2551ff32e81b2bc9c74f1711dbeb4d538e1589e3ff7b296db"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "693029c407a07cb708b1f886cdb058e8b322b27ba789c4e08aad25f373fa57f9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3ee02e9402600ab7688a098f45aad7259d4d75928d1a51a4701a01056034b45a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0ea1496cbb669f634817c728e8bdad8706e7801c5f8887f433b23fec7af8dfac"
+    manifest_sha256 "4ceabded03b3e500c04fb17769c3db64ccebd15206e41c5fa01926cc1e2b1637"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8c159f723a04cf57acb83d47fdbf2b729928f59f51689b0d713465bbbe4c14a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb43be3349c8119b12e9fa471b8e6753f7d71143a78cb3e5d47698d34c138aca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "29aba5ffc97fdf7d009a227760b89bd12c7cb4afbe6972b02f3212de1ed29909"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "71b7ddd6ebd11d2f80a68598e5a8100a50e132af41535a5865c794fedc8ef1bc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f56118e1447a58202d8846425d5f4aa00b33e242b55f2426a4bb561ed900daaf"
   end
 
   depends_on "go" => :build
