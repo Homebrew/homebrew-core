@@ -12,7 +12,7 @@ class Chkrootkit < Formula
   end
 
   bottle do
-    manifest_sha256 "a7b57b25997704f2c180965d1817e423ae30419b4663e2ab830bdce98ba5de27"
+    manifest_sha256 "37e78de4d35e2415f9c5e1fae7d980ff212a7606c93d74e70ac2cc12c58ad69b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ecdd225da39eb887395d57428b3c20ed56ba3c8642ddb82b175cab6b054d73d8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd6e47897737217c4f55a31317b69f47acb3a4a8c101e88acd087c9904f36e8b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70f2394b2ef2303faf7a2cb5b117e4b14876edcbe8403941ce30c0280a81174d"
