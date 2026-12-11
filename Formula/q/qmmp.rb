@@ -80,6 +80,8 @@ class Qmmp < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     rpaths = [rpath, "#{loader_path}/../.."]
     cmake_args = %W[
