@@ -7,7 +7,7 @@ class Octl < Formula
   head "https://github.com/outscale/octl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fce2a7fe26950eeda5a0de3b1ff82104cf028bf0a52aa8ac607bb0b0f73e1ef4"
+    manifest_sha256 "274c33eeae729a6bfdb083f15fc52f9fd873857149686d2ed556bdfd2343a2ee"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b572144317b3af39c51813abed3b89901106b35001f1a65f45a82deced6a143"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ebb6155cfd94591f2d84b9789d0b75819cf18dc526559d88a703660e3ff88b9d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44915a8c0a96a748ba61fcd5c795e7f587dfbb9b83b6101cc42dfaa327b5d0e6"
