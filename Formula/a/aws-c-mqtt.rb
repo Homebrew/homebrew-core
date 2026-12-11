@@ -12,7 +12,7 @@ class AwsCMqtt < Formula
   end
 
   bottle do
-    manifest_sha256 "ba9c24bb1d520802ea149a40e2bf5fda4eca3f8f94bc0db16a297423d558d648"
+    manifest_sha256 "e6db71da10801298214885268c4952d3b74e486ed929aea6d77e380ea877e72e"
     sha256 cellar: :any, arm64_golden_gate: "71613dc2725f7614c215ffd46ea3441e788f5a2ac72e3ebc816859ff4c64d738"
     sha256 cellar: :any, arm64_tahoe:       "a5913fccaf7a7a2f654fd5791481c6ca60341b81ad026f253ca94ee8798f5d63"
     sha256 cellar: :any, arm64_sequoia:     "0ae7dfd15bc6a42825da6643d8fa6b91979239ae7e466ec6774f50ef1ddf7af3"
