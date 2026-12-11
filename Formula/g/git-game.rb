@@ -7,7 +7,7 @@ class GitGame < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "9279f79c148751e94c41d407d704f4fdbc331cca98f18748d69d5972dde08e42"
+    manifest_sha256 "00072b5d15890829c8934f0a0e11149defb8832238db9518f7542bc7c6eac0be"
     sha256 cellar: :any_skip_relocation, all: "fa90fff3303bfe31a09230d1a67d12fcf483e1d82be4bcacad64ce064f396338"
   end
 

@@ -7,7 +7,7 @@ class Gnmic < Formula
   head "https://github.com/openconfig/gnmic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a05500ac99f520a41af1d266404e8055414d5199876ae85e7dc0aaecefc0c240"
+    manifest_sha256 "6b982d8c9d4856dbf6f979c21baa42ea84ecee5e4570e619dd5258a2de6fb543"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62df817cacd70117f061eea13871c073f476cbf991e24c288603766ea0db0c45"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "437a5109a106cc9e025e92f91b3d26b72665eb531448802265383efa3fc08782"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ed69fe6e77fadfd2f17b73e246fdf764fcb45f85fc32bd271c32b93ccc0e844"

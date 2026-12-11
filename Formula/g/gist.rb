@@ -7,7 +7,7 @@ class Gist < Formula
   head "https://github.com/defunkt/gist.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e5dc3855aa3f8f89877fbaaed51529a1f4aa3a8792d1921fb9359c4b2e794af6"
+    manifest_sha256 "42154bf48b5922ac8cba28c29edc1b3097368f4a1080e926ca65a138ce974161"
     sha256 cellar: :any_skip_relocation, all: "d3596bb6c1e1c112cd0276a220a4ff7a6a40d45be3a5c0c6cff8faf9ed69ae6b"
   end
 

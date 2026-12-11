@@ -8,7 +8,7 @@ class GitDelta < Formula
   head "https://github.com/dandavison/delta.git", branch: "main"
 
   bottle do
-    manifest_sha256 "78d39012c3d5f64a0bf86a1470e314c4ce3c80e37cbcc1c20479047a5bef787b"
+    manifest_sha256 "ab8e583d0594947c4f800f15a82546d20a77b1fae9188764650becbf4434a4c6"
     sha256 cellar: :any, arm64_golden_gate: "83dc7cf04fef0e7645f660d70dbc66141d8d57c1011699b957f7e4a9c1b9980d"
     sha256 cellar: :any, arm64_tahoe:       "ad0866614070a36bdc3cc025ecfe302f223a140a8a76ecd36dd52611c145a91e"
     sha256 cellar: :any, arm64_sequoia:     "b2bf3e36203eaa0bd1b626f8cac55aeffb05d4d87b8df38d0c94365f17036413"

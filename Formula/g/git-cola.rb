@@ -9,7 +9,7 @@ class GitCola < Formula
   head "https://github.com/git-cola/git-cola.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5d7fc0d3c8e62073e272d9440d93c5f35e3c04384cea541785ae23c08ad1b440"
+    manifest_sha256 "053ac32b52f9e1deaa07d4e1f6b037979d6e3b04119c4411756f31af129d567c"
     sha256 cellar: :any_skip_relocation, all: "69e95e92d5343af1676f1aebaf02d0a18391ae9ded3b7264c827217320289e00"
   end
 
