@@ -6,7 +6,7 @@ class Nessie < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8879f1352ec3af9fa8ef5014fa0b8a6d916be9ee75f670011ae9aa9693826d07"
+    manifest_sha256 "b78e21187118c60941535b311c7159c4ddc6fb23ee2c9c329f1820427e6c6539"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c083ea7016582054c80f8d59b19b553c9f3cbf1f29a99bcb99e8c5bc584c2838"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47ddd67d5c8b96dcf21af6ac35fb7f37c3413f5bc6117cbd1616ac72c134dbc0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2a34621c91f4e786a45efd323ab28d42215cc27ffbe6e2d74dee0a706dd2e90"
