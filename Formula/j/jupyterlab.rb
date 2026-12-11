@@ -12,7 +12,7 @@ class Jupyterlab < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "158d09a40f0ac06cb6eafec78d67ba8114babcb8a59b641fb65353e9c3fa48bd"
+    manifest_sha256 "402622c8dd5d509aa490540d65ab5ee6b4b4ae33560b8b28a34c31440bc9104b"
     sha256 cellar: :any, arm64_golden_gate: "f36110f56fbbbd27ba2feea061d3be4a38214772ba6df5aa35be979b9a0c3213"
     sha256 cellar: :any, arm64_tahoe:       "7c014a899a63759309949b12de18d3ddf95ee7769bce8cfa8e503847cbe8cc22"
     sha256 cellar: :any, arm64_sequoia:     "32be875ac2c799f237c93d4d0099a5ed9c6f8caafedf75044b9b494f5df3eaa2"
