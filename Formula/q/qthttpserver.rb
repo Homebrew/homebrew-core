@@ -16,7 +16,7 @@ class Qthttpserver < Formula
   end
 
   bottle do
-    manifest_sha256 "c33a5d75b8f7c070986b2c5864e549ea4ee7fd946f49dfe3fb7a58c969f6f848"
+    manifest_sha256 "1da088cbb23418dcbc9b5dbde42d39b5dc70cdc484f76654898ffb2d7dd16ddf"
     sha256 cellar: :any, arm64_golden_gate: "0a8e83724dd008b40d0691f1cf6879cea28c2ee8b1b09396f9adfadc8095c9b3"
     sha256 cellar: :any, arm64_tahoe:       "19d2baee0efec457d839c40ee7d5c2ce3507dad7aa78fe3a0cf341cc92ee8ab8"
     sha256 cellar: :any, arm64_sequoia:     "56f4ef648e4827c0a5d0a4a9dbfbddbe4e98b489a3977274099ecfeeef47f4e6"
