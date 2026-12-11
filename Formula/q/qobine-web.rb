@@ -23,7 +23,7 @@ class QobineWeb < Formula
   end
 
   bottle do
-    manifest_sha256 "9bf3d6b34708ddc2daac552d0703f1defa0a21ecddaf90274d6b0cfdaddda878"
+    manifest_sha256 "12b52512ad762dc3f5d7e1f9f4e123e6668ec7b6b43c56e053ffd2d3af0ffe88"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7eab8e3ba710f924a1984d733d868ae08afab13a89486aac6623e97a51cb447b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a07539de01db3f517de7d11c3ea7baedd8d55670f81fda4a667243793cc97f5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "279a075460c91862712b3427368b3f25a049105b100f9ce0e20263f508899be1"
