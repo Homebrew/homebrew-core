@@ -7,7 +7,7 @@ class Zsdx < Formula
   head "https://gitlab.com/solarus-games/games/zsdx.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "f068cca24c6ca90bd58eb421c17ef0e9838177767d15541ae3cd4af8cf41df8f"
+    manifest_sha256 "3d3779784a217a1e553e65934967e45bf2a9ca39a3a26d870d1d478387b5d8cd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d810b8fe298fdf7fd808f1bbd053b33276178af33b0e5a731362d3f14953cf1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20ad65e6c82c443373bc1532dd4f69576d433cc5135c00d90978950e6c6a225c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e04d5e80fee6fc551aa5f8107bbc563a5cd8d5a3a4c92a42cdf48673f43f49ce"
