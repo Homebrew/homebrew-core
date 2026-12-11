@@ -16,7 +16,7 @@ class OpenjdkAT8 < Formula
   end
 
   bottle do
-    manifest_sha256 "0c748192cc9bc2df3ae876cee765f92afa204a5f953f1a6047dba22218ec9d79"
+    manifest_sha256 "89c263b5bd6b467bfbd9729a2fdb5ec9cba99db002194f25e55e3d09adda6fea"
     sha256 cellar: :any, arm64_linux:  "a331826710d913c73a14714bbb6d4e07d4f1ef1806833940b0decd226dffcf5d"
     sha256 cellar: :any, x86_64_linux: "501eff7c7fe494c77abc2a3760ae53defb8e48f67f82443445cb4a3eb238402b"
   end

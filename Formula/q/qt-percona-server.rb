@@ -11,7 +11,7 @@ class QtPerconaServer < Formula
   end
 
   bottle do
-    manifest_sha256 "c9a8d189fd33258ac5746b0df546bff339851001aa8f0f066d1e23792b2cf21d"
+    manifest_sha256 "f40912034ed1043e165b378975e2f9d6c54ac2b79b11357c67dbaf581487b41b"
     sha256 cellar: :any, arm64_golden_gate: "63c9ee2a87871ba0347447d7609690b343bfed3ab294ab0fae71e0007b6e8d70"
     sha256 cellar: :any, arm64_tahoe:       "bcd8be9db3aa38206958a028af6066f39b90988dd6e41f457c70cac06896a5dc"
     sha256 cellar: :any, arm64_sequoia:     "17ff4cecb308d4fb229b73552013ee310b2405b0be3836ad5b091b0c1a17bed4"
@@ -26,6 +26,8 @@ class QtPerconaServer < Formula
   depends_on "qtbase"
 
   conflicts_with "qt-mysql", "qt-mariadb", because: "both install the same binaries"
+
+  deny_network_access!
 
   def install
     args = %W[

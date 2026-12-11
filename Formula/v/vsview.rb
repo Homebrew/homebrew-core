@@ -11,7 +11,7 @@ class Vsview < Formula
   ]
 
   bottle do
-    manifest_sha256 "2c4ea940d01939e61c645b60e302e3573f5377afa850bc1b7356201b4abd5796"
+    manifest_sha256 "e88aa7cadb529bb8f0d1dbd8afebbe6dc4c023842945b1f73d052bbf945422b8"
     sha256 cellar: :any, arm64_golden_gate: "4bbfafc726497a81075e42808cf89a4bfd728409c147384beab838dde6c996b4"
     sha256 cellar: :any, arm64_tahoe:       "d95591c60315494a9dce717edb0d403994a7288db40b0d25d0b7a1be32f0647b"
     sha256 cellar: :any, arm64_sequoia:     "e35af2c151ae4caef0200a2cd79662a304de3e42a8cd041a497d5695ab265b52"

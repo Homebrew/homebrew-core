@@ -6,7 +6,7 @@ class MarkdownlintCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "18eb4f5ac9cfd66240f56bbb95ecfe5b22bcdb46bacc6bb44dd881f8555e580a"
+    manifest_sha256 "83a251221d7c600f665c5b0dbb4f0cfce74234ce62ce87c6028318e65a8a07b6"
     sha256 cellar: :any_skip_relocation, all: "847fe36c1dc6d9f911e683cdafbb05d6b5bbf85b24f4576671cba67c691d7560"
   end
 

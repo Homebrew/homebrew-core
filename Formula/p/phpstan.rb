@@ -6,7 +6,7 @@ class Phpstan < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6e03ccf23feb4a10f70f00bffa7054d5ab950ef82b1ea6cdc7281c1dffc41b25"
+    manifest_sha256 "7de2ff307d8b5d13ba2dad679891fdc46570d28e62c89c6f60a4a6cc013d3920"
     sha256 cellar: :any_skip_relocation, all: "6ec153b4376b64407f4d2d8ed266a5a19582f61eefa40f965e54d83a4afd35b1"
   end
 

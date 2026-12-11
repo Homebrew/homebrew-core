@@ -7,7 +7,7 @@ class Tcpreplay < Formula
   head "https://github.com/appneta/tcpreplay.git", branch: "master"
 
   bottle do
-    manifest_sha256 "de44b79d89a70c7aab70042997d34924b1836e9e0fb8b8cab24702ae5b4e72ec"
+    manifest_sha256 "4d971f5bb8e32214685fd047f14ea84997450444f7c384ffa4106d365e32e724"
     sha256 cellar: :any, arm64_golden_gate: "e3b3da2dbff74e922cbc50621b5d54dd06f6b741d91ba5f2ff475c1702a58ef9"
     sha256 cellar: :any, arm64_tahoe:       "c2628b0363bea16ac99b22f8a58439f607d49533c215c71d77b7d991418a1955"
     sha256 cellar: :any, arm64_sequoia:     "b72e6ffa300c51971f8e3947a00bbd8101b73338669cbc81c3573a505f53806c"

@@ -19,7 +19,7 @@ class Lxc < Formula
   end
 
   bottle do
-    manifest_sha256 "117be75bc8dbbfee4beca8a6aa5cc89fb312accf93a6e6e38be9cd224eadc35e"
+    manifest_sha256 "3e945e7adb62a4017e189a312dd9ce99ed2a6cea32015f69b06ed1915d8f9d8d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d8079f7dd8a84daa0e65880b49b23836bb7466374ce97364031c7e684d50826"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d8079f7dd8a84daa0e65880b49b23836bb7466374ce97364031c7e684d50826"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d8079f7dd8a84daa0e65880b49b23836bb7466374ce97364031c7e684d50826"

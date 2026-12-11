@@ -10,7 +10,7 @@ class Kin < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "c66d18c1dd538bc75b7093c5c073edc832ead43dd66b52bd129327f26b95aefa"
+    manifest_sha256 "175da0e5cd9548130643bbfe6cafcdc314bfa34568304ff6dec0743d9ca5f520"
     sha256 cellar: :any_skip_relocation, all: "7205f562207cb046de9f1029c956a689d815f35401472060e8f5bb438f45c5e3"
   end
 

@@ -7,7 +7,7 @@ class Pspg < Formula
   head "https://github.com/okbob/pspg.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a106f7056679c4ced21e6f9af0d6239e728ef04005778b8d6f579519decd978e"
+    manifest_sha256 "42493f6a4252a3968d05b288d24a63558bc330cf9bc9934a28f368431218444a"
     sha256 cellar: :any, arm64_golden_gate: "6e38442ed6719f2da63bd4910ba22473633c1aece02e19c17b636feadbd9d1ff"
     sha256 cellar: :any, arm64_tahoe:       "2659cffde4a04e623e3ac330ad7f10c143ff60086c75f968c167bb5756ad0433"
     sha256 cellar: :any, arm64_sequoia:     "f80384dcaafe685ca0a0ea847755f24c5357251e9ad12df44d0fc66b5a6ddc5a"

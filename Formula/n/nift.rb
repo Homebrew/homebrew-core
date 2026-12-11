@@ -11,7 +11,7 @@ class Nift < Formula
   end
 
   bottle do
-    manifest_sha256 "314bbd02ecbcffbdacae467cdebb800c2654fcaee4ad7cb3c37e9019e3f43d24"
+    manifest_sha256 "41f3b50220a0f759d916880acfdf0eeda7ea735dc9a64334d28a76c3b47eb10f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da204ee2d203fa2a882cf531e6af196f654fae1113adeeeca06b817f986baac5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2a81e0e9a451e74d844a7b317998047cc76db5942167bee71979ea17659ed5d"
     sha256 cellar: :any,                 arm64_sequoia:     "9487545d81101503099ecda686dc42cd941a0580a894f6141ba1614819769968"

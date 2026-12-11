@@ -9,7 +9,7 @@ class Pwntools < Formula
   head "https://github.com/Gallopsled/pwntools.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "48975df4a2fd1ac5dc79f8731d57bb184c1783cd3ec5bbea48845dc2a29b0787"
+    manifest_sha256 "6cae9b812f977f92bc23517cf3f683ee779750b7c53de4ba8d7c4685d899c492"
     sha256 cellar: :any, arm64_golden_gate: "4bcc5cfd6488bdd41b3532c81919a82f1b4dad387d27f77b79c4ce2284b244a8"
     sha256 cellar: :any, arm64_tahoe:       "c4db5baf9138810512d3c90b597528986a71698c48e35228742d95fa16478a75"
     sha256 cellar: :any, arm64_sequoia:     "0fc477ce1f77c047a777de30173aa515b6ca8f7ce74a2e06a534dd36f803a169"
@@ -174,6 +174,8 @@ class Pwntools < Formula
     url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
     sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
   end
+
+  allow_network_access! :build
 
   def install
     ENV["LIBUNICORN_PATH"] = formula_opt_lib("unicorn")

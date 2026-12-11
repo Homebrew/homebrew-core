@@ -8,7 +8,7 @@ class Onnx < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "7a65cba483e9ac2c71b18eed61f6f9a6079a25a79a0773139e985c601ce0da6d"
+    manifest_sha256 "c588158c83cb7af403cd60be786fd7f9e5472abf5d6c3b46fe9bd18474c02bf9"
     sha256 cellar: :any, arm64_golden_gate: "cb4dd9f517f285a3a252ac9437ad2271d7eb5797cb7cdeff6adda5ef42450ef7"
     sha256 cellar: :any, arm64_tahoe:       "651b991b8b83aeeae108a2efdc2a1289744807928659c95e470d463a697a3677"
     sha256 cellar: :any, arm64_sequoia:     "7c6eec29eb6829b7d7e17740a36d02112113446a3f3379b0b78d9feadd66b80b"

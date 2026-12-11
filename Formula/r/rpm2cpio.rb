@@ -16,7 +16,7 @@ class Rpm2cpio < Formula
 
   bottle do
     rebuild 4
-    manifest_sha256 "6dd1b1f5f2b6f89cf9a8bbdef5be400470a2a070717f521d9c8b6fd2e39a0b9c"
+    manifest_sha256 "6faf8d0759bf6adfadf42153531a3fe1a69dd0449c5013951a607dac079057b9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "635041390ce3ddafbcbcfeed3444476de152f1b5ff056930901bf2e38d3fe981"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e358f228d40752923527dcf212ca75d98b667ffbe1843074084198b6279bb222"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "224d2df5b4a45f241645a391b5987b53aeee76e47c216231cd639233adbaa10b"

@@ -15,7 +15,7 @@ class Werf < Formula
   end
 
   bottle do
-    manifest_sha256 "84193d610b2a992c58ea8c85851355335136e6b2ced0a7768073ac17c9709ddb"
+    manifest_sha256 "abb79ffe71233567eed9cc530056eedb36e770358a73b9b5dec651c52ee84f73"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c333cbe678f9ad42d35500c09c577ec2f33c7d3ac737813bd0014f1f357a75"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b45fbcb41bc1f757d75f1e603ba09a72d2800cd6c68cbf912e0c86afe6de65"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69e6b3aab49810460446d23171a44f71c3a5a5772ed0f43787715981bd405a16"

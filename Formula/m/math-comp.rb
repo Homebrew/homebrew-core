@@ -8,7 +8,7 @@ class MathComp < Formula
   head "https://github.com/math-comp/math-comp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "57e4b7909e73f7ec9b7cc263e506d7e758bb21a043a92fe00cd0a54244752158"
+    manifest_sha256 "f8146de4265049cc8f91d8111ae84c1a4879042c621df8053f3ab2898e9b9dfc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce6f458292e23bcd3b7c995f1cbe19e9736b181c383796b8a696ba560b866f8b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eb62162cfa1da611a4c096d66907dce693e507c3eeabd8657344c2c33855eac"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83ec33d33129b9a3c43e5b8a173aa57a8fdbf75f0dcc34dc318ee3642dd058ac"

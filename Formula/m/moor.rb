@@ -7,7 +7,7 @@ class Moor < Formula
   head "https://github.com/walles/moor.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a8a45ee2db088ef8fe2db2a928c5b5db375763fd69805331870aca2d5044592d"
+    manifest_sha256 "5a714ae54ce489779011ff4e0dd400876aada12f486e641f72528a4fbe7afb7f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c99579aebf6e30a6094e8501cbe128f16328274d6fcbb333f9c7b29182fb626a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c99579aebf6e30a6094e8501cbe128f16328274d6fcbb333f9c7b29182fb626a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c99579aebf6e30a6094e8501cbe128f16328274d6fcbb333f9c7b29182fb626a"

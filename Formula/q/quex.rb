@@ -16,11 +16,13 @@ class Quex < Formula
 
   bottle do
     rebuild 4
-    manifest_sha256 "b958c7789fd82bad433a483fa3d52ef7782966214e62175de3378b7c1a818f89"
+    manifest_sha256 "0bd04cd3173caf1f18fbdc5e5166681d5fb5c8d59b10e87e064ededddf580a11"
     sha256 cellar: :any_skip_relocation, all: "f2d44465311851dc3bf25c68adc4d5041315e089d91ba9fce5d34a47f8a26782"
   end
 
   uses_from_macos "python"
+
+  deny_network_access!
 
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "quex-exe.py"

@@ -9,7 +9,7 @@ class Imgp < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f7ceb66efe710eac86dab8eb98a1eaffe6a7016d3c250abb11cee2b73590eeeb"
+    manifest_sha256 "044a506375efcae88d6b64c3d9fc081e9eef068d25d876bf3d07dad32bc2c594"
     sha256 cellar: :any_skip_relocation, all: "0cd08bc8a29bfaa490333b1ecd1053c0232d71548430c84ca931005e8583948b"
   end
 

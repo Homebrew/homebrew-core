@@ -6,7 +6,7 @@ class IcannRdap < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "0c61760e4ae6331c68c381a5fdd8f10f650609f33bfcf22eb7be690ff425baa5"
+    manifest_sha256 "0aed1055fd70e6c8fdb58b8f110c0ec0729ac5b3be76d60486a4a7e397807c00"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e86c09a0ee1f9e0cbfa5d102d753eb77d122c94a2a0e0c369ac9acd45cc33992"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "174b969a8cec708cb4ee784fb02385c21da87f20d8f687d7ef357f8e40e21a61"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "321ebbbb76a2329406a9b1ceef92eea3d18228f6c629052db1c9e6c46aaa13ca"

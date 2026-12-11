@@ -6,11 +6,13 @@ class PatchPackage < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3ec7366d9a2f85de8f663ae25d50ce61a0b2a633cd1d433bfeead32bbf3692e6"
+    manifest_sha256 "1dda2057278468d2d37bf1175a16cfdb8e91646dbeda377d753af0ec8e0b7574"
     sha256 cellar: :any_skip_relocation, all: "6bc435f63e2565dd2a21b9502465d52188b934b4e926f1511fe18597d18d50ee"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

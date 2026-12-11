@@ -12,7 +12,7 @@ class Urh < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "59510a5cc87cb5a048a88bb417ad7d76aa2742a4a9a520fa647872cd2a7aad02"
+    manifest_sha256 "2dedb0fd84399d2e07d1d966f9b51da93e9e83020619218faa126fd169692cde"
     sha256 cellar: :any, arm64_golden_gate: "dbfd3fbe60bd6aacd07effc483a9aabd7f1adad4d4de543627d89d712a63af43"
     sha256 cellar: :any, arm64_tahoe:       "b2282da7ccd9fe20b1f883b5631021159348fe4af13b08f282aaef448023eea5"
     sha256 cellar: :any, arm64_sequoia:     "8134bbcbe25efb0c2af4229a798bfa4c506f983fdae041ab587da3f61f7688ce"

@@ -20,7 +20,7 @@ class Qtmultimedia < Formula
   end
 
   bottle do
-    manifest_sha256 "b4fae50ae60c6ceda7024f5be9848b63b3f2ce56f5f72de0e6eb2f7be68944e1"
+    manifest_sha256 "564241d1d04f6d879c755a72bd37a6d1c31c075d53db89c3b73c279521b069a6"
     sha256 cellar: :any, arm64_golden_gate: "240ed7ba11b0ef80f8498ceaf454d6903f8322bae11668572aa99019c1e692a9"
     sha256 cellar: :any, arm64_tahoe:       "354e06210450fc51b9ad868bb2054df2d76ed2dfd74cfe31e7d2f2f174f9f629"
     sha256 cellar: :any, arm64_sequoia:     "612a7c5165c986796fcd1d2699fc6636b15ffb641b59225a48c7dc2fdd99df3b"
@@ -60,6 +60,8 @@ class Qtmultimedia < Formula
   end
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     # Allow -march options to be passed through, as Qt builds

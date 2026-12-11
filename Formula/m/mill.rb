@@ -12,7 +12,7 @@ class Mill < Formula
   end
 
   bottle do
-    manifest_sha256 "d6196ea1cae46d0fe94e3ceb2f46fd3eb8787664c9828d632f4bd27b527137bd"
+    manifest_sha256 "1e8954f2538d7c221be373c2182c8ad169707f4f6bce4117ea8d7abb5784c6d0"
     sha256 cellar: :any_skip_relocation, all: "b90dad2391f8a7bf0be52e1d8898e05fd9c28ba3c94a178ccd097c33e36b54a9"
   end
 

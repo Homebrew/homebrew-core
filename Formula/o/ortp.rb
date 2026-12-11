@@ -7,7 +7,7 @@ class Ortp < Formula
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a14230a0cfb1cdde7d64145d12f43127d956c97a8f2fbfee90a98d2f3e2b3d39"
+    manifest_sha256 "786c70f381fad3d5606e15c5a2def05c46bfa5de21a2e8be70e451d00e64ca24"
     sha256 cellar: :any, arm64_golden_gate: "4941c9e3f60842e23759679444d3fffe705cbd5d02f818ed6094cbc119c7bdcf"
     sha256 cellar: :any, arm64_tahoe:       "0ae07115de210048e8f96f469b9156925ffd79856a6ac6bb929af1d5d80a9166"
     sha256 cellar: :any, arm64_sequoia:     "dcacde83e6acd4b6e0e52eeb85b000d0f32370cfa6ca945d54cb72fca4f65ea6"

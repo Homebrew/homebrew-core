@@ -15,7 +15,7 @@ class Mockery < Formula
   end
 
   bottle do
-    manifest_sha256 "bd3739b184c5b572bc75677d64581b2e8aad82cd5dae53e31efa5501319745a7"
+    manifest_sha256 "3db3516b03bb81a1b260762aabaed1bc059930bb135a0ddd448b7d072efacbbf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "566e8a24e0e7eff784bb6b17ff5b64c904ad298702e991cb13f54c3c5609b2b7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "566e8a24e0e7eff784bb6b17ff5b64c904ad298702e991cb13f54c3c5609b2b7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "566e8a24e0e7eff784bb6b17ff5b64c904ad298702e991cb13f54c3c5609b2b7"

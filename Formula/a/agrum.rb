@@ -1,18 +1,18 @@
 class Agrum < Formula
   desc "C++ Library for Probabilistic Graphical Models"
   homepage "https://pyagrum.gitlab.io/agrum/"
-  url "https://gitlab.com/agrumery/aGrUM/-/archive/3.5.0/aGrUM-3.5.0.tar.bz2"
-  sha256 "4f28e25cd2058d9d946ce1c9467f5f9119225a571c30c7c1550f3c9425ca2d7e"
+  url "https://gitlab.com/agrumery/aGrUM/-/archive/3.5.1/aGrUM-3.5.1.tar.bz2"
+  sha256 "fb2e0fca69cdbf65bfe155954543533d707cfbe78ae127361f6e2f7e880f1ebc"
   license "LGPL-3.0-or-later"
   head "https://gitlab.com/agrumery/aGrUM.git", branch: "master"
 
   bottle do
-    manifest_sha256 "36a360d5afcd18d8076795f13195a468cc81d65ed8816d53bffba21baf2d6f14"
-    sha256 cellar: :any, arm64_golden_gate: "11b568ee0bc737e2020a22dd65d224fa709f76011030b9e347530885abc5a71e"
-    sha256 cellar: :any, arm64_tahoe:       "698aa773ea1e37ce2d0cfa6565b2435684304bc47a1c9a717ae29115689ab0ce"
-    sha256 cellar: :any, arm64_sequoia:     "17933872236ed4c98a6809caaa06dcf97a3ec59b63115e9bf0a271ceeb51bbc9"
-    sha256 cellar: :any, arm64_linux:       "620c3f39bdd6796fba324a82f3ab39df2bde929b93a6aa74e470a39f5ada50f0"
-    sha256 cellar: :any, x86_64_linux:      "733e21013deee3f33e2bfa615f5e9a5ab6289c6f455b394ddb92fdba152297b6"
+    manifest_sha256 "acf881232d38410b4a31769fddb3701b070eb907e217cbed78b2977a51ea62ea"
+    sha256 cellar: :any, arm64_golden_gate: "a9aed34e7683996335b72111324b5c94cd138e5cbf37e054f6e8094783d11d67"
+    sha256 cellar: :any, arm64_tahoe:       "540e71ea0d045334e24c2eed3fce538d2d00ea5043e56b4c99172cc7a240709b"
+    sha256 cellar: :any, arm64_sequoia:     "95b8bcd576fa27b9378928a33d906c0071824570a42552200cb54320430d457f"
+    sha256 cellar: :any, arm64_linux:       "5cd8ca76a452d46a1f9215087432a4ca886abcf4399c7b7673cb16034b181667"
+    sha256 cellar: :any, x86_64_linux:      "28c7230cc00d23f8cd9b61879909b23f923556488a092e3a3fa7fd7cea7066b5"
   end
 
   depends_on "cmake" => :build

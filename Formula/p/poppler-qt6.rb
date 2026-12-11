@@ -12,7 +12,7 @@ class PopplerQt6 < Formula
   end
 
   bottle do
-    manifest_sha256 "df397108a81ee85e12a8eee5a776a6d554a855b336b668e4700a67b84e38d64b"
+    manifest_sha256 "4dd375724e71ad8141e4fb62bbb87a8b1b05f423415f79f41040213876af3ecb"
     sha256 arm64_golden_gate: "dbb688ca5be814d93a8ff435ada7d299bfe635623d7992762f7f0c2625fcdbc1"
     sha256 arm64_tahoe:       "f2e46381e55c082c04db3015d389540ddc9780c9c0fa86273cdd6c51db4f3cb7"
     sha256 arm64_sequoia:     "274130ae29f2084e182e85237c2147117aface4391fe2ad5b869ec804bb591e8"

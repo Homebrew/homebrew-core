@@ -12,7 +12,7 @@ class Libsepol < Formula
   end
 
   bottle do
-    manifest_sha256 "76aa9af90b86457ed4ba1af50d51abf344ee814e8910203707fbec57f713e391"
+    manifest_sha256 "e072f85b55a997061416fe1c65b57d91560e18be22d1c431d45f40dd9fed07cc"
     sha256 cellar: :any, arm64_golden_gate: "bed141bbebc8e3ba753f8e6f981a278b99afe34f6338ab497ff9754bcba12170"
     sha256 cellar: :any, arm64_tahoe:       "bc5fc3681cc2566ff50156ae1e6938ba1a52531a7bb615210ce1fa5250d800d4"
     sha256 cellar: :any, arm64_sequoia:     "bac7b838fa1544ad30e8e14a247b20df685e6088f2ac2c1226ea84334e884d1a"

@@ -8,7 +8,7 @@ class Uriparser < Formula
   head "https://github.com/uriparser/uriparser.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6f9c92ada482c246d32c0c0aa56f698b02fe7eae2cc29d3dcb5b6af41832f8c2"
+    manifest_sha256 "5e2211b2396a871a51d762041b12e0482d160980db8681e93b906a14103f5540"
     sha256 cellar: :any, arm64_golden_gate: "1cbba70827516fa28a03266652737f8cfbee50df23c5181296de6e4c8aca46c9"
     sha256 cellar: :any, arm64_tahoe:       "77cf4ecd0fc02cbf5ba23925ca64c34e7db3e176c959c9554255e1ceacf0967f"
     sha256 cellar: :any, arm64_sequoia:     "dcba49e906d4c9f7cc18585a0f8613e2b5afbb23d14457b4eb75a0d6f67d312f"

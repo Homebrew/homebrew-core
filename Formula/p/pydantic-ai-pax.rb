@@ -8,7 +8,7 @@ class PydanticAiPax < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4b85a82bc38efb648d6a66b340dfd9452f56e49decffc9bb518509c9f6988c5c"
+    manifest_sha256 "a0f7641b477ce77bb930981ceee6a40e0b5ef53a2b5c92723c1b90b65e125c2e"
     sha256 cellar: :any, arm64_golden_gate: "ac4c522975e4d6b360ac008c45e54ba8cd096835eca97e7553eb0cce80e752d0"
     sha256 cellar: :any, arm64_tahoe:       "5694f80eb76e5087ef01a604ef271e14e4cf2ea9b59db2a3038b6c673837822e"
     sha256 cellar: :any, arm64_sequoia:     "f20b84c4c54b9a53a56bf34fa9177e3a18ca5b569d0969cff9deea272cd66393"
@@ -508,6 +508,8 @@ class PydanticAiPax < Formula
     url "https://files.pythonhosted.org/packages/9c/b0/f752d19e1e83ab8bd64aeccfde32ff086aee3ef08520f7340b69a8d0a4d2/wrapt-2.5.2.tar.gz"
     sha256 "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
   end
+
+  allow_network_access! :build
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG in pydantic-monty-client

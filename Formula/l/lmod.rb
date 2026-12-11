@@ -6,7 +6,7 @@ class Lmod < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "bfa7d99f6f311253787b9ededdf58a83a072488056aad497c0e12a52099312c5"
+    manifest_sha256 "2bc51213e88e784477bb5974bf4cd129beb1933eebb9b4d152fcc32242699431"
     sha256 cellar: :any, arm64_golden_gate: "ab82ea8d0c59c7aac26d97459ce1036dd45f1d7c1b77f7cb856c4b7d98a5e112"
     sha256 cellar: :any, arm64_tahoe:       "749c581a884b1d7ad9eda9e015d08d02910a44f54910d4643ddecad514ff253e"
     sha256 cellar: :any, arm64_sequoia:     "2faddefd87907bde08d05975d65cca2ee198e6cc23f4dc478fe06bdd015b0978"

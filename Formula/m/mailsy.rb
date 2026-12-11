@@ -7,7 +7,7 @@ class Mailsy < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "10f92f36ddbb8582342f6dbe6414920051fcdb2aad0070748eddca3ca95df64b"
+    manifest_sha256 "cfdfed20977d4a384f4ff0d314d25f7b078db2bc01c4cb3b28e29589e88d3f86"
     sha256 cellar: :any_skip_relocation, all: "458e2530def02e452e870febacbd9fa372d0c504b16b721ab0610fd4e57043f2"
   end
 

@@ -11,7 +11,7 @@ class Micronaut < Formula
   end
 
   bottle do
-    manifest_sha256 "0d4ce3e9bd33caafe6aee19046f13b3d0a38580ceefdd70bf939d5650dcacc6d"
+    manifest_sha256 "8c8aed7abe95036c7675f94094196ae9a0731babe60439c2297ab74d52db918b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8220cfe9d66176902c4bedd4fb435997d8b9206439cdc7cbddf57320916bd94"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8220cfe9d66176902c4bedd4fb435997d8b9206439cdc7cbddf57320916bd94"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8220cfe9d66176902c4bedd4fb435997d8b9206439cdc7cbddf57320916bd94"

@@ -7,7 +7,7 @@ class LiquidDsp < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "6d90ce7484ad8e3ebe37d6831890a634582f07b0fa98cc14ca9e3a8ebce06356"
+    manifest_sha256 "8082432d07d103520d3239297358bd0095c7404a63780df4c8a83295f12b0030"
     sha256 cellar: :any, arm64_golden_gate: "86da2c2f7d475c7500f79b549747e2fc2c55034966db5405fdc41310cb2cf0d8"
     sha256 cellar: :any, arm64_tahoe:       "286acb3a3084f90a8e19f2114840590ae382fa58c7e16cad497dbadaa88316d3"
     sha256 cellar: :any, arm64_sequoia:     "e73b817c3d39b93782c7696f5ddc9bb0ab65ee22c5cba1c821f02ab9b6617b38"

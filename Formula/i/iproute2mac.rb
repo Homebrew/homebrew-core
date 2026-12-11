@@ -8,7 +8,7 @@ class Iproute2mac < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ba99b6411be449f1fd6618083d41c2e2147f1fb4324dae4f933949dc05724842"
+    manifest_sha256 "7294cd79dee67224ab06ab8cb13c9436bb60916a849101c01f752e00f28053c9"
     sha256 cellar: :any_skip_relocation, all: "0725ab2a73a1de64f38b5befe4c57a9f512c10a2e0ad6402717f5191d6df0572"
   end
 

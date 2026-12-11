@@ -18,7 +18,7 @@ class Mlx < Formula
   end
 
   bottle do
-    manifest_sha256 "80df8062df9be8993c81893c63eaf02031f691c1f66012493db334cf123661fc"
+    manifest_sha256 "57dc5b3b8924a7620d262d96e3625edf9ad810a088817d651e4ef8d53100ae3c"
     sha256 cellar: :any, arm64_golden_gate: "5e12f7fb509682f8f4590de87d90a5283efc06feb8eee5d52278d1442288fd08"
     sha256 cellar: :any, arm64_tahoe:       "7b9acddcfb8c6a61133ad7afd1827130ea3c9be20c557c78f7afc3e374b9237c"
     sha256 cellar: :any, arm64_sequoia:     "868f02799fdc01e556c33b8e0a4456a189db5263d689a6d87f24390092e042fc"
