@@ -9,7 +9,7 @@ class Kaskade < Formula
   head "https://github.com/sauljabin/kaskade.git", branch: "main"
 
   bottle do
-    manifest_sha256 "61bc153a2dc04be5b55faae14b53c73b4673320be9f2d935914107d65a1a9c91"
+    manifest_sha256 "ca87de97eca91c7b3584e471dba0b12fa43199e1eafb9c96c46f25fd24a8e18b"
     sha256 cellar: :any, arm64_golden_gate: "858be94d81e70997aa603887e2061f2e5dd9250f0211048e2cd89631f6162c40"
     sha256 cellar: :any, arm64_tahoe:       "2501ac7cdff93eb4aeb049592d1db58b6d47b6a13eba0aeb74807aa958edc329"
     sha256 cellar: :any, arm64_sequoia:     "e1ca14f4b279a472484fdf5bde3536b9726debef692833c1d6f91633540d761f"
