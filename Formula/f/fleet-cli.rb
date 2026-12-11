@@ -12,12 +12,12 @@ class FleetCli < Formula
   end
 
   bottle do
-    manifest_sha256 "5bcaad33ce17c0a543e425a00b179920363d1d39866c88b63cef0c60b875213b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "596bb89998a7b4b771000307f318231a4cec5fa7fe942ab58f429500b776e842"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "445d957139d074154dc287dd934a4bb6e85976851fd2619896293ccca10c9fa7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "13f62e0b994f91e9b32da871d1404dd673f1e43de29e6b84c3a6e18bd5640ba3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f31d8eb36a0e25a33a5c787dadd50e06c3f3987e9f1e15f9a247d60065834fd"
-    sha256 cellar: :any,                 x86_64_linux:      "f22ac48defda311035a6bbdc3d5e0f8a22689fd61cb45498d00ff2f9e270aa97"
+    manifest_sha256 "ca475fa1a4b5d4367afd9053c62f4b332f64abf0f5446697470ecd9b00668aac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18f123652d7fcf4ea69f1dfb590a1e325421b2077bf9a030436febb931ed6b4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f97a92c2faa06f7936eb3b11f63cae1515478e3715741a65ab7dbc5685d3733"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64a4693581272ca90a7328029559c8182bfc9b914a8a354086cb3d4ca68fb108"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dbd636a29c6b7e45ad33b7b130ffc16e727afe165b68e94c61ab634d1920d7fe"
+    sha256 cellar: :any,                 x86_64_linux:      "ac31ac6d44005d38f8409550bf1badd25a111a993810bb4fdfa01ec0997fb158"
   end
 
   depends_on "go" => :build
