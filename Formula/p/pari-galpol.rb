@@ -27,6 +27,8 @@ class PariGalpol < Formula
 
   depends_on "pari"
 
+  deny_network_access!
+
   def install
     Dir.glob("galpol/*/**/*").each do |path|
       Utils::Gzip.compress(path) unless File.directory?(path)

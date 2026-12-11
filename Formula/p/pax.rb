@@ -24,6 +24,8 @@ class Pax < Formula
 
   keg_only :provided_by_macos
 
+  deny_network_access!
+
   def install
     mkdir "build" do
       system "sh", "../Build.sh", "-r", "-tpax"

@@ -16,6 +16,8 @@ class Passt < Formula
 
   depends_on :linux
 
+  deny_network_access!
+
   def install
     args = ["prefix=#{prefix}"]
     args << "VERSION=#{version}" if build.stable?

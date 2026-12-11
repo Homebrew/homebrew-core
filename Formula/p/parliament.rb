@@ -75,6 +75,8 @@ class Parliament < Formula
   # Replace `pkg_resources` for Python 3.12+: https://github.com/duo-labs/parliament/pull/258
   patch :DATA
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

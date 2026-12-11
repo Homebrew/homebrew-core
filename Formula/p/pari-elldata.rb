@@ -27,6 +27,8 @@ class PariElldata < Formula
 
   depends_on "pari"
 
+  deny_network_access!
+
   def install
     (share/"pari/elldata").install Utils::Gzip.compress(*Dir["#{buildpath}/elldata/ell*"])
     doc.install "elldata/README"

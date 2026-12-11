@@ -30,6 +30,8 @@ class Pbzip2 < Formula
     patch :DATA
   end
 
+  deny_network_access!
+
   def install
     # Workaround for Xcode 16 (Clang 16)
     ENV.append "CXXFLAGS", "-Wno-reserved-user-defined-literal" if DevelopmentTools.clang_build_version >= 1600
