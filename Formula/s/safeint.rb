@@ -22,6 +22,8 @@ class Safeint < Formula
     sha256 cellar: :any_skip_relocation, all: "ffba215daf83f5a8a3beffae5f56f6e58288ff1f7c9f35d52edf19db5e935663"
   end
 
+  deny_network_access!
+
   def install
     include.install %w[
       SafeInt.hpp
