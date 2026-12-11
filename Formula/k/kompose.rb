@@ -7,7 +7,7 @@ class Kompose < Formula
   head "https://github.com/kubernetes/kompose.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c5fbe51cf9f2bee1b377a8ac532ad49897af2a355c338ccd6a8354df1d5cb41d"
+    manifest_sha256 "87a80e9dd6f1a4357d07270d26b9e6098be0b099b1dcffdc9b4cc2a7114894b3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3440da295f3722b8be8aa64972f7c25b1904d791878e0ba87f919ca6d890a984"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3440da295f3722b8be8aa64972f7c25b1904d791878e0ba87f919ca6d890a984"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3440da295f3722b8be8aa64972f7c25b1904d791878e0ba87f919ca6d890a984"
