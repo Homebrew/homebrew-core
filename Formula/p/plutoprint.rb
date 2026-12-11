@@ -44,6 +44,8 @@ class Plutoprint < Formula
     cause "requires GCC 10+"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
