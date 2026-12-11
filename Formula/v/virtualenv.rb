@@ -3,18 +3,18 @@ class Virtualenv < Formula
 
   desc "Tool for creating isolated virtual python environments"
   homepage "https://virtualenv.pypa.io/"
-  url "https://files.pythonhosted.org/packages/47/77/f1cb571f5845aaa6ae7a846a9a3b8a1b16d7050efdf202895268a13a58a5/virtualenv-21.17.0.tar.gz"
-  sha256 "8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144"
+  url "https://files.pythonhosted.org/packages/49/15/eb518b7ff84301d26deec854fb79c79835862a55b36e1c254236ecb95874/virtualenv-21.17.1.tar.gz"
+  sha256 "e8a04a0e78bd20b30d4c240c7b67fdb763f3d0bb84bb6cf845666d47784e7754"
   license "MIT"
   head "https://github.com/pypa/virtualenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a7de816056248be23af7a915a5c623f93022193a52a681321620602f60c90ccd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d30b655999ccadc14934c4dcbf1b4d73312569ebd162fe676cdc67ea99ba152"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c2e71b73ab046b53b1d64c7469c2292060003cb1bd50e257fa255bbf3adf7d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c2e71b73ab046b53b1d64c7469c2292060003cb1bd50e257fa255bbf3adf7d4"
+    manifest_sha256 "4d0f1ced16e77909bc5a59f0b494c4f9e83288128b9a41201b469e6ed81b17b4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "241c3ab36703c759d6ff9d1011b7efacbb24b88dc621c3b580d528a00dfbbd5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "241c3ab36703c759d6ff9d1011b7efacbb24b88dc621c3b580d528a00dfbbd5e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "241c3ab36703c759d6ff9d1011b7efacbb24b88dc621c3b580d528a00dfbbd5e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a6511fd1de5ca25d1328324c902c445661605ef0739563827faae58f592abe8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2a6511fd1de5ca25d1328324c902c445661605ef0739563827faae58f592abe8"
   end
 
   depends_on "python@3.15"
