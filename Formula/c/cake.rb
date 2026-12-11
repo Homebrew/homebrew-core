@@ -1,8 +1,8 @@
 class Cake < Formula
   desc "Cross platform build automation system with a C# DSL"
   homepage "https://cakebuild.net/"
-  url "https://github.com/cake-build/cake/archive/refs/tags/v7.0.0.tar.gz"
-  sha256 "91aecc5affe86993927d859f2d8c442fc0268ee229bdcf20c72829bea778e157"
+  url "https://github.com/cake-build/cake/archive/refs/tags/v7.1.0.tar.gz"
+  sha256 "24159455c6377911bdb5d1749dd24aa43ab35b614f8c394215dfbcfd027a5aea"
   license "MIT"
 
   bottle do
