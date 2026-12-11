@@ -6,7 +6,7 @@ class Pgrx < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a74278a3c84a35dcaba91d7ce46f1288cf8d25cdeb3d90e182caeec8b3682ab7"
+    manifest_sha256 "85861c790dfc23421a71e503b28756cb594dcd1f1e6a3211a3c63ce1d53a1b3e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "907ff96f4812486fd4ef9c835c0798751c38f64396a4fb78fba41a9b15f742cd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d27589a5707eb6cbe294b15d9f8bc7645b6c4f82049d9db21ef95dd7984bf0c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "317e96f1b4cca344d377cfaab44d90ec44063257d58fca1f2dc077379cc0b72d"
