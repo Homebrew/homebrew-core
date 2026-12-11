@@ -23,6 +23,8 @@ class Quasi88 < Formula
 
   depends_on "sdl2-compat"
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 
