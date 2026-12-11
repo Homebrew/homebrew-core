@@ -6,12 +6,12 @@ class Ovsx < Formula
   license "EPL-2.0"
 
   bottle do
-    manifest_sha256 "62cb828948fed36f5736e9dce7609773205dc0dfa7168d94b81a05c10003148f"
-    sha256 cellar: :any, arm64_golden_gate: "49322d118b873d4b950b319122594f814eae8400314c99b10f2a5ac8565b2bc2"
-    sha256 cellar: :any, arm64_tahoe:       "49322d118b873d4b950b319122594f814eae8400314c99b10f2a5ac8565b2bc2"
-    sha256 cellar: :any, arm64_sequoia:     "49322d118b873d4b950b319122594f814eae8400314c99b10f2a5ac8565b2bc2"
-    sha256 cellar: :any, arm64_linux:       "0b323c33fe001753d550eefe9a63b7252ab43da251ca0173ed58fccfea1219a8"
-    sha256 cellar: :any, x86_64_linux:      "42d697c66c0fe3627466813cb8f0bbc51ea3a87353ab717734da9b2504ef12e7"
+    manifest_sha256 "5aec048e3dcc0b12067d5777e5340ca9901e086cf28a6617bdb1fbcbd73391a9"
+    sha256 cellar: :any, arm64_golden_gate: "4dd6eab1efb1d6d06d191afa8c6184c280d8fdbaed55401119d7b3ae630c9098"
+    sha256 cellar: :any, arm64_tahoe:       "4dd6eab1efb1d6d06d191afa8c6184c280d8fdbaed55401119d7b3ae630c9098"
+    sha256 cellar: :any, arm64_sequoia:     "4dd6eab1efb1d6d06d191afa8c6184c280d8fdbaed55401119d7b3ae630c9098"
+    sha256 cellar: :any, arm64_linux:       "e4771e895cf8280cc67917b7f7ef5caf98f1b42705378fc35e86609b7aa2640c"
+    sha256 cellar: :any, x86_64_linux:      "e77eea430eb429de73f2147deef0140bc9b4776e6c01342335815239183ebea1"
   end
 
   depends_on "node"
