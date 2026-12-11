@@ -1,8 +1,8 @@
 class Breseq < Formula
   desc "Computational pipeline for finding mutations in short-read DNA resequencing data"
   homepage "https://barricklab.org/breseq"
-  url "https://github.com/barricklab/breseq/releases/download/v0.40.3/breseq-0.40.3-Source.tar.gz"
-  sha256 "547769032d69af08a155985844ce314081368792cd48d7747631b332a37d291d"
+  url "https://github.com/barricklab/breseq/releases/download/v0.40.4/breseq-0.40.4-Source.tar.gz"
+  sha256 "d2ad8b49da0695ae8f1e018f5c7096ca87767c861a31f6884a9f3467cbfef5b8"
   license all_of: ["GPL-2.0-or-later", "MIT", "BSD-3-Clause"]
 
   bottle do
