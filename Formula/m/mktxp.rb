@@ -8,7 +8,7 @@ class Mktxp < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "d9b90b0b58ef2983ca37df340a5bfddd671eb9540f2ccc785f04b5b7cdce9b33"
+    manifest_sha256 "2cee086a5a2c35edfca2bf446b6e3eda174a4bc9570fa4c01875b38cf7071183"
     sha256 cellar: :any, arm64_golden_gate: "40424e2a7406c1c62ff360497897aee531e62b0d8250d744748fc493f7e2db18"
     sha256 cellar: :any, arm64_tahoe:       "8a8066bcd9e351c322eadf35c1cd7ffc238c6eadcaed192594ef78f31040c475"
     sha256 cellar: :any, arm64_sequoia:     "293a8041475e5290fee3bd5b10d1d39a3fe1e8b613fd22cb381b03a4fd7c48cf"
