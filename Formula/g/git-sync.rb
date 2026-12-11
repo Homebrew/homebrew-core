@@ -7,7 +7,7 @@ class GitSync < Formula
   head "https://github.com/kubernetes/git-sync.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f5df8692f25b3d527475ca486f42eb711b15cc222def1350b04457db9c4a55ea"
+    manifest_sha256 "4022bfd80be99b3d7d6f51485e260d06550eb8b15daf05046d5a300885155842"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11e22b50f2334955905359b4d13865fb9e2eaafbddb98d60f91dd4bce64ab4dc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11e22b50f2334955905359b4d13865fb9e2eaafbddb98d60f91dd4bce64ab4dc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11e22b50f2334955905359b4d13865fb9e2eaafbddb98d60f91dd4bce64ab4dc"
