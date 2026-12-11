@@ -7,7 +7,7 @@ class Graphqlviz < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "f1fdb588d4fc9905e3d7ff75599b2ee89f8043e9f0dbeeb474afd0ed6ca26273"
+    manifest_sha256 "83788b0f78f2db2d9765df2a87d134263c20a27285d70497e56ebd7bf3ef330e"
     sha256 cellar: :any_skip_relocation, all: "4db2299d2acc437a3c3603bd69bca3baceade220abde52ae69b2146c9746cdd9"
   end
 
