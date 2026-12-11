@@ -13,7 +13,7 @@ class Pgrouting < Formula
   end
 
   bottle do
-    manifest_sha256 "306cf6e684867f97ac6574709b19a78d9c3703f70fc03790d8d8da9e5251727b"
+    manifest_sha256 "1cd4ab21769082dfc638bfd3b457b8dc073587af8e6ab68beb1e18caa4da36cc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64ccbeaa43ef1a508503504c435bcd40a6e1dc1771caa3d7a6029fbc3dc145c6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43d54eb8008dfb8a990ec697c7b824f0782ae6e52ced2396f1d0b99b88197cf1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "185551421bc2bdcda2e816b90820fac668f2396d66a23fc1de746b600d8d3e2c"
