@@ -9,12 +9,12 @@ class Apm < Formula
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "89b821deb727305a460f8154ecd442ae1e27947054df83b31c6173a0a1106824"
-    sha256 cellar: :any, arm64_golden_gate: "bdb4f7e44082971044cb28bf62ed032ba505e15066a5d08f993a2d3b21bc806d"
-    sha256 cellar: :any, arm64_tahoe:       "40c07c4d1df8756f8a97b7baf51d1deed9245123af1a5732662e8e1013d2e812"
-    sha256 cellar: :any, arm64_sequoia:     "4f4a06f2000d2ab0b6cb751437d155b22ed47156bd465fcc11a4a8222571a517"
-    sha256 cellar: :any, arm64_linux:       "7e11dc0ce6e874c9d3d20379bc4083e2d430737a359d7a2d27159ad6fc862497"
-    sha256 cellar: :any, x86_64_linux:      "67981c21bbc97612b379360033c3e4959f2a43e1b7e5ab81be83b4d1f32e519a"
+    manifest_sha256 "69517d69a4165984cddb3ccef222ee1fe7f15291389a4c0a600d0ecbe5f9d47e"
+    sha256 cellar: :any, arm64_golden_gate: "2848ad402bd2655b8b96005e81c307956f826b0c0d67d8ea528037c9374d3e27"
+    sha256 cellar: :any, arm64_tahoe:       "93dd062dff4f3c95acbd810d7ad177c18540daffa452b0363a806184517909d1"
+    sha256 cellar: :any, arm64_sequoia:     "d65cc38e7ef44b7480627f172ef89be2023ce1557d5b36f37374a21dfd78732c"
+    sha256 cellar: :any, arm64_linux:       "170d0b040b89f8b2f801cd403dc6db9ac820a5418a63d6fc5a5646ab57d7dda5"
+    sha256 cellar: :any, x86_64_linux:      "402315fcb2b78b30d434f5aa5b96dd7cb9e418589197fe9f15d79ddc77bffaf5"
   end
 
   depends_on "rust" => :build # for jiter
