@@ -12,8 +12,8 @@ class VaultCli < Formula
   end
 
   bottle do
-    manifest_sha256 "9fa9d362237e5e3bb1fbd5d5e99b98947e7fcc061f2dc5914282cb1d658236c3"
-    sha256 cellar: :any_skip_relocation, all: "855f9becbeb52457ab270afff1d9aa1628be6be0dc712ecac3042c3b97db1948"
+    manifest_sha256 "54d2560e1ab2285c121710ef7b524031eaf999d7b20e270224c97ef3afe37ac2"
+    sha256 cellar: :any_skip_relocation, all: "30a950bd446c101ee8ae30ac8b205d79d27c177c313395b3e035c0d094c9db9f"
   end
 
   depends_on "openjdk"
