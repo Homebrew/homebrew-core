@@ -14,7 +14,7 @@ class Lmdb < Formula
   end
 
   bottle do
-    manifest_sha256 "e05dbceb3b1499bd147adb622a75f355819c0c8aaed3d0d4cb84ec403bb05366"
+    manifest_sha256 "785250ca626ee26a096dfef60e14bea12d0f7d1c7595d6fd9f53f8c6d5cae19c"
     sha256 cellar: :any, arm64_golden_gate: "ad0ca4903beec482644cd667eecc75f4bdd509a45093f49631856c28c7fa3a65"
     sha256 cellar: :any, arm64_tahoe:       "3cdc7105a482e91ca92549fef002c40a021afe6c60e4f09414ad3f64fc0430c9"
     sha256 cellar: :any, arm64_sequoia:     "4878a8057e2ec8d74aaad8b82a90e5caab03db9cd308c60af1601814b26d71fc"
