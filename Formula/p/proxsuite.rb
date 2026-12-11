@@ -7,7 +7,7 @@ class Proxsuite < Formula
   head "https://github.com/Simple-Robotics/proxsuite.git", branch: "devel"
 
   bottle do
-    manifest_sha256 "155b5aa0cf9962e26c5a0df00133a57d4e20631e379e5a0a861938cf7bbf866f"
+    manifest_sha256 "428963f2a9885e87dae6180cfeed63ae8787d9a6375f052e6d971d1296fc02e0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8ddb605f47a24575a901c3c8a5f4013cb332b9fa4a1d941243482d916ff7956"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0d1e1392c544c2d48c43031e1ae22ef305037b6bf872aca784982088ea08916"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b493370fe4b4b45f6cb2e862eef1771e678a48c501252b1ee2131e09597c9a42"
