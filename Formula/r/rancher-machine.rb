@@ -14,7 +14,7 @@ class RancherMachine < Formula
   end
 
   bottle do
-    manifest_sha256 "4439ed9d7462e2a19ac6f016938c96ade6a5d1b8d9af8b9d37019e0a1ef889ff"
+    manifest_sha256 "32d484d70ba06e00c43c56ed1882708fe9eca8d223a1215454d5ecdc2cd00074"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "738dd03ad2a6c863e89484959e1ba984a367358b2ab7212ab92d493a3d483684"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "738dd03ad2a6c863e89484959e1ba984a367358b2ab7212ab92d493a3d483684"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "738dd03ad2a6c863e89484959e1ba984a367358b2ab7212ab92d493a3d483684"
