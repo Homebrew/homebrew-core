@@ -104,6 +104,8 @@ class Sproxy < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     unless OS.mac?
       ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
