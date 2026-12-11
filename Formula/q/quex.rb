@@ -22,6 +22,8 @@ class Quex < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "quex-exe.py"
     libexec.install "quex", "quex-exe.py"
