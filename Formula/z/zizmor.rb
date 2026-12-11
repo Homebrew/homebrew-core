@@ -7,7 +7,7 @@ class Zizmor < Formula
   head "https://github.com/zizmorcore/zizmor.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c64289778fa26b898846c4daf6dd156980fb1c2f6f4a4b910a2efbe7c7b300fc"
+    manifest_sha256 "f1a72380f2b387d16204dd0e3740565fc763cc9a09f2085436f6abfae4a12040"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db9cb37b917bf0a4fed5852e7b7464fe63c52c67373fd489a9644eddb276dd00"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83d66f8050f7ab8e72c482cb3bccacc152c931a6d93af71cfaa1d7695eac15e5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f3135d526c7d556972674bb5ea8985dacb90511768c6a3142e4cf0263a4c961b"
