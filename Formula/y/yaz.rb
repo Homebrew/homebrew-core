@@ -14,7 +14,7 @@ class Yaz < Formula
   end
 
   bottle do
-    manifest_sha256 "090127045b6163e6c247abb49f7f4e3515c849b9404bb1c10034dbf5e224e5a8"
+    manifest_sha256 "cfdb2bf460fa1cd01d968aa8cd2654d7618d7ba046c92e2acea1dca573cde58b"
     sha256 cellar: :any, arm64_golden_gate: "fb95776d4e01e4756e48e892198bbd8d6f0bf3eda8c5e53e25ea00ade86aca87"
     sha256 cellar: :any, arm64_tahoe:       "611097195f6d9da4069f7ce20267147d24b13d031d3de2db8ce4f7b66199531c"
     sha256 cellar: :any, arm64_sequoia:     "a74ab5a73c9bd3020407948bf04401244e7d4262d7db1a6655a07cface67f954"
