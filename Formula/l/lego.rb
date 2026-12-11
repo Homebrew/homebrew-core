@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.0.tar.gz"
-  sha256 "550d6879dfd7da01605c2cd763df1c8221466513e1e3c0fcd07a1afdac6205b7"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.1.tar.gz"
+  sha256 "ee9d39ad0c2b76cb2c4f2d8f63522644103b932d745a8e3bb05f375f81c0c1c9"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
