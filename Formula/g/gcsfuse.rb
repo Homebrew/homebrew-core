@@ -12,7 +12,7 @@ class Gcsfuse < Formula
   end
 
   bottle do
-    manifest_sha256 "3a6fe275145d71510108782e5bd23e25df1ec23d6452974297947419fbf8f2fd"
+    manifest_sha256 "8859c1d5ed26ffeacefde50eccd8cd1f47449b5e9edc17594e1847a993af43f0"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "b273d9fbe300ca37e1bc2668b959081ea09dde45ce43f9805ab2580758a6499d"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "7eac9a5c506ab5fc324e12679f8855d72cdb725bf006c038cd2b072e1a3aca4c"
   end

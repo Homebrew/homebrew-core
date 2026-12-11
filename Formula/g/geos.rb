@@ -12,7 +12,7 @@ class Geos < Formula
   end
 
   bottle do
-    manifest_sha256 "24191e70a4620dce11dbf7ba321b2dfcfb5926e05ad9b42da4afa3f699b1f2d4"
+    manifest_sha256 "a7749f94e3b22d1ce797bf1be5462425d868ae2b9cb46a11af768bd8e3308a2f"
     sha256 cellar: :any, arm64_golden_gate: "7355fc188c9cef6f9b726bbe95e1f5d6058f78e672cf4146c32afc57a3fe25ff"
     sha256 cellar: :any, arm64_tahoe:       "be86a5e10f911c883285f609535d0f42dbe68ca42c821b186b2426e85a506445"
     sha256 cellar: :any, arm64_sequoia:     "8baedc5643ae9f13cfc326ee8fbe810007de8863be3843aa68a346b5e3928ab8"
