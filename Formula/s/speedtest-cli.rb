@@ -40,6 +40,8 @@ class SpeedtestCli < Formula
     resolves "https://github.com/sivel/speedtest-cli/pull/808"
   end
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang, "speedtest.py"
     bin.install "speedtest.py" => "speedtest"
