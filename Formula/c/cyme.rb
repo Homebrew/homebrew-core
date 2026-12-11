@@ -1,8 +1,8 @@
 class Cyme < Formula
   desc "List system USB buses and devices"
   homepage "https://github.com/tuna-f1sh/cyme"
-  url "https://github.com/tuna-f1sh/cyme/archive/refs/tags/v3.0.2.tar.gz"
-  sha256 "1ac9956cc768d4482138455ce71fb5d62b816057dc34c181096a36be27735e0d"
+  url "https://github.com/tuna-f1sh/cyme/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "7056d9f38fcbf506e9a0c3159e17c5b2ac27f134d17791d159e14903a1e12afd"
   license "GPL-3.0-or-later"
   head "https://github.com/tuna-f1sh/cyme.git", branch: "main"
 
@@ -21,7 +21,7 @@ class Cyme < Formula
     depends_on "umockdev" => :test
 
     # Mock USB devices using example from umockdev
-    resource "usbkbd.umockdev", :test do
+    resource "homebrew-usbkbd.umockdev", :test do
       url "https://raw.githubusercontent.com/martinpitt/umockdev/1b58d24fb78e8297f2b0e96abb99fcbee7f37784/devices/input/usbkbd.umockdev"
       sha256 "cc7d5b277531630dbe7d93a74d24ff13f7740c5f96f6933b3ba8d1db54e25b7a"
     end
@@ -46,7 +46,7 @@ class Cyme < Formula
     assert_includes output, "buses"
 
     if OS.linux?
-      resource("usbkbd.umockdev").stage(testpath)
+      resource("homebrew-usbkbd.umockdev").stage(testpath)
 
       umockdev_run = "#{formula_opt_bin("umockdev")}/umockdev-run --device usbkbd.umockdev"
       assert_equal <<~EOS, shell_output("#{umockdev_run} -- #{bin}/cyme --no-padding --tree")
