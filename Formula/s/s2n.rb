@@ -13,12 +13,12 @@ class S2n < Formula
   end
 
   bottle do
-    manifest_sha256 "dfa0648aa44783e2ba6e8756d40b67af329b111213984f6eba308768d9366517"
-    sha256 cellar: :any, arm64_golden_gate: "fc5ab5636834e1846cbcc62bae8ad256742ff7bf2bb42562a6589730a66bd26f"
-    sha256 cellar: :any, arm64_tahoe:       "5d0f9c4cfca3d03e18f7db729ff9b5ddfa51356c0f70753f6db423f4bd929be4"
-    sha256 cellar: :any, arm64_sequoia:     "048504934da4fb7577dfd2c09c988223d93196b4478d295bc59b511c5c6b754b"
-    sha256 cellar: :any, arm64_linux:       "932fe49b97b9ee32854eb11dd72d43c494cd4e0a189fdd2ae76fbfbfbb9277a6"
-    sha256 cellar: :any, x86_64_linux:      "0c9cefbcb2d6607c67da199ea78e891c7ac1cda0f467b0d85ebf0306b1b9d8d1"
+    manifest_sha256 "90f0b7268653137cceba9dbb564e5f70bfe8966a94219c9efb23bc9831fc1c24"
+    sha256 cellar: :any, arm64_golden_gate: "cdc3b09ba360555115abb18faed9685b372b830b901a535419d313be97659bb9"
+    sha256 cellar: :any, arm64_tahoe:       "95a190b7c6c1d6a0b1123e1aaa45bb9412c5be0f4e66321529d82e68750fc9b5"
+    sha256 cellar: :any, arm64_sequoia:     "d1752442ac904635bf3d74c61f5ae1a3404859b560c856e74102424d9d335b05"
+    sha256 cellar: :any, arm64_linux:       "3709f004b3ff211c7e6a33dc4c4072f3a4133f04645fe7549b4fbbf9b9014742"
+    sha256 cellar: :any, x86_64_linux:      "096f8c13dcd27e38ec822e2b2154fb0f7580ed007f407be45470e1963125f0e0"
   end
 
   depends_on "cmake" => :build
