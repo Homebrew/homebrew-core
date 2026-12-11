@@ -20,6 +20,8 @@ class Redict < Formula
 
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}", "CC=#{ENV.cc}", "BUILD_TLS=yes"
 
