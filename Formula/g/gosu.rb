@@ -7,7 +7,7 @@ class Gosu < Formula
   head "https://github.com/gosu-lang/gosu-lang.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dcaee10cf423bb69e04ea01b0f138210762bacd58acaa5ed9ef785fdea278393"
+    manifest_sha256 "c8dc1d7323f7313d5bbb53fd618279d2830c7c627bb061c0b3f7ab59940b0216"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad97cf7ae02d8c60c4c794ee75b30a50d34391da8c191790afcbe7b047881a2f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f9735feb800ee69f2287323d005e0806bcfd6da27bf80fbe268bd3ae471f5fb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef0f44aa68901b76c3eebadfb3d2df415b95312651acf884ecd6d8de3cee4c69"
