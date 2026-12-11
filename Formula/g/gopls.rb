@@ -13,12 +13,12 @@ class Gopls < Formula
   end
 
   bottle do
-    manifest_sha256 "46edb6608b4fd8b7e55ceb374d5117f921d3457226833d0404920c302919016e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ed5cfdb5abc77788ba91e6018d9e301e3327100cc6d305c2f60106596082956"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7ed5cfdb5abc77788ba91e6018d9e301e3327100cc6d305c2f60106596082956"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ed5cfdb5abc77788ba91e6018d9e301e3327100cc6d305c2f60106596082956"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b545ef49ab6628823fbf04915e3e968d49e25a19265d0fd477024b42e945892"
-    sha256 cellar: :any,                 x86_64_linux:      "c44a6ed56a2d34391cd262b6b27596fbe20b1e59ec02d2e02f3f5c99afc6639a"
+    manifest_sha256 "0a936a922d1fd393e1c4b539d72b4b9217154ea9b49002704c0462b213032dd4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6da1d5986e80d9922ac514f92d2c81d5999358a00c9d825bd03491c87fddf33f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6da1d5986e80d9922ac514f92d2c81d5999358a00c9d825bd03491c87fddf33f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6da1d5986e80d9922ac514f92d2c81d5999358a00c9d825bd03491c87fddf33f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "55380c5692206a2980a233c4c5b1ece30b5a1d33c473f7d17167b310f39583c2"
+    sha256 cellar: :any,                 x86_64_linux:      "cdbf4b40c1a09aa63ff2fb9863347347fa68c66eb07dc1f448509ccd1fb69bc3"
   end
 
   depends_on "go" => :build
