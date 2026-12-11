@@ -28,6 +28,8 @@ class RnaStar < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = ["CXXFLAGS_SIMD="]
     args << "CXXFLAGSextra=-D'COMPILE_FOR_MAC'" if OS.mac?
