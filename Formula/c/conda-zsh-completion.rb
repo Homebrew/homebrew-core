@@ -7,8 +7,12 @@ class CondaZshCompletion < Formula
   head "https://github.com/conda-incubator/conda-zsh-completion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d31c13a5f70fedb8a0301e2536eaa228bb6a00ae8166135c1c34f2e9e73ae526"
-    sha256 cellar: :any_skip_relocation, all: "e960cb656df12a852dc6861e660084b853f1eeb3ab3acd8569d78ccb23f699d4"
+    manifest_sha256 "05f6f19380d9da83e4a008172b110d1458af9c14713ce897c1a4a418583ef038"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "651eed6c2e383e419c64a5acff74cae37d82534f7f2e99070ba598347ec254a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "651eed6c2e383e419c64a5acff74cae37d82534f7f2e99070ba598347ec254a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "651eed6c2e383e419c64a5acff74cae37d82534f7f2e99070ba598347ec254a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "20d7271785c5f0b9f919bce3a594c62c0fbbe6b55468ccad1905639f7e9e92ef"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "20d7271785c5f0b9f919bce3a594c62c0fbbe6b55468ccad1905639f7e9e92ef"
   end
 
   uses_from_macos "zsh" => :test
