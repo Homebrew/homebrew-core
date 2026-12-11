@@ -4,6 +4,7 @@ class AwsCS3 < Formula
   url "https://github.com/awslabs/aws-c-s3/archive/refs/tags/v1.5.3.tar.gz"
   sha256 "9069da9247ccc121e04af3681e95650d76e358643320e3e94da67046a5d17131"
   license "Apache-2.0"
+  revision 1
   compatibility_version 8
 
   bottle do
