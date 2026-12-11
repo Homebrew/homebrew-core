@@ -15,7 +15,7 @@ class UrdfdomHeaders < Formula
   end
 
   bottle do
-    manifest_sha256 "1b9102b9ebef3cd64736d4ca1059116adfd734bd5333bdeb6f9600e0aa2d41b7"
+    manifest_sha256 "bc99b8aad43b2ce53bf1535c728c3926bdfd625c63951269ba9050c8f5132bda"
     sha256 cellar: :any_skip_relocation, all: "74d6893697e98c62373905725cbea8ae1c1e90e5870931cd9b9b8d092ab04c81"
   end
 
