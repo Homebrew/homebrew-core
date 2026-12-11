@@ -6,7 +6,7 @@ class MultiGitStatus < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8e85cfa3c7045a4c8e427633c70937c3143e5e9fcc4566d761fcb06de91df728"
+    manifest_sha256 "3e413625f47cf31b576a169eff98ec6bd11e47761e3fe239d0bcc94eb7f99ece"
     sha256 cellar: :any_skip_relocation, all: "011ea78413856d20a26c71c4cdcc1b7909ce6ab7075544c716359079eb4f3b06"
   end
 

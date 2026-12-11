@@ -12,7 +12,7 @@ class Mx < Formula
   end
 
   bottle do
-    manifest_sha256 "7a1fbce0c1e3316b8212f50695673fd78f69569d828716faaf94204d7ae3cd56"
+    manifest_sha256 "55c65b0ca95c0e670e328ec490c64cca891fd31bcb8cd03e093820fc699b7e68"
     sha256 cellar: :any_skip_relocation, all: "17fdd79f10a4128a1ec2c186765f4dc5aeda32e7775cb98364c7cd407ab17c40"
   end
 
