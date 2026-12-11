@@ -1,8 +1,8 @@
 class Gopls < Formula
   desc "Language server for the Go language"
   homepage "https://github.com/golang/tools/tree/master/gopls"
-  url "https://github.com/golang/tools/archive/refs/tags/gopls/v0.24.0.tar.gz"
-  sha256 "5ecc22f581cafe4039873e2f28e0d045efecfb0dfc6ea51ee1345daa694cb6a9"
+  url "https://github.com/golang/tools/archive/refs/tags/gopls/v0.25.0.tar.gz"
+  sha256 "088e0a4abd3a07eaa675e5ef12443781178bb58262545cbb9557d9e0b3aa6477"
   license "BSD-3-Clause"
   head "https://github.com/golang/tools.git", branch: "master"
 
