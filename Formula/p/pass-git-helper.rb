@@ -25,6 +25,8 @@ class PassGitHelper < Formula
     sha256 "3267bb3074e934df202af2ee0868575484108581e6f3cb006af1da35395e88b4"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
