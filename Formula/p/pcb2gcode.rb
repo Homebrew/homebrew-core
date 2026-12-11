@@ -31,6 +31,8 @@ class Pcb2gcode < Formula
   depends_on "gerbv"
   depends_on "glib"
 
+  deny_network_access!
+
   def install
     args = ["-DPCB2GCODE_USE_CCACHE=OFF"]
     args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
