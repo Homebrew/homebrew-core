@@ -6,12 +6,12 @@ class NetlifyCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "d27a4af6803584b6148f24c5638168666ecb7e0918681736f6e002b10436424e"
-    sha256 cellar: :any, arm64_golden_gate: "9406931138f3a5dd8f5bd511224bbde0057cd7131479ff949b78bfdce0331e00"
-    sha256 cellar: :any, arm64_tahoe:       "21a1d32fe1343619c88a1ab0a7642d094992fcc8aa4d804a5644ba7f938256d8"
-    sha256 cellar: :any, arm64_sequoia:     "849f4ad5767d7fda8299876b666158e18db5b38886ad723150d9add56be6870f"
-    sha256 cellar: :any, arm64_linux:       "a4e0c1bf3bf901f7eef99d1d729bda37ff4b192f8a34d32db347f53d26bc9964"
-    sha256 cellar: :any, x86_64_linux:      "9a7f0f833e6c994d729ea3299c244e3f4f086e22c49768f997d532c31737c3b4"
+    manifest_sha256 "d38e498449c27368f5d4da5aabc89a555a0f9b3b73e0296ae3bcbf99deea8660"
+    sha256 cellar: :any, arm64_golden_gate: "f8845666d4658eae6f3306d38e43c25c018d0946953f9f385f2790f02dd4f850"
+    sha256 cellar: :any, arm64_tahoe:       "a4ba1cc7ebf845f3e7a1335512830d278befbedd09b737f773f68e8686378e06"
+    sha256 cellar: :any, arm64_sequoia:     "a7b25c6f7074ebbd5b7c457f33b9c7debe48967f4977551a50b9b290bb1c1b25"
+    sha256 cellar: :any, arm64_linux:       "d759cbcf4d39a530b0ab5407ce8a54a01c1614caeb7ef0cf3859e9769acd7386"
+    sha256 cellar: :any, x86_64_linux:      "9ee8dafdf946ca3d2e6e98eade97b923af7906bb6a5ff68132cca234714e955e"
   end
 
   depends_on "pkgconf" => :build
