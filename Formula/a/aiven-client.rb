@@ -9,8 +9,8 @@ class AivenClient < Formula
   head "https://github.com/aiven/aiven-client.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0a2ee1b172829d7b365d544fb8cf82013207344c2c3dd3e0a32d40b02545032b"
-    sha256 cellar: :any_skip_relocation, all: "caf4dd9371e094d470cfd99d42e0decb9ff145a17d5cc8ea05433c8323455006"
+    manifest_sha256 "5150e6ad9c7e527b5385ebc18c994e15eaa8909e923cf3302732a1846a9f1099"
+    sha256 cellar: :any_skip_relocation, all: "27980c22b557882268a1016c7ccebfc6c7ddb079d3769d09952c044b63159d7f"
   end
 
   depends_on "certifi"
