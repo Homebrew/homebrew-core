@@ -6,7 +6,7 @@ class Tweakcc < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e4b90634c9726564c691d8b1ec573f37deb6935e81e1cdba08e2ba9398e4ab44"
+    manifest_sha256 "0ebe6adf7a64bac879d641a627066dbfefd457718efbb2044081231964cf4de8"
     sha256 cellar: :any,                 arm64_golden_gate: "efb8c7c223b49c4c3562f92908219f28653c51ef7dbc88d75c0f204630b8c249"
     sha256 cellar: :any,                 arm64_tahoe:       "efb8c7c223b49c4c3562f92908219f28653c51ef7dbc88d75c0f204630b8c249"
     sha256 cellar: :any,                 arm64_sequoia:     "efb8c7c223b49c4c3562f92908219f28653c51ef7dbc88d75c0f204630b8c249"
