@@ -7,12 +7,12 @@ class GoParquetTools < Formula
   head "https://github.com/hangxie/parquet-tools.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4a32a71637e5d9db3db0022241ffd94f956cfb9f196e1bb1b4dbad6abc3c7697"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0627a2e61541b059bd596866f1d23b2d09749009d9387b9d9f5ea6379f9af18d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0627a2e61541b059bd596866f1d23b2d09749009d9387b9d9f5ea6379f9af18d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0627a2e61541b059bd596866f1d23b2d09749009d9387b9d9f5ea6379f9af18d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d9ecba6ffda1149aa0e9c3dc25fc6f867143884f072ee2a7dd4ef10603a38b88"
-    sha256 cellar: :any,                 x86_64_linux:      "e91dbcda97c6bbe48bd87572fcbcfcaa006c532efc3236e7ea96ead834901e8c"
+    manifest_sha256 "32134d8e7ce48566155770cf6cda16091c48552a06c3072a90c5e818195d714c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "106947e0d4c9e09ac8da332a24611d30a63f96adb6d7bbb14f08fece3b1e095c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "106947e0d4c9e09ac8da332a24611d30a63f96adb6d7bbb14f08fece3b1e095c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "106947e0d4c9e09ac8da332a24611d30a63f96adb6d7bbb14f08fece3b1e095c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "559719be362275c136196d6316a8fafbb29abea2499c2e65d6ab8c6e19f7f2cc"
+    sha256 cellar: :any,                 x86_64_linux:      "63fa62809514bab6e804fbf91e2aad0513b05461cd8c6f9793753b6fc66633b4"
   end
 
   depends_on "go" => :build
