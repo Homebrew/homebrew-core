@@ -8,7 +8,7 @@ class Screen < Formula
   head "https://git.savannah.gnu.org/git/screen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5c0d208ebe7794338d06ba98d6042dd85dd7d3b2bab4c57ced006728650baaf3"
+    manifest_sha256 "cb4d2470713748119a0ec0f30aefc155f6ff4c0791eeb140891d06076d630db6"
     sha256 arm64_golden_gate: "269055c0c68e1bcc34e6e9501ec711074934e537965283b78db31cc81c2d4da2"
     sha256 arm64_tahoe:       "64ac04d0bbc141a1424f529e21511eec9cfbbf90d9bd87659c1bbc9672754b65"
     sha256 arm64_sequoia:     "519f0d0865921dab35af21b3dadc359e6e5fb6ec80a86f70aa65eb24e1df7abb"
