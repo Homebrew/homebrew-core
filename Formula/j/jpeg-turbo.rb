@@ -17,7 +17,7 @@ class JpegTurbo < Formula
   end
 
   bottle do
-    manifest_sha256 "610daff0e29c2065f68794a7ecbe352aee66d9c7cbb160f4c0adfe6a6ccf6d0c"
+    manifest_sha256 "a91da628cbab210b7d1a47826e410d91f2963b3a5da803d99370494a5fe4018b"
     sha256 cellar: :any, arm64_golden_gate: "3f245f1914445713bba97fbee6b4f7cb379b4e9c91237d12e76ee52c1975ce0e"
     sha256 cellar: :any, arm64_tahoe:       "d11374b84a9782d88a6f33409c564e92e172a3fb8658eb09aa297063c8271e61"
     sha256 cellar: :any, arm64_sequoia:     "802413c7772789ae8c9d0444042e9a766bcff1beae3919ea5716022aa9dafce7"
