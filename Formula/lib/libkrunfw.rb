@@ -3,8 +3,8 @@ class Libkrunfw < Formula
 
   desc "Dynamic library bundling the guest payload consumed by libkrun"
   homepage "https://github.com/libkrun/libkrunfw"
-  url "https://github.com/libkrun/libkrunfw/archive/refs/tags/v5.6.4.tar.gz"
-  sha256 "5b92b6f2a5ee6a16583bd37014a37794451a00d120fceee104f84404118757d0"
+  url "https://github.com/libkrun/libkrunfw/archive/refs/tags/v6.1.0.tar.gz"
+  sha256 "995afb59f13e62bfe35aed0c37d23a6e80ab87650cc29f7f8a72e91806bfd1f6"
   license all_of: ["LGPL-2.1-only", "GPL-2.0-only"]
   compatibility_version 1
 
