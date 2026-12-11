@@ -7,7 +7,7 @@ class Dtop < Formula
   head "https://github.com/amir20/dtop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bf739b75aaa43556a5ad60d65708a0e191286bc63b94e694c62bf6b9b0a7cea6"
+    manifest_sha256 "4404c92ea4e668ece3aa1325c18a31ce66c441295b75887c31373044b14b9fd6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99cab94915e491aae342f8bd59bb1158311b4e1b92632f717e04914342d33686"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e68ee2728ce92476f287d82c033000ff0249c26719fe983bf04088606d5eabe0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b08963ab7d4d0252a71db266ab43437c7a808d5d775569e2911e4eedb5d6aeda"

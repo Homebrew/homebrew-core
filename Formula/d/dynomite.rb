@@ -12,7 +12,7 @@ class Dynomite < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f21aa0fc1923aa8ac57eda7afda9b0c39625d21619a9b27112c1b03502b1deaf"
+    manifest_sha256 "d09c0d452b4ea737391fe909cbecbaeb2f19cbf86d22417badcab625754f3a98"
     sha256 arm64_golden_gate: "3863b621135c1b94ac85848d84d8b39ffe60da1c203a4aeff3af312d08e079ff"
     sha256 arm64_tahoe:       "b80a0fafcbefc40ecbe2c372a3ef9159512a4b85e0838ac65d26f5225ceaa546"
     sha256 arm64_sequoia:     "d2417262050f0f0272c2c76db3e1f4a859b6b424a03c77e2091d903279b0ce62"

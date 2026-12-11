@@ -7,7 +7,7 @@ class ExcelCompare < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f63c382c7e45bddcb3c8573dce4fce884ef1d89de62668e170849f5fcba19fc8"
+    manifest_sha256 "a098de220b7ad957a09e3a6a11085656e770835d4abed1229d62ba1031b09700"
     sha256 cellar: :any_skip_relocation, all: "a711cca888cc9038f1b3d57586bd777495e17e849ff0fc5577d10cfca5bd329a"
   end
 

@@ -7,7 +7,7 @@ class Drydock < Formula
   head "https://github.com/yetidevworks/drydock.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8e4d467d1ff67dfd970a6b24e3e799e61d8d5bc4f242ecef4f3f08730cc1e295"
+    manifest_sha256 "14263aa3458e4f83b2c5a76ab53f2e148b0440fe77f01313ef1314a63a64921e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0d1798e3069c9461389bf2a563c5fc258e8cd8114e9052e2e1544d39a44bc79"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c67a8b2691a87dd5e414596acc90b20a9d70f2770f4cf864975379c9fa6997a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a709a16a56982044f283a498774a916a87de010fd92b236cc3759d4f9231e98"

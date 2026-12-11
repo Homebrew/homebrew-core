@@ -11,7 +11,7 @@ class DuaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "7190cb295b85730ac6ae9d9e092faf690d0dcce4bcfdb46fb6d0d0106f189c63"
+    manifest_sha256 "cc95c89b82db62b00498a74969cccaae033f34a70c8299594f664377c71498ca"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2acc4ded2a922622a5c435b5e532ef0470b7038eed96c10c93ce7637e3a87df"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6fd5d63431861d5007dfee2ceb21e7b6c9cc784fa7e3e6b08038cbf6ae94bf62"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba41b3e939c0f1885e7d13689c2d6a2618cb8646b6cca62b190271bd76f60174"

@@ -7,7 +7,7 @@ class EtcdCppApiv3 < Formula
   revision 56
 
   bottle do
-    manifest_sha256 "cf90a306e3e7f24058a6756500b0a3f4d78764eb47c4d21c8a64ccc4fd2b9576"
+    manifest_sha256 "f0ff46127b116b49eb52b22146edbb767aaee8fcf443359a165b858a3a5bd833"
     sha256 cellar: :any, arm64_golden_gate: "b68b971e355c367601c2828412f232bdd4222695fab3d0e4a920d2e601d5ffad"
     sha256 cellar: :any, arm64_tahoe:       "336a938eaa2c21ce2c952e3ae326a9e792decf949dd5e1a2dd1bb9ad2d49c18d"
     sha256 cellar: :any, arm64_sequoia:     "49e66e91edb4bbaf6e0ebacd4bbfc532a064308f69cb39828355b4b587952e4e"

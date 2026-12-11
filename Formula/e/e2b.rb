@@ -6,7 +6,7 @@ class E2b < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "05a31c54c2998668a137880799b6ca065dcf90a9881c32586752d9d74930549c"
+    manifest_sha256 "521b3bab24e75e8bdfbc7b165dbb9e900355dfcc7d501e7f621117d1fa8a7b92"
     sha256 cellar: :any_skip_relocation, all: "effb158dec238aa0a693022b884d74efd3a627d1a3ff80f7ce2914fe3aaff04c"
   end
 
