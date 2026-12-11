@@ -14,6 +14,8 @@ class Psql2csv < Formula
 
   depends_on "libpq"
 
+  deny_network_access!
+
   def install
     bin.install "psql2csv"
   end
