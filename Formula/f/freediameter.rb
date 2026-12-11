@@ -12,12 +12,12 @@ class Freediameter < Formula
   end
 
   bottle do
-    manifest_sha256 "1bf0f0bdb3877865856236d502e51ec9eb2b63fd4bdf97c9798c47488857a02c"
-    sha256 cellar: :any, arm64_golden_gate: "1b172ce20b521351bca77d434bd880a96790b369a00d734b654641effff7b1a0"
-    sha256 cellar: :any, arm64_tahoe:       "349378836b642aab9d4b4d5fc2341482e4a16750f8009c4e4ea258c022a6a833"
-    sha256 cellar: :any, arm64_sequoia:     "c67fa43d4264d7afb2524f36244bcb55a89c8e31ffeec223e49754e33cbeba58"
-    sha256 cellar: :any, arm64_linux:       "ca200a45b16fef9b04883c2b41db43d5182806009600d42932d73c41313fe1d8"
-    sha256 cellar: :any, x86_64_linux:      "f7cec74750cdf60bc213a3e19ae46a36e909c22d24e5df80ba141c71167fe6cd"
+    manifest_sha256 "f317666c4a5f7ac82d500f8ba8eae83d892856c8ed67dc2c988d2dc31cba6975"
+    sha256 cellar: :any, arm64_golden_gate: "3a97170d4266bad65136d5f7388cad5742eacdc0b7743706f7f9d9d31037bf9f"
+    sha256 cellar: :any, arm64_tahoe:       "501c29fcf63a4fa80e9f751ce7295dddda35f8e119886c6c4d8b765663a0777b"
+    sha256 cellar: :any, arm64_sequoia:     "5a4a8f4893cceb431be7f1558be6182747825669d1524b653f46eb57383c6bb3"
+    sha256 cellar: :any, arm64_linux:       "c52f1f154ff2e5cd9edbd67069a1dbe92920c6b02242a5d9caaaa5b2e02bec6d"
+    sha256 cellar: :any, x86_64_linux:      "f73b2e1e7d355d3e0c915326f199f73bbf485d7725bbb8aad91baf807f564f62"
   end
 
   depends_on "bison" => :build # needs bison 3.x
