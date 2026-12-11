@@ -7,7 +7,7 @@ class Mkbrr < Formula
   head "https://github.com/autobrr/mkbrr.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "a0989a482f337b3951942548466f2f3c25647709b63c8412b57d61e79917aab0"
+    manifest_sha256 "c4643e2a7fec90f3c5843be82928d8b0a5ca1d64e6b2daf7a7fa20776beffeaa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32670959e479006223a5f8f24afd2d0858238be229e502763373519d61c192c1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "32670959e479006223a5f8f24afd2d0858238be229e502763373519d61c192c1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32670959e479006223a5f8f24afd2d0858238be229e502763373519d61c192c1"
