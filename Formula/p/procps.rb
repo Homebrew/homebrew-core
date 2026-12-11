@@ -21,6 +21,8 @@ class Procps < Formula
   depends_on :linux
   depends_on "ncurses"
 
+  deny_network_access!
+
   def install
     system "./autogen.sh"
     system "./configure", "--disable-silent-rules", *std_configure_args
