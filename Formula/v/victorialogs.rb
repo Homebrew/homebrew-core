@@ -1,8 +1,8 @@
 class Victorialogs < Formula
   desc "Open source user-friendly database for logs from VictoriaMetrics"
   homepage "https://docs.victoriametrics.com/victorialogs/"
-  url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.55.0.tar.gz"
-  sha256 "80bdd76a01250991389dc82c48c4d813c44626bf01bff46f0b0811098c57e129"
+  url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.56.0.tar.gz"
+  sha256 "df394b204555e5d805209f9db9695c999bdaaf69cd5a60e5f5c9a94a75d660d9"
   license "Apache-2.0"
 
   # The Git tags are interspersed with higher versions like 1.118.0, so we check
