@@ -19,6 +19,8 @@ class Sha3sum < Formula
 
   depends_on "libkeccak"
 
+  deny_network_access!
+
   def install
     # GNU make builtin rules specify link flags in the wrong order
     # See https://codeberg.org/maandree/sha3sum/issues/2
