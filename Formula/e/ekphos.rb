@@ -7,12 +7,12 @@ class Ekphos < Formula
   head "https://github.com/nostacks/ekphos.git", branch: "main"
 
   bottle do
-    manifest_sha256 "173ecef3def63337bbde8639c02a28dd1eb2a691fbab196bf641a2bc5db81a94"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5dc7f37a599f099e7dc2d26db12ade37cc31ea57cb9d9b9e65deff1b3368fca4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95fc82cdb067178dcecef3b68052554beb5eefe8e9d42ba0ae65ecbb0ea2e501"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63f2d0c6b2ba456d7d56ac387c071bd862d8651e4f9705c2fd6d5f25a4636899"
-    sha256 cellar: :any,                 arm64_linux:       "85569c92a424e5de24030010089dcb40def9b3650c6cc321dc2533ee92527712"
-    sha256 cellar: :any,                 x86_64_linux:      "ae961e54e74f2905e332a977d45bcd40f2a5aafe0fb8a59d0a67c44347690778"
+    manifest_sha256 "6a09e62819026b9600800e95b916a40b511cdbac3c627ca91dc0253205111681"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39a28a66e5fce7d47845724a95a23dc9b3bb623f5517e5a9eabdc4154d3e93d3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29cd8426e72bd8ea594a002fcf4615a701c6c45dadd08bc4ea6ba7f7aa39c5ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f0eb4214a097a7d82a1746cc801eaa002dc5ae7ddcaac56b1d19ff40f6d0506c"
+    sha256 cellar: :any,                 arm64_linux:       "91423a5e007eb1a109ae27f20a6f3db88449fa99c3bb4432ac3a3b62cfde9d7a"
+    sha256 cellar: :any,                 x86_64_linux:      "6a2b3a1a352bd8619a1cbfc5e46bed2aaa20ba0e8ddf0cb80d43bea448741e2d"
   end
 
   depends_on "rust" => :build
