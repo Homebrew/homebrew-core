@@ -1,8 +1,8 @@
 class BoostBuild < Formula
   desc "C++ build system"
   homepage "https://www.boost.org/build/"
-  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.92.0.tar.gz"
-  sha256 "bf2d9efb60cded0eca0c0be37e5c8a9fda7a3977a5c675b353aefced66ff3444"
+  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.93.0.tar.gz"
+  sha256 "3eb731395625bcfb9df38ab4f4ec6051f2dab57a8a187999ea2fc62b37a82420"
   license "BSL-1.0"
   version_scheme 1
   compatibility_version 1
