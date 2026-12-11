@@ -6,7 +6,7 @@ class Sniffglue < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "d14ccc7c8f6b99d56651328f4fd98fae81e937330cc1094d2e2ee443bc834c4f"
+    manifest_sha256 "992996e09fb7583c6c4d5d5decfd25dd7b5000570c104f0d7a114701dfe42a86"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d13131c53306d2d9f89760a44d271f45518401adf1941b219c753087c7e67598"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab915b01590ea26dea46acf68837eb664a37c9e337baaec569f62bc20e6ed831"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7840aa9f1f1502861724660bb225c7dc26a732e285b1b18d05fa6885485d200"
