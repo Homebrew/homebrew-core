@@ -18,7 +18,7 @@ class Julia < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "79413fb53d2bf76d7d33dfea09db633b662797976623a2659e861833294277ad"
+    manifest_sha256 "103743fed4b314fb7f043bc2b915e5936abcfb22cb8eef0774948e9d4e2d531a"
     sha256 cellar: :any, arm64_golden_gate: "a42109fc93eae5528c6d43177bbb452d0c0bb6d58c60521cfbe81bbd37192c84"
     sha256 cellar: :any, arm64_tahoe:       "7e2b9925ba19c5aa80c7c698c19f613adf2e697cb7fc1d6c5d7c04acfe8e2dc2"
     sha256 cellar: :any, arm64_sequoia:     "5d2b265e53d298c6ed6e0748cec21d73fe105b334d1854da25a7fbbadf8cebc3"
