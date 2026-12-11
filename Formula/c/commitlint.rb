@@ -6,7 +6,7 @@ class Commitlint < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "15e804e06d2c804d047ecdfd4d34dd79bcf0deb79ba399bf2f45524abca1df9e"
+    manifest_sha256 "dbd369d2d8e308a9d9aabbc86611049c4a79ca70d5d4e207b15418234aa5a7dd"
     sha256 cellar: :any_skip_relocation, all: "16ab178bfccf5ab5f1dae80e7449003bf2e65365753f4e49e944003283c85cf9"
   end
 

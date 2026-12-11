@@ -9,7 +9,7 @@ class CondaLock < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "a71ec79b570559e3e9ac2670da6505dc131650feb567dfdb622379424ac37ea4"
+    manifest_sha256 "e1ddfb7964efa224d3d7b995aee4810fd421113dbdde938bbb18327908843a79"
     sha256 cellar: :any, arm64_golden_gate: "aa34263cc8e3157249ae65abe7c9a8bc3e21dc16f2823433636b92eca3eb8439"
     sha256 cellar: :any, arm64_tahoe:       "b52eee18898f870340863558c5de2464dd9b39120021c5ed61689d01de626656"
     sha256 cellar: :any, arm64_sequoia:     "16d303df7f94d8a063c5b07d5cc1e196ab42f779b5ea6ba250f2a7c2d9ed5463"
