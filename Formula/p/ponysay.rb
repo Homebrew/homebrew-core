@@ -36,6 +36,8 @@ class Ponysay < Formula
     depends_on "texinfo" => :build
   end
 
+  deny_network_access!
+
   def install
     system "./setup.py",
            "--freedom=partial",
