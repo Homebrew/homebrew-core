@@ -7,7 +7,7 @@ class CratesTui < Formula
   head "https://github.com/ratatui/crates-tui.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b998fee038f87d855d1b4659b2c300ebe9c0871fd6846d173132a28c0f9c543b"
+    manifest_sha256 "03b473afc914cc087356d8b1309244006d901f1e9d96c13a1d05d8af799bb260"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c4fe3d18221bc32eb7e9fdd136a41bb4db15789603499bb4f3a8d8a4b4f794c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1b8960f9f4e6ead02dba75c56a162252c40318857cb19fa6438270f05f6068f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c01ae78ef4bdff275845cede73bc16bf08710a825979bc8083e6f4e4359d3d5"
