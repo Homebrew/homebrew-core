@@ -6,7 +6,7 @@ class LazyTmux < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b14ac5c225d6c5ebdea3520010da8612cd7a04a2d841b2787ec58e42132a362c"
+    manifest_sha256 "769532e212641261a8dea5dc5f60b60d5682b47d96ef120a3f0aaf44191354c7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e307b3e694978608e804dc6e2c98c60b10245c89566d2688b4a3a2a40a1ad9f9"
