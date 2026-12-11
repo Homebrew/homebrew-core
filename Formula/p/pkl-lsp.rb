@@ -11,8 +11,8 @@ class PklLsp < Formula
   end
 
   bottle do
-    manifest_sha256 "8db69ba88ebf67112f21b5739f95db063362033d8318c2459f954cee5881d055"
-    sha256 cellar: :any_skip_relocation, all: "fd077da0b01625d70d05b8150f15bb2c78f6d07f3d970fbb756a4e7b7996e59d"
+    manifest_sha256 "6b9452f48fe1208e7955a7810d08b280f59abd192866c42e4bad6bd96f24e90e"
+    sha256 cellar: :any_skip_relocation, all: "12314f09107a25fae81f91051e0f9d6bafe31dc9cabb941230f31b5cc172bc0c"
   end
 
   depends_on "openjdk"
