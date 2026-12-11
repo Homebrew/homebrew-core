@@ -7,7 +7,7 @@ class Crane < Formula
   head "https://github.com/google/go-containerregistry.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e3ab5f76967f6688e307efdefeff59bb5cd4a8d0bf72ada2337a3b3c554c468e"
+    manifest_sha256 "65cab03fa0797aa82dae483d8f1bf8f5e5f1de8f4ba63a05bc4aafd38bb9b4c5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52b52a75d91903ce0526e221a68b366f26ade0bf6cd6cedcc5907bcb2ad0c31e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52b52a75d91903ce0526e221a68b366f26ade0bf6cd6cedcc5907bcb2ad0c31e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52b52a75d91903ce0526e221a68b366f26ade0bf6cd6cedcc5907bcb2ad0c31e"
