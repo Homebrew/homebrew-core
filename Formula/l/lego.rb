@@ -1,8 +1,8 @@
 class Lego < Formula
   desc "Let's Encrypt client and ACME library"
   homepage "https://go-acme.github.io/lego/"
-  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.0.tar.gz"
-  sha256 "550d6879dfd7da01605c2cd763df1c8221466513e1e3c0fcd07a1afdac6205b7"
+  url "https://github.com/go-acme/lego/archive/refs/tags/v5.10.1.tar.gz"
+  sha256 "ee9d39ad0c2b76cb2c4f2d8f63522644103b932d745a8e3bb05f375f81c0c1c9"
   license "MIT"
   head "https://github.com/go-acme/lego.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Lego < Formula
   end
 
   bottle do
-    manifest_sha256 "4590da236477d62910802493f53058ad9a8e7df3ab494ed77d32d84b51b828ad"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa03faf0d801853075b5fd23e7fcc776e8835660f21d7ab27221b56588895473"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aa03faf0d801853075b5fd23e7fcc776e8835660f21d7ab27221b56588895473"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aa03faf0d801853075b5fd23e7fcc776e8835660f21d7ab27221b56588895473"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5e394db5fc8d37b5e2af90149457a36d77c46de62fc58822609054e995ddb350"
-    sha256 cellar: :any,                 x86_64_linux:      "92340a7e4562e6ffdf2d8dbe795f5ac5f3435c5e3a9c7e9f2edc8b70aa0fcb0a"
+    manifest_sha256 "c6d1db67050c20924990063e5f005cf21f039ea0426a7dab10e0ead536166c89"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a265dd0f38ae982390372c662a51813bfe9ceef02f2d667252d76bc2c91303b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a265dd0f38ae982390372c662a51813bfe9ceef02f2d667252d76bc2c91303b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a265dd0f38ae982390372c662a51813bfe9ceef02f2d667252d76bc2c91303b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3798e36e25ae5b20540252e0366856c52fa55747cad62639cd11ab75402db83f"
+    sha256 cellar: :any,                 x86_64_linux:      "a3f5b84b22a8db690493b3753b27e3ce37b042e96b2e84de095959076481440b"
   end
 
   depends_on "go" => :build
