@@ -7,12 +7,12 @@ class Zot < Formula
   head "https://github.com/patriceckhart/zot.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ebe6651f290b7981946a49fbfe473de6c87b2a868cfb62af3b951c3f2a06de1c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6b9483e664f267a84513281850551e8b33f5b3560fb2c3849989a129f56e314"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6b9483e664f267a84513281850551e8b33f5b3560fb2c3849989a129f56e314"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6b9483e664f267a84513281850551e8b33f5b3560fb2c3849989a129f56e314"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "caef08c4be11c9afd5ec665864e3048227e557443a880fea2bda364765895efa"
-    sha256 cellar: :any,                 x86_64_linux:      "905041d8b3aeb89f259df9f78e2e942af24b46736594ec5a96e2f263250f9b37"
+    manifest_sha256 "3c1aee7ed5e72cbb78dd92c57e6dca0d077ea36c47891e94d3e9cd41850e3e96"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8295451ddccb0a4e2ddfbfeea9dc271161dc03ebac442acc01f659330a1d5111"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8295451ddccb0a4e2ddfbfeea9dc271161dc03ebac442acc01f659330a1d5111"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8295451ddccb0a4e2ddfbfeea9dc271161dc03ebac442acc01f659330a1d5111"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9958836b08fe52488f58728bc9716fdea9bc553b4916c568a1dc342a8f71c61d"
+    sha256 cellar: :any,                 x86_64_linux:      "fcfbb809fd3e3f7bfff2978d33aa1882e15e46e705892c175709bc630edd71d2"
   end
 
   depends_on "go" => :build
