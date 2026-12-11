@@ -8,8 +8,8 @@ class Termaid < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "39481ace2ac337a5fc1b99c5b52a1f32ca1ee894d0e81f0ea19a901eda48cd7d"
-    sha256 cellar: :any_skip_relocation, all: "5985caaf786bfc1c86b74698692f0cab6cd3fcda90da09966ed7ffa59da0711d"
+    manifest_sha256 "efbdffbd0e8f283fe8be65fd0a09c034e4a3d118466d7e16cdb17f179ce18aaa"
+    sha256 cellar: :any_skip_relocation, all: "b308b31dcc61fb8c69de9895b64cdcc9fe6e1d9c3aebcc07fc414a620c4d1b22"
   end
 
   depends_on "python@3.15"
