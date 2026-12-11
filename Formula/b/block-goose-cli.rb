@@ -1,0 +1,79 @@
+class BlockGooseCli < Formula
+  desc "Open source, extensible AI agent that goes beyond code suggestions"
+  homepage "https://goose-docs.ai/"
+  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.63.0.tar.gz"
+  sha256 "30edca24e78d1f656249e2c232ecef3b579e60982ef8cfad9e6d1abf891f6683"
+  license "Apache-2.0"
+  head "https://github.com/aaif-goose/goose.git", branch: "main"
+
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
+  bottle do
+    manifest_sha256 "5ca64a0be8bb7019add83c8bd124a9b7c8552caac228221c46077e50c4bbfe79"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d799f6320d583d36f76972ed335d3ece2c023b93815d8d5f8e48740ed463fb55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a2fbc7ed457fa86ac5efcfc2fb69854ee1355cb434b6d443ff504f0e4629be7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dcf49f9babeea356ba4e1ee503650c6ec43db1e367cc05c8243321abfa09774"
+    sha256 cellar: :any,                 arm64_linux:       "ac561189a2d6525a18e4324bf23c8b91928cfa9dd7fde3869de164d4154464b3"
+    sha256 cellar: :any,                 x86_64_linux:      "bb2159cb07a19f1880e8ee3d2adbdce15553435299642b42eeaae09780d2c788"
+  end
+
+  depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
+  depends_on "protobuf" => :build # for lance-encoding
+  depends_on "rust" => :build
+
+  uses_from_macos "llvm" => :build # for libclang
+
+  on_linux do
+    depends_on "dbus"
+    depends_on "libxcb"
+    depends_on "zlib-ng-compat"
+  end
+
+  conflicts_with "goose", "goose-lang", because: "both install `goose` binaries"
+
+  # Remove when goose's `llama-cpp-sys-2` pin ships cpp-httplib >= 0.43.1
+  resource "llama-cpp-sys-2" do
+    url "https://static.crates.io/crates/llama-cpp-sys-2/llama-cpp-sys-2-0.1.146.crate"
+    version "0.1.146"
+    sha256 "9b291e4bc2d10c43cd8dec16d49b6104cb3cb125f596ec380a753a5db1d965dd"
+  end
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+    resource("llama-cpp-sys-2").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
+  def install
+    llama_cpp_sys_2_version = Utils.safe_popen_read("cargo", "tree", "-p", "llama-cpp-sys-2", "--depth", "0")
+                                   .lines
+                                   .first
+                                   .match(/^llama-cpp-sys-2 v(\d+(:?\.\d+)*)$/)[1]
+    odie "Check if `llama-cpp-sys-2` resource can be removed!" if llama_cpp_sys_2_version != "0.1.146"
+    # Backport https://github.com/yhirose/cpp-httplib/commit/02d38251495ed7795305ad5bf34b3e20b9b52156 for OpenSSL 4
+    resource("llama-cpp-sys-2").stage(buildpath/"llama-cpp-sys-2")
+    inreplace "llama-cpp-sys-2/llama.cpp/vendor/cpp-httplib/httplib.cpp",
+              "X509_NAME *name = X509_get_subject_name(cert);",
+              "auto *name = const_cast<X509_NAME *>(X509_get_subject_name(cert));"
+
+    system "cargo", "install", "--config", "patch.crates-io.llama-cpp-sys-2.path=\"#{buildpath}/llama-cpp-sys-2\"",
+                    *std_cargo_args(path: "crates/goose-cli")
+
+    generate_completions_from_executable(bin/"goose", "completion", shells: [:bash, :zsh, :fish, :pwsh])
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/goose --version")
+    output = shell_output("#{bin}/goose info")
+    assert_match "Paths:", output
+    assert_match "Config dir:", output
+    assert_match "Sessions DB (sqlite):", output
+  end
+end

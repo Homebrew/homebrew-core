@@ -1,0 +1,36 @@
+class Flix < Formula
+  desc "Statically typed functional, imperative, and logic programming language"
+  homepage "https://flix.dev/"
+  url "https://github.com/flix/flix/archive/refs/tags/v0.81.0.tar.gz"
+  sha256 "5cfa30b79539152b2dfad148e69999ddef47c52e42809c579042dcb7d855550b"
+  license "Apache-2.0"
+  head "https://github.com/flix/flix.git", branch: "master"
+
+  livecheck do
+    url :stable
+    regex(/^v?\.?(\d+(?:\.\d+)+)$/i)
+  end
+
+  bottle do
+    manifest_sha256 "80e4a3489bf368aa12a92990ae8f147d3ade03efb16503c0abd34f314afff49f"
+    sha256 cellar: :any_skip_relocation, all: "9cac68b8c6d9a5c6e6de1bfd08d673ad77327b41677a58c03db24799ec18bcec"
+  end
+
+  depends_on "mill" => :build
+  depends_on "scala" => :build
+  depends_on "openjdk"
+
+  def install
+    ENV["JAVA_HOME"] = Language::Java.java_home
+    system "mill", "--no-daemon", "flix.compile"
+    system "mill", "--no-daemon", "flix.assembly"
+    libexec.install "out/flix/assembly.dest/out.jar" => "flix.jar"
+    bin.write_jar_script libexec/"flix.jar", "flix"
+  end
+
+  test do
+    system bin/"flix", "init"
+    assert_match "Hello World!", shell_output("#{bin}/flix run")
+    assert_match "Running 1 tests...", shell_output("#{bin}/flix test 2>&1")
+  end
+end

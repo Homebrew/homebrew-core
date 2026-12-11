@@ -1,0 +1,230 @@
+name: Mirror bottle attestations
+
+run-name: Mirror bottle attestations${{ inputs.formulae && format(' for {0}', inputs.formulae) || '' }}${{ case(!inputs.publish, ' (dry run)', '') }}
+
+on:
+  schedule:
+    # Once a week (Monday) at 3am UTC. Each run reads every bottle's manifest,
+    # which GitHub Packages counts as a download of that bottle.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      formulae:
+        description: "Space-separated formula names (default: all, or all still to pin when publishing)"
+        required: false
+      publish:
+        description: "Publish attestations and open pull requests pinning them? (default: false, a dry run)"
+        type: boolean
+        default: false
+        required: false
+      pull_requests:
+        description: "Pull requests to open at most, each pinning about 10 GB or 1,000 bottles at most (default: 5)"
+        type: number
+        default: 5
+        required: false
+
+env:
+  HOMEBREW_DEVELOPER: 1
+  HOMEBREW_GITHUB_ACTIONS: 1
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_FROM_API: 1
+  RUN_URL: ${{github.event.repository.html_url}}/actions/runs/${{github.run_id}}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+# Two runs would replace each other's image indexes.
+concurrency: mirror-attestations
+
+permissions:
+  attestations: read
+  contents: read
+
+jobs:
+  dry-run:
+    if: github.repository_owner == 'Homebrew' && !inputs.publish
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/homebrew/brew:main
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          core: true
+          cask: false
+
+      - name: Report attestation coverage
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+          FORMULAE: ${{ inputs.formulae }}
+        run: |
+          git checkout --detach origin/HEAD
+          read -ra formulae <<<"${FORMULAE//$'\n'/ }"
+          brew mirror-attestations --dry-run -- "${formulae[@]}"
+
+  plan:
+    if: github.repository_owner == 'Homebrew' && github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/homebrew/brew:main
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          core: true
+          cask: false
+
+      - name: Group formulae
+        id: groups
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        env:
+          FORMULAE: ${{ inputs.formulae }}
+          PULL_REQUESTS: ${{ inputs.pull_requests }}
+          # Homebrew/homebrew-core#329759, since which bottles are uploaded with their attestations.
+          ATTESTED_UPLOADS_SHA: 1a7e6c33ca6777bc4d0c24079266a4e3ab8266ba
+          # A merge group fetches every bottle of each formula it re-pins, along
+          # with those of every pull request ahead of it in the merge queue. It
+          # frees disk space only between bottle tags, so five queued groups
+          # need about 10 GB of it for their largest tag.
+          GROUP_BYTES: 10000000000
+          # Publishing takes up to a second a bottle.
+          GROUP_BOTTLES: 1000
+        run: |
+          git checkout --detach origin/HEAD
+          read -ra formulae <<<"${FORMULAE//$'\n'/ }"
+          if (( ${#formulae[@]} )); then
+            paths="$(git ls-files Formula | grep --fixed-strings --file=<(printf '/%s.rb\n' "${formulae[@]}"))"
+          else
+            # A bottle block pinned since then has its attestations published, so each
+            # run, or rerun, carries on with the formulae the last one left.
+            paths="$(comm -23 <(git ls-files Formula | sort) \
+              <(git diff --name-only -G manifest_sha256 "$ATTESTED_UPLOADS_SHA" HEAD -- Formula | sort))"
+          fi
+
+          groups=()
+          group=()
+          bytes=0
+          bottles=0
+          while read -r path && (( ${#groups[@]} < PULL_REQUESTS )); do
+            [[ -n "$path" ]] || continue
+            pin="$(sed -nE 's/.*manifest_sha256 "([0-9a-f]{64})".*/\1/p' "$path")"
+            [[ -n "$pin" ]] || continue
+            name="$(basename "$path" .rb)"
+            image="${name//@//}"
+            # The size and number of a formula's bottles, which the image index its bottle block pins lists.
+            read -r size count <<<"$(curl --fail --silent --show-error --location --retry 3 \
+                --header "Authorization: Bearer QQ==" --header "Accept: application/vnd.oci.image.index.v1+json" \
+                "https://ghcr.io/v2/homebrew/core/${image//+/x}/manifests/sha256:${pin}" |
+              jq --raw-output '.manifests | "\([.[].annotations["sh.brew.bottle.size"] // "0" | tonumber] | add // 0) \(length)"' ||
+              echo "0 0")"
+            if (( ${#group[@]} && (bytes + size > GROUP_BYTES || bottles + count > GROUP_BOTTLES) )); then
+              groups+=("${group[*]}")
+              group=()
+              bytes=0
+              bottles=0
+            fi
+            group+=("$name")
+            bytes=$(( bytes + size ))
+            bottles=$(( bottles + count ))
+          done <<<"$paths"
+          if (( ${#group[@]} && ${#groups[@]} < PULL_REQUESTS )); then
+            groups+=("${group[*]}")
+          fi
+          echo "groups=$(jq --null-input --compact-output '$ARGS.positional' --args "${groups[@]}")" >>"$GITHUB_OUTPUT"
+
+  publish:
+    needs: plan
+    # Without formulae the command would mirror every formula in one job.
+    if: needs.plan.outputs.groups != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        formulae: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: publish (${{ strategy.job-index }})
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/homebrew/brew:main
+    env:
+      MIRROR_BRANCH: mirror-attestations/${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index }}
+    permissions:
+      attestations: read # for brew mirror-attestations
+      contents: write # for Homebrew/actions/git-try-push
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          core: true
+          cask: false
+
+      - name: Configure Git user
+        id: git-user-config
+        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          username: BrewTestBot
+
+      - name: Set up commit signing
+        uses: Homebrew/actions/setup-commit-signing@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          signing_key: ${{ secrets.BREWTESTBOT_SSH_SIGNING_KEY }}
+
+      - name: Checkout branch for bottle commits
+        id: checkout
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        run: git checkout -b "$MIRROR_BRANCH" origin/HEAD
+
+      - name: Mirror attestations
+        # Short of the job's six hours, so that the commits of a long run are still pushed.
+        timeout-minutes: 300
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+          HOMEBREW_GITHUB_PACKAGES_USER: brewtestbot
+          HOMEBREW_GITHUB_PACKAGES_TOKEN: ${{ secrets.HOMEBREW_CORE_GITHUB_PACKAGES_TOKEN }}
+          HOMEBREW_GIT_COMMITTER_NAME: BrewTestBot
+          HOMEBREW_GIT_COMMITTER_EMAIL: 1589480+BrewTestBot@users.noreply.github.com
+          FORMULAE: ${{ matrix.formulae }}
+        run: |
+          read -ra formulae <<<"$FORMULAE"
+          brew mirror-attestations -- "${formulae[@]}"
+
+      # A failed or timed out run has still published the attestations of the formulae it committed.
+      - name: Count bottle commits
+        id: commits
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        run: echo "count=$(git rev-list --count origin/HEAD..HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Push commits
+        if: ${{ !cancelled() && steps.commits.outputs.count > 0 }}
+        uses: Homebrew/actions/git-try-push@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+          branch: ${{ env.MIRROR_BRANCH }}
+        env:
+          GIT_COMMITTER_NAME: ${{ steps.git-user-config.outputs.name }}
+          GIT_COMMITTER_EMAIL: ${{ steps.git-user-config.outputs.email }}
+
+      - name: Open PR with bottle commits
+        if: ${{ !cancelled() && steps.commits.outputs.count > 0 }}
+        uses: Homebrew/actions/create-pull-request@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          token: ${{ secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN }}
+          base: ${{ github.event.repository.default_branch }}
+          head: ${{ env.MIRROR_BRANCH }}
+          title: Pin bottle manifests with mirrored attestations
+          body: |
+            Created by [`mirror-attestations.yml`](${{ env.RUN_URL }})
+
+            -----
+
+            Each commit pins the image index that now lists a formula's bottles
+            with their attestations. The bottles themselves are unchanged.
+          labels: CI-published-bottle-commits
+          reviewers: ${{ github.actor }}

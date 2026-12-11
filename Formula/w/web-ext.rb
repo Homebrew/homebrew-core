@@ -1,0 +1,45 @@
+class WebExt < Formula
+  desc "Command-line tool to help build, run, and test web extensions"
+  homepage "https://github.com/mozilla/web-ext"
+  url "https://registry.npmjs.org/web-ext/-/web-ext-10.9.0.tgz"
+  sha256 "1b20ff17a9fac47ba5e92e619a37999b9869400971e237d447afcf97bd02c3e3"
+  license "MPL-2.0"
+
+  bottle do
+    manifest_sha256 "63e7ae2b95efa8098ff6decb1a07fccbbf64a637faf6e238b0670b28c97562f6"
+    sha256 cellar: :any_skip_relocation, all: "aea09c7adf7ddbb0e0a73efa458a24557a490a98212b6621f6444e6f611667ac"
+  end
+
+  depends_on "node"
+
+  on_macos do
+    depends_on "terminal-notifier"
+  end
+
+  allow_network_access! :build
+
+  def install
+    system "npm", "install", *std_npm_args
+    bin.install_symlink libexec.glob("bin/*")
+  end
+
+  test do
+    (testpath/"manifest.json").write <<~JSON
+      {
+        "manifest_version": 2,
+        "name": "minimal web extension",
+        "version": "0.0.1"
+      }
+    JSON
+    assert_match <<~EOF, shell_output("#{bin}/web-ext lint").gsub(/ +$/, "")
+      Validation Summary:
+
+      errors          0
+      notices         0
+      warnings        2
+
+    EOF
+
+    assert_match version.to_s, shell_output("#{bin}/web-ext --version")
+  end
+end
