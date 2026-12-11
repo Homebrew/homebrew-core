@@ -15,7 +15,7 @@ class Hurl < Formula
   end
 
   bottle do
-    manifest_sha256 "319343b92601b06c735a848a2cda922ddfdbddc1fd7a6f499a0bc41e448053af"
+    manifest_sha256 "410152534a90269041b3e198924dddbbb64012f9f80f3c6b3b57bcb1b280f8be"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33de9945cc0b134a88cb255b77b6912068a0af3ef5b618def9533e9e73567b0a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "839c2d5dba96a3c62fedc0d833eee35848f0aecff90d4015ab311e2a4f0d14d5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f967402fae9998f3563969d038d55076105f079ae3b66caec8ec5499b6a7ddd"
