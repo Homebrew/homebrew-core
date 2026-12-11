@@ -1,10 +1,20 @@
 class Rammap < Formula
   desc "Extensible and performant aligner and read mapper"
   homepage "https://github.com/jwanglab/rammap"
-  url "https://github.com/jwanglab/rammap/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "66d96ba52cd4ed6f1365aa3f1b1e736aeccbbcab71b8b590d3b7cc997b1a7fbd"
   license "MIT"
   head "https://github.com/jwanglab/rammap.git", branch: "main"
+
+  stable do
+    url "https://github.com/jwanglab/rammap/archive/refs/tags/v1.3.0.tar.gz"
+    sha256 "9eae7f0eb07cbdb668cf2520e28dc49426070eceb5c3bf2e75e4efc89b078559"
+
+    patch do
+      url "https://github.com/jwanglab/rammap/commit/f6fecb920b429f77e7bab5c5d8a91116160f9247.patch?full_index=1"
+      sha256 "139ef59944fcbca6901c176545f29dd816d077c24f6ac4f50254074ecfbc3e1f"
+      type :backport
+      resolves "https://github.com/jwanglab/rammap/pull/21"
+    end
+  end
 
   bottle do
     manifest_sha256 "3e4a1b055a5c66c016b37ca97567c521d7b5fd98b5a54e0671ff66d0a3b0227b"
