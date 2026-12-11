@@ -16,7 +16,7 @@ class HelmDocs < Formula
   end
 
   bottle do
-    manifest_sha256 "d45334c1de7b0179b761b9ad9bc97953b077cb7cdca22ae4acfa388f3df9aaf3"
+    manifest_sha256 "bedd637a97a99d22be0e92658a4b6fcd7e9eee8e9f2180b0aa3c68042245be1a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9ebefb117abbd7b5fa44212934f19afcfd39f778a46324be76e6e5f534bc6ad"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9ebefb117abbd7b5fa44212934f19afcfd39f778a46324be76e6e5f534bc6ad"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9ebefb117abbd7b5fa44212934f19afcfd39f778a46324be76e6e5f534bc6ad"
