@@ -12,6 +12,8 @@ class Riemann < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     inreplace "bin/riemann", "$top/etc", etc
     etc.install "etc/riemann.config" => "riemann.config.guide"
