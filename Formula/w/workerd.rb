@@ -13,12 +13,12 @@ class Workerd < Formula
   end
 
   bottle do
-    manifest_sha256 "4de9712c9bea26ff893f4a9343369fcce7f851ba3309a25351b028929c902df7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "70d40b524cd63ba68a8f1b47c9e3d7e00e94d8f0c6880bbf954dda40f2d6451c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70d40b524cd63ba68a8f1b47c9e3d7e00e94d8f0c6880bbf954dda40f2d6451c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb0cbdacccbe905ecd686610e03f11d94eea8ba18be098427464bbb2c130a533"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4173244350fdd9d59ac7449e369d8c7a97b163130e327ca79d578383f4d9b9f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8a49b5eb41ed3dc63cc3a94f4037cb8b37b5258d33c9c80ea4e26307ea62625e"
+    manifest_sha256 "100374a89e71099f137f681c238b46f001ae18530d63ec2a7be159ef69e72856"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5878c1a8d57fb524ff928a92b16983baf78e255f5d7a41225d5e9c0cace8384"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5878c1a8d57fb524ff928a92b16983baf78e255f5d7a41225d5e9c0cace8384"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4cc8f0dc89aab4ccb8d5b3e22a246c9826d67bd54f3cbb4aaa64b1cace5c1749"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "34790f22d246c575f27a7c8109252fcbb63ac0d77526b11cb1461e5e2ff9419a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dfed3813d88b5e0606bdf1ff379260fb63501c34441ff84bc4dbe656131d1859"
   end
 
   depends_on "bazel" => :build
