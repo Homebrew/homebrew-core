@@ -39,6 +39,8 @@ class Qwt < Formula
     resolves "https://sourceforge.net/p/qwt/bugs/353/"
   end
 
+  deny_network_access!
+
   def install
     inreplace "qwtconfig.pri" do |s|
       s.gsub!(/^(\s*QWT_INSTALL_PREFIX\s*=).*$/, "\\1 #{prefix}")
