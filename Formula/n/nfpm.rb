@@ -1,8 +1,8 @@
 class Nfpm < Formula
   desc "Simple deb and rpm packager"
   homepage "https://nfpm.goreleaser.com/"
-  url "https://github.com/goreleaser/nfpm/archive/refs/tags/v2.49.1.tar.gz"
-  sha256 "258a11f1ecf3f2c18d4ed2d9abdd335c698b44869cbbebe5142bf87d935851e1"
+  url "https://github.com/goreleaser/nfpm/archive/refs/tags/v2.49.2.tar.gz"
+  sha256 "4dccd4f5484519ba1d8ce0db4b22351a349be9f6fc56e1f74c629ad6da9aed45"
   license "MIT"
   head "https://github.com/goreleaser/nfpm.git", branch: "main"
 
