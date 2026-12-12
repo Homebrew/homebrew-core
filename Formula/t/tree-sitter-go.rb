@@ -18,6 +18,8 @@ class TreeSitterGo < Formula
 
   depends_on "tree-sitter" => :test
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
