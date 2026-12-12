@@ -11,13 +11,12 @@ class Liboqs < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d7d7f092c5da61aec9818d89096976f768500962b6098f10de93ae5592983ad2"
-    sha256 cellar: :any, arm64_golden_gate: "49219c29dabe554d5a94683c09188a52f0a809875bdd88e70342abbc10690d7f"
-    sha256 cellar: :any, arm64_tahoe:       "d1bafc1d1aa7d09b2b4c5efb2d4713327fc3100cfd9bf149851ac7d3fe567546"
-    sha256 cellar: :any, arm64_sequoia:     "eabb4df936ed371458d18485e9b59bcd315ad59e06d38b90a0a859e522cb9491"
-    sha256 cellar: :any, arm64_linux:       "6e381ca66850b6eec6638f7f9c2b55ed3786b00a8164eecc3940e01ca1ec5dfa"
-    sha256 cellar: :any, x86_64_linux:      "85a55828104442d9fb8f162d3d94f2e1e04e7c723b640abcd2d18f58a3bb68ce"
+    manifest_sha256 "f137cc5360367029d862143ce63ccf17e5228430ea338e85731ba12b53d8fddc"
+    sha256 cellar: :any, arm64_golden_gate: "b8904ece58374fb950c491f9b4c9c6263411dd32e66cc2d7df939935bbdbf094"
+    sha256 cellar: :any, arm64_tahoe:       "6ae630cb7da471cd1a95159ac7025daf09c898d998aa71b37e41c8727ee6b069"
+    sha256 cellar: :any, arm64_sequoia:     "6ca8fa575694887da9bc91e8e9f8a681eba20721330b8b3d2ec8dceafeb7ca2b"
+    sha256 cellar: :any, arm64_linux:       "15cf3da6ada7b3908afb21f7fd99e5927d74cbc1c2742295002097fdac4f9a59"
+    sha256 cellar: :any, x86_64_linux:      "d58df22c38a6f27b5380e2b2e6705ad6ea26c03e223caad67a206bfd469b0e3b"
   end
 
   depends_on "cmake" => :build
