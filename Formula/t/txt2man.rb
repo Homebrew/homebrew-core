@@ -18,6 +18,8 @@ class Txt2man < Formula
 
   depends_on "gawk"
 
+  deny_network_access!
+
   def install
     system "make", "install", "prefix=#{prefix}"
   end
