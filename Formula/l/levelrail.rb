@@ -7,12 +7,12 @@ class Levelrail < Formula
   head "https://github.com/glincker/levelrail.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d1643b5c26ed3529c048ebe13c298e0da1b129df58d8200e2bb4ee722afb9029"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef598c2f022e2e3c5e75695266bad19ba74e01d29d46211f51c941010f4dcb04"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef598c2f022e2e3c5e75695266bad19ba74e01d29d46211f51c941010f4dcb04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef598c2f022e2e3c5e75695266bad19ba74e01d29d46211f51c941010f4dcb04"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e31adde539fb98e946d0ded51b801956467693a47815565ea4df59cf8b9d3034"
-    sha256 cellar: :any,                 x86_64_linux:      "4596681490f29680e23383f4fe99638887b350be943c0525d2377b862b7508f9"
+    manifest_sha256 "0e6bdecf0611f513e297db32d0eb5d10e6a6fec8ebcf4434b9c338bfad1495f8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e6cea711a06c277962f72cb45683452c39ba186f9af62fd1052d496f9550d18"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e6cea711a06c277962f72cb45683452c39ba186f9af62fd1052d496f9550d18"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3e6cea711a06c277962f72cb45683452c39ba186f9af62fd1052d496f9550d18"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "246780029a4c7c14a40f388a8d1e3654947bcab28589e0d0017854a24d59ea8e"
+    sha256 cellar: :any,                 x86_64_linux:      "38bd01fed4cba322139268584d11726cced57308880837332a24033ad9525394"
   end
 
   depends_on "go" => :build
