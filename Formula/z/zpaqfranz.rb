@@ -14,12 +14,12 @@ class Zpaqfranz < Formula
   end
 
   bottle do
-    manifest_sha256 "59226d20711cfc81fdca807da34c865902cd666145fb967b144de38594e83707"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3c85b4d357fda273b1fe92bd1241d3ddb3b13909f5e0b8ed084f98035621384"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d815297de52d91218f332865da203b9a9f97e03f54228628776feaa99bb1923"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83e329519ddeba901c602e4c41980b4bb4b6207289964a6a4569c7dbd95de17b"
-    sha256 cellar: :any,                 arm64_linux:       "6ed1d6f3e09c346eb439944fcfedff119b6bb7012fb05d27739098aef6ffca26"
-    sha256 cellar: :any,                 x86_64_linux:      "e978d9272cc2fa6c13a1e410df9f53e7e6018557338a0d27a18f623dc600c463"
+    manifest_sha256 "4f9963518a5b78cd3ff921196d893722042f78b15ac1c940c6d9cb70d9203a53"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34c574e2fce5895e1d0e340c03e74cc85028cadb78373265fe4c75ae4791ae55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4e3b02c9e145a95bd97e11df00c56ea2c148ad4fea2c84ed55538761d0e4232"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2c5deff52320fa2bac120154de6721ab8f5b2c1acf2f60427c9fe81a74ec2ec"
+    sha256 cellar: :any,                 arm64_linux:       "3eea8bcb772c890d62c4f868a918a9c86758206f3115deec77088aa57ede8580"
+    sha256 cellar: :any,                 x86_64_linux:      "f5436d082d09f2c080ae3972c5964b138e43bc2eb16c0df2ab03dedadfddd5ac"
   end
 
   deny_network_access!
