@@ -14,6 +14,8 @@ class GitGerrit < Formula
 
   conflicts_with "gerrit-tools", because: "both install `gerrit-cherry-pick` binaries"
 
+  deny_network_access!
+
   def install
     prefix.install "bin"
     bash_completion.install "completion/git-gerrit-completion.bash" => "git-gerrit"
