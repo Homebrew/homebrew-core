@@ -28,6 +28,8 @@ class Tth < Formula
 
   uses_from_macos "flex" => :build
 
+  deny_network_access!
+
   def install
     system "make", "tth.c"
     system ENV.cc, "-o", "tth", "tth.c"

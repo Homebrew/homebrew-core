@@ -144,6 +144,8 @@ class Twine < Formula
     "twine-6.2.0-py3-none-any.whl"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     without = %w[jeepney secretstorage] unless OS.linux?
     virtualenv_install_with_resources(without:)

@@ -93,6 +93,8 @@ class Twtxt < Formula
     resolves "https://github.com/buckket/twtxt/pull/178"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

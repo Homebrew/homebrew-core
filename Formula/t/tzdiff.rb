@@ -10,6 +10,8 @@ class Tzdiff < Formula
     sha256 cellar: :any_skip_relocation, all: "c64a8ff4953f517e2a83959e64b6bf0fb8eb4f8d78118561686ef8940e73c798"
   end
 
+  deny_network_access!
+
   def install
     bin.install "tzdiff"
     man1.install "tzdiff.1"
