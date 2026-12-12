@@ -18,12 +18,12 @@ class Katago < Formula
   end
 
   bottle do
-    manifest_sha256 "d1d02c60e877f13614db9f7fcc4ea02b351b55341d8ee881c714474420b21dfe"
-    sha256 cellar: :any, arm64_golden_gate: "d89cdb99b223b3d4cf26c5984fecacf0142a5cbe20fb62b8dfe16f298584df0d"
-    sha256 cellar: :any, arm64_tahoe:       "72e07d097c976c0d57802a81c6dfda3e3ec6d885397d77666b355da5db6ea2eb"
-    sha256 cellar: :any, arm64_sequoia:     "7ff0aef28c12264c64b8d03f2b0168a7e92a7b5c9e6bd5ee1cc5ea2a54cd865a"
-    sha256 cellar: :any, arm64_linux:       "93e915993f95246bb7284bc2854d2dd27ab6cb8dcd7169bd56100543ab3710c0"
-    sha256 cellar: :any, x86_64_linux:      "e5f740c4830b24298c5b310a87c4536527c0b2239fe131e14b5896ab0e5dbc4e"
+    manifest_sha256 "aa5bf2e803116508f55a43a86731b13938d590676f69c5bae85261bfe1658731"
+    sha256 cellar: :any, arm64_golden_gate: "7c6b5f9a17855744230de199af34b4afaf2fbbf4e7410fba61cb47ac536ceae6"
+    sha256 cellar: :any, arm64_tahoe:       "f97319911eaeb00592aaa67337c808a7d87dcdee9c60ecdf79fedb4efb2660bb"
+    sha256 cellar: :any, arm64_sequoia:     "c23dd9b67432f8a7cc5cb26bc034d5d65e958939bd60355e6770626247e6ac7d"
+    sha256 cellar: :any, arm64_linux:       "19deba9e4391a27705ffc4ed1cf8a97c6c54a675dfdf4c0485d74031024798a1"
+    sha256 cellar: :any, x86_64_linux:      "33eb5d3b908a6e85ca3d46a9c26601adfec3caa2bdf6c02b1f99d5399efac98f"
   end
 
   depends_on "cmake" => :build
