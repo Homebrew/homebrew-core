@@ -13,6 +13,8 @@ class TomeePlus < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Remove Windows scripts
     rm_r(Dir["bin/*.bat"])
