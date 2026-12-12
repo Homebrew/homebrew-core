@@ -9,13 +9,12 @@ class Brpc < Formula
   head "https://github.com/apache/brpc.git", branch: "master"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "76a6d3c6c2a3e34123bea006d864c6c7a1f349f70667daa602b9010e352f6ab2"
-    sha256 cellar: :any, arm64_golden_gate: "674826278d5fd23ec322f14a494ee28884663dc548ace8a2362b1d107cdf9927"
-    sha256 cellar: :any, arm64_tahoe:       "c3ff2d5a555aa3001f0dc4e29c634c3e291e329eef0625c2628a8f3ee670520c"
-    sha256 cellar: :any, arm64_sequoia:     "5430935e44918fafa8b2745d45e64784595da8fb95cd9f7b70b030c09578d626"
-    sha256               arm64_linux:       "0679768c2bdd43169cf7b65463a951496d137d5504a827ec42a469f40bda2bfb"
-    sha256               x86_64_linux:      "d9bd3f04240649cc2c9c8c8ca824190f67616d934b7888ccbd15b6a20e66bb5c"
+    manifest_sha256 "1556b116d73ed9d903ad922a3e34c1aaef79ee6429d45ebc90d32ed11579e6e0"
+    sha256 cellar: :any, arm64_golden_gate: "c8922fe4105c392c00155b4d8fe690f0af2ddf1d5d6b982bff787037fc70349d"
+    sha256 cellar: :any, arm64_tahoe:       "28c262be98408303b1d31d09bb1e8c677049ce9e51f00e64ca447cc4ab0d7acc"
+    sha256 cellar: :any, arm64_sequoia:     "56ee8b080ef0032dbf2c1e4d369ba52d676097d69cab45c25beb3271a9efe5d7"
+    sha256               arm64_linux:       "ffc6f13129dd701b6b9c91d55c70145acddc392acf6229ca24a17d3ae488e916"
+    sha256               x86_64_linux:      "4864fa194cfd992d74254677f5effa7471c1fd265926d7935b39a8d69caadadc"
   end
 
   depends_on "cmake" => :build
