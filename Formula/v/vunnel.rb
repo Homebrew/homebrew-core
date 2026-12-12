@@ -3,10 +3,9 @@ class Vunnel < Formula
 
   desc "Tool for collecting vulnerability data from various sources"
   homepage "https://github.com/anchore/vunnel"
-  url "https://files.pythonhosted.org/packages/04/68/6909f0155af888a8298ffd15c6914c55d25aa995c2ef799f9c11a6bbc9ab/vunnel-0.68.0.tar.gz"
-  sha256 "506d2aa67878cbc6401a22970047a11785f9aef378967051e170fa42dddfa7dd"
+  url "https://files.pythonhosted.org/packages/19/23/1a0a7b8d2272eefa04caadca8b32a9ed89f9e46143cfa1be95fdd7e10ce7/vunnel-0.69.0.tar.gz"
+  sha256 "b462083b79bd041a16d267d2a3607377a09f348db55e723f25a26cd4ed29aa58"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/anchore/vunnel.git", branch: "main"
 
   bottle do
@@ -193,8 +192,8 @@ class Vunnel < Formula
   end
 
   resource "ruff" do
-    url "https://files.pythonhosted.org/packages/df/8e/6929d337aa5380aafc7355f3149f3ccfe55cba5fdd34a045697ebaceb5a0/ruff-0.17.6.tar.gz"
-    sha256 "2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c"
+    url "https://files.pythonhosted.org/packages/5d/6e/144432ea761177edcc09d4e31d9ef7492ef83ca0fdafe0be5869b32080f8/ruff-0.17.7.tar.gz"
+    sha256 "74362b58b8ddc34a6f7072b338e2d03022c4469debaad8a9b8079fe8ee73cc8c"
   end
 
   resource "sqlalchemy" do
