@@ -11,6 +11,8 @@ class Titlecase < Formula
     sha256 cellar: :any_skip_relocation, all: "58818d9ed040c4248d0fde4cbbd9affdc6ecde2b9cd3d3fd3ea74df606ffa6ee"
   end
 
+  deny_network_access!
+
   def install
     bin.install "titlecase"
   end
