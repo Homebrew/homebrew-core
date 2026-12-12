@@ -33,6 +33,8 @@ class GitIf < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     glk = Formula["glktermw"]
 
