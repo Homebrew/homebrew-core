@@ -12,12 +12,12 @@ class Watchexec < Formula
   end
 
   bottle do
-    manifest_sha256 "c0e95969f663586200b76d0b66d68605335beb07af8d0e701e89c1db49ff2076"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5037b482839f766617c923e3131dfba1d41dc67945fc0e57fb015a956776f171"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba4f00bac7af120892d7807cd692f78fd7e57cb26fc0515d23c7cd087b65d9a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b0164aab522ccdb4f1a0ba02ff29b7c2f019ce7a717800988ac17006831832c3"
-    sha256 cellar: :any,                 arm64_linux:       "2454282688d22f13eb3cf9d984b242fac7d57699d7dcfe1e33bcc33ca49d3243"
-    sha256 cellar: :any,                 x86_64_linux:      "483992cbf2287796dd1eb6cf2c0455881224fd03f204b361afc0ef5941d1b7d3"
+    manifest_sha256 "70e9488daf08efd9ab0a724d326d412283f34a2f22580e25d4de03a11411fe75"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bd2bb832d184a53e24744fdf273ed18c5ba286fb4d57b6c052f45519f9aca0f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f214835ded1547eb3c5662729fd4bcb99050f8439321c65101caec2d756f9cea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47da73fa7c511d4f706291230184ceedd7763781b76958e28eb03c8715e78ad7"
+    sha256 cellar: :any,                 arm64_linux:       "02ebb7e5694c8fa61429e3ef3f1141ac859f569e3dd441a1446dc5a92d736004"
+    sha256 cellar: :any,                 x86_64_linux:      "749a80e0a71132c22ac086329ef78f5dd8e1edca29fc5fbf37c8aab4107c8d56"
   end
 
   depends_on "rust" => :build
