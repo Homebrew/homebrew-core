@@ -107,6 +107,8 @@ class GalleryDl < Formula
     sha256 "d5fa1639f63b5c4af8d932495f60689d5370f1a095782c944f7f62a303eb104e"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     system "make", "man", "completion" if build.head?
 
