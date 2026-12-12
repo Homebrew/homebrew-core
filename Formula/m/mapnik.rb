@@ -4,6 +4,7 @@ class Mapnik < Formula
   url "https://github.com/mapnik/mapnik/releases/download/v4.4.0/mapnik-v4.4.0.tar.bz2"
   sha256 "0f70e6eba27543b3e0b945da883856caaca91e3c75c3a2465f077e78ac089f2b"
   license "LGPL-2.1-or-later"
+  revision 1
   head "https://github.com/mapnik/mapnik.git", branch: "master"
 
   livecheck do
