@@ -661,6 +661,8 @@ class Scoutsuite < Formula
     resolves "https://github.com/nccgroup/ScoutSuite/pull/1718"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

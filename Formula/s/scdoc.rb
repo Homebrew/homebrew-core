@@ -17,6 +17,8 @@ class Scdoc < Formula
     sha256 cellar: :any,                 x86_64_linux:      "e88f2ac7bdd4068537a251a3b91de6eb69c0a93ea76b549755f04836dcffb7b5"
   end
 
+  deny_network_access!
+
   def install
     # scdoc sets by default LDFLAGS=-static which doesn't work on macos(x)
     system "make", "LDFLAGS=#{ENV.ldflags}", "PREFIX=#{prefix}"

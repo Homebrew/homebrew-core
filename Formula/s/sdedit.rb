@@ -19,6 +19,8 @@ class Sdedit < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "sdedit-#{version}.jar"
     bin.write_jar_script libexec/"sdedit-#{version}.jar", "sdedit"

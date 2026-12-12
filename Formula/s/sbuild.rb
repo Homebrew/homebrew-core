@@ -23,6 +23,8 @@ class Sbuild < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Delete unsupported VM option 'MaxPermSize', which is unrecognized in Java 17
     # Remove this line once upstream removes it from bin/sbuild

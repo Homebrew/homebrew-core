@@ -25,6 +25,8 @@ class Scalastyle < Formula
     sha256 "6ce156449609a375d973cc8384a17524e4538114f1747efc2295cf4ca473d04e"
   end
 
+  deny_network_access!
+
   def install
     libexec.install "scalastyle_2.12-#{version}-batch.jar"
     bin.write_jar_script("#{libexec}/scalastyle_2.12-#{version}-batch.jar", "scalastyle")

@@ -13,6 +13,8 @@ class Savana < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     # Remove Windows files
     rm_r(Dir["bin/*.{bat,cmd}"])

@@ -24,6 +24,8 @@ class S2n < Formula
   depends_on "cmake" => :build
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build_static", "-DBUILD_SHARED_LIBS=OFF", *std_cmake_args
     system "cmake", "--build", "build_static"

@@ -193,6 +193,8 @@ class Safety < Formula
     sha256 "9616eb8853a09ffeabab1698952f33c6f29ffdbceb4eaeecf571880e8d7664cc"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
     virtualenv_install_with_resources
