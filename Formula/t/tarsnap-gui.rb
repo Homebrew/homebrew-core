@@ -37,6 +37,8 @@ class TarsnapGui < Formula
   # Issue ref: https://github.com/Tarsnap/tarsnap-gui/issues/557
   patch :DATA
 
+  deny_network_access!
+
   def install
     system "qmake"
     system "make"
