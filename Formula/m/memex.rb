@@ -7,12 +7,12 @@ class Memex < Formula
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
   bottle do
-    manifest_sha256 "660d5140df99c07f21f78eec73fe04cac7cb7b544da64b8b83399a39e803663a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd9c1b0d3e864b819a5b5425cd0675405042970be0f5009cfc1081b75f29e039"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5917d148c99f2e24ad363984ba5e05fb419e37d2ed938980a0229d9943d79fae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6045c54c42101216aca3a11fb62c09fb48d8b32ae3b7599681525dde7eff28e"
-    sha256 cellar: :any,                 arm64_linux:       "43854b52420489a9cddcee7c19bb2f1ed58f81cc2985699b9672d7d32941b1e4"
-    sha256 cellar: :any,                 x86_64_linux:      "2a9a4bd614466992bda2ba59d4598a3ea3fd6404123439cc60b29c26eca6ba7c"
+    manifest_sha256 "ac7fc91f7c8863611d1f3fa41eaf7450dae908ebd646cdf659544d5245f45818"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39ce6ad17033ccb7e882a3378ad72423ad37f2396b4be3c0362d25adcc7c6e28"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49b6d33d922897fa30948c8dd3fd6c4b4d00d11b0dea1f179eb24f50f52ccf0d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6cfa4135b159b71e329d58c5188abba09a4c2c166aa3c3a560a317ae57b03f5"
+    sha256 cellar: :any,                 arm64_linux:       "49c7442271e984dfc601a98bde8701e6611a8203b24b2f27ed859d87be987896"
+    sha256 cellar: :any,                 x86_64_linux:      "94a2c7cb3ad74aabc4e96fe3c31ba6888b6bfe04a5ed02186087d7899c17fb9b"
   end
 
   depends_on "pkgconf" => :build
