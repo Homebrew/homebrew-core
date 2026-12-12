@@ -28,6 +28,8 @@ class SqlLanguageServer < Formula
     depends_on "python-setuptools" => :build
   end
 
+  allow_network_access! :build
+
   def install
     # FIXME: `vscode-languageserver-protocol` 3.18 `exports` block the deep import in `createServer.js`
     inreplace "package.json", '"vscode-languageserver-protocol": "^3.15.3"',
