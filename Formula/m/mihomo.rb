@@ -7,12 +7,12 @@ class Mihomo < Formula
   head "https://github.com/MetaCubeX/mihomo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "414675eb2608a5e7ab83cca6d545ca78b7cf65837842c9479adeff03be73f73a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b148573cc9f80e720a4867b7a7ad739ba1eeb3ee8da6254a1ef80ecac30b37e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "221f46fee023b5681b4f0cc50a4c96926b6e32cf84756397f2ba5666f6d03bee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cfcb3c6799a9e36b26c4c7068e31d817c460ad80252de89f86ec91e4f7d7b33b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b71261af654a185b408713cab225d2337accc8cb7f62dfaed1ffaac3c01ce4c7"
-    sha256 cellar: :any,                 x86_64_linux:      "f3a236b34630d0d8c913f170b74dee9d74168a15e40b9ca23f9a73c738a28aa1"
+    manifest_sha256 "d2a45948102c08558127bee312ce3a4463e1a865f150f0190fea970f19b060e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69ea635a71b952d7d91787d234346012c02fc343993bc20109c64b799e3ac6d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc7b4b6fad9e6687ffbefb46be97c2cd194fa8bacd0d5f8fdbc838291555be98"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "277d03bcf9dec4dc30b38758b52dd9d1a0025935695066de14340043bd8a712a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f99a8a4c3e0202df983513dedf50c0df6a6055ad9e0f1a7593ba2915d9f36d6d"
+    sha256 cellar: :any,                 x86_64_linux:      "57f5498aa52aa2ad72bc1178b709459fa3c6aab569fbdf6b9281f5ae6f4c6524"
   end
 
   depends_on "go" => :build
