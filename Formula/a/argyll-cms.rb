@@ -74,18 +74,18 @@ class ArgyllCms < Formula
     %w[jpeg png tiff zlib].each { |l| rm_r(buildpath/l) }
 
     inreplace "Jamtop" do |s|
-      openssl = "openssl@4"
+      openssl = dep("openssl")
       libname = shared_library("lib$(lcase)")
       sdk_root = MacOS.sdk_path if OS.mac?
       usr = "#{sdk_root}/usr"
 
       # These two inreplaces make sure all Homebrew and SDK libraries can be found by the Jamfile
       s.gsub! "[ GLOB /usr/include$(subd) : $(lcase).h $(lcase)lib.h ]",
-              "[ GLOB #{formula_opt_include(openssl)}$(subd) : $(lcase).h $(lcase)lib.h ] || " \
+              "[ GLOB #{openssl.opt_include}$(subd) : $(lcase).h $(lcase)lib.h ] || " \
               "[ GLOB #{HOMEBREW_PREFIX}/include$(subd) : $(lcase).h $(lcase)lib.h ] || " \
               "[ GLOB #{usr}/include$(subd) : $(lcase).h $(lcase)lib.h ]"
       s.gsub! "[ GLOB /usr/lib : lib$(lcase).so ]",
-              "[ GLOB #{formula_opt_lib(openssl)} : #{libname} ] || " \
+              "[ GLOB #{openssl.opt_lib} : #{libname} ] || " \
               "[ GLOB #{HOMEBREW_PREFIX}/lib : #{libname} ] || " \
               "[ GLOB #{usr}/lib : #{libname} lib$(lcase).tbd ]"
 
