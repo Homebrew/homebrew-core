@@ -1,19 +1,19 @@
 class Sdl2Compat < Formula
   desc "SDL2 compatibility layer that uses SDL3 behind the scenes"
   homepage "https://github.com/libsdl-org/sdl2-compat"
-  url "https://github.com/libsdl-org/sdl2-compat/releases/download/release-2.32.74/sdl2-compat-2.32.74.tar.gz"
-  sha256 "ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588"
+  url "https://github.com/libsdl-org/sdl2-compat/releases/download/release-2.32.76/sdl2-compat-2.32.76.tar.gz"
+  sha256 "36494b2094f0db24abdc8881c00ac584dc2e2b610d32cb2ffcd6aeac61eea936"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/libsdl-org/sdl2-compat.git", branch: "main"
 
   bottle do
-    manifest_sha256 "aa42d0aedfca6c2a2b1bdfb70a7779d6597b79472648d4c710e8eca74a9446f5"
-    sha256 cellar: :any, arm64_golden_gate: "139bf83cf71fda12c0ca21c6c5bd5b4d523b6129da62f4f4033b75550ff47a98"
-    sha256 cellar: :any, arm64_tahoe:       "32ef73fe92e17d21856399165bc902f74f3c0e87d03021e3e945dfc4dd2d771c"
-    sha256 cellar: :any, arm64_sequoia:     "0051ded084f7a73374bffe09df4cd6a0e70ccee6b3337a5843c152111bc01c28"
-    sha256 cellar: :any, arm64_linux:       "81a904017f0b11fa215ce84b108cde785efc99380a7bd72bad8e68784535dd77"
-    sha256 cellar: :any, x86_64_linux:      "ae3bfb210d01ab00c03a584cd5dff60271ad7ea152dbadac1e7ca35c850ce0d2"
+    manifest_sha256 "0546251740a26101a5e43314f3a9ef9e7c6fbbf7d9d7da125a28c7306f8199cb"
+    sha256 cellar: :any, arm64_golden_gate: "c65812fbc867c82a42dabb76fd8cf554b765790ed7b866a93e8cb419b4eb7b28"
+    sha256 cellar: :any, arm64_tahoe:       "a21dc9f50e007ec2a632bf307cf311ef36b8a31f84d3f883827c9f0deb706af3"
+    sha256 cellar: :any, arm64_sequoia:     "ee8bc75ce84d5185e1ae78202048738106c03d93536b367d72c9d2c82cac86f8"
+    sha256 cellar: :any, arm64_linux:       "93d50b8ecc936af1053fb3de217a354f26385bbd1e530f34a399439bf3ec9419"
+    sha256 cellar: :any, x86_64_linux:      "252e6fa2eb31dd46f5b4373d9cbe4da10adc57cf0647553b68e0d33760ec7bb4"
   end
 
   depends_on "cmake" => :build
