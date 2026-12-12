@@ -159,6 +159,8 @@ class QtAT5 < Formula
     resolves "https://github.com/mapbox/mapbox-gl-native/pull/16669"
   end
 
+  deny_network_access!
+
   def install
     # Remove QtWebEngine. It has a copy of Chromium with unfixed vulnerabilities,
     # requires dozens of patches to build and is becoming more unmaintainable.
