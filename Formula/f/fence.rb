@@ -1,8 +1,8 @@
 class Fence < Formula
   desc "Lightweight sandbox for commands with network and filesystem restrictions"
   homepage "https://github.com/fencesandbox/fence"
-  url "https://github.com/fencesandbox/fence/archive/refs/tags/v0.1.69.tar.gz"
-  sha256 "d7f0e7f3482168c73ed89755e038946c33de82ccab19dd556d1ae3d8a1b754ba"
+  url "https://github.com/fencesandbox/fence/archive/refs/tags/v0.1.70.tar.gz"
+  sha256 "197bc9c0ba83809a2bb1d0f69e0a94ed70b6ab9a209794b8e2a977e5a5480a38"
   license "Apache-2.0"
   head "https://github.com/fencesandbox/fence.git", branch: "main"
 
