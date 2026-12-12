@@ -2,7 +2,7 @@ class Innoextract < Formula
   desc "Tool to unpack installers created by Inno Setup"
   homepage "https://constexpr.org/innoextract/"
   license "Zlib"
-  revision 14
+  revision 15
   compatibility_version 1
   head "https://github.com/dscharrer/innoextract.git", branch: "master"
 
@@ -58,7 +58,10 @@ class Innoextract < Formula
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    # Reduce overlinking to zstd
+    args = ["-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs"] if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
