@@ -7,8 +7,8 @@ class Serialize < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "67ee1d793b7444d624026139fcb756a2cd5723e35f9434fb4c2a90fa99adf73c"
-    sha256 cellar: :any_skip_relocation, all: "8c9802c03e01837adc9c4ea069a5dce4eaa81fdb823bc4e3afb42fa7da69c4d7"
+    manifest_sha256 "c5ce5b97d45c83191d4007a4f87a10aa938de5d2af3e593f0c3b3038e0c466d0"
+    sha256 cellar: :any_skip_relocation, all: "3f57fa10fb768b1572055c897a286828da80c2f0ca8e483710fd39578ba4ddfd"
   end
 
   depends_on "cmake" => :build
