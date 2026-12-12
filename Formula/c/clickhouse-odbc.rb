@@ -1,29 +1,11 @@
 class ClickhouseOdbc < Formula
   desc "Official ODBC driver implementation for accessing ClickHouse as a data source"
   homepage "https://clickhouse.com"
+  # Git modules are all for bundled libraries so can use tarball without them
+  url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.6.0.20261116.tar.gz"
+  sha256 "b4119638c6e0052050d60a3c97040b007e6037d1ebd56e7c85d61ef0a4701555"
   license "Apache-2.0"
-  revision 2
   head "https://github.com/ClickHouse/clickhouse-odbc.git", branch: "master"
-
-  stable do
-    # Git modules are all for bundled libraries so can use tarball without them
-    url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.5.5.20260810.tar.gz"
-    sha256 "a954c7630d9a4af6c5c68798b72710aa2297e5dbb8c4339cdf10a4ba88d092a6"
-
-    # TODO: Consider adding formula for https://github.com/nanodbc/nanodbc
-    resource "nanodbc" do
-      url "https://github.com/ClickHouse/nanodbc/archive/69a9376d033e1fcf483a08e2feb9f09399cf56b6.tar.gz"
-      version "69a9376d033e1fcf483a08e2feb9f09399cf56b6"
-      sha256 "898ecf9bb614d6275e29266960811c1642946cece1f79e50643fa8022789bf89"
-
-      livecheck do
-        url "https://api.github.com/repos/ClickHouse/clickhouse-odbc/contents/contrib/nanodbc?ref=v#{LATEST_VERSION}"
-        strategy :json do |json|
-          json["sha"]
-        end
-      end
-    end
-  end
 
   livecheck do
     url :stable
@@ -41,23 +23,16 @@ class ClickhouseOdbc < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "folly" => :build
   depends_on "icu4c@79"
-  depends_on "openssl@4"
   depends_on "poco"
   depends_on "unixodbc"
+  depends_on "zstd"
+
+  uses_from_macos "curl"
 
   deny_network_access!
 
   def install
-    resource("nanodbc").stage("contrib/nanodbc")
-
-    # Avoid trying to build LLVM libc++ and libunwind
-    inreplace "cmake/linux/default_libs.cmake" do |s|
-      s.gsub! "include (cmake/cxx.cmake)", ""
-      s.gsub! "include (cmake/unwind.cmake)", ""
-    end
-
     # Unbundle dependencies
     inreplace "CMakeLists.txt" do |s|
       s.gsub! "add_subdirectory(contrib/poco)", ""
@@ -70,16 +45,17 @@ class ClickhouseOdbc < Formula
         find_package(ODBC REQUIRED)
         add_library(ch_contrib::unixodbc ALIAS ODBC::Driver)
 
-        find_package(Poco REQUIRED Net NetSSL Util)
-        add_library(Poco::Net::SSL ALIAS Poco::NetSSL)
+        find_package(CURL REQUIRED)
+        add_library(ch_contrib::curl ALIAS CURL::libcurl)
 
-        \\0
+        find_package(zstd REQUIRED)
+        add_library(ch_contrib::zstd ALIAS zstd::libzstd_shared)
+
+        find_package(Poco REQUIRED Foundation)
       CMAKE
     end
 
     args = %w[
-      -DCH_ODBC_PREFER_BUNDLED_THIRD_PARTIES=OFF
-      -DCH_ODBC_THIRD_PARTY_LINK_STATIC=OFF
       -DODBC_PROVIDER=UnixODBC
     ]
 
