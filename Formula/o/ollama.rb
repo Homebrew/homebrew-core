@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.21",
-      revision: "e0e730131950d51c7a75b4381237212d9d1652e1"
+      tag:      "v0.40.22",
+      revision: "e6d2dbc2842c67bbb5d5c3fa84139e7c226fe694"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -48,8 +48,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12973",
-        revision: "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+        tag:      "b13085",
+        revision: "aa16847d7c49c1094d076dc8e1cdd2413b485a98"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
