@@ -5,6 +5,7 @@ class ThorsAnvil < Formula
       tag:      "14.0.2",
       revision: "165b82f14e70dee5dc2152f81c2bff613ef1fcf2"
   license "MIT"
+  revision 1
 
   bottle do
     manifest_sha256 "6d021e761fea1ba9d94c18a1664c845e4a9e439978586ebba61bf70db2ef9cad"
