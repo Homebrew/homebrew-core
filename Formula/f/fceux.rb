@@ -9,6 +9,7 @@ class Fceux < Formula
     "LGPL-2.1-or-later", # src/drivers/common/{hq2x.cpp,nes_ntsc*}
     "MIT", # src/emufile*, src/drivers/Qt/TasEditor/, src/lua/
   ]
+  revision 1
   head "https://github.com/TASEmulators/fceux.git", branch: "master"
 
   bottle do
@@ -37,6 +38,10 @@ class Fceux < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # x265 4.4 `PicStruct` enumerators clash with x264's `pic_struct_e`
+  # Issue ref: https://github.com/Multicorewareinc/x265/issues/1082
+  patch :DATA
+
   deny_network_access!
 
   def install
@@ -62,3 +67,26 @@ class Fceux < Formula
     system bin/"fceux", "--help"
   end
 end
+
+__END__
+--- a/src/drivers/Qt/AviRecord.cpp
++++ b/src/drivers/Qt/AviRecord.cpp
+@@ -52,7 +52,18 @@
+ #include "x264.h"
+ #endif
+ #ifdef _USE_X265
++// x265 4.4 PicStruct enumerators clash with x264.h pic_struct_e
++#define PIC_STRUCT_AUTO x265_PIC_STRUCT_AUTO
++#define PIC_STRUCT_TOP_BOTTOM x265_PIC_STRUCT_TOP_BOTTOM
++#define PIC_STRUCT_BOTTOM_TOP x265_PIC_STRUCT_BOTTOM_TOP
++#define PIC_STRUCT_TOP_BOTTOM_TOP x265_PIC_STRUCT_TOP_BOTTOM_TOP
++#define PIC_STRUCT_BOTTOM_TOP_BOTTOM x265_PIC_STRUCT_BOTTOM_TOP_BOTTOM
+ #include "x265.h"
++#undef PIC_STRUCT_AUTO
++#undef PIC_STRUCT_TOP_BOTTOM
++#undef PIC_STRUCT_BOTTOM_TOP
++#undef PIC_STRUCT_TOP_BOTTOM_TOP
++#undef PIC_STRUCT_BOTTOM_TOP_BOTTOM
+ #endif
+ #ifdef _USE_LIBAV
+ #ifdef __cplusplus
