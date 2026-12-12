@@ -1,11 +1,22 @@
 class NextpnrIce40 < Formula
   desc "Portable FPGA place and route tool for Lattice iCE40"
   homepage "https://github.com/YosysHQ/nextpnr"
-  url "https://github.com/YosysHQ/nextpnr/archive/refs/tags/nextpnr-0.11.1.tar.gz"
-  sha256 "2af682d94abf3f3e116f2fad36dc7db314fa93bfbb185e63619f2ec4f5fe40dc"
   license "ISC"
-  revision 2
+  revision 3
   head "https://github.com/YosysHQ/nextpnr.git", branch: "main"
+
+  stable do
+    url "https://github.com/YosysHQ/nextpnr/archive/refs/tags/nextpnr-0.11.1.tar.gz"
+    sha256 "2af682d94abf3f3e116f2fad36dc7db314fa93bfbb185e63619f2ec4f5fe40dc"
+
+    # Backport for icestorm 1.2
+    patch do
+      url "https://github.com/YosysHQ/nextpnr/commit/1e6050d50bb278427f2a99ff73c89c34e8b4bf08.patch?full_index=1"
+      sha256 "bae6f821c59975e9ec2e66dda0339ff5e50540ef1e5eaef094907390be341724"
+      type :backport
+      resolves "https://github.com/YosysHQ/nextpnr/pull/1831"
+    end
+  end
 
   bottle do
     manifest_sha256 "8f7f02fff1089613c9e48994e2cf543deeafa10c9f843780f6c243ccc0a02737"
@@ -17,9 +28,9 @@ class NextpnrIce40 < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "eigen" => :build
   depends_on "yosys" => :test
   depends_on "boost"
-  depends_on "eigen"
   depends_on "icestorm"
   depends_on "python@3.15"
 
@@ -32,6 +43,9 @@ class NextpnrIce40 < Formula
       -DICESTORM_INSTALL_PREFIX=#{icestorm.prefix}
       -DICEBOX_DATADIR=#{icestorm.pkgshare}/chipdb
     ]
+    # Reduce overlinking to xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
