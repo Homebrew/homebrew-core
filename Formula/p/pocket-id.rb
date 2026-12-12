@@ -7,12 +7,13 @@ class PocketId < Formula
   head "https://github.com/pocket-id/pocket-id.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3f8b737d83e5fe03c9848af58821231be7ff47c3c7418988c81dcd497c137755"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1346ee7aff724a66269272c137d02ee1724415b3b803087a16cb5f9b19e1e098"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1fd686fee17853cc552a823ee4ec047f240ad83ceeb72a87c1a34eea18ed30d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83ebb2fadc0400696172dd63d1649daeb4b4d93daef2f000fcaf9ada9418ee5a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e66c7cda25b968e821091ca3ecfd945374a1e9e4d4e6dccc4b861eac11035df"
-    sha256 cellar: :any,                 x86_64_linux:      "409cd5a568f60277a6d39f13c75a93fb809673d6e18942bbf5e01348ba3e0d71"
+    rebuild 1
+    manifest_sha256 "be9c2fd0c189315b56a328dc6f302540e8310b7327204f8cc66a8ba3b4109efd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9f502dd573d49b7a098c2bea1c89581f3fb366f04222613062237da6cffadac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "933ea3b8c89764734665199f4a5a69cd71bcb20a7865dabce1414c21a654c51a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de32bca09618006d654552d028f02967d5f9a6803c7e8cb0743d01d9a0a73350"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b103b4269b403700854cc8d89d3cb9590b2b393448ffaeafaf2ed88d15d732a"
+    sha256 cellar: :any,                 x86_64_linux:      "45f33ed04b51e8578baed0104e2ddbe5188a439c1f1997e9e39d9886abd7f5cb"
   end
 
   depends_on "go" => :build
@@ -28,7 +29,9 @@ class PocketId < Formula
 
   def install
     system "pnpm", "with", "current", "--dir", "frontend", "run", "build"
-    system "go", "build", "-C", "backend/cmd", *std_go_args(output: bin/"pocket-id")
+
+    ldflags = "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=#{version}"
+    system "go", "build", "-C", "backend/cmd", *std_go_args(ldflags:)
   end
 
   service do
@@ -40,6 +43,8 @@ class PocketId < Formula
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/pocket-id version")
+
     port = free_port
     (testpath/"pocket-id.db").write ""
     (testpath/".env").write <<~ENV
