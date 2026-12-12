@@ -30,11 +30,17 @@ class BalenaCli < Formula
     depends_on "xz" # for liblzma
   end
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    Dir.mktmpdir do |tmpdir|
+      system "npm", "install", *std_npm_args(prefix: tmpdir)
+      compose_parser = "#{tmpdir}/lib/node_modules/balena-cli/node_modules/@balena/compose-parser/lib"
+      system "go", "mod", "download", "-C", compose_parser
+    end
+  end
 
   def install
-    ENV.deparallelize
-
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
 
