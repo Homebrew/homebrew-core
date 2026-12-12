@@ -17,6 +17,8 @@ class GitUrlSub < Formula
   # Also uses shell features that don't work with `dash`.
   depends_on :macos
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
