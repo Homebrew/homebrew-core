@@ -4,6 +4,7 @@ class Metaproxy < Formula
   url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-2.0.0.tar.gz"
   sha256 "b66dbec913c48caeb78efed1de34376df775d2518be600c344bc71565d84ed8f"
   license "GPL-2.0-or-later"
+  revision 1
 
   # The homepage doesn't link to the latest source file, so we have to check
   # the directory listing page directly.
