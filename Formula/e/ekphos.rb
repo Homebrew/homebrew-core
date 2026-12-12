@@ -1,18 +1,18 @@
 class Ekphos < Formula
   desc "Terminal-based markdown research tool inspired by Obsidian"
   homepage "https://ekphos.nostacks.xyz/"
-  url "https://github.com/nostacks/ekphos/archive/refs/tags/v0.60.50.tar.gz"
-  sha256 "b5a0726978cebe61744152c64255880e38fb30259b95ff30f78e6b2026bccf46"
+  url "https://github.com/nostacks/ekphos/archive/refs/tags/v0.70.20.tar.gz"
+  sha256 "53b24168f810e0d5c0b3ac835961e45c22593e89c04e16e3200b87114c68b07c"
   license "MIT"
   head "https://github.com/nostacks/ekphos.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6a09e62819026b9600800e95b916a40b511cdbac3c627ca91dc0253205111681"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39a28a66e5fce7d47845724a95a23dc9b3bb623f5517e5a9eabdc4154d3e93d3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29cd8426e72bd8ea594a002fcf4615a701c6c45dadd08bc4ea6ba7f7aa39c5ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f0eb4214a097a7d82a1746cc801eaa002dc5ae7ddcaac56b1d19ff40f6d0506c"
-    sha256 cellar: :any,                 arm64_linux:       "91423a5e007eb1a109ae27f20a6f3db88449fa99c3bb4432ac3a3b62cfde9d7a"
-    sha256 cellar: :any,                 x86_64_linux:      "6a2b3a1a352bd8619a1cbfc5e46bed2aaa20ba0e8ddf0cb80d43bea448741e2d"
+    manifest_sha256 "a1cbf7f1c3f4c238a3d69527ccad696506b95708d0f9f8fd982b38a9bcd0e684"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "295684f1ca6ee1ce7222019a404139de3582caa3ddb209348ba3e850d632ce0e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "114edb9847f073e1ca8512c82d4acd66e143ff67d410437e285a63304ea75874"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6249e8c24033fa1c3cf3f0f32c30c30d732890568f215d54665a76f0757b5a7a"
+    sha256 cellar: :any,                 arm64_linux:       "a75af05aeba574e79364f678b2e41d37edd1ef31efab718b6a3f4a13b3a9bff9"
+    sha256 cellar: :any,                 x86_64_linux:      "b6cce92d56e8857bc359e58aa9bd2ae07003b21756e37dfa5e6b76ad0b008789"
   end
 
   depends_on "rust" => :build
