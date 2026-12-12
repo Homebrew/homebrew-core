@@ -19,6 +19,8 @@ class Tofrodos < Formula
     sha256 cellar: :any,                 x86_64_linux:      "d2579e060f82887c9f9437672fb272a19721e5c78df6de434d9aa15ff82c8eac"
   end
 
+  deny_network_access!
+
   def install
     mkdir_p [bin, man1]
 
