@@ -11,6 +11,8 @@ class Shml < Formula
     sha256 cellar: :any_skip_relocation, all: "54617898e5fd7439756e61a1ccb2489d41ef4c5183b8b248156e4ecad3bf245e"
   end
 
+  deny_network_access!
+
   def install
     bin.install "shml.sh"
     bin.install_symlink bin/"shml.sh" => "shml"

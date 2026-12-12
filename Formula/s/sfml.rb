@@ -45,6 +45,8 @@ class Sfml < Formula
     depends_on "systemd"
   end
 
+  deny_network_access!
+
   def install
     # Always remove the "extlibs" to avoid install_name_tool failure
     # (https://github.com/Homebrew/homebrew/pull/35279) but leave the

@@ -41,6 +41,8 @@ class Securefs < Formula
     resolves "https://github.com/netheril96/securefs/issues/236"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DCMAKE_CXX_STANDARD=20

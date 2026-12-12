@@ -74,6 +74,8 @@ class Shaderc < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     resources.each do |res|
       res.stage(buildpath/"third_party"/res.name)

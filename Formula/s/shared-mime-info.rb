@@ -39,6 +39,8 @@ class SharedMimeInfo < Formula
   # This used to be copied rather than symlinked
   link_overwrite "share/mime/packages/freedesktop.org.xml"
 
+  deny_network_access!
+
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 

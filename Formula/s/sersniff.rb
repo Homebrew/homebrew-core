@@ -28,6 +28,8 @@ class Sersniff < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f846011946336bff588b904e16d8c0857b4b196467ca98604cd001c0c361f34c"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "sersniff"

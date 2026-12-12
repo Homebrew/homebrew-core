@@ -29,6 +29,8 @@ class Showkey < Formula
 
   depends_on "asciidoctor" => :build
 
+  deny_network_access!
+
   def install
     system "make", "showkey", "showkey.1"
     bin.install "showkey"
