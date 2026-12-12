@@ -123,6 +123,8 @@ class SigmaCli < Formula
     sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # `google-re2` detects CI to build `re2` but we skipped to use brewed one
     ENV["GITHUB_ACTIONS"] = nil

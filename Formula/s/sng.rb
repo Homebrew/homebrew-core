@@ -23,6 +23,8 @@ class Sng < Formula
   depends_on "libpng"
   depends_on "xorgrgb"
 
+  deny_network_access!
+
   def install
     # Fix RGBTXT ref to use Homebrew share path
     inreplace "Makefile", "/usr/share/X11/rgb.txt", "#{HOMEBREW_PREFIX}/share/X11/rgb.txt"

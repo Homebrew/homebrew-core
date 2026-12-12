@@ -16,6 +16,8 @@ class Smartypants < Formula
     sha256 cellar: :any_skip_relocation, all: "3de13f7bf233a663c066ff5a8b1a27ba3ceb278ac9c1e750f7f70d1723572dc4"
   end
 
+  deny_network_access!
+
   def install
     bin.install "SmartyPants.pl" => "smartypants"
   end

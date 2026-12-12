@@ -62,6 +62,8 @@ class Singular < Formula
   depends_on "python@3.15"
   depends_on "readline"
 
+  deny_network_access!
+
   def install
     system "./autogen.sh" if build.head?
     system "./configure", "--disable-silent-rules",
