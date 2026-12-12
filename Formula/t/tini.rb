@@ -16,6 +16,8 @@ class Tini < Formula
   depends_on "cmake" => :build
   depends_on :linux
 
+  allow_network_access! :test
+
   def install
     args = if build.stable? && version > "0.19.0"
       odie "Remove CMake compatibility workaround"
