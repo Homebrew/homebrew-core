@@ -4,6 +4,7 @@ class Gearman < Formula
   url "https://github.com/gearman/gearmand/releases/download/2.2.0/gearmand-2.2.0.tar.gz"
   sha256 "fec69ec0e893147a9eb8bfa203e173cc5598adc372e307fea12d587d13071d75"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
     manifest_sha256 "9b31d5904c612ae35dd7a8e735c8c89d608b901547f65845d9f7cc28c2051609"
