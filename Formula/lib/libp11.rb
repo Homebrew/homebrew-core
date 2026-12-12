@@ -33,6 +33,8 @@ class Libp11 < Formula
 
   deny_network_access!
 
+  def openssl = dep("openssl")
+
   def install
     pkgconf_options = ["--define-variable=prefix=#{prefix}", "--variable=modulesdir"]
     modulesdir = Utils.safe_popen_read("pkgconf", *pkgconf_options, "libcrypto").chomp
@@ -46,9 +48,8 @@ class Libp11 < Formula
   end
 
   test do
-    openssl = "openssl@4"
-    system ENV.cc, pkgshare/"auth.c", "-I#{formula_opt_include(openssl)}",
-                   "-L#{lib}", "-L#{formula_opt_lib(openssl)}",
+    system ENV.cc, pkgshare/"auth.c", "-I#{openssl.opt_include}",
+                   "-L#{lib}", "-L#{openssl.opt_lib}",
                    "-lp11", "-lcrypto", "-o", "test"
   end
 end
