@@ -3,8 +3,8 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/61/ae/412e03547fb7fb801a9831ab18bbc66c9958ef6c96beeec94fe3739e0175/bittensor-11.3.8.tar.gz"
-  sha256 "d7047cae0f5852c836d340c9e50ba85ab4ed119086bc9958563e07a3f04c03f1"
+  url "https://files.pythonhosted.org/packages/20/e6/c085f5aa062c8b465a17e6228f50a3354303f30ede373625c18fcd524e3d/bittensor-11.3.11.tar.gz"
+  sha256 "a1fb05c5bc5c7e163c8fbdf5447d0b89ae6821aa5b1c7dcb48258885c44a7821"
   license "Apache-2.0"
 
   bottle do
@@ -24,7 +24,7 @@ class Bittensor < Formula
 
   conflicts_with "btcli", "btpd", because: "both install `btcli` binaries"
 
-  pypi_packages exclude_packages: %w[pydantic]
+  pypi_packages exclude_packages: "pydantic"
 
   resource "annotated-doc" do
     url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
@@ -37,8 +37,8 @@ class Bittensor < Formula
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/76/ed/ef2864430a5a59e9af6539b0cd393b6e8d99ab2ab6febedc4e557472eba2/bittensor_core-0.1.15.tar.gz"
-    sha256 "f2020ff902212fc5b56ef7f05e65e9b0f809cd2ca292a8bf27ceb7d64a157e93"
+    url "https://files.pythonhosted.org/packages/83/cb/8337e1afb8fdd86ecd8f05c7fa56819581cf38bf2fba0e0fd5af39181ea9/bittensor_core-0.1.18.tar.gz"
+    sha256 "8f70329929f5572a6eb67f9cfaab4233b6fc0c1b0fda66fb55f68e8df4edb59c"
   end
 
   resource "ckzg" do
@@ -132,8 +132,8 @@ class Bittensor < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
-    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   resource "rich" do
