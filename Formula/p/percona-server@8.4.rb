@@ -4,6 +4,7 @@ class PerconaServerAT84 < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
   sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
