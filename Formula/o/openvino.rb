@@ -6,6 +6,7 @@ class Openvino < Formula
   url "https://github.com/openvinotoolkit/openvino/archive/refs/tags/2026.5.1.tar.gz"
   sha256 "0321ace1d8a8e91b1e018cdf8df99ba142cca33ec1d36cddeb7236c081c50878"
   license "Apache-2.0"
+  revision 1
   compatibility_version 10
   head "https://github.com/openvinotoolkit/openvino.git", branch: "master"
 
@@ -15,12 +16,12 @@ class Openvino < Formula
   end
 
   bottle do
-    manifest_sha256 "a0ec77e7ea4affca53d4a7c70939a5892c10836db0046472eb12d89c35d2dfc1"
-    sha256 cellar: :any, arm64_golden_gate: "1afbe518921a3cd1dcaf8365690e9409dc46595984878f9c0c3ef94ac55ed885"
-    sha256 cellar: :any, arm64_tahoe:       "54abd61679d73e32bfb75668289c060673bb4ddbab7f024bbb2818ff90ad1255"
-    sha256 cellar: :any, arm64_sequoia:     "1f2c15e075b8af1fd2113e3fe35e82486be5309a6b4d6016ed1586074c83c58e"
-    sha256               arm64_linux:       "2f965f7cd2d4d95bf2d2fcce78d448ba8ee5a8dae920bb004e4483011a21b4e2"
-    sha256               x86_64_linux:      "b4b51f5c7d546799629ce3d9dbf9b604bd25bce7e60aac4ea6305950ea735be9"
+    manifest_sha256 "e5fdbcac679753a6480506c913af23baf532d5c9846bc160dfdbb19fd462371a"
+    sha256 cellar: :any, arm64_golden_gate: "12cd42bb0a8a467c986588d33cb6aa5a43163fbebb2dc8a6b13a9940bf517136"
+    sha256 cellar: :any, arm64_tahoe:       "5c38605fc8093a38c86e2b295d03a281340f31a0d78f5553531140edcf6ff30a"
+    sha256 cellar: :any, arm64_sequoia:     "df9deb397546f1ae816141021530705eb41a6bbec5cc9c81a3bbc1142a2dcb44"
+    sha256               arm64_linux:       "d2e3903a53465132cceae0b4f6e9ad7697675c240a4e250f0e8171dc5ae7a263"
+    sha256               x86_64_linux:      "807d2a6a9e1193b375d548faad00655160f10f28236f24eb68ce4e036b70ecc6"
   end
 
   depends_on "cmake" => [:build, :test]

@@ -6,6 +6,7 @@ class Pytorch < Formula
   url "https://github.com/pytorch/pytorch/releases/download/v2.15.0/pytorch-v2.15.0.tar.gz"
   sha256 "d0688c9feb1139c6304675c41f4c5fbb8e5b084f19a83d9f95ddcb10ced9e3e7"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 3
 
   livecheck do
@@ -14,12 +15,12 @@ class Pytorch < Formula
   end
 
   bottle do
-    manifest_sha256 "b7c74672b5ee11cf4479c8a1456497e2a900487fa0428e574242aee632fa941b"
-    sha256 cellar: :any, arm64_golden_gate: "f6be8bd07e3784c3f2f4e92549d9cf2992973309f2a2f8171defa319d08094d9"
-    sha256 cellar: :any, arm64_tahoe:       "25b9e1559b9a91d433313d698c572a889094f61c39e8fe9f613c9812a4aeb336"
-    sha256 cellar: :any, arm64_sequoia:     "383db2f043e54e33e378e3ed5c9dd3082d3b7694fa47cffaa3596d779568bdc9"
-    sha256 cellar: :any, arm64_linux:       "ed4b348d75d00a6595b2b357cd649ed9475ab7b1fbe7afd32580b1b9c59892bd"
-    sha256 cellar: :any, x86_64_linux:      "5dfc4ac1420eed1d580ba3b4884d3a56af55aa604ddbb35913e4e2ecfa04dd69"
+    manifest_sha256 "5855d014f50287179adb5d08e45e07ce019b5170495fca926bb0315daeb336b0"
+    sha256 cellar: :any, arm64_golden_gate: "3d08e6012ce0b75b3f0cd48169641297f3008105117164d9466c4b3f6a900651"
+    sha256 cellar: :any, arm64_tahoe:       "d04735bfa905b2a6016c84df5c2b355e19549bc2310e1eb7a3f816373e54c605"
+    sha256 cellar: :any, arm64_sequoia:     "034a11c591cd1ae53f9d7a9b0ab04af155f8754dc25bf91569fcb0fe469bfed0"
+    sha256 cellar: :any, arm64_linux:       "dbf41ac5e69e0531e10579e3b107140c206c8c7280fe82d94356f11fa015942d"
+    sha256 cellar: :any, x86_64_linux:      "648dabdfe54f854f365a8b9ecf5920c26dc31302ea57e951ca9120c08b65c734"
   end
 
   depends_on "cmake" => :build

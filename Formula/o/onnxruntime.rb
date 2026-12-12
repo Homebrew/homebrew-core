@@ -6,6 +6,7 @@ class Onnxruntime < Formula
   mirror "https://pkg.freebsd.org/ports-distfiles/onnxruntime/microsoft-onnxruntime-v1.32.0_GH0.tar.gz"
   sha256 "8bb6dde72d89509b8c014a440bf113505d86af99e8f143da3de1a3feb8132561"
   license "MIT"
+  revision 1
   compatibility_version 12
 
   livecheck do
@@ -14,12 +15,12 @@ class Onnxruntime < Formula
   end
 
   bottle do
-    manifest_sha256 "03e6600834671676e0d97f7e015b237432e8703e44ba58368347e3ee41229d64"
-    sha256 cellar: :any, arm64_golden_gate: "756dbf106ccd54b45c01fe5f80458b949a5e8e1a036576447a9be0298db88bbb"
-    sha256 cellar: :any, arm64_tahoe:       "4d1a1a90456c57cb4ec6a8a2aabaef4ffe14995dde54de10a0c75e9ee21e0135"
-    sha256 cellar: :any, arm64_sequoia:     "5cea3fb7fbef84304e8cc945fc47914e9daadf79bd7dd397980b973e1960abb5"
-    sha256 cellar: :any, arm64_linux:       "d2e28a3de14cf34dffdc6a070ac6e8147f8824ab1cd71a23971bb9eb17704b0b"
-    sha256 cellar: :any, x86_64_linux:      "b97424995489b5279bd3480d5d72ac0e07f4a95817b189f4f0bd637adb479510"
+    manifest_sha256 "ec2b98d901a60b1c0e4f4ceb0a222906892d7fdc0207477ffe75f1d4c2d83c55"
+    sha256 cellar: :any, arm64_golden_gate: "deb7476a24565d80fde14b6314ec31840c961907bf3318082f577573c77250da"
+    sha256 cellar: :any, arm64_tahoe:       "b4bdc5dcd6f010eaf692abc3bd7d64e47c92f01dddf634605d9e3cdcfc96c9f9"
+    sha256 cellar: :any, arm64_sequoia:     "4b81a082b492948f7be6c4b816972cd5d9bd952325eed1fbf1210e4d2d09a0a1"
+    sha256 cellar: :any, arm64_linux:       "ca58a69bcb5d936da1cf66c7c462910836f6081e38899945c7507428d75a3c5e"
+    sha256 cellar: :any, x86_64_linux:      "d89bda6158ef8e9b48f2e7b913fd80a1cc87ca53af70da561fa3d89d35122df2"
   end
 
   depends_on "boost" => :build
