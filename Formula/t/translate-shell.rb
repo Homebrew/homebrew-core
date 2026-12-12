@@ -20,6 +20,8 @@ class TranslateShell < Formula
     depends_on "util-linux"
   end
 
+  allow_network_access! :test
+
   def install
     system "make"
     bin.install "build/trans"
