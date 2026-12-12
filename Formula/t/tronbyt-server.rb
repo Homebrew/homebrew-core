@@ -1,8 +1,8 @@
 class TronbytServer < Formula
   desc "Manage your apps on your Tronbyt (flashed Tidbyt) completely locally"
   homepage "https://github.com/tronbyt/server"
-  url "https://github.com/tronbyt/server/archive/refs/tags/v2.6.1.tar.gz"
-  sha256 "84b130ae9071dad2a17d6eddaae9dfa1c4f1e284d302926d00312425bc7d176d"
+  url "https://github.com/tronbyt/server/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "2925ce26f3777f1036a589baaed8b43638401ec23024822734d7f87b4af514d3"
   license "Apache-2.0"
   head "https://github.com/tronbyt/server.git", branch: "main"
 
