@@ -1,8 +1,8 @@
 class Atuin < Formula
   desc "Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh/"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.27.0/source.tar.gz"
-  sha256 "651c85e071d5cb0c49ec30b2b52b79b166a7d3e7d1693662fadd16ad9ada913a"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.28.0/source.tar.gz"
+  sha256 "9201f05bc30f50f63600d45eb745809b078a04d1b162bcc5145391d40b01d00e"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
