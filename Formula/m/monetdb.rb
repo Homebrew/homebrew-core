@@ -14,12 +14,12 @@ class Monetdb < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "de3a1cfb23b8e0e1f4aa70e70bb95016fd6987722630067ac5628b31dfb7eb49"
-    sha256 arm64_golden_gate: "a38076d26c183ace8585540a0a48f70ebe3e15d00f82c8faaf9bed863ab62d00"
-    sha256 arm64_tahoe:       "44850ce0266da93c34d4a2a6538ec064d11bd0a75a53cf6fe2036ad068cc6ef4"
-    sha256 arm64_sequoia:     "f69d78a3b0e54962c7097587701e6673f57666350e6df11d77d049cf166b425e"
-    sha256 arm64_linux:       "6adf4506a21a461ad1d017021860f9dc8bc7627560e7949202598d2837296cd5"
-    sha256 x86_64_linux:      "c57093954a6ced9836f855da5110ded87e71028268cbe6f131b41a9ee39abcf0"
+    manifest_sha256 "a9ed0ca8151074ee8aa2b3a91625f6128eb7fd87471e5b0894223906006f4fbb"
+    sha256 arm64_golden_gate: "3bef0c1c734fffb6f68acf4fc73afe788b144a25bbc05d03de4d702cea75860f"
+    sha256 arm64_tahoe:       "cc898f4352542e272fc41dec4bb3d7a7be389c12f481b9b7c3a1ba73da53cc62"
+    sha256 arm64_sequoia:     "70772f46082d2a508f5775820d0dfb077e5d586dd09595397341a1693af79fdd"
+    sha256 arm64_linux:       "4bf26c2996edde8b7f52472a0d3435081fa732466b6f75877e5b0e2d6d7b2427"
+    sha256 x86_64_linux:      "013ff824dbd354cb6a3a69f5391c0d6bb2fbf32b457b1105df6e122097c3aebf"
   end
 
   depends_on "bison" => :build # macOS bison is too old
