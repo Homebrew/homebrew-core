@@ -4,6 +4,7 @@ class Ompl < Formula
   url "https://github.com/ompl/ompl/archive/refs/tags/2.0.3.tar.gz"
   sha256 "be51aa2c5ffaeab48be713eb90f3fa399fa2dc8f9b5fe1681cce22722cd64ea4"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/ompl/ompl.git", branch: "main"
 
   # We check the first-party download page because the "latest" GitHub release
