@@ -14,6 +14,8 @@ class Hive < Formula
   depends_on "hadoop"
   depends_on "openjdk@21"
 
+  deny_network_access!
+
   def install
     libexec.install %w[bin conf examples hcatalog lib scripts]
 
