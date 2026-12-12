@@ -156,6 +156,8 @@ class Qtwebengine < Formula
     type :unofficial # cherry-picked from V8 but not in Qt yet
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
     venv.pip_install resources
