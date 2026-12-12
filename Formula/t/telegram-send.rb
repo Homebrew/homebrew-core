@@ -59,6 +59,8 @@ class TelegramSend < Formula
     sha256 "82d4efd891d04132f308f0369f5b5929e0b96957901f58bcef43911c5f6f92f8"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources
     inreplace venv.site_packages/"telegram_send/telegram_send.py", "/etc/telegram-send.conf", etc/"telegram-send.conf"
