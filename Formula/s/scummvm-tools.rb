@@ -4,7 +4,7 @@ class ScummvmTools < Formula
   url "https://downloads.scummvm.org/frs/scummvm-tools/2.9.0/scummvm-tools-2.9.0.tar.xz"
   sha256 "1b4bbd7a7ccf4584bfc2c0142b7c1b4e5db97c39d8d214757c72d50e0905b71d"
   license "GPL-3.0-or-later"
-  revision 11
+  revision 12
   head "https://github.com/scummvm/scummvm-tools.git", branch: "master"
 
   livecheck do
@@ -41,10 +41,14 @@ class ScummvmTools < Formula
     # so let's make sure the install method keeps working even when
     # the wxwidgets dependency version changes
     wxwidgets = dep("wxwidgets").to_formula
-
-    # The configure script needs a little help finding our wx-config
     wxconfig = "wx-config-#{wxwidgets.version.major_minor}"
-    inreplace "configure", /^_wxconfig=wx-config$/, "_wxconfig=#{wxconfig}"
+
+    inreplace "configure" do |s|
+      # The configure script needs a little help finding our wx-config
+      s.gsub!(/^_wxconfig=wx-config$/, "_wxconfig=#{wxconfig}")
+      # Building with brew Boost (since 1.93.0) needs newer C++ standard
+      s.gsub! "-std=c++11", "-std=c++14"
+    end
 
     system "./configure", "--enable-verbose-build", *std_configure_args
     system "make", "install"
