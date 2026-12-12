@@ -7,12 +7,12 @@ class Wrangler < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "0d386fcad29a37108f1165c51acebed4790ede41dad99340a9f27e818f74828c"
-    sha256 cellar: :any, arm64_golden_gate: "760cc1be444b0c2b4a10b440e1d9cb9a35ea64eada33a78121d02ee979b7c078"
-    sha256 cellar: :any, arm64_tahoe:       "760cc1be444b0c2b4a10b440e1d9cb9a35ea64eada33a78121d02ee979b7c078"
-    sha256 cellar: :any, arm64_sequoia:     "760cc1be444b0c2b4a10b440e1d9cb9a35ea64eada33a78121d02ee979b7c078"
-    sha256 cellar: :any, arm64_linux:       "7e6fff5fc7b93063134ce5614de985f733007518673f8234f605b087119ef7b2"
-    sha256 cellar: :any, x86_64_linux:      "14a4c8ed088deb267777982796359c85850517da418d7ec275096d57cdf66588"
+    manifest_sha256 "e374766791399035865546afce31487480496b2e402f697c3cfa63944a156dbd"
+    sha256 cellar: :any, arm64_golden_gate: "4035c6d616ce7d6da621153449a652496673741aa59744a9e8bf18dd50cc43ca"
+    sha256 cellar: :any, arm64_tahoe:       "4035c6d616ce7d6da621153449a652496673741aa59744a9e8bf18dd50cc43ca"
+    sha256 cellar: :any, arm64_sequoia:     "4035c6d616ce7d6da621153449a652496673741aa59744a9e8bf18dd50cc43ca"
+    sha256 cellar: :any, arm64_linux:       "14c9f19edafef9a20add49412ea1bf87cffb9d195919a410e0fc3d032ae404fd"
+    sha256 cellar: :any, x86_64_linux:      "ddd18ed9ed0aab9cb43044bf46f8f644e1c17d31d86a1bab08f053a8dc79e2eb"
   end
 
   depends_on "node"
