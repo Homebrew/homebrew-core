@@ -18,6 +18,8 @@ class GitCal < Formula
     sha256 cellar: :any_skip_relocation, all: "b2ae266c7357f258b1daf368b5f744e3ad785f368eb1231d8db232be05e59389"
   end
 
+  deny_network_access!
+
   def install
     system "perl", "Makefile.PL", "INSTALL_BASE=#{prefix}", "INSTALLSITEMAN1DIR=#{man1}", "MAN1EXT=1"
     system "make"
