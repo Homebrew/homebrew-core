@@ -12,12 +12,12 @@ class Mrbayes < Formula
   end
 
   bottle do
-    manifest_sha256 "6bac108b479c8da1838199c0cb4ddc0e6f79fe9fb4a7a8e4cde296ae74786451"
-    sha256 cellar: :any, arm64_golden_gate: "2198adef427b45f96b95d14dcba9b9e30e857f643212e96c4c3435ee9e48d774"
-    sha256 cellar: :any, arm64_tahoe:       "c9871b950fc0607aaf979461cf5d067c01f670f8ebac0ceaa9ee2be6d5c2faf4"
-    sha256 cellar: :any, arm64_sequoia:     "85913540941f7795ca1dffb21cda7a1b13f4966bbe45efff26283a412fe2e363"
-    sha256 cellar: :any, arm64_linux:       "fa29744a5aa6b88758e48035f6f5e02507ef0161d623b72f7f415921c2dff1c8"
-    sha256 cellar: :any, x86_64_linux:      "1d68660d7a570f0f14d90c5dd10cc198e6e086f7742680adceecedfa9bd5869e"
+    manifest_sha256 "59bb150c699ec2d4d1cbfa210266a14d52f98cdeb34c42dcc22f2cd96b65375a"
+    sha256 cellar: :any, arm64_golden_gate: "d20c10fee249fb2bd102820244c507b1bf2163d86d397e68afc84e2f749b2712"
+    sha256 cellar: :any, arm64_tahoe:       "57f6ebe1f009e290776b0ad3e04a9afb9511b5ec24d2746cdcba2c408c71dddb"
+    sha256 cellar: :any, arm64_sequoia:     "401445a3d210c80679e654c8e9793dcdc713a43cefac498f7ca49599e9328ac2"
+    sha256 cellar: :any, arm64_linux:       "5b40e78e1d314d3ca92bd149af5153e14f96da2d453ac8ef336825b2f6bf9e20"
+    sha256 cellar: :any, x86_64_linux:      "6b828fe2205d3d305dbe92a581851784607b258144a3d27f8f6d4308a0d31d81"
   end
 
   depends_on "pkgconf" => :build
