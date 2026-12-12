@@ -6,12 +6,12 @@ class Krep < Formula
   license "BSD-2-Clause"
 
   bottle do
-    manifest_sha256 "97537925a06de88dee7f8a8e964e1ed5ce509416ccbd38e80083e3832dc83384"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2e7297f52dfaf421dab80f7771b1d5a964f8a17353881845b683eb39da2ba68d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "369e912d24bdb71e79c1167f3e4b54a163a2c678be0f82ba01dd6b60be89b79f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7045f45ffc399c428c31d5c9adc59095765b17fe732e3e9a66f466b7991255bb"
-    sha256 cellar: :any,                 arm64_linux:       "2d257b612e6290fea99ce1c9fe01736754b5730fe4abc209e34ed8f2827d66f7"
-    sha256 cellar: :any,                 x86_64_linux:      "654237f1367c27faecab1c7c4c0244cacf939fca00ef121b66a9d59bffd11941"
+    manifest_sha256 "d7aed33a5621e646e52eedd1ca2c9dc028178298ca0c7b389bd3fe6e2a0e463b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68c8f71fdc17242bcff590b5098682170e35e73583f5fad7a98384b569ff17c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "649369f6cf7d613a655f558126e92b1177a991c7c5ffa36184d11279f25ba9f8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "921e17795a2244ee68321df38bae8c05fb750fa3b02356ec89e292142f4b92ae"
+    sha256 cellar: :any,                 arm64_linux:       "985cb4442f3264afe2f9179c15c6464d4e6d42a8e12e18613cc5808ac612e1a8"
+    sha256 cellar: :any,                 x86_64_linux:      "ccbd41de40c9127eefecfb0e59901668c1fd1b7ece97b9ac85f60a973af11d05"
   end
 
   deny_network_access!
