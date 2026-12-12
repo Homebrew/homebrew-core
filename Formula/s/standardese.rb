@@ -64,6 +64,8 @@ class Standardese < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"type_safe").install resource("type_safe")
 
