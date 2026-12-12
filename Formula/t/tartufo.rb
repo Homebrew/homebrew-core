@@ -54,6 +54,8 @@ class Tartufo < Formula
     sha256 "430cf247ee57df2b94ee3fbe588e71d362a941ebb545dec29b53961d61add2a1"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
 
