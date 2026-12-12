@@ -36,7 +36,7 @@ class Medusa < Formula
 
   test do
     (testpath/"test.sol").write <<~SOLIDITY
-      pragma solidity ^0.8.0;
+      pragma solidity >=0.8.0;
       contract Test {
         function assert_true() public {
           assert(true);
