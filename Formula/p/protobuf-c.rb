@@ -8,12 +8,12 @@ class ProtobufC < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "0f5646347323ac85d75f56ce8f212df8e0fa554b382ecac766fd0a19d01704a7"
-    sha256 cellar: :any, arm64_golden_gate: "85448989d575d6446049b55ceb00e124fe10926a7e821260267751e46f40e6fa"
-    sha256 cellar: :any, arm64_tahoe:       "5e0c76470b2d4a38b1da787b4c4c4f8068777fe539ba246671c430caa2b4944b"
-    sha256 cellar: :any, arm64_sequoia:     "69edb8458f7665eebf89cbd4a17a5440da7916d395301b8daef1d0495fb1d6c3"
-    sha256               arm64_linux:       "31130879b840f0b5d44b5b11704c248198e752378ba49113c0148edecf0c4d2d"
-    sha256               x86_64_linux:      "209741c1388b065927085210e42586dffd273107b5d577b7373cefaf8d661dc4"
+    manifest_sha256 "829f62adbb1f7729435e9cc6cae8cb6e04e0ea5cb96ea7e0f24b2982088eb84e"
+    sha256 cellar: :any, arm64_golden_gate: "bafb38ba415518ca491eda5068bc7d6387f6f9d03a1e32b3a363249b9dcaf9f9"
+    sha256 cellar: :any, arm64_tahoe:       "783d2de6a8200a1d752411959bae644cdbef807b53b0fee811a769d86e8e93ba"
+    sha256 cellar: :any, arm64_sequoia:     "5bcbd8203cfd82b4c83f9d6eb103979702c9cada544e431e364a6ccd76e21756"
+    sha256               arm64_linux:       "cc05d68ed1dc43967fafb950e07774df3aeb20e08abe60cae2d16701dfa76f72"
+    sha256               x86_64_linux:      "14922b2e828e0305bb64504b7ff291a5ba88301361fed73c054a69e157dc7732"
   end
 
   head do
