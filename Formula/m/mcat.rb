@@ -1,8 +1,8 @@
 class Mcat < Formula
   desc "Terminal image, video, directory, and Markdown viewer"
   homepage "https://github.com/Skardyy/mcat"
-  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.6.9.tar.gz"
-  sha256 "e36278e7b23ad443726867f0f5061ba2795dea3d630ccd99e7eef50bacb545f6"
+  url "https://github.com/Skardyy/mcat/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "8a891bf49cbbfb5b1476d633841bbe2821936d8165591bd7d2d612b5122e90ae"
   license "MIT"
   head "https://github.com/Skardyy/mcat.git", branch: "main"
 
