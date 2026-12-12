@@ -1,17 +1,17 @@
 class Libgr < Formula
   desc "GR framework: a graphics library for visualisation applications"
   homepage "https://gr-framework.org/"
-  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.29.tar.gz"
-  sha256 "e9637403399e8d9a542392b3ba8da2197536198fa859b0436a587882cc6097e9"
+  url "https://github.com/sciapp/gr/archive/refs/tags/v0.73.30.tar.gz"
+  sha256 "1e9e6419ec4dbde543716f6ba9b13d711a22bc57ad8c6ae246fd2bcba7e18ebb"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a50b043500e3477618ac95a169f4606972667de3f3bff2fe3d7b9578bd39627b"
-    sha256 arm64_golden_gate: "f00c843a0141c4a4b248c8acf32dba5056076271efd5e2684eefcf336d6fa2cc"
-    sha256 arm64_tahoe:       "6d63a8e1dfd50a40d1ced85591d16fb48b4d0b938b559c11d5b70cd56bd16c30"
-    sha256 arm64_sequoia:     "8c942f3565584df5f512ec2876f44049bf67b820cbab4505635342714d7cc5fd"
-    sha256 arm64_linux:       "752ae6fd40b366b5d40b833c5392e85bd56922abcf89e6b360a748d0d35346fe"
-    sha256 x86_64_linux:      "196a8c1fc1eb4a7e05024dc58b600ac50a338c431a24de9e6980044fe2ecc27a"
+    manifest_sha256 "17095e279d1b529e4252ee1dc5f2ffcd28b2a79de9409a03b6bfba35ddd0f3a4"
+    sha256 arm64_golden_gate: "8631d3aedc39b46172d60e8dee818ffa396dbeaef25a26d78848943b1e65b9aa"
+    sha256 arm64_tahoe:       "014cd1f1cad9d800f43941b95e8a65a058aa69eec819a298aa1e64d1cd75eacb"
+    sha256 arm64_sequoia:     "2a3327d95969d58e475d025912194bef29c37bcac2be242c3b3be218da41a45d"
+    sha256 arm64_linux:       "01a07e01e8144f1d1b5c231413ecac7dc4c8c88d6043669543f4977e687361b4"
+    sha256 x86_64_linux:      "b9927936e729dbbf2ea9f932d8011ca1a14c11e9fb04a4536bfedac8144f7369"
   end
 
   depends_on "cmake" => :build
