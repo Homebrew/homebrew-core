@@ -1,8 +1,8 @@
 class NetworkDoctor < Formula
   desc "Network troubleshooting TUI"
   homepage "https://github.com/heymaikol/network-doctor/"
-  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "ddbb3cfe62cd6d30e51b1959a16a884859766f9df0660e619f74842291295021"
+  url "https://github.com/heymaikol/network-doctor/archive/refs/tags/v2.5.1.tar.gz"
+  sha256 "e00bc7bd973fdffb3866fa32d7b74662edee1982d9988d70c9e4817477764001"
   license "Apache-2.0"
 
   bottle do
