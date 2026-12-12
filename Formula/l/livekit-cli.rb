@@ -12,12 +12,12 @@ class LivekitCli < Formula
   end
 
   bottle do
-    manifest_sha256 "e7ee9e06a7f5256e9a3e9d89a06ba6eec2b2a2e401ff2000137fb7b6beb8a973"
-    sha256 cellar: :any, arm64_golden_gate: "17abefd7af2c11775cc076117f2b20c7587db7a5253c6b1ff6849f2a59c58f87"
-    sha256 cellar: :any, arm64_tahoe:       "cc52bfdb666d90abdbdc0b356e95da09de481cf30303200539b6778f1d92b33d"
-    sha256 cellar: :any, arm64_sequoia:     "cfb65144a0c8eed2322d07788177e6d6db0ffb879fdf97a81d35b305709feff6"
-    sha256 cellar: :any, arm64_linux:       "e40a0128530aaf18b8a6ea94f4f028439cb31fa7483f073d8fca2143d455e346"
-    sha256 cellar: :any, x86_64_linux:      "73bba106ac5d2676b8b5657dca11bbb2836db762706c642ec75d5d8e753dfccd"
+    manifest_sha256 "dfe20e2dfd7fc38e062e60c25aea1b47c4d1e9f0244100ba6af3dd338173dfbb"
+    sha256 cellar: :any, arm64_golden_gate: "6de325a52c129ad101cc186ce383d55f072d5538f6f5a0e1f394127354e4f9f4"
+    sha256 cellar: :any, arm64_tahoe:       "10da3cec682a83dd6675f667cec69ff66fcc16b29c2c39d034fbc6551cd4a4db"
+    sha256 cellar: :any, arm64_sequoia:     "a4b29fd37631c71b0be45a319c9b546523295e98b0194ba40f5aa4af907ce8da"
+    sha256 cellar: :any, arm64_linux:       "bba37eba51c84d0d9b57968f7f07a8e1c3788ae07c0e90788dde55cf34f239a0"
+    sha256 cellar: :any, x86_64_linux:      "b86c2a237b3dfedb2fa0664366fbe3aed50c97d8cd5d94d7fc3b3c8f3375a57e"
   end
 
   depends_on "go" => :build
