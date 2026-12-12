@@ -26,7 +26,7 @@ class Liboqs < Formula
 
   deny_network_access!
 
-  def openssl = "openssl@4"
+  def openssl = dep("openssl")
 
   def install
     # Preserve per-target `-march` flags for code selected by runtime CPU detection (`OQS_DIST_BUILD`)
@@ -35,7 +35,7 @@ class Liboqs < Formula
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DOQS_USE_OPENSSL=ON
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix(openssl)}
+      -DOPENSSL_ROOT_DIR=#{openssl.opt_prefix}
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
@@ -48,8 +48,8 @@ class Liboqs < Formula
   test do
     cp pkgshare/"tests/example_kem.c", "test.c"
     system ENV.cc, "test.c",
-                  "-I#{formula_opt_include(openssl)}", "-I#{include}",
-                  "-L#{formula_opt_lib(openssl)}", "-L#{lib}",
+                  "-I#{openssl.opt_include}", "-I#{include}",
+                  "-L#{openssl.opt_lib}", "-L#{lib}",
                   "-loqs", "-lssl", "-lcrypto", "-o", "test"
     assert_match "operations completed", shell_output("./test")
   end
