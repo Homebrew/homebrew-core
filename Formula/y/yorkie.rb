@@ -1,8 +1,8 @@
 class Yorkie < Formula
   desc "Document store for collaborative applications"
   homepage "https://yorkie.dev/"
-  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.31.tar.gz"
-  sha256 "7a5e22161b319fd4df11720c88f8cf3844348a72996ed67761153e8f21c59373"
+  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.32.tar.gz"
+  sha256 "1f7d90e1abd13262c14be0255d8d5ebdcf0087b4bad71ab1f655d5e84b6f02a9"
   license "Apache-2.0"
   head "https://github.com/yorkie-team/yorkie.git", branch: "main"
 
