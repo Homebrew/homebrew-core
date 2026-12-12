@@ -26,13 +26,12 @@ class Ola < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "6814ddd4a2593a82abbff55cfa2820256b7dc87352acc099d4362d609d109fcf"
-    sha256 arm64_golden_gate: "780433d941b21616c4e714356aa0b3eebe1c89664e7324b2e6a0a5b4ef3c8911"
-    sha256 arm64_tahoe:       "cee7cce0bf4c66b9d8c6e75bbf73f86fb984c0f80f5d2752f5b4dcd1a6aa9424"
-    sha256 arm64_sequoia:     "0986e282c4872f092ac572a9ce5982800cbc1e6edb94e0b2b4be5ee4626f505c"
-    sha256 arm64_linux:       "ce644d9db4f7ec3c99a93e8dae1e0be8ef3068af6efd4dbc6c77adf9cf66a173"
-    sha256 x86_64_linux:      "877174abcf99c6bd20c06b67aab0a1fc7d4916bc48528cbc86a6f0842219de71"
+    manifest_sha256 "6b6fa444b6f8b8fc5600c4b0fa9546320f4794b088edba64ad74e48f97fa41ba"
+    sha256 arm64_golden_gate: "9be948ef6b5d44b71d0ffdbab2809a1bc716a81790072a21bf9036d0bdea4191"
+    sha256 arm64_tahoe:       "02b660d2954b38845b57296722acb0f338e446cfb6f92dab70d6322100c78ab9"
+    sha256 arm64_sequoia:     "e1c908f5480ff07c94cb59967fe9200437b3b9b9bbd12b569891cb298ddc3ed9"
+    sha256 arm64_linux:       "2f259cd641a5c06dd66ddb51cbe35aca4877a5127ea212497b2d4a196fd9937f"
+    sha256 x86_64_linux:      "eef20fcafce9373d686311ccb11d3d7dc6e4e5d1a4e457e4efb94198f049b17e"
   end
 
   depends_on "autoconf" => :build
