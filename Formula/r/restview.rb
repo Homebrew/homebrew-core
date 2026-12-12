@@ -42,6 +42,8 @@ class Restview < Formula
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end

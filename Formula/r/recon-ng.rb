@@ -236,6 +236,8 @@ class ReconNg < Formula
     resolves "https://github.com/lanmaster53/recon-ng/pull/204"
   end
 
+  allow_network_access! :build
+
   def install
     libexec.install Dir["*"]
     venv = virtualenv_create(libexec, python3)

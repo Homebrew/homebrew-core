@@ -27,6 +27,8 @@ class RedisLeveldb < Formula
   depends_on "libev"
   depends_on "snappy"
 
+  deny_network_access!
+
   def install
     inreplace "src/Makefile", "../vendor/libleveldb.a", formula_opt_lib("leveldb")/"libleveldb.a"
     ENV.prepend "LDFLAGS", "-lsnappy"

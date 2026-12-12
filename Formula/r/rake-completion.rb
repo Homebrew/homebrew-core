@@ -15,6 +15,8 @@ class RakeCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "5004cd20889962fc9ce3a921f56e27cb5a28e0f88fde57ae1428e28e0dbf89bb"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "completion-rake" => "rake"
   end

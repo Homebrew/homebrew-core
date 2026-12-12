@@ -52,6 +52,8 @@ class Redex < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     zlib_home = if OS.linux?
       formula_opt_prefix("zlib-ng-compat")

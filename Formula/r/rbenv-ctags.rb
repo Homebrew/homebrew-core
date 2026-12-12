@@ -16,6 +16,8 @@ class RbenvCtags < Formula
   depends_on "rbenv"
   depends_on "universal-ctags"
 
+  deny_network_access!
+
   def install
     prefix.install Dir["*"]
   end

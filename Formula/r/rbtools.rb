@@ -98,6 +98,8 @@ class Rbtools < Formula
     sha256 "7ebb7a44c021b29fd8dbd7cce6812d0d7b5b454521f93cc71af6ccd155aaa70b"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     venv = virtualenv_install_with_resources
 

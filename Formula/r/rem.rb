@@ -25,6 +25,8 @@ class Rem < Formula
 
   conflicts_with "remind", because: "both install `rem` binaries"
 
+  deny_network_access!
+
   def install
     xcodebuild "-arch", Hardware::CPU.arch,
                "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}",

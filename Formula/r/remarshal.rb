@@ -64,6 +64,8 @@ class Remarshal < Formula
     sha256 "b801a83d6ed75e6df41e44518b4f2a9c221dc2da4bcd5380e3a0feda520bc61a"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

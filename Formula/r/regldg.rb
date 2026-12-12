@@ -25,6 +25,8 @@ class Regldg < Formula
   # Workaround for newer Clang
   patch :DATA
 
+  deny_network_access!
+
   def install
     # Temporary Homebrew-specific work around for linker flag ordering problem in Ubuntu 16.04.
     # Remove after migration to 18.04.

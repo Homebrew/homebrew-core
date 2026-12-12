@@ -28,6 +28,8 @@ class RegexOpt < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9cf554c9bf9c98356aef52dc0d2eeeb514020d2505ed41764458f937e662b95e"
   end
 
+  deny_network_access!
+
   def install
     system "make", "CC=#{ENV.cc}", "CXX=#{ENV.cxx}"
     bin.install "regex-opt"

@@ -58,6 +58,8 @@ class Rasterio < Formula
     sha256 "faff88a7935f2993ad2a24f572bb73c4d1fa4c5159377f4d9742583ae7c4c52b"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

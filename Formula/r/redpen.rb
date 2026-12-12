@@ -23,6 +23,8 @@ class Redpen < Formula
 
   depends_on "openjdk@11"
 
+  deny_network_access!
+
   def install
     # Don't need Windows files.
     rm(Dir["bin/*.bat"])

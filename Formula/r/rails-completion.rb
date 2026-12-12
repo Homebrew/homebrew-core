@@ -16,6 +16,8 @@ class RailsCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "c8a61b7b584a29b0be33464a28714a01f798a7fcaceaf1c96f1b447363bc51f3"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "completion-rails" => "rails"
   end

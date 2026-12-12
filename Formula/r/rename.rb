@@ -20,6 +20,8 @@ class Rename < Formula
     conflicts_with "util-linux", because: "both install `rename` binaries"
   end
 
+  deny_network_access!
+
   def install
     system "#{formula_opt_bin("pod2man")}/pod2man", "rename", "rename.1"
     bin.install "rename"
