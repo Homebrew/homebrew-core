@@ -28,6 +28,8 @@ class GitCrypt < Formula
 
   uses_from_macos "libxslt" => :build
 
+  deny_network_access!
+
   def install
     # fix docbook load issue
     ENV["XML_CATALOG_FILES"] = "#{etc}/xml/catalog"
