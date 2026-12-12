@@ -1,8 +1,8 @@
 class Purr < Formula
   desc "Versatile zsh CLI tool for viewing and searching through Android logcat output"
   homepage "https://github.com/google/purr"
-  url "https://github.com/google/purr/archive/refs/tags/2.0.4.tar.gz"
-  sha256 "ce8b4d31d6b56e79808f12a37795ea15127f3e01eb94f2becb1ee1cd8724844a"
+  url "https://github.com/google/purr/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "ef6419209cffde466925cc8610a07a473460b99e8bba59e7d11a6bc21c26449e"
   license "Apache-2.0"
   head "https://github.com/google/purr.git", branch: "main"
 
@@ -12,27 +12,16 @@ class Purr < Formula
     sha256 cellar: :any_skip_relocation, all: "8b49680bea9c23c42497fb937f830479971b2c5aa6a7d1fb4ba14b7a83da6baf"
   end
 
-  depends_on "fzf"
-
-  uses_from_macos "zsh"
-
-  on_macos do
-    depends_on "gnu-sed" => :build
-  end
+  depends_on "rust" => :build
 
   deny_network_access!
 
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
-    # For `sed -i` usage used to remove comments
-    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
-
-    system "make"
-    bin.install "out/purr"
-
-    # This is needed for test
-    system "make", "adb_mock", "file_tester", "OUTDIR=#{pkgshare}"
-    chmod 0755, "#{pkgshare}/adb_mock"
-    chmod 0755, "#{pkgshare}/file_tester"
+    system "cargo", "install", *std_cargo_args
   end
 
   def caveats
@@ -45,7 +34,7 @@ class Purr < Formula
   end
 
   test do
+    # purr is a TUI application
     assert_match version.to_s, shell_output("#{bin}/purr -v")
-    system pkgshare/"file_tester", "-a", pkgshare/"adb_mock", "-p", bin/"purr"
   end
 end
