@@ -8,26 +8,30 @@ class Mtr < Formula
   # 2. portability/error.* is LGPL-2.0-only (only used on macOS)
   # 3. portability/getopt.* is omitted as unused
   license all_of: ["GPL-2.0-only", "BSD-3-Clause", "LGPL-2.0-only"]
+  revision 1
   compatibility_version 1
   head "https://github.com/traviscross/mtr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "03bb1a75635ebc87fcff7daeef4764938e262d2bd02220475649affba4c21684"
-    sha256 cellar: :any,                 arm64_golden_gate: "8f6d1c2ac3974634e8fa09317227d9bc5c1c784512a6b62b5a0c871805f314ce"
-    sha256 cellar: :any,                 arm64_tahoe:       "e895fc7ed39c99111d74a2ca15aeaee2ff99c4106af7517f60a6accc71560eec"
-    sha256 cellar: :any,                 arm64_sequoia:     "a7bacefb19840814841941c74a3ac93d8e0e5355b09c471e3b76dec702315fc3"
-    sha256 cellar: :any,                 arm64_sonoma:      "ab39214cf72c697c0e436035efbf4e1b8b846ebec5f390e1ab39949740adb210"
-    sha256 cellar: :any,                 arm64_ventura:     "160496478cf39459cfdb9a39b32408cddb62797a7f5c7b511b21d0f243daf2e6"
-    sha256 cellar: :any,                 sonoma:            "f89057c3a1fe1c6ed781ff12794f8313e1aa8b40c6fb8c921d30f4b16b4ec1fe"
-    sha256 cellar: :any,                 ventura:           "4dac9630dd7d0fd91fdf2ab472c515235f25969d6de0d6f0773bdd56989c2312"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "55386202173e44242ea3fc0cab0f6d3e0a82e958661470c6a554580631a25cc3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4e5bc25c0c9a1c56b8d0f5b4f1276f629a283e50f0fd901ecfe8eb7e2c76f43f"
+    manifest_sha256 "898efd783d9d040a5c64498fe7f7a1ee798371e1a70aed0d03b634bcf17c7ce0"
+    sha256 cellar: :any, arm64_golden_gate: "c015e8e3f7110930bb34a31480ddcabcc4d3b8c0c73a6f3521dc649a6daef0f2"
+    sha256 cellar: :any, arm64_tahoe:       "b5882b9f55c26bc1b73782a81057cf73bfb115b3a4fc6b25a160f3d27cc99213"
+    sha256 cellar: :any, arm64_sequoia:     "724489937de38cce61cb1e8bcf2126a97124ef23463d6df4b010b595974404a5"
+    sha256 cellar: :any, arm64_linux:       "265202723448545358c2dbeefab5b10291fd30a6a3461756b5034f28ca8e9f8a"
+    sha256 cellar: :any, x86_64_linux:      "714f0aacbaee7df10e998a289047ade4b5ef57f6c8df797165f9f7a5cd2e76be"
   end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
   depends_on "pkgconf" => :build
   depends_on "jansson"
+
+  patch do
+    url "https://github.com/traviscross/mtr/commit/48e1794414d338ce47abc0f27c25ade8788af9c3.patch?full_index=1"
+    sha256 "9723f259bcbe2bcb3d80e6d39b2782fcbaaae59d692ac6fafe7316b1678e1209"
+    type :backport
+    resolves "CVE-2026-14461"
+  end
 
   allow_network_access! :test
 
