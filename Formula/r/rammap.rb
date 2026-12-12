@@ -17,12 +17,12 @@ class Rammap < Formula
   end
 
   bottle do
-    manifest_sha256 "3e4a1b055a5c66c016b37ca97567c521d7b5fd98b5a54e0671ff66d0a3b0227b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fedad69bfb4425e5c0373f617dffeb98562f29fbac5e8f8b49816dbe1f05773"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c581cab3411839cea869625335457898c9e597b57d9d9c454eabc51438511a9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "38b1ce9ff42b9f110c8602eb394c284e30bd8e4b103d781642151c8005974fd0"
-    sha256 cellar: :any,                 arm64_linux:       "a3d2969beb53ebe998c400587c1e4cc40821b8ad086554a6ffa529316e2f0526"
-    sha256 cellar: :any,                 x86_64_linux:      "8660ed0bf9b4750387fb5a92898d46e65d5ec1fa8e80fb14bff359997ea41285"
+    manifest_sha256 "6231e4b87e6128c43ebdf7d8a73e5c0f544453b72039a138a7d75963681a1b3a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60bfce6230ee4b09a511cd4490bef964bf56af1ef3960d8eac6dc07d26fc9724"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "941c5cea66a87500b49bcb9ab39864dfa9ea9a5fce22082a212aaebdce5b4ab2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e1c433be4755339c637df59c0c6aa699af204fcba60f019a0864f27baf4bf94c"
+    sha256 cellar: :any,                 arm64_linux:       "368ad4399f2d5b14b00653269c47fe5b77e1338c210a0f37bdeba8f436234e8e"
+    sha256 cellar: :any,                 x86_64_linux:      "ef3ec6e1802affdbf0e6e874ed3f5551f83c6e4f3f07d3158a1ea9abffd8602a"
   end
 
   depends_on "rust" => :build
