@@ -4,6 +4,7 @@ class Osm2pgrouting < Formula
   url "https://github.com/pgRouting/osm2pgrouting/archive/refs/tags/v3.0.1.tar.gz"
   sha256 "cb65b8f917efb91033e9121414d962527ec5cb2eafc2a6d18a9aee221f7362f6"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/pgRouting/osm2pgrouting.git", branch: "develop"
 
   bottle do
