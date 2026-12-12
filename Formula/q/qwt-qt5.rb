@@ -35,6 +35,8 @@ class QwtQt5 < Formula
   # See: https://sourceforge.net/p/qwt/patches/45/
   patch :DATA
 
+  deny_network_access!
+
   def install
     inreplace "qwtconfig.pri" do |s|
       s.gsub!(/^\s*QWT_INSTALL_PREFIX\s*=(.*)$/, "QWT_INSTALL_PREFIX=#{prefix}")
