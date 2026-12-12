@@ -171,6 +171,8 @@ class Travis < Formula
     sha256 "41759651c9e8baba520c21f807a8787dbb8480c2dbe64569264346ffad6b0461"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
 

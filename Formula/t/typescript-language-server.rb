@@ -13,6 +13,8 @@ class TypescriptLanguageServer < Formula
   depends_on "node"
   depends_on "typescript"
 
+  deny_network_access!
+
   def install
     system "npm", "install", *std_npm_args
 

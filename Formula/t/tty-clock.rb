@@ -27,6 +27,8 @@ class TtyClock < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     ENV.append "LDFLAGS", "-lncurses"
     system "make", "PREFIX=#{prefix}"

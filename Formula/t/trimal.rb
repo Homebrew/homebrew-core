@@ -17,6 +17,8 @@ class Trimal < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "c30eb8f10dbe34b3966809eed08575df37d44030305ef9ce5926b5aa00c838e5"
   end
 
+  deny_network_access!
+
   def install
     cd "source" do
       system "make"

@@ -27,6 +27,8 @@ class TracyGenomics < Formula
     sha256 "9bade92986d5b6dae15b723f6b2d87b14842e56295558f88c8daaeb33c46967e"
   end
 
+  deny_network_access!
+
   def install
     resource("sdsl-lite").stage(buildpath/"sdsl-lite")
 

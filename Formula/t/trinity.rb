@@ -51,6 +51,8 @@ class Trinity < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # Remove prebuilt jars and the bundled Trimmomatic/htslib; all are rebuilt or replaced below
     rm ["Butterfly/Butterfly.jar", "Butterfly/Butterfly/Butterfly.jar", "util/support_scripts/ExitTester.jar"]

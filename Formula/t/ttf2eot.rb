@@ -22,6 +22,8 @@ class Ttf2eot < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "20e9bce41da4284c7cb5a07cc7fa05f911457de66e3ddadf4b0cc1334773100d"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "ttf2eot"

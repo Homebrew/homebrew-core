@@ -15,6 +15,8 @@ class Transcrypt < Formula
     depends_on "util-linux"
   end
 
+  deny_network_access!
+
   def install
     bin.install "transcrypt"
     man1.install "man/transcrypt.1"
