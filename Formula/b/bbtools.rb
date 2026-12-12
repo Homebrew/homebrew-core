@@ -1,8 +1,8 @@
 class Bbtools < Formula
   desc "Brian Bushnell's tools for manipulating reads"
   homepage "https://bbmap.org/"
-  url "https://downloads.sourceforge.net/bbmap/BBMap_40.06.tar.gz"
-  sha256 "672aa3409168bcd8877b781abb80d324bd05375cbea7f447d0b8759638699472"
+  url "https://downloads.sourceforge.net/bbmap/BBMap_40.07.tar.gz"
+  sha256 "826b65ae795d7fdc35b5fd87efd2f01156709f50a9136a7ffd1878ca000ee963"
   license "BSD-3-Clause"
 
   # Check for the patched versions
