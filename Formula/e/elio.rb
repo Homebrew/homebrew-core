@@ -1,8 +1,8 @@
 class Elio < Formula
   desc "Batteries-included terminal file manager with rich previews"
   homepage "https://elio-fm.github.io/"
-  url "https://github.com/elio-fm/elio/archive/refs/tags/v1.15.0.tar.gz"
-  sha256 "29e7d527ccadbfb8e0d22b15569ba566a33706bc63345f96c44a6717f6ac634c"
+  url "https://github.com/elio-fm/elio/archive/refs/tags/v1.16.0.tar.gz"
+  sha256 "e39da40caf525897fef4e3435c4db6bfca168da57d42ef4628386e14cace35bb"
   license "MIT"
 
   bottle do
