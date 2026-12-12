@@ -3,10 +3,9 @@ class SyslogNg < Formula
 
   desc "Log daemon with advanced processing pipeline and a wide range of I/O methods"
   homepage "https://www.syslog-ng.com"
-  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.0/syslog-ng-4.13.0.tar.gz"
-  sha256 "e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297"
+  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.1/syslog-ng-4.13.1.tar.gz"
+  sha256 "aba5e2d59185974c6fcfa3ea0b9841d51e11d5ed5563809aa2049cb3993db13b"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
-  revision 2
   head "https://github.com/syslog-ng/syslog-ng.git", branch: "develop"
 
   livecheck do
@@ -15,12 +14,12 @@ class SyslogNg < Formula
   end
 
   bottle do
-    manifest_sha256 "b2d74a1abaf474a546a94f0c59051a0af26fbd52dfaf6d2e24e5d7174b8498e6"
-    sha256 arm64_golden_gate: "1a1949e04b717f03ee2e079f40af49122ec64f9a0eda4b512041b4198e9c880c"
-    sha256 arm64_tahoe:       "6f9797afb29d40b8061d76ec846c4743a12d8331c9a961b18350bf950b036240"
-    sha256 arm64_sequoia:     "987164892eb3e8daa72b573173e98c4df29bd38795b6704715286e8c53f5ca9a"
-    sha256 arm64_linux:       "8a3ad49ab92df4f7f6a1c1388656b83acdc056217d2f5113a5df9a6cd2c84144"
-    sha256 x86_64_linux:      "bda9cf91177e653346e4ff46dcd1d5ab031e0c371c8997f880de66acc5907a70"
+    manifest_sha256 "8d62ad9f02d6570adca4108834c57c9c661b6b9058d765957975b6e364077cfe"
+    sha256 arm64_golden_gate: "62711d6fd06f4ac44f91c1c97cc37624e1ad5fc116e3f215995a8d242a4338b9"
+    sha256 arm64_tahoe:       "5611a39342b2268f1388d1f2f3e7b08f5a9a1b8f58860c10e6496a37d7341049"
+    sha256 arm64_sequoia:     "dfe79d176f8af5d53d0cd68f71da00564350d3534c275ddf5f15e413f474ca0c"
+    sha256 arm64_linux:       "50a3ee47c40188dcc140b9c9d22b2bd43b805429dc2f4cf7129e60b3b55b7a60"
+    sha256 x86_64_linux:      "6107270140fbf59d7077b4b8a4904d525db89192b8e35c06d0c8c1c81303e4dc"
   end
 
   depends_on "pkgconf" => :build
