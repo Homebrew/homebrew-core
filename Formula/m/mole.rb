@@ -15,10 +15,10 @@ class Mole < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "c27c5188317edd5ad1c3a75b974b9a0be9320505e9fc6dcc3a838eb3ad99eacb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ca3111b9b8af77c24d745d61ddb076769a5ff3a5e4454fc66ba604fcf15219a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2bed0d5eac86896d41427305dffc5aa9277f691cfa39aae84e38cdae87cb0af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "272cc7d2bc98ba69b3be92baa8794150f705a532f061b7439957f1b598f37354"
+    manifest_sha256 "db49beef1fd66e41aa4c78f47ddb3063f5aa5c9b194324b426a76d5542b17780"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "283d58910587862ded62549cd9c0e5d1068d7cebbab8d06ee2be4531b61a948b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5d731443604d961da76ed304d45cfe47f7d4da0999962e53f77f28b9f4e3748"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01c7055bbd7d5bef24c73ba5d844aa8377dafbec3acc49ec8486f4909ae9e1f0"
   end
 
   depends_on "go" => :build
