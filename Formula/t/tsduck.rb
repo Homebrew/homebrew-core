@@ -55,6 +55,8 @@ class Tsduck < Formula
     cause "Requires full C++20 support"
   end
 
+  deny_network_access!
+
   def install
     if OS.linux?
       ENV["LINUXBREW"] = "true"
