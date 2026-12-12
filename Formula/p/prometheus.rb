@@ -1,8 +1,8 @@
 class Prometheus < Formula
   desc "Service monitoring system and time series database"
   homepage "https://prometheus.io/"
-  url "https://github.com/prometheus/prometheus/archive/refs/tags/v3.16.0.tar.gz"
-  sha256 "2709a3bd43f9d15e0cecfc33ab473d011e2a69ab29265b91398cc1b8561403c0"
+  url "https://github.com/prometheus/prometheus/archive/refs/tags/v3.17.0.tar.gz"
+  sha256 "a55fa2e4434299eea144768fa77a6eef0d3bda52db35927e5b2d48d9bf2383d1"
   license "Apache-2.0"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,12 +14,12 @@ class Prometheus < Formula
   end
 
   bottle do
-    manifest_sha256 "7cfb800896d70e55a9eb918519f21aad28cdbcd0da1803f8ce9703b2b75b3416"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21ba49c99322b21cf42b2065399bdf43d7851d2aba560e63e026e1704ca1fe2d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac06dfd6ba4deca71d87819af5c5282c44b638fd5e672cfff61951de4b8ece58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9f27a89184b355cac27e5737f1697bee4a773f62dfcc74fe9f76fda1091cad9f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a147dd5b147a5de176c3d1eb4bc482864c9700413fa5b6f437725a82ced11392"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "406ee169454a5b71f719ea954887b0b0f670867b0a4707df4d44b9d898897082"
+    manifest_sha256 "191c29f036dbe778a9f5980b121dd277933e9e70bdd3808880135e2859ba7011"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8777b5fd03afafc1d7b3acb2d34b01dbae4e91be8197c35f669ea706b04614e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e6176204d7625af7713005f236d2cb9147c159b2ee3946caef80daa309febc4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0e2f2e6f0b884a647a708a3f42db5767e53432455f9642cb0cd5d4ff5346ade"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "50075fafba02e381f0d78870c908261ff28ce4451a92f44c101cb801c8a7e9ce"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "55170e1a837ef8d5ee082e1f49f161e56ee8365fd465e2d5b6cab8f56005d7ac"
   end
 
   depends_on "gnu-tar" => :build
