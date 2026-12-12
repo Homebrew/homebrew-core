@@ -16,12 +16,12 @@ class Uhd < Formula
   end
 
   bottle do
-    manifest_sha256 "06194a66fe4bad59ff0cce24d7f7a7b7f61b2b328a9b0b49615265cfd1c409d7"
-    sha256 arm64_golden_gate: "7c30839c9813be49521d56416c3eba6cb5d41dede03d48e6b3b01746ca7d8aa9"
-    sha256 arm64_tahoe:       "64953d177754e3f6bd554e65f5613150d1f743ccdf9839f2826ab579ad697279"
-    sha256 arm64_sequoia:     "642dc7cd26ac02c3b5259396281626aff461d88decd3cbc0d70655ba723ec938"
-    sha256 arm64_linux:       "b96e8bdaafca1b29cc5dec1da97b1ad2232a56c1c3c14daefb42d47191d2226c"
-    sha256 x86_64_linux:      "b253df998f4ac9cf612e0969746b2f9f6e9b1b3e92d81f69aca730290b425d0b"
+    manifest_sha256 "4343baf6c935660dd9107642302a37e6026ecc6044ac66bb17be0ad480d2272e"
+    sha256 arm64_golden_gate: "22bfdd9d6134871fb568a3bf54584fadee8dd3c01df4a001ac07a25462312963"
+    sha256 arm64_tahoe:       "6ebb69bc8a3b35fa2dfd247705a033cc6d36922b874e51573d3ed6569c21b269"
+    sha256 arm64_sequoia:     "499ac6352c00330d4747f81cdc06e0698677f8f9fe51ddbdd226dd249e83f674"
+    sha256 arm64_linux:       "532e0b3ebe15a3a0e36f85f99777c93dc5d7785521649f5edb1769868a264a74"
+    sha256 x86_64_linux:      "9dc0c8d2efbd3687768364cc5cb0214fe0ece7023fce7fb62c6a5ff778e94954"
   end
 
   depends_on "cmake" => :build
