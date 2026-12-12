@@ -13,12 +13,12 @@ class Luau < Formula
   end
 
   bottle do
-    manifest_sha256 "bd16c78fcfd53ca44b25bf7a71b28fa6fc30c98a522adc487a01142cf5ad200e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a6b764490f392eee80d89b92778d7e3a2261756981e4b47d25ab67aafc4339c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b61eec8f7847910d4e99398f7af9ce000bb0b6486a4db0ee33dcd710829b4c06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df25824cfed449852d13f9c8189d083f827a5ae69ffb6646c9b73ada9c49ef09"
-    sha256 cellar: :any,                 arm64_linux:       "085658f262ac028110f7ef71d1eabcd415fb95fd230d94b12aba5ac5ed1483b4"
-    sha256 cellar: :any,                 x86_64_linux:      "aaf818f2727c3f5fe2d7d4af815d3e365717768164adc9c62d32eaaa39f3e2c4"
+    manifest_sha256 "8cf2d844df31def03f81143a74ad171d91b1988844e075a99099b8b92a20e596"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8639cad14375db2c406a2559c7e5b2d13128120aadca78bc87d7267780b8523f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cd6b9ed690e58a1a8efdc3f3107e7ba92762fb8fd73589e87c4394ec90cdcf7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7e19a87d2acbe5f2b0f67db3f18f6786fe4b93597299fd48b7de1f04bffe232"
+    sha256 cellar: :any,                 arm64_linux:       "2abe20f8de27bc9714fe7a1ad16caef7dfedc04db6f25eac049765cb4e3f8110"
+    sha256 cellar: :any,                 x86_64_linux:      "379b6aa6813799423a87e15724038a403b5a8f42711a9adcb724b07d8431a1f0"
   end
 
   depends_on "cmake" => :build
