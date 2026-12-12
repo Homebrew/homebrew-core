@@ -1,8 +1,8 @@
 class Xctesthtmlreport < Formula
   desc "Xcode-like HTML report for Unit and UI Tests"
   homepage "https://github.com/XCTestHTMLReport/XCTestHTMLReport"
-  url "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/3.0.0.tar.gz"
-  sha256 "14f47fbfe9c4a62fffdfaa93c72e843a7fc85c449a7387583e81a84f248a73e8"
+  url "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/v4.0.0.tar.gz"
+  sha256 "611b71e1611f5037b081b93890a42d80e0c910ac4be6c9d1bc1dbe4ff7c4a6c4"
   license "MIT"
   head "https://github.com/XCTestHTMLReport/XCTestHTMLReport.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Xctesthtmlreport < Formula
   end
 
   depends_on :macos
-  depends_on xcode: "14.0"
+  depends_on xcode: "16.0"
   uses_from_macos "swift"
 
   resource "homebrew-testdata", :test do
@@ -34,6 +34,8 @@ class Xctesthtmlreport < Formula
   end
 
   def install
+    # The tagged Version.swift is not updated on release (it says 4.0.0-pre).
+    inreplace "Sources/XCTestHTMLReport/Version.swift", /let version = ".*"/, "let version = \"#{version}\""
     system "swift", "build", *std_swift_args
     bin.install ".build/release/xchtmlreport"
     generate_completions_from_executable(bin/"xchtmlreport", "--generate-completion-script")
