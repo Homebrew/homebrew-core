@@ -1,8 +1,8 @@
 class Varnish < Formula
   desc "High-performance HTTP accelerator"
   homepage "https://www.varnish-cache.org/"
-  url "https://github.com/varnish/varnish/releases/download/varnish-9.1.0/varnish-9.1.0.tar.gz"
-  sha256 "fe615fa024c801d12928e7eea0e822ba93ab625a585841143c36ae02d5bcc37a"
+  url "https://github.com/varnish/varnish/releases/download/varnish-9.1.1/varnish-9.1.1.tar.gz"
+  sha256 "4e8fa30ba1533798a6e1eff5a9dc0ea2217e3c28b11e83f4db6b65cfbb6c463c"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,13 +11,12 @@ class Varnish < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c53b9bbc521f9f987dd4265bb62a7abdcb68cfdfdd9c0dd91196b2faac8ddd07"
-    sha256 arm64_golden_gate: "5743f8185faae8bbf62299d043e5fb5735e76829913709f349f2aceefa5c16bc"
-    sha256 arm64_tahoe:       "31f8a6d2501682262e417011f9519a921d8ed0dfcf502629624cd6ee56b582b8"
-    sha256 arm64_sequoia:     "47b0ab43e0452ef95facb1a6826317e80d8b085e62e2175ad83f8c27eda291d7"
-    sha256 arm64_linux:       "e9205c632059750db52fd8829461516c186f324fa6c19aaf54efae79d9a1c098"
-    sha256 x86_64_linux:      "51232ee95d2b758767468df4b56a8f622be95371a9e3c36698ee301c47720c8d"
+    manifest_sha256 "b035cb6e6bf51c7ec4f341a5a013c126d9c147d4b1e09d9fd972cbd67a5226f6"
+    sha256 arm64_golden_gate: "89ad3cba79468d2e39ddc418fcd1e888046d8ffe9fe3ae5ffa76a942daeb8de9"
+    sha256 arm64_tahoe:       "dd70752032846231db58048cafbcfca0a203fd1eec78ab011fdcbf61477ceb66"
+    sha256 arm64_sequoia:     "e6c65789c41ed7fbf0f6e68c3ea324e19961e463eb2cc2aac33e69aa8ffc7c58"
+    sha256 arm64_linux:       "711e20f42bd9e96435fb8a5e3653e0bc689eae65983c255bb7d8043614d07295"
+    sha256 x86_64_linux:      "aaf33664e68721b866836e2b2f26b3c30df5b4e873043ce52f8c2207ee41a0ed"
   end
 
   depends_on "docutils" => :build
@@ -103,6 +102,7 @@ class Varnish < Formula
       testpath/"m00059.vtc",
       testpath/"m00060.vtc",
       testpath/"m00061.vtc",
+      testpath/"m00062.vtc",
     ]
     tests = testpath.glob("[bm]*.vtc") - timeout_tests - debug_tests
     # -j: run the tests (using up to half the cores available)
