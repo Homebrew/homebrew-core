@@ -88,6 +88,8 @@ class SqlTranslator < Formula
     sha256 "09d57974a6d1b2380c802870fed471108f51170da81458e2751859f2714f8d57"
   end
 
+  deny_network_access!
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
 

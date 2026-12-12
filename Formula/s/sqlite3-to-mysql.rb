@@ -84,6 +84,8 @@ class Sqlite3ToMysql < Formula
     sha256 "ce35985008338b676573023acc382d62c264f307c8f7963733405add37ea2b23"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
 

@@ -16,6 +16,8 @@ class Sqlmap < Formula
   uses_from_macos "sqlite" => :test
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
 
