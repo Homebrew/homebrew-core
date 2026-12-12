@@ -20,6 +20,7 @@
   "handbrake",
   "highway",
   "libaegis",
+  "liboqs",
   "libpq",
   "libpq@16",
   "libpq@17",
