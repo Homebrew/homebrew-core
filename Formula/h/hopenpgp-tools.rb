@@ -1,8 +1,8 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.2/hopenpgp-tools-0.26.2.tar.gz"
-  sha256 "bfac5a7d83d2560fba058c59e5b993bc3db7b31c11ccc13543f7ac510fde30b1"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.4/hopenpgp-tools-0.26.4.tar.gz"
+  sha256 "01d58a2b261fdb8958502b31a2815bd47e4d58e8ce33c3fcfec801886f3cbbf6"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
@@ -18,8 +18,8 @@ class HopenpgpTools < Formula
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "pkgconf" => :build
-  depends_on "gnupg" => :test
   depends_on "gmp"
+  depends_on "libyaml"
   depends_on "nettle"
 
   uses_from_macos "libffi"
@@ -42,38 +42,34 @@ class HopenpgpTools < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Workaround to use newer GHC
-    (buildpath/"cabal.project.local").write "packages: . vendor/*/*.cabal"
+    rm "cabal.project" if build.head?
+    (buildpath/"cabal.project").write "packages: . vendor/*/*.cabal"
     (buildpath/"vendor/nettle").install resource("nettle")
 
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell", "--constraint=aeson>=2.2", "--constraint=errors>=2"]
-
+    # Allow-newer is a workaround for GHC 9.14, https://github.com/fumieval/data-functor-logistic/pull/5
+    system "cabal", "v2-configure", "--allow-newer=base,transformers-compat",
+                                    "--constraint=libyaml +system-libyaml"
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
-    (testpath/"batch.gpg").write <<~GPG
-      Key-Type: RSA
-      Key-Length: 2048
-      Subkey-Type: RSA
-      Subkey-Length: 2048
-      Name-Real: Testing
-      Name-Email: testing@foo.bar
-      Expire-Date: 1d
-      %no-protection
-      %commit
-    GPG
-
-    gpg = formula_opt_bin("gnupg")/"gpg"
-    begin
-      system gpg, "--batch", "--gen-key", "batch.gpg"
-      output = pipe_output("#{bin}/hokey lint", shell_output("#{gpg} --export Testing"), 0)
-      assert_match "Testing <testing@foo.bar>", output
-    ensure
-      system "#{gpg}conf", "--kill", "gpg-agent"
-    end
+    message = "Hello world"
+    testing_key = shell_output("#{bin}/hop generate-key --profile=rfc4880 'Testing <testing@foo.bar>'")
+    testing_cert = pipe_output("#{bin}/hop extract-cert", testing_key, 0)
+    (testpath/"testing.key").write testing_key
+    (testpath/"testing.cert").write testing_cert
+    (testpath/"test.txt.asc").write pipe_output("#{bin}/hop sign --as=text testing.key", message, 0)
+    pipe_output("#{bin}/hop verify test.txt.asc testing.cert", message, 0)
+    output = pipe_output("#{bin}/hokey lint", pipe_output("#{bin}/hop dearmor", testing_cert, 0), 0)
+    assert_match "Testing <testing@foo.bar>", output
   end
 end
