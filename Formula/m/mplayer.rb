@@ -8,7 +8,7 @@ class Mplayer < Formula
   compatibility_version 1
 
   livecheck do
-    url "https://mplayerhq.hu/MPlayer/releases/"
+    url "https://mplayerhq.hu/design7/dload.html"
     regex(/href=.*?MPlayer[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
