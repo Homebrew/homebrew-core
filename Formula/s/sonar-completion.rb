@@ -12,6 +12,8 @@ class SonarCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "26ce38d7913a1a421b3ea7dc99d32b9f3bab8e2bf95c50a1e2fbfca0419dd376"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "etc/bash_completion.d/sonar"
   end

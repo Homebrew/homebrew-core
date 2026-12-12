@@ -28,6 +28,8 @@ class Sparse < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "8c282a77e53c828abe22a69af0b1dd9cb124b333344f9be1b0f0f3d0a55a3fb0"
   end
 
+  deny_network_access!
+
   def install
     # BSD "install" does not understand the GNU -D flag.
     # Create the parent directories ourselves.

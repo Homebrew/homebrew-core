@@ -14,6 +14,8 @@ class Solr < Formula
   # Can be updated after https://github.com/apache/solr/pull/3153
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
   def install
     pkgshare.install "bin/solr.in.sh"
     (var/"lib/solr").install "server/solr/README.md", "server/solr/solr.xml", "server/solr/zoo.cfg"

@@ -35,6 +35,8 @@ class Spim < Formula
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
 
+  deny_network_access!
+
   def install
     (buildpath/"spim").install Dir["*"] if build.stable?
     resources.each { |r| r.stage buildpath/r.name }

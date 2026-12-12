@@ -15,6 +15,8 @@ class SpacemanDiff < Formula
   depends_on "imagemagick"
   depends_on "jp2a"
 
+  deny_network_access!
+
   def install
     bin.install "spaceman-diff"
   end

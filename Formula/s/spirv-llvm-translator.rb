@@ -35,6 +35,8 @@ class SpirvLlvmTranslator < Formula
     dep("llvm").to_formula
   end
 
+  deny_network_access!
+
   def install
     resource("spirv-headers").stage(buildpath/"spirv-headers")
     ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath(target: llvm.opt_lib)}" if OS.linux?

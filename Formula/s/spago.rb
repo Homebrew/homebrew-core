@@ -14,6 +14,8 @@ class Spago < Formula
   depends_on "node"
   depends_on "purescript"
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
