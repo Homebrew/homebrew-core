@@ -1,8 +1,8 @@
 class Jqp < Formula
   desc "TUI playground to experiment and play with jq"
   homepage "https://github.com/noahgorstein/jqp"
-  url "https://github.com/noahgorstein/jqp/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "c70e83975edb1c1dacb0fb067a0685e9632e21360805ade3dda03e54751e4855"
+  url "https://github.com/noahgorstein/jqp/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "9867603fa20773b6bc701b15cfd1b1ea984c741151825eb83e8d6778fde6d18a"
   license "MIT"
 
   bottle do
@@ -32,13 +32,16 @@ class Jqp < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/jqp --version")
-    assert_match "Error: please provide an input file", if OS.mac?
-      shell_output("#{bin}/jqp 2>&1", 1)
-    else
-      require "pty"
-      r, _w, pid = PTY.spawn("#{bin}/jqp 2>&1")
+
+    require "pty"
+    output = ""
+    PTY.spawn(bin/"jqp") do |r, _w, pid|
+      r.each_line { |line| output += line }
+    rescue Errno::EIO
+      # GNU/Linux raises EIO when read is done on closed pty
+    ensure
       Process.wait(pid)
-      r.read_nonblock(1024)
     end
+    assert_match "Error: please provide an input file", output
   end
 end
