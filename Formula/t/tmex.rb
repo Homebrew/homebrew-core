@@ -13,6 +13,8 @@ class Tmex < Formula
 
   depends_on "tmux"
 
+  deny_network_access!
+
   def install
     bin.install "tmex"
     man1.install "man/tmex.1"
