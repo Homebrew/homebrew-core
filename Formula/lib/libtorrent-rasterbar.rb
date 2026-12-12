@@ -4,6 +4,7 @@ class LibtorrentRasterbar < Formula
   url "https://github.com/arvidn/libtorrent/releases/download/v2.1.3/libtorrent-rasterbar-2.1.3.tar.gz"
   sha256 "de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/arvidn/libtorrent.git", branch: "RC_2_1"
 
@@ -29,6 +30,15 @@ class LibtorrentRasterbar < Formula
   depends_on "python@3.15"
 
   conflicts_with "libtorrent-rakshasa", because: "both use the same libname"
+
+  # Apply Arch Linux patch to build with Boost 1.93.0
+  # TODO: check on https://github.com/boostorg/json/issues/1233
+  patch do
+    url "https://gitlab.archlinux.org/archlinux/packaging/packages/libtorrent-rasterbar/-/raw/0ff1a020f4dea73ddaba02680a4e9013b4c4241e/boost-1.93.patch"
+    sha256 "9f7481c33fbefb7ad922292e8796bbf035f522c83fe22f1d785105e8bab0ea76"
+    type :unofficial
+    resolves "https://github.com/arvidn/libtorrent/issues/9340"
+  end
 
   deny_network_access!
 
