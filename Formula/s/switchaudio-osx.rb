@@ -24,6 +24,8 @@ class SwitchaudioOsx < Formula
   depends_on xcode: :build
   depends_on :macos
 
+  deny_network_access!
+
   def install
     xcodebuild "-project", "AudioSwitcher.xcodeproj",
                "-target", "SwitchAudioSource",

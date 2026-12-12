@@ -12,6 +12,8 @@ class SupabaseMcpServer < Formula
 
   depends_on "node"
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec/"bin/mcp-server-supabase" => "supabase-mcp-server"

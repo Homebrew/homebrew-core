@@ -22,6 +22,8 @@ class Symlinks < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ba93ffe41e5f1aa71ca91847cb66bbe80906efc78b8c1cf008ce312681aecb64"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install"
     bin.install "symlinks"

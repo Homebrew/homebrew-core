@@ -20,6 +20,8 @@ class Summarize < Formula
   depends_on "tesseract"
   depends_on "yt-dlp"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")

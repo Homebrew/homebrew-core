@@ -21,6 +21,8 @@ class Sundials < Formula
   depends_on "openblas"
   depends_on "suite-sparse"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_SHARED_LIBS=ON

@@ -59,6 +59,8 @@ class Subversion < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     py3c_prefix = buildpath/"py3c"
     resource("py3c").stage(py3c_prefix)

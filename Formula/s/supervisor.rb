@@ -16,6 +16,8 @@ class Supervisor < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     inreplace buildpath/"supervisor/skel/sample.conf" do |s|
       s.gsub! %r{/tmp/supervisor\.sock}, var/"run/supervisor.sock"

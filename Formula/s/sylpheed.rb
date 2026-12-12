@@ -62,6 +62,8 @@ class Sylpheed < Formula
     resolves "https://github.com/sylpheed-mail/sylpheed/pull/68"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--disable-updatecheck", *std_configure_args
     system "make", "install"
