@@ -295,7 +295,6 @@ jobs:
                 erlang|\
                 freetype|\
                 gettext|\
-                ghc|\
                 glib|\
                 go|\
                 libx11|\
