@@ -12,8 +12,9 @@ class Cgal < Formula
   end
 
   bottle do
-    manifest_sha256 "0010a727b4515551dd9f6174de344c45344c3b679fb90a50d2ea3e69ec126180"
-    sha256 cellar: :any_skip_relocation, all: "a630bdf209970775ad7b3b96efbff3f67d901d923c8a1c43e964353123ecd604"
+    rebuild 1
+    manifest_sha256 "5491563015223e90bcf9a7f542fb3ff031d85440790f16c975c328860940c165"
+    sha256 cellar: :any_skip_relocation, all: "97a7d85633400637d8c0f286c19fa3ec23aaef7ee399156fef803638f15549dc"
   end
 
   depends_on "cmake" => [:build, :test]
