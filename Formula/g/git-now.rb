@@ -32,6 +32,8 @@ class GitNow < Formula
 
   depends_on "gnu-getopt"
 
+  deny_network_access!
+
   def install
     (buildpath/"shFlags").install resource("shFlags")
     system "make", "prefix=#{libexec}", "install"

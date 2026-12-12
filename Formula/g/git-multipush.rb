@@ -14,6 +14,8 @@ class GitMultipush < Formula
 
   depends_on "asciidoc" => :build
 
+  deny_network_access!
+
   def install
     system "make" if build.head?
     system "make", "prefix=#{prefix}", "install"
