@@ -16,6 +16,8 @@ class TrecEval < Formula
     sha256 cellar: :any,                 x86_64_linux:      "821322cd215d94abd1ff88f25839f2c941d8f151191626549320e1ec5d651d5f"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "trec_eval"
