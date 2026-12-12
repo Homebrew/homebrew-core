@@ -1,8 +1,8 @@
 class Tuicr < Formula
   desc "Code review TUI with vim keybindings"
   homepage "https://tuicr.dev/"
-  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.30.0.tar.gz"
-  sha256 "90537d0823e8d55e1d81b6ee7742d65165cae8559d4e2aad566e2957ba53425c"
+  url "https://github.com/agavra/tuicr/archive/refs/tags/v0.31.0.tar.gz"
+  sha256 "5f0e9873d950d749ef6e5ac01a64736f81642d1fbd36a2c4d40941885a5621e0"
   license "MIT"
   head "https://github.com/agavra/tuicr.git", branch: "main"
 
