@@ -28,6 +28,8 @@ class Tcpstat < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     # Workaround for arm64 linux. Upstream isn't actively maintained
     if OS.linux? && Hardware::CPU.arm?
