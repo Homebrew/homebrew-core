@@ -25,6 +25,8 @@ class StyleCheck < Formula
   # Should be deletable on next release.
   patch :DATA
 
+  deny_network_access!
+
   def install
     inreplace "style-check.rb", "/etc/style-check.d/", etc/"style-check.d/"
     system "make", "PREFIX=#{prefix}",
