@@ -20,6 +20,8 @@ class St < Formula
 
   conflicts_with "schemathesis", because: "both install `st` binaries"
 
+  allow_network_access! :test
+
   def install
     ENV.prepend_create_path "PERL5LIB", lib/"perl5/"
 
