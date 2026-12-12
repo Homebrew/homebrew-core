@@ -3,8 +3,8 @@ class Esphome < Formula
 
   desc "Make creating custom firmwares for ESP32/ESP8266 super easy"
   homepage "https://esphome.io/"
-  url "https://files.pythonhosted.org/packages/21/a0/0447c77832c532c60327a918d19bf5f3fe2ac2154755ef10f50817d21725/esphome-2026.11.2.tar.gz"
-  sha256 "d768407c9a6f7fecbf34953f742e51ee1a381701b54f5e784c6f9c7adb880082"
+  url "https://files.pythonhosted.org/packages/90/29/50b84423d74fe11488182dce69779bdff432903fa74c64a3fe5468662dcb/esphome-2026.11.3.tar.gz"
+  sha256 "22b05fa8bd3d566920bb676297b8f585ba373efa82b35eafb9dec57774171f20"
   license "MIT"
   head "https://github.com/esphome/esphome.git", branch: "dev"
 
@@ -12,12 +12,12 @@ class Esphome < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "dc5157dad8f00b171b0a0c50efd24de87dd793205379fad58e9636f2f8ea38e4"
-    sha256 cellar: :any, arm64_golden_gate: "9786682e974fae577707f6e3eb171b8b9f5b6daf8064dfdd472608a064df0ecd"
-    sha256 cellar: :any, arm64_tahoe:       "de8f73be21a883c55a4884110de0254b915b5da189d995f2232747f946fcef7b"
-    sha256 cellar: :any, arm64_sequoia:     "5cd63a58d557753c4cef25cb81bee17bf70801f18f214073cb8855d5eaf4a04f"
-    sha256 cellar: :any, arm64_linux:       "da7fb92d4833fb07fdf0b775f6b4a9119388b357e44262e422e8f50cfcb9a474"
-    sha256 cellar: :any, x86_64_linux:      "30dfd48e8fd3a189704ad9529eac4e40aae306de0f5dfa4b5ba7ab980c5a1670"
+    manifest_sha256 "6aeb94371d65444fb1a35cbf32c140f2416aa4c9d3646b355e951968250692a4"
+    sha256 cellar: :any, arm64_golden_gate: "637f10fda00a10ac26c9089901be02f346576f5d2e41a728a96037e4e620f21c"
+    sha256 cellar: :any, arm64_tahoe:       "d878338d1077837a367e1142f7b16321184ddfe169ed444c0bcdc8e9374d0f3d"
+    sha256 cellar: :any, arm64_sequoia:     "6040943c95f64971d42f8f27e351c689c865432e4290b37ab03c61c0ae9ff8b6"
+    sha256 cellar: :any, arm64_linux:       "edaf69fc735d0890842d45f265212a59bbc1889a8c69611d9503a1b64514df48"
+    sha256 cellar: :any, x86_64_linux:      "4d14b92136e5a6666958d5e94808d5009b89f663e278b0fbe78a7a5548fa0fe9"
   end
 
   depends_on "cmake" => :build
@@ -62,8 +62,8 @@ class Esphome < Formula
   end
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
-    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
+    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
+    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
   end
 
   resource "async-interrupt" do
@@ -157,8 +157,8 @@ class Esphome < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "ifaddr" do
@@ -232,8 +232,8 @@ class Esphome < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "psutil" do
@@ -297,8 +297,8 @@ class Esphome < Formula
   end
 
   resource "pyppmd" do
-    url "https://files.pythonhosted.org/packages/81/d7/803232913cab9163a1a97ecf2236cd7135903c46ac8d49613448d88e8759/pyppmd-1.3.1.tar.gz"
-    sha256 "ced527f08ade4408c1bfc5264e9f97ffac8d221c9d13eca4f35ec1ec0c7b6b2e"
+    url "https://files.pythonhosted.org/packages/30/bb/7f8d342ee89b3fc24fc026f39d1dc57e268bb97ad8e9380b783cd8537283/pyppmd-1.3.3.tar.gz"
+    sha256 "c988577567e013445d32e1beeb4b9713bace51a418a7596d353ed139c906b18c"
   end
 
   resource "pyserial" do
@@ -372,8 +372,8 @@ class Esphome < Formula
   end
 
   resource "texttable" do
-    url "https://files.pythonhosted.org/packages/2b/5d/63c69882e131661495d393de1f004cbc84859eeed22b8c4bf4c9461429f5/texttable-1.7.4.tar.gz"
-    sha256 "b5191c88819aa3a6ef1ffdc22cf80cec773692aee9368a8f44f3471902cab9a0"
+    url "https://files.pythonhosted.org/packages/ba/5a/14653a5a28c66a984bce5bdceae61543b92c8d656e85b073ce3d38f6ee5f/texttable-1.7.5.tar.gz"
+    sha256 "e6f02c0b32912b8537f64a7e12cf49cd6c32b98751e952f49f842260d0792ed9"
   end
 
   resource "tzdata" do
@@ -392,8 +392,8 @@ class Esphome < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
   resource "voluptuous" do
