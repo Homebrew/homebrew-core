@@ -1,8 +1,8 @@
 class Dskditto < Formula
   desc "Ultra-fast duplicate file finder TUI/GUI"
   homepage "https://github.com/jdefrancesco/dskDitto"
-  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "517ee99ef374e9d631e254bc98890f7594171a399881d7392bc418622a87b92a"
+  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "f7fe86b18b007bcd2506d356664574635563c4db14b57980921bedf2856ab118"
   license "Apache-2.0"
 
   bottle do
@@ -34,7 +34,7 @@ class Dskditto < Formula
     (testpath/"a.txt").write "This is a test"
     (testpath/"b.txt").write "This is another test"
     cp testpath/"a.txt", testpath/"c.txt"
-    output = shell_output("#{bin}/dskditto --remove 1 #{testpath}")
+    output = shell_output("#{bin}/dskditto --remove 1 #{testpath} 2>&1")
     assert_match "Removed 1 duplicate", output
     assert_equal 1, [testpath/"a.txt", testpath/"c.txt"].count(&:exist?)
     assert_path_exists testpath/"b.txt"
