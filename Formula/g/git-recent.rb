@@ -18,6 +18,8 @@ class GitRecent < Formula
 
   conflicts_with "git-plus", because: "both install `git-recent` binaries"
 
+  deny_network_access!
+
   def install
     bin.install "git-recent"
     bin.install "git-recent-og"
