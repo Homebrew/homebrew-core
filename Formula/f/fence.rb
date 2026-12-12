@@ -7,12 +7,12 @@ class Fence < Formula
   head "https://github.com/fencesandbox/fence.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4bec3deadd8331d09f45d223ddb9e5916dd8cdb2fef489a60fd78f69d648c723"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59eef04215c418b5cf80188d98bad8050db8d5db574f4442cf95fe846970222d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59eef04215c418b5cf80188d98bad8050db8d5db574f4442cf95fe846970222d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59eef04215c418b5cf80188d98bad8050db8d5db574f4442cf95fe846970222d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "77c6f2474519dbee9d0b8d2ca3e684b3d8c0cdfc49cf71acb300668e45eb29cd"
-    sha256 cellar: :any,                 x86_64_linux:      "dec03e6cab3c58b1c24afc7f4a05c731e402e6b6778e9efb55f1c279c0ecd803"
+    manifest_sha256 "8494aa8e4bf6a233c58be39d95531cad53f6c2b99aa5881cbd8c0cf7913dfd15"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "401e272cc99889ee5c4fb1bc875ec66ad0eed51db38a15993d483c38c18c15a9"
+    sha256 cellar: :any,                 x86_64_linux:      "8532cc7d02fd82570c2c312c5af69a61a96ac632c6d116d1a561380e3faaacf1"
   end
 
   depends_on "go" => :build
