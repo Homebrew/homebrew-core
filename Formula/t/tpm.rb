@@ -13,6 +13,8 @@ class Tpm < Formula
 
   depends_on "tmux"
 
+  deny_network_access!
+
   def install
     pkgshare.install Dir["*"]
   end
