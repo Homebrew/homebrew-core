@@ -11,6 +11,15 @@ class LuxCli < Formula
     strategy :github_latest
   end
 
+  bottle do
+    manifest_sha256 "8bfed819700d6e5e3a7f21523d1faed6d50760f0e56d48dd773bf29febdbc363"
+    sha256 cellar: :any, arm64_golden_gate: "a3ca44d839726b95709551b699953eee5c347e388f8482e455e1607067570f13"
+    sha256 cellar: :any, arm64_tahoe:       "d0885dbf8aa5f6c845c4d6d84cd076f66b1529c69c68c308028cfef8d6c1c95b"
+    sha256 cellar: :any, arm64_sequoia:     "89f72c512345b233474abf91486c97b5d00213f9a8f30d192fa8cb9663667de7"
+    sha256 cellar: :any, arm64_linux:       "2055d5d20fe1932d4e1609b61be25518a13a29b11d559f0a238d588d5900a959"
+    sha256 cellar: :any, x86_64_linux:      "632085a1e3c1af45ef1b05f4d10c38838e574a748f3c68d21f91ccf74483a28f"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "gpgme"
