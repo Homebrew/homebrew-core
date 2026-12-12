@@ -20,6 +20,8 @@ class Ttygif < Formula
   depends_on "imagemagick"
   depends_on "ovh-ttyrec"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
