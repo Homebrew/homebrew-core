@@ -6,12 +6,12 @@ class Elio < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a2a5bb6d24fbe16c68f5a5d8275d07ed06a3d34afb39b0812565cc1f5f496f3d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b9b7c56f97955b163e55095b867c81f8f81462dca759049051bf2c63d4bee494"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a2ad00e8917da2c279692adee97a01c382b1b74ae2164f3d119a01a611a6ee8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cda9a80fff85ee1a0fad36b3f5f8fcfa04b90f9cf633dce6b146532d297ddbbe"
-    sha256 cellar: :any,                 arm64_linux:       "9d79b202bcaed582546166891c9896a9181a4f9d03e59ae1fca1888c343d448a"
-    sha256 cellar: :any,                 x86_64_linux:      "609e6a045a3c4bfc6d8fbe748848ccb4f92dbbf41c5648f635230ba3746122b8"
+    manifest_sha256 "1cbf175f3c18c5d102725af9150a89eb492a97ce454c09e42edb46def37c0bfb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64038e62817aa2a732110b248693a66ee469449941b04807f2ce07e3d809f5fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6468b7f5aea9020dc2d6ab332063f96f1b7d968369ae262bb3c3273f9b65bc56"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2091ec446aaf2f7760a18924bec1115d4abf09118c5d0aa2695912f5904089d2"
+    sha256 cellar: :any,                 arm64_linux:       "fc427c59696bca5b0c3428759eed30dfbc144dc5367f86bce6b078e6e4c3ad44"
+    sha256 cellar: :any,                 x86_64_linux:      "e51d0aa3fc405c7aa6f323cb58e88dcad78ea8b69f95a21ac88c7b5baf064893"
   end
 
   depends_on "rust" => :build
