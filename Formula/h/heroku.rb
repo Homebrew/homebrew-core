@@ -1,8 +1,8 @@
 class Heroku < Formula
   desc "CLI for Heroku"
   homepage "https://www.npmjs.com/package/heroku/"
-  url "https://registry.npmjs.org/heroku/-/heroku-11.14.0.tgz"
-  sha256 "1bde73d790d577b6bee8dbdddb755ac084f5357c23d06a86a688c016f9279b78"
+  url "https://registry.npmjs.org/heroku/-/heroku-11.15.0.tgz"
+  sha256 "254fb5fc95d082112eb04d29565ff832f09b825933ab3e67fb97b6ee616f8cc8"
   license "ISC"
 
   bottle do
