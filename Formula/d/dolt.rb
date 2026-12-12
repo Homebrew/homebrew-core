@@ -14,12 +14,12 @@ class Dolt < Formula
   end
 
   bottle do
-    manifest_sha256 "d31b7f4ecb6a58e2ca5f91b80b232b8f507c408bca5edd44c1e2356ae3e89ef1"
-    sha256 cellar: :any, arm64_golden_gate: "aa29ecc4f9238ac00fb6a5835f542ea744b9da8e3aa36b2d72c5791c5f788131"
-    sha256 cellar: :any, arm64_tahoe:       "006d3ff7758a91312ba68d815810352118e7d9143add501b461899e5efb0bfd4"
-    sha256 cellar: :any, arm64_sequoia:     "ee0c53c45472399e1e81154047c90cb2f467318e3ed9c09395115791a2482313"
-    sha256 cellar: :any, arm64_linux:       "eb464c8b343e3918a0415dc61b153ae14493218cd0847e42670d67fea6ef2aea"
-    sha256 cellar: :any, x86_64_linux:      "241ec4543ac13c156f60b9da92e042f98e6ed586264cb5e9adb8cf3424adcc8b"
+    manifest_sha256 "4da2fb90d1f1334fa9d85ea6f7da0940c0069300e9c123cbbcc15cff97b155cd"
+    sha256 cellar: :any, arm64_golden_gate: "5a6adfea8dcdeb632689303d0455e12e2b5a5ea9917c814005cd665c993db283"
+    sha256 cellar: :any, arm64_tahoe:       "cb976a36adc8d1ba179a9efa90f07acb0cdbb4c4e68a42d90b7a98170d746e2c"
+    sha256 cellar: :any, arm64_sequoia:     "aafb93570066792c52b963c2dcf7212da5f46c57aafa6a9f715837b031b055ab"
+    sha256 cellar: :any, arm64_linux:       "06cdbcef0627a759d98148592b2eeefedcf1bee8a6f1c71923c9805637668296"
+    sha256 cellar: :any, x86_64_linux:      "e361cc45e5aca2015bcb0303d50a3e8a55c7e9324fb92c86d358105e50b284a1"
   end
 
   depends_on "go" => :build
