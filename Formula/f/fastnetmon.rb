@@ -4,7 +4,7 @@ class Fastnetmon < Formula
   url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.10.tar.gz"
   sha256 "3497d711b5263183b112c5f99e0badab0d57ae5cef229e2c50fbb631f2abf167"
   license "GPL-2.0-only"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "9d0f0513cabd8f0e285af00c9951cea044aefa8cce802b9eb1a681e516151cf9"
