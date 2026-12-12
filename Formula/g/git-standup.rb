@@ -14,6 +14,8 @@ class GitStandup < Formula
 
   conflicts_with "git-extras", because: "both install `git-standup` binaries"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
