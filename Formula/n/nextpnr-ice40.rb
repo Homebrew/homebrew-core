@@ -4,7 +4,7 @@ class NextpnrIce40 < Formula
   url "https://github.com/YosysHQ/nextpnr/archive/refs/tags/nextpnr-0.11.1.tar.gz"
   sha256 "2af682d94abf3f3e116f2fad36dc7db314fa93bfbb185e63619f2ec4f5fe40dc"
   license "ISC"
-  revision 2
+  revision 3
   head "https://github.com/YosysHQ/nextpnr.git", branch: "main"
 
   bottle do
@@ -17,9 +17,9 @@ class NextpnrIce40 < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "eigen" => :build
   depends_on "yosys" => :test
   depends_on "boost"
-  depends_on "eigen"
   depends_on "icestorm"
   depends_on "python@3.15"
 
@@ -32,6 +32,9 @@ class NextpnrIce40 < Formula
       -DICESTORM_INSTALL_PREFIX=#{icestorm.prefix}
       -DICEBOX_DATADIR=#{icestorm.pkgshare}/chipdb
     ]
+    # Reduce overlinking to xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
