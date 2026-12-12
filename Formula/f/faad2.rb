@@ -7,12 +7,12 @@ class Faad2 < Formula
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "a51fb32384f29eb357d9f30c31623537bd58ea7fe40f328dbd813cca0a29170e"
-    sha256 cellar: :any, arm64_golden_gate: "15d889dc25b77a061642b62d94aafae9989197babc254580666e400ce25fb485"
-    sha256 cellar: :any, arm64_tahoe:       "a1c6012d8a4d604d30f684d72ccf39c5c0aab2c724a4868f2cc143f52fed0dfc"
-    sha256 cellar: :any, arm64_sequoia:     "b9875c841217859d9c92d675b4cf719d53145cbafee9bac95273713822f55281"
-    sha256 cellar: :any, arm64_linux:       "ddf1e8094dd399ed3bd3e5c779005185b9d02fd43a27f574f156f60d8d243d69"
-    sha256 cellar: :any, x86_64_linux:      "74bee1119ba9061e934ac3b2d3963993658f6ea775676545ca0997022ed7ee24"
+    manifest_sha256 "b227196c4e7cae4fc972160e582eac716a281122e56eefb0324e0fea6a2156fb"
+    sha256 cellar: :any, arm64_golden_gate: "be31050b8f148f13675c89b269bec5a3d2cc9c0465f3c47aa61294d29b5165e0"
+    sha256 cellar: :any, arm64_tahoe:       "fb7332240f71affd9fc409824586c8f739526cc12027c72f62209468cf280eee"
+    sha256 cellar: :any, arm64_sequoia:     "490f64ee4c3f8b59919aed46cd89f29a13e154d7edd354a37d245f4805f2c9e7"
+    sha256 cellar: :any, arm64_linux:       "17eab06e41c4f429181eebb7acf30c1a6ae8f55247c04dba513ea75540e628ea"
+    sha256 cellar: :any, x86_64_linux:      "1f0f68de3dbe7eefd4af574b28b97895b3468927a3e6b60ada94f45f60fac093"
   end
 
   depends_on "cmake" => :build
