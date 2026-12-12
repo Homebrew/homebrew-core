@@ -2,7 +2,7 @@ class IcWasm < Formula
   desc "CLI tool for performing Wasm transformations specific to ICP canisters"
   homepage "https://github.com/dfinity/ic-wasm"
   url "https://github.com/dfinity/ic-wasm/archive/refs/tags/1.0.0.tar.gz"
-  sha256 "336d5414f13490b5e1756b09dd1a9d07a16c46068d17df4f3e0e96f55ebf3796"
+  sha256 "979e62bea2edcee71bec704c1ac28647dbbaa8e64a156dc253dd91b02ed0791d"
   license "Apache-2.0"
   compatibility_version 1
 
