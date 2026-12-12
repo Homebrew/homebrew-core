@@ -6,12 +6,12 @@ class Heroku < Formula
   license "ISC"
 
   bottle do
-    manifest_sha256 "70a8e18185691c3b7833396a397804121886a2e5f35ca6508c2039a95277fe06"
-    sha256 cellar: :any, arm64_golden_gate: "6956cafe8628c9267139215927b8a63a1beb83f3f616535b80b27a1d9ad44d84"
-    sha256 cellar: :any, arm64_tahoe:       "6956cafe8628c9267139215927b8a63a1beb83f3f616535b80b27a1d9ad44d84"
-    sha256 cellar: :any, arm64_sequoia:     "6956cafe8628c9267139215927b8a63a1beb83f3f616535b80b27a1d9ad44d84"
-    sha256 cellar: :any, arm64_linux:       "11f25973fa2505d1c970ef19eef71b8d790e10fc38e4a65a257b83dca8b81098"
-    sha256 cellar: :any, x86_64_linux:      "da8bfdbdbf2a4f888c0f6cc90a19bc6629aafe8744540ef4633bb1384e96ef40"
+    manifest_sha256 "ca6fea9fcb172a0a0b5fa1202293c9a66435076ebe1aceda63d1d5dfc57795e3"
+    sha256 cellar: :any, arm64_golden_gate: "e17560a7bcae99ad44a5701f681383bc98ccdc1162ed6c2e4d596b3b2a69cc15"
+    sha256 cellar: :any, arm64_tahoe:       "e17560a7bcae99ad44a5701f681383bc98ccdc1162ed6c2e4d596b3b2a69cc15"
+    sha256 cellar: :any, arm64_sequoia:     "e17560a7bcae99ad44a5701f681383bc98ccdc1162ed6c2e4d596b3b2a69cc15"
+    sha256 cellar: :any, arm64_linux:       "c8a869c3cdbcaaca645af0304daab7a4c81e3c3d171736f4d31b251c8248c412"
+    sha256 cellar: :any, x86_64_linux:      "f31d580756978942855ce640eb0c33d38b2188d5c47045d8dcc6636f9b7f960a"
   end
 
   depends_on "node"
