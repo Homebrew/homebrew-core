@@ -29,6 +29,8 @@ class Tweak < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "PREFIX=#{prefix}", "MANDIR=#{man1}"
