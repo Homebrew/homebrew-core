@@ -20,6 +20,8 @@ class Smlpkg < Formula
   depends_on "mlton" => :build
   depends_on "gmp"
 
+  allow_network_access! :test
+
   def install
     ENV["MLCOMP"] = "mlton"
     system "make", "-C", "src", "smlpkg"

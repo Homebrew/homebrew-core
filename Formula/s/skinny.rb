@@ -13,6 +13,8 @@ class Skinny < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     inreplace %w[skinny skinny-blank-app/skinny], "/usr/local", HOMEBREW_PREFIX
     libexec.install Dir["*"]

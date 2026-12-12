@@ -35,6 +35,8 @@ class Snapcast < Formula
     depends_on "avahi"
   end
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"

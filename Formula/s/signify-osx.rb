@@ -23,6 +23,8 @@ class SignifyOsx < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "test"

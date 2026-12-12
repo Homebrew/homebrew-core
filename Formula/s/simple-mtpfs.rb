@@ -25,6 +25,8 @@ class SimpleMtpfs < Formula
   depends_on "libusb"
   depends_on :linux # on macOS, requires closed-source macFUSE
 
+  deny_network_access!
+
   def install
     system "./autogen.sh"
     system "./configure", "--disable-silent-rules", *std_configure_args

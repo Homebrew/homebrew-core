@@ -29,6 +29,8 @@ class Snow < Formula
 
   conflicts_with "snowflake-cli", because: "both install `snow` binaries"
 
+  deny_network_access!
+
   def install
     # main.c:180:10: error: call to undeclared library function 'strcmp' with type 'int (const char *, const char *)'
     # main.c:180:10: note: include the header <string.h> or explicitly provide a declaration for 'strcmp'

@@ -20,6 +20,8 @@ class SignalwireClientC < Formula
   depends_on "libks"
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     # cotire builds a prefix header from the `clang -H` include list, which on macOS 27 also has `SDKSettings.json`
     system "cmake", "-S", ".", "-B", ".", "-DCOTIRE_ADDITIONAL_PREFIX_HEADER_IGNORE_EXTENSIONS=inc;inl;ipp;json",

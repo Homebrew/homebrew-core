@@ -16,6 +16,8 @@ class Snooze < Formula
     sha256 cellar: :any,                 x86_64_linux:      "3adae49c30ccf5d173b0efaddf7b990924d635d63cbd5083a5b2075186bb7eee"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

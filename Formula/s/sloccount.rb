@@ -39,6 +39,8 @@ class Sloccount < Formula
 
   patch :DATA
 
+  deny_network_access!
+
   def install
     rm "makefile.orig" # Delete makefile.orig or patch falls over
     bin.mkpath # Create the install dir or install falls over

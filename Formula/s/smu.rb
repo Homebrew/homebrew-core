@@ -23,6 +23,8 @@ class Smu < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc53db21e266cc248c242aeb60a653aa21a2f4fbbbd864baec3374e20aaba1e7"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

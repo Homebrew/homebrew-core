@@ -13,6 +13,8 @@ class Sjk < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "sjk-plus-#{version}.jar"
     bin.write_jar_script libexec/"sjk-plus-#{version}.jar", "sjk"

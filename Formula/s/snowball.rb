@@ -15,6 +15,8 @@ class Snowball < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "bc334c8c7152d840a2116a2d75022fcc5ec549697dbe02c61587ff8cdc1b75b2"
   end
 
+  deny_network_access!
+
   def install
     system "make"
 

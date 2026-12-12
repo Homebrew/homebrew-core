@@ -41,6 +41,8 @@ class SimpleScan < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV["DESTDIR"] = "/"
     system "meson", "setup", "build", *std_meson_args

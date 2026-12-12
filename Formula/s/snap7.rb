@@ -24,6 +24,8 @@ class Snap7 < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9fbbcef4c1de91267df9cfad2d3be40570c3be564c5793d874c11452780dc315"
   end
 
+  deny_network_access!
+
   def install
     lib.mkpath
     os_dir = OS.mac? ? "osx" : "unix"

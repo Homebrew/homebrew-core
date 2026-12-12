@@ -29,6 +29,8 @@ class Since < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "db033c09d09fa627dd0d98d52a4b32231a6f696f925c77b0c91d7b8f057ea3f4"
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     man1.mkpath

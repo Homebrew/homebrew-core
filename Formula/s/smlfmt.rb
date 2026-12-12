@@ -20,6 +20,8 @@ class Smlfmt < Formula
   depends_on "mlton" => :build
   depends_on "gmp"
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "smlfmt"

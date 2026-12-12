@@ -47,6 +47,8 @@ class Smpeg < Formula
   # Fix -flat_namespace being used on Big Sur and later.
   patch :DATA
 
+  deny_network_access!
+
   def install
     # Workaround for newer Clang
     ENV.append_to_cflags "-Wno-c++11-narrowing" if DevelopmentTools.clang_build_version >= 1400

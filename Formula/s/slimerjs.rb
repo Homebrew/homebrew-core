@@ -24,6 +24,8 @@ class Slimerjs < Formula
 
   uses_from_macos "zip" => :build
 
+  deny_network_access!
+
   def install
     ENV["TZ"] = "UTC"
 
