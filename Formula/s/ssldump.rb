@@ -22,7 +22,27 @@ class Ssldump < Formula
   depends_on "json-c"
   depends_on "libnet"
   depends_on "libpcap"
-  depends_on "openssl@3" # TODO: OpenSSL 4 issue - https://github.com/adulau/ssldump/issues/168
+  depends_on "openssl@4"
+
+  # Backports to cleanly patch in OpenSSL 4 commit. These add FAN/1 TLS and X.509 fingerprints
+  patch do
+    url "https://github.com/adulau/ssldump/commit/57cdc49e4bfaf87ac43566fc1b8d7281860421a4.patch?full_index=1"
+    sha256 "70a975828ec7103bd223ef06c60b8a8068982d1c9062b49fc0327c1204b91cbc"
+    type :backport
+  end
+  patch do
+    url "https://github.com/adulau/ssldump/commit/8ad55683cc0186600c085d33be5a5b627db78467.patch?full_index=1"
+    sha256 "f5bb584f4eb744d990e56724b6028caae7f0966b13665dc40c89e9d8236b5a6a"
+    type :backport
+  end
+
+  # Backport OpenSSL 4 support
+  patch do
+    url "https://github.com/adulau/ssldump/commit/54db4651d10522c0af49ac8fa8937aba8258e83c.patch?full_index=1"
+    sha256 "0b4867e3a22f3194d43d0cc751ad38079a4b49456d57d025dac8be06c4770eee"
+    type :backport
+    resolves "https://github.com/adulau/ssldump/pull/212"
+  end
 
   deny_network_access!
 
