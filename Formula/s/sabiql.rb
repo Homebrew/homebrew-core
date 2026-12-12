@@ -1,8 +1,8 @@
 class Sabiql < Formula
   desc "Fast, safe-by-design, driverless, Vim-first DB TUI with ER diagrams"
   homepage "https://github.com/riii111/sabiql"
-  url "https://github.com/riii111/sabiql/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "208ed6a7683a32f2cd09db7598075b0d90c801a8237f5006cdcc7a442507ee76"
+  url "https://github.com/riii111/sabiql/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "5082190589f30d834c3afb858f7ae9a17d38c86a2280d55b0899fa5b2203fbe3"
   license "MIT"
 
   bottle do
