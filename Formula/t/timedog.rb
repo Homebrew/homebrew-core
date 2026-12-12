@@ -14,6 +14,8 @@ class Timedog < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.install "timedog"
   end
