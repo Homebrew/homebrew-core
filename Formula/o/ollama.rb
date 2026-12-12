@@ -5,6 +5,7 @@ class Ollama < Formula
       tag:      "v0.40.21",
       revision: "e0e730131950d51c7a75b4381237212d9d1652e1"
   license "MIT"
+  revision 1
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
 
@@ -90,6 +91,12 @@ class Ollama < Formula
   def install
     llama_source_dir = buildpath/"llama.cpp"
     llama_source_dir.install resource("llama.cpp")
+    # The FETCHCONTENT_SOURCE_DIR_LLAMA_CPP override skips upstream's compat patch step:
+    # https://github.com/ollama/ollama/issues/20232
+    cd llama_source_dir do
+      system "cmake", "-DPATCH_DIR=#{buildpath}/llama/compat", "-DPATCH_LABEL=llama/compat",
+                      "-P", buildpath/"cmake/apply-git-patches.cmake"
+    end
 
     rm_r("app")
     ENV["CGO_ENABLED"] = "1"
