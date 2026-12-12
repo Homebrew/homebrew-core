@@ -13,6 +13,8 @@ class ProcyonDecompiler < Formula
 
   depends_on "openjdk@21"
 
+  deny_network_access!
+
   def install
     libexec.install "procyon-decompiler-#{version}.jar"
     bin.write_jar_script libexec/"procyon-decompiler-#{version}.jar", "procyon-decompiler", java_version: "21"

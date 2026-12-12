@@ -33,6 +33,8 @@ class Precice < Formula
     depends_on "libomp"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DPRECICE_FEATURE_GINKGO_MAPPING=ON

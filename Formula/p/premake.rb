@@ -20,6 +20,8 @@ class Premake < Formula
     depends_on "util-linux" # for uuid
   end
 
+  deny_network_access!
+
   def install
     platform = OS.mac? ? "osx" : "linux"
     system "make", "-f", "Bootstrap.mak", platform
