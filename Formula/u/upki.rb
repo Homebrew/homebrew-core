@@ -1,8 +1,8 @@
 class Upki < Formula
   desc "Implements platform-independent browser-grade certificate infrastructure"
   homepage "https://github.com/rustls/upki"
-  url "https://github.com/rustls/upki/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "4ec99d1e5281c6db788ec5f6929ba951d19bf84e87bad8494be75173d5332d9b"
+  url "https://github.com/rustls/upki/archive/refs/tags/v1.0.5.tar.gz"
+  sha256 "94031325cf49a06a7e7be64473a3a35db93e5809eee86f7109998380897bdba2"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/rustls/upki.git", branch: "main"
 
