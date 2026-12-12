@@ -12,12 +12,12 @@ class Scrcpy < Formula
   end
 
   bottle do
-    manifest_sha256 "0aa3fa3aa0156e90ca0fa22a07c18e315e55c6b86a2ec0f0ef3d3710fb1c2772"
-    sha256 arm64_golden_gate: "9d2b278e630c10b9edea811ca98e24f911a598422a8eac9a8fd1a63a8cc9d54b"
-    sha256 arm64_tahoe:       "2be4dcfa74bed0423ad50e09f0ce1d355a353e0d5797272b7392550729af6246"
-    sha256 arm64_sequoia:     "310036896e90273ac26f052f3c70f8f07cf48a376620bf84fd977fe2a51de34b"
-    sha256 arm64_linux:       "b91a7c891dceca621544edc74327c69832109c85400a3f02322033a8642fd087"
-    sha256 x86_64_linux:      "7874f0753c6dab085c5de2aada26fce3efcfabcb4dd83a704c1d0ea580a412f6"
+    manifest_sha256 "ca3db2f53fbcab183c0c00f216b83ded75693c2f34570a9c260e5d454c5793eb"
+    sha256 arm64_golden_gate: "11fde7cc674228370d6ef881a5d6aedb49ed788c0b4cb0b924cdca98382788d9"
+    sha256 arm64_tahoe:       "a149d1d97d12a769f3ba9c6c0a65dfdd8db3b389592f2a6da3476666784aca07"
+    sha256 arm64_sequoia:     "356074472e268e6296952c1029910e06ec90f43870315ace56f2fefe48bd4ffa"
+    sha256 arm64_linux:       "90d6d1ae7198b1c88a73079ba352442fa9e795ff079028554a1ec4e840e678e7"
+    sha256 x86_64_linux:      "2fbd95f8d74635d9e723c37b3183a92b461e09e0091247ae6139b27391156c75"
   end
 
   depends_on "meson" => :build
