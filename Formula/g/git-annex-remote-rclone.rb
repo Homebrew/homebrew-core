@@ -14,6 +14,8 @@ class GitAnnexRemoteRclone < Formula
   depends_on "git-annex"
   depends_on "rclone"
 
+  deny_network_access!
+
   def install
     bin.install "git-annex-remote-rclone"
   end
