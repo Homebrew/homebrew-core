@@ -20,12 +20,12 @@ class PerconaXtrabackup < Formula
   end
 
   bottle do
-    manifest_sha256 "ad459d4346af0bcf16cff9b7965ce7d0dd198a838b38127489c6aec28959d76f"
-    sha256 arm64_golden_gate: "3ef0878836a2e2114b19337acabefc823b90ce998c5cfd97bccb28dffd7d15d0"
-    sha256 arm64_tahoe:       "b9caa7b2cbbf7ad3e93ffa8f657edc676fd55ea6e90596a161398c74f7b0e9b1"
-    sha256 arm64_sequoia:     "2bca3c468b779dead59111765f0e1fe3746401e7196dd21cd3fd25835e5e473b"
-    sha256 arm64_linux:       "098c8f2bdaaa5f27bcf6758107f88fe35aa69ea127ef0be107f33e8fefe93f46"
-    sha256 x86_64_linux:      "b4e22eb0c54a01a1a079f86916b0f4676fc2eec9c30571fb2b7da40ea51bb882"
+    manifest_sha256 "110a9cb0b2acb4375ffb44fc1927e0c531fb69a023dd3ac5dcef837c8aa48f43"
+    sha256 arm64_golden_gate: "11d964f5c1d9ac6ff5fea9dbc6ac882e9b9107756731404354cf748e5d17c1a7"
+    sha256 arm64_tahoe:       "de70aec9a56b2ca0a1a328a7d915e5dae9f1e6c31ece7c5a87781e3859653ea7"
+    sha256 arm64_sequoia:     "f6b8ce3250a94246cfe5d1e72520327d3c0ede8b66a604f9e2d35d796a7f087e"
+    sha256 arm64_linux:       "eb83df098cd61521f1dcf05a658d255c8ce2f284f2df3c18a1dad1d41910d44a"
+    sha256 x86_64_linux:      "04ddcab926000296967fd93b4c5d7655982366c20000968e4763e930606220a8"
   end
 
   depends_on "bison" => :build # needs bison >= 3.0.4
