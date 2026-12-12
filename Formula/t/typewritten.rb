@@ -13,6 +13,8 @@ class Typewritten < Formula
 
   depends_on "zsh" => :test
 
+  deny_network_access!
+
   def install
     libexec.install "typewritten.zsh", "async.zsh", "lib"
     zsh_function.install_symlink libexec/"typewritten.zsh" => "prompt_typewritten_setup"
