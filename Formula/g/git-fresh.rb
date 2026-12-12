@@ -11,6 +11,8 @@ class GitFresh < Formula
     sha256 cellar: :any_skip_relocation, all: "2ef148bdcba28587b794c4a63178151165c088648dcedda3fc6ecb1bd1ecf09e"
   end
 
+  deny_network_access!
+
   def install
     system "./install.sh", bin
     man1.install "git-fresh.1"
