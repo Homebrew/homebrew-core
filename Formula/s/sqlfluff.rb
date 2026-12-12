@@ -8,7 +8,7 @@ class Sqlfluff < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "63d2fe704f552a861e99f607746c590dbcef9e9fdc70bcc184b2cf25c5ae394b"
+    manifest_sha256 "f8022e2759f3c8efeb9104de5004c36a78d71629c61359113e93661f043da4fa"
     sha256 cellar: :any, arm64_golden_gate: "9b90189f1853e75cd42b3e6ce6f364542ad6daea1c72baf011c0587c7a5ddd36"
     sha256 cellar: :any, arm64_tahoe:       "da0f72de4abff28d01a480d3efbf376fe8f855b3b4a31fa1a9753fdceb94922b"
     sha256 cellar: :any, arm64_sequoia:     "146432529293ef046c121850a5a754e3c85cdf405a9fb0f9c89e55bf64ed0167"
@@ -88,6 +88,8 @@ class Sqlfluff < Formula
     url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
     sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

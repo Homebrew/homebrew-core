@@ -7,7 +7,7 @@ class Hostdb < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a993298fdebbf16bc1239477da19a115d434bbf87331ed3f6d3f7d4cc0173c16"
+    manifest_sha256 "9bcd6090ab8dfb76c5affbc7237d77d5061e93804ec015c91eadb48c47d49ce0"
     sha256 cellar: :any_skip_relocation, all: "7f0c8bfe7fe1652daa4aa926d6287ae94e851bd979ca6b53b3c0bc54e85dc208"
   end
 

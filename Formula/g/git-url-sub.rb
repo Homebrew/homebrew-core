@@ -8,7 +8,7 @@ class GitUrlSub < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6fbc3d224252cec9346a6e7bb94ff405f8ea9658ee23dcdb88d2f396acd9230b"
+    manifest_sha256 "c738d4743e7a13e0a28d5b86f8c5bfb1eb6aef9ed83554c3359b4691b1603f7b"
     sha256 cellar: :any_skip_relocation, all: "055dea89e85d2f7947a37817d5d25f502f40416d0e35ccede1bfeb7795891be0"
   end
 

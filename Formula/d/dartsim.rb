@@ -11,7 +11,7 @@ class Dartsim < Formula
   end
 
   bottle do
-    manifest_sha256 "3f584ce3501bf8707532abd675fcc8d31408c4de2ff6396caf0991594dd323d7"
+    manifest_sha256 "140b2a8d45138289c2b839f66e08f336a15a5c5863ebba3fe3d259ed4f1424b5"
     sha256               arm64_golden_gate: "7ba9771a3e0ece0f5347c679bb3a54ac0fdac9dcd21b6c1d3445fd7ee040d033"
     sha256               arm64_tahoe:       "7f224909f2fff23b08fcb6f674a7d0f6730d0403a19a7ed6a4ff5fd012f7a8d2"
     sha256               arm64_sequoia:     "5d0fded2c92972a905cd6801c33c02636803dfe61184a752d31efe35bac7aa18"

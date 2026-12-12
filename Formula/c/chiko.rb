@@ -7,7 +7,7 @@ class Chiko < Formula
   head "https://github.com/felangga/chiko.git", branch: "main"
 
   bottle do
-    manifest_sha256 "96b3decfb605240cca39520b19a6b804774047e014382799c03a9e4e1230da03"
+    manifest_sha256 "116690631f1fdb1c204224994fb42bddb77370b31d0ccf50e760a0c22a7344a1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cafb1c8782a9f8da2f73721d6a7bbf5d9071a536adaf5ee44613b25fb68fa7d0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cafb1c8782a9f8da2f73721d6a7bbf5d9071a536adaf5ee44613b25fb68fa7d0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cafb1c8782a9f8da2f73721d6a7bbf5d9071a536adaf5ee44613b25fb68fa7d0"

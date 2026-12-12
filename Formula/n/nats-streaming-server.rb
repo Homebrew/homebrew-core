@@ -8,7 +8,7 @@ class NatsStreamingServer < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d29295ea2338a4b0b561d3d57d23221a28e61c7e3f8bc0768264d0ca85b8665f"
+    manifest_sha256 "23ef4917043edece64b49a13fb6d8c7b552477754b8c863c99fa1db3aa1864d8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "998d75b410a50f1dd63b8d9fe6875726fb6e5726cee6a77244b068d87ebf7759"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "998d75b410a50f1dd63b8d9fe6875726fb6e5726cee6a77244b068d87ebf7759"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "998d75b410a50f1dd63b8d9fe6875726fb6e5726cee6a77244b068d87ebf7759"

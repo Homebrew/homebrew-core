@@ -12,7 +12,7 @@ class DjangoCompletion < Formula
   end
 
   bottle do
-    manifest_sha256 "5cbd354d88eb3500c0aa024b6339aa017f9823c182acc73260b61e6ce342fc8b"
+    manifest_sha256 "351cfe9f1749d7818a076b14f42634ef12eefb34458e4632049c3ed25a18e89e"
     sha256 cellar: :any_skip_relocation, all: "a83483c003690d7a8f338162d130df80e92e2013f0b80486cebf863022e6f5a4"
   end
 

@@ -18,7 +18,7 @@ class Hashcat < Formula
   end
 
   bottle do
-    manifest_sha256 "42f7c9c3d6d96e91034de640958aac173efe9f8324d5dde7634089e80eb68f99"
+    manifest_sha256 "af601b269118c3bc851770d9688fb9e4b0b757cb720fec3e49d6ab843e9a2f70"
     sha256 arm64_golden_gate: "aab71ad80446dfa6c5c24c2e25be49dbd1501c4e2a8ef7f0917e92eab42a4d81"
     sha256 arm64_tahoe:       "ba85fb3ae583040d012a7950a40b3bfa4741864d2f226d53bfc3b068c0e49e2a"
     sha256 arm64_sequoia:     "69619ce1a12d74e5d28d1d3f6ff475a88ddee431014ed63e7b99fa39f20d3418"

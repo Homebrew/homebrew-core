@@ -13,7 +13,7 @@ class Kyua < Formula
   end
 
   bottle do
-    manifest_sha256 "e038bd1f20ff456c4438e8db91b3d3d9030999bd557a586fd89f4145762653c1"
+    manifest_sha256 "516ba6c6738cb83926cf936434e5905d9badaa01dd0c6d7d0f88e15e1d48e72e"
     sha256 arm64_golden_gate: "7172a8473d0287b071ede11452992535a294318c42065f033fba6809d117de23"
     sha256 arm64_tahoe:       "25fd8164cac9153fc714b3f08998e6c1eb5fee3b0ac3e90c3a7dd84e73279e02"
     sha256 arm64_sequoia:     "6ab256cdeeb7b8b84ccdf4ba4d1f014c5366ce83d0b6eddda0414c48d5d1e423"

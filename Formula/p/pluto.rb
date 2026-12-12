@@ -1,18 +1,18 @@
 class Pluto < Formula
   desc "CLI tool to help discover deprecated apiVersions in Kubernetes"
   homepage "https://fairwinds.com"
-  url "https://github.com/FairwindsOps/pluto/archive/refs/tags/v5.24.6.tar.gz"
-  sha256 "391e889f38b134775d209e260ef4a1ebdd3e2653382699cb05d9182695e747df"
+  url "https://github.com/FairwindsOps/pluto/archive/refs/tags/v5.24.7.tar.gz"
+  sha256 "bb04e3d7df7869dbe3a51d81ac0ad5b6be646fedb9f1f89776912350aaf57e24"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/pluto.git", branch: "master"
 
   bottle do
-    manifest_sha256 "49f2d8918e43b65afba25f583395fb73638a058de88817cb60542f4227d8278d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69e07a467d64516d8a5328b685358f1543e7f737c0eaba63afd558ecf71dd451"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69e07a467d64516d8a5328b685358f1543e7f737c0eaba63afd558ecf71dd451"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69e07a467d64516d8a5328b685358f1543e7f737c0eaba63afd558ecf71dd451"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e19259dce2a6bb5c4a038c9229cce29a3c278490927a89553b81864fc641eac"
-    sha256 cellar: :any,                 x86_64_linux:      "c9c376b3ab1d3e22d354a1452cb17bb537cb93c3e217f438471ed2d5b683ef69"
+    manifest_sha256 "ccbf9f791431ca09a38b825c678dc43b65f6d162c99cd91e34d0b0cede933f30"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b46ff39149dd9be98b46528c52f1e00c9ebcb5525f1ba6624c823cd573faf8c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b46ff39149dd9be98b46528c52f1e00c9ebcb5525f1ba6624c823cd573faf8c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b46ff39149dd9be98b46528c52f1e00c9ebcb5525f1ba6624c823cd573faf8c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2142e67896c762be4095b2aa93754422b47bb2c647aba982f67fc8650c444126"
+    sha256 cellar: :any,                 x86_64_linux:      "29ed42f0dae888171fd826f21bef8d6163c76fa19cd92256f9199d085f85187b"
   end
 
   depends_on "go" => :build

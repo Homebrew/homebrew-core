@@ -7,7 +7,7 @@ class Jmxterm < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d187d4f2906a5be9e4dac763ed016db0c2f051a415277f2f0ff522d881b9d81d"
+    manifest_sha256 "2b4b799f0d78b12e9520b8a10ed6e7e0a4c4c1ab9f2485987cc108a2102d2b31"
     sha256 cellar: :any_skip_relocation, all: "03113ff040a52832b1202c64ba4b784662b455e6aea16641d42206fa7c770661"
   end
 

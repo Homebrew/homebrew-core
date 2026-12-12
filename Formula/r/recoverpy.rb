@@ -11,7 +11,7 @@ class Recoverpy < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "cbb419b0cbfbaaeb0ba48c76aa9c0c3378f3acbd94fcb6ee5eef7d9f388fcbf8"
+    manifest_sha256 "06bd6243658d95023dde13742b850ad66b492bf62bef9c5b5dc9be5999a4f2cb"
     sha256 cellar: :any_skip_relocation, all: "e62a1f3d777266392635e2ee6fcd5392da05ee8f1ff5384e2b2dff79536521b9"
   end
 
@@ -62,6 +62,8 @@ class Recoverpy < Formula
     url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -7,7 +7,7 @@ class Netscanner < Formula
   head "https://github.com/Chleba/netscanner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ee1b963f3cbbd20ed0d1d95e9a4f441c6f03643c649b166722409bd36e3339dd"
+    manifest_sha256 "6b5543d2eb4bd54f2a66f0a7e528616ff3693a80c73e11903976458408165544"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5eda7f50f115c3d0a6c0ca42248a2c3b7db84d2ea0bb8e75477fd2ad9b49880"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10b6a9bcb09c44c73945ba6e0f2884cbb0ea56f1ebaa305dc47d9008e1cafd63"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18a78f52f0d91f1b6e9045f44678e649c3231ff0b0520c3a354d9543d11fe7a9"

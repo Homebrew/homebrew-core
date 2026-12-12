@@ -10,7 +10,7 @@ class Coconut < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "453a5d7ad5deffe347af3831d488db96abe563968acf9a7177670d1b9d7994c7"
+    manifest_sha256 "4ff4a47b744857b2bd147ab7b18f3a6c6872e87a882c7ef63c088584b67952b4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85cf6500c318bedf445d561bd63231295fe457163b52b72bb7cd6a6e5f302a4f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0156bda94af78dc1d3dd4da72867bd06b040c25661366141e5b8bbc1cc34a2b7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "93852f619e794a8e08b4ca6c66b6d736302356a2c6dfdcd5bd50fe8d81c1b908"

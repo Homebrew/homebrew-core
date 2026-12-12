@@ -16,6 +16,8 @@ class Odinfmt < Formula
 
   depends_on "odin" => :build
 
+  deny_network_access!
+
   def install
     args = %w[
       -out:odinfmt

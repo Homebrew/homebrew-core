@@ -10,7 +10,7 @@ class PythonLspServer < Formula
   head "https://github.com/python-lsp/python-lsp-server.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "df16db1ba0c0c492dd3d64d974b8979273659e2e4d134b00695b4200fbbaa313"
+    manifest_sha256 "58642aa6b39b21820dcf85f61ca4e3a9e35ed5864616dc4d9cf7190527447846"
     sha256 cellar: :any, arm64_golden_gate: "021832ecc2084aa30f50d9f5434dc3aa58cad2addc36e5f3a89075367de33990"
     sha256 cellar: :any, arm64_tahoe:       "ede3ad84a587edb6903b13ffc9e504d4c9e8bde329c1ef99e90e7e1a5368ca9f"
     sha256 cellar: :any, arm64_sequoia:     "91c4e89a5721f3741f17b8a30794dc4e8f2bb27aa0a07dcb40f5e0c37e8a56f7"
@@ -173,6 +173,8 @@ class PythonLspServer < Formula
     url "https://files.pythonhosted.org/packages/18/05/ba1458dee0ac485b2a01071c1b88f5199fe878a485df482e10e1ef2205cc/zipp-4.1.2.tar.gz"
     sha256 "cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

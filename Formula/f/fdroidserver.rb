@@ -8,7 +8,7 @@ class Fdroidserver < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "06549dd6b0098be437bb4078477532a9a13c132237d65446a5d8b3d5cd417872"
+    manifest_sha256 "ec1c3bb685e7e1b66b941e321d41cf9d22e91f0f7c0a41dc87cf0af434099ad6"
     sha256 cellar: :any, arm64_golden_gate: "ae662b4044b8adbef70c25554f73ef79f9a05149dc7bb551a96999614cc53713"
     sha256 cellar: :any, arm64_tahoe:       "aeceb5231c028c3f190e03ff9b558b5146caef0dc2432c5c4b79c7bf7217cdcd"
     sha256 cellar: :any, arm64_sequoia:     "5914c6b3190b4ee3a1db93ee7a14ddf64e5a3f01c7a349cee141570ec7ab3d83"

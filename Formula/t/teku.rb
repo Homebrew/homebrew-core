@@ -8,7 +8,7 @@ class Teku < Formula
   head "https://github.com/ConsenSys/teku.git", branch: "master"
 
   bottle do
-    manifest_sha256 "73e0fe553cf6fd2853a90f9633e6dff901ac52a145ff40560881aef338a68a31"
+    manifest_sha256 "d941fa86f209a7dc9dc2ebaea829d60622515e68d96acbbbf7791062af27efcb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "827b140c35ac3a436fc02b1ec14b2019ae25dbca10c798f27fe745a22a19988a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "827b140c35ac3a436fc02b1ec14b2019ae25dbca10c798f27fe745a22a19988a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "827b140c35ac3a436fc02b1ec14b2019ae25dbca10c798f27fe745a22a19988a"

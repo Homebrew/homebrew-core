@@ -1,8 +1,8 @@
 class Pkgsite < Formula
   desc "Documentation server for Go packages"
   homepage "https://pkg.go.dev/golang.org/x/pkgsite"
-  url "https://github.com/golang/pkgsite/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "c8c0a319ade7fa9b87561aaf61b57694080060a76afc1d7dc035759e3eb76b39"
+  url "https://github.com/golang/pkgsite/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "8982b7d644e5c78323d5543eaeb8cc6d1bf7057d4822ec9c6bcdfd9881ec8f8e"
   license "BSD-3-Clause"
   head "https://go.googlesource.com/pkgsite.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Pkgsite < Formula
   end
 
   bottle do
-    manifest_sha256 "579e21770ea529f87a29a9b78301625f831178e07a497fd7ca1fb95cd73d185b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "282d2bbe10f808ef3e409431d41d6f5bac1c748f44c230beca3edc098e74cb1f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "282d2bbe10f808ef3e409431d41d6f5bac1c748f44c230beca3edc098e74cb1f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "282d2bbe10f808ef3e409431d41d6f5bac1c748f44c230beca3edc098e74cb1f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "308ee203af03d54508cc753c56dab86aebe29ace8095c7466fde0fc02f9b59c8"
-    sha256 cellar: :any,                 x86_64_linux:      "096260ae22fa27d01553c2b324b1b71e0c0eae434823a953c3cc5d99443962da"
+    manifest_sha256 "99042f193d1590bb639f1b7b18811ebfac8034769d10c9f63e028d5edea6a908"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "527871b5897f71687a88664f52e36638e7a9935e642e16f9432fcdc31ae1583d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "527871b5897f71687a88664f52e36638e7a9935e642e16f9432fcdc31ae1583d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "527871b5897f71687a88664f52e36638e7a9935e642e16f9432fcdc31ae1583d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6bbf1e23bca1556f402fa745df6002b0b242d8e4315216156c3d5336d741069"
+    sha256 cellar: :any,                 x86_64_linux:      "f433027282b793ad80afe0652189bc76544e2ca4ba80f393780f663342e8da72"
   end
 
   depends_on "go" => [:build, :test]

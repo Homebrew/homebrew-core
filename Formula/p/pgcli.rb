@@ -9,7 +9,7 @@ class Pgcli < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "20dc54053022667c4dcdbdeb3f31d60e3d11e8f3f197edf8840e57a054d5977f"
+    manifest_sha256 "164d2bcf94c1deab6081d2f9d8c6c38bf4a16f3ed087163f5dc88bfb261e0dd7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a1e4963f8c8f87bf9ffb0ddfbbd9fa856650d77df38bc6132fdebdba7c3b15"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b15fcb4a3367e0b2aceeab086e5d3590f7af3d6064157be94f655f20c3c866ad"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f85c3033bab150e4b4112c74615aa7c7e84fddd88e7f459f0a2c4d78a3d0a78e"
@@ -79,6 +79,8 @@ class Pgcli < Formula
     url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
     sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources without: "psycopg"

@@ -1,19 +1,19 @@
 class Beads < Formula
   desc "Memory upgrade for your coding agent"
   homepage "https://github.com/gastownhall/beads"
-  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.3.4.tar.gz"
-  sha256 "450284d684e9b114a59ea60afb578dbdca40b2e5307d2c349a9ec37760409c46"
+  url "https://github.com/gastownhall/beads/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "6894c1663886dfad7c55afca1ce2c1120344b88c4d8a3000637c602332ed0b69"
   license "MIT"
   compatibility_version 1
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c0a23850ae951b61a7ea0915a76fb3132df71f116e6f54b6547aaafda4cd1345"
-    sha256 cellar: :any, arm64_golden_gate: "ba2129f19503bf7b63922f0d5c5b9034baeaf1cc486186396f4222f2e9213138"
-    sha256 cellar: :any, arm64_tahoe:       "2ed14f6ff6943f94f316430e2a961ce8563d91ee73ad8e57065896e615409e4a"
-    sha256 cellar: :any, arm64_sequoia:     "2d17797d55bdedf30ba83cb116971c157794731c342aab9cd9492f1e8c84c397"
-    sha256 cellar: :any, arm64_linux:       "786adb667a90e1f84f63af1a0e821d51bcaa45f2c21771849fab59e9133dc3b1"
-    sha256 cellar: :any, x86_64_linux:      "ec8f032780704bbdc0ef6b50c7e36a18b50984bc94f2c7b346783bec5c9e0c28"
+    manifest_sha256 "3f8a3c8a32de10d64189671d87f379e90726dff8d8ce7ca6e5cad95bbbcfc95b"
+    sha256 cellar: :any, arm64_golden_gate: "32b0bcec2171b0782db699f7231b3f9cc5901acd7821a0b99de6e5fdb5b4f541"
+    sha256 cellar: :any, arm64_tahoe:       "31084d8aef7d61f53037b1954c53eba417d4948d0f5472221e6960271e1b4cf4"
+    sha256 cellar: :any, arm64_sequoia:     "62c7bd790410dc8f6a8286cc8c1bdcc25d6a86b5ea8967a5e7a595393d37e25e"
+    sha256 cellar: :any, arm64_linux:       "6a5b12bb21f5515343d3258ae9841ff2464a983605b14edb7e3f160f59e5dd4a"
+    sha256 cellar: :any, x86_64_linux:      "0abdac7bf9103dcf626903652217287ba361c050c130f243bc67987cee818ff2"
   end
 
   depends_on "go" => :build

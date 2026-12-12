@@ -6,24 +6,25 @@ class PolicySentry < Formula
   url "https://files.pythonhosted.org/packages/87/fb/1d8cd9672d757481f6ffbdb18ca92d628d8d2b08cbf1829a1c4d700bc1ab/policy_sentry-0.15.2.tar.gz"
   sha256 "6e16f059dde400c856815be9368052102993499e66754207f9a9a1cdcf996dd2"
   license "MIT"
-  revision 4
+  revision 5
   head "https://github.com/salesforce/policy_sentry.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a2b5a80bdf331090341dff432d94b4eaba696a860e0981dd365408c84211d0f7"
-    sha256 cellar: :any, arm64_golden_gate: "ec9622705ffe049cb5984a08159dff8892cf7f687688136fe9cf7804f8475db8"
-    sha256 cellar: :any, arm64_tahoe:       "af093177bada99d7976830b46ecea40370c868521356f85e480e263c79a4dd40"
-    sha256 cellar: :any, arm64_sequoia:     "3deeedd6a0dfa73df19566e50ba63d82ca7aa5bfbe62f47a14807a5dec81690f"
-    sha256 cellar: :any, arm64_linux:       "529182537604830cc784d82fa7ef1e991527ceee7951e07af3abc0c9366a84a7"
-    sha256 cellar: :any, x86_64_linux:      "e4656f3dc64bbdc991fdcb3b577cdd6f25c8a8ae2e11a95929a08c35d43b938f"
+    manifest_sha256 "f284d45f6fa315104d2986de311e4048e511f8eec159182e0dfadb78863bd23c"
+    sha256 cellar: :any, arm64_golden_gate: "76acad12031039fb7aebd061051f35376629888210ccf0f7ca36463754e8c338"
+    sha256 cellar: :any, arm64_tahoe:       "52120ffdbd7b296218b2f782709cf12e3a17d9cefb012bdc77e48428b2acd5da"
+    sha256 cellar: :any, arm64_sequoia:     "683e41c95c7f723f99bbb3d62a1d77dbf3413d2fd7431bb528eddf6c31b3edb1"
+    sha256 cellar: :any, arm64_linux:       "70b253b88426a2eda5eed77897b3a201e3317d785de9575b2b111ec5c942aa4c"
+    sha256 cellar: :any, x86_64_linux:      "55dd9ae0fb51e971d37f1609d59489c0035687a28b7013a4db5b1a0323aee43b"
   end
 
-  depends_on "rust" => :build # for orjson
+  depends_on "rust" => :build # for meteorjson
   depends_on "certifi" => :no_linkage
   depends_on "libyaml"
   depends_on "python@3.15"
 
-  pypi_packages exclude_packages: "certifi"
+  pypi_packages exclude_packages: %w[certifi orjson],
+                extra_packages:   "meteorjson"
 
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz"
@@ -31,8 +32,8 @@ class PolicySentry < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -41,18 +42,18 @@ class PolicySentry < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -66,8 +67,8 @@ class PolicySentry < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz"
-    sha256 "ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "typing-extensions" do
@@ -79,6 +80,18 @@ class PolicySentry < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+  # TODO: This is only a stopgap measure. Check if upstream has mitigated this.
+  patch do
+    file "Patches/policy_sentry/no-orjson.patch"
+    type :unofficial
+    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+             "CVE-2026-120505", "CVE-2026-120506"
+  end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

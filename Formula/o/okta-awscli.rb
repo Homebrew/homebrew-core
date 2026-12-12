@@ -9,7 +9,7 @@ class OktaAwscli < Formula
   revision 12
 
   bottle do
-    manifest_sha256 "851da34aa6f2675b406f94bdc30e10799635fb43250f35eb17f77ae874d055ce"
+    manifest_sha256 "992949a02074d24d1381357da87629cbc6386cc7473da775d28c699cd9855214"
     sha256 cellar: :any_skip_relocation, all: "16604a2f3d6597d55c480d8e8efab380c22e858985714dbe69e3fdecd4df286a"
   end
 
@@ -97,6 +97,8 @@ class OktaAwscli < Formula
     url "https://files.pythonhosted.org/packages/7b/3f/4fe7905f73ba0e768baa102a09ba9458f2f0bb4a676102e1fd7a3cb55c2b/validators-0.36.0.tar.gz"
     sha256 "92ad9ed00bbed320b784cec0ea90b213cf08904cf605b3d0852cfa4108e32a2c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -13,7 +13,7 @@ class Yaws < Formula
   end
 
   bottle do
-    manifest_sha256 "e30165c316f376ab7df30c5b5b34e848e2886d685ced604d50310c0857f861d9"
+    manifest_sha256 "a7ab0ec0b04d909a4e8d93cef5319d6873928196f2573568f3e034f19b5661d0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e287c227fd920e14e8e4b627310a988bfad4e45c2ea37e2c74f15c99588c063a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eb791803a2a990fa15400e1b84f9dd98b683b7221a6ab7d9e0b5321538a206e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae19aa55026f7efe0bc074bbbdf2147aded4a3e5ebd62f5ca7f37f6f0d2a87d0"

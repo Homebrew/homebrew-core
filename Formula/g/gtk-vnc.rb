@@ -15,7 +15,7 @@ class GtkVnc < Formula
   end
 
   bottle do
-    manifest_sha256 "bfd89ecfcc411345b4c6dce386138b21fa43aa9105712c052f071851cb66f88a"
+    manifest_sha256 "41828957d6c339d30787ceb7c527ef97484251f2cfaa0ffbdefb6570c965f0cc"
     sha256 arm64_golden_gate: "4b4df51fac7eae62336257db629cc6dfdb9ce4f51cb94ed6c2e1b42d692c9dac"
     sha256 arm64_tahoe:       "6d5346ea3d15f7a8d8c677292d69132ba96e58a172a6a98a07b8e217482a8561"
     sha256 arm64_sequoia:     "9da955e38b5cf96cd1b66b45544d3b8d2c7b6381c2cf25704e8321671560adbb"

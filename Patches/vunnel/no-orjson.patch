@@ -1,0 +1,558 @@
+diff --git a/example/awesome/parser.py b/example/awesome/parser.py
+index 4e543d8..1b14857 100644
+--- a/example/awesome/parser.py
++++ b/example/awesome/parser.py
+@@ -3,7 +3,7 @@ from __future__ import annotations
+ import logging
+ import os
+ 
+-import orjson
++import meteorjson as orjson
+ import requests
+ 
+ from vunnel import utils, workspace
+diff --git a/example/run.py b/example/run.py
+index 80bea6b..76734ea 100644
+--- a/example/run.py
++++ b/example/run.py
+@@ -4,7 +4,7 @@ import logging
+ from unittest import mock
+ 
+ import awesome
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel import provider, result
+ 
+diff --git a/scripts/format-json-snapshots.py b/scripts/format-json-snapshots.py
+index 066a317..0393a2f 100644
+--- a/scripts/format-json-snapshots.py
++++ b/scripts/format-json-snapshots.py
+@@ -1,6 +1,6 @@
+ import os
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ root_directory = "tests/unit/providers"
+ 
+diff --git a/scripts/generate-go-release-dates.py b/scripts/generate-go-release-dates.py
+index 02ccdcf..e91c4a3 100644
+--- a/scripts/generate-go-release-dates.py
++++ b/scripts/generate-go-release-dates.py
+@@ -47,7 +47,7 @@ from concurrent.futures import ThreadPoolExecutor
+ from datetime import date
+ from typing import TYPE_CHECKING, Any, NamedTuple
+ 
+-import orjson
++import meteorjson as orjson
+ import requests
+ from requests.adapters import HTTPAdapter
+ from urllib3.util.retry import Retry
+diff --git a/src/vunnel/providers/alma/parser.py b/src/vunnel/providers/alma/parser.py
+index ed4045f..012e1b5 100644
+--- a/src/vunnel/providers/alma/parser.py
++++ b/src/vunnel/providers/alma/parser.py
+@@ -4,7 +4,7 @@ import logging
+ import os
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import osv
+diff --git a/src/vunnel/providers/arch/parser.py b/src/vunnel/providers/arch/parser.py
+index d6394c9..7cb7e25 100644
+--- a/src/vunnel/providers/arch/parser.py
++++ b/src/vunnel/providers/arch/parser.py
+@@ -8,7 +8,7 @@ import re
+ import time
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ import requests
+ 
+ from vunnel.tool import fixdate
+diff --git a/src/vunnel/providers/bitnami/parser.py b/src/vunnel/providers/bitnami/parser.py
+index 43c2f43..81e5188 100644
+--- a/src/vunnel/providers/bitnami/parser.py
++++ b/src/vunnel/providers/bitnami/parser.py
+@@ -4,7 +4,7 @@ import logging
+ import os
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import osv
+diff --git a/src/vunnel/providers/chainguard_libraries/openvex_parser.py b/src/vunnel/providers/chainguard_libraries/openvex_parser.py
+index 586a9d3..e743c2a 100644
+--- a/src/vunnel/providers/chainguard_libraries/openvex_parser.py
++++ b/src/vunnel/providers/chainguard_libraries/openvex_parser.py
+@@ -5,7 +5,7 @@ import os
+ from typing import TYPE_CHECKING, Any
+ from urllib.parse import urljoin, urlparse
+ 
+-import orjson
++import meteorjson as orjson
+ from packageurl import PackageURL
+ 
+ from vunnel.tool import fixdate
+diff --git a/src/vunnel/providers/cve5/manager.py b/src/vunnel/providers/cve5/manager.py
+index b5909fe..fd12e38 100644
+--- a/src/vunnel/providers/cve5/manager.py
++++ b/src/vunnel/providers/cve5/manager.py
+@@ -8,7 +8,7 @@ import tarfile
+ from typing import TYPE_CHECKING
+ from urllib.parse import urljoin, urlparse
+ 
+-import orjson
++import meteorjson as orjson
+ import zstandard
+ from packageurl import PackageURL
+ 
+diff --git a/src/vunnel/providers/debian/parser.py b/src/vunnel/providers/debian/parser.py
+index 5b7a43a..7718074 100644
+--- a/src/vunnel/providers/debian/parser.py
++++ b/src/vunnel/providers/debian/parser.py
+@@ -8,7 +8,7 @@ import re
+ from collections import namedtuple
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.result import SQLiteReader
+ from vunnel.tool import fixdate
+diff --git a/src/vunnel/providers/dhi/parser.py b/src/vunnel/providers/dhi/parser.py
+index cb607c8..2a33f9c 100644
+--- a/src/vunnel/providers/dhi/parser.py
++++ b/src/vunnel/providers/dhi/parser.py
+@@ -6,7 +6,7 @@ import shutil
+ import subprocess
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel import utils
+ from vunnel.tool import fixdate
+diff --git a/src/vunnel/providers/echo/parser.py b/src/vunnel/providers/echo/parser.py
+index d03a481..fa1a73c 100644
+--- a/src/vunnel/providers/echo/parser.py
++++ b/src/vunnel/providers/echo/parser.py
+@@ -6,7 +6,7 @@ import os
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/providers/eol/generate_schema.py b/src/vunnel/providers/eol/generate_schema.py
+index 692a7b0..65ab845 100644
+--- a/src/vunnel/providers/eol/generate_schema.py
++++ b/src/vunnel/providers/eol/generate_schema.py
+@@ -16,7 +16,7 @@ from __future__ import annotations
+ from pathlib import Path
+ from typing import Any
+ 
+-import orjson
++import meteorjson as orjson
+ import requests
+ import yaml
+ 
+diff --git a/src/vunnel/providers/fedora/parser.py b/src/vunnel/providers/fedora/parser.py
+index 25869d8..f8c4cd8 100644
+--- a/src/vunnel/providers/fedora/parser.py
++++ b/src/vunnel/providers/fedora/parser.py
+@@ -7,7 +7,7 @@ import os
+ import re
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/providers/govulndb/go_release_dates.py b/src/vunnel/providers/govulndb/go_release_dates.py
+index b029c50..d928bf5 100644
+--- a/src/vunnel/providers/govulndb/go_release_dates.py
++++ b/src/vunnel/providers/govulndb/go_release_dates.py
+@@ -48,7 +48,7 @@ from datetime import UTC, date, datetime, timedelta
+ from typing import TYPE_CHECKING, Any
+ from urllib.parse import urlparse
+ 
+-import orjson
++import meteorjson as orjson
+ import requests
+ 
+ from vunnel.providers.govulndb.go_module_release_dates_data import GO_MODULE_RELEASE_DATES
+diff --git a/src/vunnel/providers/govulndb/parser.py b/src/vunnel/providers/govulndb/parser.py
+index b768176..82952cc 100644
+--- a/src/vunnel/providers/govulndb/parser.py
++++ b/src/vunnel/providers/govulndb/parser.py
+@@ -7,7 +7,7 @@ import zipfile
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.providers.govulndb.go_release_dates import (
+     SOURCE_URLS,
+diff --git a/src/vunnel/providers/minimos/parser.py b/src/vunnel/providers/minimos/parser.py
+index 42c797e..ac0b9ce 100644
+--- a/src/vunnel/providers/minimos/parser.py
++++ b/src/vunnel/providers/minimos/parser.py
+@@ -6,7 +6,7 @@ import os
+ from typing import TYPE_CHECKING, Any
+ from urllib.parse import urlparse
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/providers/nvd/api.py b/src/vunnel/providers/nvd/api.py
+index cb71727..b0b414c 100644
+--- a/src/vunnel/providers/nvd/api.py
++++ b/src/vunnel/providers/nvd/api.py
+@@ -5,7 +5,7 @@ import logging
+ import urllib.parse
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.utils import http_wrapper as http
+ 
+diff --git a/src/vunnel/providers/nvd/overrides.py b/src/vunnel/providers/nvd/overrides.py
+index ffabfe5..72d8a26 100644
+--- a/src/vunnel/providers/nvd/overrides.py
++++ b/src/vunnel/providers/nvd/overrides.py
+@@ -5,7 +5,7 @@ import logging
+ import os
+ from typing import TYPE_CHECKING, Any
+ 
+-from orjson import loads
++from meteorjson import loads
+ 
+ from vunnel.utils import archive
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/providers/photon/parser.py b/src/vunnel/providers/photon/parser.py
+index b1e5736..b83bd0a 100644
+--- a/src/vunnel/providers/photon/parser.py
++++ b/src/vunnel/providers/photon/parser.py
+@@ -8,7 +8,7 @@ import subprocess
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/providers/rapidfort/parser.py b/src/vunnel/providers/rapidfort/parser.py
+index 2046d72..b364c96 100644
+--- a/src/vunnel/providers/rapidfort/parser.py
++++ b/src/vunnel/providers/rapidfort/parser.py
+@@ -34,7 +34,7 @@ import zipfile
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper, vulnerability
+diff --git a/src/vunnel/providers/rhel/parser.py b/src/vunnel/providers/rhel/parser.py
+index 523805a..5c73f53 100644
+--- a/src/vunnel/providers/rhel/parser.py
++++ b/src/vunnel/providers/rhel/parser.py
+@@ -15,7 +15,7 @@ from datetime import datetime as dt
+ from decimal import Decimal as D
+ from typing import TYPE_CHECKING, ClassVar
+ 
+-import orjson
++import meteorjson as orjson
+ from cvss import CVSS3
+ from dateutil import parser as dt_parser
+ 
+diff --git a/src/vunnel/providers/rocky/client.py b/src/vunnel/providers/rocky/client.py
+index 57ee409..49430e7 100644
+--- a/src/vunnel/providers/rocky/client.py
++++ b/src/vunnel/providers/rocky/client.py
+@@ -3,7 +3,7 @@ import os
+ from collections.abc import Generator
+ from pathlib import Path
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper
+diff --git a/src/vunnel/providers/rocky/parser.py b/src/vunnel/providers/rocky/parser.py
+index 4442347..02b1650 100644
+--- a/src/vunnel/providers/rocky/parser.py
++++ b/src/vunnel/providers/rocky/parser.py
+@@ -4,7 +4,7 @@ import logging
+ import os
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import osv
+diff --git a/src/vunnel/providers/secureos/parser.py b/src/vunnel/providers/secureos/parser.py
+index 11d7221..e7485e9 100644
+--- a/src/vunnel/providers/secureos/parser.py
++++ b/src/vunnel/providers/secureos/parser.py
+@@ -9,7 +9,7 @@ from functools import cmp_to_key
+ from typing import TYPE_CHECKING, Any
+ from urllib.parse import urlparse
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/providers/sles/csaf_advisory_client.py b/src/vunnel/providers/sles/csaf_advisory_client.py
+index 30566c0..243f4c2 100644
+--- a/src/vunnel/providers/sles/csaf_advisory_client.py
++++ b/src/vunnel/providers/sles/csaf_advisory_client.py
+@@ -6,7 +6,7 @@ import tarfile
+ from dataclasses import dataclass, field
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.utils import http_wrapper as http
+ 
+diff --git a/src/vunnel/providers/ubuntu/cve_rows.py b/src/vunnel/providers/ubuntu/cve_rows.py
+index ae576b6..8812ccb 100644
+--- a/src/vunnel/providers/ubuntu/cve_rows.py
++++ b/src/vunnel/providers/ubuntu/cve_rows.py
+@@ -45,7 +45,7 @@ import os
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Iterator
+diff --git a/src/vunnel/providers/ubuntu/parser.py b/src/vunnel/providers/ubuntu/parser.py
+index 5298f8b..aa99d7d 100644
+--- a/src/vunnel/providers/ubuntu/parser.py
++++ b/src/vunnel/providers/ubuntu/parser.py
+@@ -8,7 +8,7 @@ from collections import defaultdict
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel import schema
+ from vunnel.tool import fixdate
+diff --git a/src/vunnel/providers/ubuntu/tracker.py b/src/vunnel/providers/ubuntu/tracker.py
+index 4fbb0c7..192c05c 100644
+--- a/src/vunnel/providers/ubuntu/tracker.py
++++ b/src/vunnel/providers/ubuntu/tracker.py
+@@ -33,7 +33,7 @@ import os
+ import re
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from . import parser_legacy
+ from .vex_overlay import BASE_POCKET, NO_FIX, NOT_AFFECTED, WONT_FIX, codename_of_token, pocket_of_token, token_asserts
+diff --git a/src/vunnel/providers/wolfi/parser.py b/src/vunnel/providers/wolfi/parser.py
+index e1d1d6c..c07b067 100644
+--- a/src/vunnel/providers/wolfi/parser.py
++++ b/src/vunnel/providers/wolfi/parser.py
+@@ -9,7 +9,7 @@ import tarfile
+ from typing import TYPE_CHECKING, Any
+ from urllib.parse import urlparse
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from vunnel.tool import fixdate
+ from vunnel.utils import http_wrapper as http
+diff --git a/src/vunnel/result.py b/src/vunnel/result.py
+index 40f5bcb..4eb3138 100644
+--- a/src/vunnel/result.py
++++ b/src/vunnel/result.py
+@@ -10,7 +10,7 @@ import time
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, Any
+ 
+-import orjson
++import meteorjson as orjson
+ import sqlalchemy as db
+ 
+ if TYPE_CHECKING:
+diff --git a/src/vunnel/utils/fdb.py b/src/vunnel/utils/fdb.py
+index c443b24..644b02d 100644
+--- a/src/vunnel/utils/fdb.py
++++ b/src/vunnel/utils/fdb.py
+@@ -9,7 +9,7 @@ from __future__ import annotations
+ 
+ import os
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ 
+ def connection(path, serializer="raw"):
+diff --git a/src/vunnel/workspace.py b/src/vunnel/workspace.py
+index aa1a5de..d5e44b8 100644
+--- a/src/vunnel/workspace.py
++++ b/src/vunnel/workspace.py
+@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field
+ from importlib import metadata
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson as orjson
+ import xxhash
+ from mashumaro.mixins.dict import DataClassDictMixin
+ 
+diff --git a/tests/conftest.py b/tests/conftest.py
+index a6477f6..dd8d5bc 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -13,7 +13,7 @@ import uuid
+ from unittest import mock
+ 
+ import jsonschema
+-import orjson
++import meteorjson as orjson
+ import pytest
+ import sqlalchemy as db
+ from sqlalchemy.pool import NullPool
+diff --git a/tests/unit/providers/arch/test_arch.py b/tests/unit/providers/arch/test_arch.py
+index 3673ff4..5dc8510 100644
+--- a/tests/unit/providers/arch/test_arch.py
++++ b/tests/unit/providers/arch/test_arch.py
+@@ -3,7 +3,7 @@ from __future__ import annotations
+ import os
+ from unittest.mock import MagicMock, patch
+ 
+-import orjson
++import meteorjson as orjson
+ import pytest
+ 
+ from vunnel import result
+diff --git a/tests/unit/providers/cve5/test_cve5.py b/tests/unit/providers/cve5/test_cve5.py
+index a019a6e..525f030 100644
+--- a/tests/unit/providers/cve5/test_cve5.py
++++ b/tests/unit/providers/cve5/test_cve5.py
+@@ -9,7 +9,7 @@ import time
+ from unittest.mock import MagicMock
+ 
+ import jsonschema
+-import orjson
++import meteorjson as orjson
+ import pytest
+ import requests
+ import zstandard
+diff --git a/tests/unit/providers/fedora/test_fedora.py b/tests/unit/providers/fedora/test_fedora.py
+index 66707fd..7f420dd 100644
+--- a/tests/unit/providers/fedora/test_fedora.py
++++ b/tests/unit/providers/fedora/test_fedora.py
+@@ -3,7 +3,7 @@ from __future__ import annotations
+ import datetime
+ import os
+ 
+-import orjson
++import meteorjson as orjson
+ from unittest import mock
+ import pytest
+ 
+diff --git a/tests/unit/providers/govulndb/test_govulndb.py b/tests/unit/providers/govulndb/test_govulndb.py
+index c14326a..7e9cebb 100644
+--- a/tests/unit/providers/govulndb/test_govulndb.py
++++ b/tests/unit/providers/govulndb/test_govulndb.py
+@@ -5,7 +5,7 @@ import shutil
+ from types import SimpleNamespace
+ from unittest.mock import MagicMock, patch
+ 
+-import orjson
++import meteorjson as orjson
+ import pytest
+ import requests
+ from vunnel import result, schema
+diff --git a/tests/unit/providers/rhel/test_multi_rhsa.py b/tests/unit/providers/rhel/test_multi_rhsa.py
+index c5e7066..35efdce 100644
+--- a/tests/unit/providers/rhel/test_multi_rhsa.py
++++ b/tests/unit/providers/rhel/test_multi_rhsa.py
+@@ -25,7 +25,7 @@ from __future__ import annotations
+ from pathlib import Path
+ from unittest.mock import Mock
+ 
+-import orjson
++import meteorjson as orjson
+ import pytest
+ 
+ from vunnel import workspace
+diff --git a/tests/unit/providers/rhel/test_rhel.py b/tests/unit/providers/rhel/test_rhel.py
+index abfa11d..6dfb852 100644
+--- a/tests/unit/providers/rhel/test_rhel.py
++++ b/tests/unit/providers/rhel/test_rhel.py
+@@ -1171,7 +1171,7 @@ class TestExtendedSupportInference:
+         CVE-2021-25220 Hydra API response - only shows extended support edition,
+         not regular RHEL 6.
+         """
+-        import orjson
++        import meteorjson as orjson
+         from pathlib import Path
+         fixture_path = Path(__file__).parent / "test-fixtures" / "csaf" / "hydra" / "cve-2021-25220.json"
+         with open(fixture_path, "rb") as f:
+diff --git a/tests/unit/providers/sles/test_sles_csaf_advisory.py b/tests/unit/providers/sles/test_sles_csaf_advisory.py
+index af291da..ed6b67c 100644
+--- a/tests/unit/providers/sles/test_sles_csaf_advisory.py
++++ b/tests/unit/providers/sles/test_sles_csaf_advisory.py
+@@ -5,7 +5,7 @@ import os
+ import tarfile
+ import types
+ 
+-import orjson
++import meteorjson as orjson
+ import pytest
+ 
+ from vunnel.providers.sles.csaf_advisory_client import AdvisoryDates, SLESCSAFAdvisoryClient, strip_arch
+diff --git a/tests/unit/providers/ubuntu/test_ubuntu.py b/tests/unit/providers/ubuntu/test_ubuntu.py
+index aa0128c..6c45e29 100644
+--- a/tests/unit/providers/ubuntu/test_ubuntu.py
++++ b/tests/unit/providers/ubuntu/test_ubuntu.py
+@@ -7,7 +7,7 @@ import shutil
+ import tarfile
+ from unittest.mock import patch
+ 
+-import orjson
++import meteorjson as orjson
+ import pytest
+ 
+ from vunnel import provider, result, workspace
+diff --git a/tests/unit/test_result.py b/tests/unit/test_result.py
+index 1b22f37..4865523 100644
+--- a/tests/unit/test_result.py
++++ b/tests/unit/test_result.py
+@@ -10,7 +10,7 @@ import pkgutil
+ import shutil
+ import textwrap
+ 
+-import orjson
++import meteorjson as orjson
+ import pytest
+ 
+ from vunnel import result, schema, workspace

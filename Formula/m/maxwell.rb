@@ -11,7 +11,7 @@ class Maxwell < Formula
   end
 
   bottle do
-    manifest_sha256 "2e7517c6e14d01f92cbe019d9d7232ee4d479689f022d34b31451d93815eb6f4"
+    manifest_sha256 "a52c5833ae0661cd8e7471e4eacf94b16781d6198c8b0ca6167acdb0cf0e281a"
     sha256 cellar: :any_skip_relocation, all: "dbb9fdd48e6e0e31ec2070771957aa18eca7f652593a6f542fda52ce4094bbe0"
   end
 

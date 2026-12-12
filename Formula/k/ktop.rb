@@ -7,7 +7,7 @@ class Ktop < Formula
   head "https://github.com/vladimirvivien/ktop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fcff257928b409e69f7a71c6fc5e8c342f0a2bb284b6b9e11010f16d72a0f3d3"
+    manifest_sha256 "9b8544066c90b314601c135b0a40106737aad51023a2fdc354549b3736cbb911"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86f455ed9a68d8dee17f59eac8450692148ba3b80b3d6c7a0d41b5f60a8a965c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39d8f3e3970aa74ad522c35da3a7d2270757f5a3d72d54cc5cc2adc0ff9fa438"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61275fa9a4f9bf7e271be5248b65a97cf3c70e7b2695e9845b0ec709379b3a38"

@@ -6,7 +6,7 @@ class Pdfcrack < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "197def374e003aea127b9df75ad09abab9d49a7bae0a6468946005c6b4729942"
+    manifest_sha256 "2bdb416e7645bbd28dedcf0b14c056e867256b1626a2799a8fb43eb2f34ec71d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a104f25a261d35a4fce449d700633cbf971fa0ee04225f3edf4cd92c06bebf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69a134ef06d1ed838be0243f923f5cd403b32a4ca83adc619bda46f6d58ef91b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52236fa60b8d96b8dc015eff612a68f9d5932150fe37b924e1d56174149929a0"
@@ -15,6 +15,8 @@ class Pdfcrack < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "faf7fb52544eb4f38866ba36569cfa621c92fd887c150a11cf05d4a5daede1ff"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "57887b2e4d09083f00622af759046fecde428a6dbcdc736a30f0f8eec18a6e82"
   end
+
+  deny_network_access!
 
   def install
     system "make", "all"

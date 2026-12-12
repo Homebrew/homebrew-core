@@ -7,7 +7,7 @@ class Reckoner < Formula
   head "https://github.com/FairwindsOps/reckoner.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a58bd947342b93935fcc1317e95778a062072ee2a2ea2cb00938bb409f9d55d5"
+    manifest_sha256 "7c7f1aa9ce6b3d937805319d5171f9fde8669dbb3e4c69705bfaa6f8ab6fe9b9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db4a2d09d46770f7857d3a71812461e8b930c5e652d65266e05950631e7f4d90"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db4a2d09d46770f7857d3a71812461e8b930c5e652d65266e05950631e7f4d90"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db4a2d09d46770f7857d3a71812461e8b930c5e652d65266e05950631e7f4d90"

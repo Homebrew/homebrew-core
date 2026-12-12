@@ -7,7 +7,7 @@ class Mussh < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d0d027b08f0a3aba41ae603364be7231d6817b3f354e157175dc6257c080fe36"
+    manifest_sha256 "d4b4094928c4297ca41421690cb2c77db6dde98e5a538385d1b9638bae7c70fb"
     sha256 cellar: :any_skip_relocation, all: "2aef0306d0c39460009d42553effebd0aca77dd7c76489323e13f95ecd76b17e"
   end
 

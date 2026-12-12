@@ -19,7 +19,7 @@ class Qtquick3d < Formula
   end
 
   bottle do
-    manifest_sha256 "5d35cb5f9b3a469e3561f52974dd260f7f6a12aab3d3ba4e52c3b90f6967c1a5"
+    manifest_sha256 "667a891fdd7034176e650fb790357b45ed78d3f5982a543262228bcf5385edd4"
     sha256 cellar: :any, arm64_golden_gate: "4606c484e87e12384ef17c2faa8d48277419f4964327d2742a1584b2de146f07"
     sha256 cellar: :any, arm64_tahoe:       "44196ca9ebf51e9362d76806611ab6682b008e1c0a9af6f6180355bcadd60d19"
     sha256 cellar: :any, arm64_sequoia:     "ee2ffdf2884cece69d33f6895adce03bb18365c72700d9ae65e635e713540a6d"
@@ -44,6 +44,8 @@ class Qtquick3d < Formula
   end
 
   conflicts_with "qt@5", because: "both link conflicting binaries"
+
+  deny_network_access!
 
   def install
     rm_r("src/3rdparty/assimp")

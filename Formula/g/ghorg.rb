@@ -7,7 +7,7 @@ class Ghorg < Formula
   head "https://github.com/gabrie30/ghorg.git", branch: "master"
 
   bottle do
-    manifest_sha256 "df7f5321913d587ba528eefa166befb4645a342ae80179aab458f24d97b0073b"
+    manifest_sha256 "4ea0324b04470accdf06010f578149173f1564f143afdab7ff152db171e5e5ed"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e334ce715a602f459d319ffd2b3a54cd3ee83c5a84e869674644c1c39fef7a2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e334ce715a602f459d319ffd2b3a54cd3ee83c5a84e869674644c1c39fef7a2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e334ce715a602f459d319ffd2b3a54cd3ee83c5a84e869674644c1c39fef7a2"

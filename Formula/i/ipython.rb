@@ -9,7 +9,7 @@ class Ipython < Formula
   head "https://github.com/ipython/ipython.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4afc15bc345d56dc4735c075a1b1e4743fb629f711bbe5a073bb3b9a6e688407"
+    manifest_sha256 "5e7ab56775998424ed679feadcf5600a7c0cc187b7f9cf9d14797dfa06d61cdb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9e1f243c33717760661b5a9386494403e5c2e674ccddcf653d77b1d06330f7b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b84a07ab59e8ad08215324235820cbdc644d72860de5a9a44af9d5a09ecfb9b2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4488e5d1abb0f318ec00c9742af5c81e6faf0c90c5612f42e0b8915d952192a"

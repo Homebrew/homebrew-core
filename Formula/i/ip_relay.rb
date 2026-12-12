@@ -12,7 +12,7 @@ class IpRelay < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "ad5f86e18f6349bc3572c27681662c499dabf1e7dddcc7bdbc113108261bed5f"
+    manifest_sha256 "3d6a5f05c2335312e929b82a8704d140e1d968c137b07c7073b66260117d6300"
     sha256 cellar: :any_skip_relocation, all: "ea932a50ad3b1643e87dab5b41be2a75c2ac1f22392930e1cf3f05e85beef8ed"
   end
 

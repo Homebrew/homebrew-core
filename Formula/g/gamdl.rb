@@ -8,7 +8,7 @@ class Gamdl < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4039d601cea25b03489d74fd24bd8e2129fa6fe8eab0539b71d43f48eeaec213"
+    manifest_sha256 "1fea5320ac58aa511b28d910e62eb9f6f8b202baa9e3f22751f6702f05fde24b"
     sha256 cellar: :any, arm64_golden_gate: "df4faa05b333564e2f3d36f5c24244b511a2d3be6e3609a2a73fcc5313e256ba"
     sha256 cellar: :any, arm64_tahoe:       "2d29e27216cf63196dd96c86be4c2d23cf3d25ff3d9a371e9304ff4a2e3274f4"
     sha256 cellar: :any, arm64_sequoia:     "eb4bcded49673c9f8270b226b8d1415600eb8befa0227908cf6ac31d4e88eeb8"

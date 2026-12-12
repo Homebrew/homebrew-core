@@ -7,7 +7,7 @@ class Chawan < Formula
   head "https://git.sr.ht/~bptato/chawan", branch: "master"
 
   bottle do
-    manifest_sha256 "88c8e5d7c4c6a19702ac104405d0264764057145b77e3962c0ee177db9231e44"
+    manifest_sha256 "52001f26477ac4d3e5db5608b6076cfc99bc378edc18e195b2c8c6ec92bd2481"
     sha256 cellar: :any, arm64_golden_gate: "351bbd422250cf400bb738661f063ab5a84698e512a7b7d0eb05a666949f77b6"
     sha256 cellar: :any, arm64_tahoe:       "ad5c97abdea697bffbe7c1aeb15d2d680492282a55869b12c7a22e5fc46b33d1"
     sha256 cellar: :any, arm64_sequoia:     "dee69498a13c662481a1bcc58b091fe587faf1a0e198a03a374e0de27e8cc378"

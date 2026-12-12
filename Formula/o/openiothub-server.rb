@@ -8,7 +8,7 @@ class OpeniothubServer < Formula
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    manifest_sha256 "defc64bfbba1bd21743fa9e1ee8b3c2ce6b5fe510bb7669f9a3b2aac37e96867"
+    manifest_sha256 "4ff8422b27b77d8fcf2b3ddc9dd3fd370d168c113cdf47e1421c920f9a91f83c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"

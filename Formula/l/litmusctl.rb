@@ -7,7 +7,7 @@ class Litmusctl < Formula
   head "https://github.com/litmuschaos/litmusctl.git", branch: "master"
 
   bottle do
-    manifest_sha256 "10cbf7c7b184e3b9fbb6010680949bbf3237895fa0431bd38073b31a6d1e3ae4"
+    manifest_sha256 "f2ab06b771e26e1f036ac764e9305e5c5d60bac4babe1950cbd36ea32a8dbd14"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d79030bd5dd8f034c4806cff51d6c3617ee88e8455328fc2545c319d0607d2f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d79030bd5dd8f034c4806cff51d6c3617ee88e8455328fc2545c319d0607d2f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6d79030bd5dd8f034c4806cff51d6c3617ee88e8455328fc2545c319d0607d2f"

@@ -7,7 +7,7 @@ class Jsmn < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "464ec2e3c088c36e3e2c4db711b54b58b49fd1e378c8c59700f404f9c81b112a"
+    manifest_sha256 "37d62b75797ecba1c95c796cf254eb15004c651db53644424692fb7213b5bf4f"
     sha256 cellar: :any_skip_relocation, all: "14d421cf40a85a3edc9d909bf6ea5be806deee891e3f08b086292f1c1a9eee57"
   end
 

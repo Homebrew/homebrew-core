@@ -7,7 +7,7 @@ class Gpk < Formula
   head "https://github.com/neur0map/glazepkg.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e13ff32d98e104cc8a704e2ef5ea902b8ce97457ba991dd8faff5a747e171a71"
+    manifest_sha256 "a631c6c1208fab65a6da053c1123b6479afad4e7f1d90a8ad67b193fb80e9998"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "320f58ecc79cd744b3740ec8b7ecfbb477cd2a408cb0efb02cccb7c75571fb40"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "320f58ecc79cd744b3740ec8b7ecfbb477cd2a408cb0efb02cccb7c75571fb40"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "320f58ecc79cd744b3740ec8b7ecfbb477cd2a408cb0efb02cccb7c75571fb40"

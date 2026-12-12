@@ -15,7 +15,7 @@ class RancherCli < Formula
   end
 
   bottle do
-    manifest_sha256 "d70175efd5d07bb4f1994cdb66b15def56f7891497611686d5c8d93d1894fbd9"
+    manifest_sha256 "bd1bc8be8a3eada88eb8f51675ceadf482daa552cf24ff1d7a1777507f72106e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8695443bbc69ed2c845e543c012a9370007a1a74eafb830bce08163f9e8c05c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ede956e6e6acf0159831d6aa1ee9ecba36b3bdb0a922caaec55c4a3447f3b86c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80a298d2eb207c77aa794e6def2901bb79d97ebe6203b25dd4d8fc3cd2d4ed07"

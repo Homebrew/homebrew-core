@@ -7,7 +7,7 @@ class Swiftdraw < Formula
   head "https://github.com/swhitty/SwiftDraw.git", branch: "main"
 
   bottle do
-    manifest_sha256 "595c42b9cc1420e35a00c67e81a9a4573567dcfd77a18477ae42ce066a061339"
+    manifest_sha256 "de66022786f6b9095e6144d8e15fd179f73b653ad8f7ade335357c32530bdb1d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dd3fea325a7db10ba1386992c116a58babf932b74f78c1ef5b4446531d699b9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "215f5b37cdb1e68c4657a19cef780a522fddc7b9a0a38754fc4694412e03d382"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34afadfce33c540d3bde09516a5b6a1aeca986c6f1c75120e61393937e0871a5"

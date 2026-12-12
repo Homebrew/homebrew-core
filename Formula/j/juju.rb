@@ -7,6 +7,22 @@ class Juju < Formula
   version_scheme 1
   head "https://github.com/juju/juju.git", branch: "main"
 
+  # Upstream releases can use a stable version format (e.g. 1.2.3) but be in an
+  # unstable channel like 1/candidate, 1.2/edge, etc., so we only match versions
+  # in a stable channel.
+  livecheck do
+    url "https://api.snapcraft.io/v2/snaps/info/juju?fields=version",
+        header: "Snap-Device-Series: 16"
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :json do |json, regex|
+      json["channel-map"]&.filter_map do |release|
+        next if release.dig("channel", "risk") != "stable"
+
+        release["version"]&.[](regex, 1)
+      end
+    end
+  end
+
   bottle do
     manifest_sha256 "fceb790df0dd9c4337f6b3217c170e6ab9dd74e759b72d9f02647a0179766ef0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bca0aee25a51eaaf42834148e634e61912b7271c3c93d2d45eb8b876a288d8d"

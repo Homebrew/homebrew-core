@@ -1,18 +1,18 @@
 class Fence < Formula
   desc "Lightweight sandbox for commands with network and filesystem restrictions"
   homepage "https://github.com/fencesandbox/fence"
-  url "https://github.com/fencesandbox/fence/archive/refs/tags/v0.1.68.tar.gz"
-  sha256 "e8a6dc03cf8e01f1ec18baa237c39c23971c51776e1c352cc16b2481f23b42b8"
+  url "https://github.com/fencesandbox/fence/archive/refs/tags/v0.1.70.tar.gz"
+  sha256 "197bc9c0ba83809a2bb1d0f69e0a94ed70b6ab9a209794b8e2a977e5a5480a38"
   license "Apache-2.0"
   head "https://github.com/fencesandbox/fence.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b95c174fcd313b21314484cb1ec78f4b570a695f2070a8dbfbcaeb99d2764c92"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5488336bb96c7d424f3f81cc52e2305a58aa4efb86bcb57ba0d91e9c14499df"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5488336bb96c7d424f3f81cc52e2305a58aa4efb86bcb57ba0d91e9c14499df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5488336bb96c7d424f3f81cc52e2305a58aa4efb86bcb57ba0d91e9c14499df"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dfc01f6378b95c6df8ce74c4153c688f1589549496677e69c707dde38bbcd68c"
-    sha256 cellar: :any,                 x86_64_linux:      "7e546e35dff5c5685c8e29db27f184c5e9026a421d527a33add1ebd5118a108d"
+    manifest_sha256 "8494aa8e4bf6a233c58be39d95531cad53f6c2b99aa5881cbd8c0cf7913dfd15"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50eeb86c83581363f3714e9a0e87215ed62918275fada4dd0504aa60f44da70d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "401e272cc99889ee5c4fb1bc875ec66ad0eed51db38a15993d483c38c18c15a9"
+    sha256 cellar: :any,                 x86_64_linux:      "8532cc7d02fd82570c2c312c5af69a61a96ac632c6d116d1a561380e3faaacf1"
   end
 
   depends_on "go" => :build

@@ -7,7 +7,7 @@ class SequoiaSq < Formula
   head "https://gitlab.com/sequoia-pgp/sequoia-sq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fc0bf8eb68f9615c521ce7871d9f0e5c27bc352e8ed6d4184d13cc4f270c8407"
+    manifest_sha256 "bc3d598277173ac018d419689fdbb40062e3ba589af87bbb739a63dfd28566c2"
     sha256 cellar: :any, arm64_golden_gate: "677a97d0480c29692bde9b13e3d29163340367e6e12eecad0627070f4f806bc4"
     sha256 cellar: :any, arm64_tahoe:       "909e63eb01c02904e843d8e576848f37db6776787dbdce202d89ebb6a3930856"
     sha256 cellar: :any, arm64_sequoia:     "76f0c91b25416971d230fbc1801e25804b0c58f6662e9b2a1d9d5751ec3ee16e"

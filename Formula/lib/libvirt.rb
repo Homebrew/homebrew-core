@@ -13,7 +13,7 @@ class Libvirt < Formula
   end
 
   bottle do
-    manifest_sha256 "83f4d830c054092c12f90fe77516083e41ee6205d31adc3698e63ddf7a10bd83"
+    manifest_sha256 "f37fcefdf859778e94796255758175d0c3b1732bfbbe9595b3e90c78b5d5ee10"
     sha256 arm64_golden_gate: "3b3beb9d52e9c881e2c46fd8c926be742b9d1c8c18b9b3b181616c6ec52a691c"
     sha256 arm64_tahoe:       "0c5daa608d6c878ef9806822a814483e456b0e99500d0594a45f568ea07ae8bb"
     sha256 arm64_sequoia:     "3d8ec21506618e6d7006e95655b1205aed199a5c0116e2951ec8c741fd69b4e9"

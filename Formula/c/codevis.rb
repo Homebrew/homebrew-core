@@ -7,7 +7,7 @@ class Codevis < Formula
   head "https://github.com/sloganking/codevis.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cb936a5752df862d13d0e5f9a038c09386a81d051b336c7fdc97fe25ddb4e1ab"
+    manifest_sha256 "2e84c9e657b390faf1fd77bcd583f38c7ba5e752c12b7f9db98a290d3da69111"
     sha256 cellar: :any,                 arm64_golden_gate: "c819f1e3e3753c413fabe730f93a994089f0dd4772c1aa28410858330152aab3"
     sha256 cellar: :any,                 arm64_tahoe:       "b343098901a405f0c2b847cb154a759404fb0959aad0ce0acae6041394190b79"
     sha256 cellar: :any,                 arm64_sequoia:     "809aab83526ed594b872942f4edb8cdae2530d7f9abb37fcf148690bf37adbe0"

@@ -11,7 +11,7 @@ class Iconsur < Formula
 
   bottle do
     rebuild 8
-    manifest_sha256 "f40fbbd14b554984727d1e9d18edf279778b37ad83eb888d307e46604eae6fc2"
+    manifest_sha256 "9a8839643e00a636e939000a7ee87ea339a06848ef48b2648a890a8bcdc8c9e2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95a57fd84529fbaa169051164999120c9ee2c5b0aca6345517933afc631d8900"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f38016959ef7350e1a48d4648786df6a7d879c3ff95a81907b6319c2c071ddde"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b59a779c2ede888dd03a5b8f50da0d2f821661c65af3443cc5a9e4b8abd9940"
@@ -49,6 +49,8 @@ class Iconsur < Formula
     url "https://files.pythonhosted.org/packages/30/50/55a8779d35f1f86d795264cbd6fe62e35b2cf4fb8343fc888e99268c988a/pyobjc_framework_cocoa-13.0.tar.gz"
     sha256 "bb7a23941fc8d7866578dbc84e56140efd343a1d28510f530dd1dbf80807daf4"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

@@ -6,7 +6,7 @@ class Fcgiwrap < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f23e71047dd6261b6415cdaa7789202ad8cebfbc420310d3c740449be23b6415"
+    manifest_sha256 "42708d53d4a1018022e987bce08c286824a6ee1386db960cfd2a064b730c4288"
     sha256 cellar: :any, arm64_golden_gate: "ad450fee8f2cda1d053086fb58442aaf4cd11e84d2124acbf862e73c7464e5ec"
     sha256 cellar: :any, arm64_tahoe:       "6798c9702b7d1adc859d013c24cb53c180054974f8d6114eb5fd163eee633f2c"
     sha256 cellar: :any, arm64_sequoia:     "d6b298271744f6655bc029fd568f4cf102db121ea62290382688455324b8ccee"

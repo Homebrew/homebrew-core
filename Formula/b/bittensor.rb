@@ -8,7 +8,7 @@ class Bittensor < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f1c2d11e9e2fa55b023065f1d8901d33390ed781265c5e29d745e4cc30863065"
+    manifest_sha256 "89e838f2affa3c66f34bb2a75140e3c8e752f9ca9d008218e288963d7034c70a"
     sha256 cellar: :any, arm64_golden_gate: "ecc5d13a66db69a33aa78353be2949c911d44235983e07c12e064bf5052a4db4"
     sha256 cellar: :any, arm64_tahoe:       "995dc0da459c12e73f1ce38ce02d667f3acb911a3f0164afe569acf6316dcb0c"
     sha256 cellar: :any, arm64_sequoia:     "c8ef3f195d673b0987a3f3b3ab63529afe3d4eef5b08eec0e16d485de977374d"

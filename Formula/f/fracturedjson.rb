@@ -12,7 +12,7 @@ class Fracturedjson < Formula
   end
 
   bottle do
-    manifest_sha256 "736e8e4332693bca32df8c75bd31d85adf7b995eed90c6d5c92978035b57e006"
+    manifest_sha256 "7a8cf6a7c569940cc9a0f9e20dfa4778a954b5325e80133dd83d57ac9e318a68"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a57edd5e053e55f2d6bab72a0fc3dc4c4239953cd8380946a72a574dd6df8bb"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35921d7848b5894d982076ab05db4247d750c1198f0d5bce3b4d64ba84cd25db"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0545a795ac385f38f7b46ac4ad48987426e807ea4181532cb80afa099dd26f7"

@@ -12,7 +12,7 @@ class Asdf < Formula
   end
 
   bottle do
-    manifest_sha256 "809dc5022897dbcce8b85165e75c7c835e5edda90206d18ce1cbf726f3e93ab7"
+    manifest_sha256 "5bb88c08613194a6dea142abd7ec2b43cf20c2e3bfd6ed492daf7b1069545aa8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11395793631019858ca30d90a18dc1a91d2d73312d01365488d03f8c3a641fbd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11395793631019858ca30d90a18dc1a91d2d73312d01365488d03f8c3a641fbd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11395793631019858ca30d90a18dc1a91d2d73312d01365488d03f8c3a641fbd"

@@ -9,7 +9,7 @@ class RobotFramework < Formula
   head "https://github.com/robotframework/robotframework.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3e4aafe3edaa566f97578d077a4169932643472211c661f81e025fe654b34fcd"
+    manifest_sha256 "e78232681ceac4447d3349e07a6c42461f8c4de0f5c37db44cd2bd4f05cf9798"
     sha256 cellar: :any, arm64_golden_gate: "a6ac2bd083c63d3bc9291ad8dbbee34197aae66112c503afd6b332bbd327055b"
     sha256 cellar: :any, arm64_tahoe:       "bbaa8ee5362c7054700efec184a1f821bb594a82f5599cbcb3e6562321618009"
     sha256 cellar: :any, arm64_sequoia:     "b84e0673a31217d92a2a77afec4e08bf0094fa9660c7f79b554af46454aa7399"
@@ -160,6 +160,8 @@ class RobotFramework < Formula
     url "https://files.pythonhosted.org/packages/c7/79/12135bdf8b9c9367b8701c2c19a14c913c120b882d50b014ca0d38083c2c/wsproto-1.3.2.tar.gz"
     sha256 "b86885dcf294e15204919950f666e06ffc6c7c114ca900b060d6e16293528294"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

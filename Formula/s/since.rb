@@ -13,7 +13,7 @@ class Since < Formula
   end
 
   bottle do
-    manifest_sha256 "865044809d86ff99a76ecd759b284c01e9166e26f0b687c20c565015f0979577"
+    manifest_sha256 "097155f1f64274fd57049a2e55f45bb4f5e35c023f65480ae53cb85eb2940cb5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "466b9173aa904cb8272c5cad107c971d58f0171659f1fa6fe755279652d4336b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b463dd2eefbe33098ec0a7d4b1f98e186559a7d14d54e3ac5922873f871f6364"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07893929437e39dacfc617af4ec38af1153bbd8a3655992293b1ac8c415ac240"
@@ -28,6 +28,8 @@ class Since < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "e0686ce3cedc670157058d0c768236fd2276290197884ab1759aeba4f60789fb"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "db033c09d09fa627dd0d98d52a4b32231a6f696f925c77b0c91d7b8f057ea3f4"
   end
+
+  deny_network_access!
 
   def install
     bin.mkpath

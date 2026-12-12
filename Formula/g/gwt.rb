@@ -11,7 +11,7 @@ class Gwt < Formula
   end
 
   bottle do
-    manifest_sha256 "fbc5c4803c2e517cd66c84c7ac0c31f8a70b4c54218b6c5794244fe56df3c430"
+    manifest_sha256 "b731de46c20d15cc68cd6af9a7044029d0032d9c829522e8babdd3ec03ab13df"
     sha256 cellar: :any_skip_relocation, all: "d14dc605a4b0a4628bb6b2df67684e850e32f7fa02cf12c1da4559fcaeecc189"
   end
 

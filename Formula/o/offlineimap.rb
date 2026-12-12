@@ -10,7 +10,7 @@ class Offlineimap < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b53cf840bf584baeff2e118907d3e660442b491d9177fd1a41446de127833ee5"
+    manifest_sha256 "1072263ffd5e72a92a51baf39f9d3303edcd36bdabe4ad9a8c7b185247e39d65"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0d3d932cae022ceb4e9f25f4d3d71e79710779e9a7fcb12bfdbc68aa8a21877"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0d3d932cae022ceb4e9f25f4d3d71e79710779e9a7fcb12bfdbc68aa8a21877"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0d3d932cae022ceb4e9f25f4d3d71e79710779e9a7fcb12bfdbc68aa8a21877"
@@ -72,6 +72,8 @@ class Offlineimap < Formula
     url "https://files.pythonhosted.org/packages/f6/4b/24f953c3682c134e4d0f83c7be5ede44c6c653f7d2c0b06ebb3b117f005a/rfc6555-0.1.0.tar.gz"
     sha256 "123905b8f68e2bec0c15f321998a262b27e2eaadea29a28bd270021ada411b67"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

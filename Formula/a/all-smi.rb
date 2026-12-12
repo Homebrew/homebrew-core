@@ -15,7 +15,7 @@ class AllSmi < Formula
   end
 
   bottle do
-    manifest_sha256 "a11e1413751b1bd3ef5aa8689fa86ba248d0e64dc0253b5948c9cf79ac820a94"
+    manifest_sha256 "16aba73b1137e0a715ac58de82c516a2085ba4768b59d530dc527da8d23f3290"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d669a5ce76d8749f28ef334a23e4a5033016f8824f34a7f7cbe03d9796babc1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc45957eeff9d62714713d9129db92bebed63db8af3c07b411ae884b2755701a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b3994ee8f4982a4068c07a0b279460a687cb42d0c3e1c2e15df19c58bc22e139"

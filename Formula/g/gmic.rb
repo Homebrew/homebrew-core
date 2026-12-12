@@ -12,7 +12,7 @@ class Gmic < Formula
   end
 
   bottle do
-    manifest_sha256 "bd3612ecd3c10054767a3071e42eab834637344f0b5513cede3a3520e639eabe"
+    manifest_sha256 "b07b6d5712c319007cf6521483ba6ba968ddb52e9193b08f3b82873b18bc40ed"
     sha256 cellar: :any, arm64_golden_gate: "97e94048dcd683a4d946ced57cbee57ae271730ae432d9d7feaf46ef04aa4479"
     sha256 cellar: :any, arm64_tahoe:       "23b73ad4418a38c9e7a1c49de8d294758c93608f641eed67121ea9f3d5a5fa02"
     sha256 cellar: :any, arm64_sequoia:     "b28d439313a862a1ca20f4ff47126fd9e3c7fcff37b0e4ebb9d2972e5aed1fe7"

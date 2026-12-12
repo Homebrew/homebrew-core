@@ -8,7 +8,7 @@ class Jc < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "52461d529c94825f6f131dfba0a3984b3ac189f9c83581a4234cfe7497b3fda4"
+    manifest_sha256 "953e2a92a364efbc1e13b56be0f7ba655fa165511294646dbc50a52c58578041"
     sha256 cellar: :any_skip_relocation, all: "565dd88a98c0333036935935dfa83ac0ebd8bbea63cb0501ca6b80b7cf0982b2"
   end
 

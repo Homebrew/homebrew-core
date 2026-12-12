@@ -15,7 +15,7 @@ class Tinymist < Formula
   end
 
   bottle do
-    manifest_sha256 "3bc3fd7a7fe805e2e26c3d2af5118d93f68379af8d1fca68c2740b5f3f1c3258"
+    manifest_sha256 "f15a0dab8643568402ceff4c1acfd88f601667dc41df4ad9120b5c040c239f04"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eca2127682217b5ce94d64732af0071439d5bca02e2624d41e6051f8c43ab1fe"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52f2ef1f4cf943a92f505e5aba1a153d22c4dc653098cb1a77558c5f29f0cd5e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85934238a9aaff4ad57eb031a221b920f53aecefa3d111439b9e38afb00fbf42"

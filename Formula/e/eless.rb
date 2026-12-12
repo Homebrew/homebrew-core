@@ -7,7 +7,7 @@ class Eless < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "eda79796624cec1cb67346b4dc653f5013c0b7ab03cb61f4b5a13b7f0701ad3d"
+    manifest_sha256 "86ed7846b3491064d0f9b28ef21b135b4bf743202d1c2e9b6e0002076e32d93e"
     sha256 cellar: :any_skip_relocation, all: "562c9ae16a0fc87aa6752e240e261fa0634f908867f19d716846dceb43ecc72b"
   end
 

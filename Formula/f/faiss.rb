@@ -12,7 +12,7 @@ class Faiss < Formula
   end
 
   bottle do
-    manifest_sha256 "f32a6691cfa925700b799195bb2093acdb50229bf59e9bd2f73ee4610ba642ed"
+    manifest_sha256 "0fa8d9e60b7c6a29bda693ad26a4a9653e0118035ca1ddc49228e092e5c1c2cd"
     sha256 cellar: :any, arm64_golden_gate: "9bce01ac6c21d21034e18e154bdf3974526278688a8e559a86adfc53a5f501b3"
     sha256 cellar: :any, arm64_tahoe:       "1367eeb32f06b5b35f5624fa54b55aae1d41129922c0fbf1871c5d61d32ec9a0"
     sha256 cellar: :any, arm64_sequoia:     "fd420265628ffcac1d9d081472fcadc67512eeeb6f5166205d29eae4e7d85ff2"

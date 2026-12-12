@@ -16,7 +16,7 @@ class Libdex < Formula
   end
 
   bottle do
-    manifest_sha256 "ef46abe44f6135c6bbb079625a7ca04ef6bbb68e522485d2a73d76c37d610f9a"
+    manifest_sha256 "37000fc9ed4d7d01c04f2c002243aefa0974228955a2bae2b91237fe0c6370c6"
     sha256 cellar: :any, arm64_golden_gate: "6d8fb6254c7d3dc1862519ff9c6cb35ba9f81edbbc3891d43d528870d23ba0cf"
     sha256 cellar: :any, arm64_tahoe:       "694d3502c8b672418b1b01deae6dd1b0a6239a2fe1025c9923c8e5aeabca4ce4"
     sha256 cellar: :any, arm64_sequoia:     "5186f89cbd5883cb190f968d0a427e6a162ef5faa64265b8ca9470008d8742b9"

@@ -12,7 +12,7 @@ class Lld < Formula
   end
 
   bottle do
-    manifest_sha256 "1cfc628dc5dc71a72672170624329244acea86b1416b2db4be8be719d6df74b0"
+    manifest_sha256 "5d18d3d94cc6bd7becfeee47f285ff288d14170781a83b37c736358d019400ec"
     sha256 cellar: :any, arm64_golden_gate: "c94ec247585904a896acf825fcc12bf58a22f0f628a8af0680c01a9fd1dfeeec"
     sha256 cellar: :any, arm64_tahoe:       "e4ea9414f5016fa815661cdedc81f248c53718342842f41f32ae64cf47fcce9d"
     sha256 cellar: :any, arm64_sequoia:     "e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91"

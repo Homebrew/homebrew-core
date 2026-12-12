@@ -9,7 +9,7 @@ class Gptme < Formula
   head "https://github.com/ErikBjare/gptme.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b76b6ee13d6d31b1cfb770ea36934f23c0b1b26d415651a7edf25ec13ebbcfde"
+    manifest_sha256 "f9b3617953dad12c1026566821fb53ead0e18d55e96b85300b230017ce32a78f"
     sha256 cellar: :any, arm64_golden_gate: "cf58243d7cfbc659afddc5025b32a261439609258564a7ccfa2f6e9c067b3f71"
     sha256 cellar: :any, arm64_tahoe:       "80bdec152468dcc17fd1f624d6ccab244ac900ed5c60cbc8e632e8f057d1555c"
     sha256 cellar: :any, arm64_sequoia:     "a05212a527b8f4104193a584f1358b95cc5a3be2bf5bd57b7a155ea7af3029e8"

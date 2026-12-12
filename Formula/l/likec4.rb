@@ -6,7 +6,7 @@ class Likec4 < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "379a8ef640abc96468593842796194555ba7fe87986833686da0fa771bc105db"
+    manifest_sha256 "ba3645a8e1d3fa5ff598002b195dd8fa3b21ebf447e09bcc3b6d121246944e06"
     sha256 cellar: :any,                 arm64_golden_gate: "da03e66527c4acd001aff966b682f6837db125a07e5c484bae098c35644ec1eb"
     sha256 cellar: :any,                 arm64_tahoe:       "da03e66527c4acd001aff966b682f6837db125a07e5c484bae098c35644ec1eb"
     sha256 cellar: :any,                 arm64_sequoia:     "da03e66527c4acd001aff966b682f6837db125a07e5c484bae098c35644ec1eb"

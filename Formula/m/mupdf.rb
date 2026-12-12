@@ -13,7 +13,7 @@ class Mupdf < Formula
   end
 
   bottle do
-    manifest_sha256 "a96537f85740200d4477597d8824c2c6c51678c8b0000d0dff15b42684de27b8"
+    manifest_sha256 "fb508e81b3778136e7e1a797a485a77757bf062519fd328614a75ec79189febc"
     sha256 cellar: :any, arm64_golden_gate: "9f468890b31b6d70ec1731d8101cb8bd70ef55d4e85dd586a8a9f4fbe5e42633"
     sha256 cellar: :any, arm64_tahoe:       "c20b39c28ced27d53b3452884faabacba4f85353d084a284e77aebc61d73ac1e"
     sha256 cellar: :any, arm64_sequoia:     "aafde4689f6b40e1ac44bb3386e71f020f124df5e12acde49db33041cbb49a54"

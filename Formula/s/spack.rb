@@ -12,13 +12,15 @@ class Spack < Formula
   end
 
   bottle do
-    manifest_sha256 "9add32e6f181a0ab8871ce06f70d75f4807507598a5d9c487b32ead30644ad30"
+    manifest_sha256 "6d78c23e4b7164966107b30074ab04e820cbd7ac889a2d566a8ed750796b9ece"
     sha256 cellar: :any_skip_relocation, all: "c0e8b50cec114b263a4b2afecdfd0157cb667fd78388fcec44eed4a5deeafc98"
   end
 
   uses_from_macos "python"
 
   skip_clean "var/spack/junit-report"
+
+  allow_network_access! :test
 
   def install
     # Remove Windows files

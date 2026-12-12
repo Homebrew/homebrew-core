@@ -8,11 +8,13 @@ class Plenv < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e81e4aefe0fc43b09660341c7fe902f17b6f08f2f2e3f62c8746d0654a70537f"
+    manifest_sha256 "fe980eb0b2ad5760eddf19083ab0c7daa34d209b0142db28922d0b8452435e7d"
     sha256 cellar: :any_skip_relocation, all: "5a0466e4db621c88c365d43a2833a11f9fb5c8284c906b34e2d8d71365370d31"
   end
 
   depends_on "perl-build"
+
+  deny_network_access!
 
   def install
     prefix.install "bin", "plenv.d", "completions", "libexec"

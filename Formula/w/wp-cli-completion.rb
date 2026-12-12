@@ -7,7 +7,7 @@ class WpCliCompletion < Formula
   head "https://github.com/wp-cli/wp-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e04f6f374de22708c42caf9c271fd127d105009d1cc8f8be895145736dea1b47"
+    manifest_sha256 "f4ea56e948f7782598600a76086f076a15781568cf448eeef851548cdd2e3af0"
     sha256 cellar: :any_skip_relocation, all: "6a5dcd92dc448240751c975adae11b9a9d2ca97f5c6fd3a706deb0312132e82a"
   end
 

@@ -1,8 +1,8 @@
 class Mpc < Formula
   desc "Command-line music player client for mpd"
   homepage "https://www.musicpd.org/clients/mpc/"
-  url "https://www.musicpd.org/download/mpc/0/mpc-0.35.tar.xz"
-  sha256 "382959c3bfa2765b5346232438650491b822a16607ff5699178aa1386e3878d4"
+  url "https://www.musicpd.org/download/mpc/0/mpc-0.36.tar.xz"
+  sha256 "5994b855611f1dcd40f91791a2c3e29214d77e5726bc57625eea4e68aa774c88"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,18 +11,12 @@ class Mpc < Formula
   end
 
   bottle do
-    manifest_sha256 "775b647569596f7820a1817a3c1e4b2438416e51a0d6c3e6f86010fb6c1358c7"
-    sha256 cellar: :any,                 arm64_golden_gate: "3681d171bea4e291bcfbabaaab3b4af837c7b918d86f835695a1f87be66b5d0f"
-    sha256 cellar: :any,                 arm64_tahoe:       "a325c2d6c27f05beb9fda4c43029512fe2c8542793a3773cf27ac4684f794904"
-    sha256 cellar: :any,                 arm64_sequoia:     "db50052b3d26b915d7dc62a48b0a321a8c7508e1432db97da28d784011b267bd"
-    sha256 cellar: :any,                 arm64_sonoma:      "f1e59f68f047fc8dd086e5e794345af28749a3d2b83e5d922c1245a6f32a1c36"
-    sha256 cellar: :any,                 arm64_ventura:     "331071de8326f5a6fa77df9ccd4c0631935df430e87842561f2879c7c313c06d"
-    sha256 cellar: :any,                 arm64_monterey:    "cf09306f0bc1483fc89e9eaadf2804a451c679d1d2c5df6c22093de692edf3db"
-    sha256 cellar: :any,                 sonoma:            "1dd3c6edc2ac8b09944f66a93a0cd3bad09afda8c0ae03cd6880a4aa62996789"
-    sha256 cellar: :any,                 ventura:           "ff84bbc1db8188aa75c9af29d4c0fb3c46f501c806db958493d84bcf2ee6a9d3"
-    sha256 cellar: :any,                 monterey:          "d3ca1dc058c82ba52016809f097666105535f5346a91b0c3b1092300e6831214"
-    sha256                               arm64_linux:       "0acf954601f5908c4fb4f2488b46f84abbed2759b8189eb237823a80c79adcea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a9195f0deda2f2ec4a6a9863275299136388eccfab23b6d46d682eca7e773591"
+    manifest_sha256 "f1db5148d8ff7def11f028b3182e5e9e6153687ae0be874cb9d8945c597a9120"
+    sha256 cellar: :any, arm64_golden_gate: "3ce77e9e25d9f88373138fcb82614773b080f521c40047cc207c566617348692"
+    sha256 cellar: :any, arm64_tahoe:       "a5c0657d474228c0343666487da079349f1b039ca4be175c9dc1e4dd2202c86d"
+    sha256 cellar: :any, arm64_sequoia:     "da519cad07ad3d2ae4cc4a0da23891a0e4ed87dc7daeccd6cdea7b5130129bab"
+    sha256 cellar: :any, arm64_linux:       "5cfff43e0fb2ce27758fd0e476300ad5ec6eb9d1ae3534ea174818c95f4fc3a8"
+    sha256 cellar: :any, x86_64_linux:      "02312127c3031585025fa9ba53cf6be407e4f441f4b202b2d02939bd25a99d88"
   end
 
   depends_on "meson" => :build

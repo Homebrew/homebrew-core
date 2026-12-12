@@ -7,7 +7,7 @@ class Gecode < Formula
   compatibility_version 5
 
   bottle do
-    manifest_sha256 "925f90113f39604b7349e3abf54665b5bef084dc7d818567f286fb6ae7bb3681"
+    manifest_sha256 "138be083db40265e79a882d36afab46a34ee940629401c2dca1761e2cb8fe53a"
     sha256 cellar: :any, arm64_golden_gate: "63d0b433aa608fdc101dfe3da1eeebcbf42f1ffc61d0535b949c8205d6ec6643"
     sha256 cellar: :any, arm64_tahoe:       "461c353b1c9f9d0068a3f339acde80e44b18ef06c1a606f86fa239ef5bd02dea"
     sha256 cellar: :any, arm64_sequoia:     "653a114056c652a6cf21de2bfc2776940132d2e90d023fefd155efee3902e050"

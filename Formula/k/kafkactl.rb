@@ -8,7 +8,7 @@ class Kafkactl < Formula
   head "https://github.com/deviceinsight/kafkactl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "01da50684f661a17327a1a70ac6f67ea40390a8bc1d377d0aec88ce9e4d77835"
+    manifest_sha256 "bad21cfe962f09e90501c945b2b68d19269316f9e5aae60a6b1fb06e2e76a887"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "61711851afebe757bdf9bc3df4e1bdd2c4120de4909c89e8388e47caac569ef2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61711851afebe757bdf9bc3df4e1bdd2c4120de4909c89e8388e47caac569ef2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61711851afebe757bdf9bc3df4e1bdd2c4120de4909c89e8388e47caac569ef2"

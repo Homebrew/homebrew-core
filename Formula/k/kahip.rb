@@ -1,18 +1,18 @@
 class Kahip < Formula
   desc "Karlsruhe High Quality Partitioning"
   homepage "https://algo2.iti.kit.edu/documents/kahip/index.html"
-  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.30.tar.gz"
-  sha256 "9fe214ba2978951fdc75b3f4f2dc944e3279bb1ddeac32ae097121310b1c5c51"
+  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.32.tar.gz"
+  sha256 "94926d2de179ddbb403754dc44da16196c28691a80ecf253401202d0ff5740be"
   license "MIT"
   head "https://github.com/KaHIP/KaHIP.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f382f9a9e8bb3c37e09989f2a16a426c210ec75fdc6c71910642a7f33ed12958"
-    sha256 cellar: :any, arm64_golden_gate: "bafbd1629a63a7e889be9786839abd25ded4d8d5b0500a4915953bd4c00aef55"
-    sha256 cellar: :any, arm64_tahoe:       "5b609518b6236b398ce070d4b8fd1b6f171964769706f46614481e06175b3a2c"
-    sha256 cellar: :any, arm64_sequoia:     "8746696d57849c67c25666ffaede113633601672cc553ea8f178e7d299f1c597"
-    sha256 cellar: :any, arm64_linux:       "9de736af3757de08c1cd35524c9f93d0faf38aa742c11409950d900e3811dfee"
-    sha256 cellar: :any, x86_64_linux:      "36bf0b44caeae2fda572766f01b8fd661f10b3b140d2c0e135c1a0404faf9c03"
+    manifest_sha256 "ee2cb0203de3a5de4f981b51878ed5dcd1b5f6e468107c01123ea5a845554d3e"
+    sha256 cellar: :any, arm64_golden_gate: "bde589f9834aebe6765fd05deceeb947c719fa411271772b4838d5721772b8f8"
+    sha256 cellar: :any, arm64_tahoe:       "bf0d327f09311bea6d651b7f3d616d89fe80fcc8e3c733493b2f7402953a607a"
+    sha256 cellar: :any, arm64_sequoia:     "47c650b35a2f5725269a91e691df3f088c88ba2a097eac78730308df258f5526"
+    sha256 cellar: :any, arm64_linux:       "0a57ba6945169356d6740e6b71f42e2f05c4aa6c600ac7d89b4b8a68064f3f33"
+    sha256 cellar: :any, x86_64_linux:      "99149a3d685f2c5b67ec39969ccf0ada386f886ad024635ca25fdf0029abf3ea"
   end
 
   depends_on "cmake" => :build
@@ -23,14 +23,6 @@ class Kahip < Formula
   end
 
   conflicts_with "mcp-toolbox", because: "both install `toolbox` binaries"
-
-  # Fix missing `prefetch` in fallback `ordered_edge_map` on non-libstdc++ 11/13/15 toolchains
-  patch do
-    url "https://github.com/KaHIP/KaHIP/commit/bab6e0c2ac6dd47fdc77bf04cd02dc9da49c6dca.patch?full_index=1"
-    sha256 "93961fa87839e824e489d453fe2f2ef743729295c65ddfd84295b386e8827b2d"
-    type :unofficial
-    resolves "https://github.com/KaHIP/KaHIP/pull/191"
-  end
 
   deny_network_access!
 

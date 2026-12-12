@@ -7,7 +7,7 @@ class GitPagesCli < Formula
   head "https://codeberg.org/git-pages/git-pages-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "942d3d9897a732e68fe79f7c723e83f21ca37096d283e0c3518f9b4debf54f1b"
+    manifest_sha256 "7b12828c844fcad6ff84c519077406c19597e3aaac867de8ed5029bacf02d5a9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06aea68288188fe87832ff9ddeeb3c7cffb902b9d35ade290f849c1cfecbedef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "06aea68288188fe87832ff9ddeeb3c7cffb902b9d35ade290f849c1cfecbedef"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06aea68288188fe87832ff9ddeeb3c7cffb902b9d35ade290f849c1cfecbedef"

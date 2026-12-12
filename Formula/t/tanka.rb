@@ -12,7 +12,7 @@ class Tanka < Formula
   end
 
   bottle do
-    manifest_sha256 "065d6a1761930d9389ced837ec3fb61dcc382ed86eb74fa4ca3dc5640eac4711"
+    manifest_sha256 "9e13beb1c26ae06a8e55a0ec189d887c3a16f9193f3b66f743798e9b6bcdbe24"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71e3856dc2fe88150a82631428a2fd3164304cdd5c5c0d15f435a35ac56ee795"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71e3856dc2fe88150a82631428a2fd3164304cdd5c5c0d15f435a35ac56ee795"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71e3856dc2fe88150a82631428a2fd3164304cdd5c5c0d15f435a35ac56ee795"

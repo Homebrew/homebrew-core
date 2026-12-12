@@ -9,7 +9,7 @@ class Mackup < Formula
   head "https://github.com/lra/mackup.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bae3b2ef061b341a4c56b514748a15eecd85723f9082df1f26c9322eb207be98"
+    manifest_sha256 "09ca74c452eeb8495f615fcb7da85b30313d14d34a9c7a8e1676fa41e85874d2"
     sha256 cellar: :any_skip_relocation, all: "6d0aae67c4ddb48abaab98139067e94bc54392d595771508a37844d6d6c86f8e"
   end
 

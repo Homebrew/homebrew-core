@@ -8,7 +8,7 @@ class Jj < Formula
   head "https://github.com/jj-vcs/jj.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c78030b29bed50ddaa4f786f6fc52d962d5a830c79ca879184077944bf408fb4"
+    manifest_sha256 "9863bb634c22682fe3bca37d9924f6d602c29935618df5cbe7018ee098987da8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5609e575abee770467bddc678a293ab45df303048fc9fda60b85e29d55e2837f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac1538951e330bf22226b6df75fa8ded663ef98f169e90b86e409aa90c86be5c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c1a6ecf520ed02246dcd0444f3b00ba01c6aa49987a7ecbc8aa4e560dc290d45"

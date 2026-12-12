@@ -11,7 +11,7 @@ class HeadscaleCli < Formula
   end
 
   bottle do
-    manifest_sha256 "fb7a12179b2e7b6054b343c323ee6e3cbf1eb599f4d68d3c657fc87bcb0c6425"
+    manifest_sha256 "164774b7356f28fbb2bbee417414be8ae7410017d14d6842a2d1cdd0eac0f1e3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d1dcf1460c0080350ff31f767d89a3a33cbe614334c724cf6f59173b53f171a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f3652852edbe58f70d8f852041291406f144bbe615b7c89e0e38cdf277aaeb12"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5be05454fba2ead90d0e8bb010ba9bb798545163af6d113d55ca22da692675be"

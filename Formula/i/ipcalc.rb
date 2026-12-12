@@ -8,7 +8,7 @@ class Ipcalc < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f684f9de6eb96b29f11288819d7fad775fe141f81119deaa84f24edbbb1a620d"
+    manifest_sha256 "f2f8f0bcf5c41edb9a0912cc5c95f8cfb7096b3e747e46c9476bddf17495e067"
     sha256 cellar: :any_skip_relocation, all: "34f1ac1f3130d85231cf0af66acd5d46b21bbdaa9a32153ae71c7d9977c36c57"
   end
 

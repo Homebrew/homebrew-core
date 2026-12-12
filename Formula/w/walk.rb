@@ -6,7 +6,7 @@ class Walk < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f8081014c2f8299a86d097dc0847e5b8bfc27a11007a5a0bc30ee887dbf7e491"
+    manifest_sha256 "f71e99a8cf21b6377fcd92c499b20c26d8d5678caab65df3be33de09674d3e32"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7367d2050ec4bcabe7e857457ecdc234744a42fe1ff1f7c0bc0dc3270c54ab0d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7367d2050ec4bcabe7e857457ecdc234744a42fe1ff1f7c0bc0dc3270c54ab0d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7367d2050ec4bcabe7e857457ecdc234744a42fe1ff1f7c0bc0dc3270c54ab0d"

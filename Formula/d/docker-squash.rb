@@ -8,7 +8,7 @@ class DockerSquash < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ec0b534d0b18a14d18749ff390d681049f4fcf34292a587d2539784787acd204"
+    manifest_sha256 "2112c36f3077d6938f1530ccb4a021d6a413e2b080fcab7c72b9a1fca9d2129c"
     sha256 cellar: :any_skip_relocation, all: "1b43f5d5a4af98262b217c49fad55d560d2ec97da126753e7cfd6e847b292a41"
   end
 
