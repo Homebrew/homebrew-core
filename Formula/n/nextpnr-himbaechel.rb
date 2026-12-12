@@ -4,6 +4,7 @@ class NextpnrHimbaechel < Formula
   url "https://github.com/YosysHQ/nextpnr/archive/refs/tags/nextpnr-0.11.1.tar.gz"
   sha256 "2af682d94abf3f3e116f2fad36dc7db314fa93bfbb185e63619f2ec4f5fe40dc"
   license "ISC"
+  revision 1
   head "https://github.com/YosysHQ/nextpnr.git", branch: "main"
 
   bottle do
@@ -17,9 +18,9 @@ class NextpnrHimbaechel < Formula
 
   depends_on "apicula" => :build
   depends_on "cmake" => :build
+  depends_on "eigen" => :build
   depends_on "yosys" => :test
   depends_on "boost"
-  depends_on "eigen"
   depends_on "python@3.15"
 
   deny_network_access!
@@ -30,6 +31,9 @@ class NextpnrHimbaechel < Formula
       -DHIMBAECHEL_UARCH=gowin
       -DAPYCULA_INSTALL_PREFIX=#{formula_opt_libexec("apicula")}
     ]
+    # Reduce overlinking to xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
