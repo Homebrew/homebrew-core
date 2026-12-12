@@ -11,12 +11,12 @@ class Vsview < Formula
   ]
 
   bottle do
-    manifest_sha256 "e88aa7cadb529bb8f0d1dbd8afebbe6dc4c023842945b1f73d052bbf945422b8"
-    sha256 cellar: :any, arm64_golden_gate: "4bbfafc726497a81075e42808cf89a4bfd728409c147384beab838dde6c996b4"
-    sha256 cellar: :any, arm64_tahoe:       "d95591c60315494a9dce717edb0d403994a7288db40b0d25d0b7a1be32f0647b"
-    sha256 cellar: :any, arm64_sequoia:     "e35af2c151ae4caef0200a2cd79662a304de3e42a8cd041a497d5695ab265b52"
-    sha256 cellar: :any, arm64_linux:       "d368b412f28dc35d74799a276f9a7b600549bb7d37b36155e02adcb511eefa90"
-    sha256 cellar: :any, x86_64_linux:      "ba815b4c6d57a5a0675cc3adaad75a6917d7f20b7eadf3e0dd61af01e7e074e7"
+    manifest_sha256 "a5428712512db2abc2636f5e6e1fa4266e0e4705e158819099bf967b400fac50"
+    sha256 cellar: :any, arm64_golden_gate: "f6b562fb91dc71a13874ad2f4f0450ed876d73a8b9fad4ae1a714f894600ba49"
+    sha256 cellar: :any, arm64_tahoe:       "cfbe3895a4a7428e6ff0d4c8c52539d7c9a2603ef6083f43f8ec9a0cd4b6ca6e"
+    sha256 cellar: :any, arm64_sequoia:     "695ed32e1bae61ea24aa44bb78354282430b0f511d94a765026e76011ab23673"
+    sha256 cellar: :any, arm64_linux:       "cdc035d970362aa01608a5b964a41d85d4b091fe4a8ecf40ec6d78a4874ba883"
+    sha256 cellar: :any, x86_64_linux:      "b59dcf9194bad48bef3b8470f7cb50d646bee3feb82a8fc01fc6bcec07501824"
   end
 
   depends_on "cmake" => :build
