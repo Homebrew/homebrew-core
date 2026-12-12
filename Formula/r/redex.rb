@@ -7,7 +7,7 @@ class Redex < Formula
   url "https://github.com/meta/redex/archive/refs/tags/v2026.09.09.tar.gz"
   sha256 "9bea5953cd1e06f6c32ec913c79c11893624caf621a62f3b4d065a6c77e0988e"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/meta/redex.git", branch: "main"
 
   bottle do
@@ -84,6 +84,8 @@ class Redex < Formula
       -DBUILD_SHARED_LIBS=ON
       -DZLIB_HOME=#{zlib_home}
     ]
+    # Reduce overlinking to xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
