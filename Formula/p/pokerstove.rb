@@ -4,7 +4,7 @@ class Pokerstove < Formula
   url "https://github.com/andrewprock/pokerstove/archive/refs/tags/v1.1.tar.gz"
   sha256 "ee263f579846b95df51cf3a4b6beeb2ea5ea0450ce7f1c8d87ed6dd77b377220"
   license "BSD-3-Clause"
-  revision 8
+  revision 9
 
   bottle do
     manifest_sha256 "9e46e9a76b16afb5ceac750cb1a2cabdc9e1b44130aa2fbc780fa59e8ef949a2"
