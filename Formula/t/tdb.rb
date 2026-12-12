@@ -15,14 +15,12 @@ class Tdb < Formula
   end
 
   bottle do
-    manifest_sha256 "c03e4e466960853bd2cfd447acf5b5a87d34e87c4a0e0d4cc5c6ba8419a3031a"
-    sha256 cellar: :any,                 arm64_golden_gate: "7a3cd8d3aa36ed7af48dcf782a0712dac7782107c50781733d451115b8284ab1"
-    sha256 cellar: :any,                 arm64_tahoe:       "263f2b310f2be1f0aeb5b98357dc28c88fbb6a46d116def650e7a30c05f3608e"
-    sha256 cellar: :any,                 arm64_sequoia:     "73ab9ee5b4a954338efb2cded87651f64984a2ea27b898f4b4f584a8fa3776ea"
-    sha256 cellar: :any,                 arm64_sonoma:      "6036f32cf47d3abf27e88af33bc95e0b00156eb3f1fb8ab9c3a63ed075d1d96b"
-    sha256 cellar: :any,                 sonoma:            "960e975c3de42888b3b658be681a508da6b995997be2b5f7ea09bd7a07d4fd66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d346592209e61e26edf76232e05e41f07deecbb3430e68f0d1bf6658a674b649"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b07d10b7909161e804d6d707d300249a23bb86f9aee2cdf313cf92be772a1f47"
+    manifest_sha256 "27c95d9c409bce91c265aa0c9f962d88707461ba682b2b092bf83d457d8b52cb"
+    sha256 cellar: :any, arm64_golden_gate: "aea5c1bc9203b976b11c0a049cd79560c27c7ea6210221606ecc2f4ff02a019d"
+    sha256 cellar: :any, arm64_tahoe:       "1df9f195ce317ec2fe261109407407645c32c99225334300a077aea3683f4226"
+    sha256 cellar: :any, arm64_sequoia:     "14b22bf5417901d71600a6e93f66fdb1cabc3b654ec44285ae7384f73ca9cf8b"
+    sha256 cellar: :any, arm64_linux:       "2fd02b8b5a9366bfc7699f4f7eac09f346f7bdca95960a01b261c8b20ac623fc"
+    sha256 cellar: :any, x86_64_linux:      "e24f2aa46dd8ba617903fb6e56d49e4c2b4a2f06ee1086095a13fcea991af9b7"
   end
 
   uses_from_macos "python" => :build
