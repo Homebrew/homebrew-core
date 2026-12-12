@@ -1,8 +1,8 @@
 class Ubi < Formula
   desc "Universal Binary Installer"
   homepage "https://github.com/houseabsolute/ubi"
-  url "https://github.com/houseabsolute/ubi/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "bb4c14fd505c55443038fc3ef224b56e84a7730eb754ded6322d8b5521b97bda"
+  url "https://github.com/houseabsolute/ubi/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "d69f20b6ceeb0a116847bddb4a1d06357237238894dc92975ecf51070e7c5742"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/houseabsolute/ubi.git", branch: "master"
 
