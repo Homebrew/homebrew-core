@@ -47,6 +47,7 @@ class Qtwebengine < Formula
   depends_on "ninja" => :build
   depends_on "node" => :build
   depends_on "pkgconf" => [:build, :test]
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15" => :build
   depends_on "qttools" => :build
 
@@ -113,8 +114,14 @@ class Qtwebengine < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # For build-only html5lib. Also adding flit-core to build webencodings
   pypi_packages package_name:   "",
-                extra_packages: "html5lib"
+                extra_packages: %w[flit-core html5lib]
+
+  resource "flit-core" do
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+  end
 
   resource "html5lib" do
     url "https://files.pythonhosted.org/packages/ac/b6/b55c3f49042f1df3dcd422b7f224f939892ee94f22abcf503a9b7339eaf2/html5lib-1.1.tar.gz"
@@ -156,9 +163,11 @@ class Qtwebengine < Formula
     type :unofficial # cherry-picked from V8 but not in Qt yet
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
     ENV.prepend_path "PYTHONPATH", venv.site_packages
 
     # Allow -march options to be passed through as Chromium builds runtime
