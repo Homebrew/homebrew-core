@@ -14,6 +14,8 @@ class Sub2srt < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     inreplace "README", "/usr/local", HOMEBREW_PREFIX
     bin.install "sub2srt"
