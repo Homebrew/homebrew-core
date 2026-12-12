@@ -2,8 +2,8 @@ class Vlang < Formula
   desc "V programming language"
   homepage "https://vlang.io"
   # NOTE: Keep this in sync with V compiler below when updating
-  url "https://github.com/vlang/v/archive/refs/tags/0.5.2.tar.gz"
-  sha256 "1a05f646fba9516ec6307979b282d0cc5327075bef268d40c0ca7d0b887e4f52"
+  url "https://github.com/vlang/v/archive/refs/tags/0.5.3.tar.gz"
+  sha256 "16e8d42bc560657c90729b2cc88f403a5d0361ad8c217343261c8f900953c02a"
   license "MIT"
 
   livecheck do
@@ -22,6 +22,7 @@ class Vlang < Formula
     sha256 cellar: :any, x86_64_linux:      "74c220fb73ed5a2290eb7e600a742a35e1abdc77452f5c44f794f2afb3cee506"
   end
 
+  depends_on "pkgconf" => :build
   depends_on "bdw-gc"
   # `v sqlite` and the new-in-0.5.2 `v bug` tool import `db.sqlite`, whose C
   # header is gated on `$pkgconfig('sqlite3')`. Provide sqlite3.pc so it builds.
@@ -34,15 +35,8 @@ class Vlang < Formula
     # When updating vlang, find the vc commit whose message matches this release:
     #   [v:master] <vlang commit SHA> - V <version>
     # Then use that vc commit's SHA in the URL below.
-    url "https://github.com/vlang/vc/archive/7eb8c54a3843e5107d5af06d7a8c3e928f322475.tar.gz"
-    sha256 "255d5e999edf71dd2786c06a0fdcda47ecfd79d9fde3c9cf7548e36996284f45"
-
-    on_big_sur :or_older do
-      patch do
-        file "Patches/vlang/vc.patch"
-        type :unofficial
-      end
-    end
+    url "https://github.com/vlang/vc/archive/18557c3625aff4d8d11afe56d7a72a275d604ef1.tar.gz"
+    sha256 "02298d71760e8559136a7bab460fefb4e80d235620cf4a4c243010639c5b9861"
   end
 
   resource "markdown" do
@@ -56,9 +50,6 @@ class Vlang < Formula
   deny_network_access!
 
   def install
-    # V's bundled pkg-config reads PKG_CONFIG_PATH but not PKG_CONFIG_LIBDIR, where sqlite3.pc is.
-    ENV.append_path "PKG_CONFIG_PATH", ENV["PKG_CONFIG_LIBDIR"]
-
     # upstream-recommended packaging, https://github.com/vlang/v/blob/master/doc/packaging_v_for_distributions.md
     %w[up self].each do |cmd|
       (buildpath/"cmd/tools/v#{cmd}.v").delete
@@ -97,8 +88,10 @@ class Vlang < Formula
     end
 
     (buildpath/"cmd/tools/.disable_autorecompilation").write ""
+    # Cache of the macOS SDK lookup, which records the build-time `PATH` with Homebrew's shims
+    rm "cmd/tools/v3_macos_sdk_root" if OS.mac?
 
-    libexec.install "cmd", "thirdparty", "v", "v.mod", "vlib"
+    libexec.install "cmd", "GNUmakefile", "thirdparty", "v", "v.mod", "vlib"
     bin.install_symlink libexec/"v"
     pkgshare.install "examples"
 
@@ -120,7 +113,7 @@ __END__
 diff --git a/vlib/builtin/builtin_d_gcboehm.c.v b/vlib/builtin/builtin_d_gcboehm.c.v
 --- a/vlib/builtin/builtin_d_gcboehm.c.v
 +++ b/vlib/builtin/builtin_d_gcboehm.c.v
-@@ -65,44 +65,14 @@
+@@ -127,42 +127,14 @@
  } $else {
  	$if macos || linux {
  		#flag -DGC_BUILTIN_ATOMIC=1
@@ -135,18 +128,16 @@ diff --git a/vlib/builtin/builtin_d_gcboehm.c.v b/vlib/builtin/builtin_d_gcboehm
  			$if !use_bundled_libgc ? {
 -				$if macos {
 -					$if tinyc {
--						$if arm64 {
--							// tcc on macOS arm64 can leave the bundled GC archive symbols unresolved.
+-						$if arm64 || amd64 {
+-							// tcc can leave bundled static GC archive symbols unresolved on macOS 64-bit.
 -							#flag @VEXEROOT/thirdparty/tcc/lib/libgc.dylib
 -							#flag -Wl,-rpath,"@VEXEROOT/thirdparty/tcc/lib"
 -						} $else {
--							// macOS amd64 tccbin only ships libgc.a (no .dylib).
+-							// Retain the bundled static archive fallback on other architectures.
 -							#flag @VEXEROOT/thirdparty/tcc/lib/libgc.a
 -						}
 -					} $else {
--						#flag -L@VEXEROOT/thirdparty/tcc/lib
--						#flag -lgc
--						#flag -Xlinker -rpath -Xlinker "@VEXEROOT/thirdparty/tcc/lib"
+-						#flag @VEXEROOT/thirdparty/tcc/lib/libgc.a
 -					}
 -				} $else {
 -					$if musl ? {
