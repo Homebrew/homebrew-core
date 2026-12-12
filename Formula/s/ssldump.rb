@@ -6,13 +6,12 @@ class Ssldump < Formula
   license "BSD-4-Clause"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "2ee1443f9d2d54a46942abcd32724ab073f2616b7827062cfda70c08802b3a47"
-    sha256 cellar: :any, arm64_golden_gate: "b6444524a1cf0bb3ba16def4e78ff1955b668e57f4b9e9ee07f4af4d34ee1d8c"
-    sha256 cellar: :any, arm64_tahoe:       "386173fb9a9558e4ad366c1a30fedcd370c0bd881c6d25b6bf9d5ea986ea5bef"
-    sha256 cellar: :any, arm64_sequoia:     "3d96edb652a4ca6bc5f3d94ee144b0eb326af7211056f536412a2b26dc24b9dd"
-    sha256 cellar: :any, arm64_linux:       "465a4486ae852499365c33840ff9a46c6175d57fc7786d36d495c7efdf068bef"
-    sha256 cellar: :any, x86_64_linux:      "472d6e07dcb4c18244e5c9b494200e4171cd1fbe6a8d61859e5ff6b689206d82"
+    manifest_sha256 "daa8da436bbdbf7edd6027fa93b873483c4d287d6c0cb9d12622735a06b938ce"
+    sha256 cellar: :any, arm64_golden_gate: "654f34e67e654d56afa4d7f6d9d1e95a4946b2ce814b7d832aad00006d9a7522"
+    sha256 cellar: :any, arm64_tahoe:       "397d386d527b5ca2135eec41a71137fb938036034654952946e4b694f2e4e598"
+    sha256 cellar: :any, arm64_sequoia:     "328994fe8fb3b0ee95d197ec552f4cdcac4431c85341769cd626d08056b2f135"
+    sha256 cellar: :any, arm64_linux:       "4757c5b210abda3f7073ad69412ffbeae18084b35cf5dd6ffd3782acd9fba71d"
+    sha256 cellar: :any, x86_64_linux:      "bea6dca713cdfae8d60d1438b39a145e5f1bff995739588c5f363a78cffaa65e"
   end
 
   depends_on "cmake" => :build
