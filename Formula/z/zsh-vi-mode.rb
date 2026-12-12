@@ -1,14 +1,14 @@
 class ZshViMode < Formula
   desc "Better and friendly vi(vim) mode plugin for ZSH"
   homepage "https://github.com/jeffreytse/zsh-vi-mode"
-  url "https://github.com/jeffreytse/zsh-vi-mode/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "28cdbc1803cf5545e5e5e4b29db075dc4d45b8c498bb6118bfff5c7df1b68622"
+  url "https://github.com/jeffreytse/zsh-vi-mode/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "b66787c1a7e96088e3fc6cfd78016841cef84304fba2a98feee2a2fc9f268f00"
   license "MIT"
   head "https://github.com/jeffreytse/zsh-vi-mode.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8d0f5191bd4cd248e7d92eb6c7792c8868c5833e14a6ec77c90239bf4aa501ee"
-    sha256 cellar: :any_skip_relocation, all: "640f9ffc4af6c23405417a2076f924ddfa3b07be4eac462470f6521c010841dd"
+    manifest_sha256 "bd3800c0341db59520080ad4a394cb80f8e9f52020571ac78f1170279f8253f5"
+    sha256 cellar: :any_skip_relocation, all: "d699b8b0cf6ef067f604aa448b7c6dc44a6a07462e01f80f673c35fb25f85b54"
   end
 
   uses_from_macos "zsh"

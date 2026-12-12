@@ -6,7 +6,7 @@ class BeadsViewer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e45ef61fd87cb60a058b2b29dad8c246d20c441241ae5332fad37fe7f5421d94"
+    manifest_sha256 "911915c6e5b5d811ea0433aae44955565cbe8417703dfa879e35e383233365af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a512b7189966ff77331c8032028f99bca9b1801b6856147b3db208cbc1aa72b8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a512b7189966ff77331c8032028f99bca9b1801b6856147b3db208cbc1aa72b8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a512b7189966ff77331c8032028f99bca9b1801b6856147b3db208cbc1aa72b8"

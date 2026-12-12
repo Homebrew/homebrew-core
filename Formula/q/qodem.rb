@@ -6,7 +6,7 @@ class Qodem < Formula
   license :public_domain
 
   bottle do
-    manifest_sha256 "0825a459527266dca60544fbdaea5fd3cac0fac247cdb77daf46ed17136f283a"
+    manifest_sha256 "a71cba699824cf4f411c0a0aee4e327c6b4cb269880bad92e52076e2f8a6cd8f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4ffe936064fa11187c7fc3d24d0f87361dc64c218ceb2125d3277d97778f7de"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62259c018c435331adcb0c9d99b72f119e03d4cb549a100e758f96deae273b8f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82b1c05936cabb7c92111db07b6443f9dcf4313bb092321cdfb32b9b0866e675"
@@ -29,6 +29,8 @@ class Qodem < Formula
   depends_on "automake" => :build
 
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     system "./configure", *std_configure_args,

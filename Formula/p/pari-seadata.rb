@@ -22,11 +22,13 @@ class PariSeadata < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "aca2b726961dd8d66800b24a986c83b5e3dca92851d6b4ad5c4b763c24a39df7"
+    manifest_sha256 "b2eb789bdd2188a3c1eeadd0e61c70fb1ae6f790763b1931654fe5e9757215bf"
     sha256 cellar: :any_skip_relocation, all: "3990030642949d8e67c3aebe1f86584df2fa7406cfe455f4b21ecdf5d5801b6a"
   end
 
   depends_on "pari"
+
+  deny_network_access!
 
   def install
     (share/"pari/seadata").install Utils::Gzip.compress(*Dir["#{buildpath}/seadata/sea*"])

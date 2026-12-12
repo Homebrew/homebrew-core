@@ -11,11 +11,13 @@ class OsinfoDb < Formula
   end
 
   bottle do
-    manifest_sha256 "059ae57a632b60d0ac8fc72688618a28af04bb310aa0bc30fa773d14d6d9d370"
+    manifest_sha256 "c7eba7353144d710d0d8e737f4e3366a0967c71e318d0ccdd7edae0e49830a83"
     sha256 cellar: :any_skip_relocation, all: "c478c34be23a267ad436ccd7e7dc241ed2d840b1b1ca45b19439f9bf3746234f"
   end
 
   depends_on "osinfo-db-tools" => [:build, :test]
+
+  deny_network_access!
 
   def install
     system "osinfo-db-import", "--dir=#{share}/osinfo", "osinfo-db-#{version}.tar.xz"

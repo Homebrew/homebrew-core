@@ -8,7 +8,7 @@ class Gifcap < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d136aca336b50e994af150bf8a8d35ed87cb0ca1fc7f0e6f1026f85919d81f8d"
+    manifest_sha256 "e6765bd85f13cf435843877c6d62e6a715c4e0a903759273a4e1450e2472584c"
     sha256 cellar: :any_skip_relocation, all: "444ff7c3428195689d64e4d9700488e04ae1837e87cc93c71a42a0d1e8a8a9ea"
   end
 

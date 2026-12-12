@@ -7,7 +7,7 @@ class DockerClean < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "8f5209c125dfd0cf90b19e38deadd7b55cfbbf1370f850f8cdf2a679f659081c"
+    manifest_sha256 "e600989dd1daa70508246df283fadc3f758ac7d22c4081d3047e2ff1333ab152"
     sha256 cellar: :any_skip_relocation, all: "8534cd2757101cb7ea6fc68d2175147769009a5b6bbab15d87bd5b83f46a06d6"
   end
 

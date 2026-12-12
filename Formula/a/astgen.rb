@@ -13,7 +13,7 @@ class Astgen < Formula
   end
 
   bottle do
-    manifest_sha256 "faab273ac0a60cb0868b6c00e167e222d1dc94d410cc7bbf2857de5d420fdd6c"
+    manifest_sha256 "79e2604498145462b6b9f9f35f025056c284aae8022ea5336c96060ee466f9dc"
     sha256 arm64_golden_gate: "8e037eac8ae38678536b7da6ce20944796b6c1d2396671abfd22e204c0dadb85"
     sha256 arm64_tahoe:       "047efa08cc0ecc87c31c827fd0219f0ff58f14505c6cdf4bfe530ad5533a0688"
     sha256 arm64_sequoia:     "e64424a1ac7ec686fc926e3a535725872b4767b5ef9a0c7507666880d0038943"

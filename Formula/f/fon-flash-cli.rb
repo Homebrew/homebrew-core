@@ -12,7 +12,7 @@ class FonFlashCli < Formula
   end
 
   bottle do
-    manifest_sha256 "4a2f6833a9e8809197c0f9e777bba83e7394ca367f4380ac40a9ab51e453161a"
+    manifest_sha256 "58a4a2a5f22fa2155cce50f378ce0e5a9a6abf018cd0205d1d28a9249b535288"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c941f7f08fa5b28410381ed04d81fb8e1b56d7288819e86060e2c6bf4075244e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "31021f43851a452e9520005485716a3618cbd53f22a98b9def5bc24defb343d2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2cc545da382ed437909ca8756ec5da44b3e0b0e1ad697f077ede2f537e3e9623"

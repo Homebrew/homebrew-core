@@ -11,7 +11,7 @@ class Cubelib < Formula
   end
 
   bottle do
-    manifest_sha256 "1e2317063c8c1bb119c4b41246876cbd27d6e7927f993dfe197c5004e015b880"
+    manifest_sha256 "47dc184fa9b26c8bc5cada9f6ec803ceb64af39a71e32c4ff73c255ae7c8c2da"
     sha256 arm64_golden_gate: "98424689be5e74ab970aa89dfa71e6db7092abcc4d80a1c3094e35122f1e1b0c"
     sha256 arm64_tahoe:       "930efb74e7ee6cc1045a248abe572fee6dbcd2168509ebf54dfd310de5af0c93"
     sha256 arm64_sequoia:     "fe7f7490fdb9221337b2f25629ebd209d0e6d854cace9555370c40bf9d345ea9"

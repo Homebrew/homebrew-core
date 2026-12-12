@@ -12,7 +12,7 @@ class Graalvm < Formula
   end
 
   bottle do
-    manifest_sha256 "7e30c4d55744ba8f2ff7d6ad947ff44e71fb9ec0ad9f2d1d37b98464fa44ac0a"
+    manifest_sha256 "71a91aeb4f7aa447d0338e9977bcbd1babca0c02a0708b4e3a8d2a14f12b3729"
     sha256 cellar: :any, arm64_golden_gate: "123915038f75e55c3e2c9b2f843253f7e81fdbc1d3d7ec7e613d1148dc9495c2"
     sha256 cellar: :any, arm64_tahoe:       "8c5e1dbac816916b36ba2474bbd2087622267abb1a5d692e28cf378eada4bb59"
     sha256 cellar: :any, arm64_sequoia:     "8af3e6c4366e184d2f603adf45184a26efa729ef6c6220839329fd466a9230f4"

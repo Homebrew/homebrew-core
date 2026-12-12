@@ -11,7 +11,7 @@ class SarifTools < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "2359eefb98f3415cbdadd0218e44e6963b465f2686645ad5bef98c17d7397225"
+    manifest_sha256 "cb8bf28ee3758039e46c639f4bcb9f1747016daa0c429665394fb5f701d88f85"
     sha256 cellar: :any, arm64_golden_gate: "d5023a20fb647a2c3a8ab18f7575c60572a24b5ad185f66595ff2cffff7b418a"
     sha256 cellar: :any, arm64_tahoe:       "1ad03e57e4717efb7be3961d5b0500a038ed8c998a95fb08b89aa7ac30af21c1"
     sha256 cellar: :any, arm64_sequoia:     "39099fb51177287aa2df47977b684d41de8cbb62d3b3fe231813c73812029abf"
@@ -124,6 +124,8 @@ class SarifTools < Formula
     url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

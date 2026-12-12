@@ -11,7 +11,7 @@ class Xnvme < Formula
   end
 
   bottle do
-    manifest_sha256 "e0ab19cfc66d3d55b2b148979d7c84342a061da1da15c18dae8276e0900537ce"
+    manifest_sha256 "01fb29a7328a2af8737ee0a1d7f24fca9edd897d9670d86da4466b3caf4c7de6"
     sha256 arm64_golden_gate: "46d270a82735bac8d4ca107cbb464382b1293f4978d8926e599a6dc78fda0893"
     sha256 arm64_tahoe:       "fe79b0a39804dcf7f1c258989e6649756e0cb06bdb311fc52b44212b4de05938"
     sha256 arm64_sequoia:     "1b786a2f878d6680518800812b059f0ca026a47803a8f46ef873c1281356900c"

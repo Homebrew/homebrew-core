@@ -7,7 +7,7 @@ class Fpm < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "76449a327b5891194dfdd47660306ebabe830e1e220956dfca164fb5cf49a13e"
+    manifest_sha256 "02728916bc82723ae13478b70d2316d68e331b47eab0b8c7075b4ca0703402e4"
     sha256 cellar: :any, arm64_golden_gate: "b7a498746d46af0a3b35b629e45bf206c876e86bba476357e4144851cb7210c5"
     sha256 cellar: :any, arm64_tahoe:       "04e1bea52765003980ec4e81a8301c8da0c8b978cfc728f8dea20305aca7cee8"
     sha256 cellar: :any, arm64_sequoia:     "76aeaf59efa4af237cd0beba7f47294f1b65342c5c3399d3e093e88c5a2b67d4"

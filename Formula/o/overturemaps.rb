@@ -78,6 +78,8 @@ class Overturemaps < Formula
              "CVE-2026-120505", "CVE-2026-120506"
   end
 
+  allow_network_access! :build
+
   def install
     numpy_include = formula_opt_lib("numpy")/Language::Python.site_packages(python3)/"numpy/_core/include"
     geos_include = formula_opt_include("geos")

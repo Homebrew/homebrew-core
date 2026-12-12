@@ -7,7 +7,7 @@ class Dzr < Formula
   head "https://github.com/yne/dzr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3b28cfd784243ab8c75c81208fd894d497c870641d8becd9858685003009f929"
+    manifest_sha256 "026afab94cf80764467d256c5ab71366fe0f88ddfd87d2f9a7a8eb2bb8a0356b"
     sha256 cellar: :any_skip_relocation, all: "3cb40f558bc5c55bb3dcde6b46dccd1073e7a72e218646471f261b409be09a15"
   end
 

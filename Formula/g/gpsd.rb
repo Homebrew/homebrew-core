@@ -14,7 +14,7 @@ class Gpsd < Formula
   end
 
   bottle do
-    manifest_sha256 "e77459c3c7b18cb357fc203232faafef71332a9dc2580e1942ccd9ed78896a04"
+    manifest_sha256 "a568b84cc75626d5e9294e37842740bb8407b1ff23b068271a48a3c34c808913"
     sha256 cellar: :any, arm64_golden_gate: "1d211c8e1cea8c3dd8394a609a411a920fa6b8629b913d7acbf2383f8fc02866"
     sha256 cellar: :any, arm64_tahoe:       "a05a5d2b8936a441803d373da198f9727771c04fd8bc8426f77e61bd342eb2bb"
     sha256 cellar: :any, arm64_sequoia:     "fa57210d49523f88ce3023d753c802ffc4bbc9119c22226e3a1cdecef08029f2"

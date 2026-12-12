@@ -12,7 +12,7 @@ class Esphome < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "66824a4e84b797ebfca018768fcadd922db39dc26cc7cf13b15a0bd87905a84f"
+    manifest_sha256 "dc5157dad8f00b171b0a0c50efd24de87dd793205379fad58e9636f2f8ea38e4"
     sha256 cellar: :any, arm64_golden_gate: "9786682e974fae577707f6e3eb171b8b9f5b6daf8064dfdd472608a064df0ecd"
     sha256 cellar: :any, arm64_tahoe:       "de8f73be21a883c55a4884110de0254b915b5da189d995f2232747f946fcef7b"
     sha256 cellar: :any, arm64_sequoia:     "5cd63a58d557753c4cef25cb81bee17bf70801f18f214073cb8855d5eaf4a04f"

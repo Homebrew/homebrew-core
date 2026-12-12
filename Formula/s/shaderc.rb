@@ -46,7 +46,7 @@ class Shaderc < Formula
   end
 
   bottle do
-    manifest_sha256 "cb3b14faa285d7de843e02252bfb1421caabe9ce8cb81e0045f71960ab92f35e"
+    manifest_sha256 "b8416ded5dbe21054003c3223298c119703cbb39cac44e456f04da238df2f80a"
     sha256 cellar: :any, arm64_golden_gate: "c5e698726ddd1d198bed0bb98629a368d806734807693cbdb6a4442e44013249"
     sha256 cellar: :any, arm64_tahoe:       "4779bec027f8999f8809b0b5e9ffef6f9828e732edf3f3dc9e175db6a55a237a"
     sha256 cellar: :any, arm64_sequoia:     "30d5ab5629449818562e3b09e75e545978a2111ec7074e3b9fc3af2e44a89d62"

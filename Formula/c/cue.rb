@@ -8,7 +8,7 @@ class Cue < Formula
   head "https://github.com/cue-lang/cue.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d79cf916edee1597f67a57d20ebdd6fffc043991ffc4730a0e4c1044b839675f"
+    manifest_sha256 "eb45eaedd97fc0e4968d1cc82b5c1b7b2e6a949c15761c094f0978efde52efd0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8facc2a3230639c2421c62ba785e3f33e203c5f56fb168fde3347a936e38bd40"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8facc2a3230639c2421c62ba785e3f33e203c5f56fb168fde3347a936e38bd40"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8facc2a3230639c2421c62ba785e3f33e203c5f56fb168fde3347a936e38bd40"

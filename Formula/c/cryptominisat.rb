@@ -14,7 +14,7 @@ class Cryptominisat < Formula
   end
 
   bottle do
-    manifest_sha256 "226c4dc2f879a30759a2547fd3553b8792a4d075e1e57c781fa4a8eafdda199d"
+    manifest_sha256 "51a4227313132bb6e1bf800d99d6fa62fbf3b2ba793dbd492df82edfd3097610"
     sha256 cellar: :any, arm64_golden_gate: "2f55e85119d46613481ccbb9280bb11b5dd30b6211985e0c7fdd71f787e1e95c"
     sha256 cellar: :any, arm64_tahoe:       "d8c4130f8c482d8d2a5595801defaa4e7fd884dfc1e77679be0126b38a6487c5"
     sha256 cellar: :any, arm64_sequoia:     "f470047ec3d381d98ac15d808787b219f621b32354699d58974e638faabf34e6"

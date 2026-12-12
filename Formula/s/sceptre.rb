@@ -9,7 +9,7 @@ class Sceptre < Formula
   revision 3
 
   bottle do
-    manifest_sha256 "37a7be39991b7246f2e9f04f8b4aa293da6d48180fa0334ae5b9561d38354463"
+    manifest_sha256 "1868de0705e9dc60edbd47ae5de889ffc96339978a370d0c8e63c1ede420d612"
     sha256 cellar: :any, arm64_golden_gate: "c020757c1361658d1f14249d77ae2c42a3b03b4afba658a45efb407e7aeb831e"
     sha256 cellar: :any, arm64_tahoe:       "18041315566c68017be2c2e11fb7844b8b4a98e59ece14bb3ef91e534e8fff3b"
     sha256 cellar: :any, arm64_sequoia:     "f3c4942389100d7dd89a26094ce4391502eb211b455bacb6b3e1f6da55103ecc"
@@ -157,6 +157,8 @@ class Sceptre < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     # Avoid issue if `numpy` is installed, https://github.com/Sceptre/sceptre/issues/1541

@@ -1,17 +1,17 @@
 class PiCodingAgent < Formula
   desc "AI agent toolkit"
   homepage "https://pi.dev/"
-  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.9.0.tgz"
-  sha256 "1e73d83e8bf69887893a3beafc0e5facf2f254772f971cd34ea8767b192f6bdd"
+  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.9.1.tgz"
+  sha256 "35f8dcc9b9b33cdde3411fa2ce8068a9914217a3445a5fbb33d825e68e4f3aa4"
   license "MIT"
 
   bottle do
-    manifest_sha256 "25673c73164a9fa610aebfc8fcbe4f014bf3a49eaf3a977a6a8de5d43c05873e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d655114fecb718054afc42647e284d9f1d8eaddea53f49c2f9b7c634122a073"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d655114fecb718054afc42647e284d9f1d8eaddea53f49c2f9b7c634122a073"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d655114fecb718054afc42647e284d9f1d8eaddea53f49c2f9b7c634122a073"
-    sha256 cellar: :any,                 arm64_linux:       "af0938402f08711d4fbd770f4ba3da68e5449625ecac08257af3e7ee537b7270"
-    sha256 cellar: :any,                 x86_64_linux:      "3f60158d039c9186628a5406af1b9a7fbe33b7ec0d5f4f691a34490727dbabe3"
+    manifest_sha256 "591174c810f71270dd1a7facd9feca4af2d476f752fe10fa77579f217d29f5ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
+    sha256 cellar: :any,                 arm64_linux:       "6b54094b10e45729506f9ef423161e3d4c89f12b070339dfe4816ba927543fa0"
+    sha256 cellar: :any,                 x86_64_linux:      "26ced2e2292df60364fbc25e2c517a92204a7ecd08caed6532b3aa69dfea30f3"
   end
 
   depends_on "node"
@@ -19,6 +19,8 @@ class PiCodingAgent < Formula
   on_linux do
     depends_on "libxcb"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

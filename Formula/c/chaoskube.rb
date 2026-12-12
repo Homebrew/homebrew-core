@@ -12,7 +12,7 @@ class Chaoskube < Formula
   end
 
   bottle do
-    manifest_sha256 "1e757453f213bc85991ba0de972681fa487ed8d003590928a3f5cd3673a52eca"
+    manifest_sha256 "46440dee28d5f509580f7f0889b2a73cbfc56e12c3abc02ca30ced572b8a1438"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5274541c08606e88a91bc9f26757057b185b86b5898d8987d05febdaa265002"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7cfd7976e8967f890a77051abe69ed9e380a6fe3bfc206af8dd018cc3513089"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fabae85d3bfb682e587eea795c46e012975119289652068d904f949ad09c286f"

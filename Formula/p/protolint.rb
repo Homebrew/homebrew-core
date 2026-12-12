@@ -7,7 +7,7 @@ class Protolint < Formula
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "dedb2169e51bcdaf4720726e66accdacd44e98535ba602dc8bf8d2cb736d66dd"
+    manifest_sha256 "9037b03757de08b170367aaadb91df5d0c16f04fcf4e92a940c844f09e4901ca"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "39a8d3b7e7b125ffb3870f4128603dfb14e24dd0439b01ed3353adfa87dfcf30"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39a8d3b7e7b125ffb3870f4128603dfb14e24dd0439b01ed3353adfa87dfcf30"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39a8d3b7e7b125ffb3870f4128603dfb14e24dd0439b01ed3353adfa87dfcf30"

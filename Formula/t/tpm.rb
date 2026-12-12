@@ -7,7 +7,7 @@ class Tpm < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f1c7662cca4c395d6782d6d453517a30bd5b187239a0a3b453f8ae67737e4464"
+    manifest_sha256 "052733416ec9b70fc756b868a6e3b1383c5f4ce3766763145e3325d91e4d304c"
     sha256 cellar: :any_skip_relocation, all: "585e25b7dbe7d14caa7056eb0cc5f180256d8833a0e2e8fbcf01e72016b74c08"
   end
 

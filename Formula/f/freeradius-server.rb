@@ -15,7 +15,7 @@ class FreeradiusServer < Formula
   end
 
   bottle do
-    manifest_sha256 "f5ded4cb2d6467545467f47aae494f8dbbe720fadc933377a2e7ec31423e4459"
+    manifest_sha256 "87c66f3db0b25631dc0de68325275d4280ab248db8bedc0bee5067f72e71545b"
     sha256 arm64_golden_gate: "c6529f174ebda0bfbe5b6c9c06a345da27e95cb965ba358c991bad6efaebc015"
     sha256 arm64_tahoe:       "c2a068e9b3375d8602b3c9f92551fe1b51be0382aeee7f1ab4ec72d428829505"
     sha256 arm64_sequoia:     "d5ccc04cd42f6ba3b34fd5c5ac35ad8f02fdd613adc96ddce5aa6096e33c41da"

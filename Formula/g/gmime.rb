@@ -7,7 +7,7 @@ class Gmime < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "6f9691445c537a7b09479b793d63a08b8257a06d4025974c75e0b7443305c89a"
+    manifest_sha256 "24660487c70cae897c26f599296852bd885ccb9a992ecc9f3f70fc3b699015d3"
     sha256               arm64_golden_gate: "3aee6565990eca46d29f5d69c3270b7fa77ecf6f017088ffcb0c184fed7f68dd"
     sha256               arm64_tahoe:       "d2933b54dab8aab4a83c1518034da51cbec03b5a91b5e4a640e89994553528e9"
     sha256               arm64_sequoia:     "342c871079f629454973e33eb6cd7e290400bed526ace9fe62cdaee14f53a940"

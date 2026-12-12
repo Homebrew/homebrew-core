@@ -13,7 +13,7 @@ class Apt < Formula
   end
 
   bottle do
-    manifest_sha256 "8b8676367631380147eaa1ed01ae65b275380b72c80356f136cc2ac2ec9d2f93"
+    manifest_sha256 "d14609c1f1157e651ee245686d6c13ec9b90e56c535001ced9a3f9df46ba19d9"
     sha256 arm64_linux:  "f0e9f6c521772d0bbdcb861ce9e59a0247079a762660ac1ca2a77cdd979861ac"
     sha256 x86_64_linux: "42b104dd0c3da35309109903e34cfc29b432461f68ea11ee1cf778eacb09481d"
   end

@@ -7,7 +7,7 @@ class GitPkgs < Formula
   head "https://github.com/git-pkgs/git-pkgs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3e62a08118fee700c8fe6672a272b19e554b79173bcf549128e3091955e90560"
+    manifest_sha256 "9db59022d5dd126087f11df1743a86b3d8ef0faf1cb87c3cedaf452f4ae5ae0d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c8a3d0c480cc8553f9516f55994db008876b602bff4494c1d61a8eb41fbe7752"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c8a3d0c480cc8553f9516f55994db008876b602bff4494c1d61a8eb41fbe7752"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c8a3d0c480cc8553f9516f55994db008876b602bff4494c1d61a8eb41fbe7752"

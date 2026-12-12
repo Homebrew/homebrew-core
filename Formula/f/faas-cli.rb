@@ -12,7 +12,7 @@ class FaasCli < Formula
   end
 
   bottle do
-    manifest_sha256 "90125d89a15eb34017215f9c20a244c455bac2e0e7afb166af7adf2daf7d68f9"
+    manifest_sha256 "323fc8124b07915073b35d1b750a2a3e6359a4a6b75638ccf687a404bef632a5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72976660daf34feaba5cba88ef4aae18096a99e46d564a77755e885b351d4308"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72976660daf34feaba5cba88ef4aae18096a99e46d564a77755e885b351d4308"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72976660daf34feaba5cba88ef4aae18096a99e46d564a77755e885b351d4308"

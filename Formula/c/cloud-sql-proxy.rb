@@ -7,7 +7,7 @@ class CloudSqlProxy < Formula
   head "https://github.com/GoogleCloudPlatform/cloud-sql-proxy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6b8b31121b2fc2e2ece1f086d2d88c0f72996b120b4f6dcf9dfa3e924786d047"
+    manifest_sha256 "0a77d8a49d517449db9048ea8214817f6f2029d7b62b8a68a01631bfa6769861"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3fd8f8fdf7767ddbcd6e1869db6c1161748ab2906636008984be37d443452e2b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8883fdf79ec212c42eab6a585ed6089806787c56251a9b1276f3cf7bda9b3e01"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "09f7fcf9ecbf6d28e554d7b0b4c62db7d0ecc42d385fabf6c844f166122b947c"

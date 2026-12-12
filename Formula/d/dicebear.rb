@@ -6,7 +6,7 @@ class Dicebear < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7ae9fea203421df45c2bf7fcc9b08eb2ab5162f0b4b3e6587ece1f7151b64817"
+    manifest_sha256 "6ca399b7e8fbc81c4a7d9a2d22a778a9dd22015b4bc7348275046369d033cbb6"
     sha256 cellar: :any, arm64_golden_gate: "5fd4eee47eba7232945c5201a72b2682e31e37bc367e841c9afe8def1820e378"
     sha256 cellar: :any, arm64_tahoe:       "d1e420f339b620b5fe373a3be9b53b2d169d4bb7aee8b211fdb20156aaf66851"
     sha256 cellar: :any, arm64_sequoia:     "1706dbe5fb5fc259aa9908f796136bf406e9cd57512f08ee13cfcac4a9d5b04e"

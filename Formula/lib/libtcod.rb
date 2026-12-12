@@ -11,7 +11,7 @@ class Libtcod < Formula
   ]
 
   bottle do
-    manifest_sha256 "a11f9849ac7622773aff5e1a67d8f81304e5dccc267725e80b36325e7ad55710"
+    manifest_sha256 "cbcd1c43bc107cb87da60bde3a31e901849e0b29688f870b83fcc47b819bc44b"
     sha256 cellar: :any, arm64_golden_gate: "395eea533fc4d3de1db4ca4c7d20473120507b6311e95dd3ce714e6023b6dc18"
     sha256 cellar: :any, arm64_tahoe:       "d47ae59d120ce91199e4f5515980f2176feea2f506986895c83e144b41e6e8f0"
     sha256 cellar: :any, arm64_sequoia:     "a165d8bb8d83df0068fff71b21485181d2d6fd6213b783424046153979d987cc"

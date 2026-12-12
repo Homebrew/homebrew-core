@@ -8,7 +8,7 @@ class Pter < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ad3f404f57c525c359354b255af01554723558c99cfb9e9b9684571e08ee6308"
+    manifest_sha256 "391940754c90e0e699eb434c0461287f8b7d24cf4a1f95e699aea9aeedbf6d85"
     sha256 cellar: :any_skip_relocation, all: "7f2929556d7109c0266bc442351b7d3330ee08fde36369a51888fd5d15f7a129"
   end
 
@@ -23,6 +23,8 @@ class Pter < Formula
     url "https://files.pythonhosted.org/packages/d8/59/5449ac80f2a85c1156d6226b841497577563585fdeae8115f17e9abdea65/pytodotxt-3.1.0.tar.gz"
     sha256 "00ed7e6ca22a8d7dc0f8f0c3424765209d20808a76c06963a1c43d917506e5fe"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

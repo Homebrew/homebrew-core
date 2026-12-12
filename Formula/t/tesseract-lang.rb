@@ -7,7 +7,7 @@ class TesseractLang < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "78798e30216775291e7e097420d834c51d525aec12d44da039b5c0814d495541"
+    manifest_sha256 "ff29b5f2e74ead76dee2d7df6bc453557d381becaf6217783cc3ab9ec6c3ff79"
     sha256 cellar: :any_skip_relocation, all: "ff6da65c5137edfec72e7826768d1d8f3fb311c45eb8c0ba21cfff191a7ed56c"
   end
 

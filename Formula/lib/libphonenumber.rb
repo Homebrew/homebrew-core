@@ -11,7 +11,7 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    manifest_sha256 "0e7e4dca985b570b2faf04429339b494901d6b78de4fd274cd60d152bbc37911"
+    manifest_sha256 "b0090797fe3eb2a0bee6efe9b66be4c7abf6039f962f0048254b31004e6f9819"
     sha256 cellar: :any, arm64_golden_gate: "a4e403cc78e303593b894e34b4685e637988ec8e22dec59bf80a38ddf413aaa2"
     sha256 cellar: :any, arm64_tahoe:       "3bde6db435bf248139728793e8c488d1892eb65dc0459fcc5bc201b7f9a4cd2d"
     sha256 cellar: :any, arm64_sequoia:     "359da3ed85b2a8291cc3fc7df08f3e8a0b1951b246c4b9619da0e10631bee57d"

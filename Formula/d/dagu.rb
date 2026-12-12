@@ -8,7 +8,7 @@ class Dagu < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "45a04045e89a3b3d9f3605ab67ead54c2c6ca4481daf1b51a7eb4807231f5b95"
+    manifest_sha256 "47b73db651fb1dbf465c10eedfcf860258798e5636fc370160af0445b67a7815"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ce18467fdd9e778eb411f7432364511c165fdf44d66e702b1ae7018ee806514"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf26639488c390ff54632867356f8dd615133c3af0fd635648a8391b53f74036"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d78b4e4c3417b676baf443c17f93610480a5eab1d8ddd75d5e7808d0bdfd113b"

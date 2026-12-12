@@ -7,7 +7,7 @@ class VultrCli < Formula
   head "https://github.com/vultr/vultr-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "29b1035b5884690f5d72143e1e7c8d46cdea7c24de979e030505af03192e5cfc"
+    manifest_sha256 "b452e4a92813fd368e5fa4502e15dca56a6289fe7c1110e5ef8aa744098a672d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a0d98b78a22a720a873689422f40479e70113d10f8bbc9e959d30fa4176a9d5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a0d98b78a22a720a873689422f40479e70113d10f8bbc9e959d30fa4176a9d5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a0d98b78a22a720a873689422f40479e70113d10f8bbc9e959d30fa4176a9d5"

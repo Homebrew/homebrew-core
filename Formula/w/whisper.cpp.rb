@@ -13,7 +13,7 @@ class WhisperCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "3e2e1ec1eb2ad0a973c14c972c85f03d9f618fa3648168881fdb1a9b1a7d72be"
+    manifest_sha256 "9b942da6fcc2f6c703cac72a2be8c98b74e67369a7d3079920be839bab107f79"
     sha256 cellar: :any, arm64_golden_gate: "d117c2ce6d54f7c47dcb8bd245165bb0df3a1434ac126d5d7ba12f3fb8dc641b"
     sha256 cellar: :any, arm64_tahoe:       "8399aa3bbc282efe6b063cc3c97952b41ff117e309f79b5cf0f9e6f40944f46a"
     sha256 cellar: :any, arm64_sequoia:     "0e028d24f8e0a5d7bf7f8167d81d6034458228dbe75fc17e1a1ed1e07390efa4"

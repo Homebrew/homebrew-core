@@ -9,7 +9,7 @@ class Conan < Formula
   head "https://github.com/conan-io/conan.git", branch: "develop2"
 
   bottle do
-    manifest_sha256 "a1da993c855ebac00ff63cd6072e20fff4c7497ad96027a2f4cb7cd98ea22d5e"
+    manifest_sha256 "acbb24e056a28a25b6a98558ccf484205ad45003060c13f0650c4fba0fb887d7"
     sha256 cellar: :any, arm64_golden_gate: "b9b60132aa5dbfe9d4dfcf9bb34d4569c83dd9c60758dd4600404050eb7290af"
     sha256 cellar: :any, arm64_tahoe:       "eadc42e2ad87f3bfc72e9aca7365114f244ade5ac7ac2086f38869e108d0aa85"
     sha256 cellar: :any, arm64_sequoia:     "d7c61700b50cbe071f40ff1cadcf91bc088ca5de74e5f0b5e2ca141cbafa832e"

@@ -9,7 +9,7 @@ class Cpprestsdk < Formula
   head "https://github.com/microsoft/cpprestsdk.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3beee3586c89171ae1ef8022ede458e76c20c26f778bcfabca043162dcef4f86"
+    manifest_sha256 "b2a44e35a7aa913772a515385a58d2848f83600b8cbb6eab9a0aec3b90493648"
     sha256 cellar: :any, arm64_golden_gate: "4374610a899c5fccfae72e8046214524e44efdee0dd6917f48d29796c9ac6922"
     sha256 cellar: :any, arm64_tahoe:       "eba8604e61c0fbb86a6454d67d055eb04b9fbaec2d1f5cff061226e30f179e74"
     sha256 cellar: :any, arm64_sequoia:     "0a2e8da8a13011eeb13977160d588f246ef4af7529a913663ca96dd6ca93cec8"

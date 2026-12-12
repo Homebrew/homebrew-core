@@ -8,7 +8,7 @@ class Pyspelling < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7a5981dd114a41924d13f046970aa869e68f6051d4d725608926b5b903c085cc"
+    manifest_sha256 "7e38bff163b48427e8a87b17963af9c0b50e5749f2e8ce6d822e5451b87f7196"
     sha256 cellar: :any, arm64_golden_gate: "47b7aade53b43333ab7d5bd31732b39cbb0ea88d2bbcdd75c442235453bc2fbf"
     sha256 cellar: :any, arm64_tahoe:       "e905187dfebde25212e400473c49b7ba2701b27ced48e39d8f8a19f583226ec1"
     sha256 cellar: :any, arm64_sequoia:     "cb2979ad13e920d68b1942f99635c8dea073d3bd49497fe44fc834355ecd6cdd"
@@ -85,6 +85,8 @@ class Pyspelling < Formula
     url "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz"
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
+
+  allow_network_access! :build
 
   def install
     # Workaround for https://github.com/html5lib/html5lib-python/issues/593

@@ -9,7 +9,7 @@ class RstLint < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "ebaa3a8399106b043acb6b47c4c59da45e2b31e16a563dd640a5fb022758d0cd"
+    manifest_sha256 "3112cb67fcd89d6df33ee31f206f43cd475781ce2307946ccf4bf4b585bbd4bf"
     sha256 cellar: :any_skip_relocation, all: "5bfe4a9c45ae4a7a3ffad5221d179e5ef2054a9ff4ffd1579c7cafe4eca60264"
   end
 
@@ -19,6 +19,8 @@ class RstLint < Formula
     url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
     sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

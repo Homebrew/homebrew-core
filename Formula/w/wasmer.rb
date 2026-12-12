@@ -8,7 +8,7 @@ class Wasmer < Formula
   head "https://github.com/wasmerio/wasmer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ee4054ddfb740bab4786430ff02df9b262d3e081a69529871cfbe22b6190eacd"
+    manifest_sha256 "27ebf07728a9edc3ffde830230d8f5d0e70ca4504bb706b01c6afb88ec131809"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a7cf4ca8a679b5adc397c5ce08375258dd5712ddd2a035e02e49621fa4fbc846"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1aeac60212fb071c49e660b469e5f97cb85a97920f845f800c6a92b5549c5e5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92b286eb74614c22a02496518fe5517ed6a8b3cc283cf6da29438228107afa3e"

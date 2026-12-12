@@ -7,7 +7,7 @@ class Dblab < Formula
   head "https://github.com/danvergara/dblab.git", branch: "main"
 
   bottle do
-    manifest_sha256 "874230a9c95622ed7039bacaf2f3de70a98be91e9e5480921e25a6549bafcaf9"
+    manifest_sha256 "b30203f7d4c8ae3f260cc96f5a6b7b1a6738e8d8dbb3dc83f4584caeadd7475c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "74c31d2dbd84b05df21f4c6bd41c22d6bb7a893bf0ecf239c74e010deb244662"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74c31d2dbd84b05df21f4c6bd41c22d6bb7a893bf0ecf239c74e010deb244662"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "74c31d2dbd84b05df21f4c6bd41c22d6bb7a893bf0ecf239c74e010deb244662"

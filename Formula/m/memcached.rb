@@ -12,7 +12,7 @@ class Memcached < Formula
   end
 
   bottle do
-    manifest_sha256 "7618a232614f235160f7c5aa9456edae8c3e27a6f78741859117353d5118cb7f"
+    manifest_sha256 "28da3454e9d02762dd7af8247dc96b9914fafafd030b9fc83fb372860b7974ba"
     sha256 cellar: :any, arm64_golden_gate: "a891294e9915a060510cf9c68b5ee1a80acf0f82497ce6b37e6720aea0dba174"
     sha256 cellar: :any, arm64_tahoe:       "aceb92e0e428380a13d240ac74a837fd8267cfc93936a9482798688ddfd82309"
     sha256 cellar: :any, arm64_sequoia:     "0b40610fa5317580c3ba93928fbe59bf3c3e03a8cc01f0321795b0eb93aeefe0"

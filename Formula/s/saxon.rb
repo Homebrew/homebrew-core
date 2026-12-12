@@ -25,11 +25,13 @@ class Saxon < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "226c1b87e524b6acb3d922a2aeb91334dbd889fb0be9b800ee2f5e9690690d59"
+    manifest_sha256 "a9a12a1afc69e03f0467f07e43531ca1bfab3a8b2a0d6e69ee6cb5e02ff57704"
     sha256 cellar: :any_skip_relocation, all: "2b7a415763330016dde1427ac8308a61bfe0d642b13ebeb9ad819c302adb6b37"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*.jar", "doc", "lib", "notices"]

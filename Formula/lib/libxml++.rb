@@ -12,7 +12,7 @@ class Libxmlxx < Formula
   end
 
   bottle do
-    manifest_sha256 "3feabad3c0f0bc7e2fb7604c378f5faa0809fc48518eddf195378346f3463cf2"
+    manifest_sha256 "d2c42b82f35957bcbeeb2f952aeb7fe467e9102915f53d4e64d25306609031bb"
     sha256 cellar: :any, arm64_golden_gate: "182c9944a6023fef0dcda471ac25cc29ed09310e7c05011b96a75d77de9a9a20"
     sha256 cellar: :any, arm64_tahoe:       "fdbe9557488a16846189d4f49654a169871088fa73f86bd3812e3432dc4e7763"
     sha256 cellar: :any, arm64_sequoia:     "487793daf95de7fef460f9061699e69789992630305506a29ce9a5c76f4a5624"

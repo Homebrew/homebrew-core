@@ -7,7 +7,7 @@ class Diffnav < Formula
   head "https://github.com/dlvhdr/diffnav.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c82f522d4a6ca3d9c1948396033912bae08585b5c51fc6041f99a7258e11bbb2"
+    manifest_sha256 "e8fa24f82849306c635fe8f15c943ca1633a7d71fe3dc5efa808dfb69ab5ed04"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd4e062db88b08f765900f9a0f1a5c905faa60ada414fb39f855ecfeb1ab9d2b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd4e062db88b08f765900f9a0f1a5c905faa60ada414fb39f855ecfeb1ab9d2b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd4e062db88b08f765900f9a0f1a5c905faa60ada414fb39f855ecfeb1ab9d2b"

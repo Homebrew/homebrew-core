@@ -12,7 +12,7 @@ class MongodbAtlasCli < Formula
   end
 
   bottle do
-    manifest_sha256 "33f9871a380e7482b16fa38f751a0cfe75c3cebfb07d158fa12aec6a864bbf14"
+    manifest_sha256 "28b1b23c35f9dc0f677694a81933f2738431530346c6682fe5da73dc5f877fb6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59e8bfae19b2acd29f91c3b937aed148c3e833d111b3adb23ec66e04dd006a11"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d66da7ad822035bfd68aba17e9d6db711dc9ad1e96bcfcd8f5e3524ed78fb31c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a781480ce4a5da7e729de56491b1ae95d40788b3df94001c356784e21ad56603"

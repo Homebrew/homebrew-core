@@ -1,18 +1,18 @@
 class Muffet < Formula
   desc "Fast website link checker in Go"
   homepage "https://github.com/raviqqe/muffet"
-  url "https://github.com/raviqqe/muffet/archive/refs/tags/v2.11.10.tar.gz"
-  sha256 "886e89be8a43c9ce769f38b6929e137fe1d1b9008f5d62fb6e2af0084713d97b"
+  url "https://github.com/raviqqe/muffet/archive/refs/tags/v2.11.11.tar.gz"
+  sha256 "d14c8657b56f87639c06d9a7979b62f3b4b754ae547f98b3b333f236cc96a956"
   license "MIT"
   head "https://github.com/raviqqe/muffet.git", branch: "main"
 
   bottle do
-    manifest_sha256 "646ef92646258a7035f287f92111b0320f0b90af425635b738a9140a5332aae8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76fa88797c42b640a4d401ddc905e3db4710c6546c1514a2dfefaba4cd9783f1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76fa88797c42b640a4d401ddc905e3db4710c6546c1514a2dfefaba4cd9783f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "76fa88797c42b640a4d401ddc905e3db4710c6546c1514a2dfefaba4cd9783f1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb31ce4075c5a55c3dd2023f9de4eabb75f24f01624360cec3a2b478383a0864"
-    sha256 cellar: :any,                 x86_64_linux:      "5703747176b5f8555dde422a351601866f1f4846d6fe3bd0cbc9fd90d102c012"
+    manifest_sha256 "a62165c24e328b675d8ef5847982cafe0c354f04180453e0c76f98ba2a400e3b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5734b8f53b1180a89fdcc54a413331e3f3b6867e3ae3ab08749b6006a9246465"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5734b8f53b1180a89fdcc54a413331e3f3b6867e3ae3ab08749b6006a9246465"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5734b8f53b1180a89fdcc54a413331e3f3b6867e3ae3ab08749b6006a9246465"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d51789258950fc3bd153317a4256dfa58f91dbe3e651a1d38295ec0103a6803f"
+    sha256 cellar: :any,                 x86_64_linux:      "d6e978dcffe8272cfd72a34cc15d21263da4fd90304dc71ff85e80aba9457189"
   end
 
   depends_on "go" => :build

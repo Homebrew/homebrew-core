@@ -27,7 +27,7 @@ class Cryfs < Formula
   end
 
   bottle do
-    manifest_sha256 "ca2e4231e5d65b2408e891d4eb31d1861db7c86b9cdfcdf811f74d33f6d6921b"
+    manifest_sha256 "6ba310833d020dca047b5aaeabeb6517c5123d0e4d02bd61edbae4324ab5d9dd"
     sha256 cellar: :any, arm64_linux:  "f37d5f9737038bc459af168ff87848d3c6385189cb4939c19b6b4136db4e547b"
     sha256 cellar: :any, x86_64_linux: "f1527479be0986f7cea6a71eb7e95522a9eb133a8dc7e2b697f7d689deb7fcf0"
   end

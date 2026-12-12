@@ -12,7 +12,7 @@ class Wimlib < Formula
   end
 
   bottle do
-    manifest_sha256 "910f873cbfda7116f8d58f3b3877d85de88ad268b596b334e1518e3d9a37f989"
+    manifest_sha256 "b3fdebf90d01d31b617003d9b0309f990f2707e7b118ae6a19ca04982fdde85d"
     sha256 cellar: :any, arm64_golden_gate: "d1b8d566ea4fd0dd897bc7ed5e5cd322a6c38194c43360c817e5e70cdc2ba3c5"
     sha256 cellar: :any, arm64_tahoe:       "4f6e2f3db1ab0e023d4196bc45eb1d332a626087e3c795aab5fc26a75d374a60"
     sha256 cellar: :any, arm64_sequoia:     "9017b4bee50fd80b9b04b7ba3ad13cf2085c8f280de20b908d3becfcf2a9c069"

@@ -12,7 +12,7 @@ class Nip4 < Formula
   end
 
   bottle do
-    manifest_sha256 "51b203eceeb97869f043f9a590a827906cdb85f76cb06a530bab14dc7ce62119"
+    manifest_sha256 "be19b146fe9b6625210e4979cc8de1ccfc7b3e020feb27ecdcbdf911887c7f54"
     sha256 cellar: :any, arm64_golden_gate: "3930c9575d294ce5516f0f7059d6e3341e0bf524a1db3ebc00ccaf83ee3ba261"
     sha256 cellar: :any, arm64_tahoe:       "f025cae2de742d2ecd0c58a782b31795e4f6b1c496afb0caf09d9cacd124fdb5"
     sha256 cellar: :any, arm64_sequoia:     "9829a3c46b85a57c0ba0c21d7588c15ec115f73a71d4c6bb1bf7d36fe786b5a1"

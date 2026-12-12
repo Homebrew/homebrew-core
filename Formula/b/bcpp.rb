@@ -11,7 +11,7 @@ class Bcpp < Formula
   end
 
   bottle do
-    manifest_sha256 "99eaee69f711fc5c85e4a92ccbae92415d1cc46409259bacbb3013024d35fc5b"
+    manifest_sha256 "fd434b93257039cddf6d3da56b0f959ce3a2350518005154bc4478d037eabd7c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff75f3120d4b93d670d389fdbb7448464a17a90f6bc4f3f63955034044cf034f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f70aa5beec975879de43088f6c936d55e25517e5a5de6160d7d94cfa2289617"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a0dbed16ea5f6b78ed7590c07faf84e7a7f21d657bb512184a9c14c9ea8c899"

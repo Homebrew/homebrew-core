@@ -12,7 +12,7 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    manifest_sha256 "8a01bdb59602905b0970c2d1cb9f35c2fe09be571032b78396cdcd8eb913cadf"
+    manifest_sha256 "0ab42035ae4e94c6aa14e6b99c17d363a9594e9eab40a30261416c503693c1c9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"

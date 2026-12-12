@@ -11,7 +11,7 @@ class Logcli < Formula
   end
 
   bottle do
-    manifest_sha256 "00b4abe32980dc0153b0e96770e10642182970b067672c63c8f42b5e85014b33"
+    manifest_sha256 "95b0490831fc5c4c3c970db800ae56d3834135e4ac015e91fc5cc60bbde04293"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5bbd72adfa3c2f69beaa3aada6af031ecc0dd937295ed267178e188b4aa8961"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b79e71854c142c2782a47ef39bd434fecb4379c4b7d55d37d582f4fa0c4a23a8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d6675992ee6f89e79bc7eb296b5393e66c610201aac04adb4ec85bcaf9570d8d"
