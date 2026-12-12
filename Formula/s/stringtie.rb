@@ -25,6 +25,8 @@ class Stringtie < Formula
     sha256 "815a31b2664166faa59cdd25f0dc2da3d3dcb13e69ee644abb972a93d374ac10"
   end
 
+  deny_network_access!
+
   def install
     args = [
       "HTSLIB=#{formula_opt_lib("htslib")}",

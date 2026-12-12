@@ -14,6 +14,8 @@ class Sse2neon < Formula
 
   depends_on arch: :arm64
 
+  deny_network_access!
+
   def install
     (include/"sse2neon").install "sse2neon.h"
     include.install_symlink "sse2neon/sse2neon.h"
