@@ -23,6 +23,13 @@ class Cgal < Formula
   depends_on "gmp" => :no_linkage
   depends_on "mpfr" => :no_linkage
 
+  patch :p2 do
+    url "https://github.com/CGAL/cgal/commit/70f296ef508d49de62421f165d817f176f9bacfc.patch?full_index=1"
+    sha256 "8acac29df243a2cb6ccd6848b8238fe8b697c1266aaad5310a3255914a041e84"
+    type :backport
+    resolves "https://github.com/CGAL/cgal/pull/9584"
+  end
+
   deny_network_access!
 
   def install
