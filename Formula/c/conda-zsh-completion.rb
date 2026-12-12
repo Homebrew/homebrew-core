@@ -7,12 +7,9 @@ class CondaZshCompletion < Formula
   head "https://github.com/conda-incubator/conda-zsh-completion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "05f6f19380d9da83e4a008172b110d1458af9c14713ce897c1a4a418583ef038"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "651eed6c2e383e419c64a5acff74cae37d82534f7f2e99070ba598347ec254a7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "651eed6c2e383e419c64a5acff74cae37d82534f7f2e99070ba598347ec254a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "651eed6c2e383e419c64a5acff74cae37d82534f7f2e99070ba598347ec254a7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "20d7271785c5f0b9f919bce3a594c62c0fbbe6b55468ccad1905639f7e9e92ef"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "20d7271785c5f0b9f919bce3a594c62c0fbbe6b55468ccad1905639f7e9e92ef"
+    rebuild 1
+    manifest_sha256 "e0b41d4bce4cdf3384e4a411417eb140d0262860c74a83bc12d68a764d51f5ac"
+    sha256 cellar: :any_skip_relocation, all: "cc7870533ae51d9bb2863ae7876af9b20804e5a85932cd32fcc81a2c58c086fe"
   end
 
   uses_from_macos "zsh" => :test
@@ -20,6 +17,7 @@ class CondaZshCompletion < Formula
   deny_network_access!
 
   def install
+    inreplace "_conda", "/opt/homebrew", HOMEBREW_PREFIX
     zsh_completion.install "_conda"
   end
 
