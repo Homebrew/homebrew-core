@@ -9,12 +9,12 @@ class Sickchill < Formula
   head "https://github.com/SickChill/SickChill.git", branch: "master"
 
   bottle do
-    manifest_sha256 "55a0c3c416ec56b1e33d15614d89657871c6c51fd0092968a357d9053fdf5b44"
-    sha256 cellar: :any, arm64_golden_gate: "aa16785f8aebac2190c31c265953d5c5bd319f9f98f032c10582d9699d052665"
-    sha256 cellar: :any, arm64_tahoe:       "19d313bae02a4e90e366d4e5d976a7904c4f5713e78c5b37cc933e93f74deef2"
-    sha256 cellar: :any, arm64_sequoia:     "359082bd26d8ee2c28d885e263a3811d383a8fd756a3b42ae3faf019b06fb209"
-    sha256 cellar: :any, arm64_linux:       "d6c24282e8228eb134cb24544a2e692036af91cf66d2a3d4309f1fa30feeff74"
-    sha256 cellar: :any, x86_64_linux:      "95fa27b79fc0a7b2c2dddfc36cf1568cd4f44730a866e4e8f57e59524cfd4597"
+    manifest_sha256 "6047a8e6e46662ed330c417aea8dfb106ec20f99327fe24c4ea1e1dd7a078ca1"
+    sha256 cellar: :any, arm64_golden_gate: "d6b61c1241c8d078ccf0adea196fc4fcfb619bc080415263c601e85d45e358fc"
+    sha256 cellar: :any, arm64_tahoe:       "6667bfc7f6213ea5050a573ab3a65ec1a9d7906f1d641d2a0c875c4a5520d6db"
+    sha256 cellar: :any, arm64_sequoia:     "48b2630317ae49800e4d919890331e2d931c69bf3c0f7987214d7f6741d8644c"
+    sha256 cellar: :any, arm64_linux:       "f416df6e9e85377c3324e3aaaedeaa711b96ca387d5c9210dba6a52281fa0ec7"
+    sha256 cellar: :any, x86_64_linux:      "13b8e662db61bdbe8b402be78886e25bfb2f73aef11b3db9b989d4e6fb4f8aff"
   end
 
   depends_on "rust" => :build # for cachecontrol
