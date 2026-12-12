@@ -31,6 +31,8 @@ class Tinycdb < Formula
     "1"
   end
 
+  deny_network_access!
+
   def install
     system "make"
     system "make", "install", "prefix=#{prefix}", "mandir=#{man}"
