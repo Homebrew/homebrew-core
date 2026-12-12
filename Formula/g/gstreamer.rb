@@ -2,6 +2,7 @@ class Gstreamer < Formula
   desc "Development framework for multimedia applications"
   homepage "https://gstreamer.freedesktop.org/"
   license all_of: ["LGPL-2.0-or-later", "LGPL-2.1-or-later", "MIT"]
+  revision 1
   compatibility_version 1
 
   stable do
@@ -25,12 +26,12 @@ class Gstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "ab99cae1156fc5145ea22c63ccf7ee65bbae4cc3898a5720c414d1d95408691d"
-    sha256 arm64_golden_gate: "a576d054372d693317edfbb741b87aaeee815461a274c7e824f463dc195a9478"
-    sha256 arm64_tahoe:       "9f4a32493b4762844cb637db6a8ff2a01a06cc5caab775dad6f175efa2c5894b"
-    sha256 arm64_sequoia:     "5f26d272aa06a9eb1e9189f0a7723d09fd5a65c8c1fc0f94d3026a7ff6a5022a"
-    sha256 arm64_linux:       "dbd91488bde318f34928d84d8dee11dd95cb6e451cef507e7328ec05c0615ca5"
-    sha256 x86_64_linux:      "9456de633be5d9b37f9a5152d3bfe4787feab0b70a7c345774957ae56c2f4b13"
+    manifest_sha256 "89e26e1fae16e5c3cf09bbd56dcc7049296e33cefc00cd64da6904b92866ebcf"
+    sha256 arm64_golden_gate: "bfce0d88ed2e300b6e2092dd21fbfce5ae5920e6355b0387c599fa1c4be2a74c"
+    sha256 arm64_tahoe:       "24aa13704197e593c63cde97759193694af2faa8a6e6e9cd2f926ca359a9cb69"
+    sha256 arm64_sequoia:     "a8d5e8cc69cbac3a9f9d5d4acc8042735ae9d9a670e30754a27aedde55841b35"
+    sha256 arm64_linux:       "fdc9e4e039accffa1b46497ce786b784dd0c6622c5a03609a31014b41014879e"
+    sha256 x86_64_linux:      "8368b82990f4c61e0004b937461199bb43acbc5a22c94907c58e9df5dda53221"
   end
 
   head do
