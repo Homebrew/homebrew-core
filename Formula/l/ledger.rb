@@ -4,7 +4,7 @@ class Ledger < Formula
   url "https://github.com/ledger/ledger/archive/refs/tags/v3.4.1.tar.gz"
   sha256 "1cf012cdc8445cab0efc445064ef9b2d3f46ed0165dae803c40fe3d2b23fdaad"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
   head "https://github.com/ledger/ledger.git", branch: "main"
 
   livecheck do
@@ -27,17 +27,12 @@ class Ledger < Formula
   depends_on "texinfo" => :build # for makeinfo
   depends_on "boost"
   depends_on "gmp"
-  depends_on "gpgme"
   depends_on "gpgmepp"
   depends_on "mpfr"
   depends_on "python@3.15"
 
   uses_from_macos "mandoc" => :build
   uses_from_macos "libedit"
-
-  on_macos do
-    depends_on "libassuan"
-  end
 
   deny_network_access!
 
@@ -57,6 +52,8 @@ class Ledger < Formula
       -DUSE_GPGME=1
       -DCMAKE_CXX_STANDARD=17
     ] + std_cmake_args
+    # Reduce overlinking to gpgme, libassuan, xz and zstd
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
 
     system "./acprep", "opt", "make", *args
     system "./acprep", "opt", "make", "doc", *args
