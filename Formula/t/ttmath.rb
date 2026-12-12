@@ -12,6 +12,8 @@ class Ttmath < Formula
     sha256 cellar: :any_skip_relocation, all: "3f53ff4798c67c56be591df93ec2ee2d2d5609ee894d958528ebd2cb65a75ccc"
   end
 
+  deny_network_access!
+
   def install
     include.install "ttmath"
     pkgshare.install "samples"
