@@ -2,7 +2,7 @@ class Innoextract < Formula
   desc "Tool to unpack installers created by Inno Setup"
   homepage "https://constexpr.org/innoextract/"
   license "Zlib"
-  revision 14
+  revision 15
   compatibility_version 1
   head "https://github.com/dscharrer/innoextract.git", branch: "master"
 
