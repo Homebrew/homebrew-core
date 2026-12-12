@@ -36,12 +36,12 @@ class Grpc < Formula
   end
 
   bottle do
-    manifest_sha256 "53e390e857440aa86953747cfe561f9878a1f5b1c2ef45c6222388f57a878e8c"
-    sha256 cellar: :any, arm64_golden_gate: "58f56d42f4771523e3a3be38b91a26493c93a765ca07fac4baaeaad90ade773c"
-    sha256 cellar: :any, arm64_tahoe:       "99b01bb228befd6206a54816dda6f44df2aa5e025b2a5f15657a3c5fed82aab0"
-    sha256 cellar: :any, arm64_sequoia:     "0369d4043ffc3e58fe6e596649c10063dd8564376c5d0c2bea8f0faf423e4f18"
-    sha256               arm64_linux:       "e6aeecbe4904c099b9591d71b274f8693e348d114ade55a6b19a84b373128116"
-    sha256               x86_64_linux:      "219924a0b210397f0c370f9d84ad95db0fd5ea7e2aad72efbcc9628e38a1d400"
+    manifest_sha256 "db55743450ada345e3fdd8b7d137d500a21117fcc64b6256cd59c32e846bea40"
+    sha256 cellar: :any, arm64_golden_gate: "6f0614e00011761b5a3da13e64fe0e1a595bc4e304e205f9ec65f27598df29d8"
+    sha256 cellar: :any, arm64_tahoe:       "84c7051ebf4d8e06550f39bc0ebbfdcc806d9e1c7d4687b4ef063e1b71ff216e"
+    sha256 cellar: :any, arm64_sequoia:     "4429f5af548ca103986c480822418f60c67659b8228bda5ddc85ac58b820a2e6"
+    sha256               arm64_linux:       "7eb5005748db6b47004957a9747d368b8c6da45a69b809721efaff9bbdee7af7"
+    sha256               x86_64_linux:      "b20c1e04486d923c8263f39cf9744f23a1b4bf3cb722f49211e093c9a9e0d134"
   end
 
   depends_on "cmake" => :build
