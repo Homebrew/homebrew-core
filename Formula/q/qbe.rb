@@ -22,6 +22,8 @@ class Qbe < Formula
     sha256 cellar: :any,                 x86_64_linux:      "86d66c1c3bf1ffcec7072c3c41f48bbbb8bd8ed5ffa1ab102cd33d35c12d7152"
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}"
     system "make", "install", "PREFIX=#{prefix}"
