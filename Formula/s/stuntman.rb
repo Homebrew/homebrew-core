@@ -30,6 +30,8 @@ class Stuntman < Formula
     depends_on "openssl@4"
   end
 
+  deny_network_access!
+
   def install
     ENV.cxx11
 

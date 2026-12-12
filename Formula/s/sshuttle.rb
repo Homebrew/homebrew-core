@@ -16,6 +16,8 @@ class Sshuttle < Formula
 
   depends_on "python@3.15"
 
+  allow_network_access! :build
+
   def install
     # Building the docs requires installing
     # markdown & BeautifulSoup Python modules

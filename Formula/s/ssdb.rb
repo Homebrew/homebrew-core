@@ -26,6 +26,8 @@ class Ssdb < Formula
 
   depends_on "autoconf" => :build
 
+  deny_network_access!
+
   def install
     # Avoid building the bundled leveldb with `-msse4.2 -DLEVELDB_PLATFORM_POSIX_SSE`
     # in order to work around an Apple Silicon build error on SSE code:

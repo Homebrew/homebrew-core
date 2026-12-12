@@ -29,6 +29,8 @@ class Sshtrix < Formula
 
   depends_on "libssh"
 
+  deny_network_access!
+
   def install
     bin.mkpath
     system "make", "sshtrix", "CC=#{ENV.cc}"

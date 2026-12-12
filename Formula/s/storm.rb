@@ -17,6 +17,8 @@ class Storm < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     libexec.install Dir["*"]
     (bin/"storm").write_env_script libexec/"bin/storm", Language::Java.overridable_java_home_env
