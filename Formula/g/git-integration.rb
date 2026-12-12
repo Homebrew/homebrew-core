@@ -12,6 +12,8 @@ class GitIntegration < Formula
     sha256 cellar: :any_skip_relocation, all: "33e61576b92c02c7c8fc37b244cddecd0b1c065ba954e85d5ab860f318636df5"
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"config.mak").write "prefix = #{prefix}"
     system "make", "install"

@@ -21,6 +21,8 @@ class GitFtp < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     system "make", "prefix=#{prefix}", "install"
     system "make", "-C", "man", "man"

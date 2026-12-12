@@ -18,6 +18,8 @@ class GitGui < Formula
 
   depends_on "tcl-tk"
 
+  deny_network_access!
+
   def install
     # build verbosely
     ENV["V"] = "1"
