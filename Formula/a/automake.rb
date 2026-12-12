@@ -8,12 +8,9 @@ class Automake < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "45795e22084ab5c6cc09b4a6f879c6284c80c27e2a61b72f11c831a153c17e1a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4f537192c9c75892b2b7b87fa9f74db0949365a7991554ac9c3120dba44d949b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4f537192c9c75892b2b7b87fa9f74db0949365a7991554ac9c3120dba44d949b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4f537192c9c75892b2b7b87fa9f74db0949365a7991554ac9c3120dba44d949b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "58ad63e21db904ff6e0ad954328cfe145b36d9900dbebe610a57ba3541dd8370"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "58ad63e21db904ff6e0ad954328cfe145b36d9900dbebe610a57ba3541dd8370"
+    rebuild 1
+    manifest_sha256 "c5694546c8b519327769c3d3d20182b76aa32edda5f597cf309869c3757e8796"
+    sha256 cellar: :any_skip_relocation, all: "1636f55e252110709cdfae205bc45824a69471146dc1984b93f255db795a74a3"
   end
 
   depends_on "autoconf"
@@ -21,7 +18,10 @@ class Automake < Formula
   deny_network_access!
 
   def install
-    ENV["PERL"] = "/usr/bin/perl" if OS.mac?
+    # Use a versioned perl so the shebang is relocated to `@@HOMEBREW_PERL@@`
+    # like on Linux, and match Linux's configure shell, for an `:all` bottle.
+    ENV["PERL"] = "/usr/bin/perl#{MacOS.preferred_perl_version}" if OS.mac?
+    ENV["CONFIG_SHELL"] = "/bin/bash"
 
     # We specify `HOMEBREW_PREFIX` so that aclocal is compiled with the
     # correct system value for acdir (`HOMEBREW_PREFIX/share/aclocal`)
