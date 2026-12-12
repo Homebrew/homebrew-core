@@ -29,6 +29,8 @@ class Gistit < Formula
 
   uses_from_macos "curl"
 
+  allow_network_access! :test
+
   def install
     system "./autogen.sh", *std_configure_args
     system "make"
