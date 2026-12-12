@@ -12,6 +12,8 @@ class SqlFormatter < Formula
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     ENV["NPM_CONFIG_FORCE"] = "1"
     system "npm", "install", *std_npm_args
