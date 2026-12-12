@@ -1,10 +1,9 @@
 class Arturo < Formula
   desc "Simple, modern and portable programming language for efficient scripting"
   homepage "https://arturo-lang.io/"
-  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "408646496895753608ad9dc6ddfbfa25921c03c4c7356f2832a9a63f4a7dc351"
+  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "5ebaf292dbac9bfe090c230c4915afc987ec37db03c5adf2e60ab79cd85e7467"
   license "MIT"
-  revision 2
 
   # TODO: remove if undeprecated
   livecheck do
@@ -23,7 +22,8 @@ class Arturo < Formula
   depends_on "nim" => :build
   depends_on "gmp"
   depends_on "mpfr"
-  depends_on "openssl@4"
+
+  uses_from_macos "libffi"
 
   on_linux do
     disable! date: "2027-11-13", because: "needs EOL `pcre`"
@@ -36,33 +36,23 @@ class Arturo < Formula
     depends_on "webkitgtk"
   end
 
-  # Fix build with Nim 2.2.12
+  # Link to the system PCRE, like `SYSTEM_LIBFFI` does for libffi
   patch do
-    url "https://github.com/arturo-lang/arturo/commit/3e11ad40074b15103785b4a40532107b049315bc.patch?full_index=1"
-    sha256 "a0720b777c37950587f71e5aa13bdb65ca8d228166d616a391d3d860580c156b"
-    type :backport
+    url "https://github.com/arturo-lang/arturo/commit/615eb66b796e2299d51d0498360bf957ec196666.patch?full_index=1"
+    sha256 "532cd9096aa18bf116989e8c18734e9ddd0d15848b4536e87d3613bea9914934"
+    type :unofficial
+    resolves "https://github.com/arturo-lang/arturo/pull/2896"
   end
 
   deny_network_access!
 
   def install
-    # Remove bundled libraries
-    rm_r("src/deps")
-
-    # FIXME: Unbundle OpenSSL. Should find a way to do this upstream
-    openssl_lib = dep("openssl").opt_lib
-    inreplace "src/library/Net.nim",
-              /\{\.passL: "[^"]*(-lcrypto|libcrypto\.a)[^"]*"\.\}/,
-              "{.passL: \"-Wl,-rpath,#{openssl_lib} -lssl -lcrypto\".}"
-
-    inreplace "src/vm/values/custom/vregex.nim",
-              /\{\.passL: "[^"]*(-lpcre|libpcre\.a)[^"]*"\.\}/,
-              "{.passL: \"-lpcre\"}"
+    ENV["ARTURO_EXTRA"] = "-d:SYSTEM_LIBFFI -d:SYSTEM_PCRE"
 
     # Adjust installation path to homebrew one
     inreplace "build.nims", 'targetDir = getHomeDir()/".arturo"', "targetDir=\"#{prefix}\""
 
-    system "./build.nims", "--install", "--log"
+    system "./build.nims", "--install", "--log", "--ui", "--gmp"
   end
 
   test do
