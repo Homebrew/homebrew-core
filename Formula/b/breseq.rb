@@ -5,6 +5,11 @@ class Breseq < Formula
   sha256 "d2ad8b49da0695ae8f1e018f5c7096ca87767c861a31f6884a9f3467cbfef5b8"
   license all_of: ["GPL-2.0-or-later", "MIT", "BSD-3-Clause"]
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "360dd66ad142838230c0804c0791a2dacfd8363b0ccff74993c7f8c0ef507951"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27f7d75905bb4058d4893b8855358352fc8b560aca25030f15af55f6742b25b8"
