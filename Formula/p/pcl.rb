@@ -2,7 +2,7 @@ class Pcl < Formula
   desc "Library for 2D/3D image and point cloud processing"
   homepage "https://pointclouds.org/"
   license "BSD-3-Clause"
-  revision 9
+  revision 10
   compatibility_version 1
 
   stable do
@@ -81,8 +81,8 @@ class Pcl < Formula
 
   on_linux do
     depends_on "freeglut"
+    depends_on "libglvnd"
     depends_on "libx11"
-    depends_on "mesa"
     depends_on "mesa-glu"
   end
 
