@@ -10,7 +10,7 @@ class Gptline < Formula
   head "https://github.com/gnachman/gptline.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dbb335a66be82713466d5ad039d2abc44d839169b4591e78bc39679c8aed3036"
+    manifest_sha256 "b961954738afa8f3e31bfa595a19e7cba02614375823c1a87c7b86bc4a2a25b3"
     sha256 cellar: :any, arm64_golden_gate: "797a5fb042e984ef1afb24ce56b7f5f2afe7107a300d2b560b587387f91dd72e"
     sha256 cellar: :any, arm64_tahoe:       "9f36f2e9395845e9545573c275eac267a890e660a256b1fa14c03f9e5503259f"
     sha256 cellar: :any, arm64_sequoia:     "d62c7be23b014bad70efa5706995b1aee9ad89a094a8ff1675c85a9a345a386c"
@@ -261,6 +261,8 @@ class Gptline < Formula
     url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
     sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

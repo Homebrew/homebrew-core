@@ -1,18 +1,18 @@
 class Osdctl < Formula
   desc "CLI tool for managed OpenShift clusters"
   homepage "https://github.com/openshift/osdctl"
-  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.68.0.tar.gz"
-  sha256 "2592057c6a6e87e1a72a7a4d6a61902db1669fe47ef4aacfde59e9dc0859a7fc"
+  url "https://github.com/openshift/osdctl/archive/refs/tags/v0.69.0.tar.gz"
+  sha256 "ee21a799fa9dbff7cde1d2ffae58b5c62f871b9b54881c884000b3f979f8ff27"
   license "Apache-2.0"
   head "https://github.com/openshift/osdctl.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a68fa08b66dbc0ad7774e8bf6d3af652433f2d6d4f09a927eb6336f6f51a5a30"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f9462a76b063ceb80d4745d1d894ed5b654f71e165bf85eeec663779f5b1d29"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f9462a76b063ceb80d4745d1d894ed5b654f71e165bf85eeec663779f5b1d29"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f9462a76b063ceb80d4745d1d894ed5b654f71e165bf85eeec663779f5b1d29"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1ed91db2323699c16803ef9113c061b710b0450cfef8173b76211a5a787c8fa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "372a87272c82fe01efd29c737987b54c32af6c85c2094b9da531eeff609248d1"
+    manifest_sha256 "359c002fce45e4a141c5b070d1e809b869d55d06f4cf780cb2daaa633abbd1ce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47e36417eea6548bb34bd66af067fc8c1ee07c9584e1474822b674b89882bd8c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47e36417eea6548bb34bd66af067fc8c1ee07c9584e1474822b674b89882bd8c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47e36417eea6548bb34bd66af067fc8c1ee07c9584e1474822b674b89882bd8c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dfbbf2b66a9d855cee239dcbf4457a5cdde122dc1e38f6b14e3b7625054ed6af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc1d2073aa21639204f0fd9118aa7066093a47cff80462baf9e942466b626a37"
   end
 
   depends_on "go" => :build

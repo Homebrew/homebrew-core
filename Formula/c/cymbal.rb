@@ -1,18 +1,18 @@
 class Cymbal < Formula
   desc "Language-agnostic code navigation CLI powered by tree-sitter"
   homepage "https://github.com/1broseidon/cymbal"
-  url "https://github.com/1broseidon/cymbal/archive/refs/tags/v0.18.0.tar.gz"
-  sha256 "1265cefc42c2c7bc139175b9feffaad3effc0887917a6ba6bdea5d08f9097d53"
+  url "https://github.com/1broseidon/cymbal/archive/refs/tags/v0.19.0.tar.gz"
+  sha256 "d3bf0880501c07f5c08dfa8ba287e24c585816146ac330add534b756d9e90ebc"
   license "MIT"
   head "https://github.com/1broseidon/cymbal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "05320c9c26f694c93f55410c73382ca12bf6d26903193029c6a101905a673d0a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60dd6966a1894b870ed87b7528f8bb58d658938d2cf0d776367f5a15444c0824"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "343a96007dc13b3a0f1ab89c6efb98a78afba1c86b0e75cd80614946f2b14db2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "88767ce3f15ccde56b350cc8c4f949e92bcf9769ec2eaca7c9207e4d7fdf7eb9"
-    sha256 cellar: :any,                 arm64_linux:       "8ccb1d2f31389cd9407faee7ea1e450a4cbb2ed44a3de3be8684a110cbea78d4"
-    sha256 cellar: :any,                 x86_64_linux:      "14cda4fbec00134dbc004a3959038297d6ce770ca6bfd0de07d2b42401884c5a"
+    manifest_sha256 "9b085dcc926c6478e28330477ebbdc14d914f850168f56fb95256b2088e7f719"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "caa23875bcfe5a229426783f8bfa944c0d539de4b187dbacb2901fb4635e1b46"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b9b225c45c94f6bc8e844fc34cde891526b21bf7dd05c8c99c8a6b0c21683780"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9be36e700b56fea9e6d9df7f5288439c6a4b38ec92ee4b328dc3d6a8c08a72f5"
+    sha256 cellar: :any,                 arm64_linux:       "e3c942589d5c21986ec049b15d7e05cb6a9b60523098f06b431e6e8788697c4d"
+    sha256 cellar: :any,                 x86_64_linux:      "5f9804f7ee8d36e2b061f28c8d5e2328e9456bcf0be0f7dcd43d816a999669d4"
   end
 
   depends_on "go" => :build

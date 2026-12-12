@@ -5,15 +5,15 @@ class Libpulsar < Formula
   mirror "https://archive.apache.org/dist/pulsar/pulsar-client-cpp-4.2.0/apache-pulsar-client-cpp-4.2.0.tar.gz"
   sha256 "cc48a168dc44dc2f89122edd692c2919736c794564c8a71c6a7acff86ca2d315"
   license "Apache-2.0"
-  revision 6
+  revision 7
 
   bottle do
-    manifest_sha256 "a329c36e7d072f41233720072eefe443c3d287dccaa1cd8422b5025124d74cab"
-    sha256 cellar: :any, arm64_golden_gate: "bbf80de57dcad2c7bb1da98e913e36b4e70a0a51ced6afb93567f984a65cd5e4"
-    sha256 cellar: :any, arm64_tahoe:       "a5c787e3d881e732744fe067657a554979668fa08c430c647b66222463e3f37e"
-    sha256 cellar: :any, arm64_sequoia:     "e32066daf506bcce8cde469159885a2d531fcbe14ce16a6d2446727cf939ff75"
-    sha256 cellar: :any, arm64_linux:       "44f61f92597fb8b4f702a453a469120ae70b82402d5f63b4da9b464ebb3a6f1c"
-    sha256 cellar: :any, x86_64_linux:      "2132023b616d4037fcda21bd8fd5e0e8cd410359e46a73958ae7b03a8bb7507d"
+    manifest_sha256 "93c895b4c93d37dc5da533c27a8d7418d941e476a2c77d18f4f1d3a508adfcd5"
+    sha256 cellar: :any, arm64_golden_gate: "4b8d18d34d5c78bcf2ff83cd97e2a56e4c346389a9b60dae6183eb7301e8e27b"
+    sha256 cellar: :any, arm64_tahoe:       "15e7f6c6a4edad461271e5fb325bcf81514554362fddab15cfdb5bdc479564d6"
+    sha256 cellar: :any, arm64_sequoia:     "6926c8d71b1e072399698c361560d11315f6120481d914852a38d8d6d613a6ea"
+    sha256 cellar: :any, arm64_linux:       "ea65117c3d852c34865c793d895f0314cf5d06f5dec9dd7ad2a00ffd59b085f2"
+    sha256 cellar: :any, x86_64_linux:      "21b88d99aaa8882af9f85701a00113c98526b183458c549b639af5c8c347e392"
   end
 
   depends_on "boost" => :build

@@ -15,7 +15,7 @@ class Needle < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "9d0dba00a052a3c7dfee64e4707b91256a0a3549751ff7ca9f1a1bcea66cea3b"
+    manifest_sha256 "38cd326d91a7f5110c97b1b55b5f8bd99faf90edc166b47f3bac75c6d56c201b"
     sha256 cellar: :any, arm64_golden_gate: "a6d4dda423b53f2d12d70878df0e62015d58f81efa506e4c4c17f72641e15864"
     sha256 cellar: :any, arm64_tahoe:       "2cef1302f96a215e8126af9e3ed2c714f7763bbe73b64eb47c68954869cdf350"
     sha256 cellar: :any, arm64_sequoia:     "cbcf9f7c69f032ab6ff3a83bad525a86ab607985680870ea905f9fd8d413734b"

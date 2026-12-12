@@ -7,7 +7,7 @@ class Snowball < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "6f8a1089dac87ebff1ae90b5ff3d2e6e39ec7a51c3f2e889508ecbdd9dca1e82"
+    manifest_sha256 "0be224ba15e780b7b718d1cd6869d88040eb89bb40d7047d5d814495779a5926"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e32ca63b2db358b193eb6593c0004917a4c8d79c3d7f9dcfcebaf47c050e9cd1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "955a7db3c8e337a6dd8dddcf9759c4c5a225eb5f54fe0d9760496243acb019f1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac0723be1fe42990baf8253893efef5d8ec0d0e2a2fd47e7ab2378d027962432"

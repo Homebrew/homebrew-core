@@ -15,7 +15,7 @@ class Docbook < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b731c526941c4c4ef5bee6e9f514ff33695129ecbba26eda460953ca6a8561e2"
+    manifest_sha256 "c9882c85d6411f5e9de9c1c78afa4644dd6899109c0599df26038d824ca3b8fa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e07b29ba00698f8a8cf80d685379a5ba12ec6bd3167a230f1d3d42eeba6accd5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b7417a524db49b20339879a597e192a07be149a2a9249245da83718f488c7ff"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b7417a524db49b20339879a597e192a07be149a2a9249245da83718f488c7ff"
@@ -79,6 +79,8 @@ class Docbook < Formula
     url "https://codeberg.org/DocBook/docbook/releases/download/5.2.1/docbook-5.2.1.zip"
     sha256 "c2ae23cd2b45f472d8e47c1966f5886a43a23471b066ecca6bc3a107e63e8021"
   end
+
+  deny_network_access!
 
   def install
     resources.each do |version|

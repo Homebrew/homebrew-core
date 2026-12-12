@@ -18,7 +18,7 @@ class Podman < Formula
   end
 
   bottle do
-    manifest_sha256 "4452f6a3bf6038e1391e0fcf5902fed036c9ae71a6fe41d313f719d4b432c5e4"
+    manifest_sha256 "fb2b2c6ff37daa198bdd2e018b721538650c6b30b78c1d0dc3e033c665e63906"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "22ab404742f777abfe41c9e88d2dad222cb5bb5adf23deeff1b061ce813a81e6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ebd9073c77cb8833fc88999c0a6bfc39e583bdc2058b64996ddd44d22e25c7c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "778e336a5a8131398ea3120cf1152607b6e97850ed4a3d2598e16ca7bcb70854"

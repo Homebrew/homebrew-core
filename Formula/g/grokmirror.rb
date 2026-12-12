@@ -11,7 +11,7 @@ class Grokmirror < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a8738dbd56a8632bf14239a5ffbe0f7f710b08e89b3ee19a533efeb2017d82d3"
+    manifest_sha256 "8e69cc1a457af0e16e1e009b9a5f2611fc4571cd1362d6c32b6304a31b842b7b"
     sha256 cellar: :any_skip_relocation, all: "4955b0ea765c33769b29d1a4943170783834aef8dbee83804b998adb5aa34ea8"
   end
 
@@ -39,6 +39,8 @@ class Grokmirror < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

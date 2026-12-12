@@ -6,11 +6,13 @@ class Openspec < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f6c019bebc974df869a4e096a7b8e4157f3212046f5ae20d326e09dbbb2e44c2"
+    manifest_sha256 "146f5f400e16588c61859fa07237f4da81cdb31cf1032b546ad37fe6926c0b37"
     sha256 cellar: :any_skip_relocation, all: "7ff6fc1736dbbddf70e343687e86d59776a0779b603149598a766abb0bb0c92f"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

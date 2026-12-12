@@ -1,29 +1,11 @@
 class ClickhouseOdbc < Formula
   desc "Official ODBC driver implementation for accessing ClickHouse as a data source"
   homepage "https://clickhouse.com"
+  # Git modules are all for bundled libraries so can use tarball without them
+  url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.6.0.20261116.tar.gz"
+  sha256 "b4119638c6e0052050d60a3c97040b007e6037d1ebd56e7c85d61ef0a4701555"
   license "Apache-2.0"
-  revision 2
   head "https://github.com/ClickHouse/clickhouse-odbc.git", branch: "master"
-
-  stable do
-    # Git modules are all for bundled libraries so can use tarball without them
-    url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.5.5.20260810.tar.gz"
-    sha256 "a954c7630d9a4af6c5c68798b72710aa2297e5dbb8c4339cdf10a4ba88d092a6"
-
-    # TODO: Consider adding formula for https://github.com/nanodbc/nanodbc
-    resource "nanodbc" do
-      url "https://github.com/ClickHouse/nanodbc/archive/69a9376d033e1fcf483a08e2feb9f09399cf56b6.tar.gz"
-      version "69a9376d033e1fcf483a08e2feb9f09399cf56b6"
-      sha256 "898ecf9bb614d6275e29266960811c1642946cece1f79e50643fa8022789bf89"
-
-      livecheck do
-        url "https://api.github.com/repos/ClickHouse/clickhouse-odbc/contents/contrib/nanodbc?ref=v#{LATEST_VERSION}"
-        strategy :json do |json|
-          json["sha"]
-        end
-      end
-    end
-  end
 
   livecheck do
     url :stable
@@ -31,33 +13,25 @@ class ClickhouseOdbc < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "1bc63f4493f3aa9361da1f6110691c55cdef1d8b11ea45a03953b748e1c5a98a"
-    sha256 cellar: :any, arm64_golden_gate: "ee1d2d878c93126733f2f9425a66e17277b4bd31efcd97c36b8bece2c83d7609"
-    sha256 cellar: :any, arm64_tahoe:       "da15332d079fba7b0f876608029a9b4cf9f966cb185b4e98e2bd1c3fd818c5e3"
-    sha256 cellar: :any, arm64_sequoia:     "1a1fa9c852905cd6589305006ada854d4c19703baa83be6623c7fd55f84b829c"
-    sha256 cellar: :any, arm64_linux:       "e5f769296a16aba4d9a088599460d2276558be534fcfee3dfc838f3d1485c1c2"
-    sha256 cellar: :any, x86_64_linux:      "f6c4925130452e292555f886df0bae09d6c6f6d75c157a6737b49edd2a6e76a4"
+    manifest_sha256 "3ecd0aa7f9741c0a92448e6f17aa6b772b308e768c9ccecb823ea8dc57e36cdb"
+    sha256 cellar: :any, arm64_golden_gate: "1fb4284e8e56cfd9b0c2810281f0f9af8c7b9f08fe356228f487d967d75b8f8a"
+    sha256 cellar: :any, arm64_tahoe:       "6b76fdd8a44660a89394a3ea04f840879f75ee4f7f3becab5d34eae4ed054b45"
+    sha256 cellar: :any, arm64_sequoia:     "af34ac0da824f72463be07896775a14de67adcdb9c093d39d91f6b6a2319115c"
+    sha256 cellar: :any, arm64_linux:       "3e3f0cab92b8b7bbdd42d751b76f6054c9f63669b442ff27a01d82d30f7914b5"
+    sha256 cellar: :any, x86_64_linux:      "f8c758a3c93c097ae8de58ad986c9b8ea0bdb50b20d3b92c84343550440a7dc6"
   end
 
   depends_on "cmake" => :build
-  depends_on "folly" => :build
   depends_on "icu4c@79"
-  depends_on "openssl@4"
   depends_on "poco"
   depends_on "unixodbc"
+  depends_on "zstd"
+
+  uses_from_macos "curl"
 
   deny_network_access!
 
   def install
-    resource("nanodbc").stage("contrib/nanodbc")
-
-    # Avoid trying to build LLVM libc++ and libunwind
-    inreplace "cmake/linux/default_libs.cmake" do |s|
-      s.gsub! "include (cmake/cxx.cmake)", ""
-      s.gsub! "include (cmake/unwind.cmake)", ""
-    end
-
     # Unbundle dependencies
     inreplace "CMakeLists.txt" do |s|
       s.gsub! "add_subdirectory(contrib/poco)", ""
@@ -70,16 +44,17 @@ class ClickhouseOdbc < Formula
         find_package(ODBC REQUIRED)
         add_library(ch_contrib::unixodbc ALIAS ODBC::Driver)
 
-        find_package(Poco REQUIRED Net NetSSL Util)
-        add_library(Poco::Net::SSL ALIAS Poco::NetSSL)
+        find_package(CURL REQUIRED)
+        add_library(ch_contrib::curl ALIAS CURL::libcurl)
 
-        \\0
+        find_package(zstd REQUIRED)
+        add_library(ch_contrib::zstd ALIAS zstd::libzstd_shared)
+
+        find_package(Poco REQUIRED Foundation)
       CMAKE
     end
 
     args = %w[
-      -DCH_ODBC_PREFER_BUNDLED_THIRD_PARTIES=OFF
-      -DCH_ODBC_THIRD_PARTY_LINK_STATIC=OFF
       -DODBC_PROVIDER=UnixODBC
     ]
 

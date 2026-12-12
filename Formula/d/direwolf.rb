@@ -12,7 +12,7 @@ class Direwolf < Formula
   head "https://github.com/wb2osz/direwolf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a7b8b74b4ba6ee2b2355a3315747ed44501a0418f66cffe88246859061df5f6f"
+    manifest_sha256 "2bef2ede18615371315ba72298d4cf9214a4b3f256844caddec9b9fb69d62a09"
     sha256               arm64_golden_gate: "d50933112843f2cc7e41a81fe7a35fabbe146e43ef22f80087bf03584c2c0879"
     sha256               arm64_tahoe:       "19bcd00726f8fa7e2862637a1095319ba0c8ada49db55c19177ebfec2bad67e9"
     sha256               arm64_sequoia:     "2b8c34459e5a7cf7e9c43247d4ec3bc7c9e245a173211c8a496fa4915f5d07cf"

@@ -8,7 +8,7 @@ class MkdocsMaterial < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "5df6b8587bea00c42dc84784f9654bfc3d752a679ddf0181a379b5ae39c0a3a4"
+    manifest_sha256 "1f95e17c5268d54e8eacd78f91f000a94ecdfd826b07238d513c40dfa840a491"
     sha256 cellar: :any, arm64_golden_gate: "f541dc7da158768c2e5e5f0cf1e241366cd42977440366494c023a6ac0d9edf6"
     sha256 cellar: :any, arm64_tahoe:       "ea17caff8c1b550168962670c0183108d80986264e9f9f1bdace2760c3f2148f"
     sha256 cellar: :any, arm64_sequoia:     "6bbd6e5626520c5697dde6ba503e82c32ad0318222b56666434e746e00543786"
@@ -158,6 +158,8 @@ class MkdocsMaterial < Formula
     url "https://files.pythonhosted.org/packages/e2/55/087e45c2a3ed8223bc9f30d6b65f051de35513cfc30c989c2b1a14bf862e/watchdog-7.1.0.tar.gz"
     sha256 "d3861e255416f49a1384474cb2efa097de165fb330d4c5432ce6708b509ed922"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

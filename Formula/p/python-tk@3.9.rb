@@ -7,7 +7,7 @@ class PythonTkAT39 < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "be307f708bbd1295f2e17dc138c0532abd097277dd6a8165fcf0ef2958743e50"
+    manifest_sha256 "d36e224cd64cfbfaeb798e9a04fd04c2e8d6dca15a099eeb51462b29a4c474d6"
     sha256 cellar: :any, arm64_golden_gate: "63478fc978d0b0b41290c3c0e18c7bcaa497c174fc9ce820d350692e0601d71f"
     sha256 cellar: :any, arm64_tahoe:       "80211d3a9159e78e2cd78e0493b7d34b8cbaf0ef1cb4a565cdcb5808bdae1e12"
     sha256 cellar: :any, arm64_sequoia:     "98aa6a596cf7d748a60f2e89d764f41a8d8a783a966f536a26894c8e978a6951"

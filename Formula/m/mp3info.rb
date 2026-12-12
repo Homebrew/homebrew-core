@@ -12,7 +12,7 @@ class Mp3info < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "4fd7297aaacb23ad7f2b1d199a34b70e548a637963de89a44d1516ec50daa162"
+    manifest_sha256 "e7b5d49f7f69c723501a618fd589691fd4151305474c7b6b488bf33544cd08db"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbad299030bcf207e35e0fbd6d5174b5536f3da565e6dcae184cc33701f850e7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d0639d384ade218845be170da852cfc449bd37d136857ed765e42af992ca260"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e37b7f219ffcd93287b959d108fd79cf870a3e980f989962a8e7edd8b3d90106"
@@ -33,6 +33,8 @@ class Mp3info < Formula
   patch :p0 do
     file "Patches/mp3info/patch-mp3tech.c.diff"
   end
+
+  deny_network_access!
 
   def install
     system "make", "mp3info", "doc"

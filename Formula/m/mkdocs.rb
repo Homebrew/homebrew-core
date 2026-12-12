@@ -10,7 +10,7 @@ class Mkdocs < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3a7591e2b31c671d70f0cba853b2a66a6bb251c626ef1d45bf292332416e8b62"
+    manifest_sha256 "e2baf2cfba727a432eb49e4c3582f3a6d2b085b0aa39993d37ab13ddd9074ca9"
     sha256 cellar: :any, arm64_golden_gate: "2774d89113575ac77203ae44359f479550b179b7d11b72863a3b09038e9c13e7"
     sha256 cellar: :any, arm64_tahoe:       "72b17cc753fdfe6d6f8db25d177b2939dca594fc6263f6636cf335f726fb4801"
     sha256 cellar: :any, arm64_sequoia:     "dad139e0018df5f1558788d4d6fa034424859aa371ef454d5c6f7836f91b1470"
@@ -97,6 +97,8 @@ class Mkdocs < Formula
     url "https://files.pythonhosted.org/packages/db/7d/7f3d619e951c88ed75c6037b246ddcf2d322812ee8ea189be89511721d54/watchdog-6.0.0.tar.gz"
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

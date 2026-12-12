@@ -1,20 +1,18 @@
 class Tuxedo < Formula
   desc "Fast, keyboard-driven terminal UI for todo.txt"
   homepage "https://github.com/webstonehq/tuxedo"
-  url "https://github.com/webstonehq/tuxedo/archive/refs/tags/v2026.8.1.tar.gz"
-  sha256 "3135e38b61bdf12f751143b5f704ebd3b1ec6f25dd7625baeb7f7f30e56b13ea"
+  url "https://github.com/webstonehq/tuxedo/archive/refs/tags/v2026.12.1.tar.gz"
+  sha256 "02ee9e98673432c7bb1b8b1132f06f34f29f909c4a627c5d9449759d7ea13526"
   license "MIT"
   head "https://github.com/webstonehq/tuxedo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "39a0c15d4099ef55b42c88e96b51a38bcb76732f2f7a62413718303ef8a8d8e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1fb2c53041bba38545421c4e28de3e963ee83e96e46184817300507344005db2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02e596e023b079e75b764569297946a78348faebb31e30fecff0f1f1669c4438"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53450041aa8827e0c2d94989d2cccd3b3e93ab3f2552abbdd7fcaf94b9fcaabf"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "dbfb7ffb96b4284a986cb0bf2f5e53159df0cc158a1806b193ed009ef2f321a3"
-    sha256 cellar: :any_skip_relocation, sonoma:            "65ac2f90390b1a167c73f089b0758258a68d1b367f2fde9979b955aa710feb20"
-    sha256 cellar: :any,                 arm64_linux:       "0a5822a1fba2d98d2514e4684c0e3c83daeb1f481e43ee44b5e13280b12814e7"
-    sha256 cellar: :any,                 x86_64_linux:      "7763235b24c20a8be648f8e54df35c12ecf26e60df7d9859cb1040fe1dd232bc"
+    manifest_sha256 "e94bf33ed94d4aaa6c7068518cb3555885f0cd450345f2fb0429540f48e14bb5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "945ffcca5f3fb347f7123144914ad1a2740326888a9669be3aceb65eefccb76a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c86861abbc175c6454fdd76a2c7101cf9b6dc6f4600af9fbc0a77de68cb9df1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4fc2e52da1fb136fb17237ddfd2c0cef43956651961d7f11a0823b1989a2a5eb"
+    sha256 cellar: :any,                 arm64_linux:       "1976b42a31c40f50efd5d8b3a3609c214622e4a9b069d0607bcb9712a213f04e"
+    sha256 cellar: :any,                 x86_64_linux:      "84d4d269b1df02f57c768fc93586323138631a48a85fc145ce2191e1bda406ce"
   end
 
   depends_on "rust" => :build

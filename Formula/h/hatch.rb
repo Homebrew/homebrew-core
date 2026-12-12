@@ -210,6 +210,8 @@ class Hatch < Formula
     sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     without = %w[jeepney secretstorage] unless OS.linux?
     virtualenv_install_with_resources(without:)

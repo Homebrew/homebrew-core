@@ -11,7 +11,7 @@ class ApachePolaris < Formula
   end
 
   bottle do
-    manifest_sha256 "6ce3a3469791d2a46bac2b9a39cf51f7d7393740dd0b0e1ca5937e4f25b08bdc"
+    manifest_sha256 "06cc3bbd6cb5e0a05f28692f28424a281bd037864903d29c219a85fed713398e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8e9cbf450f0f0d84b19ab159a172020b72d0900bda11309e82d9c114a2e92a9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b0774b23a6d468b5ae8b47a974fd4e16ded386ed3b7f45ff490f34be9e90678e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b579b9ab3127c8394c686a4e1cb6cf0e170c084ddb25de34ddca95234ad4275"

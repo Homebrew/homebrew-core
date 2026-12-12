@@ -1,17 +1,17 @@
 class Dumbpipe < Formula
   desc "Unix pipes between devices"
   homepage "https://dumbpipe.dev"
-  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.3.tar.gz"
-  sha256 "baa87aaff7613602e7b6f8367d65880a551883b94d042ef37fddbcc325ae5876"
+  url "https://github.com/n0-computer/dumbpipe/archive/refs/tags/v0.40.4.tar.gz"
+  sha256 "f7fc3d4d83e96d52c53c1549c1f67a11a3dfa61cdc44d68a67dd6df116a0420f"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "104925de64c1296d4a31c95082e5f686a809f7cc8fe369b8d6546293272eb64c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "116a89ebea8dae13f63f3a6ff5897a2ca6fc012d7e70db13b2960601a58a394f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f4797df41e3e0335fe2137e21e35916a9d3a4f90c270f4b2be5e4e8e88b4bff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dc15a0c689c9a4933957ccbe497cda3c5c3b648a4121c431953b1b288baa4e4"
-    sha256 cellar: :any,                 arm64_linux:       "1306181d695f193fc432c1db761f798f7a7163675332d8215a46587cd0c212ed"
-    sha256 cellar: :any,                 x86_64_linux:      "49660c365d1afb39fd7c6d360e4a24f5f905dace02955927617130f86070e604"
+    manifest_sha256 "e2e0f5c3a06567e6b944eb2f84191fa63f95f295833be1e97ecf1316a28e3222"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5866d659acc0024dcf2b7befc11a3c8bdebc469b6951175f75991dbd790dc089"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fa8be482cf18036d790c063f6d200bd42de4fe146e78e12d7c09cc8daa202bc9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95417d85e75a54784602ca2cd988972212ed7211474f5144cb29035e5af597c0"
+    sha256 cellar: :any,                 arm64_linux:       "e87ef426cb3b2d0721ceda6e06c31f3b3fc7f7218af9538bad5f91eed882857f"
+    sha256 cellar: :any,                 x86_64_linux:      "2b5908b359d976c7bee9dec52096a4cc24158d4b47824490342af3034a2b5919"
   end
 
   depends_on "rust" => :build

@@ -1,8 +1,8 @@
 class GeminiCli < Formula
   desc "Interact with Google Gemini AI models from the command-line"
   homepage "https://geminicli.com"
-  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.72.1.tgz"
-  sha256 "105333b8ec5342d6d626d189bb6360c946d6b231f6cd69126aa52aeba6c565c1"
+  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.73.0.tgz"
+  sha256 "e0353318f007d18db3f66033f24d918e0b106ee1b19b904388117cfab06194d0"
   license "Apache-2.0"
 
   livecheck do
@@ -10,12 +10,12 @@ class GeminiCli < Formula
   end
 
   bottle do
-    manifest_sha256 "ae5e3702e88b253b308bc8763a6c37ab26bb91c0146b8df0c2c98b060d6bc585"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c44cf27a6b7eece074fea7c816097eea4aa27df67387bc22d5db1b5b303aa8d8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7fa325eef174bfd5a34da76a4737a7e5784ad5cbde29010873f7321a6ea7b379"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfef3311fceb40246c8fc78c56092573c130ea1b5c7f0e7a92d78cce03b17a50"
-    sha256 cellar: :any,                 arm64_linux:       "d6e9eec9c84c295303d6e1a5d612b8c895765059c8ad3135e2491e20ffb27757"
-    sha256 cellar: :any,                 x86_64_linux:      "03ea8bb4adf9bb82eb705304ab71374e36d42c8c7188f78a452603e78b154fb4"
+    manifest_sha256 "7a69cf6d09c092bb6e678164e785653d2242d56d5b1ec7fd97f61c1b20663a1c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be465cbb2f0ef07e6e7059f0bc20a4a4ac3ca78768d05895482d4469ac6d789a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04cec480146b6fdedd7ad5d519bb49be7732086659b8e661e0121ab73642c4bd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9287b45915eb226002c26b2f193183506fda74c432e447b38e443e2b2a75847"
+    sha256 cellar: :any,                 arm64_linux:       "99ee501411dad8fb0f2cfe2768cdf8e9b250cd0e4741937f091052a8b758a603"
+    sha256 cellar: :any,                 x86_64_linux:      "f65c7afadcaaa5ba734d6f06edc14c9df65c50fbf0ca1844ada301f9b8e0636b"
   end
 
   deprecate! date: "2026-06-18", because: :unsupported, replacement_cask: "antigravity-cli"
@@ -28,6 +28,8 @@ class GeminiCli < Formula
     depends_on "glib"
     depends_on "libsecret"
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

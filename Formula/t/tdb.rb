@@ -1,8 +1,8 @@
 class Tdb < Formula
   desc "Trivial DataBase, by the Samba project"
   homepage "https://tdb.samba.org/"
-  url "https://www.samba.org/ftp/tdb/tdb-1.4.15.tar.gz"
-  sha256 "fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2"
+  url "https://www.samba.org/ftp/tdb/tdb-1.4.16.tar.gz"
+  sha256 "2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8"
   license all_of: [
     "LGPL-3.0-or-later",
     "GPL-3.0-or-later", # tools/
@@ -15,25 +15,36 @@ class Tdb < Formula
   end
 
   bottle do
-    manifest_sha256 "9f846cca8729adc3ea31815949c6a89965ffc576c49b7c3c542abb491500501a"
-    sha256 cellar: :any,                 arm64_golden_gate: "7a3cd8d3aa36ed7af48dcf782a0712dac7782107c50781733d451115b8284ab1"
-    sha256 cellar: :any,                 arm64_tahoe:       "263f2b310f2be1f0aeb5b98357dc28c88fbb6a46d116def650e7a30c05f3608e"
-    sha256 cellar: :any,                 arm64_sequoia:     "73ab9ee5b4a954338efb2cded87651f64984a2ea27b898f4b4f584a8fa3776ea"
-    sha256 cellar: :any,                 arm64_sonoma:      "6036f32cf47d3abf27e88af33bc95e0b00156eb3f1fb8ab9c3a63ed075d1d96b"
-    sha256 cellar: :any,                 sonoma:            "960e975c3de42888b3b658be681a508da6b995997be2b5f7ea09bd7a07d4fd66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d346592209e61e26edf76232e05e41f07deecbb3430e68f0d1bf6658a674b649"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b07d10b7909161e804d6d707d300249a23bb86f9aee2cdf313cf92be772a1f47"
+    manifest_sha256 "27c95d9c409bce91c265aa0c9f962d88707461ba682b2b092bf83d457d8b52cb"
+    sha256 cellar: :any, arm64_golden_gate: "aea5c1bc9203b976b11c0a049cd79560c27c7ea6210221606ecc2f4ff02a019d"
+    sha256 cellar: :any, arm64_tahoe:       "1df9f195ce317ec2fe261109407407645c32c99225334300a077aea3683f4226"
+    sha256 cellar: :any, arm64_sequoia:     "14b22bf5417901d71600a6e93f66fdb1cabc3b654ec44285ae7384f73ca9cf8b"
+    sha256 cellar: :any, arm64_linux:       "2fd02b8b5a9366bfc7699f4f7eac09f346f7bdca95960a01b261c8b20ac623fc"
+    sha256 cellar: :any, x86_64_linux:      "e24f2aa46dd8ba617903fb6e56d49e4c2b4a2f06ee1086095a13fcea991af9b7"
   end
 
   uses_from_macos "python" => :build
 
   conflicts_with "jena", because: "both install `tdbbackup`, `tdbdump` binaries"
 
+  # Give macOS libraries `@rpath` install names so installed files don't reference the build tree
+  patch do
+    url "https://gitlab.com/samba-team/samba/-/commit/0da9389015101a855f4230a340165347f3f7b99c.diff"
+    sha256 "089018252c79648a6e8227b5e05c2c859a211a60f1b30b0333606256e1e7f68d"
+    type :unofficial
+    resolves "https://gitlab.com/samba-team/samba/-/merge_requests/4729"
+  end
+
   def install
-    system "./configure", "--bundled-libraries=NONE",
-                          "--disable-python",
-                          "--disable-rpath",
-                          "--prefix=#{prefix}"
+    args = %W[
+      --bundled-libraries=NONE
+      --disable-python
+      --prefix=#{prefix}
+    ]
+    # macOS needs an install RPATH to resolve the patched `@rpath` install names
+    args << "--disable-rpath" if OS.linux?
+
+    system "./configure", *args
     system "make", "install"
   end
 

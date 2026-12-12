@@ -6,11 +6,13 @@ class PrismCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3f122390a7fd58dea9c5f5e7502c212d2281c4eb1f5b8d989ba84aa6427e0ae0"
+    manifest_sha256 "4e45b6a626c2dfb7c676391dad8ddbef965e01109878e24c4788cf0da3705893"
     sha256 cellar: :any_skip_relocation, all: "babed443a850d3e503927c4a436c1532e9ba5cfbd18bde500bb1f233ae8f1883"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)

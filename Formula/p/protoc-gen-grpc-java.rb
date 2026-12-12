@@ -4,14 +4,15 @@ class ProtocGenGrpcJava < Formula
   url "https://github.com/grpc/grpc-java/archive/refs/tags/v1.86.0.tar.gz"
   sha256 "6bf087bf5bb0dd616d66e8af34b400478d7e770688e0476fee2210d8fda4dc23"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    manifest_sha256 "0b33fdbfe502bdc658619ec5fabd5904e56fdd4abb0616bf3c2ee1578900478b"
-    sha256 cellar: :any, arm64_golden_gate: "85088abe4a5369888825bd8290af1f52b7d57f036a9bf06a6d830754d1aad8a0"
-    sha256 cellar: :any, arm64_tahoe:       "b048b2641927b8bd5834c1fd5b5864682b2db0f41e9d09e2f68fbb2f1220cc4b"
-    sha256 cellar: :any, arm64_sequoia:     "061e87f1506ea9a1cfd003edd3fadc093418d6391760d0efb7fe840eae73aaae"
-    sha256 cellar: :any, arm64_linux:       "136827bdedeab6589705d640dde817af20c26a2ff10f4db641dd646348d0bc27"
-    sha256 cellar: :any, x86_64_linux:      "cc4b29feb7c81acf4a46750537295b643c4d0ee9f6d9791ebd69232b0ba37c6a"
+    manifest_sha256 "5d8bcb615958265b53653b519ac6ce727929cbfca40664592e587d4c421b880f"
+    sha256 cellar: :any, arm64_golden_gate: "b640b0dc2bedfbb89e505761d8a679636237f713a4a5e82f9e954218fa213d74"
+    sha256 cellar: :any, arm64_tahoe:       "59cf8ebdb08aa931ef43755bd851f090ff39a524ef370b52df91dae0786511dc"
+    sha256 cellar: :any, arm64_sequoia:     "16ea45f3b1808bd0cc9f03da9a89f94bb4f6742dbd3e139234a1de87c509796d"
+    sha256 cellar: :any, arm64_linux:       "255181a0cd41ab1c62ca15b1e0885892dce064518706cb1a39df534321677233"
+    sha256 cellar: :any, x86_64_linux:      "3ba59221dea775e21238a707f87d481ea9187cfd62b992de7dfd2ca510050d2b"
   end
 
   depends_on "gradle@8" => :build

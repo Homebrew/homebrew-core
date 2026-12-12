@@ -11,7 +11,7 @@ class Iocextract < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "02485bf04c9dffb2029aa4ebbfd3593b213b9953e6f4b67d91563b44baa8ed9f"
+    manifest_sha256 "a0e2148a625f0423c4942a610001bb2840687119e51adacfd77e8bcacc6cdf1c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba93c5e78224ca5f9e6472612021f92d2af57ee7097b72765c4612ea206720e6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b6a9ceaf09e841c04cb8b0de318d26e68bdca525a8ce9f83068312df1aa9f4a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4ce99a3b26c4afcfd619af4923548f4268c88d5551445be16c1964cbba618559"
@@ -49,6 +49,8 @@ class Iocextract < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

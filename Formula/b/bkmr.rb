@@ -12,7 +12,7 @@ class Bkmr < Formula
   end
 
   bottle do
-    manifest_sha256 "20fe2e3cd6cc38f50965f22bd4d6d76b6028a88af7fdf4b5e92e48422e7295f2"
+    manifest_sha256 "c114c4efd91d1b60faa0bda27a8258de3b3593c8b25ea62e89b434f5dc0d649d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40b712ebd603acfd9fb017fe1404036e99d25721f70d71bda52cc7a87a2a3295"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6c4b19a1e0ae47e5570db52143cc4a8cdb31e3d96f2b9e0046fcd317c0450af"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed75e3d326e2e5ae159efb25fa678c712c4410eb3554f72d07d9e987aba49ad9"

@@ -7,7 +7,7 @@ class Gti < Formula
   head "https://github.com/rwos/gti.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5cdf392e08c6a034f2f6a82274f902a20f71f5b407a9fa54ea86825acb3d6f4c"
+    manifest_sha256 "7da1e7c704261b14eeb7a5e103f5a7abc761bfa14482ec77a1b7d788c73cd4cf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "baa5b82cf9b50c4d3a493db04c194e2d3cba70785f54f89fbc0519d6a57a7cba"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92eaaa595256c1a44b2c7b239d5569a9f023dfde904a9ba74ce9a0da44395a9f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f8050edc162e75b939fece0bc60b6aecfca2c5e38e0259085731a8a69e6ac13"
@@ -20,6 +20,8 @@ class Gti < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "86c9c281f743ac0808f749dfff7744cc6c4aa72ed6cc450fc0ad324dc3e0f815"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca34ee86c2f431b36b38d90251d42b6e68b52cb506d8f5197c4cfc1f807fe718"
   end
+
+  deny_network_access!
 
   def install
     system "make", "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags}"

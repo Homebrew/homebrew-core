@@ -14,7 +14,7 @@ class Goenv < Formula
   end
 
   bottle do
-    manifest_sha256 "aefa4b0c98b4264fb2c42e36b3ed648caff1c2342899033bb18c1e91631e0083"
+    manifest_sha256 "4c4ba9eb12304fcf5409c3edc62457f9e8c46d26ecef1a324568e8f58eaa4c3c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1405930ab4cb53c47c82a93b7ffab29bb05905ca9b077b0f7eec3c0eaa5bdffc"

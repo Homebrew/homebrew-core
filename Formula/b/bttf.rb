@@ -7,7 +7,7 @@ class Bttf < Formula
   head "https://github.com/BurntSushi/bttf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "732f41771cacfc151122d6efb7288581cdede6652580f1bd60e3a87edb268a83"
+    manifest_sha256 "5012f56975d1d5987509f795bf91bea0c1f0363fef8bab6cfc0ab12b5647ad3d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f0a716a01dfbc34568de419c0625b3afc49e95cef0e6c4d4d5568e30b538cc2c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a58425fc68d7c600d54761bc454cccac37a32ba829c48c8b756b31000ed50376"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "11bce6db2ed04ea1a44710a4c663ffadd3242c4273fc2bd7f412413d6e39ae78"

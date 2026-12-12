@@ -9,7 +9,7 @@ class PulpCli < Formula
   head "https://github.com/pulp/pulp-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8b203c303a469648c0d0962aa6a295b743fffc54ef25d6d9b3986e19a38fed90"
+    manifest_sha256 "c87de922786cbb2f0aea5595d59352c84ea48fdc90e1ee89f5f4711fd6ce4d3e"
     sha256 cellar: :any, arm64_golden_gate: "3af494c7a499ee2079fe11e4154355a995978210a1a760c4e2e3120aae97a0bb"
     sha256 cellar: :any, arm64_tahoe:       "c7684ff64364a84d5fa668ae7dda5ddae3d92638c1cec2215afa21985d8ffc80"
     sha256 cellar: :any, arm64_sequoia:     "e4b545062d00ca6b8ce87c253dec53e6de6e02468e0cb155e31a9b2092fc2df6"
@@ -78,6 +78,8 @@ class PulpCli < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

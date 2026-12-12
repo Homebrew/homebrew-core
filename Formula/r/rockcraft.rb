@@ -16,7 +16,7 @@ class Rockcraft < Formula
   end
 
   bottle do
-    manifest_sha256 "28cfc1e7cc8f77ea26ebb84ceee698481322c396f5b9eb8107a8812435c52cd3"
+    manifest_sha256 "625334383d5b1fd23023b7a3d06bc86d47cbf3fcc18a97a4e783a47476ba32cf"
     sha256 cellar: :any, arm64_golden_gate: "0a65b049cd70de0064055ad8130a8ce3120aefa33c15a5419cdbefeede292e29"
     sha256 cellar: :any, arm64_tahoe:       "32931234ecdcc37d1051a8f4fab05bb0f4b5ebd753b85ef4a44e380f1e257980"
     sha256 cellar: :any, arm64_sequoia:     "a907ad282f1371050a42041d9b9175414cf27976dcd62116f185afcb18b2f147"
@@ -279,6 +279,8 @@ class Rockcraft < Formula
     url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
     sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
   end
+
+  allow_network_access! :build
 
   def install
     # Fix compile with newer Clang

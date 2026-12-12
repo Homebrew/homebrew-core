@@ -10,7 +10,7 @@ class Goolabs < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "0d86d7a2b53c2e5fca0ac4ab00e75927382d1438491410fb66afa877f8290cc1"
+    manifest_sha256 "cfe19cf901b4720f2a07f2ba4847798b76a21ecf15bda97cf23c69511f59b189"
     sha256 cellar: :any_skip_relocation, all: "fd74658a6c22537254dcd0c82986bf9d949dae79d6591f7d2e80d23fc0dc265f"
   end
 
@@ -48,6 +48,8 @@ class Goolabs < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

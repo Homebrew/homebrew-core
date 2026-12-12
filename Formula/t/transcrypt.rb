@@ -7,7 +7,7 @@ class Transcrypt < Formula
   head "https://github.com/elasticdog/transcrypt.git", branch: "main"
 
   bottle do
-    manifest_sha256 "43c0683dd2b72ff785333241d4ee9102c5af0e5388180ea600673ac24689abb2"
+    manifest_sha256 "a4f8887e2d3a617daee416a52dbd9019454a067c17d1f7744685883b686ae63d"
     sha256 cellar: :any_skip_relocation, all: "6d5f9dcdb81fe65ac02f51170775e05937a44dd52f44c394e889df56c79cc1da"
   end
 

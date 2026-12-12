@@ -10,7 +10,7 @@ class Pyperformance < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "8d5e01e0fac44985881558fa18043d399faab50b21b4020a3bb515ee73012f59"
+    manifest_sha256 "45d11faf67a4870db8732f002fc09b8c72160c9695b22c854a95a4bd3e2d634c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99ce5f81c38fc29c5e8276aad5abeb64438b1e92dbb6e6d2a995aebb922c5a67"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "311bd9c8fa497645bf1b52ea724b05ab51f65226c8633b991158b7f62c493119"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa03097d651a4d16fbcf1c7fa9f4809753cabf8271bae759e3ae6e92e0761946"
@@ -34,6 +34,8 @@ class Pyperformance < Formula
     url "https://files.pythonhosted.org/packages/16/91/39ca77aa58f13e8c65d747ac7e06584b55acabfa98987fb8d546bc24860d/pyperf-2.10.0.tar.gz"
     sha256 "dd93ccfda79214725293e95f1fa6e00cb4a64adcf1326039486d4e1f91caaa62"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

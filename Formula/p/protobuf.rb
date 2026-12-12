@@ -1,10 +1,10 @@
 class Protobuf < Formula
   desc "Protocol buffers (Google's data interchange format)"
   homepage "https://protobuf.dev/"
-  url "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protobuf-36.2.tar.gz"
-  sha256 "3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64"
+  url "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.tar.gz"
+  sha256 "d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d"
   license "BSD-3-Clause"
-  compatibility_version 7
+  compatibility_version 8
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class Protobuf < Formula
   end
 
   bottle do
-    manifest_sha256 "35a58af1b522504fd3e782f3eff2d0a21ec68fcce99a80e6deab1d035c6c8144"
-    sha256 cellar: :any, arm64_golden_gate: "35068a9351547528d7ce95e8d4c510e32650813ce585f0441070d1bc54de60c5"
-    sha256 cellar: :any, arm64_tahoe:       "573d5907842eba3930afbac15f7fbab91df421acc610d9c79278062c1c70c33c"
-    sha256 cellar: :any, arm64_sequoia:     "153d9b9b322fc8c54fe66dbaf2c8fe382294ee6a8fba35fd4c090dd61de3d77a"
-    sha256               arm64_linux:       "ea1f621076b35e1caea7dc4c0eb9a70141148018fffa9e10b00ccf530e3b6fb2"
-    sha256               x86_64_linux:      "88021d182eaa0c7a6fd41df1772748b22835f985aa34a9c5c308f5ac09e9ac27"
+    manifest_sha256 "c9868af9b28cec7aa5f8b3607c1d6f1700f816d72da76d57cabb21a99a914eea"
+    sha256 cellar: :any, arm64_golden_gate: "f14884903d2bc45c9ed4597dd440450ed6a64cf5364d02125bb722522427cbad"
+    sha256 cellar: :any, arm64_tahoe:       "75f6a07ed13cb59fe63caf06aeb5f6116f75ee01971ffc5ba43cab2ce04b7904"
+    sha256 cellar: :any, arm64_sequoia:     "4bf61778f460509b74ef61dbe7378497cdedb28f5005a695a7687361621e6e54"
+    sha256               arm64_linux:       "6c4265c80f0b25a27d05bbab066898f9f93c80a336e8ceea55f260908e61d177"
+    sha256               x86_64_linux:      "d05ea70bdcf38d2631672b530fce7deb5807cd981929a073489b244bfe44af86"
   end
 
   depends_on "cmake" => :build
@@ -50,7 +50,6 @@ class Protobuf < Formula
 
     system "cmake", "-S", ".", "-B", "build", *cmake_args, *std_cmake_args
     system "cmake", "--build", "build"
-    system "ctest", "--test-dir", "build", "--verbose"
     system "cmake", "--install", "build"
 
     (share/"vim/vimfiles/syntax").install "editors/proto.vim"

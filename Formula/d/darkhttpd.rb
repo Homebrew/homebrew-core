@@ -6,7 +6,7 @@ class Darkhttpd < Formula
   license "ISC"
 
   bottle do
-    manifest_sha256 "53d9cd55290773501bc60f885ced9ad44b6fb7d60448d8b65b47b2313eed4f1e"
+    manifest_sha256 "0f2e0e64ce47963c78a02643ba7996c843749d06c79abb5d832ee1c090e946da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "981afc28654dfeccfec1f5961eab0688ff2bca94093f96c2808229206a8a1125"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d789a550bcdedb7039ec2eb15b5c6a57f93d8848fc471ab97caa8ce324fa04e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3c69e08e8c2ebf5a9a688b1b8ef04023479a883c4cb59fb37f4d079e552bfcb3"
@@ -17,6 +17,8 @@ class Darkhttpd < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "f98b866298dad9e43a231d2414160dec2b5782fc859edc12f766a49a3eaebb11"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "576d06ada412f04a6d4d8bea220aeb09a85f108cfe4457a4002d0c849996b44c"
   end
+
+  deny_network_access!
 
   def install
     system "make"

@@ -17,7 +17,7 @@ class WasmTools < Formula
   end
 
   bottle do
-    manifest_sha256 "fd65eb261b185c5b99fae093e1d67f92c487e1da8e2f3c71517b14725f5aed54"
+    manifest_sha256 "20fd1b1a4d0eabebf2fbeacc08d095b0554f21227a4003154e3dc9a9a1f62210"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d8f5f08823d9fdda178989dbddd7fb5bd7d24d7a001b75d0fe5e85e9b68511c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb94d9b6922ec224ca710753e5bc65342e8f41cff4226a44a186a35c2feb9d44"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d5ec651344d8a6bdf2ef1a7cf3a2cd654a633eba409e3c14d3e8ff0a36bc268e"

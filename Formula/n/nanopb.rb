@@ -16,7 +16,7 @@ class Nanopb < Formula
   end
 
   bottle do
-    manifest_sha256 "5baadf3ff871e3d1bf6fa6d31066f2181e4365dfac19d9199575d4f469fc37d5"
+    manifest_sha256 "e07dbfec1baa2b569c1d02d0383c6d396158eb12550adb3db477b42282ae43c1"
     sha256 cellar: :any, arm64_golden_gate: "a69403355f3e481abc46c743b42de8629ecb2e76b505888219014413a9b5c14e"
     sha256 cellar: :any, arm64_tahoe:       "d1361fdc4268124a730fffe8917a6df92c569b9f03a0a54db6b10f91a926abfb"
     sha256 cellar: :any, arm64_sequoia:     "f2bac7c12022a82ffa21a401064e10c052df7218f0d50ea0d0baabda6ba5eb0e"
@@ -34,6 +34,8 @@ class Nanopb < Formula
     url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
     sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
   end
+
+  allow_network_access! :build
 
   def install
     ENV.append_to_cflags "-DPB_ENABLE_MALLOC=1"

@@ -11,7 +11,7 @@ class AlloyAnalyzer < Formula
   end
 
   bottle do
-    manifest_sha256 "916141fb88fc52ba159a3a57dff748bcc6c29cb2f508ef816384551223919779"
+    manifest_sha256 "2ea92445315c2a3db7274e47dc666a93868ad770c6e70e3110661d79ddcb730d"
     sha256 cellar: :any_skip_relocation, all: "e6b7ea99c4d94c851e458306d370fcdd49b32426042bc21618972e37f3c5a907"
   end
 

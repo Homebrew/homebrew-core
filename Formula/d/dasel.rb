@@ -1,20 +1,18 @@
 class Dasel < Formula
   desc "JSON, YAML, TOML, XML, and CSV query and modification tool"
   homepage "https://daseldocs.tomwright.me"
-  url "https://github.com/TomWright/dasel/archive/refs/tags/v3.11.2.tar.gz"
-  sha256 "5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1"
+  url "https://github.com/TomWright/dasel/archive/refs/tags/v3.12.1.tar.gz"
+  sha256 "3f0357137f49afa6239a153082491042f8b196023b6c726bd496f7f45ce62402"
   license "MIT"
   head "https://github.com/TomWright/dasel.git", branch: "master"
 
   bottle do
-    manifest_sha256 "688c6d1d9f319b35fd263cb4458a45c4ed3a50b2d8004c073a1ad9174c72809c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "657d51847586d3cf7ef7246e33eb8f0975fd6c68b3c321bfcc1eb3259c282072"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b23b22c84b8d83259e490e327ad55155c0f988dccec71f2180ae223e7f91d89"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b23b22c84b8d83259e490e327ad55155c0f988dccec71f2180ae223e7f91d89"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "9b23b22c84b8d83259e490e327ad55155c0f988dccec71f2180ae223e7f91d89"
-    sha256 cellar: :any_skip_relocation, sonoma:            "0f33ffaca3dcdd37dd8a71c28f35bf1d7ec5e05d5f071b261a5472854d109967"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d7c070bc6b0b624299ed67ded281755c36d064df04d46be27ab0701f1391a69"
-    sha256 cellar: :any,                 x86_64_linux:      "48dc0a317b09212e2c65eba63e888ab9259e34dab679723f771e89147571f6b0"
+    manifest_sha256 "9579ca1b8488d0481b8d5a188d6c1a248880b5b01c043d265f40ca47b79710a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "36d38d28c6b8877c02aa405a9012896708cb60f54a3f9cba998d34b76a39dcb3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "36d38d28c6b8877c02aa405a9012896708cb60f54a3f9cba998d34b76a39dcb3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36d38d28c6b8877c02aa405a9012896708cb60f54a3f9cba998d34b76a39dcb3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f74b902d846714cb496e42976e4c00834be2f0b4994c77ca262ec07f6ed679e9"
+    sha256 cellar: :any,                 x86_64_linux:      "6fafd359ac8a1410c9c33d55bbc156c4b07a7220df3e15e2a0be5471f8e9a728"
   end
 
   depends_on "go" => :build

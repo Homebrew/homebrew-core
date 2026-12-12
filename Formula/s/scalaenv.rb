@@ -8,7 +8,7 @@ class Scalaenv < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "57ef2cba4e838e89cecdec3f7bc9408e05c7d9b286f44b7aea353d2b371536de"
+    manifest_sha256 "97cdea7fbdcd22e1a67c56ab9fb33dc714ab6752b9097edbca8e0f1d8855cacc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8be772f6a9b4e864c90faabba99e7697323b253dac598d0e06fb16fb7bb70909"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14d04b14c8bdf554e6fd5482b937cf3fc21faba00487083d64a02d4d847de6ca"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "039eef152a101d05fde0923798a63bf7e04c5c96cb9d5b9cbe73011d9b5210de"
@@ -17,6 +17,8 @@ class Scalaenv < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "599f4f4d661d0e96068e4b84f256e0dd21a56e02d19edc4933e6ad20765ddf26"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "599f4f4d661d0e96068e4b84f256e0dd21a56e02d19edc4933e6ad20765ddf26"
   end
+
+  deny_network_access!
 
   def install
     inreplace "libexec/scalaenv", "/usr/local", HOMEBREW_PREFIX

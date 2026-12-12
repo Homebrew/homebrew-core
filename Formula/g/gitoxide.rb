@@ -12,7 +12,7 @@ class Gitoxide < Formula
   end
 
   bottle do
-    manifest_sha256 "8df6b5e6ab9d5dd5ee34a20fc876b69f40188b32ab0586a7076447fcea2be461"
+    manifest_sha256 "efbc283d21e523c32152e43ca5175a530cc751cdf77c316b38b84edec0c6d2f7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49996c142cc7ace070d08f488ade2823a37dae49b7c0d6a332c0c23700bb21a7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29c3ce60f807218418fcd6c2dd9fb9083d19f4508a86c8ad99d44ac7b1c37477"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3e169cc1d2f33f7e3da002fdac1a537bf1ec7e3e1f624355004d57f2258ab78"

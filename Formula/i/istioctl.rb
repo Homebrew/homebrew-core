@@ -12,7 +12,7 @@ class Istioctl < Formula
   end
 
   bottle do
-    manifest_sha256 "9cdabd1ac4cac78261e9ad5c6064456ba9ed3c07e61fdb961645c9ae7d856c6d"
+    manifest_sha256 "c4f9cda5d632ac5a09eaaf828bcd013c2a7fe7523092f26f6b2b4e2734be08ec"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "35cb39e61dffd9282fc96b8c343b7d0660bdb855bd13e0972931efc091720dd7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b07d1f30fc7af6d7b18eda32c80eb6fa2be05fd25502d59bafe8bcc379041d1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ea623f64c327ac1b6e27f30e218213770577587a071b438687e7ec5351040e2"

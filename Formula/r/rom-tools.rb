@@ -14,7 +14,7 @@ class RomTools < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "c2060a806e4af35d593522252e4879027473480a6aee2e416154ad8a85fad266"
+    manifest_sha256 "cb71299f415628b3f93c58d16a29a8d7d9f272d60b9fea36de9b0191ef800913"
     sha256 cellar: :any, arm64_golden_gate: "1d73952e45a38400886bd8e2369660346eba130008941c7af6ad561c0633e203"
     sha256 cellar: :any, arm64_tahoe:       "9a296c6977cfba6eb1060fb34adef2e9c698fd644c767c4ca8b0aa2b2b695a87"
     sha256 cellar: :any, arm64_sequoia:     "85268495f1b335cd63003f2e6a64a788c4a7db871f9cbcbd1e3f6053d066529d"
@@ -42,6 +42,8 @@ class RomTools < Formula
     depends_on "sdl3_ttf" => :build
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV["QT_HOME"] = formula_opt_prefix("qtbase") if OS.linux?

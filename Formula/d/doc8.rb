@@ -11,7 +11,7 @@ class Doc8 < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "7a3ac5b4182beebf686444ff98ed930f3ca889af8a40012e6b39f4d96121abf3"
+    manifest_sha256 "521fc66697affeebfba2378324464958bec2d3e6387132244eaa07acbfca1af0"
     sha256 cellar: :any_skip_relocation, all: "b245ad59690256035fa27e2e98202870938e1d058c6ead2c46406cc64216db17"
   end
 
@@ -36,6 +36,8 @@ class Doc8 < Formula
     url "https://files.pythonhosted.org/packages/db/a1/3b8ed9c1fc3aa6eebb57732d924ddaa0500ecc3b638d0454816320994383/stevedore-5.9.1.tar.gz"
     sha256 "e97a2667923efda926e8713fde6a73616df68210a3cbc6f02b48967b676fd8bf"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

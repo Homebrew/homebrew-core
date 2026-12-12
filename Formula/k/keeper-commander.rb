@@ -11,7 +11,7 @@ class KeeperCommander < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "e6d458923e61a8e6c763dcb52cf493671335fa6d41d8f607d82e6413658a9702"
+    manifest_sha256 "e9552c801b41f38dbacb31f1ab42f8e271a8dad16ad86bb5764ec3a29be59cdf"
     sha256 cellar: :any, arm64_golden_gate: "cbea35b61f0f20bdde7b84b9bb8e83ba38113d72b2be07d6a2439d7403d6ac9f"
     sha256 cellar: :any, arm64_tahoe:       "3865ab474352370cee6be97c174582bd23f1f0b4f63c2b035d58737c79e3d680"
     sha256 cellar: :any, arm64_sequoia:     "80ab7a79d8d41455180654a53c3a42ee8d643fd8a330e0c90d037b4d2b1d687c"

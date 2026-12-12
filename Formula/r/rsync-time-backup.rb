@@ -8,9 +8,11 @@ class RsyncTimeBackup < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "afa00ed63977cd53227d2820cec45cb432babf84962901405153a23f8bd698be"
+    manifest_sha256 "05cedaf41f8c93ba4ee1af6813f62583d35cc4be1a19ff181a0a176e8c79c9b4"
     sha256 cellar: :any_skip_relocation, all: "f5fc0d52255efff1f05d7820ae5c155fc59214934687e00e805911fea20ca6c6"
   end
+
+  deny_network_access!
 
   def install
     bin.install "rsync_tmbackup.sh"

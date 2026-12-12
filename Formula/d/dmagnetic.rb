@@ -11,7 +11,7 @@ class Dmagnetic < Formula
   end
 
   bottle do
-    manifest_sha256 "fb83d77221f3dd8fb0e34709debb731acc6c19f928d16a1e48c14af17ff08a33"
+    manifest_sha256 "f10a46f505fdcc1a9f0d2cd77f0a644c17988d3e537180adaa57881e0908b636"
     sha256 arm64_golden_gate: "0191b0c065dc62bc708da0dc993eef6c226e298a701a940c8fe973cfefbdd982"
     sha256 arm64_tahoe:       "1d303cc3cb631d54618e5c0d4f0f84590d3396dd85ae4826f065f6a5ebd7a7e6"
     sha256 arm64_sequoia:     "9f840a9ccf56d119e074527daa5b430d0670bd1425a44efa2882459e279ba40c"
@@ -26,6 +26,8 @@ class Dmagnetic < Formula
     sha256 arm64_linux:       "d2f8462efd3fae04c958d7af9918a011f98343627968b1ffdc9ad24619a24c59"
     sha256 x86_64_linux:      "f2ccdaa11d29351b10335eb79f20f4ffeb23029d542a867fe0e6bc2274618a1b"
   end
+
+  deny_network_access!
 
   def install
     # Look for configuration and other data within the Homebrew prefix rather than the default paths

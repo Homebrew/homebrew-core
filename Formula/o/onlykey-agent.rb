@@ -9,7 +9,7 @@ class OnlykeyAgent < Formula
   head "https://github.com/trustcrypto/onlykey-agent.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d4cc99908b731148ae35b1317441c14c6d179a0554ad72be10f40f0d60ffb69c"
+    manifest_sha256 "6c69c552c77881329cdfa870b7860b6cb7e429facc18596da1ce8a4886691ec9"
     sha256 cellar: :any, arm64_golden_gate: "b556de764ec362f3fbbab966ff0a322a3fcbe9db60c9781c8a427f4bb056fb6a"
     sha256 cellar: :any, arm64_tahoe:       "4b33e56f7e072f6461c010e5ff759456bc5869c4a8df841afd5973c76bdd261e"
     sha256 cellar: :any, arm64_sequoia:     "6bd24b8b253ca5257d07706cd2b8b268a63f811c2a451e9c7ab5513ddbdfdca4"
@@ -177,6 +177,8 @@ class OnlykeyAgent < Formula
     url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
     sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

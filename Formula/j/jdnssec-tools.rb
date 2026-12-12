@@ -18,6 +18,8 @@ class JdnssecTools < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     inreplace Dir["bin/*"], /basedir=.*/, "basedir=#{libexec}"
     bin.install Dir["bin/*"]

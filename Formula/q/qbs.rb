@@ -16,7 +16,7 @@ class Qbs < Formula
   end
 
   bottle do
-    manifest_sha256 "a1f2dc3e3e5dbe9a08a780e131881d67c0def4eb61296252a03d169958cbfd1b"
+    manifest_sha256 "21285b11204e799bda46f18ca6efd78047c4b251a7f6d60b92c12a62d8255500"
     sha256 cellar: :any, arm64_golden_gate: "f2b435d1f6381f70de3706bd61342c03b31840076a417b47307a3bf18bb48e79"
     sha256 cellar: :any, arm64_tahoe:       "f4b3d4bddb4790db0284879523472bf1089ee0128ebf4d6affe112c544c82117"
     sha256 cellar: :any, arm64_sequoia:     "5490551c6027eb295956b3ecea9c847e6445a5f9bbc5c616c063ea2f950bfa14"
@@ -27,6 +27,8 @@ class Qbs < Formula
   depends_on "cmake" => :build
   depends_on "qt5compat"
   depends_on "qtbase"
+
+  deny_network_access!
 
   def install
     args = %w[

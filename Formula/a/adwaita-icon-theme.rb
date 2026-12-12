@@ -7,7 +7,7 @@ class AdwaitaIconTheme < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "fc4bad0694011847c5102664a3754cf180bfaa7e87017bdbaefed4e6e4dbda3b"
+    manifest_sha256 "00571e0eb1ed4e3a4937d0066ae641306d33c5aa6148cdc317e12015fa5f87c4"
     sha256 cellar: :any_skip_relocation, all: "f40942bda19569a8dfc6b9c89c2fc7b7e1d89231fa2f0e0478166b08a91b23fa"
   end
 

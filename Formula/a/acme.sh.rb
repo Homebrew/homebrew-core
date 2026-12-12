@@ -1,13 +1,13 @@
 class AcmeSh < Formula
   desc "ACME client"
   homepage "https://github.com/acmesh-official/acme.sh"
-  url "https://github.com/acmesh-official/acme.sh/archive/refs/tags/3.1.7.tar.gz"
-  sha256 "1b674f31aab8844e0ed770d4a5907a777d259f58b476c5f9334cc846832081e7"
+  url "https://github.com/acmesh-official/acme.sh/archive/refs/tags/3.1.8.tar.gz"
+  sha256 "86aaff8ad8b4fd1c93a3fd376d2f7a90640d904fd84ccb28fdb60bdd72a1a3a7"
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "5ead76427152edbcf837cc7e76f3eb2818a15732b413fe5670e74a808a569b83"
-    sha256 cellar: :any_skip_relocation, all: "aead95c71dfadd1a354733878304968a5d58709027dba9c8147a76e8537ae3ff"
+    manifest_sha256 "134b78aaae5072c3ccd8e92a253ed73af10a18c325cc8ac474d2c015ecbff396"
+    sha256 cellar: :any_skip_relocation, all: "9e7fc9aa3d550d210d5957fc2bb559cce20737591a77a68db10d453f73ffbc5f"
   end
 
   deny_network_access!

@@ -7,7 +7,7 @@ class Felinks < Formula
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cd3e3f561fce70decfbd895c229c3c2a940de011a88f9e761a8577c1b29f804e"
+    manifest_sha256 "265a16935b9522ee32e77f8e0b1d2be5255171a864ed0a8bf226757b2a8e5177"
     sha256 cellar: :any, arm64_golden_gate: "9178a2fb6f79a70eab2a55ff6069523211fcd62163acc3782270161ef099e5df"
     sha256 cellar: :any, arm64_tahoe:       "f6a196daa7f02ec2c89345fa15e1d277cf60b82d9b3532ff047a2e7b66eea3f1"
     sha256 cellar: :any, arm64_sequoia:     "6b3516dd5b96160efe12b09b576846a52fda46bdbf8d95c95781c58f2359f28f"
@@ -36,6 +36,8 @@ class Felinks < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     # We use GnuTLS rather than OpenSSL as Apache-2.0 is not compatible with GPL-2.0-only

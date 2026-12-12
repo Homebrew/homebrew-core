@@ -11,7 +11,7 @@ class Dooit < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e17ea2db92269b72b1311545d5aa7190ba37759b134b775d3b9764bcae346c67"
+    manifest_sha256 "07149cbff18d373dd1159f1b16f64f65fe4c000dbd7aed4b4e9c8df249b5a62a"
     sha256 cellar: :any, arm64_golden_gate: "2bd7c59690e5bee6896bb59eadca2c0d72698a7183c72872ee47bef1614e961a"
     sha256 cellar: :any, arm64_tahoe:       "c5cb004c0e1c71edea6e5d849345b34e500f0bb47fd8db8001c1765ea8464582"
     sha256 cellar: :any, arm64_sequoia:     "7b68a1ae12d11ec94a29ec932793ca58c364461515009d86dc8d37b746066ef1"
@@ -102,6 +102,8 @@ class Dooit < Formula
     url "https://files.pythonhosted.org/packages/81/5b/879b2f932adfa7a053c360d50bc896c977fa6426109185f7c12ebdd0cb9d/tzlocal-5.4.4.tar.gz"
     sha256 "8dbb8660838688a7b6ba4fed31d18dedf842afb4d47ca050d6d891c2c15f3be4"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

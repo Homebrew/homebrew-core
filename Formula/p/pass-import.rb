@@ -11,7 +11,7 @@ class PassImport < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "800fe7522d0025ffbc9ec9da8903c6c2961ec0d48cb8dfabf9d76b31527ab575"
+    manifest_sha256 "45c2961a5ac68683a39ea6c36e8c69ad2f87a0e8bce1b58fb3bf67b0469ac555"
     sha256 cellar: :any, arm64_golden_gate: "8ba42d8e09358611c6680a076e323f1e5e349d4c733efb9a3be5c0ae892c0cd3"
     sha256 cellar: :any, arm64_tahoe:       "16231a09dbc58bcfa89cf7df5836ff28f8fa44aaf0e809f47e9d08b10e81eca6"
     sha256 cellar: :any, arm64_sequoia:     "ce9560660ba0130ebeabd3881dcd368e508ec102893bc4f13940b277f2f87791"
@@ -59,6 +59,8 @@ class PassImport < Formula
     url "https://files.pythonhosted.org/packages/ae/40/9366940b1484fd4e9423c8decbbf34a73bf52badb36281e082fe02b57aca/zxcvbn-4.5.0.tar.gz"
     sha256 "70392c0fff39459d7f55d0211151401e79e76fcc6e2c22b61add62900359c7c1"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

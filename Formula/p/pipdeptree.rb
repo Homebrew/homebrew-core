@@ -3,17 +3,17 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/c9/9a/24b59b6293b10a063f501f86a2f1c3e6b39acc606423fdccc280227f0f3c/pipdeptree-4.2.18.tar.gz"
-  sha256 "e83273dab1dc34c2f09a0d9485b73953e85199d1a0ec5f9efc827d1343c07b67"
+  url "https://files.pythonhosted.org/packages/1c/a0/2a7ce6d8f41a5864abdf7893e553ce61beda3975fa6271d58eff846d1a62/pipdeptree-4.2.19.tar.gz"
+  sha256 "fe4b215cc188dfb67730ed6d07400153ce28449989fdd58beb29cbb29cfddc32"
   license "MIT"
 
   bottle do
-    manifest_sha256 "37b8cc4bcd778f4b6aa67225adc0cd5ede70655c8a96210d639f12a7c2ec02b5"
-    sha256 cellar: :any, arm64_golden_gate: "dc6f1aff683eaba16d0874ad09309b9b482d48b2ad3981e26c702bdd50b24e30"
-    sha256 cellar: :any, arm64_tahoe:       "54752128db3ff49f7ce5b70b6a00d7e7d7adce05e1a88d9ec91a48b8e7684e01"
-    sha256 cellar: :any, arm64_sequoia:     "a511756fc3770846529b0e8b4067fa4022b59688789732e2d2d0a31b60bac868"
-    sha256 cellar: :any, arm64_linux:       "317d807f6c29087f36187482f04d04288e15d1d833bd386787e9cf6bbd1af2e5"
-    sha256 cellar: :any, x86_64_linux:      "5d4eb584fca3144bc13be5b54e87e02fa1f96533c79294857f4695b5c1a9b509"
+    manifest_sha256 "8c8424c987d4620d2f4c81d1f1921a23cada13840564ae0b32480f837b65610c"
+    sha256 cellar: :any, arm64_golden_gate: "cfa14b25dc2f4737d877e2b4914248faa178327ad3c0dac551c6c4bf6efdc0bc"
+    sha256 cellar: :any, arm64_tahoe:       "838fa0ce5c46eab54faa1860a66f22bdfb9ad9097c4b130c0f99d1331f1cf0e3"
+    sha256 cellar: :any, arm64_sequoia:     "06d9ec97e9ffbeab8358df53d8ffff35ab1fff788434966d3c99eee5db0c3cf1"
+    sha256 cellar: :any, arm64_linux:       "cc6615cf37d219aba553ccf06108fd2d314910096f6199d692e63838cdd3d19d"
+    sha256 cellar: :any, x86_64_linux:      "04e8de291d55f49c63e31c3a5572f61d6952b39d495067863b89c943c267a315"
   end
 
   depends_on "meson" => :build

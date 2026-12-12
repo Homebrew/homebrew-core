@@ -8,7 +8,7 @@ class Argo < Formula
   head "https://github.com/argoproj/argo-workflows.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7b3ede06a809e24314c743ccd3e9cc3eeb33b9f9f2ec3227fd637bb8eabcf167"
+    manifest_sha256 "20c5335456c6ce9fedf8dee219af0c1ac4a5f5f3b67c2403e9cad25ac6bd864a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1132ef596104352a8bb7c6875e00f5ffd3b641271af8dc5f2a83be997c3049c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc3b60d11c05069cb2cf83d865f4d86e7e8f67ef9fc67c557dfce0298f4978e7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "faabdc36a6ae6a97145ac5c113117a0f523eb975802c575f27e73629e3f5d301"

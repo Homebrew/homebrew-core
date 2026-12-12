@@ -9,7 +9,7 @@ class Internetarchive < Formula
   head "https://github.com/jjjake/internetarchive.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f56a0f890edac38eeef998383b8a2d30dbc6caddcdcaf0be73cfcd4865cfe34c"
+    manifest_sha256 "5b426a38739eff64d07f172f36f130741d640292f3ffd897ee048ca352063d5b"
     sha256 cellar: :any_skip_relocation, all: "220eae4cdda94a9f456c23e529b5fa8db528503e2b52bc402d27e0ba357b1954"
   end
 
@@ -52,6 +52,8 @@ class Internetarchive < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -7,7 +7,7 @@ class Bupstash < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "905f823b68a73a131657f98b278eab7314a7e98a0c009b817b6596e69d7c2e11"
+    manifest_sha256 "88a6ad8aff44d29d886e0e2122a0ffc2288ef7689bd509698aaeed992999bf42"
     sha256 cellar: :any,                 arm64_golden_gate: "ecb5b1523a735a8f97bc046bdbc073d69a2aacdac584b66dbeacb9e17ec936ea"
     sha256 cellar: :any,                 arm64_tahoe:       "11880e340498d539dc45fc413508f1bda1985c1f1d1e9b9ae818287ffe028141"
     sha256 cellar: :any,                 arm64_sequoia:     "a1955968ad1ced6369767619595453bcd9260fa963878cec01f51ed10ae0f4f9"

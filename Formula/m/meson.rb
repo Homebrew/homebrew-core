@@ -9,12 +9,14 @@ class Meson < Formula
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e1ddee64a9e361b9ace6998f86a288090ba4ab30e9415627ee3d8b07b750563c"
+    manifest_sha256 "ab732785bfbea7814d44b26d12574379c6f7d174b5dfed29e07e4af9b4773d9d"
     sha256 cellar: :any_skip_relocation, all: "b96956c5579a2a86f58b7a32c98f21bc587b58c2a44f6314ad1ef02b5b09a04b"
   end
 
   depends_on "ninja"
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."

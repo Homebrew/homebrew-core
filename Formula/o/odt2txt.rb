@@ -7,7 +7,7 @@ class Odt2txt < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "022c84eba40b2d2e3591d961cde83c3423de3684acbed34b7baf6604866f1fca"
+    manifest_sha256 "76f1e3f2be0dd0e40125ee1c000337dfeead9ebf95bb0f60e9b57d900b6d8117"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a09fdd07ff665ec7349d1cc92bd2b016aaad95692ea089a6184086af4352181"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca8de3bdaff0abb474769434e2e6092d96befa2c79d741d387ea29be3c5c0969"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff99e00af2117a1c83d6a07d49286d93270c76e1be4b3fef4b5834daecda6a1f"
@@ -25,6 +25,8 @@ class Odt2txt < Formula
     url "https://github.com/Turbo87/odt2txt/raw/samples/samples/sample-1.odt"
     sha256 "78a5b17613376e50a66501ec92260d03d9d8106a9d98128f1efb5c07c8bfa0b2"
   end
+
+  deny_network_access!
 
   def install
     system "make", "install", "DESTDIR=#{prefix}"

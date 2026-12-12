@@ -6,7 +6,7 @@ class Alpscore < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8acafb2b244c0fa676b877caa5e4c10e978b73cb93712488b0a386456832d7d3"
+    manifest_sha256 "a6bf8e16724a450d8a38c5cf5304667ae5a9b5a99dcda09db1c37ed581df7af0"
     sha256 cellar: :any, arm64_golden_gate: "0c54bc0c64c22f3b00bff54d86f79f460882f72efe57568f775ff37ecad1e39c"
     sha256 cellar: :any, arm64_tahoe:       "dc5d881f51c39ed8ea6b158ba017130e2f4e1383f25c74e156ab2e008a5c310d"
     sha256 cellar: :any, arm64_sequoia:     "23f613335b2de32002383f117db063156401b3bec772794de426709d92592cc6"

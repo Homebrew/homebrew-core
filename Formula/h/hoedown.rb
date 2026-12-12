@@ -6,7 +6,7 @@ class Hoedown < Formula
   license "ISC"
 
   bottle do
-    manifest_sha256 "9c02461a8e20f4b661296ee8396531618089b4ba6a6c1f068e10684039f7f9db"
+    manifest_sha256 "288fe96e1c19ffc75989fbab50f261b05a3d09114c1677e026b63d9720b71eea"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aa1f2af0163533bf71c052aa44c41ee773b13cbf086ba43a01c1ef43a158fa93"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73ef87613d6b099fc9431c878d5b38912eaa0e9d1fa5c60dd6710695e54065e0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb7b81c0d930df8830f4424d2737dfe94320153725066bf2669c24f9cbb9ef46"
@@ -21,6 +21,8 @@ class Hoedown < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "09bbf5d61c9d83cd75e37e09ac33cf02b267a99fb6702879bb28e096753d6470"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "3d9c93dc9fcdfd9daa56e0dc4c410ec0003a11150b211124bc0c367098fb5132"
   end
+
+  deny_network_access!
 
   def install
     system "make", "hoedown"

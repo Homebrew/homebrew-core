@@ -1,18 +1,18 @@
 class Dstask < Formula
   desc "Git-powered personal task tracker"
   homepage "https://github.com/naggie/dstask"
-  url "https://github.com/naggie/dstask/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "71ae06f8f2e02ccbccd69f59f84c4036242e3d26ab14d001d68ce7f6a33881ba"
+  url "https://github.com/naggie/dstask/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "b3128e88b4d55ff335e6ca61e04034c04fc7734952283bb66f74641b455c3c2a"
   license "MIT"
   head "https://github.com/naggie/dstask.git", branch: "master"
 
   bottle do
-    manifest_sha256 "97fa0edc8c30fb14e81d35305811e0e10433e1e27a0eda27158100cd196a1c50"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "72ebfda7ae53958394f27525f42452d3bd8050cbc0c69aaf7dfd55c34ce037b9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72ebfda7ae53958394f27525f42452d3bd8050cbc0c69aaf7dfd55c34ce037b9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72ebfda7ae53958394f27525f42452d3bd8050cbc0c69aaf7dfd55c34ce037b9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "32f12d09a2321fbb5bf8e5ac05725e16255b6aa688eed3f1f5bf080db5d44244"
-    sha256 cellar: :any,                 x86_64_linux:      "c32ece04a0d23c2367b57f0915e985b12b186f27bc65ba16edd1c32d829414c5"
+    manifest_sha256 "f11f71ded51643f4e11e6ff6cd5b1b3c8d8db9e42246581cb0f0671961d1394f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a1bbdda8a1453d4da583ad7c903675a78a40b4d1d8d0cf8d5cff4a4869d98b46"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a1bbdda8a1453d4da583ad7c903675a78a40b4d1d8d0cf8d5cff4a4869d98b46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a1bbdda8a1453d4da583ad7c903675a78a40b4d1d8d0cf8d5cff4a4869d98b46"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ab045d545d3f0061b2bf6faf2a1af44a6384e4a955d7686e31f842c5c525ccc"
+    sha256 cellar: :any,                 x86_64_linux:      "8e69f91f95236f937eb8cfdc4045afa00c1a9c828ff20c3ebe454e8ad0157151"
   end
 
   depends_on "go" => :build

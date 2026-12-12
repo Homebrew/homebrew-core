@@ -4,15 +4,15 @@ class OsmPbf < Formula
   url "https://github.com/openstreetmap/OSM-binary/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "18ec63e28a42073db62e8fb59134b8bd410c29e8eb1d8ec1759efc9501fbf41a"
   license "LGPL-3.0-or-later"
-  revision 2
+  revision 3
 
   bottle do
-    manifest_sha256 "7f144659d4f0f4e8c872ede1b9e70ce3536470ac201d45f3fe9dd392f7e303d8"
-    sha256 cellar: :any, arm64_golden_gate: "83801c79fd2a703f6b1738687672f5f47b5695bf96e5a113ee32168d814ce00d"
-    sha256 cellar: :any, arm64_tahoe:       "e15aba68e664e6d37121a7d27f7051a50271df19f5acd8220ccedc7ddccfbf64"
-    sha256 cellar: :any, arm64_sequoia:     "5a33fb82dfbbb6684ae0732acf009343c00ded6e76d64383177eae0b25f621b3"
-    sha256               arm64_linux:       "ffc41c1c148d29cdd3dd3e8987cc7f75334c3e0c9f6d457f6df4866d249cadaf"
-    sha256               x86_64_linux:      "905786d7c4840a18cb2993f32bce2d9741e8df42bb4b2be37453d56f92b89ea6"
+    manifest_sha256 "e443feb021994d165c966ce1620d04e5bd50fd49553e7a87d913b6796a16c8e2"
+    sha256 cellar: :any, arm64_golden_gate: "37c03d265f58dcaab8998b3bbe1a2694d4b8183e8f1febb40b6260cedf96932d"
+    sha256 cellar: :any, arm64_tahoe:       "8ad92b04811d898994cd6e4c9dc4df4a1d3a7693bbd25fe25fe355b5382be7eb"
+    sha256 cellar: :any, arm64_sequoia:     "d14c5b884bb08eb4979a26f82e928692dc53ad8e6b0b3ef29249749cbc9211f4"
+    sha256               arm64_linux:       "7f59fdb7910aba99a6ca59a856f9408a936dca5344aacf5a4eb45f625c96f375"
+    sha256               x86_64_linux:      "a25d416fb6016cb6a49daac939611855158dbb51e3db016d3a1b77213fc2a9b4"
   end
 
   depends_on "cmake" => :build

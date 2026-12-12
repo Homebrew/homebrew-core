@@ -13,7 +13,7 @@ class ForgejoRunner < Formula
   end
 
   bottle do
-    manifest_sha256 "807dca10011d2caef5a3f7ca4b009b620612edbe0f0f716d469ae7c25d1909c8"
+    manifest_sha256 "760bdb06544d02d21c9a602dea05dd1f89f1c41e0e56a566de8f6c9bc86c3ba1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1441e9c38cbc1218324ca35bcb89302cf05ced203898c86cb2453ea78bf6032"

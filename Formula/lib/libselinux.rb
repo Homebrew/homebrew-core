@@ -12,7 +12,7 @@ class Libselinux < Formula
   end
 
   bottle do
-    manifest_sha256 "884192043d1387bceff23ac17b9fc5e99f85fb42cd4412c04afa60a356f442ab"
+    manifest_sha256 "cfdf10bd3ab8e899c5c97dbf09ac2921c8ddac25f14e7840a65371bfaa0ec4b9"
     sha256 cellar: :any, arm64_linux:  "a165a6c231336b054c0cbbc6d507460d4a8d4fff57864e02b0e75bec7326febe"
     sha256 cellar: :any, x86_64_linux: "d3f773abeac642b13ffa74d8741d8be25bda57523467309bbb619d54ae528a12"
   end

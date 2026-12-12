@@ -6,15 +6,16 @@ class Vunnel < Formula
   url "https://files.pythonhosted.org/packages/04/68/6909f0155af888a8298ffd15c6914c55d25aa995c2ef799f9c11a6bbc9ab/vunnel-0.68.0.tar.gz"
   sha256 "506d2aa67878cbc6401a22970047a11785f9aef378967051e170fa42dddfa7dd"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/anchore/vunnel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1c8d856a26424ed205e201cc3ae8cfd5829dae6be90583cb943abb6df96e627c"
-    sha256 cellar: :any, arm64_golden_gate: "303d8b12e688b76ac30d1baaccb2caa5eeab9ba51d745d9a0df722b195d923e2"
-    sha256 cellar: :any, arm64_tahoe:       "68b700f6bbfd1dfe81c81668c9b5f45e504f2ecb7daeef8720dc11ad51a2d4e8"
-    sha256 cellar: :any, arm64_sequoia:     "a2e0e2aafc2221fc26bdcf078663aee20465a7befba45f9746bfff9e14ac5b10"
-    sha256 cellar: :any, arm64_linux:       "4f0417f79959366495f7f05deec8b4397c6506210cfbf107ec58212957e08c79"
-    sha256 cellar: :any, x86_64_linux:      "6aa780c807a2c7203958be87d8ea9933f1c4859ade0e6f4c6fcdaa544eabfac9"
+    manifest_sha256 "db508012dfaa7016ada501d3780376671518f5c5a607c672a6d3c7baccbaed22"
+    sha256 cellar: :any, arm64_golden_gate: "f5abe02c0530e93ee3db2e75b6d3120a3b332fe63c56e3f5664a4fd53c631946"
+    sha256 cellar: :any, arm64_tahoe:       "2d4f8e355f16b2ef45cad65a3d74dfa2ccc7c1ce22c66f6c6e737496818f8d94"
+    sha256 cellar: :any, arm64_sequoia:     "cad3fad4ce8f9aeea6764b10f2545f6c2b45abc651f06531b383acf6db7a127a"
+    sha256 cellar: :any, arm64_linux:       "b8b1537857fb1e00eba5c7b219057cd39e5d2a761f494974497285ff24ea4f16"
+    sha256 cellar: :any, x86_64_linux:      "724ff30e9460700f1cbd535e4c9875cc74bf2a79545cc5505fae53d23bba242b"
   end
 
   depends_on "rust" => :build
@@ -23,12 +24,14 @@ class Vunnel < Formula
   depends_on "python@3.15"
   depends_on "rpds-py" => :no_linkage
   depends_on "xxhash"
+  depends_on "yajl"
   depends_on "zstd"
 
   uses_from_macos "libxml2", since: :ventura
   uses_from_macos "libxslt"
 
-  pypi_packages exclude_packages: ["certifi", "rpds-py"]
+  pypi_packages exclude_packages: %w[certifi orjson rpds-py],
+                extra_packages:   "meteorjson"
 
   resource "attrs" do
     url "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz"
@@ -36,8 +39,8 @@ class Vunnel < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -61,8 +64,8 @@ class Vunnel < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "ijson" do
@@ -101,8 +104,8 @@ class Vunnel < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markupsafe" do
@@ -113,6 +116,15 @@ class Vunnel < Formula
   resource "mashumaro" do
     url "https://files.pythonhosted.org/packages/09/18/6383ce957a0551d8704936ffef1ecf0b0c620543999a44f9adf6c5f30888/mashumaro-3.23.tar.gz"
     sha256 "ed69d5bc548c76efbb5286cc0e541a6b8796e621385f986e25b750364011abf5"
+
+    # TODO: Check if upstream (mashumaro) has mitigated this.
+    # https://github.com/Fatal1ty/mashumaro/issues/392
+    patch do
+      file "Patches/vunnel/mashumaro-no-orjson.patch"
+      type :unofficial
+      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+               "CVE-2026-120505", "CVE-2026-120506"
+    end
   end
 
   resource "mergedeep" do
@@ -120,14 +132,14 @@ class Vunnel < Formula
     sha256 "0096d52e9dad9939c3d975a774666af186eda617e6ca84df4c94dec30004f2a8"
   end
 
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
+  end
+
   resource "oras" do
     url "https://files.pythonhosted.org/packages/c0/92/45719088d695714259d768a286639b3563e931db8e46e3820427ca6040e8/oras-0.2.44.tar.gz"
     sha256 "4bc8ebf56f324f5ca8e2278e4ceaa906ffb5e5030d198b80c073e8338e54acf5"
-  end
-
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
   end
 
   resource "packageurl-python" do
@@ -136,8 +148,8 @@ class Vunnel < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pluggy" do
@@ -166,8 +178,8 @@ class Vunnel < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "referencing" do
@@ -186,8 +198,8 @@ class Vunnel < Formula
   end
 
   resource "sqlalchemy" do
-    url "https://files.pythonhosted.org/packages/3f/69/b87a540f6888ebc1f63a6e6138e8dc0827331a9be7c5eb15e3bd40a76281/sqlalchemy-2.1.9.tar.gz"
-    sha256 "d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28"
+    url "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+    sha256 "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
   end
 
   resource "toposort" do
@@ -211,8 +223,8 @@ class Vunnel < Formula
   end
 
   resource "xsdata" do
-    url "https://files.pythonhosted.org/packages/f3/b8/7b301b80494a750dba431d3d0a800e0e80c91903e8891eef78ead8f95120/xsdata-26.10.tar.gz"
-    sha256 "4bc944d9fa3955f84ecebb83c677e2f681687c002a777731a21104e8360a7522"
+    url "https://files.pythonhosted.org/packages/e8/01/0e78785bc5581100ef6ce0e7d70a2ebe3943320f981e19037f863753498c/xsdata-26.11.1.tar.gz"
+    sha256 "e32e3fc32ff70243c99efe04dd61965d7f55e54e475ed9b55ba80c033438ac92"
   end
 
   resource "xxhash" do
@@ -228,6 +240,16 @@ class Vunnel < Formula
   resource "zstandard" do
     url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
     sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+  end
+
+  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+  # TODO: This is only a stopgap measure. Check if upstream has mitigated this.
+  patch do
+    file "Patches/vunnel/no-orjson.patch"
+    type :unofficial
+    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+              "CVE-2026-120505", "CVE-2026-120506"
   end
 
   allow_network_access! :build

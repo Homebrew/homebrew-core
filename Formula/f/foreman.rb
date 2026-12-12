@@ -7,7 +7,7 @@ class Foreman < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "7acb4cc052d6bf7e5b3e74b9852bbe10d6b18ebd45895032e35e8ac586abd86d"
+    manifest_sha256 "a9d839cc614d48c1e08432b97085366002139cc891cd58ce5cb003b51471fc5f"
     sha256 cellar: :any_skip_relocation, all: "b24b3ca3e6d6c4cc8381a14953bb5b34d2c6e63f24884beb42242248720ddc1f"
   end
 
@@ -18,6 +18,8 @@ class Foreman < Formula
     url "https://rubygems.org/gems/thor-1.4.0.gem"
     sha256 "8763e822ccb0f1d7bee88cde131b19a65606657b847cc7b7b4b82e772bcd8a3d"
   end
+
+  deny_network_access!
 
   def install
     ENV["GEM_HOME"] = libexec

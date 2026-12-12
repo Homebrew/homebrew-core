@@ -12,7 +12,7 @@ class Turso < Formula
   end
 
   bottle do
-    manifest_sha256 "fc378f9bb1e4654c401fbabbba2f936450175b97cdde92a202b93535969aede5"
+    manifest_sha256 "1b938b39cdfac001db544569dcf046008d832b950e58f16825ec42c3e30864fc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da619c4166fc3fcd356e1ad66f54eb732d296102a976c3780976fb560ed78ec9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74da09b245920c7cc4031ff12772cf1713bfe31d921c1e9e228bc1dc7fade554"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ac62a5b3ddf562cbfe37fa8e7de2b181ac8e08b106260adfee365a30aadf760"

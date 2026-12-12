@@ -1,8 +1,8 @@
 class Anubis < Formula
   desc "Protect resources from scraper bots"
   homepage "https://anubis.techaro.lol"
-  url "https://github.com/TecharoHQ/anubis/archive/refs/tags/v1.28.2.tar.gz"
-  sha256 "3b20d01efec1cf41ae2df59183fe15841495fe22871b7126028abc6c368be4fd"
+  url "https://github.com/TecharoHQ/anubis/archive/refs/tags/v1.29.0.tar.gz"
+  sha256 "d9d4d91a33ad7c1a3e62e7bed1f79ab47255ef112e6d53755c259d4add833dfd"
   license "MIT"
   head "https://github.com/TecharoHQ/anubis.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Anubis < Formula
   end
 
   bottle do
-    manifest_sha256 "7ff4fe696375a6d81e9a1f43f8591c424c760cca131ca10a0816bda69ad236eb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2e0e14ba5ae7c2f87d3b348eb7504d1492d7e7b61b176720b969cf2ac82cc5c8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "befcb52ce0812d942de5b755e43194e34ca88463e3dc825465fc8bac8544a5ea"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ee6312e6d5c412be2b8acfd189f58f0877ab9b311ff471028bd6c529f073c6e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "30aeb352cdaf7627fc4726383e99b283c9045fc979c53443a19fad5ea2526fe8"
-    sha256 cellar: :any,                 x86_64_linux:      "3d38fcda6809f576a33239a43a7a61e6c56348414e7c827986b775249b9d8410"
+    manifest_sha256 "19d0c48ac3f27fc208f08a1c6c9bf2fcc5e261eaf5dedfa4495bf95ddcf3c511"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bcc1aca8bb79017e0e01b2cb76d0fc43b2cae0abb056436fbcb5c2b326a41f20"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4ad626352ea61933c5ff45a1eabdcc8298eb08ba5c78f02e6ea413fd02cdfee1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01b3c75587153d1ad9cb998ec52592a0d82ca3e20757beff0789d76d6aab4ef4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a02474d7069f6d81512c98eef7572a972b2ad2c743185b520c81ded1887261ae"
+    sha256 cellar: :any,                 x86_64_linux:      "4b614d88c39fe04dbc73728a40b3d003adf98a9e7725b2b058bfafd343ba4969"
   end
 
   depends_on "brotli" => :build

@@ -11,7 +11,7 @@ class Percol < Formula
 
   bottle do
     rebuild 7
-    manifest_sha256 "ecc59384eeed666de19dd7133a79c86bdd850f9b9d510ee175fde8c4013dfe97"
+    manifest_sha256 "b1f693cae302f126ba817dabe5dc15e59feb3f61ecccb0b2a47a7bfb51e363a9"
     sha256 cellar: :any_skip_relocation, all: "7e532aea84d749b2e3ad1a5ac163da21037904b9026b90c77caa2aa5df42a408"
   end
 
@@ -26,6 +26,8 @@ class Percol < Formula
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

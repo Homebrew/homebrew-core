@@ -7,7 +7,7 @@ class Zola < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "4cb11e05d47a2454940effe730c3f3f6fad7a919d0deff7dc0702f878b632385"
+    manifest_sha256 "bdcc61b95d1a1a1d945ec1607331a4a1dd550ebd135e99240715b82e5e6f43af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "25a358005824b7a80415cf9db563ef19ed7586b35a641030c0b847a613c8b854"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62df16c7c0498224e9627eea2cc45377f9340f01e7dbd9c4e96ddc647e720f74"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c3dac8098282cb1aa5c6c2f54725e6c77f0158fc4c22a85201864aa85c23e6f"

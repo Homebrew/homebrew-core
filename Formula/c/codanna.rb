@@ -6,7 +6,7 @@ class Codanna < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "40d41e7e0ad49ece3ac0cd9191c6815933e6c1c8d04468ebf4123a024c5c8f5c"
+    manifest_sha256 "4b895461150ab101c67251e5072213f721f09ba7fdf4309fa187b0e480b96391"
     sha256 cellar: :any, arm64_golden_gate: "a6454efce134ed0f13a2855290368ca1c7ac792ac81a9e5c199a11e5df9aeabf"
     sha256 cellar: :any, arm64_tahoe:       "3f172c1bb2756bcffc8db5320dc1e47e030837e4d17ead51ef8958a10cba65d8"
     sha256 cellar: :any, arm64_sequoia:     "b19953f290d8a83dd65696649b9e94c59eb00c618d5696e8b9a745c901a3a418"

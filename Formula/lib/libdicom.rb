@@ -12,7 +12,7 @@ class Libdicom < Formula
   end
 
   bottle do
-    manifest_sha256 "6f675754dbc47debd421386a7e89bc031b6739c921f7bcb3182ac428250ac164"
+    manifest_sha256 "9fb13d4e61237294438e28d745a0ca8215bebd0f8732ffccf3eb7e02f27bc313"
     sha256 cellar: :any, arm64_golden_gate: "1583abc7de0679f583f5c1f0eec409a696b437970a05792cf3f49e2662e43545"
     sha256 cellar: :any, arm64_tahoe:       "9c79eab7fd6a8172a56e70bc79ae146e61ce972dae33a4f96a241cfbc350aa80"
     sha256 cellar: :any, arm64_sequoia:     "bfd30b76fbad43ca1d1b9e2a7495d6e3f3fc4db0fd2bc5dbf329b7fe30a8cab5"
@@ -31,6 +31,8 @@ class Libdicom < Formula
     url "https://raw.githubusercontent.com/dangom/sample-dicom/master/MR000000.dcm"
     sha256 "4efd3edd2f5eeec2f655865c7aed9bc552308eb2bc681f5dd311b480f26f3567"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", "-Dtests=false", *std_meson_args

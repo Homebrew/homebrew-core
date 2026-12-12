@@ -12,7 +12,7 @@ class Mongocli < Formula
   end
 
   bottle do
-    manifest_sha256 "7a067af3036ad4af67af5a95bd252fd9700dfd0a53ff94a1463361c2e0b64128"
+    manifest_sha256 "a72ef908b278febdc0f5ea98ffab0cd02bbec305f6b6adb3368a7469c0db74ba"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f7350dcbea89757de2bde0dee0cd80864cd05fca5e36951a894e1983fed613d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3bb9bc53e60cd89f02d754de3f7bba6343c43e09799e0890cb6f25c07c22dbed"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "175086be2530f45b64530522f0acdf5c5c6f0d6c7c3f85ba948a2385672998ea"

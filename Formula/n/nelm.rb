@@ -16,7 +16,7 @@ class Nelm < Formula
   end
 
   bottle do
-    manifest_sha256 "a25d6f143bf5b01154c50d186ebc88aebe628964acd5b5ebb34e38f1ac326a52"
+    manifest_sha256 "0a84c1c8a9f11c1ac7f6ef36cab1f72a00d2b72da2c3348785cb966a148bbcd9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99f3be58191b7d5329a2da35c7efb5001ce782f05d5313222ca60d10fc7ef047"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db4cd613801a10c49eb5b162d5f0a11b854f76c062a3a0cce3d57174111090c1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c69ff0115c9edca5248008e6d94eb0a2851254ddc0818375df0aa59a3d5e44f"

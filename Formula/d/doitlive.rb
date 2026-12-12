@@ -11,7 +11,7 @@ class Doitlive < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b0a390655bb9e26da5c19ed3520cae786b9676bc9cd2452cef70efb0223ed7a5"
+    manifest_sha256 "0a49d70045215dba9763dae04601e298938f88767b4f9b8619ea68487ffe9a1a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bfe840853cd36a39848c2445e56cb4ce03d084118422a4377bc124dba0d2e0a4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d27cd0cc8eb296d75499181740375bd1df860590d08b9dc0900222ff268b74b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe2eba4a1d63f8e27fca2e6549c0a914467c2f6981dda19ab5af1cb037de6545"
@@ -55,6 +55,8 @@ class Doitlive < Formula
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

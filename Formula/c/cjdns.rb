@@ -7,7 +7,7 @@ class Cjdns < Formula
   head "https://github.com/cjdelisle/cjdns.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cad20f12ef491dfb6672065a102a5a332eb704eb7eada314ad96c3ebf64ab82d"
+    manifest_sha256 "60c17bb59988ebadddd83515b27220dfa74d1734bb11eb1375cca8a562792a2a"
     sha256 cellar: :any, arm64_golden_gate: "b8cdb3cb67888948da9f30fc7223e058afac5ab739ec969ce077ffc607029cef"
     sha256 cellar: :any, arm64_tahoe:       "774d813cfd9bda72a60e8020b07b079535268325bf2398b988df123711e79e95"
     sha256 cellar: :any, arm64_sequoia:     "77742bb6fa01e40c389fc446b220d8751b9b5e99ce9b466ba8c4e2b454e6e0fd"

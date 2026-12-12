@@ -6,7 +6,7 @@ class Lazycut < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "be546769cac8b0906939e5ddfa37da3270f5504c1b5b3c0d599d6a514992ad53"
+    manifest_sha256 "45becb64dd892d2c78dda27e17f6e803ec212cc884a615b4b67127d99006fdae"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e9fc469f2f867a4e6111b5424fba2afcdd69df22f71288e283e16b0e7d5e299"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "467c573425af5e32aba61c7fcc9b418acdacb4f71c06db805936041e95347700"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1719f957188cd6843e3a19fed2908438b8204485d799ec5a118d6df9e364869"

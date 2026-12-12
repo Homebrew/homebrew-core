@@ -16,7 +16,7 @@ class OpenAdventure < Formula
   end
 
   bottle do
-    manifest_sha256 "86255f72cd8abb036b65ea28aadb54a9aed9e769c4c7636a139a4e9a9140f679"
+    manifest_sha256 "a7f69443a958732b30c30dbe178b860f1541e928530a7fefb3cef89981a597cf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e48978f06f304f9e3c27df6f76d556cbfa3d519fbac827c6fb25768d8fc57b82"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a85e36b9ca1263f3c649ab8901c626948771987728870c9e06a1f5e739be23b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "84e3ba5f82737e3f2d69144e443a0cbb042cec9ed646c2e3648890d72d73085c"
@@ -40,6 +40,8 @@ class OpenAdventure < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(buildpath, python3)

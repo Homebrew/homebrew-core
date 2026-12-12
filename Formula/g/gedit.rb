@@ -7,7 +7,7 @@ class Gedit < Formula
   head "https://gitlab.gnome.org/World/gedit/gedit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0ea25559e7ac38333b2cb18aea7c44c78374cbcbde9e4562680ceb4d42219293"
+    manifest_sha256 "e272a1aa6b2de8b30c6c5f0dbc1f7ec5cd8dd454d7d9a57284c891d5fe2bdd24"
     sha256 arm64_golden_gate: "bd924bff8335ccf08401a5b0865b97c7640273447825199b266cc39e1d7c2a03"
     sha256 arm64_tahoe:       "28126b2fa23011ebad5c01a6d506b6fb4be2881864acff4f0e0a929353481cf2"
     sha256 arm64_sequoia:     "209a80c3534e2cc8468703ad8ca3a411ad123b1e5821048f1a3c46d1b5727e0e"

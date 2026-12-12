@@ -16,7 +16,7 @@ class Qtlottie < Formula
   end
 
   bottle do
-    manifest_sha256 "78e72d08090fb55cb9aecd960ad9838f55d5e0736d714cc636c5ca6e4bf197d4"
+    manifest_sha256 "cf8590c0b8bc3c2151bbceb691b2a76ac551ca2dcbc5a9af2d3082af4660cb05"
     sha256 cellar: :any, arm64_golden_gate: "6064e6d0800bf50be4cb60c8bbd2206f05858772e1a7006632347b832a7e044f"
     sha256 cellar: :any, arm64_tahoe:       "8c870985ba63475c335e6550422ba26c175e45faf6e43eb21ec04542578e8967"
     sha256 cellar: :any, arm64_sequoia:     "9425a1070671ff3c947eed81d6ad1d009182ff0f098537baf520fa4ee92dc6d6"

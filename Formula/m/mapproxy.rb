@@ -8,7 +8,7 @@ class Mapproxy < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "2f11a048a362ce9b6823153509a461369067aec89931ba927b1cf718342fb8ff"
+    manifest_sha256 "e99fca751bdcb1f445abb5ed9060e837fd9c2911f0bca4800057935db061ae77"
     sha256 cellar: :any, arm64_golden_gate: "8349770a3362c0a0f4dbff06e62d0aacab8f7a37c7c963386a7c518fe6a57ed7"
     sha256 cellar: :any, arm64_tahoe:       "8a519c7b06f92d0a0fd77922e70181871d3c8428ff0dc54247f41152b2ee46c7"
     sha256 cellar: :any, arm64_sequoia:     "410075753da16b90bb8bf6695de44e177d2a52b726c71ae459b6c3d39e831639"
@@ -141,6 +141,8 @@ class Mapproxy < Formula
     url "https://files.pythonhosted.org/packages/a4/34/4dd12fc8bb7d61c91467ec3efe415ffa7d5456f799954b40c5bbaeae470e/werkzeug-3.1.9.tar.gz"
     sha256 "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
   end
+
+  allow_network_access! :build
 
   def install
     numpy_include = formula_opt_lib("numpy")/Language::Python.site_packages(python3)/"numpy/_core/include"

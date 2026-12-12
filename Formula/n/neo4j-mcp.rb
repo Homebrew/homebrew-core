@@ -1,18 +1,18 @@
 class Neo4jMcp < Formula
   desc "Neo4j official Model Context Protocol server for AI tools"
   homepage "https://neo4j.com/docs/mcp/current/"
-  url "https://github.com/neo4j/mcp/archive/refs/tags/v2.1.2.tar.gz"
-  sha256 "bbb679c6b1e7c7e7c2350875720be9fe666469c4842a0b65e2e531cc83fe1792"
+  url "https://github.com/neo4j/mcp/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "fdbee836d0df8a474e94ba8f363ee452c09f60f8cc1b6faac081814b96985c25"
   license "GPL-3.0-or-later"
   head "https://github.com/neo4j/mcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bb4098206e646c920c804d5691153d46f2df6ba88da73f84460937a345942fc6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6ae706755e180d4f5ded823f6be62ba7923585e1fcdd7daf45db637226a924e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6ae706755e180d4f5ded823f6be62ba7923585e1fcdd7daf45db637226a924e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c6ae706755e180d4f5ded823f6be62ba7923585e1fcdd7daf45db637226a924e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cda7cc3660eea7d07aff2bbb5e4ee731336f2d30f0e7bfb297eccbac071a4811"
-    sha256 cellar: :any,                 x86_64_linux:      "f1dbef014caa54e36fd1d6ed24b6a6613006b2798cf4da5a99a1ec990979c16e"
+    manifest_sha256 "8d8b64eaf30977bdf2d2f1a743be35c279e69cb921bb46495dfada9a839df54b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28c0cb3c77dac12326dae438f3bc61f880198e758c70f1c98c97fc7fcd3bce5c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "28c0cb3c77dac12326dae438f3bc61f880198e758c70f1c98c97fc7fcd3bce5c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "28c0cb3c77dac12326dae438f3bc61f880198e758c70f1c98c97fc7fcd3bce5c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "de330f0587ca3671564e9a62cf07cfc12622f87d50d309e3effc2682edc37e51"
+    sha256 cellar: :any,                 x86_64_linux:      "8653162ea27edb5a78fd0872886246ba3e30c17026f20d1a715d0596040f7450"
   end
 
   depends_on "go" => :build

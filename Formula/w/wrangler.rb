@@ -1,22 +1,25 @@
 class Wrangler < Formula
   desc "CLI tool for Cloudflare Workers"
   homepage "https://developers.cloudflare.com/workers/"
-  url "https://registry.npmjs.org/wrangler/-/wrangler-4.171.1.tgz"
-  sha256 "b62d72e9ca97f97983c973f15922bde8c4a7ddc0c9f4d60fa08be4e9a9c7acce"
+  url "https://registry.npmjs.org/wrangler/-/wrangler-4.173.1.tgz"
+  sha256 "08cf83eeaaec70b06f878bfbd5e810c2dbff71bd126c7e012ba084f440749327"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
 
   bottle do
-    manifest_sha256 "f5e8397fb0b0efa2723ce4f312d6ef60cccabb1c99a19d8dd18a6c31bb0512ce"
-    sha256 cellar: :any, arm64_golden_gate: "1cecf9160912250ad1952025ffa68b33bd0a8c168e4c669a9b14261cfbe2c712"
-    sha256 cellar: :any, arm64_tahoe:       "1cecf9160912250ad1952025ffa68b33bd0a8c168e4c669a9b14261cfbe2c712"
-    sha256 cellar: :any, arm64_sequoia:     "1cecf9160912250ad1952025ffa68b33bd0a8c168e4c669a9b14261cfbe2c712"
-    sha256 cellar: :any, arm64_linux:       "807636b9d695e92202c936ff759d509210936ccb9bafd4da97c099fb4319d3e9"
-    sha256 cellar: :any, x86_64_linux:      "d7b4d6cab89d25a4621a2b3e831fe584d4a563b98c235962264ef0d5f65f5f6e"
+    manifest_sha256 "e374766791399035865546afce31487480496b2e402f697c3cfa63944a156dbd"
+    sha256 cellar: :any, arm64_golden_gate: "4035c6d616ce7d6da621153449a652496673741aa59744a9e8bf18dd50cc43ca"
+    sha256 cellar: :any, arm64_tahoe:       "4035c6d616ce7d6da621153449a652496673741aa59744a9e8bf18dd50cc43ca"
+    sha256 cellar: :any, arm64_sequoia:     "4035c6d616ce7d6da621153449a652496673741aa59744a9e8bf18dd50cc43ca"
+    sha256 cellar: :any, arm64_linux:       "14c9f19edafef9a20add49412ea1bf87cffb9d195919a410e0fc3d032ae404fd"
+    sha256 cellar: :any, x86_64_linux:      "ddd18ed9ed0aab9cb43044bf46f8f644e1c17d31d86a1bab08f053a8dc79e2eb"
   end
 
   depends_on "node"
+  depends_on "workerd"
 
-  allow_network_access! :build
+  # The test runs a Worker through `workerd` on localhost.
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
@@ -25,11 +28,34 @@ class Wrangler < Formula
     node_modules = libexec/"lib/node_modules/wrangler/node_modules"
     deuniversalize_machos node_modules/"fsevents/fsevents.node" if OS.mac?
 
+    # Use Homebrew's `workerd` instead of the prebuilt one from npm
+    node_modules.glob("@cloudflare/workerd-*/bin/workerd").each do |workerd|
+      ln_sf (formula_opt_bin("workerd")/"workerd").relative_path_from(workerd.dirname), workerd
+    end
+
     generate_completions_from_executable(bin/"wrangler", "complete", shells: [:bash, :zsh, :fish, :pwsh])
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/wrangler -v")
     assert_match "Required Worker name missing", shell_output("#{bin}/wrangler secret list 2>&1", 1)
+
+    (testpath/"index.js").write <<~JS
+      export default {
+        async fetch() {
+          return new Response("Hello from wrangler!");
+        }
+      };
+    JS
+    # Without a compatibility date `wrangler dev` uses its default, which `workerd` must support.
+    port = free_port
+    pid = spawn bin/"wrangler", "dev", "index.js", "--ip", "127.0.0.1", "--port", port.to_s
+    begin
+      assert_equal "Hello from wrangler!", shell_output("curl --silent --retry 15 --retry-connrefused " \
+                                                        "--retry-delay 1 http://127.0.0.1:#{port}")
+    ensure
+      Process.kill("TERM", pid)
+      Process.wait(pid)
+    end
   end
 end

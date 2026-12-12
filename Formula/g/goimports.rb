@@ -1,8 +1,8 @@
 class Goimports < Formula
   desc "Go formatter that additionally inserts import statements"
   homepage "https://pkg.go.dev/golang.org/x/tools/cmd/goimports"
-  url "https://github.com/golang/tools/archive/refs/tags/v0.53.0.tar.gz"
-  sha256 "c74b3b140f7fe5d5482e5fea18fb543bf34a13c9370ade58e402e5e87e0e4cbf"
+  url "https://github.com/golang/tools/archive/refs/tags/v0.54.0.tar.gz"
+  sha256 "80dc8338045e949a871411cd6a782a7c1aded8cd564ec8e3105df4bcb5f6c43a"
   license "BSD-3-Clause"
   head "https://github.com/golang/tools.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Goimports < Formula
   end
 
   bottle do
-    manifest_sha256 "7badebcd7046df9bbe0cc0257da5ff655855fe55d68b56ab6c6ccdddd71168f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26ebe948bad087dac2b6b866453062700ffd5a0da8836de420de504bccfc0de1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26ebe948bad087dac2b6b866453062700ffd5a0da8836de420de504bccfc0de1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26ebe948bad087dac2b6b866453062700ffd5a0da8836de420de504bccfc0de1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b65adde4337e5249cf32d2c488de72b2814c631a0c60b0b4bfc3f3fae52ff409"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c59c444a7b389886938482da82fa25fb5cd479147d6d11f4be8c74c700ce0819"
+    manifest_sha256 "1aad7da23d86e1c322c04f770fa3420474cedc9587f301a31784799cceed4bcc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a38350b0ca8aa0cce87f573f5b003f708562be3c68400930dfa154f2c5834b9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9a38350b0ca8aa0cce87f573f5b003f708562be3c68400930dfa154f2c5834b9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a38350b0ca8aa0cce87f573f5b003f708562be3c68400930dfa154f2c5834b9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c9d90a071be96b8909ea56d3711fca8e6888f5503fde503e00aa23b56ca07b1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "394efcc15d1cc66d313b83931471717a240667148042221ea65e64e408d3208e"
   end
 
   depends_on "go"

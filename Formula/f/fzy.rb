@@ -7,7 +7,7 @@ class Fzy < Formula
   head "https://github.com/jhawthorn/fzy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a196bd3e9af5448ff8c9fc34ba3cdafd65e19b8ba35296fbceaddfce5ec38d0c"
+    manifest_sha256 "0aac97e12e81be6b242d6cb986d80c00baed27cea0c0d97524d02dc200c0a7b0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40411072b669d737b4cbc0826c7a89ec36443091d24295b83e270c861a6d8d90"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "995c482566e82fceff774a07f6d4f7e425a73417bfa1d6bc2d6d59b3db4be88b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0b83d328d34cd94be151f2fef52644d42661b7da1f432973c1f2920fedda2d87"
@@ -18,6 +18,8 @@ class Fzy < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "62aece1b17591bfa75cffc0e55b3db3decd30c9773fad120f58639f71f7f03ae"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ad34b2e3d520a22b34e253c0b73aaa164facb5728bee8fd811513551ccfb94d0"
   end
+
+  deny_network_access!
 
   def install
     system "make"

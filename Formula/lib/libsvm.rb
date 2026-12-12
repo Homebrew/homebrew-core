@@ -12,7 +12,7 @@ class Libsvm < Formula
   end
 
   bottle do
-    manifest_sha256 "df52b0a928b372247ca195ae2bec1c955363618fcb9cbafbe0bb72ec3bbcfa2a"
+    manifest_sha256 "de2eec5429f6456af3acff3d125407bc15ebaedbc2278e9782eeaec5d610cbe1"
     sha256 cellar: :any,                 arm64_golden_gate: "b285bacd4daa0bd9b1337dbea171df78ecfc2008be6932781a804a5730f0a4b7"
     sha256 cellar: :any,                 arm64_tahoe:       "9dc419641847bea4ed0dd9bd75efbcee7ce92258b76d54a71183a8a87822753b"
     sha256 cellar: :any,                 arm64_sequoia:     "dcca828a3fd8e13db027d142d5416fa00c637d00a4baadb188721959baa54eb1"
@@ -21,6 +21,8 @@ class Libsvm < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "a27b8ad220f9d4062b409f1a7f370fd56bacc1205cbcc1a30fdee8208d81f5d7"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "f86e224fd89d5916216306486326df059340edf248a09e03d9a118add4db35ea"
   end
+
+  deny_network_access!
 
   def install
     libsvm_soversion = nil

@@ -5,17 +5,17 @@ class ApacheArrow < Formula
   mirror "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz"
   sha256 "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987"
   license "Apache-2.0"
-  revision 4
+  revision 5
   compatibility_version 4
   head "https://github.com/apache/arrow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2431ec8a498905da0b292601072739c578bdc05bdfdc2e4edf170d548a359c9c"
-    sha256 cellar: :any, arm64_golden_gate: "93eeb0cec4df51e401d39c644fd17ccf22cabc5e76199e68f1f911437b27a62f"
-    sha256 cellar: :any, arm64_tahoe:       "0410ba2a8d5b1e146c6b5c592da7acc2ec372308ed6cf2878759b58cd734074d"
-    sha256 cellar: :any, arm64_sequoia:     "08db6564f370af18ee87bb5f243a058bc33e872a06b1902c4fb5da01e5eedd17"
-    sha256               arm64_linux:       "6e0f0042e8cdd8c195843dee7770b78eef10b9ee490bef7dca844553b441d795"
-    sha256               x86_64_linux:      "633687dacca102f16fb2f2ccb143980b4f9498e8c047f69b436dd3de9ba984a2"
+    manifest_sha256 "3bdeedfb6f4a5cb2169b6a59691378aff5465014cf2d9d22287a5f1a553642ad"
+    sha256 cellar: :any, arm64_golden_gate: "666cbd59b57af7aa31abfc47b7d195003f64b2789b709600866cc61118a3a4d1"
+    sha256 cellar: :any, arm64_tahoe:       "0173b3e2f0072db5cfbde5f6a76ec81d67ffa17a4fb5457d276c3bff8dcf3840"
+    sha256 cellar: :any, arm64_sequoia:     "876c2539a307ea0a2db56fd4e029bde7e7db8516fb516fd0f3edca3e3a79220f"
+    sha256               arm64_linux:       "ee204d4c67a83fbe7550374be77d3f9518d7dc5d90fd60d1cec5d5fa2205101e"
+    sha256               x86_64_linux:      "db8a5dd78b27ea771aca85b3297ea20cbba0eafaf203033ebbc67be309d91a76"
   end
 
   depends_on "boost" => :build

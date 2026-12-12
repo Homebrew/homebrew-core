@@ -4,14 +4,15 @@ class Et < Formula
   url "https://github.com/MisterTea/EternalTerminal/archive/refs/tags/et-v7.1.1.tar.gz"
   sha256 "7f5ab26f5cc18e66184d806648a2437c447b549ca106a7e6107f793435e39270"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    manifest_sha256 "56c979b7a0d16a59373d5e89e021d184e48cbd4a01b2f6983f73e93012ca174a"
-    sha256 cellar: :any, arm64_golden_gate: "dc91389f42b64e0b88a0eb3c8dcd2d5c0c376d69e8d2cbcb964fda7263813ec4"
-    sha256 cellar: :any, arm64_tahoe:       "381012be6ccc37c626b73cbfb06463e0f64ba99092627163c9afa64751fc2a93"
-    sha256 cellar: :any, arm64_sequoia:     "428d43af63d8a75a9bf0726f70de8394c4261c868b41e89c2ddd3ec26e9f21d5"
-    sha256 cellar: :any, arm64_linux:       "c80bab11c9d161d746c748506257bf8f81c8f8905a656b2f2bfc9fbae2fa28f2"
-    sha256 cellar: :any, x86_64_linux:      "f0a406a9eaef5507f1690e9db57cd59576023724120743b90699ee0b1c3f3e83"
+    manifest_sha256 "bf493d0cc4c4db5adadf615a7714025b87a1b605d3922186e7edfe1b87d729e5"
+    sha256 cellar: :any, arm64_golden_gate: "51cc94fdfd8ce8419fb1634f69593ecc9a16ee11771b908379efe1625fc6526d"
+    sha256 cellar: :any, arm64_tahoe:       "081e02a611a4357146c3069a70a5bd176772314554672620ed03a214bce3a95c"
+    sha256 cellar: :any, arm64_sequoia:     "49f856634d49d2bb5e328f8adb9f6abb46f08140c16e10b385b6187702396a81"
+    sha256 cellar: :any, arm64_linux:       "e8eb62d4f20aecc9e60424f7aa21fa879c4690533115d714ad357f686aca3b1a"
+    sha256 cellar: :any, x86_64_linux:      "aa04a43a25f11f048ecc127fea5323a2549ff591f91ea064af62a9e6a5b32355"
   end
 
   depends_on "cmake" => :build
@@ -23,6 +24,7 @@ class Et < Formula
 
   on_linux do
     depends_on "brotli"
+    depends_on "libunwind"
     depends_on "zlib-ng-compat"
   end
 

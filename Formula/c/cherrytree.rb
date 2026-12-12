@@ -12,7 +12,7 @@ class Cherrytree < Formula
   end
 
   bottle do
-    manifest_sha256 "9ffd3ee086f757fb71e177d2f6b48835a1e69d778b601c5f5306437bbefd9d37"
+    manifest_sha256 "d4898fa8804d5d537a4be443d05bdbd69d82d32e32e7efebbc215752713cad91"
     sha256 arm64_golden_gate: "fc92df88414257a042297dc6c8a9c51f3bdb4c47f64e053f9e69d0c71e0618b0"
     sha256 arm64_tahoe:       "fb3949d8b254fe061abe484d7ff3c5527581afefec73356df496d25dceed134d"
     sha256 arm64_sequoia:     "96fbeb8250714b1e6c78bc5592e35910cf371833fd012fe4472e41d0d1e18152"

@@ -1,8 +1,8 @@
 class Ompl < Formula
   desc "Open Motion Planning Library consists of many motion planning algorithms"
   homepage "https://ompl.kavrakilab.org/"
-  url "https://github.com/ompl/ompl/archive/refs/tags/2.0.2.tar.gz"
-  sha256 "d867190a46a7f730923475a68af2e09fc9e796017a59be395a4bf3900d0c3ae4"
+  url "https://github.com/ompl/ompl/archive/refs/tags/2.0.3.tar.gz"
+  sha256 "be51aa2c5ffaeab48be713eb90f3fa399fa2dc8f9b5fe1681cce22722cd64ea4"
   license "BSD-3-Clause"
   head "https://github.com/ompl/ompl.git", branch: "main"
 
@@ -14,14 +14,12 @@ class Ompl < Formula
   end
 
   bottle do
-    manifest_sha256 "7fef668f4e210011acdf0a01ab5eb4ced7964f89e9b3c75a3f8efce49536d01d"
-    sha256 cellar: :any, arm64_golden_gate: "4991445e61e82a654a3597dd7909fd42fbb884010e5df4418d7c244e14848dda"
-    sha256 cellar: :any, arm64_tahoe:       "55d5ef7ad11a283d7ada5fa15f76794a7ed542eafbe4f563c0d68973dde566a8"
-    sha256 cellar: :any, arm64_sequoia:     "ce11e695bb6f5e344cab1f280fe50613ba6539ca3fb6f9f499d1bf1ec6d7a0a7"
-    sha256 cellar: :any, arm64_sonoma:      "96de4cd0a0d1e9b81f1506a53ab3bacb0dc39f61b3edc75267b352a32b179ae3"
-    sha256 cellar: :any, sonoma:            "f7a86396228b982f81ee3ac54c7f88297487f2115c5095a6474a0b109b722562"
-    sha256 cellar: :any, arm64_linux:       "5460ad1f16d99311ff5c18ef9eaf0fe7ab70fe96f6f259f47bb41223ef041402"
-    sha256 cellar: :any, x86_64_linux:      "9b0573e7972ce788cab912cf97c807876545846f70bab2a29fc53d36b522d889"
+    manifest_sha256 "a0113cb50ebf32f2855248d1097661dab1abb0639e208f494dd04a5d236e99ea"
+    sha256 cellar: :any, arm64_golden_gate: "fc71a6dc01dfd24196a49cf0d7f03845b6ed20da58f23ee2b7762e686ac9d8e7"
+    sha256 cellar: :any, arm64_tahoe:       "b1581a1040d84e7148917f3279baef09fdf6bac6ee8982df8bbe7f695c8c6e9e"
+    sha256 cellar: :any, arm64_sequoia:     "356b5fe35cd1b75a7c2ed35546cc56f0da27c611c6b0d1655adb38044177b9b1"
+    sha256 cellar: :any, arm64_linux:       "15fd95b67d073a386570e03b5e0803efcd0a49ad47f1eb2c02ace4715a66c464"
+    sha256 cellar: :any, x86_64_linux:      "59657b7691b3b994cbe149b0a86f17566ab83b12264a41c801d7d59f32c3743c"
   end
 
   depends_on "cmake" => :build

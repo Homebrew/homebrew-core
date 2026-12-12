@@ -7,7 +7,7 @@ class Naabu < Formula
   head "https://github.com/projectdiscovery/naabu.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "349bffcbc6e038b4500c49d77abde3a9ebdf3deaaddb6d6c80e533b68349d050"
+    manifest_sha256 "72c5c24e37642e74c1b7a9e6b00b9bcbbf50a533964ffe256b29e1cf21a0382c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531915f166350f04cb16ee16350a1954556c05c25d6ef1e7e764a647a4ba59bf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e72af13df4ab310f80c7ba20bcf84236dd3c5d10c3b8823a644b23d66e1846b8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39401cb43789d8b20eb3285c54eec4230a84cda90909586dbd28039e816672b6"

@@ -15,7 +15,7 @@ class OhMyPosh < Formula
   end
 
   bottle do
-    manifest_sha256 "9275e5bebeadeaeabe98adc194b77a79e821d2543cd8f00a2c1167b2abc5e7c5"
+    manifest_sha256 "9ed487cdec8d72d0df7ccde833eb58dba29f8667dce90cae20005ae95e9913fc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8dfcced5f66a0564beead3958a79cf1d6fde58b7620d459ca2c9d6eb1a1c1c8e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40522bc8f65a70197a7eb279308b4cd84b525b081fd17684e7861d197c8c2c74"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81c365654569e525443a603058083b5803c5136ca071da4459be0fc36ddca644"

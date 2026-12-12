@@ -1,8 +1,8 @@
 class ShairportSync < Formula
   desc "AirTunes emulator that adds multi-room capability"
   homepage "https://github.com/mikebrady/shairport-sync"
-  url "https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.8.tar.gz"
-  sha256 "ed68ca71db9b8a853da844ee6497e1d90455b2002dc93b9d7b75ae4253f8c0de"
+  url "https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.8.2.tar.gz"
+  sha256 "076aa6f2231a48d7b88687ae9c083028eec357bdad7031e736282b5f1d061b84"
   license "MIT"
   head "https://github.com/mikebrady/shairport-sync.git", branch: "master"
 
@@ -12,12 +12,12 @@ class ShairportSync < Formula
   end
 
   bottle do
-    manifest_sha256 "58bd58111008b3d743958c7c8d06386768087b76a9e04daaea31185f0c6bb09d"
-    sha256 arm64_golden_gate: "2ddcbaa081cc261e493cbebc237cfa84bf3cfe3696910f7594c0b1324d0a8bdc"
-    sha256 arm64_tahoe:       "921373d62d0b1aea45ac427be4752c4bba3c8c35fe7730257ef3fbcedc79d55e"
-    sha256 arm64_sequoia:     "31708cd7f5e9e5c0223c1801de7f19ab3fcb4fe36c7bdb4faac90eddc58b3864"
-    sha256 arm64_linux:       "10aedb66dfc7b5218669c0bf78815cb5d07b9ef87663a00ced97e053d8122a72"
-    sha256 x86_64_linux:      "43bc7959565a9938a3e1ef4622d5c25749a25a73f7a132e868be1f6e9573d55f"
+    manifest_sha256 "acfabc2168d2e1e5720cb393a56256e1af2906b448e2306d81313113bfb6866d"
+    sha256 arm64_golden_gate: "39db390dc05cb217bc104ba976ecd5418e9a7d61da00dcbc71646421b74dc656"
+    sha256 arm64_tahoe:       "2380d7f654e502b2dc1149c46c0d2b1093019458e67ff55dd15c48a54d2a1bc7"
+    sha256 arm64_sequoia:     "69300d6099e6b8245db86de053c955d4a9ec26dd4ffc1e65684e47947de8f630"
+    sha256 arm64_linux:       "018aa4df867ab022d0642579216882c990255d720f6474d1ef6a4843accde8d2"
+    sha256 x86_64_linux:      "2c2dbcb570f7d32ee722fa1b8b7ac21941cb806f67113b61f81c7a1c2607ae24"
   end
 
   depends_on "autoconf" => :build

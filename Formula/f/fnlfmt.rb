@@ -7,7 +7,7 @@ class Fnlfmt < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "cf44138513c6ddbdba4736f012205895faac8a83b8be3d192588a2a0c3ed99ee"
+    manifest_sha256 "4eea5e123cdbc421c4ee0d5a73986e1538fde04b41ed9d7151c76cb8f7bec0fe"
     sha256 cellar: :any_skip_relocation, all: "a7de2d24da3f34f61af506004712abe8eda829b888fe7a565dc1ff931524ce12"
   end
 

@@ -1,20 +1,19 @@
 class Salmon < Formula
   desc "Transcript-level quantification from RNA-seq reads"
   homepage "https://github.com/COMBINE-lab/salmon"
-  url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.12.0.tar.gz"
-  sha256 "af408eaeeb08274e65ada719c5e5a9ad79b15c5a51c7590f81ef2a66b2d3571c"
+  url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "735101f6091a0f61885d505a42fab5feb7922bff7882d0e0a62d960d4de54c40"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/COMBINE-lab/salmon.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "27b0b475c3443730963e2768b21a0f694c632c9752beb5d7544cab0feff00818"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed91b6b895155217e2725ad61e1e798acb320bf4fcb27980397ab74e306e8787"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c563bb4d20062cde47897cebe30e023f1da4e83dc35988419f045460e46de5b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "85d904baf9577a2cb31368851eab51514d01ad20ae75ffd9b8361230c404a2a2"
-    sha256 cellar: :any,                 arm64_linux:       "3552ac50bb4d9e81184ce94d2b14984b24963975ba3bb53fafedf3eefa9cbbe6"
-    sha256 cellar: :any,                 x86_64_linux:      "63223aaea7a1f747d5812574cc989ae2d779c86da3025615817ddc7136a22687"
+    manifest_sha256 "b8a33c9f2cb9a628b6d0a0c25d10b0582fedf2fd69eb8c4e96aeb52512a6f5e8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ff160fd8342d2d06f16bc704605a35fdf068309ad85ab99179f35b032eaf20d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfd0f8c58c6758ecf190efe0bca36cb0d65a30895541be7634cd482826ed9616"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9531b423320df5f06bc2fee27ce164fd3358f10faf5446a142fee95d5c216688"
+    sha256 cellar: :any,                 arm64_linux:       "c6c37ea23592a402fca6908d2656eb2d04cbe5dd3682443416d23f77ae7f0795"
+    sha256 cellar: :any,                 x86_64_linux:      "1fecc6af70ed40b41be4aee40467be64052cbc8adbe4c47417923bc2f710d443"
   end
 
   depends_on "rust" => :build

@@ -16,7 +16,7 @@ class GtkDoc < Formula
   end
 
   bottle do
-    manifest_sha256 "93106c6a41f751cc92005e4a416fd867b8cd49fc379a2500238797962382ad06"
+    manifest_sha256 "29917e4cd42ac78885778f1d40163e678d57873aa6c3be8951639b25792a2e6f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6863b7077f689bc75e6c37ea7a9dc5e5fd660cad4a1bde7be37c6df6779439d6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7846bac6c284abdd01a7f0ba1b6a4b79f3f08629259034d78977dd447b97aca2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4aeadf8dea3bc567c86812b01b8ba2153a6e86c8b8e4c2df330f8d6cff80dad8"
@@ -46,6 +46,8 @@ class GtkDoc < Formula
     url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
+
+  allow_network_access! :build
 
   def install
     # To avoid recording pkg-config shims path

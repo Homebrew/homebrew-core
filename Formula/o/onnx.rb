@@ -4,22 +4,24 @@ class Onnx < Formula
   url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
   sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
   license "Apache-2.0"
-  revision 1
+  revision 2
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "7a65cba483e9ac2c71b18eed61f6f9a6079a25a79a0773139e985c601ce0da6d"
-    sha256 cellar: :any, arm64_golden_gate: "cb4dd9f517f285a3a252ac9437ad2271d7eb5797cb7cdeff6adda5ef42450ef7"
-    sha256 cellar: :any, arm64_tahoe:       "651b991b8b83aeeae108a2efdc2a1289744807928659c95e470d463a697a3677"
-    sha256 cellar: :any, arm64_sequoia:     "7c6eec29eb6829b7d7e17740a36d02112113446a3f3379b0b78d9feadd66b80b"
-    sha256 cellar: :any, arm64_linux:       "1ec8824b4abd68f920fc30905b041bece2754504bb9ba73a12b50c6cdcb3466a"
-    sha256 cellar: :any, x86_64_linux:      "fbf395b76bc944268ca72e890a78d76955d2aaeed71d9019c11c15f930fe3ca0"
+    manifest_sha256 "55b70d42572a0092b4b68cc51ca55bb1100e62bfb038d27087da3012e86233c7"
+    sha256 cellar: :any, arm64_golden_gate: "a456abe952bc5641d52b48fdce0255e9c955004aa6c2072269b76dfba61e3f4a"
+    sha256 cellar: :any, arm64_tahoe:       "facd53d5cc609af06f88946e016834418e4b9a372aa311d13b188688780dcd8c"
+    sha256 cellar: :any, arm64_sequoia:     "92649b67341a398dc622d59da0d31d89e1032aae2656dffdc7362b00048ffeaf"
+    sha256 cellar: :any, arm64_linux:       "8319db4d2e0884c61e79cdad5a89dd52bc9c8893afb35076e13ba50cd56d981e"
+    sha256 cellar: :any, x86_64_linux:      "e1460c408166b083232b29a6243d5e37c42323c94a21ec5dd05025613d166bdd"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "protobuf"
 
   uses_from_macos "python" => :build
+
+  deny_network_access!
 
   def install
     # FIXME: From v1.22+, onnx internals are hidden by default, which breaks

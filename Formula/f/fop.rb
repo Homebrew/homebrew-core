@@ -7,7 +7,7 @@ class Fop < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "22773523a606aef61a6c03a10b3e7ade1ffec7e053c9b2c7f4cbebc4b864336b"
+    manifest_sha256 "60336c32a3d6a1f8c21272d758da1bd5f89177c69e436f3342f7006d2978ec9f"
     sha256 cellar: :any_skip_relocation, all: "2f25c916a8397621ac52b8c6fce2019473c0d276930c939a5691fc7b3f1fe03e"
   end
 
@@ -17,6 +17,8 @@ class Fop < Formula
     url "https://downloads.sourceforge.net/project/offo/offo-hyphenation/2.2/offo-hyphenation-compiled.zip"
     sha256 "3b503122b488bd30f658e9757c3b3066dd7a59f56c3a9bbb3eaae2d23b7d883f"
   end
+
+  deny_network_access!
 
   def install
     rm_r(Dir["fop/*.bat"]) # Remove Windows files.

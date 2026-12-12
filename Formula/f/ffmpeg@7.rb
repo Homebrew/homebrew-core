@@ -14,7 +14,7 @@ class FfmpegAT7 < Formula
   end
 
   bottle do
-    manifest_sha256 "957ac450dcadef7c7ed29850f42e8f0f354a656dfe2be1a8a27b6d3808725c7c"
+    manifest_sha256 "9b4ff64d63a2fd16dc9f99b6bc519b276e2b8849db39a4a77e8102303f96e68d"
     sha256 arm64_golden_gate: "0a265ad5f7b5401437e2b815a5b8e9a67c6d0d4b123b15bb39d71256671ea378"
     sha256 arm64_tahoe:       "88ff4773065b2cd48429b8eb3cb3b1fd53a45b7e493fd60345c0d223e8466874"
     sha256 arm64_sequoia:     "07e55eca027ca0d945c421c441b9416b2458328ae5fffc09200a849c6a77010d"

@@ -1,17 +1,17 @@
 class AgentDesktop < Formula
   desc "Native desktop automation CLI for AI agents"
   homepage "https://agent-browser.dev/desktop"
-  url "https://github.com/vercel-labs/agent-desktop/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "72a7a29d44cb4f7786a1716acc4d6f81e9b2e038bb1ebeb9b797659c8508f8a9"
+  url "https://github.com/vercel-labs/agent-desktop/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "73fedb55b9b92bab73fd3d07b13971a5f87432a6decdae5d39dae780793f18a4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c6cb836022f2a7b1d746d89fea52f8929b3ddc072b083acc29fb145ee0cda0a6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a998a06a19bffd77560b2449782f7a0e128fe3fa46b22842e0d6a87b64cb66a9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3077a4feb455783ec8978adc7a70ede8f45748d4812a9daa1ec0a9a185c428d0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "090f5afe34ded06a34573f97e080d69e8a7b1fe01a12e6c5e124ee5d472f04bf"
-    sha256 cellar: :any,                 arm64_linux:       "c80f446188df1c4e47f71aba8dc0617b86527e6b961ef3dbda5dd8b90635133c"
-    sha256 cellar: :any,                 x86_64_linux:      "e61337c0fc4fea6e33ee12c250cb08bceb2b097c46f1ba024e3d52967dc87d86"
+    manifest_sha256 "1e36cc160c1847e6aa63727b0f4cb5c33c74a6eacc96de417d6f7104e2e47dae"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2008c83220ca0381155003b3a2564d8ca298658d86984c61d2cbff966d3c4ac1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4acbc4ce6585d04a63b14460a61b60a58e35adc783770308592d60b86cdac747"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92d30939855e99f0c85f2660ffc2e9a21af8f2f3daf9d58fa43c01aeeb6edb5b"
+    sha256 cellar: :any,                 arm64_linux:       "25db4f70b9bed7f7bd91fce2dee0da1e92e91b4cb488dc98183a2d52fad23b39"
+    sha256 cellar: :any,                 x86_64_linux:      "643bd353c9686588358868f3a688ea0cee1d91b2b591ea2bd2b31e68560ccde3"
   end
 
   depends_on "rust" => :build

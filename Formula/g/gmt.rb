@@ -13,7 +13,7 @@ class Gmt < Formula
   end
 
   bottle do
-    manifest_sha256 "a2ab14c187bc30e982f038ab321c319ec126ab80ac127fa0d1c2954de3614446"
+    manifest_sha256 "cd29745fedd3a7ef29a0b7f78c8f0d905438af90cb29816e3429a2d00c189c74"
     sha256 arm64_golden_gate: "2a47ba19f278c325a6415608196ed0962ff20c48667df9f690e087c109f3ccdd"
     sha256 arm64_tahoe:       "8426d92d217b614cb0fd5066c486fc93191fb2cf675bd038e001c040a9284f54"
     sha256 arm64_sequoia:     "3e935e5a493a00f309aecbea1fd3f3221350b29dfb254be5f96d76c87838bae6"
@@ -49,6 +49,8 @@ class Gmt < Formula
     mirror "https://mirrors.ustc.edu.cn/gmt/dcw-gmt-2.2.0.tar.gz"
     sha256 "f2a8a7b7365bdd17269aa1d412966a871528eefa9b2a7409815832a702ff7dcb"
   end
+
+  deny_network_access!
 
   def install
     (buildpath/"gshhg").install resource("gshhg")

@@ -11,7 +11,7 @@ class Iredis < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d14edea3fc557a40fc7cb4c05a3d70f31be296343b9bdef4ef9261178add8af0"
+    manifest_sha256 "ddd5a96e3eaace27fd71399f3314040a410fd7ae6c49c25d0c57fbf1b6dc0b37"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3c4366197db847ee9a7fbdafb2698b1b8fdf7fa7efd4c0516e366c6c56064ac2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd03bc863fc3b7931e1ad5618687058c9011f082f4f9226f2b2412953b1f3530"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a66351c27f3f6880dbd3406aac7379da9fcd62da7d56071fc62358f53add3b2"
@@ -70,6 +70,8 @@ class Iredis < Formula
     url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
     sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

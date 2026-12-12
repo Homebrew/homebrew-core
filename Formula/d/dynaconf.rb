@@ -10,11 +10,13 @@ class Dynaconf < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "8a0e5bcbe34049e6c48947f87c154df9a37314b653fef5d2262bb63185875220"
+    manifest_sha256 "f88df00616e715010b3b28879383485079f187a773fd178f34d64f65b9b88419"
     sha256 cellar: :any_skip_relocation, all: "7e6d4a4db8ee43d3dcc2676c417e28c4471360331117af6ba8f60e158848d3c0"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     # Backport 3.15 support: https://github.com/dynaconf/dynaconf/commit/455ee38569d76cd3707c73209b660cf60bd97b29

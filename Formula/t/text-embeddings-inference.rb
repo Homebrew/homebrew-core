@@ -14,7 +14,7 @@ class TextEmbeddingsInference < Formula
   end
 
   bottle do
-    manifest_sha256 "3c4eed60f9e7c42d47b4facf16fa2fa6a590e97739aa9a207f1dd1c0d78def95"
+    manifest_sha256 "f3a111bcb22e51b5e6db838bfa8cfd984574eb8501e5ca87f78678de814d33de"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7af6cd6f2d0e760beaebe9de1043c28d1c0a6d4011f64a63d734b169711e303a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf6717a098947508e979dd6d00e79ae3667a7992539eaf471622994d13b0de52"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ce110927913753d25c4061c08ae4078cfc5658db39a4733469e0aee1fbfc44c1"
