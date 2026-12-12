@@ -6,7 +6,7 @@ class LeelaZero < Formula
       tag:      "v0.17",
       revision: "3f297889563bcbec671982c655996ccff63fa253"
   license "GPL-3.0-or-later"
-  revision 13
+  revision 14
 
   bottle do
     manifest_sha256 "0a4a7154c3c13663787b814bad5a890b0aa4a03b843fa095a0daced2d87f954e"

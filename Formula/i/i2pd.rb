@@ -4,6 +4,7 @@ class I2pd < Formula
   url "https://github.com/PurpleI2P/i2pd/archive/refs/tags/3.0.0.1.tar.gz"
   sha256 "e82d4cdcce71180a42f89a753012db9aa303a792afc3e442802761f099ee39e4"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
     manifest_sha256 "f74186d3ee62f2432daca0eb6d091d582c797029cc5a64972be62c93a09bb1f7"

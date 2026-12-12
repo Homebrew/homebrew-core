@@ -4,6 +4,7 @@ class TracyGenomics < Formula
   url "https://github.com/gear-genomics/tracy/archive/refs/tags/v0.9.1.tar.gz"
   sha256 "b4a69e148fed9e69cee251a8c0e1b6964eb1747b6870d207f67d09a8825605b2"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/gear-genomics/tracy.git", branch: "main"
 
   bottle do

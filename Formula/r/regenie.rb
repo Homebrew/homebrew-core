@@ -4,6 +4,7 @@ class Regenie < Formula
   url "https://github.com/rgcgithub/regenie/archive/refs/tags/v4.1.3.1.tar.gz"
   sha256 "8dacc5b854f73544de0f53219397be92ae85cc5649dd80b1573df9357c3b8bf5"
   license "MIT"
+  revision 1
   head "https://github.com/rgcgithub/regenie.git", branch: "master"
 
   livecheck do

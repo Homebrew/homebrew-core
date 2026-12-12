@@ -2,7 +2,7 @@ class SimpleAmqpClient < Formula
   desc "C++ interface to rabbitmq-c"
   homepage "https://github.com/alanxz/SimpleAmqpClient"
   license "MIT"
-  revision 14
+  revision 15
   head "https://github.com/alanxz/SimpleAmqpClient.git", branch: "master"
 
   stable do

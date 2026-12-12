@@ -5,6 +5,7 @@ class Mkvtoolnix < Formula
   mirror "https://fossies.org/linux/misc/mkvtoolnix-104.0.tar.xz"
   sha256 "8f07b39d6cea1aad029f253e0e6e6a54c0e0f3ba91bfc3b2157915630d48a62b"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
