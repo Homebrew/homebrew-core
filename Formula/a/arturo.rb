@@ -1,10 +1,9 @@
 class Arturo < Formula
   desc "Simple, modern and portable programming language for efficient scripting"
   homepage "https://arturo-lang.io/"
-  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "408646496895753608ad9dc6ddfbfa25921c03c4c7356f2832a9a63f4a7dc351"
+  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "5ebaf292dbac9bfe090c230c4915afc987ec37db03c5adf2e60ab79cd85e7467"
   license "MIT"
-  revision 2
 
   # TODO: remove if undeprecated
   livecheck do
@@ -34,13 +33,6 @@ class Arturo < Formula
     depends_on "libxcb"
     depends_on "pcre" # https://github.com/arturo-lang/arturo/issues/2027
     depends_on "webkitgtk"
-  end
-
-  # Fix build with Nim 2.2.12
-  patch do
-    url "https://github.com/arturo-lang/arturo/commit/3e11ad40074b15103785b4a40532107b049315bc.patch?full_index=1"
-    sha256 "a0720b777c37950587f71e5aa13bdb65ca8d228166d616a391d3d860580c156b"
-    type :backport
   end
 
   deny_network_access!
