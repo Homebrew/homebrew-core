@@ -22,6 +22,8 @@ class Swagger2markupCli < Formula
 
   depends_on "openjdk@11" # JDK 17+ issue: https://github.com/Swagger2Markup/swagger2markup/issues/423
 
+  deny_network_access!
+
   def install
     libexec.install "swagger2markup-cli-#{version}.jar"
     bin.write_jar_script libexec/"swagger2markup-cli-#{version}.jar", "swagger2markup", java_version: "11"
