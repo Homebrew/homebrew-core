@@ -7,8 +7,8 @@ class Eslint < Formula
   head "https://github.com/eslint/eslint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f8a9201de0882fa759726e19b9ea9720ef20da881299765714fa2530795f4c6d"
-    sha256 cellar: :any_skip_relocation, all: "acbb42bfe8be081927a2ca11dc65a9e763fafd9d71f2d1eb2e9ff51602b88c8e"
+    manifest_sha256 "ff0c57e26194acc2ebaa03014854d86b6e86bafa7dc50f25c07e3ff822134d8a"
+    sha256 cellar: :any_skip_relocation, all: "9c11452daa3b383b0863678ab2b8bd41c9e99cd4be6a028c992de08d93cd32ff"
   end
 
   depends_on "node"
