@@ -1,18 +1,18 @@
 class CodexAcp < Formula
   desc "ACP server that exposes Codex CLI functionality for ACP-compatible clients"
   homepage "https://github.com/agentclientprotocol/codex-acp"
-  url "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.13.0.tgz"
-  sha256 "e5a78d89c049708e8d38aa121e4dbdaf30f12e8caa0ab85c65cc31c1adab6d98"
+  url "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.14.0.tgz"
+  sha256 "084f57925a35c7207b1ee1054030066e2ddaaad24ae5ff146ba460d70f8e6dd8"
   license "Apache-2.0"
   head "https://github.com/agentclientprotocol/codex-acp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e7dbf14fc09137666e55f60a4d6010916036d8f6cda384e07e53e67e7df10d81"
-    sha256 cellar: :any, arm64_golden_gate: "90c2ec8ebda57221083445c0ceba8cceb890909f67291f904121d2a74d6c48f2"
-    sha256 cellar: :any, arm64_tahoe:       "90c2ec8ebda57221083445c0ceba8cceb890909f67291f904121d2a74d6c48f2"
-    sha256 cellar: :any, arm64_sequoia:     "90c2ec8ebda57221083445c0ceba8cceb890909f67291f904121d2a74d6c48f2"
-    sha256 cellar: :any, arm64_linux:       "feb33b89cc6a7cbd99974abc1f8d6792f5ba1cf73f448eaddd3c3aefe25595b1"
-    sha256 cellar: :any, x86_64_linux:      "c88effb514f2b696c8eb34cb66ff61f4903ce4cbb19fc04687a9c37ba04c72fa"
+    manifest_sha256 "f53db17ce61466830cee4b8cfc68943b16fde3201c6ceb261fc4f74399637ee5"
+    sha256 cellar: :any, arm64_golden_gate: "c7ac1ed312d7670d0fc359ebd50cdded04d20e877ba43578e8453f5d37ab9de6"
+    sha256 cellar: :any, arm64_tahoe:       "c7ac1ed312d7670d0fc359ebd50cdded04d20e877ba43578e8453f5d37ab9de6"
+    sha256 cellar: :any, arm64_sequoia:     "c7ac1ed312d7670d0fc359ebd50cdded04d20e877ba43578e8453f5d37ab9de6"
+    sha256 cellar: :any, arm64_linux:       "58f5fc7320ad46fe0cfc4dc42adf27505aa4855d89fe128ad8882905d44387a3"
+    sha256 cellar: :any, x86_64_linux:      "888d5ed8b2c9dacfaa168a5745035e064fc032f5f7a804ba25dcaa33e0b3da41"
   end
 
   depends_on "node"
