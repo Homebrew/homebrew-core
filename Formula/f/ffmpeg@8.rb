@@ -7,6 +7,7 @@ class FfmpegAT8 < Formula
   # to configure to activate them. In this case, FFmpeg's license changes to GPL v2+.
   # Passing `--enable-version3` changes the license to GPL v3+.
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://ffmpeg.org/download.html"
@@ -83,6 +84,10 @@ class FfmpegAT8 < Formula
       --enable-libx265
       --enable-openssl
     ]
+
+    # Avoid opportunistic linkage to libraries installed for other formulae
+    args << "--disable-xlib"
+    args += %w[--disable-libxcb --disable-lzma] if OS.mac?
 
     # Needs corefoundation, coremedia, corevideo
     args += %w[--enable-videotoolbox --enable-audiotoolbox] if OS.mac?
