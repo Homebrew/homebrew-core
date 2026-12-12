@@ -8,12 +8,13 @@ class AutoconfArchive < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "90a43cca5d403e788b781579ca2a3cc0c1b91d138fbdc93f27049d11b43d8990"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6624b5bf9ac866d076970f7c651e696e8b10759261f8d8517d00ac6cdcbc16c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e6624b5bf9ac866d076970f7c651e696e8b10759261f8d8517d00ac6cdcbc16c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6624b5bf9ac866d076970f7c651e696e8b10759261f8d8517d00ac6cdcbc16c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2f05757b108159913c23ede7c6878675cad8c3bb5933b6ab5bdcdd54556be9da"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2f05757b108159913c23ede7c6878675cad8c3bb5933b6ab5bdcdd54556be9da"
+    rebuild 1
+    manifest_sha256 "773af64d6ea987c081035b4fce55731c1476f310120bf31006b14167534f8f38"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "870f7eb52d74b231bc3c3c38a75e95c7792ad87f0789a8ce6bad4c63da8f820e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "870f7eb52d74b231bc3c3c38a75e95c7792ad87f0789a8ce6bad4c63da8f820e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "870f7eb52d74b231bc3c3c38a75e95c7792ad87f0789a8ce6bad4c63da8f820e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aad258bb58495a4aa028a5eb2928d3eaab5969e7e1e77ffcafe682ffe09d9ccd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aad258bb58495a4aa028a5eb2928d3eaab5969e7e1e77ffcafe682ffe09d9ccd"
   end
 
   depends_on "texinfo" => :build
