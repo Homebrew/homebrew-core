@@ -6,8 +6,8 @@ class PlaywrightMcp < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "fb9141efc316cb6ce232214473bfb3e66f04838f5dae7d1caba02cdf490a20cb"
-    sha256 cellar: :any_skip_relocation, all: "9780efa804fc1879d188e06be7ef77a7f6f59d28e6823000b479a73dcc3d0130"
+    manifest_sha256 "cacefd193111d2f20c5decc6f404f30c2c7a6bb960c36c27c41df6995398025a"
+    sha256 cellar: :any_skip_relocation, all: "57d8bc98dba266d5f57ecccdc6d4724c36cec23b74d2580bd3844588d69d596e"
   end
 
   depends_on "node"
