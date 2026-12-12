@@ -63,6 +63,8 @@ class Thefuck < Formula
   # https://github.com/nvbn/thefuck/pull/1555
   patch :DATA
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
