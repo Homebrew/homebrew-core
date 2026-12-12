@@ -7,12 +7,12 @@ class Nfpm < Formula
   head "https://github.com/goreleaser/nfpm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cdc77d3accc4f0866d7c1861472762c4acc4c594b885b7b109a2aac55795c201"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53797878a0412c252a5f7e1910eeddedb7fe096736f9820c8ba7cced974e89ac"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53797878a0412c252a5f7e1910eeddedb7fe096736f9820c8ba7cced974e89ac"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53797878a0412c252a5f7e1910eeddedb7fe096736f9820c8ba7cced974e89ac"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c2a9bf69b23e24ab0caf8a4f0ee4d7ece0dbf5c4ec7d05cd37a18930e5632e03"
-    sha256 cellar: :any,                 x86_64_linux:      "5d901b35e9fb9e2d704f1312b19e83cee23f702b2201b35afbe1fe61041b233c"
+    manifest_sha256 "b9280f037b1fecd650174d1e968f55a0aaac0c63f6e1b5c02048d953241de992"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89fce9c50a8f4cbbc26cf0e4cdfc47220f21f8e718b15e27ea02af5901c37a6c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89fce9c50a8f4cbbc26cf0e4cdfc47220f21f8e718b15e27ea02af5901c37a6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89fce9c50a8f4cbbc26cf0e4cdfc47220f21f8e718b15e27ea02af5901c37a6c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6e03f511fe03e3c644a5db2afe59915eac1ea7277406487139310cce57926a0"
+    sha256 cellar: :any,                 x86_64_linux:      "6067429f7e9cddc2397a7368cd9577603cc1fab41a5c693eed403ce17d9c3285"
   end
 
   depends_on "go" => :build
