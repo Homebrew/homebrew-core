@@ -1,8 +1,8 @@
 class Openkermit < Formula
   desc "Scriptable network and serial communication for UNIX and VMS"
   homepage "https://www.openkermit.org/"
-  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.523.tar.gz"
-  sha256 "9fcc0e763def5b7c22a49599ab0ac00e0cf9e9475e79d7e2992a5fc68217db68"
+  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.524.tar.gz"
+  sha256 "77dcfa24227c65210fced11c42697285148507c59402b34580dbbad2db5b9cc1"
   license "BSD-3-Clause"
 
   livecheck do
