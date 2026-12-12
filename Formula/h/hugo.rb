@@ -12,12 +12,12 @@ class Hugo < Formula
   end
 
   bottle do
-    manifest_sha256 "a1120bdbe5d0c2de215a250d7481176c497cfdf9a229457744f9ae37edb2947e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6cbd72c8bc8cc5da9fdd8c0f272004535cec535b06fcb6f581048e5dcc23c16a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cbd72c8bc8cc5da9fdd8c0f272004535cec535b06fcb6f581048e5dcc23c16a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6cbd72c8bc8cc5da9fdd8c0f272004535cec535b06fcb6f581048e5dcc23c16a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e148941f2dac586dbd97bac8378ed2b3e402e1ef2bb1672268a39941874a99bc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dbe855038decefe3a939e7217401f1869258820ef5b0390618df5228f451acc6"
+    manifest_sha256 "9f4aa918fd4e8cdd05606d77d53b63776b774f3941d7143df1eb3746c0b94e95"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f30faa025710c128c3ed0a34d00c21893fd8f91388e0ad2a3309c629d944d6c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f30faa025710c128c3ed0a34d00c21893fd8f91388e0ad2a3309c629d944d6c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f30faa025710c128c3ed0a34d00c21893fd8f91388e0ad2a3309c629d944d6c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d4302ff263c33a1dd63b18ee271c24f5272c67f48b6904634820eb837ca848e4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9362006718c3edf4d68d83767851a4c693ad17c087c8956c444f1fdf9e3cd652"
   end
 
   depends_on "go" => :build
