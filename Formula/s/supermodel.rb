@@ -1,9 +1,9 @@
 class Supermodel < Formula
   desc "Sega Model 3 arcade emulator"
   homepage "https://github.com/trzy/Supermodel"
-  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261211-git-a1e8fba.tar.gz"
-  version "0.4-20261211-git-a1e8fba"
-  sha256 "d9e8aa1a8ea22634c27486ac18f02eecd2570dda53dd1d976c1ddbd686585655"
+  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261212-git-0e1bb67.tar.gz"
+  version "0.4-20261212-git-0e1bb67"
+  sha256 "719fddfa8c1cfa9a83c87eeb42a7c01a62d08d0e556c495baeb07f1aefef0fa3"
   license "GPL-3.0-or-later"
   head "https://github.com/trzy/Supermodel.git", branch: "master"
 
@@ -33,6 +33,6 @@ class Supermodel < Formula
   end
 
   test do
-    system bin/"supermodel", "-print-games"
+    assert_match "No games defined", shell_output("#{bin}/supermodel -list-games")
   end
 end
