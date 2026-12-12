@@ -4,7 +4,7 @@ class DiffPdf < Formula
   url "https://github.com/vslavik/diff-pdf/releases/download/v0.5.3/diff-pdf-0.5.3.tar.gz"
   sha256 "dc4004fe1199eebf381b5e0f2a60b6b59ff73434730e4f0aae1e0d02fa171b98"
   license "GPL-2.0-or-later"
-  revision 1
+  revision 2
 
   # Releases are created as GitHub pre-releases and promoted later
   livecheck do
