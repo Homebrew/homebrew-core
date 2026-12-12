@@ -1,8 +1,8 @@
 class Rhino < Formula
   desc "JavaScript engine"
   homepage "https://mozilla.github.io/rhino/"
-  url "https://repo.maven.apache.org/maven2/org/mozilla/rhino-all/1.9.2/rhino-all-1.9.2.jar"
-  sha256 "9b4fc23fdd7902beabd542099b6f590f05638dbbb054e9784f444982a6296493"
+  url "https://repo.maven.apache.org/maven2/org/mozilla/rhino-all/1.9.3/rhino-all-1.9.3.jar"
+  sha256 "2c7544bdfb7b04482ed1422e33353131794fdac960987180dc513eb8b6b462b1"
   license "MPL-2.0"
 
   livecheck do
