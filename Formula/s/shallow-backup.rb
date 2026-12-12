@@ -92,6 +92,8 @@ class ShallowBackup < Formula
     sha256 "b40b2a54d56684b01eb9627892b0c179918e8ef0bd4d7f3bac7a3fdba11cd6e6"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

@@ -25,6 +25,8 @@ class Sfst < Formula
     depends_on "readline"
   end
 
+  deny_network_access!
+
   def install
     cd "src" do
       system "make"

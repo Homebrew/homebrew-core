@@ -23,6 +23,8 @@ class Sendemail < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     bin.install "sendEmail"
   end

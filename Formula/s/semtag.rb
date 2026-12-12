@@ -14,6 +14,8 @@ class Semtag < Formula
     depends_on "bash" # Needs Bash 4.x>
   end
 
+  deny_network_access!
+
   def install
     bin.install "semtag"
   end

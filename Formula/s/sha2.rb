@@ -28,6 +28,8 @@ class Sha2 < Formula
   deprecate! date: "2026-06-22", because: :repo_removed
   disable! date: "2027-06-22", because: :repo_removed
 
+  deny_network_access!
+
   def install
     # Xcode 12 made -Wimplicit-function-declaration an error by default so we need to
     # disable that warning to successfully compile:
