@@ -73,6 +73,8 @@ class Tox < Formula
     sha256 "705728cafe7709f4bf40c59fe5d59d30e7c8defc546ae04a331b8a5222979c6b"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
