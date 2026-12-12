@@ -13,12 +13,12 @@ class Tailscale < Formula
   end
 
   bottle do
-    manifest_sha256 "f0b1809cf7059c48885185de493e1d38362f834adab085445b452b9449717e22"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5086f9a5c5ae0ff25112acd026bec99ad9d57d6603c4e10e684ee13e829ede6f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "774b4c990c23aeb19b41291e9bca808a9154f3976fca233faca557556b9fe0f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f33782cd09d795f10599fe8d4b07a89a6e85c7d0582d019e9b7b1f44ffef4e5b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd519084bd86bd50f51c2fc5960a9c2c5a3cd81eee9d0a393e4f79a3d19f8e98"
-    sha256 cellar: :any,                 x86_64_linux:      "25c0f0061fd40c06c09bacab1963767a2bbccbac392ebfdab2295731545cd8c9"
+    manifest_sha256 "1fdd762e505493d409cf296cae7276e86079e23b18bfb02ba9231fc2b1aab0d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d66d6c5251382e7444ff5d9bb21538742211b31e103c710cc8cd1058a5185217"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d983d743174cc972405b71d996ac90ad9d109c0c37c7fed8afb89be90162b512"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "945fd394e7ffc0196339e0c5571cc814b5fd6be4a2df1a2063fa22042f2d24b4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb722d90e539861a3e0dc3a21f8f5806e9038b4fda725a1fdcedfff1b8041a75"
+    sha256 cellar: :any,                 x86_64_linux:      "617a77ebd1ad9029a64eeb9bad6327a85dc84e1d681913b319b4d6f82ff6ed44"
   end
 
   depends_on "go" => :build
