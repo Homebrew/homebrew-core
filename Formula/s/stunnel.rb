@@ -25,14 +25,14 @@ class Stunnel < Formula
   deny_network_access!
 
   def install
-    openssl = "openssl@4"
+    openssl = dep("openssl")
     system "./configure", "--disable-libwrap",
                           "--disable-silent-rules",
                           "--disable-systemd",
                           "--sysconfdir=#{etc}",
                           "--localstatedir=#{var}",
                           "--mandir=#{man}",
-                          "--with-ssl=#{formula_opt_prefix(openssl)}",
+                          "--with-ssl=#{openssl.opt_prefix}",
                           *std_configure_args
     system "make", "install"
 
