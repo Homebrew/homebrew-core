@@ -1,8 +1,8 @@
 class Nagios < Formula
   desc "Network monitoring and management system"
   homepage "https://www.nagios.org/"
-  url "https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.14/nagios-4.5.14.tar.gz"
-  sha256 "dce59f306577789c56d2748471d4c3856ecba8572d6b0811cf79f9de2f9afabb"
+  url "https://github.com/NagiosEnterprises/nagioscore/releases/download/nagios-4.5.15/nagios-4.5.15.tar.gz"
+  sha256 "05e41aeaa8cf04e2d83ceb7a758ff2c7f83c8ba8261da167cc859bf6ede0ea5c"
   license "GPL-2.0-only"
   head "https://github.com/NagiosEnterprises/nagioscore.git", branch: "master"
 
