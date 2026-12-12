@@ -1,8 +1,8 @@
 class Valgrind < Formula
   desc "Dynamic analysis tools (memory, debug, profiling)"
   homepage "https://www.valgrind.org/"
-  url "https://sourceware.org/pub/valgrind/valgrind-3.28.0.tar.bz2"
-  sha256 "9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c"
+  url "https://sourceware.org/pub/valgrind/valgrind-3.28.1.tar.bz2"
+  sha256 "7e3b7a78a2a98bb66152568307c6ada34fa792f5a284d4b684b8dabae508edcb"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
