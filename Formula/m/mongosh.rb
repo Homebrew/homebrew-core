@@ -1,18 +1,18 @@
 class Mongosh < Formula
   desc "MongoDB Shell to connect, configure, query, and work with your MongoDB database"
   homepage "https://www.mongodb.com/try/download/shell"
-  url "https://registry.npmjs.org/@mongosh/cli-repl/-/cli-repl-2.14.3.tgz"
-  sha256 "8e21711ae4d58e83764a41d0ca59c3374355804343b06a6abd648577aa426ecd"
+  url "https://registry.npmjs.org/@mongosh/cli-repl/-/cli-repl-2.14.4.tgz"
+  sha256 "dc3be9ae51c4346644261ddfd4c2339b540a132e7006bb6f14e0cb3f61ddb00e"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "8e5c2fe1c14fc5a8bbb2d6dfc4406145115566201c7a0288550f2447c226840c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "070ac2f0cb2f938c45875b3092f653be20d734bc47ca4af26de30f8aab9b6006"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "070ac2f0cb2f938c45875b3092f653be20d734bc47ca4af26de30f8aab9b6006"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "070ac2f0cb2f938c45875b3092f653be20d734bc47ca4af26de30f8aab9b6006"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "41beb13ba831682c7e113cf49fd8a6013d7fab9b708c39cda63d747607e3bb6f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "41beb13ba831682c7e113cf49fd8a6013d7fab9b708c39cda63d747607e3bb6f"
+    manifest_sha256 "653f02354341861edcbf7332f4bcdabe8002fa044dc00f00ac90d6d778f8ff10"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af92d8968a86b772839e1c42a1bb176719d8e49fdd3a0226ceb93889f23222ef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af92d8968a86b772839e1c42a1bb176719d8e49fdd3a0226ceb93889f23222ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "af92d8968a86b772839e1c42a1bb176719d8e49fdd3a0226ceb93889f23222ef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3b9d8e1ca981caf6eb888a9a5832274e6f86e1f16b695495678750690321cf0f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3b9d8e1ca981caf6eb888a9a5832274e6f86e1f16b695495678750690321cf0f"
   end
 
   depends_on "node"
