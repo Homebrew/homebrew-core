@@ -24,6 +24,8 @@ class TinyRemapper < Formula
     Formula["openjdk@25"]
   end
 
+  deny_network_access!
+
   def install
     libexec.install "tiny-remapper-#{version}-fat.jar"
     bin.write_jar_script libexec/"tiny-remapper-#{version}-fat.jar", "tiny-remapper",
