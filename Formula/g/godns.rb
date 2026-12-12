@@ -1,8 +1,8 @@
 class Godns < Formula
   desc "Dynamic DNS client with multiple providers support"
   homepage "https://github.com/TimothyYe/godns"
-  url "https://github.com/TimothyYe/godns/archive/refs/tags/v3.4.7.tar.gz"
-  sha256 "8eee3dab5c894ac42aaf3797508c889f7d2f431778a58ceeb7b13cf41eafc1f3"
+  url "https://github.com/TimothyYe/godns/archive/refs/tags/v3.4.8.tar.gz"
+  sha256 "a24bbc944d8f328b28ee83e6e61571eaae1150292f04fe4ccffb4be97fbec3d7"
   license "Apache-2.0"
   head "https://github.com/TimothyYe/godns.git", branch: "master"
 
@@ -18,8 +18,8 @@ class Godns < Formula
   depends_on "go" => :build
 
   resource "web" do
-    url "https://github.com/TimothyYe/godns/releases/download/v3.4.7/godns-web-v3.4.7.zip"
-    sha256 "6f8363b33c8e41290262a592b57b0bc1505e4aee26fd579b70436d5cf5889390"
+    url "https://github.com/TimothyYe/godns/releases/download/v3.4.8/godns-web-v3.4.8.zip"
+    sha256 "5923a81f15ead1a8d305182570af5f84c4d1ae8eceac2714f861e90a82dc0549"
 
     livecheck do
       formula :parent
