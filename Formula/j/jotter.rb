@@ -1,8 +1,8 @@
 class Jotter < Formula
   desc "Jupyter notebook TUI with Vim keys, inline plots and rendered LaTeX"
   homepage "https://samox73.github.io/jotter/"
-  url "https://github.com/samox73/jotter/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "cd4c41d6fb7d5cbf1f6206abe4e19d94a20e5f9e1ba9ef58c5ca194af9684cb6"
+  url "https://github.com/samox73/jotter/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "05c70bd0cb55bf4bded4c7713e27b25cd7660f6069a86906ac36673780194493"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/samox73/jotter.git", branch: "main"
 
@@ -18,13 +18,6 @@ class Jotter < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  patch do
-    url "https://github.com/samox73/jotter/commit/d70071b6a6b5346ae2f6a0805275d10b2b9e8f6b.patch?full_index=1"
-    sha256 "579143062ed72e11dd9b8c945158c101c1c038f57af49132f9f452d305986683"
-    type :unofficial
-    resolves "https://github.com/samox73/jotter/pull/24"
-  end
 
   deny_network_access!
 
