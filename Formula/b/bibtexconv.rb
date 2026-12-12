@@ -1,8 +1,8 @@
 class Bibtexconv < Formula
   desc "BibTeX file converter"
   homepage "https://www.nntb.no/~dreibh/bibtexconv/"
-  url "https://github.com/dreibh/bibtexconv/archive/refs/tags/bibtexconv-2.2.6.tar.gz"
-  sha256 "dcedefd1c8accc8614b1f7ecae584dfeaf81c4e51c0f52e6fb3f744b99b4a9a0"
+  url "https://github.com/dreibh/bibtexconv/archive/refs/tags/bibtexconv-2.2.7.tar.gz"
+  sha256 "54c8fd99ff8a94d65897b121862ddee29b70c9209b6857d45b763bbb3598f592"
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/bibtexconv.git", branch: "master"
 
