@@ -1,8 +1,8 @@
 class Mrbayes < Formula
   desc "Bayesian inference of phylogenies and evolutionary models"
   homepage "https://nbisweden.github.io/MrBayes/"
-  url "https://github.com/NBISweden/MrBayes/archive/refs/tags/v3.2.8.tar.gz"
-  sha256 "331ceb0af036d07cd8bd7091d39632f6d102d8b98c160409d19df3958db85dc2"
+  url "https://github.com/NBISweden/MrBayes/archive/refs/tags/v3.2.9.tar.gz"
+  sha256 "03d86cbf6ef52336d3dc6d7cd73cde415bb368bba6994f0586b47083426ac17c"
   license "GPL-3.0-or-later"
   head "https://github.com/NBISweden/MrBayes.git", branch: "develop"
 
@@ -27,7 +27,10 @@ class Mrbayes < Formula
   deny_network_access!
 
   def install
-    args = ["--with-mpi=yes"]
+    args = [
+      "--with-mpi=yes",
+      "--with-beagle=#{formula_opt_prefix("beagle")}",
+    ]
     if Hardware::CPU.intel?
       args << "--disable-avx"
       # There is no argument to override AX_EXT SIMD auto-detection, which is done in
@@ -47,6 +50,10 @@ class Mrbayes < Formula
   end
 
   test do
+    beagle_output = pipe_output(bin/"mb", "showbeagle\nquit\n")
+    assert_match "Available resources reported by beagle library:", beagle_output
+    assert_match "Resource 0:", beagle_output
+
     cp doc/"examples/primates.nex", testpath
     cmd = "mcmc ngen = 5000; sump; sumt;"
     cmd = "set usebeagle=yes beagledevice=cpu;" + cmd
