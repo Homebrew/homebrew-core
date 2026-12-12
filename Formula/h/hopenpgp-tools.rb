@@ -7,12 +7,12 @@ class HopenpgpTools < Formula
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bbab90db0564d4cec7dfe16c25769acc59ebb12d759b01cace8e45caa082659d"
-    sha256 cellar: :any, arm64_golden_gate: "921dc079ea9d2dcaa59206ee23cf5b92c4a67f79969bc7fd3a6496fc8455add5"
-    sha256 cellar: :any, arm64_tahoe:       "038a576f2e7617d51045ce23c86b85f35b58fc4d7b30c9897189da64c1754708"
-    sha256 cellar: :any, arm64_sequoia:     "367e6563871f6e77c1fa6ca1f844f4dd8c0b7024da3e3fbebda1197d2be91c89"
-    sha256 cellar: :any, arm64_linux:       "5981e371bc2bc7b42f50c19389ac65b70e77e88c85056c4a9610cea260f0071f"
-    sha256 cellar: :any, x86_64_linux:      "1f88d5de79a1b718d546dc9f72c3c201f7367f72565931044edc68de0a6a18db"
+    manifest_sha256 "41740dacf4b590cb6de96ad653cafde9fc4547bf41da36951c654f552bbe12d4"
+    sha256 cellar: :any, arm64_golden_gate: "9c7e181eedae4818edaca53938e47437af504f1948ba79b6d8d776e16b5aa9cd"
+    sha256 cellar: :any, arm64_tahoe:       "3f03418b393481fd10d93de53e62e7e8bb65f4bc31648c8294d0dd24226cdcf4"
+    sha256 cellar: :any, arm64_sequoia:     "4969d7b34653653ff6dca7504b7f6e8b7007c1585ebed01b8831c5e423afcf0a"
+    sha256 cellar: :any, arm64_linux:       "91fb9592187d88fe19d99cd3fcc0c4dbf9daa7b6efc57fbb3b27cca4baa0487a"
+    sha256 cellar: :any, x86_64_linux:      "a1190559dc7d7b9807c28b813adf0b7fc30a27b696620369653ac19478676d4b"
   end
 
   depends_on "cabal-install" => :build
