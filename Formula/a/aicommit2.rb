@@ -6,8 +6,8 @@ class Aicommit2 < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "c2b12564e332f90931efbb92134469288bc1a79534a30cf088c5255c0f829877"
-    sha256 cellar: :any_skip_relocation, all: "92218f46e1b77f600c486a96cbaa368ea9617a6cf41e40b9fa24ed8f78c5ac69"
+    manifest_sha256 "6f35cc184df831608fd6c1e89d7a93fa1007fe9366defea2f20dfaa0afdcb82b"
+    sha256 cellar: :any_skip_relocation, all: "a8f55d7095bcd974a33baf80ec90c9316cf2b50608427360d30bfab56a60b9a6"
   end
 
   depends_on "node"
