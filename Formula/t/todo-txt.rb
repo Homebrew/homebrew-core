@@ -16,6 +16,8 @@ class TodoTxt < Formula
     sha256 cellar: :any_skip_relocation, all: "6f52d240244868ed5dc0a617d3c61751b6699a33077341a4706fff706d89cd4a"
   end
 
+  deny_network_access!
+
   def install
     bin.install "todo.sh"
     prefix.install "todo.cfg" # Default config file

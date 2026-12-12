@@ -20,6 +20,8 @@ class Tofuenv < Formula
 
   conflicts_with "opentofu", "tenv", because: "both install tofu binary"
 
+  allow_network_access! :test
+
   def install
     prefix.install %w[bin lib libexec share]
   end

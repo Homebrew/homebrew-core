@@ -30,6 +30,8 @@ class Tmuxp < Formula
     sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -22,6 +22,8 @@ class Tbb < Formula
   depends_on "swig" => :build
   depends_on "hwloc"
 
+  deny_network_access!
+
   def install
     site_packages = Language::Python.site_packages(python3)
     tbb_site_packages = prefix/site_packages/"tbb"

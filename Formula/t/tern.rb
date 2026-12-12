@@ -156,6 +156,8 @@ class Tern < Formula
     resolves "https://github.com/tern-tools/tern/pull/1261"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

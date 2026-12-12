@@ -23,6 +23,8 @@ class Taoup < Formula
     sha256 "ac9ea0c0ea8d32fb4e271348e609963ac78882f34b73836c2a02b3622e666658"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
 

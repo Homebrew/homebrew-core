@@ -24,6 +24,8 @@ class Telnet < Formula
     sha256 "4ffc494a069257477c3a02769a395da8f72f5c26218a02b9ea73fa2a63216cee"
   end
 
+  deny_network_access!
+
   def install
     resource("libtelnet").stage do
       ENV["SDKROOT"] = MacOS.sdk_path
