@@ -34,6 +34,8 @@ class Torchvision < Formula
 
   pypi_packages exclude_packages: %w[certifi numpy pillow torch]
 
+  allow_network_access! :build
+
   def install
     # Avoid overlinking to `abseil`, `libomp` and `protobuf`
     args = OS.mac? ? ["-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs"] : []
