@@ -2,10 +2,9 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.4.0",
-      revision: "b605a6899515c0ad567bb41576649ef653ad3952"
+      tag:      "v4.5.0",
+      revision: "2136c108dc50b84f6cd63c723366c28513136af1"
   license "BSD-3-Clause"
-  revision 1
 
   livecheck do
     url :stable
@@ -13,12 +12,12 @@ class Mavsdk < Formula
   end
 
   bottle do
-    manifest_sha256 "392322abb01c7ab7c1ebfd3d2fe6961f7f9d5f046a50be861191731a1abaf1f5"
-    sha256 cellar: :any, arm64_golden_gate: "5bfd633a674125dad58f481c35a3f3ea394bbdda4e4520810cc45bd8fb8341ac"
-    sha256 cellar: :any, arm64_tahoe:       "4ca83c5aec40e0ed8127a179e693a5326bd3a7ea5a480ee6101ab12935b3259a"
-    sha256 cellar: :any, arm64_sequoia:     "f0a5d1bbb4a52d82cd8f366677ce21ce0d58122fe504d331994f228ce9a631c6"
-    sha256               arm64_linux:       "dc1bc6c58edecdce984a82374fc972a65d02088505c6cdfdfaea0fd708a8c16a"
-    sha256               x86_64_linux:      "f6c325b90011d99ccc274809184537986e514538f7f5a52007de0b773d15bbd4"
+    manifest_sha256 "cea73f4721a54d939f0cada3e2a0cd2696e07dc28da629e07fbc0882fbffb1ca"
+    sha256 cellar: :any, arm64_golden_gate: "3fd654ad8a0b621bdb7c161cd4ef71de10efee105110b1f44ebccccdfc586dcf"
+    sha256 cellar: :any, arm64_tahoe:       "fe6537ff0be7a4e6e7ef37195655b7726871c1b5631e8a3cd1628ddf8bbb2a78"
+    sha256 cellar: :any, arm64_sequoia:     "7f2d1d36bd17846d0c1a6e55f004d57d492665a4b41fb84c6a2e7ec15b8a6bc0"
+    sha256               arm64_linux:       "f9fca1eba38c04a8c7de59e53facd13b635c5688f3a05704fa7956a2cf8d57dc"
+    sha256               x86_64_linux:      "046c7e3e1b33b139391cc51afa4da19512a45a071ae49320eff935a496d45cfd"
   end
 
   depends_on "asio" => :build
