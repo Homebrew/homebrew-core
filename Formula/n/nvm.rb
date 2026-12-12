@@ -7,8 +7,8 @@ class Nvm < Formula
   head "https://github.com/nvm-sh/nvm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bf51c0f7a0f35932c6efbd1a625e72a7be5aba568b81c4ec7e53917ac30cf50e"
-    sha256 cellar: :any_skip_relocation, all: "dfa46614b551c6bc46254ebee3445d09d953eb282d6ea3c855f429f9fb2724c7"
+    manifest_sha256 "e1be2f4e4d10a97dd20c98f2dc9908f85b4d8f8b3e6aac603c04c57d3168452c"
+    sha256 cellar: :any_skip_relocation, all: "2c9c932369c3e8ad1f9f70b7b32053fee53b636e7806141eae999ac289ac622e"
   end
 
   deny_network_access!
