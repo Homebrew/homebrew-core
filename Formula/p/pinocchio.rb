@@ -4,6 +4,7 @@ class Pinocchio < Formula
   url "https://github.com/stack-of-tasks/pinocchio/releases/download/v4.2.0/pinocchio-4.2.0.tar.gz"
   sha256 "2c365a54e800238c8696fd95a7f9a336dd409f1fb418e16817add7842e0b7afe"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/stack-of-tasks/pinocchio.git", branch: "devel"
 
   livecheck do
