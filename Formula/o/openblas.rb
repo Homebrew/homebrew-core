@@ -37,6 +37,8 @@ class Openblas < Formula
     depends_on "libomp"
   end
 
+  deny_network_access!
+
   def install
     # Workaround to use Apple Clang, GCC gfortran and link to `libomp`. We do not
     # want to link GCC's libgomp as it will cause dependents to mix multiple OpenMP:

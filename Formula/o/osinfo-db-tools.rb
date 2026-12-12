@@ -36,6 +36,8 @@ class OsinfoDbTools < Formula
 
   skip_clean "share/osinfo"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", *std_meson_args
     system "meson", "install", "-C", "build"

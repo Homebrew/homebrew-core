@@ -19,6 +19,8 @@ class Ortp < Formula
   depends_on "pkgconf" => :build
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     args = %w[
       -DBUILD_SHARED_LIBS=ON

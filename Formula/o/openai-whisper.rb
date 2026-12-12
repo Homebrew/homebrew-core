@@ -100,6 +100,8 @@ class OpenaiWhisper < Formula
     sha256 "d3dd57d32accea0b295c96e26691aa14d8822fac7d9d27d5dc00b4ca2826dd03"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["LLVMLITE_SHARED"] = "1"
     venv = virtualenv_install_with_resources without: "numba"

@@ -33,6 +33,8 @@ class Opencbm < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     # This one definitely breaks with parallel build.
     ENV.deparallelize

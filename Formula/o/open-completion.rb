@@ -14,6 +14,8 @@ class OpenCompletion < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bash_completion.install "open"
   end

@@ -47,6 +47,8 @@ class Opendoor < Formula
     resolves "https://github.com/stanislav-web/OpenDoor/pull/135"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     venv = virtualenv_install_with_resources
 

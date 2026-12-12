@@ -18,6 +18,8 @@ class Orientdb < Formula
   depends_on "maven" => :build
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm_r(Dir["bin/*.bat"])
 

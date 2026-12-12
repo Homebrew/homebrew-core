@@ -27,6 +27,8 @@ class Openh264 < Formula
     depends_on "nasm" => :build
   end
 
+  deny_network_access!
+
   def install
     system "make", "install-shared", "PREFIX=#{prefix}"
   end

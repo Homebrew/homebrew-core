@@ -32,6 +32,8 @@ class Openslp < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     # Workaround for arm64 macOS to use fallback global mutex as USE_APPLE_ATOMICS
     # condition uses deprecated functions and code doesn't compile

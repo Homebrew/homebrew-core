@@ -34,6 +34,8 @@ class Opencolorio < Formula
     depends_on "sse2neon" => :build
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}

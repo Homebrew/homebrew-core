@@ -37,6 +37,8 @@ class OpenJtalk < Formula
     sha256 "f702f2109a07dca103c7b9a5123a25c6dda038f0d7fcc899ff0281d07e873a63"
   end
 
+  deny_network_access!
+
   def install
     resource("hts_engine API").stage do
       system "./configure", "--prefix=#{prefix}"

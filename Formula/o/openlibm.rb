@@ -16,6 +16,8 @@ class Openlibm < Formula
     sha256 cellar: :any, x86_64_linux:      "4924638ac4d74c1e4717d843e6132ac4b37f3a88fcf99f9a5c2f79946b89e5b7"
   end
 
+  deny_network_access!
+
   def install
     lib.mkpath
     (lib/"pkgconfig").mkpath
