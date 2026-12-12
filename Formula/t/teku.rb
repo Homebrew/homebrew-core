@@ -19,6 +19,8 @@ class Teku < Formula
   depends_on "gradle" => :build
   depends_on "openjdk@25"
 
+  allow_network_access! [:build, :test]
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
 
