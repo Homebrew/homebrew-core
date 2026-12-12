@@ -1,8 +1,8 @@
 class Cdrdao < Formula
   desc "Record CDs in Disk-At-Once mode"
   homepage "https://cdrdao.sourceforge.net/"
-  url "https://github.com/cdrdao/cdrdao/archive/refs/tags/rel_1_2_6.tar.gz"
-  sha256 "ba3eadcae7b62a709e9e23988d7fb41f822c408dcec9bd99ff1a343d1bcbc524"
+  url "https://github.com/cdrdao/cdrdao/archive/refs/tags/rel_1_3_0.tar.gz"
+  sha256 "dfd0ad53ddc2c16f4e68ac34357ab0205c2f5a121cefac392601700fdc4054c8"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -14,13 +14,12 @@ class Cdrdao < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "792bd73632e83955b9ef6c50cbca43d8ac6c9729d94b9c953e937e2562e08b68"
-    sha256 arm64_golden_gate: "8447e6027230d42f921ae8ca6e40e437c5c3673af33791d49c4e531b65fd2983"
-    sha256 arm64_tahoe:       "49fec427b9b1123dd7d67e0de9bd03d1a9d9b4011c1dea772db6f75477632e0c"
-    sha256 arm64_sequoia:     "1d5c5d5ed4313f9e7b97e0e820496028685d0948c8fba20907d7a691a11f19c4"
-    sha256 arm64_linux:       "1c5d7061c79ad8085cd44edd55975446796c3fd5849ee0e622c859c9c7b6828d"
-    sha256 x86_64_linux:      "f625cd3fb76a5ce44f97e257fb0c0fe03e48ab741d43a4a816fb4b58fe7107c2"
+    manifest_sha256 "a36627dfd12191341e384eec99db39e92fd73bee1c9137d0d48f063f51f348ad"
+    sha256 arm64_golden_gate: "b0c4e8d8e29c974d737170fb287268c60801cf69ad60d0ed99bfcd5e3249f0b9"
+    sha256 arm64_tahoe:       "b2caa861d3e816920776bbf118f390d329ae5f7cceb89dc49a6a895d3df70d91"
+    sha256 arm64_sequoia:     "afd3d035480242586cdcd36f7a8d5198deb819395dbc927daf53f59605740708"
+    sha256 arm64_linux:       "1d20def89b74e2c29208ce9393512fabd95008bc274c68833e5f43f3b2701373"
+    sha256 x86_64_linux:      "727cf8cf0c11fa9f1256f4ad45d31133d7ccd42fff688c65baee405e887d147b"
   end
 
   depends_on "autoconf" => :build
@@ -34,6 +33,9 @@ class Cdrdao < Formula
   deny_network_access!
 
   def install
+    # Older Apple Clang rejects narrowing a 1-bit bit-field to `bool` in `dao/cdrdao.cc`
+    ENV.append_to_cflags "-Wno-c++11-narrowing" if OS.mac? && DevelopmentTools.clang_build_version < 2100
+
     system "./autogen.sh"
     system "./configure", "--mandir=#{man}", *std_configure_args
     system "make", "install"
