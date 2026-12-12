@@ -27,6 +27,8 @@ class Rolldice < Formula
     resolves "https://github.com/sstrickl/rolldice/pull/25"
   end
 
+  deny_network_access!
+
   def install
     unless OS.mac?
       ENV.append_to_cflags "-I#{formula_opt_libexec("libedit")}/include"

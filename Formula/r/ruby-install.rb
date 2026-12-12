@@ -13,6 +13,8 @@ class RubyInstall < Formula
 
   depends_on "xz"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
 

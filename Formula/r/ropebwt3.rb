@@ -26,6 +26,8 @@ class Ropebwt3 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = []
     args << "LIBS=-L#{formula_opt_lib("libomp")} -lomp -lpthread -lz -lm" if OS.mac?

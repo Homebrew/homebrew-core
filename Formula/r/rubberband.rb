@@ -37,6 +37,8 @@ class Rubberband < Formula
     depends_on "vamp-plugin-sdk"
   end
 
+  deny_network_access!
+
   def install
     # `mathmisc.h` uses bare `size_t`, which newer libc++ no longer declares transitively
     ENV.append_to_cflags "-include stddef.h"

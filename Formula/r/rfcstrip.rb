@@ -17,6 +17,8 @@ class Rfcstrip < Formula
     sha256 "a8660fa4f47bd5e3db1cd5d5baad983d8b6f3f1e8a1a04b8552f3c2ce8f33c18"
   end
 
+  deny_network_access!
+
   def install
     bin.install "rfcstrip"
   end

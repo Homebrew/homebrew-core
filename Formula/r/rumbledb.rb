@@ -18,6 +18,8 @@ class Rumbledb < Formula
   depends_on "apache-spark"
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
   def install
     libexec.install "jars"
     (bin/"rumbledb").write_env_script formula_opt_bin("apache-spark")/"spark-submit",

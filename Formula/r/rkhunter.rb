@@ -22,6 +22,8 @@ class Rkhunter < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "85138f7ce8fcb3790c94d0322d64315e3d683e50a6a690700b7600cd4ce1fda1"
   end
 
+  deny_network_access!
+
   def install
     system "./installer.sh", "--layout", "custom", prefix, "--install"
   end

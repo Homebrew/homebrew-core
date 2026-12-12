@@ -19,6 +19,8 @@ class Rhino < Formula
 
   conflicts_with "nut", because: "both install `rhino` binaries"
 
+  deny_network_access!
+
   def install
     libexec.install "rhino-all-#{version}.jar" => "rhino.jar"
     bin.write_jar_script libexec/"rhino.jar", "rhino", java_version: "21"

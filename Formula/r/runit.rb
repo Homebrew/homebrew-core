@@ -23,6 +23,8 @@ class Runit < Formula
 
   conflicts_with "sandvault", because: "both install `sv` binaries"
 
+  deny_network_access!
+
   def install
     # Runit untars to 'admin/runit-VERSION'
     cd "runit-#{version}" do

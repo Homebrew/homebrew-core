@@ -31,6 +31,8 @@ class RpkiClient < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--with-rsync=#{formula_opt_bin("rsync")}/rsync",
                           "--disable-silent-rules",

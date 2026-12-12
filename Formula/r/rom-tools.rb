@@ -43,6 +43,8 @@ class RomTools < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV["QT_HOME"] = formula_opt_prefix("qtbase") if OS.linux?
 
