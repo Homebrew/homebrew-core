@@ -15,12 +15,12 @@ class SyslogNg < Formula
   end
 
   bottle do
-    manifest_sha256 "9b5dfd0799a34501c038f97022288d15e81d009457b91e0ab93e3c5d17be2c3f"
-    sha256 arm64_golden_gate: "a56a778a4042de1b7820a276f0d541bd683e7c53fc79920d219aa47e5eb3122f"
-    sha256 arm64_tahoe:       "4be2fd11fdab0dd7eda8845a46e0099067b87ab2e63c105d8986578fb8245fa6"
-    sha256 arm64_sequoia:     "3a07ad556c3459149bfa77a02ad8cf4add9b64f839d51fd70b8e4f00b3dc23a2"
-    sha256 arm64_linux:       "a70c700fb70888b9e157c82c773336fc207622e5d8c011e862ad81595fd78c97"
-    sha256 x86_64_linux:      "0e3f598578a4955c8428e7b9a573383faec1ed4f42dedfc68b94dca84d4d318f"
+    manifest_sha256 "b2d74a1abaf474a546a94f0c59051a0af26fbd52dfaf6d2e24e5d7174b8498e6"
+    sha256 arm64_golden_gate: "1a1949e04b717f03ee2e079f40af49122ec64f9a0eda4b512041b4198e9c880c"
+    sha256 arm64_tahoe:       "6f9797afb29d40b8061d76ec846c4743a12d8331c9a961b18350bf950b036240"
+    sha256 arm64_sequoia:     "987164892eb3e8daa72b573173e98c4df29bd38795b6704715286e8c53f5ca9a"
+    sha256 arm64_linux:       "8a3ad49ab92df4f7f6a1c1388656b83acdc056217d2f5113a5df9a6cd2c84144"
+    sha256 x86_64_linux:      "bda9cf91177e653346e4ff46dcd1d5ab031e0c371c8997f880de66acc5907a70"
   end
 
   depends_on "pkgconf" => :build
