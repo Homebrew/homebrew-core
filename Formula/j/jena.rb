@@ -7,7 +7,7 @@ class Jena < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "57c3f37ad8c125479cca2f9484e07af7e3ecaabef91d688c8b5b56d2d8fcb4c5"
+    manifest_sha256 "3f2f9a0bf99200ec7dd0d5663f44410260728770d278c57119e673d02a2797db"
     sha256 cellar: :any_skip_relocation, all: "305322951133981180b8537af34ab18114060b21b873f08fab7616c42a2a984f"
   end
 

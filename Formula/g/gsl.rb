@@ -8,7 +8,7 @@ class Gsl < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "c8ee7da150ba7aaec66e89034ba015f06b32b0d6e52604af0b718462cf8f77cd"
+    manifest_sha256 "7273ce190ea427f5e585a0596ca0c05607c458eb2c9e4ff54bc491cff831dd70"
     sha256 cellar: :any, arm64_golden_gate: "c559bdb14df0cc156ced34423f8cb897d0f3510b843be6e6e9c9c68c5f9381f9"
     sha256 cellar: :any, arm64_tahoe:       "23855a296d1bb1a786e1c832e3ceaa0b3d37f844b6235447b0b7247089fe9cb1"
     sha256 cellar: :any, arm64_sequoia:     "2b8c837651052fe2e3c598234f41f3196174855e22cbf9b748f270204249bb9c"

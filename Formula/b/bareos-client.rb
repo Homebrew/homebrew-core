@@ -12,7 +12,7 @@ class BareosClient < Formula
   end
 
   bottle do
-    manifest_sha256 "33a4b7a33ca3b1eeb3ea959cab0e2b0a5ac7b0ab366edbe6c5d683d39c2cb747"
+    manifest_sha256 "10e0ff5ef4323eb4eb13d528fec976d1dc5fba50c17e33fbc86a2b64a2eef32f"
     sha256 arm64_golden_gate: "317e7a1d47c03ea334f01231bdc0227122f22fca46cd7c0d539bb183e3f36cfa"
     sha256 arm64_tahoe:       "bffebcd82da266159d91b67f84abbb78d9170151ff83ddf664c6b754d907cbd5"
     sha256 arm64_sequoia:     "10ce3ac9b9686cfb3eb3329ebec537e150c43b12f53bc6f293e257d043f97854"

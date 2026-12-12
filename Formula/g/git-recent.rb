@@ -6,7 +6,7 @@ class GitRecent < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "bc0f62948aa41619f1919a0e3e6e7501116ea4a5f3bf95ba513a4ed115e51dd1"
+    manifest_sha256 "2fb3b9571bdf7979436f371d146276d99615c71a2d7d71275a00e3ab624c49d2"
     sha256 cellar: :any_skip_relocation, all: "f1beb95313698c139b547502963a092d0446a5ede532ba1048442d43b6601288"
   end
 

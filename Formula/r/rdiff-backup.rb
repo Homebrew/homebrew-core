@@ -8,7 +8,7 @@ class RdiffBackup < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "caf7abd3c0d23004b91aa33c429816df7aa86bcde5330879363dd629db146a2d"
+    manifest_sha256 "d53423265296d93cf25bf3bcc298018fb1f9b7d97cb3d48362029f68e4302f45"
     sha256 cellar: :any, arm64_golden_gate: "bd794dd0f598c1069b8c19f2ecdbf703dd29d4ad449de318435badb5918eb4bc"
     sha256 cellar: :any, arm64_tahoe:       "02e02612c2b348abe1ea2bfe25218ffb52e982f6a85789f4d474f13298dea740"
     sha256 cellar: :any, arm64_sequoia:     "e40643ee8da8d16804b9900c0d872f5de44c3f02258a6c46604583e97f8d4896"
@@ -31,6 +31,8 @@ class RdiffBackup < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

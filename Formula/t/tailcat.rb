@@ -7,7 +7,7 @@ class Tailcat < Formula
   head "https://github.com/tailscale/tailcat.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c39040b2407542b462d694ba3170726680699a68b0c60816ad1984bc1027260f"
+    manifest_sha256 "35731da4461867a7bc93e7837a058f232740da2717d1f046cf97448b1e72338b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2d4af4f6cb1134222019c885b30db4820faecceff297565d92aff9af59a6d2e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc196387cb6a0e34ddc5d74e0fa2050e1c68d8752c48c2a372ecb3c94474501c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab0fe8d21e26d88d11193fe854b712e0970aa9c016fcecfb5bb707285b4ff3e5"

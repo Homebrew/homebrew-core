@@ -9,7 +9,7 @@ class ErlangLanguagePlatform < Formula
   head "https://github.com/WhatsApp/erlang-language-platform.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7517b078e637567bfcb3f02f7302ea7a41eec552511bca5241982b148e5efc9d"
+    manifest_sha256 "33e085124e51772511b658630a978956245161cb676ef04b92673324e48ff3fa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e13e28fab63a99c0fec4e98f5ea69ac1771a2d7dc8ea4f77d8de57dec88ceb73"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c991a0dc548e3f880f9c849434fde39866bab18d5bbb30c2f24077b77193f2e3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c98c1cc95d82898bb375c1998fec635f6f85075da5519c03ad7f30b85ac05417"

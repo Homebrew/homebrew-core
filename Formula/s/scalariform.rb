@@ -12,7 +12,7 @@ class Scalariform < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "763e457d6637ea056d4ec3ec33ae3665e1c80b960d493d78710868672527133a"
+    manifest_sha256 "19c3686a77bfc586d7d1165f6667bcfaa3de8791bbc2f4586d203a16e4f9aeed"
     sha256 cellar: :any_skip_relocation, all: "57e890f720dfb6cb481d8ea3898b8d4706a33bfe02a6f71a8db118b7cb918e16"
   end
 

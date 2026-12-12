@@ -1,8 +1,8 @@
 class Cppcheck < Formula
   desc "Static analysis of C and C++ code"
   homepage "https://sourceforge.net/projects/cppcheck/"
-  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.22.0.tar.gz"
-  sha256 "d74945deb2d50393430e07596b766f8a779512c7f60dac2a30ea64e059ece57b"
+  url "https://github.com/cppcheck-opensource/cppcheck/archive/refs/tags/2.23.0.tar.gz"
+  sha256 "ea25fe22db2b8570f8a08b38ffd1d669ef08428a84e64a22089e5a9c5a1d17b6"
   license "GPL-3.0-or-later"
   head "https://github.com/cppcheck-opensource/cppcheck.git", branch: "main"
 
@@ -15,13 +15,12 @@ class Cppcheck < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "38d6390ca78ce9d61586c85df550342ae2a455e8804169fb9b0e76a6b789b162"
-    sha256 arm64_golden_gate: "bd7b079af9a1f52309e30673db29183b705a271c190a7c2af802f98de5c7c9bb"
-    sha256 arm64_tahoe:       "ea278ea54a1a81510bd4b8a1beae0d7c29793a697ca3819de9e24ba9b3fc30b1"
-    sha256 arm64_sequoia:     "dcf0b01f72efeb7099ff7b7e9071a7826521bcf463e1a359cc45c83cfa9388b5"
-    sha256 arm64_linux:       "a7a1caa586381b4be2c10a83c5477874197f8b6d1a2ce6b363dc35747018e6eb"
-    sha256 x86_64_linux:      "8b942f03106a04e63b0d9653b9cd819fde6ddc16a3333fa3ab135ed60a6499fc"
+    manifest_sha256 "8e4a164ce2ea986e141e661b07340b15cdf9f3f594d8b45094ee208e253f4590"
+    sha256 arm64_golden_gate: "29570d00f466b57cbc408b70626d007d4992bdd27c0abf597a54d4d784760c26"
+    sha256 arm64_tahoe:       "ef4415b55f7c1bb3f1a432f8133961a36281b9aaa4a8ad336187d38800b54a84"
+    sha256 arm64_sequoia:     "ccc500410f1723277dd634ea924df740a4463858f6d626807a1a27dc247bd310"
+    sha256 arm64_linux:       "94c6c0aacdc59ceb17ad070bc2fdd2342c1bc4935b9eadefb5aac2a5fa64e08c"
+    sha256 x86_64_linux:      "05edd95ed28d52a1e390ae277f0295eaa6925d67554bf5f924baf0b7fb9638f1"
   end
 
   depends_on "cmake" => :build

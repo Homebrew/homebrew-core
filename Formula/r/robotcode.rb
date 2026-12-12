@@ -8,7 +8,7 @@ class Robotcode < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "2290297e0a41299e216252933bcc6dc80d8b5d08b4eba79d074f3a211aac0c7d"
+    manifest_sha256 "c2902e52c8e7dcf3a8b96cd64d276f0c189136b2971211710ff5304ce76dd021"
     sha256 cellar: :any, arm64_golden_gate: "33b61e981d171a07a984e549b5a44403d52f7fffe9a73ce47575572e3ef7a2e1"
     sha256 cellar: :any, arm64_tahoe:       "66cbe35468c73dbd6ac996b4a5869b1cf1ded43630e11ec34075d47c88e77ceb"
     sha256 cellar: :any, arm64_sequoia:     "f3949cc0ecf675b9be9da4c8139b03397df8cdc96e07fcf7f873e00726fc1007"
@@ -190,6 +190,8 @@ class Robotcode < Formula
     url "https://files.pythonhosted.org/packages/ea/01/e5ac23733628a6bbb91913a765fcf55ee8070d8d991bc88fdaaf805052c7/wcwidth-0.9.4.tar.gz"
     sha256 "fd8d57d3cdfe570e3265c8fab1885c24e34ef40889c0759c0c304a19e9835954"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

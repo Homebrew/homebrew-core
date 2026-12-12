@@ -6,7 +6,7 @@ class KafkactlGcpPlugin < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4b023c5e6477b7cf0babf204c9d5bc501645153adae9dac5242979932055b9e2"
+    manifest_sha256 "3c555fa3f8877b7faa9c697bb48b987962260f393ea78bb082817f32c6b90ccb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e3dcbf39d96bfa8925a752517edb1a95b09b2290b7e05196d273cc339d7ff279"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3dcbf39d96bfa8925a752517edb1a95b09b2290b7e05196d273cc339d7ff279"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3dcbf39d96bfa8925a752517edb1a95b09b2290b7e05196d273cc339d7ff279"

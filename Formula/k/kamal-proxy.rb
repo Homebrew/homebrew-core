@@ -7,7 +7,7 @@ class KamalProxy < Formula
   head "https://github.com/basecamp/kamal-proxy.git", branch: "main"
 
   bottle do
-    manifest_sha256 "79285162d5f88ef59ef930f6c566208bc6f0c040bce87f7ca0712fd21618386d"
+    manifest_sha256 "4858e84ebd3cf57c80db094ca2773fcd81cea2fefcf0cebd6f00aa21b3448d7e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48cc1278de7891193f1a0b8cd543debd7f0706219a488dac4ad920250ad74ca0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "512f4dbceac78fdae57c387a2fc7b0850bd1b967892c541023498092fe507a29"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8dff7c9ebefc27fbf46260916935d1bb81c88c1c1f8db434a574786563dca60c"

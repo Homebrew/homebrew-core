@@ -10,7 +10,7 @@ class Cython < Formula
   head "https://github.com/cython/cython.git", branch: "master"
 
   bottle do
-    manifest_sha256 "189edb2f2440fc69780779f7a0e21762ae8934096d96246cbf7b06ae4283607a"
+    manifest_sha256 "fef6e675d940984cdf0ee78cdb7af3e69f1abdfb3907c6228ec171182e08598f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91b94eb9958882d1388b46add58b40d583e03c978966f4735d9170cb71620541"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "65162078678c54cbc1c088c7d58fdbbb928f65ede88dccead5a159ca68712d33"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0dcce2f8f75479e59bb1692579824de5acac619d01f351b20c1fc5f4f12415c7"

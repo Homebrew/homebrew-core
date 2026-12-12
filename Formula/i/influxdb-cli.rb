@@ -12,7 +12,7 @@ class InfluxdbCli < Formula
   end
 
   bottle do
-    manifest_sha256 "d65eb7830556c344b459d7b73b51141076b4f7e105e1d44ba6775be8ff0f8504"
+    manifest_sha256 "5a732c83e5b2061700388b5f5ce2f066162c479bc0a0635336b2c12812f7eac3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e2025db0610e7d193082a57d859a96fb901f30125d25210882fc8a76e7069235"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2025db0610e7d193082a57d859a96fb901f30125d25210882fc8a76e7069235"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2025db0610e7d193082a57d859a96fb901f30125d25210882fc8a76e7069235"

@@ -9,7 +9,7 @@ class Redo < Formula
   revision 5
 
   bottle do
-    manifest_sha256 "e6c649b459a3e815f368d3e8993bf43122e8aa0e9167af728e58c17cc7409f81"
+    manifest_sha256 "a8be9ece3f6b3a177779212c425b4a244b47b9d0f0eb90f4c5cc6902aac57d70"
     sha256 cellar: :any_skip_relocation, all: "c1d61e76c4502ca86ac1cdb6a166f06096d05453750ca5787622b4cc14d6e08f"
   end
 
@@ -40,6 +40,8 @@ class Redo < Formula
     url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
+
+  allow_network_access! :build
 
   def install
     # Prevent system Python 2 from being detected

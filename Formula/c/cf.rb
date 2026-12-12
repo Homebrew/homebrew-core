@@ -11,7 +11,7 @@ class Cf < Formula
   end
 
   bottle do
-    manifest_sha256 "438aaa73f035f5451a4ca8a28304b7224ffafb075317be9bd5c8eed2c7eeb4c8"
+    manifest_sha256 "86172fba0aeddd49f6afc997aa1a26526ed310071fd3fb9643d2f3ff9677fbcd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6283cd5f008da67ddfa7d238af1f59e8498bdb169c9d20282d6f237911b1312"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9a58bff4b385a95708503e3e0888e6a62230018f8d56396c46ffd8ecb8f5a8f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64ecc0262ba8398d5321ccc5ce9b6d39d0776e9d4d3a79804e0ccbb02fe59139"
@@ -25,7 +25,7 @@ class Cf < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "78ac7581dae658e0e16a2413c5c9fda7725460394f707c3f78c65b99f9557692"
   end
 
-  conflicts_with "cloudfoundry-cli", because: "both install `cf` binaries"
+  conflicts_with "cloudflare-cli", "cloudfoundry-cli", because: "both install `cf` binaries"
 
   deny_network_access!
 

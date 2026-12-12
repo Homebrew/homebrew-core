@@ -1,30 +1,22 @@
 class Jotter < Formula
   desc "Jupyter notebook TUI with Vim keys, inline plots and rendered LaTeX"
   homepage "https://samox73.github.io/jotter/"
-  url "https://github.com/samox73/jotter/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "cd4c41d6fb7d5cbf1f6206abe4e19d94a20e5f9e1ba9ef58c5ca194af9684cb6"
+  url "https://github.com/samox73/jotter/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "05c70bd0cb55bf4bded4c7713e27b25cd7660f6069a86906ac36673780194493"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/samox73/jotter.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8c94e15848ad50cd69d7edebdfbdee57b8f09fded313bde2a207c56129de78c4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ed910ad37bb82785a674fd95293ca644e1d2ef02c599bed6c159fcadefa05b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f47a05c6d2cb85391375c99c71d08a09eda8ee2648d93028ac652266c8ce6d69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6891b1300c160b07757ee73b1c1b100ee6903f1e128ec456ca429a0d28e127d1"
-    sha256 cellar: :any,                 arm64_linux:       "4c41183c5e347f53958f834857d88423b81fc8d0a10bd5bab184e9bb6b31cf27"
-    sha256 cellar: :any,                 x86_64_linux:      "61746144fb2ef866ca6d57778d1b3f68da64728b73308bd6831c36d3b26e0469"
+    manifest_sha256 "4babf7671d068f408eac0cbc00d03f8eb26f9e37cbdebeea4e73237e16ab2ed0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c5b5b9e9cd2e7fc8370b0e2c50b2605e720fa6cc069493bc13b64e0958f9ce5b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67acf3b56efbdc796f0ba417667c86076dfc72fcda20cd4a59ef4ea3d40525ae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e7d0ce64730632f21bb522e9d25c24b2e4bf0e13dc4e72f9d72cc8c365f0a0a"
+    sha256 cellar: :any,                 arm64_linux:       "671003a313119e9ebdd6bd9303f3c91317a5bf1bfe136853670d7e4d3fb918f5"
+    sha256 cellar: :any,                 x86_64_linux:      "af94add15ae80e4b8c69bc652f44a7d4a7d94117e364fde39dfba3a152275060"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
-  patch do
-    url "https://github.com/samox73/jotter/commit/d70071b6a6b5346ae2f6a0805275d10b2b9e8f6b.patch?full_index=1"
-    sha256 "579143062ed72e11dd9b8c945158c101c1c038f57af49132f9f452d305986683"
-    type :unofficial
-    resolves "https://github.com/samox73/jotter/pull/24"
-  end
 
   deny_network_access!
 

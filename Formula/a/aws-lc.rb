@@ -1,8 +1,8 @@
 class AwsLc < Formula
   desc "General-purpose cryptographic library"
   homepage "https://github.com/aws/aws-lc"
-  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.16.0.tar.gz"
-  sha256 "6afc782dc7434ec3fff20d4d725e8980fdadb028924f3bc5771874d823eb54bb"
+  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.17.0.tar.gz"
+  sha256 "c3b70500ed9e693ee9174bf5eb6a0c56210ceed7389dd4b72d0ad1a707836ff5"
   license all_of: ["Apache-2.0", "ISC", "OpenSSL", "MIT", "BSD-3-Clause"]
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class AwsLc < Formula
   end
 
   bottle do
-    manifest_sha256 "e5cc4ea6e62070a427c20b1767e0001b9061ca20f7f07c359736c61d729d47f0"
-    sha256 cellar: :any, arm64_golden_gate: "b6bd701b8a82231c3158efbae1838fb02531fcdf5d0da9b702cf8b39c2238cb3"
-    sha256 cellar: :any, arm64_tahoe:       "50e463f1d01057f356e70cf3bf1fe403d26a11fb89ffabd2308616f09127042a"
-    sha256 cellar: :any, arm64_sequoia:     "0f7a096faab5178d4d6aa775564fdb47d265a51e04b7647287f38c66864934bd"
-    sha256 cellar: :any, arm64_linux:       "f9e45b63b87465c588d78b34a5fd88e9a2acd2aaa9465cb8b49e60371bedd404"
-    sha256 cellar: :any, x86_64_linux:      "d3909e6763e2c9f9bc049c62f9f33b2b02df07f65373f44174c4bab862099d7e"
+    manifest_sha256 "d68256608f568f42bde9d45f67694fb42ac8f5f0f5e967d6761eb10c96b6cca5"
+    sha256 cellar: :any, arm64_golden_gate: "10db8d0eeaf80d61dd98b2dea41f09f82a504c64ffeb74336764c64243624bd9"
+    sha256 cellar: :any, arm64_tahoe:       "92db6db2932942ce828e3070440f3aa43609cc1a359108d219e4b810262cf2db"
+    sha256 cellar: :any, arm64_sequoia:     "f133312e88e8cbf52f9eea42b46b5f1a726372cfaed990798a7d2e791224b260"
+    sha256 cellar: :any, arm64_linux:       "9d19bf7549463726c2daecef39d2378bd825a8f23055976d770af42e5fa8481d"
+    sha256 cellar: :any, x86_64_linux:      "8ba4d22030282cebf924b0cb7ad58088887e43abd370337cb3b56ea29c420645"
   end
 
   depends_on "bindgen" => :build

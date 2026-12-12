@@ -7,7 +7,7 @@ class Navidrome < Formula
   head "https://github.com/navidrome/navidrome.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c70db1e0e2df1fa8295023a0511ea1b7b7ceaf2df28e8cd72ac82eb576c93d47"
+    manifest_sha256 "0f415a9a47114cf7a3f1f40c8b25487f9786d396a70de0353a6fb7b41bf3f751"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93c172bebc07ab6104d7a4ecee6ffa3adf80c4011ab870ff8828c34bee698ced"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3940711bd9e4c7e822b670e501d47ea294491f5cb79b5e43b2681014029dc2d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "45a25069f4775b85dd3674c59e583d920cf61eda1f6dbfda6905d5011479b065"

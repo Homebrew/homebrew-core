@@ -2,8 +2,8 @@ class Fceux < Formula
   desc "All-in-one NES/Famicom Emulator"
   homepage "https://fceux.com/"
   url "https://github.com/TASEmulators/fceux.git",
-      tag:      "v2.8.0",
-      revision: "c40fcf6319cf5e03cf39e4295e553045e695c22c"
+      tag:      "v2.8.1",
+      revision: "96a1db9b98e553a8514a1d63c1bcf8ae8bb7c1e8"
   license all_of: [
     "GPL-2.0-or-later",
     "LGPL-2.1-or-later", # src/drivers/common/{hq2x.cpp,nes_ntsc*}
@@ -12,12 +12,12 @@ class Fceux < Formula
   head "https://github.com/TASEmulators/fceux.git", branch: "master"
 
   bottle do
-    manifest_sha256 "13f8cbaa650c22f8ef211bb9b204f04c65ae8d8748e8cf01b6be3a6eed3a92d1"
-    sha256 cellar: :any, arm64_golden_gate: "0996d2c8e778f922805d6a9523ef2cd7914cfce2b9eb152b7577e441b557980d"
-    sha256 cellar: :any, arm64_tahoe:       "fe1cad4f405b6926036b14fff49cb0e0af5ff64f615bec52ac6c47515c8fc387"
-    sha256 cellar: :any, arm64_sequoia:     "96553c4094173385986e18442268f46d4e553cda2e19d3a5dd4e6a6252fd919b"
-    sha256 cellar: :any, arm64_linux:       "c4cc973354856b52c38b82fb7d43602332bf464269ae4fc949d5cf336e6b5977"
-    sha256 cellar: :any, x86_64_linux:      "665a2064531c53ee16d24ea5526b41c6983512e8603d44034fddc0cd641cc802"
+    manifest_sha256 "65e78f1013201766d4f074e1aa32b1386c79fc370d0f328e72627140f7f3450a"
+    sha256 cellar: :any, arm64_golden_gate: "aa60849d5123d146642c6be3a28640f71d81aa16399140bdc5d9f40b7e0e2d43"
+    sha256 cellar: :any, arm64_tahoe:       "2f30f5585a422bd262f15414ec193c245d1c2f4605af4b612a6b8c1d5675d313"
+    sha256 cellar: :any, arm64_sequoia:     "262167890803f7de09bff8fdca2f3e01bfd43b169d3c99b3e893963b0eb433dc"
+    sha256               arm64_linux:       "a5759686608b2c85c9b144f1d1f4d89d6ac34efb6c64d50d5cb1f4512514923b"
+    sha256               x86_64_linux:      "23d22fb2639785aa6d1998efe6c0ecb1c3402d72874ad5b08773a9281b19fd0a"
   end
 
   depends_on "cmake" => :build

@@ -13,7 +13,7 @@ class Memtester < Formula
   end
 
   bottle do
-    manifest_sha256 "a8f2ebb7591431061fb04c9b68070cd186e34b558956b15b83a63d5e2683e078"
+    manifest_sha256 "b25e0b864517a49ad2070700a1f8c1a6342989d19812b0e1aede0cfe55d37bfe"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41f0cef73d0bce06157646c8728dfbce1d81b95384393d3d7275d11914d4daad"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b9c3829b3c8330abfec948e52e5bae58c7daf8e26bd45e4f62110b674115c419"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf486cb5e72380acf5f3b1396af8d854151452be5be0dc5103322dd27bbbec81"
@@ -24,6 +24,8 @@ class Memtester < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "f8c1b9a3a3a300d787761fbb46a118efdf1d70a8d1ab686832207e76c5e2a2f3"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "09e87a3a5d5b2b187c4e48b815f6e3bd5b70a2e1024add16f0c3ef12952c91e3"
   end
+
+  deny_network_access!
 
   def install
     inreplace "Makefile" do |s|

@@ -10,7 +10,7 @@ class Tilt < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "a53080e1ac31d32948aa098c590ffa1d420ea38432082827982d84c22ec73b63"
+    manifest_sha256 "caf46d4afee2a6c0d814ac8650d6a1a36f78c9a56d42d661973c7572f406c21d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0002de66572d0b5883193314c30382adf9808db6ebcf15cfbc23363a41e42b8b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74382fbf7396a8a08257dd144c9e380f9ee0a8b74604a26eaa8d0da7c7084409"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "068a703995bac27751f84961ffcbaeecd25544f0ee7310e00a5ef0bfe4b486f2"

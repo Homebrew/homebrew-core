@@ -7,7 +7,7 @@ class Ktfmt < Formula
   head "https://github.com/Kotlin/ktfmt.git", branch: "main"
 
   bottle do
-    manifest_sha256 "542e054149375027ff3afafd76e8ad7c228acff87202f4d11270df341ff523d5"
+    manifest_sha256 "2e165838e230f104702449a8d2d3674c6fbef56c2be47e18e4b62c951dd298b2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52db0efa58e3f9bd27fdd707f73ed3a2fb94d3b1919754998cb933a70c7afcc0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52db0efa58e3f9bd27fdd707f73ed3a2fb94d3b1919754998cb933a70c7afcc0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52db0efa58e3f9bd27fdd707f73ed3a2fb94d3b1919754998cb933a70c7afcc0"

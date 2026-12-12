@@ -12,6 +12,8 @@ class SpringCompletion < Formula
     sha256 cellar: :any_skip_relocation, all: "14ca46e1451833afe4d3af335dd30d72ef66a7a2ae9bb934eebb812397e112b5"
   end
 
+  deny_network_access!
+
   def install
     bash_completion.install "spring.bash" => "spring"
   end

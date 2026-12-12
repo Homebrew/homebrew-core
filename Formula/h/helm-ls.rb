@@ -7,7 +7,7 @@ class HelmLs < Formula
   head "https://github.com/mrjosh/helm-ls.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5f73614d369815a948db1e9a987ad48dc7ee15ca0f471bf9cfc56696af068098"
+    manifest_sha256 "5db6bc56646755ad2be6a3cb7611ade7f639d0723bd88d9407813d2d686b2055"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93d4e49fb4047354f3b81eb7f3c2f693953724f7570752578bd17284120abe6c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "430162984374b065af5b001c0d0807e5278e21afa52b0baf1ee18e27cc699220"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ebcdbc32c77e5ef45f06837d7ace54434211e235212cd343e8acc55eb4860f8a"

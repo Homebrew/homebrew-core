@@ -13,7 +13,7 @@ class Suricata < Formula
   end
 
   bottle do
-    manifest_sha256 "3c725545a5d536156a904672dac8701f0196f4887a7378c9547a1785330db04c"
+    manifest_sha256 "81c1241f14fc074d708f979803c2f9b8c76a3ee78ef61782d4758c8592f79038"
     sha256 arm64_golden_gate: "97ba78e4aa1c5fa011f1a8483307b87b45bb1459a1355957f12092ecffaddd44"
     sha256 arm64_tahoe:       "229c7815a5c5dc52e6f95bbe71a68695f3ff61a9dd312f3976c4b323430aaca5"
     sha256 arm64_sequoia:     "c38ac7d8545866d4e0776162bba4dfed9ff272da72802ba86808c8d6e4e5f37b"
@@ -44,6 +44,8 @@ class Suricata < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)

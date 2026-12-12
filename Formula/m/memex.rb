@@ -1,18 +1,18 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "18dfc58c943012641aa8de5cbbaecf603f11f7cf793b11e180f8ca099b6a20dd"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "11d4c54e416b87de4921bec4e7205cf6958506b4eec72d4b80f42562958efdf3"
   license "MIT"
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c9de4c48ee4d8869dda494114cb5de5b8b9ef03c18768ae11f55d2d6b7cfc254"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd9c1b0d3e864b819a5b5425cd0675405042970be0f5009cfc1081b75f29e039"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5917d148c99f2e24ad363984ba5e05fb419e37d2ed938980a0229d9943d79fae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6045c54c42101216aca3a11fb62c09fb48d8b32ae3b7599681525dde7eff28e"
-    sha256 cellar: :any,                 arm64_linux:       "43854b52420489a9cddcee7c19bb2f1ed58f81cc2985699b9672d7d32941b1e4"
-    sha256 cellar: :any,                 x86_64_linux:      "2a9a4bd614466992bda2ba59d4598a3ea3fd6404123439cc60b29c26eca6ba7c"
+    manifest_sha256 "d1add6bcc8eb33e984f3020b38c45f811a829f9e1c3434778226a50b5f25d5b0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "afe8f773f313033a972d51f3afada480e53a6bf01bfe1ca8078f2312689ba53b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99ab84f144bbc4cd4e8739cdc97b6cf2b276c1598641806f5eb2c2c8b26729ee"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1295bf158965c43c616f7172e13c4b3d30224de4af8345617dce4f97c6dc0ad"
+    sha256 cellar: :any,                 arm64_linux:       "3dbf085e73599f9716c785f8be85a3abb2992c1e2ff27faba84d329148a3b9e3"
+    sha256 cellar: :any,                 x86_64_linux:      "ab38523f418aec8e18270b356f73fce00175ac6a11c47d9b3063a62717f448ce"
   end
 
   depends_on "pkgconf" => :build

@@ -7,7 +7,7 @@ class Fastnetmon < Formula
   revision 16
 
   bottle do
-    manifest_sha256 "7bb08939dd6d37be9eedfa1a5637d3750979be009c29151bfbd57c83c5a5b16e"
+    manifest_sha256 "63f3b1424357f059b4ddbf83a2de086fb61f3e8452b5e1d321956e6bcf6aea2c"
     sha256 cellar: :any, arm64_golden_gate: "5171a0aea5cad33ed596bbad8ced72a1bef6c8c37c5a4b0db22ea77f7e2af5b0"
     sha256 cellar: :any, arm64_tahoe:       "79af6b5aefdca3a2e0534a1300ab49a1ef358241f2910ba79cc711c69e6f3b3a"
     sha256 cellar: :any, arm64_sequoia:     "bf165844099701863ebad9daa20830d05983cc68d74e30cddd59f089f46eab5a"

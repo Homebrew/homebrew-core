@@ -6,7 +6,7 @@ class ProtonPassCli < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "cb0048d6c915004a755f2a9f9a452ddc490b746c9d78d2c01d0226a358034ed2"
+    manifest_sha256 "2b0ff25a8b4d40783b855a0124508d63a1e6d329566ee8b4320b555d6713fdf4"
     sha256 cellar: :any, arm64_golden_gate: "f534ca2d7c6262334695f8e406b7f05a2190be6093de183813b35bee66a9b019"
     sha256 cellar: :any, arm64_tahoe:       "541001912a14537bd481894d9c3986f64922465e06438fceadb6358c19b8a400"
     sha256 cellar: :any, arm64_sequoia:     "5da8ec892582136acb6f7f7e026fb602f0af95a2d0b8ef27ebc30852223b0162"

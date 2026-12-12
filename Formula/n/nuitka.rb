@@ -24,6 +24,8 @@ class Nuitka < Formula
     depends_on "patchelf"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     man1.install buildpath.glob("doc/*.1")

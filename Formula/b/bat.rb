@@ -8,7 +8,7 @@ class Bat < Formula
   head "https://github.com/sharkdp/bat.git", branch: "master"
 
   bottle do
-    manifest_sha256 "24acef5483a3bf8333ec5f21ec37028d37c1dc3a3985952b9942dd29366d9a6f"
+    manifest_sha256 "fb6183158576135ddabf7dfe6719d3e7b601dec83a5cb3317e9e1b44791aeef0"
     sha256 cellar: :any, arm64_golden_gate: "b9e2ba9ad4eb0b63c21c56ffeb7cb28806c7beb14c992d5148de42cc674f783a"
     sha256 cellar: :any, arm64_tahoe:       "a830de290e2e0b8cb730ca0a249394f53fb0429dbd408377e7ea387c6415a93f"
     sha256 cellar: :any, arm64_sequoia:     "3e14bff0d40a387aacf1bd6fc470e5470dc08ca0a2d2f7e1957e2ff4e6969c92"

@@ -6,11 +6,13 @@ class SchemaEvolutionManager < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "836cf929528591ed3b9fe8e71f711822066a2723cd5f2bbe87abbd87130861fd"
+    manifest_sha256 "3fb926957fc736e4ba9e1e06c73ba014c0a7d518eb52b1759d221ffd7f13da53"
     sha256 cellar: :any_skip_relocation, all: "aa5bef1a178f5ae9ceae3131f8e92d5b7d3fc093fd1a83771864996a18dd9450"
   end
 
   uses_from_macos "ruby"
+
+  deny_network_access!
 
   def install
     system "./install.sh", prefix

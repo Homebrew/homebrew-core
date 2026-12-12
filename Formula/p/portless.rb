@@ -6,7 +6,7 @@ class Portless < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "48e6e639d329928a1702c741cfd3c331a4cacea1d7c5636cc74a8f8365855ee9"
+    manifest_sha256 "164d6041192b0ac540eeb38c8da69caff0cb0270687c9a729e9117eef0282ff3"
     sha256 cellar: :any_skip_relocation, all: "e3c1e2aa14c639b25c2deb6f9a36eed5d95858d5972ea7d2aa325b4ea2c15b49"
   end
 

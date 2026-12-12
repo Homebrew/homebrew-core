@@ -7,7 +7,7 @@ class Pug < Formula
   head "https://github.com/leg100/pug.git", branch: "master"
 
   bottle do
-    manifest_sha256 "91cfbdd380f3e5e7e956a4231c9845598e6b51666882ef7674da99e5f4728411"
+    manifest_sha256 "6114d8300f6dda2b76fa73d5d72dc622035c051a4ce90ae27396257d3540b868"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0bf060d99044638e86d93936dbe3bbc6ea587824a8e842db1b98dc3f2782c279"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f019b4a8fa406e46455d1fa1f1930a3e84ba7a8c91b27666fddefc3ee621de1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f019b4a8fa406e46455d1fa1f1930a3e84ba7a8c91b27666fddefc3ee621de1"

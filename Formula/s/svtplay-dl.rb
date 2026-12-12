@@ -8,7 +8,7 @@ class SvtplayDl < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "04e82d90ddaaabcc07abb341b374ec079e72cadeb7ad6fc91835a0aa20c0bd4c"
+    manifest_sha256 "3bfd76af74fbb43a7b705dcb1fe004bf6dc734f9c444e0ba6609204c0377f210"
     sha256 cellar: :any, arm64_golden_gate: "fd253431b7c5f817433c6ccc8307be72478a8c12e7ac6b12ca65439981bc6f93"
     sha256 cellar: :any, arm64_tahoe:       "fbcd8e4bff6ad2210e10e61a40388768ff3f5f00f2ff8e5b727efb6fd719b539"
     sha256 cellar: :any, arm64_sequoia:     "32b1f491988c1d4be42f450df1e5d4b5a74035e728bb26ff6137ce703b445624"
@@ -52,6 +52,8 @@ class SvtplayDl < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

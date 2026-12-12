@@ -10,7 +10,7 @@ class Datalad < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "bb9cf1753f46b428e29f0806ea5b75cbe66580b2465c26fb29d7c1dcff125b78"
+    manifest_sha256 "338014c67834abdab885e40c162574507362e9ac31c73a4ebfd757bba49e506e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02dae8c2f54c209a71046b7b22437907e0d311b3f371c64c91990ef33a9d7115"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f855a2c3a22b55602c2b6369f779cfe7ea2162f94deff546e413789025009e88"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ac413832bf2d11a56f37104b2ea1a5a33529086f9147f2205f67d6bc3fd7ed1"

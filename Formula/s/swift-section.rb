@@ -12,7 +12,7 @@ class SwiftSection < Formula
   end
 
   bottle do
-    manifest_sha256 "4dcb070b72d0362c86c81b3c30ab22331807db637e7f9f566fc28be85c432c65"
+    manifest_sha256 "13410838630d0bdec420bd47049c56f1d29ffec354f05b738c13b50b53d19bae"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68839ec62eff61c99e6e63117360ecc71d59cdc844e65c088329f0b028e70d51"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51745bcd535398ce4a5de749b10b690c0c06370dbca5815eec126176d5feceb5"
   end

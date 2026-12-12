@@ -1,10 +1,9 @@
 class Gdal < Formula
   desc "Geospatial Data Abstraction Library"
   homepage "https://gdal.org/en/stable/"
-  url "https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.gz"
-  sha256 "5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea"
+  url "https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.gz"
+  sha256 "5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca"
   license "MIT"
-  revision 8
   compatibility_version 2
 
   livecheck do
@@ -13,12 +12,12 @@ class Gdal < Formula
   end
 
   bottle do
-    manifest_sha256 "94dccfb67f101673f0ed0d86674972f3d5b4feef4f9509b91fa30535ed562d8c"
-    sha256 arm64_golden_gate: "86ab29cb79bb8687f43aa98558259fc294be443c802452ef2890eb6ef5ad6236"
-    sha256 arm64_tahoe:       "d23018dfd4930bf23530d139b96d52e27919ee90cf8ff29be36e021444afd362"
-    sha256 arm64_sequoia:     "4d5aca0fec14e8469799e0c706c9a7f4b1474f1476b80ba6b78a05cff3886031"
-    sha256 arm64_linux:       "5f78e40ef89833c41c9afc0ccd5caa9f2e0988f9ef741f52102e55e0657a53b7"
-    sha256 x86_64_linux:      "dc445fdc0d1270902f32bb71388b2d55acc276ded930646347073374e85d2506"
+    manifest_sha256 "9d1ee94bc2940fb38bd63bba80c40b5f6fce915aef817e8fa729d538b127f7b9"
+    sha256 arm64_golden_gate: "8ddf0e6e143a60702e6462d1740ca30d7a7041fb83b1e3193ce7dade3203a76b"
+    sha256 arm64_tahoe:       "0bb6b900f570900567fb9647b680ffaa8ed497726343cbd548e4d5295bd7b184"
+    sha256 arm64_sequoia:     "bbab3ead2c499e3bd646b38389fcfcbaa405b6e0c209427d0fe1a7e78c82101a"
+    sha256 arm64_linux:       "2389b6748486524bb88dc74ec04f3c99f588411d48e8ed8aec7eb289bba99c18"
+    sha256 x86_64_linux:      "3f212f3e65677883c8da3b620dd967aa1f73c0d6e21ec620214a621b2dffb7e4"
   end
 
   head do

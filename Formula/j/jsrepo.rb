@@ -6,7 +6,7 @@ class Jsrepo < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "2e743ce45120d456e132f426e08fe3472c0b22fbaeaa3e5ef2c4054a3f1e68f9"
+    manifest_sha256 "521304f106f35cdc3df9a6b28e38a417c9e4bce34d921da7d18ff9a406447cc6"
     sha256 cellar: :any,                 arm64_golden_gate: "097da26e06639bedef0f52d9c59a988024ab43d0108448e51271da4218ac922f"
     sha256 cellar: :any,                 arm64_tahoe:       "097da26e06639bedef0f52d9c59a988024ab43d0108448e51271da4218ac922f"
     sha256 cellar: :any,                 arm64_sequoia:     "097da26e06639bedef0f52d9c59a988024ab43d0108448e51271da4218ac922f"

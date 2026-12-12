@@ -10,7 +10,7 @@ class Charmcraft < Formula
   head "https://github.com/canonical/charmcraft.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b13f71c3c2c38caa1bd262dd906c0b45ce215c1985a4051d065670210a83fa83"
+    manifest_sha256 "7cbe59702ba2c9d161460d9718b15f08c85269721c43af319dbb03e4932d1fe0"
     sha256 cellar: :any, arm64_golden_gate: "cf9775bacc33f5dcc80934bb6fe18649d8753d508e0fc34365a9e401b88cdbb5"
     sha256 cellar: :any, arm64_tahoe:       "39c9e4cc722a05aff88574656fc052c65d6da784ea6df2587495944c0f99fe28"
     sha256 cellar: :any, arm64_sequoia:     "c32c8c1b70f9aa1fcd711f5e60e319fbb638f228cc3bd2bbb52cf2bb7127dc07"

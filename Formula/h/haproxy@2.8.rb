@@ -11,7 +11,7 @@ class HaproxyAT28 < Formula
   end
 
   bottle do
-    manifest_sha256 "a2b0055cbc216efb2fb45d527923994102727110aa1b0dfffb5036a94f20e08b"
+    manifest_sha256 "cf4f848be66dff5d5a7ebde6923aa186e7171db7c17ab2e1e550173dea67009d"
     sha256 cellar: :any, arm64_golden_gate: "a358b9f9058ebf22be89d50b64a3863e75e6b446bc886187a3ecb096d9468b9a"
     sha256 cellar: :any, arm64_tahoe:       "254cd5c4a7301675c1c426bb20d6bf11e3ab8e94bb98eec9bd95d62da245d3a2"
     sha256 cellar: :any, arm64_sequoia:     "c603e7e6bf162c2da2342cb1b177668d3805a5e76929257786cba3d78dadceeb"

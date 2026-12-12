@@ -21,7 +21,7 @@ class Picoc < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "acf5210cc998d582d6d07d34a9c013c081652805f588f5a385747ab674d37cc5"
+    manifest_sha256 "3af3d791be504879f8b42594925479585569aee2e4a59739a34333f547975215"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8fd4b15f053f0f6031f734b208ffd569073567a855855dffc163bee1aa520035"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "190a69c827d572ea5c16c28021907f6eb657eaa4b3381fc379ebeeda16e1c102"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43e537db7d3f77463969b213bbb8fcaed5bef26c4c1600989140bc4c8ce77f80"
@@ -40,6 +40,8 @@ class Picoc < Formula
   on_linux do
     depends_on "readline"
   end
+
+  deny_network_access!
 
   def install
     system "make", "CC=#{ENV.cc}", "CFLAGS=#{ENV.cflags} -DUNIX_HOST"

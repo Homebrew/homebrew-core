@@ -9,7 +9,7 @@ class Fonttools < Formula
   head "https://github.com/fonttools/fonttools.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6ddbe01fed1c0dbac14723a8ccd928a5abb4a746a28c378690351f7016c1d3e1"
+    manifest_sha256 "df9a85677a7f437ab6e0c71eaa4f01e40ae359dfda8c95f1fc8e914f1b20b9e0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40416ec5a9685137b460bf41f3e85b1d620530dd9e6483bd15fdf1d885ec7396"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f465a1ab6fd74e9592de39158112ae782d953295e597cf359d816caa310662ea"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36b90fc365b79d50a8dcf18732fb132dc15b112771697cdcf2f466e19a357c85"

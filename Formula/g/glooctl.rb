@@ -16,7 +16,7 @@ class Glooctl < Formula
   end
 
   bottle do
-    manifest_sha256 "73fe89920bcda43042700b4fdb30d84416e1958f100108a79943d80fa6aecd61"
+    manifest_sha256 "2b0eda70b910c4a3d96e16c844849f247e2e341adbf2261767d75d07edb70c98"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eac96c250fbbcb7c8fae8607b07f84c39485598a2b87dd8e399ff7d10b7b8366"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c43e532953d3e63e203f89d4eae13cd7ec5c4da7bfa3f76621191a701456502e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c5a60b5bcce2feccf27b429d666b5004d604a180ca6279084b9025531b6f662"

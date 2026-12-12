@@ -9,7 +9,7 @@ class GitFilterRepo < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "8244311c9671002e0eafd2f3379595084b0b34adb0bc60b68020105c73f750a8"
+    manifest_sha256 "6f4f27acebebcbb54b16c9f3487a9ae8da8091729d4f57322804f800fbcd0285"
     sha256 cellar: :any_skip_relocation, all: "d072b2c293b8b0aedd7d2396ffa477eee4f7b8b8f58e22efb95e5ae7ea72f59b"
   end
 

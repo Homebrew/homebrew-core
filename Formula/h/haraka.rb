@@ -1,17 +1,17 @@
 class Haraka < Formula
   desc "Fast, highly extensible, and event driven SMTP server"
   homepage "https://haraka.github.io/"
-  url "https://registry.npmjs.org/Haraka/-/Haraka-3.5.3.tgz"
-  sha256 "ef85d9bee4cb8d675d309ec6ff219de2432ee9c29cc43cae234af2aacaf58c28"
+  url "https://registry.npmjs.org/Haraka/-/Haraka-3.5.4.tgz"
+  sha256 "fcbc9f934f4d2362f2addaaae55dd22124a991a19215d3d378265ff9c9bb75eb"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7a90546a5474ef824d12953e466c0dd3bb4c40d50c2c6975698af935f9fd9ada"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e043de34018ad481f779ee12a7efa20f4041f9823d96c241ed64ffd67202c39"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c252dc6960f9816bb7f4a4915291a16297fd0ac1d2f4442802d16f024829e747"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4aa0b8a3e20b0161fdbfd75e46ea2ad0561608c8b70ac7f58870b7cfad331ec9"
-    sha256 cellar: :any,                 arm64_linux:       "f099a03fa7d45d3bcb8ef497af982883f32ffeb0355d0debd96af46c806822b6"
-    sha256 cellar: :any,                 x86_64_linux:      "835f30354095e876012bf153ebebaae8500eb144556dabdf259dfa35d7f63df8"
+    manifest_sha256 "d9fa13f793666ef0f6625072496effaf17329913148bede03890dfc29a56f431"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06621fba563d3d964b7b1e7e37c59b13fee8048625c1b72e9fa4a36dc2d4bcaf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9117ab4af139e7b882f1c2e638e58f68393340dd72cf86ca35bbca6fb827710c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57c4d5fcddf35a063a302fac44b723114320c91015f885cd6d5102beb3070326"
+    sha256 cellar: :any,                 arm64_linux:       "cb9562ee9d1992276e2ac03f5f54b0c7bc379d246442182aa1a0acaaac965178"
+    sha256 cellar: :any,                 x86_64_linux:      "408291cada68417c04fead7bd62e2be83505f9dd58a25c7295370f82a23570d3"
   end
 
   depends_on "node"

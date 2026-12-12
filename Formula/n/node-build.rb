@@ -1,8 +1,8 @@
 class NodeBuild < Formula
   desc "Install NodeJS versions"
   homepage "https://github.com/nodenv/node-build"
-  url "https://github.com/nodenv/node-build/archive/refs/tags/v5.4.65.tar.gz"
-  sha256 "90dbfee86f981591f678302c0f309154c39dc7d28a12cbb54e563e141237519b"
+  url "https://github.com/nodenv/node-build/archive/refs/tags/v5.8.0.tar.gz"
+  sha256 "211f1dc7462554594233871a2b3c0fd6df9657d59af6615d597cf525bb6723e6"
   license "MIT"
   compatibility_version 1
   head "https://github.com/nodenv/node-build.git", branch: "main"
@@ -13,13 +13,15 @@ class NodeBuild < Formula
   end
 
   bottle do
-    manifest_sha256 "0dadf73a23fa06e0c7bacfcf151e469d79ce5f7aad7d38d53511da1f29f179be"
-    sha256 cellar: :any_skip_relocation, all: "b61ca695d028ddca0a6870eb0112edd25f6ddfa87bbb0726efa86a878cf85213"
+    manifest_sha256 "2429daad3339c551f28ad31a3f3c66e9248ccec9545c90461a7efd77051d637a"
+    sha256 cellar: :any_skip_relocation, all: "f5d50514a9337fc4b2926aa0dc2b08beebc2f801cf5027dbae08131b95b4a561"
   end
 
   depends_on "autoconf"
   depends_on "openssl@4"
   depends_on "pkgconf"
+
+  deny_network_access!
 
   def install
     ENV["PREFIX"] = prefix

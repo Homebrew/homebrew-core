@@ -18,7 +18,7 @@ class Qtgrpc < Formula
   end
 
   bottle do
-    manifest_sha256 "ec423ed0220108014c7bc5353a34dc4e5b969aabd262149330a520936067ddf9"
+    manifest_sha256 "a4660a5bea9e481e46258728d06e2babc350b0f8570a07654e580f1ab6fcbb48"
     sha256 cellar: :any, arm64_golden_gate: "8dc314724c0a0a729b16e2703a1c6c0326cb20a68ba957a8068857d8b0521135"
     sha256 cellar: :any, arm64_tahoe:       "72df30a56c7838c324c5f2c686714a61e77d243e953f1b5b09d30dbd332f09d6"
     sha256 cellar: :any, arm64_sequoia:     "22e23d7737ed4610967dd1c97650a60fde8ae827468c9c1c6719551135e5b740"

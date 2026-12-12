@@ -9,7 +9,7 @@ class Gcovr < Formula
   head "https://github.com/gcovr/gcovr.git", branch: "main"
 
   bottle do
-    manifest_sha256 "73d0e7fea542d15e020ab83e1887b6b62cc89ed80ff72255524da46abce898e9"
+    manifest_sha256 "d3065d7e62d407fb24a995724d12872e93c6d81b54044995c5259cd12e2d8a38"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5d26b5cc8e8c212256f4e62e8901ec2fb29061237eb71622c00469d37f4d205"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eebb7be4341730fedeb4366786a5b0cfdfdb2f72dfaf24f679ba41bb8d7152bb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "75c640b02eac8b2fcf1b642e7c8b236c6dead98df6b6e87d9ff5ac0fea9600eb"

@@ -10,7 +10,7 @@ class Principalmapper < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d9584b4cf452bb14d50963026f856b84ba8e900be9c1fcc24795ffd20aeee69b"
+    manifest_sha256 "1939125a37280ac97772a7234ad35ed20d59280e0b35440aa642c3e21e508403"
     sha256 cellar: :any_skip_relocation, all: "d2abf6a5a3ed01372167bbe782f6f5ebbcabb9b28ad4cecf139587469a51cc3d"
   end
 
@@ -63,6 +63,8 @@ class Principalmapper < Formula
     type :backport
     resolves "https://github.com/nccgroup/PMapper/issues/106"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

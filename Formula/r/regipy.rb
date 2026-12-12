@@ -9,7 +9,7 @@ class Regipy < Formula
   head "https://github.com/mkorman90/regipy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cdb948bedea4434b013a68a8b8d8235fa860ed7d2723589641210f7c942d90ca"
+    manifest_sha256 "959499263033e184a18b267d2ff5cb3bb74ab84b89a643945ec707b4d14961e1"
     sha256 cellar: :any_skip_relocation, all: "57738fe53628ee77b5565594c9df115561c6f23818ca5e0f1782183d529fc423"
   end
 
@@ -46,6 +46,8 @@ class Regipy < Formula
     url "https://raw.githubusercontent.com/mkorman90/regipy/71acd6a65bdee11ff776dbd44870adad4632404c/regipy_tests/data/SYSTEM.xz"
     sha256 "b1582ab413f089e746da0528c2394f077d6f53dd4e68b877ffb2667bd027b0b0"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

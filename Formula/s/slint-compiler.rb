@@ -7,7 +7,7 @@ class SlintCompiler < Formula
   head "https://github.com/slint-ui/slint.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9d0ae492fe871fa25e39a1e83488185a14cfafeeac8a643b50994ef960d3e478"
+    manifest_sha256 "00ddc876fba0f3edb24684cd8529483a296006bac69c1f5cd33a0cfbea9f953a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bd0280a5959a6f2a8c3ec93121da301eb029e767c932db4cd6ccef946ecb9e45"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0dca6b7d62d8e8f3e8129ef6db3bdf0d1b5160cdc0749783c24cba8c4105242"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f16e39500e28f13cf13052e8077a2f44370f5c8fff4876e520b568c88fc7f6a6"

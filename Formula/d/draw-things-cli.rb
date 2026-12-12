@@ -6,7 +6,7 @@ class DrawThingsCli < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "e732ac554e85b857ca20738c2fca9fdd22418829aa9ead528fba6922fe5de6ef"
+    manifest_sha256 "9874a7549c23084447c08b3c40132b70b52d02dade63382912517cd39967f8db"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b98f1a11eea46ab920b27e49014d28e7be23566f9c459dd0177598ba2b3b5f3d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "729cd7cf496c7f75e0b6572f280bebd2a05f871ae79ac3478b890631d68586d7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5546ec6dd87930e5bb26f61cf0aa9756fc90d1513d62d66fe5cfe8dec7eee526"

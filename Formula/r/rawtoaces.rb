@@ -11,7 +11,7 @@ class Rawtoaces < Formula
   end
 
   bottle do
-    manifest_sha256 "ec46f4d7f632968f9e08b9c533294ee591d65ba885e5cf435483aff0c08729c4"
+    manifest_sha256 "5a1063e61329655080f0c217b3b38608e45ccfc5fbe083f97c5ebeb48c069854"
     sha256 arm64_golden_gate: "7e316e2da424e6ed08afb2a4ad1e13a0cd93d373d3a545771d9b8f95f7275694"
     sha256 arm64_tahoe:       "9433b1b8566011dc7a129d29a56d736ff9d0717e74b5f7d9edadaf7104a36de2"
     sha256 arm64_sequoia:     "8c15f699526a6093aabedd68cda1548f2e1882bbe1f31577112149486c681ad5"

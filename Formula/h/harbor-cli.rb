@@ -7,7 +7,7 @@ class HarborCli < Formula
   head "https://github.com/goharbor/harbor-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f28ae7469974ef786c602120e3e10ff58dc7dec4068a0092c6fbffeff5c330f5"
+    manifest_sha256 "65b4e002edf8bfddbe476c82455e3e38d7d81d64c939917fbb0984ce54c6304d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c8cfa23947cdbf5c7664757a315eb614ce7d0f5f19c337551f9e044c79ae5be"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b871a18834b3cb41f8ee4698c0c0a09a773bf4ffdb2d95f91a9a23035b1aa07"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "94b21200f1546995042b0da0e5da3a83bd4876e6610df18f19559e251a424aeb"

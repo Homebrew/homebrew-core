@@ -11,7 +11,7 @@ class Pywhat < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d28b8dda10ca5ea81b6e891a7a20451917e9ca14b598038eb4b323a91d5d7e86"
+    manifest_sha256 "c977c9c5e22af01234a16479e549fc81ab79a32bd345667670231904b5ea94f4"
     sha256 cellar: :any_skip_relocation, all: "d914826d81e8d76b49582e4519ac3b3f0ec195e01e5540c971a35da35d9cb3ff"
   end
 
@@ -41,6 +41,8 @@ class Pywhat < Formula
     url "https://files.pythonhosted.org/packages/74/c3/e55ebdd66540503cee29cd3bb18a90bcfd5587a0cf3680173c368be56093/rich-10.16.2.tar.gz"
     sha256 "720974689960e06c2efdb54327f8bf0cdbdf4eae4ad73b6c94213cad405c371b"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

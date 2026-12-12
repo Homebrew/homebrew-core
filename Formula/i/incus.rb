@@ -12,7 +12,7 @@ class Incus < Formula
   end
 
   bottle do
-    manifest_sha256 "c9a523bbbd0d82aff888b25312769b8f7ccde80737cb1ee0888aa248f3f91f65"
+    manifest_sha256 "83140c47f1ae9f29ffaaea086cbf24aa82f11851cca712045c1d8305f4552767"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "db8bbe9d154b052236d3187cb8693b4b23dd52083a5fe002c9cfce70494b6049"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db8bbe9d154b052236d3187cb8693b4b23dd52083a5fe002c9cfce70494b6049"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db8bbe9d154b052236d3187cb8693b4b23dd52083a5fe002c9cfce70494b6049"

@@ -11,7 +11,7 @@ class SpoofMac < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "aec9ed8eed6d9ae5fcf115f312c1dae21be66937c16d2bb873b2de35ea1b5097"
+    manifest_sha256 "819c3ae1938f0f3b11cf7d14feea47364c40395101f385da5bac24c98451cf00"
     sha256 cellar: :any_skip_relocation, all: "1ec7bdf0400b71026e91cf744f9cfc9ecfc278755a7fb0392826a10eb9f64716"
   end
 
@@ -25,6 +25,8 @@ class SpoofMac < Formula
     url "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz"
     sha256 "49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

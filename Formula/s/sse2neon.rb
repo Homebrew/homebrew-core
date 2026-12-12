@@ -8,7 +8,7 @@ class Sse2neon < Formula
   head "https://github.com/DLTcollab/sse2neon.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0e61dc2612a0a303f914debbf107f17d15f71108e9f7765b18cf68ffb6c3b00b"
+    manifest_sha256 "5a93dcd51b2bc2e3b1256088bcf95ec720a19d0c8c019137ee279ffc914bee93"
     sha256 cellar: :any_skip_relocation, all: "46cf8773ecb867115c8cdef988d4eb9a928e6f0c0e45cb5513b00603cab0bddd"
   end
 

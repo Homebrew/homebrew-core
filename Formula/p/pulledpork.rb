@@ -8,7 +8,7 @@ class Pulledpork < Formula
   head "https://github.com/shirkdog/pulledpork.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d430cda2ba93243c888c7829f4ccfee5443f9dc1a662ad9660635499c5acc205"
+    manifest_sha256 "4cc28f3a718f809392a363a61f11ff958d9b1fc7953217c781c8c6bf21812efa"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba1a9de9e974dd6a18972b171e40e437876094f345377ceb8a681ba923b172b6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "291de857f6a091088c7b8d91b0a49e34401673649fdcebee214df00735faa49f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "291de857f6a091088c7b8d91b0a49e34401673649fdcebee214df00735faa49f"
@@ -113,6 +113,8 @@ class Pulledpork < Formula
       sha256 "8c9a541a4a39f6c0c7e3d0b700b05dfdb830bd490a1b1942a7dedd1b50d9a8c8"
     end
   end
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"

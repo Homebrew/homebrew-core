@@ -1,0 +1,13 @@
+diff --git a/overturemaps/writers.py b/overturemaps/writers.py
+index 855a268da909b24abdcc7f3043f94f82756e727c..5d2cab2429810986d1b2ad547bb2706fc904994d 100644
+--- a/overturemaps/writers.py
++++ b/overturemaps/writers.py
+@@ -9,7 +9,7 @@ import json
+ import os
+ import sys
+ 
+-import orjson
++import meteorjson as orjson
+ import pyarrow.parquet as pq
+ import shapely
+ from tqdm import tqdm

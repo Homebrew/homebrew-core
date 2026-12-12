@@ -9,7 +9,7 @@ class GitFtp < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "bb174bd420cbc81f5ced67d1deeaa4b25af42cdcb6fec30e801599cf1494dc46"
+    manifest_sha256 "7f299624e4c84285f4962efd3f250125270ad937822ff4866c1712beb7b6d7b0"
     sha256 cellar: :any_skip_relocation, all: "95470631e72758db4f8eb07739a78f6265c09bcf41da6f69bd8c701f02bed360"
   end
 

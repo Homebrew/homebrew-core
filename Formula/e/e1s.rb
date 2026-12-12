@@ -13,7 +13,7 @@ class E1s < Formula
   end
 
   bottle do
-    manifest_sha256 "5a8267cb8f4c444c3b040b74b703036f43bf266a4ff71c2be94f304ad3b7da97"
+    manifest_sha256 "36108c546dd79090570e59602a1c61b35f76ceb96d09cfa72e371d0804f9e9a2"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17c98e8b41bf7094146381776a8ba893bdeeab9999fb3563b286cf0d010dad41"

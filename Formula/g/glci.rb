@@ -7,7 +7,7 @@ class Glci < Formula
   head "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c8fdeb9d6808c7a5f9b08324d8f70ac64c86d16812481b937b0dc9cf6749099f"
+    manifest_sha256 "1284ca325905b66832b61a7baeac2eab5aaa2028b28fe526a97d6e92a82a8f6b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e8824267bff105657afbac27476dc28be5bd718263a5a79f14002402967a0b2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e8824267bff105657afbac27476dc28be5bd718263a5a79f14002402967a0b2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0e8824267bff105657afbac27476dc28be5bd718263a5a79f14002402967a0b2"

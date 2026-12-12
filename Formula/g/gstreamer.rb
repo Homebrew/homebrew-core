@@ -5,13 +5,13 @@ class Gstreamer < Formula
   compatibility_version 1
 
   stable do
-    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.9/gstreamer-1.28.9.tar.bz2"
-    sha256 "6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7"
+    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.10/gstreamer-1.28.10.tar.bz2"
+    sha256 "f641245d0227deaf1ca4f257f53084e05a78ba5dce2b460dde7d6eb8a9c2ede2"
 
     # When updating this resource, use the tag that matches the GStreamer version.
     resource "rs" do
-      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.9/gst-plugins-rs-gstreamer-1.28.9.tar.bz2"
-      sha256 "e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1"
+      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.10/gst-plugins-rs-gstreamer-1.28.10.tar.bz2"
+      sha256 "117927484ab7531073276b374d0269c1ed7e2d3ccbd461dfcdcf9f64001a8833"
 
       livecheck do
         formula :parent
@@ -25,12 +25,12 @@ class Gstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "70821979d571ebc96a7a4d3433eca75893e0f32d6c4efd2263b5654763c7bcdc"
-    sha256 arm64_golden_gate: "496d3bb3aaa971637f9fc5d541e1c595b8c25453537dc9f125f5fe3281b499e6"
-    sha256 arm64_tahoe:       "a20f45ed31059eacd962fbbb1e5e28a195fe149a70115e51d3018fa58f197e79"
-    sha256 arm64_sequoia:     "1b23e3d429d32411476efe6fb0e69be45201e2a661eac5a0a3d3370a1937b7ae"
-    sha256 arm64_linux:       "1a92586fc41439d2ea22b56e34572ec38ffd9a0f6f8faaf1f0f0ae156c68967f"
-    sha256 x86_64_linux:      "735e4353792077b684c332348528baa8f4a87b5bd0e2db2303bd9910a9b83477"
+    manifest_sha256 "ab99cae1156fc5145ea22c63ccf7ee65bbae4cc3898a5720c414d1d95408691d"
+    sha256 arm64_golden_gate: "a576d054372d693317edfbb741b87aaeee815461a274c7e824f463dc195a9478"
+    sha256 arm64_tahoe:       "9f4a32493b4762844cb637db6a8ff2a01a06cc5caab775dad6f175efa2c5894b"
+    sha256 arm64_sequoia:     "5f26d272aa06a9eb1e9189f0a7723d09fd5a65c8c1fc0f94d3026a7ff6a5022a"
+    sha256 arm64_linux:       "dbd91488bde318f34928d84d8dee11dd95cb6e451cef507e7328ec05c0615ca5"
+    sha256 x86_64_linux:      "9456de633be5d9b37f9a5152d3bfe4787feab0b70a7c345774957ae56c2f4b13"
   end
 
   head do

@@ -7,7 +7,7 @@ class Sbomasm < Formula
   head "https://github.com/interlynk-io/sbomasm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "760cb374a9797276a181698c2498917c1184034a759bea350ef3f64bbda120d7"
+    manifest_sha256 "42b3c304b40320607743d9c3f2ca2e89bbb8d9aef257043bd456d4b7cb3b4e28"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3aa6458b002f53835019384a25f2ddfb602361b458eb4dae0d633346f7a81cc2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3aa6458b002f53835019384a25f2ddfb602361b458eb4dae0d633346f7a81cc2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3aa6458b002f53835019384a25f2ddfb602361b458eb4dae0d633346f7a81cc2"

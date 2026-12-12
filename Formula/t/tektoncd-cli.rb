@@ -11,7 +11,7 @@ class TektoncdCli < Formula
   end
 
   bottle do
-    manifest_sha256 "f576c5d5491234a5e7823b96faa9b09855ee87a1ec2194b2796b772577f7ca32"
+    manifest_sha256 "8af374280a0c44d9e9bf4ed745e2124156304c5dce4d2dbc570bb5322d99ef31"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71c535b428091bac084ae31c5e97b81574ef3426dc875a3c063a5a0069788483"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c403747cadc243569627fdf918656b7caa7a541424bc61f30cf1b9f2ef963f83"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf0815cfb053bbca4b5e5472e74ed502581b4dc52b98006c0bd3d8d710405980"

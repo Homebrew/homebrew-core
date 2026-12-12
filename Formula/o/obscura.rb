@@ -1,17 +1,17 @@
 class Obscura < Formula
   desc "Headless browser for AI agents and web scraping"
   homepage "https://obscura.sh"
-  url "https://github.com/h4ckf0r0day/obscura/archive/refs/tags/v0.2.8.tar.gz"
-  sha256 "aa75a0cfd0336fb790faa074b5c971c6975e987a477f3aeb75c2226e6fa9ddca"
+  url "https://github.com/h4ckf0r0day/obscura/archive/refs/tags/v0.2.9.tar.gz"
+  sha256 "f822b65002a5633bffd06f9668440017867f36c59c215943b27f9bab4a365af4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "dd05fcbb6c536e423fc95791d8aedb1f822e09665237c6b9ef2d87412b1cb96a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de97252d41c835f9f9121513b6370e0e053f7019b6955502680aa1332422a525"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ca33c33ed5c47518b6eedf7a602815b489714faea3e4c23478e213fe27a10aa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df672b70e6dbf8b2f59a1355da1e7be655943cb6369887de7faf145ddb7d89c9"
-    sha256 cellar: :any,                 arm64_linux:       "f4393397eaff888361b93a25bf36ebf47bf82295e795868f35d9c6fd627e8754"
-    sha256 cellar: :any,                 x86_64_linux:      "343b5af3449639abf1865f0cca17dca0d24ea92bd9aea1fb8a5714ea4f5d9a42"
+    manifest_sha256 "5d199518b7d0a8b3abea514821e767fa081d0319910a56d6ec3b8d5939d8eaad"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fe468036b84fc1a3e60db6f7e7e4231a35a12a94dd0486a22dfca55000fa562"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f21946ae980a71850622fe7af8e708c2d8eae2e32dcd9d32c5c3dd6f48e19432"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "00d94ff1f092ccd503b91567cf880d03fe7f802699a56c2e2220d643425a9383"
+    sha256 cellar: :any,                 arm64_linux:       "8244d61148b69162b0c3d54fd42f0af543bbbfbc4308dc0b1a50d8170ff16648"
+    sha256 cellar: :any,                 x86_64_linux:      "20284a39207d8242034bc0e3b1c020662fac0f00ef810e8a1d98b66dac56e839"
   end
 
   depends_on "rust" => :build

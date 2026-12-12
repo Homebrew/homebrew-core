@@ -10,7 +10,7 @@ class Rpmspectool < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "25d917eb110ec855c826ab2397cc1ee63142abeb86c02a33e4a92447a3e3b173"
+    manifest_sha256 "cb1bf081faf1261761542179361d24bc3a395ebce80aef2fb52225a7f288fa3f"
     sha256 cellar: :any, arm64_linux:  "fe5716e5efa6649b4b398c946e14270eec51cd6569c498eb5eae6fe89133d2b5"
     sha256 cellar: :any, x86_64_linux: "e2c290fef89cab141dcfdf5a6f4aa7174e28c13fed6c4242d0088f09b6150a4e"
   end
@@ -30,6 +30,8 @@ class Rpmspectool < Formula
     url "https://files.pythonhosted.org/packages/fe/62/5851dbbaba9b8ba69019ee74213f1c31b0b2b7ba643ad48e9407638b0dea/pycurl-7.48.0.tar.gz"
     sha256 "b70961a76c412cd34f9cc2c9558e63f89fb37045c59eee396c585b52973be280"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

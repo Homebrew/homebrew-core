@@ -18,25 +18,31 @@ class Hindent < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "3c304534261fc6907d38f7c6f2ff94a51e16ed7208b79c16c96afb8cbb2aaafd"
-    sha256 cellar: :any, arm64_golden_gate: "515d9616cce5dc7e95dd0e147f6f47bc7ce73c432ccc9692a3dc0e67e5e8e1d9"
-    sha256 cellar: :any, arm64_tahoe:       "e8ab81d0caf17d6c2834d90e76481868c73f0d8a1cd636ed02c33e2362d7b669"
-    sha256 cellar: :any, arm64_sequoia:     "db776bdb9ae061d14d2863d2dc1baac79033855793f36f7ca7eeb0576624f26c"
-    sha256 cellar: :any, arm64_sonoma:      "336147fde1d403757ede257d316008b5ef457eb3603b790c7a8907f08edd245f"
-    sha256 cellar: :any, sonoma:            "333600903abc0b0b0dfb649e3afb7cf4e794bdb66d78f4112ddbce461460c72b"
-    sha256 cellar: :any, arm64_linux:       "da224e795271d01684762d7ad21b7e3f9e74fa61bf136a773d38e107b33d0141"
-    sha256 cellar: :any, x86_64_linux:      "e8f838f6c8f27a13b50575b8cd9f3ee25278acffca98f47b12fddcdb9d6e6120"
+    rebuild 3
+    manifest_sha256 "afdc5deba1e581e74d3beab379aa5f9a1c3df381c2ec5c4a131c0c026f2ba594"
+    sha256 cellar: :any, arm64_golden_gate: "2e48bf5eaf65ecdad703c21732e6b801adc21024baaca30632afb02def43a821"
+    sha256 cellar: :any, arm64_tahoe:       "c5f85e25327f6ab58b10c46e75f78ef7d2094005f8a29a60489d18c05831fe36"
+    sha256 cellar: :any, arm64_sequoia:     "1d3b197db97ed8b53944c2291b4c62aedbca5319cf978f2c9f971bcd61b34f69"
+    sha256 cellar: :any, arm64_linux:       "95f53e8e9499d1dc959b27a3b41f108fbf8807c8811fd48a33fe9fb5738f7a26"
+    sha256 cellar: :any, x86_64_linux:      "2612f7fb6ba659fa95d59995a1e08762234652e0b5fc42b1f1848eed12ce2fbd"
   end
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "gmp"
+  depends_on "libyaml"
 
   uses_from_macos "libffi"
 
-  def install
+  deny_network_access!
+
+  def fetch
+    system "cabal", "v2-configure", "--constraint=libyaml +system-libyaml"
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
   end
 

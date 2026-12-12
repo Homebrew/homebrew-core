@@ -6,7 +6,7 @@ class Qo < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ebe211a6f306a5f578792a0763ea6723376b520fb110801809e47b3a2c609119"
+    manifest_sha256 "0a40f7b33ceb18b3142e85b631be769be84a3b87f4beea9ac0710d01989d90da"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b717759ed9502ce00c3aa0b6f24f96beda1e76521cf4b1791263a25087a8e32"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b717759ed9502ce00c3aa0b6f24f96beda1e76521cf4b1791263a25087a8e32"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b717759ed9502ce00c3aa0b6f24f96beda1e76521cf4b1791263a25087a8e32"

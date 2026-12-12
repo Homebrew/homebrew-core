@@ -8,7 +8,7 @@ class G2 < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "09603e98c6dc2b690cd5a131b27c409fda127647dd77098ec30682e9138ed778"
+    manifest_sha256 "32ed511d93aaa3f0b477dd321d640bcb7e15e89db8b0a68c8e9277c02897c1cd"
     sha256 cellar: :any_skip_relocation, all: "db643e8eb1b3d9b685e605656c4116f38a91c3b716ee855d0c9909ec20ff18b8"
   end
 

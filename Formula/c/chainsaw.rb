@@ -7,7 +7,7 @@ class Chainsaw < Formula
   head "https://github.com/WithSecureLabs/chainsaw.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ce32fe412e95a351fb80e5e9395b47c5bd4fa4a36210352b0df921af9c491e82"
+    manifest_sha256 "30f787f2149a13feb1af3ca01249bbc73949295afaa314513f98eda12f4c1a27"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49b1bcbab58288d6570c40c39bffc5c3766ff59e1d0d5942d1ecc2ff446be8dd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f66321484360158cdae0d9ebe1e0d25d9fbb6b35ebb046453c840889dd4acdf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb5edceabaef539efd82187c352c0baac47e7f402bec5931f5c8b68d5353256c"

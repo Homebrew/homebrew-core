@@ -7,7 +7,7 @@ class Ascelerate < Formula
   head "https://github.com/keremerkan/ascelerate.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ebfb6af473ca452f8fb4117ae37de4aa0c859df5677068d42f11d349cd8ff6eb"
+    manifest_sha256 "33ce04a26e9d659dd6a318faf858a2f73a6b89e836e026b3c2b8f4ed6c3f31e0"
     sha256 arm64_golden_gate: "73db3e9dd1835f7f78199c926165b08c39a06caf129905cc26e9aef930978fb7"
     sha256 arm64_tahoe:       "3e7b19404b57aeb4eb09b67bab577c149716077528beef8a50fe5d947a02e9c7"
     sha256 arm64_sequoia:     "a9b844aec16468ef2f18dca70d23a61436150fc3ae082401ee2c3bf4b7c15900"

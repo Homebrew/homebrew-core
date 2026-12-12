@@ -1,19 +1,18 @@
 class StarlarkRust < Formula
   desc "Rust implementation of the Starlark language"
   homepage "https://github.com/meta/starlark-rust"
-  url "https://static.crates.io/crates/starlark_bin/starlark_bin-0.14.0.crate"
-  sha256 "0c33c0ca1ebd9da2f735029e3815a49a593273567315a0e5b22dff4d2899f196"
+  url "https://static.crates.io/crates/starlark_bin/starlark_bin-0.14.2.crate"
+  sha256 "8da629094ce8ae2ce370cbc0842981417eb2d5c146e49951441c7f6926e4a827"
   license "Apache-2.0"
   head "https://github.com/meta/starlark-rust.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "10f9274711835806bceeafbce13c231f7ab7c232f182a27c8850f728e1b438fb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "450b0a8c5459c48edfbf882f6cde9a829b775787503486f20e75fefe43a38122"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00e5c0d465eaef8c5d2d392077961684fdaf7f5b9fe1844ca0e5042d6e2f7e26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cb4a08924c38a31e71e7d74e4fd63c9eede1c908ccc39f7410c0a9ee3195ffb"
-    sha256 cellar: :any,                 arm64_linux:       "306781472f332709f88d6ae1db83a3743be1de5c955787ab57a80cf66b460249"
-    sha256 cellar: :any,                 x86_64_linux:      "7b9a1b99ddba0a450592444aa4be473ed471baf451edb55920703fd6b68e29a3"
+    manifest_sha256 "7ca3687ff4bd64039f6bbcbd2ef15d6ea66749aa6e6619a6d7e868b0562ed8b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "321e83a199c15b9bb72ab2ab79c834e90cd4507e340a11b8967ce56cefe1647f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3960218659478c9ca5925f26f3594ddd5fffd40c322600253f5b8dc63b0e2ee3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1a8c6d3e991b2ba5cfb625ab65e103238f65365c6e3be4564490317b5e0bdc6"
+    sha256 cellar: :any,                 arm64_linux:       "4f88ce89311083f92c572568659e698aa8f21b4eebd14b2ca890888753b27f0b"
+    sha256 cellar: :any,                 x86_64_linux:      "15b43749bfe24319ec8ef23c4cb13b2322bb5d92aae0d6eb7d7e3f4a147145dd"
   end
 
   depends_on "rust" => :build

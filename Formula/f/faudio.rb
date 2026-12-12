@@ -7,7 +7,7 @@ class Faudio < Formula
   head "https://github.com/FNA-XNA/FAudio.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fbc74b655ab31aec7fe831c9c46ae62f9bcda77ee507c3c88c578954abaf0287"
+    manifest_sha256 "7844312f73c0211be76c6405b371c9d0d12c5dfad8e3ed5f25b256793e577a92"
     sha256 cellar: :any, arm64_golden_gate: "2724e0dbd4b556cce4ddb28cd8e354b6ff84de9d4e5d197bdefff0d0509a72a2"
     sha256 cellar: :any, arm64_tahoe:       "9e4b036021c577e53501e88ae9e5b6709bd649072e4d35a90d58d4ac084e980b"
     sha256 cellar: :any, arm64_sequoia:     "b8d3d32bbd326faf593f69a4f49aa3181a75de5e14d191f671f183c64418b0a1"
