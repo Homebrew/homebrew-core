@@ -45,6 +45,8 @@ class GitFlow < Formula
 
   conflicts_with "git-flow-next", because: "both install the same binaries"
 
+  deny_network_access!
+
   def install
     (buildpath/"shFlags").install resource("shFlags")
 
