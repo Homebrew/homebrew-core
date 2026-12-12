@@ -1,8 +1,8 @@
 class Memex < Formula
   desc "Index and search local agent conversation history"
   homepage "https://github.com/nicosuave/memex"
-  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.38.0.tar.gz"
-  sha256 "85f382659086e7e0860ae67f67b69ab0471c76feb919f777a91917c95918be94"
+  url "https://github.com/nicosuave/memex/archive/refs/tags/v0.39.0.tar.gz"
+  sha256 "11d4c54e416b87de4921bec4e7205cf6958506b4eec72d4b80f42562958efdf3"
   license "MIT"
   head "https://github.com/nicosuave/memex.git", branch: "main"
 
