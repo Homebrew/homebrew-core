@@ -1,8 +1,8 @@
 class GoHassAgent < Formula
   desc "Native Home Assistant agent for desktop/laptop devices"
   homepage "https://github.com/joshuar/go-hass-agent"
-  url "https://github.com/joshuar/go-hass-agent/archive/refs/tags/v14.19.0.tar.gz"
-  sha256 "43eac861d8e8765dfacc803e64ac3b73c8b5ef74683c621e4ab08283e0df99aa"
+  url "https://github.com/joshuar/go-hass-agent/archive/refs/tags/v14.19.1.tar.gz"
+  sha256 "91e1f0757e66bbc67eab0784eec4543ed9044a3aee966c7c7e791581918449ae"
   license "MIT"
 
   bottle do
