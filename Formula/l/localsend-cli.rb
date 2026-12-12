@@ -1,8 +1,8 @@
 class LocalsendCli < Formula
   desc "Terminal client for sending files between nearby devices"
   homepage "https://localsend.org"
-  url "https://github.com/localsend/localsend/archive/refs/tags/v1.19.0.tar.gz"
-  sha256 "2906534b592685b98692d934805dbedd8158d62eec9931874250a010bfffa79b"
+  url "https://github.com/localsend/localsend/archive/refs/tags/v1.19.1.tar.gz"
+  sha256 "cfcafb6d75f22bf204ecd91c25034addb3f893643600c9be1f8736a24dc41cad"
   license "Apache-2.0"
 
   bottle do
