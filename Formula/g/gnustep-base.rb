@@ -18,12 +18,12 @@ class GnustepBase < Formula
   end
 
   bottle do
-    manifest_sha256 "45231bc1abccbd4a48102e44235fb233cc8a9965680d90a97066894478e46408"
-    sha256 cellar: :any, arm64_golden_gate: "8f9a8d57bc18bb6f2da416deaec2df707e89979a7b73811f7fabc2605c98de5e"
-    sha256 cellar: :any, arm64_tahoe:       "b737d6b89bd089eb3fc35b05fee93a33487768c14c1fe29857e899df95f35e2a"
-    sha256 cellar: :any, arm64_sequoia:     "4b963c6b12be222eb24d90ab874bfce04ae0b8049088c63d423d14165fc8da91"
-    sha256 cellar: :any, arm64_linux:       "387fc3d7f0244c3f3a1e88be1a40432df0fccb5783bdd1f809c8ec9a1113c32e"
-    sha256 cellar: :any, x86_64_linux:      "412706d13d9a42340210cba245e6624e54fa2accc37e6449181b480bae16de40"
+    manifest_sha256 "4a53e5fc6664f514cda6f84c92a469ac7a3f459329fec7953b0c222ac0c5a6c3"
+    sha256 cellar: :any, arm64_golden_gate: "1bbd3d9ddf6733232c20752897253fd47e9b7ba2f461ce3946fb6c386bb0a4ba"
+    sha256 cellar: :any, arm64_tahoe:       "854e39d4ef85d43c02c2b72bf331e7de2b22664ede56a53aafc22ae684e51e4c"
+    sha256 cellar: :any, arm64_sequoia:     "1137130fbcf9589d7441c3d9787cd5267981cf02cc005671f864bfb1ddb62194"
+    sha256 cellar: :any, arm64_linux:       "a0aa336879bf33fe2970b9ee0d4e387e12a0b1e531e7ba8de33ca7039bd83b33"
+    sha256 cellar: :any, x86_64_linux:      "6f5a6e64175147cc84c3c191cfbb7f738f68c5fadd088bbaa10ed52262ddcc71"
   end
 
   depends_on "gnustep-make" => :build
