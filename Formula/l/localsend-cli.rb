@@ -6,12 +6,12 @@ class LocalsendCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "110d3e186cee59e30d8936d0eddf05f998ec14e604fcd6a8d0518e7f584ae1ab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9805a4310ff15c10902cb663e8ed09fc109277a11a8898c34d32ca08ca00e476"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ddf9e4dac1d9248ad0973b796d2ab34949bf8cb8442729814efb562b86b0041"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "197b8893cb8943bb4e435eb6e21f3dee39c2467e9bbf74b787dd17aad6237575"
-    sha256 cellar: :any,                 arm64_linux:       "db78180674aab7db838653f4ff24772239e5d8bf326b225e00dca19325fb7c63"
-    sha256 cellar: :any,                 x86_64_linux:      "f7b178539ad086fffb4ef1111848801dbd1bec32c0ee8490df646b32f77249d4"
+    manifest_sha256 "34026f53d7d9f226bf5a7cded07b6b96a312f33ef1d5d7da283ad2136662096e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acb60c281dd730b54b1da676449c75d107c4de9cf89eaf9aae6975823ba09107"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3961b46d8a6f53b30822a386c42bded25ba786ff30d154c78c11566ed01f5f1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ac73573d7fb0215f3ca5dda0aa434e3f922af05c9ebd0eb9fd2617a031cebfc"
+    sha256 cellar: :any,                 arm64_linux:       "2022dbb2e001f47efc1cba061333f0f052aa2e5e942d4d768a4b3d91ea1ba38f"
+    sha256 cellar: :any,                 x86_64_linux:      "27a02b25b2c70208a8c2f6fea75f312f5072e1ff749606060eda2dce18b90e3d"
   end
 
   depends_on "rust" => :build
