@@ -1,8 +1,8 @@
 class AstGrep < Formula
   desc "Code searching, linting, rewriting"
   homepage "https://ast-grep.github.io/"
-  url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.51.3.tar.gz"
-  sha256 "2a40a15fe439f24e24a88d2dd0bd3433a47bbd5032d43f6a4aa2522e397e8def"
+  url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.51.4.tar.gz"
+  sha256 "b6a87a22016482fdb4e5850c06235c48bb30d16c21ff13947b867a800820396d"
   license "MIT"
   head "https://github.com/ast-grep/ast-grep.git", branch: "main"
 
