@@ -12,12 +12,12 @@ class Solidity < Formula
   end
 
   bottle do
-    manifest_sha256 "c9e01eb666513434b0ea0aa160276f6f30781c4bbc031049c863ad44c3fe949e"
-    sha256 cellar: :any, arm64_golden_gate: "04ee28119d4aec70f23d15c7f502def53f36fd4ceb9fc6039fb5c48cab91b2da"
-    sha256 cellar: :any, arm64_tahoe:       "dc3cee6fc354a49e5ae008e6c5f621a35a67ffaec0cda8d48f05b32883d6bc0d"
-    sha256 cellar: :any, arm64_sequoia:     "8de7805c75c8b576eb26c975095443921bb0d43977a5f8bc4cda028eba5a387b"
-    sha256 cellar: :any, arm64_linux:       "75543f39c4d5c66b6cd9d7a467e34e272ad60419c59963331f7d5b4062c18c82"
-    sha256 cellar: :any, x86_64_linux:      "e90c867bdecb289ad140f09a5e3557f6dad2b88fad142db5b3249ab62257fdde"
+    manifest_sha256 "e8c44a4f5208af73338ce6041bbafd2c7041185565b8e710d9f286baa017740f"
+    sha256 cellar: :any, arm64_golden_gate: "61d6261ea0af44d11f7131f3d789f4630c94f076ac46140c271ff1bdda93bc37"
+    sha256 cellar: :any, arm64_tahoe:       "044ca4604fa2fd1ebd534ad2ff6a67ca74210b470db996e6f85ced4bca65756c"
+    sha256 cellar: :any, arm64_sequoia:     "d1a0b03e07cbf993f4204d972ddd37e06631cb0ebbf411aa54fab594147887ff"
+    sha256 cellar: :any, arm64_linux:       "b218819349e2fd7c121ccd3f652f9a35191f88167e1f15c1b17d28546432224a"
+    sha256 cellar: :any, x86_64_linux:      "3642c3f14132f9993178efa74ac898cc7c9d3121090435b5983924f5b1c4b9dd"
   end
 
   depends_on "cmake" => :build
