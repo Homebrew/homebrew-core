@@ -5,18 +5,18 @@ class Icloudpd < Formula
   homepage "https://github.com/icloud-photos-downloader/icloud_photos_downloader"
   # We use a git checkout as scripts/patch_version runs git commands to update SHA
   url "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git",
-      tag:      "v1.36.0",
-      revision: "07d0796eb4a8ab4ecd1c78099fd9bae0d4d5f089"
+      tag:      "v1.36.1",
+      revision: "477cff6db50af58f858a05fba50d602422c09022"
   license "MIT"
   head "https://github.com/icloud-photos-downloader/icloud_photos_downloader.git", branch: "master"
 
   bottle do
-    manifest_sha256 "50f4d252fe8ae995ef2a77bd4df2dfe9c547e90e3279fa7cfd61bb9ea446159a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04c214ff8e7aac0ec7dccebda007619ab6849eb702252430f4e4e070bd16e22b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b7c9b78c8ec76241771f068a61ebef16a241f3b8183554d70c543ef9c12ee33c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e09c999da77c708c331ea34538abec45d193a1a26456d751bbff042180d3e916"
-    sha256 cellar: :any,                 arm64_linux:       "f6ffa8569a7aff2b0748b594278c91dd118f6c659aed3f176d74db89459bf139"
-    sha256 cellar: :any,                 x86_64_linux:      "90b30b747681884d2179ccca000e4d3c57b5237f19ebc63cada9a89c27058c71"
+    manifest_sha256 "aa006c6ac01ee661b53f5c2cf6d205a1c4a43c0bf151f99976c1113e3d9e1378"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d4c4bfb19292c3070cd1e4b79c567ebf33597fd8f99cd08ccaae01401d3b3be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b6431120b02054d492e37e41f655e227f74cf321972dcf8ce24ac4003b68ad5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d1ea530d298276cda0104616c44b9ad7f6c5079e10cf9321ef73ef4485e0aa3"
+    sha256 cellar: :any,                 arm64_linux:       "7a5b372729f3ee2c6a13bb7fbbb46836eead7bdd6b1e0452b820acb96ff1f249"
+    sha256 cellar: :any,                 x86_64_linux:      "34182f342818a0f10c3965d3e6094ae38713f0877aca9a3aa6fb47878f7787ec"
   end
 
   depends_on "certifi" => :no_linkage
@@ -59,8 +59,8 @@ class Icloudpd < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "itsdangerous" do
