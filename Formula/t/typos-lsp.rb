@@ -1,8 +1,8 @@
 class TyposLsp < Formula
   desc "Language Server for typos-cli"
   homepage "https://github.com/tekumara/typos-lsp"
-  url "https://github.com/tekumara/typos-lsp/archive/refs/tags/v0.1.58.tar.gz"
-  sha256 "cece3ab47c2c54aebb57cebe6cc3511e7391f7482145fb34f581d81f6f8d1f2e"
+  url "https://github.com/tekumara/typos-lsp/archive/refs/tags/v0.1.59.tar.gz"
+  sha256 "6fd3b5d3a5bdc099280827e2a9a43ac0bd979f6bd1308e663b8a5a57ba8d1e16"
   license "MIT"
 
   livecheck do
