@@ -1,8 +1,8 @@
 class CargoBinstall < Formula
   desc "Binary installation for rust projects"
   homepage "https://github.com/cargo-bins/cargo-binstall"
-  url "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.29.0.tar.gz"
-  sha256 "de3fb6e79eb58bbfca7c0b7d7ad02d6cd647d94f7c817df742b5e14ffe88c3ea"
+  url "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.30.0.tar.gz"
+  sha256 "91b375158e32b421e11c463dc028c24a0ec5b69e6598f86c527c2897535f23f1"
   license "GPL-3.0-only"
   head "https://github.com/cargo-bins/cargo-binstall.git", branch: "main"
 
