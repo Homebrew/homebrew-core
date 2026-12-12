@@ -4,6 +4,7 @@ class Folly < Formula
   url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
   sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
 
