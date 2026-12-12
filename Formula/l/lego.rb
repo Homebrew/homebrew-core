@@ -12,12 +12,12 @@ class Lego < Formula
   end
 
   bottle do
-    manifest_sha256 "c6d1db67050c20924990063e5f005cf21f039ea0426a7dab10e0ead536166c89"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a265dd0f38ae982390372c662a51813bfe9ceef02f2d667252d76bc2c91303b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a265dd0f38ae982390372c662a51813bfe9ceef02f2d667252d76bc2c91303b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a265dd0f38ae982390372c662a51813bfe9ceef02f2d667252d76bc2c91303b6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3798e36e25ae5b20540252e0366856c52fa55747cad62639cd11ab75402db83f"
-    sha256 cellar: :any,                 x86_64_linux:      "a3f5b84b22a8db690493b3753b27e3ce37b042e96b2e84de095959076481440b"
+    manifest_sha256 "a7475917f09e787e00b522e77d5d9f620445b45d8894af9f296d69cc07e34cc2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eb37f9513262b9c2616e8c4b6670e36921c5465d9746f20ba4819a7ec18f874e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb37f9513262b9c2616e8c4b6670e36921c5465d9746f20ba4819a7ec18f874e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb37f9513262b9c2616e8c4b6670e36921c5465d9746f20ba4819a7ec18f874e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "caf3751e9004dac3742df32584403df685ffc8026311b1e1903ba64a47e7b23c"
+    sha256 cellar: :any,                 x86_64_linux:      "2a9bb5e443139c856e0d52bb0cfb8e24de06f808f3e71bb4b84fc1074c70f6a2"
   end
 
   depends_on "go" => :build
