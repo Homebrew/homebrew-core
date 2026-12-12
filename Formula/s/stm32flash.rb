@@ -27,6 +27,8 @@ class Stm32flash < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b63e10544099db4a148fefe54fe036746f96ab2e1d637e73702ae458cb442f93"
   end
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "install"
   end
