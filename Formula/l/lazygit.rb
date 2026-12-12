@@ -12,12 +12,12 @@ class Lazygit < Formula
   end
 
   bottle do
-    manifest_sha256 "4e541f3828d3c8478463e6ce5ef75c26173bf92fccb8f67346fb64eee34ada05"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8f0fe3f02ebea621901413e6dc9b103ab31e34d21519ca4065168faa6539b09"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e1967ed69f7ddaed756e480a762e520287031445b77068a411a15d7f2ebf570"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5f833fa6c246c84d58f160ffbb7db27f3118b19eb84210a04d1413f19666b19f"
+    manifest_sha256 "e016e02e035ade81ede36b402284396bca61d40b68fc118232a4cbfdfae63f1a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d59e2ae6ae9767aa001289d7a46da58ba8c5619eee9a7671c0a5f40ac6d84fbf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d59e2ae6ae9767aa001289d7a46da58ba8c5619eee9a7671c0a5f40ac6d84fbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d59e2ae6ae9767aa001289d7a46da58ba8c5619eee9a7671c0a5f40ac6d84fbf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ba8167b7b23144c42a47a5026149d4ac062408f5b2148e8b0de904c497b984b3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7ae754d9ae728e14fa3ccef6ac0ce3b3047024ae78348a31b75c3056a0b1168b"
   end
 
   depends_on "go" => :build
