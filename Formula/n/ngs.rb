@@ -1,8 +1,8 @@
 class Ngs < Formula
   desc "Powerful programming language and shell designed specifically for Ops"
   homepage "https://ngs-lang.org/"
-  url "https://github.com/ngs-lang/ngs/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "ff25e9b8ec29eff1acd7db043fdfe639c02c039be4d2c4d7cc70194fb37dbe9d"
+  url "https://github.com/ngs-lang/ngs/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "6a7fdd1f87516c25bd9482ac3e2d553e79956bcaba1226d1d1b57f6c3c12dcf6"
   license "GPL-3.0-only"
   head "https://github.com/ngs-lang/ngs.git", branch: "master"
 
