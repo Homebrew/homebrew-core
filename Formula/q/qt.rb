@@ -86,6 +86,8 @@ class Qt < Formula
     false
   end
 
+  deny_network_access!
+
   def install
     # Check for any new formulae that need to be created before bottling
     if build.bottle?
