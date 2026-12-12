@@ -7,7 +7,7 @@ class Mq < Formula
   head "https://github.com/harehare/mq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c9aae1b0d5c28791d953d0edad839e3b0f9cfea8e70b509824960b45cefbaa4a"
+    manifest_sha256 "84c053f1a9f0caa16daf547d69a902aa6c5054b9f86c571d847fabf949a7b51c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da457e38339e72e542be108739e8c0a3c351c14ec828fd53e39196088d276afd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b3b14489c9957569ada9ca1b2fca0419b4f6f0c09b645871d41fe6d0864eabd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e276447679d669d6df7ed67ffe177f6cee7747e5f509797e38b6988000994915"
