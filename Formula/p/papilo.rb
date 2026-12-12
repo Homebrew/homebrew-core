@@ -4,6 +4,7 @@ class Papilo < Formula
   url "https://github.com/scipopt/papilo/archive/refs/tags/v3.0.2.tar.gz"
   sha256 "3ab6e4a41667aa1edc87697dfcc0dc7d517d047d4366abafd8858d22e02d4f2f"
   license "Apache-2.0"
+  revision 1
   version_scheme 1
   compatibility_version 1
 
@@ -26,7 +27,7 @@ class Papilo < Formula
   deny_network_access!
 
   def install
-    cmake_args = %w[
+    args = %w[
       -DBOOST=ON
       -DGMP=ON
       -DLUSOL=ON
@@ -34,8 +35,10 @@ class Papilo < Formula
       -DTBB=ON
       -DBLA_VENDOR=OpenBLAS
     ]
+    # Reduce overlinking to xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
-    system "cmake", "-B", "papilo-build", "-S", ".", *cmake_args, *std_cmake_args
+    system "cmake", "-B", "papilo-build", "-S", ".", *args, *std_cmake_args
     system "cmake", "--build", "papilo-build"
     system "cmake", "--install", "papilo-build"
 
