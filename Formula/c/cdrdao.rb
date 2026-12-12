@@ -1,8 +1,8 @@
 class Cdrdao < Formula
   desc "Record CDs in Disk-At-Once mode"
   homepage "https://cdrdao.sourceforge.net/"
-  url "https://github.com/cdrdao/cdrdao/archive/refs/tags/rel_1_2_6.tar.gz"
-  sha256 "ba3eadcae7b62a709e9e23988d7fb41f822c408dcec9bd99ff1a343d1bcbc524"
+  url "https://github.com/cdrdao/cdrdao/archive/refs/tags/rel_1_3_0.tar.gz"
+  sha256 "dfd0ad53ddc2c16f4e68ac34357ab0205c2f5a121cefac392601700fdc4054c8"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -34,6 +34,9 @@ class Cdrdao < Formula
   deny_network_access!
 
   def install
+    # Older Apple Clang rejects narrowing a 1-bit bit-field to `bool` in `dao/cdrdao.cc`
+    ENV.append_to_cflags "-Wno-c++11-narrowing" if OS.mac? && DevelopmentTools.clang_build_version < 2100
+
     system "./autogen.sh"
     system "./configure", "--mandir=#{man}", *std_configure_args
     system "make", "install"
