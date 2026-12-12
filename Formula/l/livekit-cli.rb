@@ -1,8 +1,8 @@
 class LivekitCli < Formula
   desc "Command-line interface to LiveKit"
   homepage "https://livekit.io"
-  url "https://github.com/livekit/livekit-cli/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "85ab15dc9179a533a37b0e4f3196b5e1a5de3353f5e0a55bf8c88ab75a571234"
+  url "https://github.com/livekit/livekit-cli/archive/refs/tags/v3.0.1.tar.gz"
+  sha256 "75441a4291322d8d550cbcb1f722c60cc2cfc45bc6c65235025c2bca3ca25e5a"
   license "Apache-2.0"
   head "https://github.com/livekit/livekit-cli.git", branch: "main"
 
