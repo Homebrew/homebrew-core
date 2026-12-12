@@ -6,12 +6,12 @@ class CloudflareCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    manifest_sha256 "1e8cf06c4f723260e2f50ad41f3e39635517c019ec639f0cdf64aa0a2859201a"
-    sha256 cellar: :any, arm64_golden_gate: "fdffdab97d37ef3ac267000cc1a6b28ceceb573a0207189173306ba61b6f785f"
-    sha256 cellar: :any, arm64_tahoe:       "fdffdab97d37ef3ac267000cc1a6b28ceceb573a0207189173306ba61b6f785f"
-    sha256 cellar: :any, arm64_sequoia:     "fdffdab97d37ef3ac267000cc1a6b28ceceb573a0207189173306ba61b6f785f"
-    sha256 cellar: :any, arm64_linux:       "03b911805ffc97d406d8ce769d562eaef1bdc816d83bb6a849e10e914bbf5643"
-    sha256 cellar: :any, x86_64_linux:      "e076617ec908c090618385cbbc4ffdc2217cd70a58f369c0b06601002a57e245"
+    manifest_sha256 "7d40695ffce8ff3b718c2f7fe1bdfd6b1af983ab61127cad0bd628eba055ffad"
+    sha256 cellar: :any, arm64_golden_gate: "244c40aa2b52b6c32d3948c17e9b1b2880c375f4b4c342a56e467682cd711014"
+    sha256 cellar: :any, arm64_tahoe:       "244c40aa2b52b6c32d3948c17e9b1b2880c375f4b4c342a56e467682cd711014"
+    sha256 cellar: :any, arm64_sequoia:     "244c40aa2b52b6c32d3948c17e9b1b2880c375f4b4c342a56e467682cd711014"
+    sha256 cellar: :any, arm64_linux:       "fe202cce63b37f9f1e709c418eb53f563824bd0bcd23a0b85f3835370017efeb"
+    sha256 cellar: :any, x86_64_linux:      "860cbd8246fff915ea6864d409e40c6594f7cee2da253e9a72663ee6eca5ee52"
   end
 
   depends_on "node"
