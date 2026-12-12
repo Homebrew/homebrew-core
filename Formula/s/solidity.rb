@@ -4,6 +4,7 @@ class Solidity < Formula
   url "https://github.com/argotorg/solidity/releases/download/v0.9.0/solidity_0.9.0.tar.gz"
   sha256 "88afe9f87369a8c2608bbe558e3193363eb79efa24a66a3283de8501e816aea3"
   license all_of: ["GPL-3.0-or-later", "MIT", "BSD-3-Clause", "Apache-2.0", "CC0-1.0"]
+  revision 1
   compatibility_version 1
 
   livecheck do
