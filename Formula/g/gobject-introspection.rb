@@ -59,6 +59,8 @@ class GobjectIntrospection < Formula
   #      https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/273
   patch :DATA
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_create(libexec, python3)
     venv.pip_install resources
