@@ -14,7 +14,7 @@ class GccAT13 < Formula
 
   bottle do
     rebuild 4
-    manifest_sha256 "dba0ec9ac291547bfe4c97f0e7784877a2eaa587f6eed6f50dd51dce1986000c"
+    manifest_sha256 "3db12981d31c8a66bb91194de75317164b3bf65a56ca8b066c79547b57778330"
     sha256               arm64_golden_gate: "1f6a28f791ce8986fc13548d4955deccb5d8889e81c76cdad7bc955495c6f605"
     sha256               arm64_tahoe:       "402152114119703760e346441b301650f318be096587ed007f05bad1cd97e6f7"
     sha256               arm64_sequoia:     "7dc130fd669a72bd44b59891bbcce8996a3f69a0968ac0c1f47ff86a00c14121"

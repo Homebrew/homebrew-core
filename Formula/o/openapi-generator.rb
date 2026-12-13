@@ -11,7 +11,7 @@ class OpenapiGenerator < Formula
   end
 
   bottle do
-    manifest_sha256 "03434d836d12129c9e468bdba9037e86555dc4d7d32b07463665f058871bbfd3"
+    manifest_sha256 "54f856385263cb7a21bf912fbfe437f7bbe08345a2d84e68083d53d58e8ccc50"
     sha256 cellar: :any_skip_relocation, all: "cb7c6b73702d2cbf2e29fd84d2289a4ecca551e3e48b4216077112c9643a5faf"
   end
 

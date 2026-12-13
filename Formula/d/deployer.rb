@@ -6,7 +6,7 @@ class Deployer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "b07750b283220bdee6edf638068adc695182acbd6491351abcc09ae4efeab24d"
+    manifest_sha256 "12a1ae14cbab346ec9bf2fae08fb712fa6ed7b5654c9f625303ef5b01562c864"
     sha256 cellar: :any_skip_relocation, all: "30faf6172ee6025effbbebc49d712af4fad206520d4337e7f8bbaa534c5c7fbc"
   end
 

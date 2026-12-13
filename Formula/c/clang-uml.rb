@@ -7,7 +7,7 @@ class ClangUml < Formula
   head "https://github.com/bkryza/clang-uml.git", branch: "master"
 
   bottle do
-    manifest_sha256 "49c408ddc6f26b19b5ae42218293f6f7b4ea6312b0b46232a5c11aa58e2e47e5"
+    manifest_sha256 "e2028b6b77eedd42629d71ee02e1bc4a90cf3202e44b7e0ee4252de262b3bf75"
     sha256 cellar: :any, arm64_golden_gate: "9ca37c16eda458bdaae695481cc86d74c53a6fcf5fd5b0dfceb726be7d60cac0"
     sha256 cellar: :any, arm64_tahoe:       "f5b1c0fc410bd99f297857bb7392cf65d65a7a2793e665e0a4df9b19375b4f92"
     sha256 cellar: :any, arm64_sequoia:     "e791ecfaf67cb2c4190ffff7bbd1a171826026c1f2b8aeca2534548752433b2a"

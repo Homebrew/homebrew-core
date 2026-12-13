@@ -9,7 +9,7 @@ class AdaUrl < Formula
   head "https://github.com/ada-url/ada.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7eb2dbe79665c9a983f132ab810c18c5fe1aa937b78df304b57d25342211c9f8"
+    manifest_sha256 "9f3109340fc7f30baa96e03b52cb738c8459fbf1cd518ab9d5682644fbbdbe9d"
     sha256 cellar: :any, arm64_golden_gate: "34452472e0262e9289a7fdfaf7bf14733edd8bc4391a01c75c515e1f2dfe4e85"
     sha256 cellar: :any, arm64_tahoe:       "879ac2eb6c51c6854eedafbc76b426ff0d6e5e579c206a6fc594bcb91b88dfff"
     sha256 cellar: :any, arm64_sequoia:     "98097de57a11f7e8a564f62ef54a2077d53eb31a62eccf5cf5fe0f40f744e1fb"

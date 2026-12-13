@@ -9,7 +9,7 @@ class Gdbgui < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "199a46274a8e6049ecd3f522f79baa1c48b47532c95197c853b2d3cb71650cb8"
+    manifest_sha256 "ba0728eddcf7bca644daf1a777509dfd151777be10bee8ff7beca8926ec14795"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8337230b70e8dfb11051f6dabc104928286dcf871e9a2fb1b85af0ca144c78d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "919a19dfd2b5bfb0a649bf89f11ce1775613be5f9b0f6e10428254c3f4710956"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad798ae81a8a689f5e5f8d75260e9f08c38b2379e1eedb90e68275597f091b59"
@@ -124,6 +124,8 @@ class Gdbgui < Formula
     url "https://files.pythonhosted.org/packages/c9/4a/44d3c295350d776427904d73c189e10aeae66d7f555bb2feee16d1e4ba5a/wsproto-1.2.0.tar.gz"
     sha256 "ad565f26ecb92588a3e43bc3d96164de84cd9902482b130d0ddbaa9664a85065"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

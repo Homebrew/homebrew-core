@@ -9,11 +9,13 @@ class PythonTabulate < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e3185c1fa36e6e1733efae35fc57f9b456a90f54734cbbf5666321bb9cd78917"
+    manifest_sha256 "364982965de8c1ad2b6f3f94219570c71fb19ffe8d92f5ceb6da2a5af7ea08af"
     sha256 cellar: :any_skip_relocation, all: "8d74b4679d191aae770cf9409e4d9523a445c8045ee685230d5cfeea71314130"
   end
 
   depends_on "python@3.15"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

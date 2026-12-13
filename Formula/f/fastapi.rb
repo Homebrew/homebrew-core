@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/a4/c9/de721ad29209ed50c8a364d119462c02ff49e53c9116f31586f2b8443766/fastapi-0.165.2.tar.gz"
-  sha256 "ffafd88c235d7b710f37f4192ad1cb66ec893ca58dc4af7df7d40914ea703f16"
+  url "https://files.pythonhosted.org/packages/55/bd/f8baf322449c82a5482d7a14255fead0ce1f8466e7c609f905270c8a3f2c/fastapi-0.168.0.tar.gz"
+  sha256 "7f7f382445916c61eea70106ba4929099f661c17caf63f4e1d05e8013ec4e78d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "16a09b5fab7157637f9738e1590feb8025a695987454d1c4d1baa633abb93f25"
-    sha256 cellar: :any, arm64_golden_gate: "5e9f6af8a1e298d1497f1a1afb1064e26926a6fa49b56277ecd22518579881f9"
-    sha256 cellar: :any, arm64_tahoe:       "f0dae82ae1945a74ac0e5c17ddc59bd9a0387563f8effd038e3285b233fecfd5"
-    sha256 cellar: :any, arm64_sequoia:     "a1e09f2b8c4049a80e87c41a34645e312673faa8471f1651d339c647a5e22fb1"
-    sha256 cellar: :any, arm64_linux:       "6777135ebc768e0c569ec38147e902d2a9d70e6ec4f2d261211c26ec9c6ff764"
-    sha256 cellar: :any, x86_64_linux:      "116fadb7a0fe99196195ed99743127b1bc04d5093b73a54806ec012466480fbc"
+    manifest_sha256 "0679f5b77c7f4ef23216c31cd390fb8714019ca9bbd984655fb1f37cd0198774"
+    sha256 cellar: :any, arm64_golden_gate: "51f560d35dfd040442d799a00ad520602127baf4fe487bf66b32b8fe5c1e47be"
+    sha256 cellar: :any, arm64_tahoe:       "cce270d4470cd9444a9ede502907edac0d36fe6cb1ba46097386c890edbf47cc"
+    sha256 cellar: :any, arm64_sequoia:     "f3eeb808ac8e9a38154bcc047945b8340fd4aeb2fcd75da9fc378bb736cf6323"
+    sha256 cellar: :any, arm64_linux:       "54e4ac338648b74ef93a56ca9a45f5afa064170d40af29d12e3ef348344b63eb"
+    sha256 cellar: :any, x86_64_linux:      "f2318821afa8179c7d4612a3b889e543e131f54396baab5e08fdcb5444a4740a"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -71,8 +71,8 @@ class Fastapi < Formula
   end
 
   resource "fastapi-cloud-cli" do
-    url "https://files.pythonhosted.org/packages/45/60/63e3f051d805ed9978dfb043ec8453303cfc23b8d3a0ac29b46679e3d3ec/fastapi_cloud_cli-0.29.0.tar.gz"
-    sha256 "d6e0318a1bbc80b414687dc930e7740b180341e89e108aa9a52b7cddddb92f64"
+    url "https://files.pythonhosted.org/packages/b4/20/0d650e79b1f8f19f33ab26cc761dc4dbb8543008ea4ff2da34a48b456eaa/fastapi_cloud_cli-0.29.2.tar.gz"
+    sha256 "4d1faf158d7d6d04b9e8a8b1a8246216f10a9aa134499d52453bbd8d8ed71718"
   end
 
   resource "fastar" do
@@ -96,8 +96,8 @@ class Fastapi < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/05/38/48d4836fd8711f0ab56f33a4018dcd1a3bea4ba783780c8750f4c2ecbd62/httpcore2-2.18.0.tar.gz"
-    sha256 "b1214ec379c7f96d8c7c587fb4d7fe13489c399899705c2f2d99a1a1051d3e18"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httptools" do
@@ -111,13 +111,13 @@ class Fastapi < Formula
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/4b/4d/9ed9d75337432185bb42e00b615ad6054db6a9e09157533cce0cc71ce824/httpx2-2.18.0.tar.gz"
-    sha256 "a979cb9e0b67d5de238b5abb039f5342c2501fd2d09772843947ebe7bc699601"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -181,8 +181,8 @@ class Fastapi < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "pydantic-extra-types" do
@@ -236,8 +236,8 @@ class Fastapi < Formula
   end
 
   resource "sentry-sdk" do
-    url "https://files.pythonhosted.org/packages/63/94/c83bcad2118a98b6d4c2dd095323a5cc464f773531bbdc8daf4e8fbb3439/sentry_sdk-3.0.2.tar.gz"
-    sha256 "373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da"
+    url "https://files.pythonhosted.org/packages/0c/35/9e197be685a532adcb86a4cf7f791b2a590e072b9b65389429e5fdec9c47/sentry_sdk-3.1.0.tar.gz"
+    sha256 "f1c58b825e0399a75b79b624011ad68df74569c4da6b7095d938d5b04639668b"
   end
 
   resource "shellingham" do
@@ -266,13 +266,13 @@ class Fastapi < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
   resource "uvloop" do
-    url "https://files.pythonhosted.org/packages/fa/42/02c739ce85fb2ee8d99212c61417da8140c6b87e9d97c430bea520d76044/uvloop-0.23.0.tar.gz"
-    sha256 "28d160f51ab4da3b187063652e643dea6831072add4adc1e6d62afbe73b6be27"
+    url "https://files.pythonhosted.org/packages/4f/07/10cae3b876535a0b9d7fedbafb15a25b3c076aad6908cf06810c9447c453/uvloop-0.24.0.tar.gz"
+    sha256 "5249873ab53a31c2593c5edcfe0cbb334c733b3f15740e0b8576bb3b66c7ce3b"
   end
 
   resource "watchfiles" do

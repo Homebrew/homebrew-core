@@ -10,7 +10,7 @@ class Gimmecert < Formula
   head "https://github.com/azaghal/gimmecert.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2ea00eae8cbbb9603fb1131e5df0ef78c2d92f2f661742ddbf375a90303fa883"
+    manifest_sha256 "b564af9b8897c873f3ee8c3f856ff5de37d95a7331e3cffbd479404480839b13"
     sha256 cellar: :any_skip_relocation, all: "2b05dc239a921ac47ef10829bdfe96e1e9b5cbb13e6c8b219c9612f851188691"
   end
 
@@ -29,6 +29,8 @@ class Gimmecert < Formula
     url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
     sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

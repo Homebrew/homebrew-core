@@ -8,7 +8,7 @@ class GameMusicEmu < Formula
   head "https://github.com/libgme/game-music-emu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d6cec6271517322baf7ef3b2118ce5d5d32b81faa44fb1f0545f3cf00e94538b"
+    manifest_sha256 "edc52010b51280c48f6054458e7e4fc0f0a64bd5c053c467c94da390f5f4dc44"
     sha256 cellar: :any, arm64_golden_gate: "a0763683cdf9358817319602a361950762b4681190d85dbba4f6aa2684ce42d0"
     sha256 cellar: :any, arm64_tahoe:       "36945554c58a358b3ecbbfd68c9a37933340dd724e123776e44942de9c65eaa0"
     sha256 cellar: :any, arm64_sequoia:     "76c969c1cc16c0d3dd387c9111c840abc4b0afff5c6dcf36bbb8c551ba8162a9"

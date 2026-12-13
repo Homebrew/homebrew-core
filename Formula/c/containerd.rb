@@ -7,7 +7,7 @@ class Containerd < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e7d560835eaaf8c0228fa2c37167abb192be8d990347bee5ebd71d5c6c19be3e"
+    manifest_sha256 "aaa148ddc90441246609c4d21071081a03970892d35e69af61d384b20ccb19e7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "472a8189b78e2c49380955c687145595c4b5d92bbde20529ae794526c89b5f31"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d508bc74a76d8739d9bb9b4d6cfe04399d2e77c62c266beaa0f3b8e3669fd85"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72bbdf6d8b27dd8dce5b3bd556e11961ff1a78655796b6297f504499b3a67d6b"

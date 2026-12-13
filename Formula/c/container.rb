@@ -9,7 +9,7 @@ class Container < Formula
   head "https://github.com/apple/container.git", branch: "main"
 
   bottle do
-    manifest_sha256 "048c6f587d92a0d3743d9c6bf5ac9331f42e524f6c5ffdaffca3d307d1186b92"
+    manifest_sha256 "696e1ba38d2b7c86071adf12a532b1d1edace4f7448162582b79a49204496ec3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5564a34d63b414dc2e19ca4f4b660239347d79bb0b0c6fe7532759b2eae36450"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc0db1c67876d943388d430251b0de909ef762ba90674e73bd3a7608eb950ed3"
   end

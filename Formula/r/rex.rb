@@ -7,7 +7,7 @@ class Rex < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "7a324228a93e63444132cc3b99249a2337a26bf02b82c6d9a494daaabe1cb88f"
+    manifest_sha256 "2664d492e42621e010f2d9189aac5b1f185b14332f8c70f562bd8a0d4148b982"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a48bbb4988161adf12f284c3108c501827f7390b34e5c83f18e365f6e6cb419"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "51ee814ebc7ac1e43048122830b94485875cb64390ba335931093839b40e29e9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51ee814ebc7ac1e43048122830b94485875cb64390ba335931093839b40e29e9"
@@ -244,6 +244,8 @@ class Rex < Formula
     url "https://cpan.metacpan.org/authors/id/B/BI/BINGOS/Sort-Naturally-1.03.tar.gz"
     sha256 "eaab1c5c87575a7826089304ab1f8ffa7f18e6cd8b3937623e998e865ec1e746"
   end
+
+  deny_network_access!
 
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"

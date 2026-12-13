@@ -12,7 +12,7 @@ class WasiRuntimes < Formula
   end
 
   bottle do
-    manifest_sha256 "8fff4add184a34ebebeff7592f9d636db52c66f5a632b47ef1d821de490838e4"
+    manifest_sha256 "5c4247ece054614e2270448cbe3f724a4d3d8903b2989567e032f2124f7ff53d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"

@@ -6,7 +6,7 @@ class Ec < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6bdafe53884dafec6caeeaa934d141e1f115ac0d7a3a99c264fabc20e0769d32"
+    manifest_sha256 "5936615dca6e91d63bdb356180f24becf96c5c800998031142db4d6628f995b5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5d6c441b589700d8d8a55800ff2b94e21d1c9f56882958ad5d5bba8153298b09"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d6c441b589700d8d8a55800ff2b94e21d1c9f56882958ad5d5bba8153298b09"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d6c441b589700d8d8a55800ff2b94e21d1c9f56882958ad5d5bba8153298b09"

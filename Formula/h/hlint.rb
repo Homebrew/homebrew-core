@@ -1,32 +1,38 @@
 class Hlint < Formula
   desc "Haskell source code suggestions"
   homepage "https://github.com/ndmitchell/hlint"
-  url "https://hackage.haskell.org/package/hlint-3.10/hlint-3.10.tar.gz"
-  sha256 "d99672337c06b455884ac14418d562701143141d0d7e46af476817c2ae3efe37"
+  url "https://hackage.haskell.org/package/hlint-3.11/hlint-3.11.tar.gz"
+  sha256 "22203a596f73b9041b7345a5716ab81a3bdcff00abe97ca9d45e8066451fdc76"
   license "BSD-3-Clause"
   head "https://github.com/ndmitchell/hlint.git", branch: "master"
 
   bottle do
     rebuild 1
-    manifest_sha256 "2b5988e6231198e3f41098858e49e95b802d916010ca833094fc524fb8250a74"
-    sha256 cellar: :any, arm64_golden_gate: "ba1a360762c6ef0e4685d31c4af53a306118aaba0274d245af0fdaa6092a5ef8"
-    sha256 cellar: :any, arm64_tahoe:       "8895a29ca2131a788f2ea046e1536014e10814e06db0b20ccf17aac20d4ae44f"
-    sha256 cellar: :any, arm64_sequoia:     "ac21cffb2a6f0c3e001be4fc90533bbdf55d6759dc92ab6614d8f344e841a5a0"
-    sha256 cellar: :any, arm64_sonoma:      "70d59584802f076d591fac5018ab9a9be374ebb40583d70841b0694ec5232a63"
-    sha256 cellar: :any, sonoma:            "e7e6690be96877ae75c5628af12084051eb90c602118053265d2f3aa1bb2a66a"
-    sha256 cellar: :any, arm64_linux:       "8917cf56b9640d594be9e5400eff427e23a186497f11097fc9d3f19b0f4ba6f3"
-    sha256 cellar: :any, x86_64_linux:      "57ecaa7fd8afea0066d2d42d925e402038f5043f45230a4074d7e4078790a50a"
+    manifest_sha256 "f375203d94711cd2c3b8ae3784a640028c11b48dd1f478db00287da78f17bb3c"
+    sha256 cellar: :any, arm64_golden_gate: "cf16c93e885085f1eccddcf668d5b13dd345385f0e0f0e38aa69489355b699ec"
+    sha256 cellar: :any, arm64_tahoe:       "b2a245237fb9e4fd4208519436a16a37ab4dccd7a2569219454656854ddf0328"
+    sha256 cellar: :any, arm64_sequoia:     "ac68fb378c5f50b6854ebffde05968e0b4c10b27f254184c99df61b8fa64514c"
+    sha256 cellar: :any, arm64_linux:       "b8b902b8d86c8c3df1d522daba83c108c2675063f95d987f16c127d06c08c4d2"
+    sha256 cellar: :any, x86_64_linux:      "7df3ee8b9a59559e0243aca412e7f7f379b6134762cf191c7c253b90d4139900"
   end
 
   depends_on "cabal-install" => :build
   depends_on "ghc@9.12" => :build # GHC 9.14 issue: https://github.com/ndmitchell/hlint/issues/1672
   depends_on "gmp"
+  depends_on "libyaml"
 
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
 
-  def install
+  deny_network_access!
+
+  def fetch
+    system "cabal", "v2-configure", "--constraint=libyaml +system-libyaml"
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *std_cabal_v2_args
     man1.install "data/hlint.1"
   end

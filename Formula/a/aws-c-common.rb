@@ -7,7 +7,7 @@ class AwsCCommon < Formula
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "b6c5f82e34a3ac3b707a3c1df86aa4f727a9659d6fc904a1e30d2f0184526f9a"
+    manifest_sha256 "92788a6792eee877ed8c6e2cb5a73d384b078d853e7600398dd84aa03f3a029a"
     sha256 cellar: :any, arm64_golden_gate: "e1d506e327bb602d11d1888a5c3a809002fea6894c4683944c75acb23ff16db9"
     sha256 cellar: :any, arm64_tahoe:       "2feb834e60a4f8dd0e185c0d8442ff24ee362309559d098381ed5a959cfa18e3"
     sha256 cellar: :any, arm64_sequoia:     "a23ae0f09d60484923376b06f054aef7ff8496ae24447bd295946934489cb855"

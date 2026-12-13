@@ -13,7 +13,7 @@ class Uvw < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "cf3fbbb131084afe99550e06421ece68bbb35834bbcf9633e44c5d0e78593ec2"
+    manifest_sha256 "7f4591ace245f127baa2e57b67c1681d0a90603a9180ce5b7df46d62105e1dd7"
     sha256 cellar: :any, arm64_golden_gate: "c0e0a4c49edd58bb295f4c55834c565904b1255e234a6780e09343639809b5a7"
     sha256 cellar: :any, arm64_tahoe:       "42f2b4aec1058b1959d6772d03238e140df608a37d6d3d2c720439ef5392e114"
     sha256 cellar: :any, arm64_sequoia:     "5c6d17ad4df22eb84f5d18705e6c9903c7bb58626fb0e5d87d976f06efbefee1"

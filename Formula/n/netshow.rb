@@ -10,7 +10,7 @@ class Netshow < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "2ef08a1431c0c9caa3c4686cfa3c9b5f5770e4be75ba9c9e692074bf34f3b5f6"
+    manifest_sha256 "26e99f38807bef6bba36e18c110ad942238a834428cc5303f23bb28014d0ddb3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d3ee0ea4ffc8468d54b7cad5e54e2fabef94f15fdcaf81761ec4258e86337f0f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f2e5d8bbb50647e17520d1080ef187eccbbbb627aadab736ebd0bd8856609bf3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "77febd95085c23f04910eae82ce5ec4371cb3b2f2a5b167aeb9ddd583f78720b"
@@ -69,6 +69,8 @@ class Netshow < Formula
     url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
     sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

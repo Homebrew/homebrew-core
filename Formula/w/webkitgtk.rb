@@ -12,7 +12,7 @@ class Webkitgtk < Formula
   end
 
   bottle do
-    manifest_sha256 "f23fddc597b9c2a7f30218ad77a99c333b61b58fa4742170862d8424312dcab7"
+    manifest_sha256 "7076bfb26323a67d592a7a7938b29ee722dadfc703c14197f2693d88748ed141"
     sha256 arm64_linux:  "c070cb47f251ffd18211bccd859be8e55600f97b4ec97945a83e01bf7a5e4a24"
     sha256 x86_64_linux: "2e46a447d9f7d7f248999f497480d425570b6de86c2da9a53c5f69d4646ae73c"
   end

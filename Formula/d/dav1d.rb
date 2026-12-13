@@ -7,7 +7,7 @@ class Dav1d < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "c6738c15b8babca1c68e7eab4743f66a6bbc0a47994d5d2d7e5976f08bca9af6"
+    manifest_sha256 "48c8ad95a194dc6dcc026b7eb263b8f937edd43a332d34bb49fff78b2f293445"
     sha256 cellar: :any, arm64_golden_gate: "824ec3f105944cdd7093689462715263a67e77c5ba1b40b9f89ad519389c5232"
     sha256 cellar: :any, arm64_tahoe:       "b6d59d5f336a5f3b053e5e4de4aecd17c0d6c2a6e38e116fa5803241f7af1019"
     sha256 cellar: :any, arm64_sequoia:     "fb6c682102acf636d05f80ce535e9dbc3963d3940051c27fb1c51dd526b4a125"
@@ -26,6 +26,8 @@ class Dav1d < Formula
     url "https://code.videolan.org/videolan/dav1d-test-data/raw/1.1.0/8-bit/data/00000000.ivf"
     sha256 "52b4351f9bc8a876c8f3c9afc403d9e90f319c1882bfe44667d41c8c6f5486f3"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

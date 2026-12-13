@@ -22,7 +22,7 @@ class EulerPy < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "a46cb5a629ca8c4081585b1caeb3d7b839048682c4ef854850ca3638d50140af"
+    manifest_sha256 "f629f57c3b3e8436377d5a35bf84f25c02a91809827084169c7a62fed82d70fa"
     sha256 cellar: :any_skip_relocation, all: "312c6131b3f8915132ccc76a74083c142034b90924665e6b4add191739d866fb"
   end
 

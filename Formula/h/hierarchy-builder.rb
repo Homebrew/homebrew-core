@@ -12,7 +12,7 @@ class HierarchyBuilder < Formula
   end
 
   bottle do
-    manifest_sha256 "8257c5d5d63f06ac6cebbdb9cb2080d2f6827684566f9733ef89d84ecd028457"
+    manifest_sha256 "0374052fa9495ce59626105f6db4eb790a8f8de8568534857260462e07d3b45d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69efdcc22c875f7f9234c7a79491c705018e83b6f3cf28e79af93ca119a768a3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4464bba3c6020b06f2eb340a2fa7cfc73c019f253dd5a1ecd1dbdf7e0502050c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "801af809d37c3ea190060f2375e07353808ba0beb14a73bd0c3bd40ada48bee4"

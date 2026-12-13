@@ -6,7 +6,7 @@ class CcConnect < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "5c9422a1ac680ecb3b44386f2bcba41408c4c9e42f88af6be88471f33eae5d8d"
+    manifest_sha256 "8079700413e370c5ddb92198cbc395148d8dab43e4ec40bbaf13e68cbbb5ea8d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cc9db9ebea0098f13a6f011080361a1df51629a60177953875c781cd424d932"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cc9db9ebea0098f13a6f011080361a1df51629a60177953875c781cd424d932"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9cc9db9ebea0098f13a6f011080361a1df51629a60177953875c781cd424d932"

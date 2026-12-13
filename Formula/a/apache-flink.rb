@@ -15,7 +15,7 @@ class ApacheFlink < Formula
   end
 
   bottle do
-    manifest_sha256 "ad23772f96d74f68dbe4bacfba027ba10d25e32541f52679c7aa708848486570"
+    manifest_sha256 "fd4cfd8d6b6f7190f4d1eb5a81dd1e0c6a80d21b262846ac06e660ffb9a1c887"
     sha256 cellar: :any_skip_relocation, all: "e001bfcaa59dff6e3c3063a8918db2cf20e3b4756c1a1db9f39e7bf1772c7290"
   end
 

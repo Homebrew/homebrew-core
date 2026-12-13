@@ -20,7 +20,7 @@ class Pipewire < Formula
   end
 
   bottle do
-    manifest_sha256 "ee48794fe643e7d02cb321471fbc9450ca1f724f25413cb70a1451f57c4e76ab"
+    manifest_sha256 "469d97bbe15ebc065f38784caa28597eb35af96793c44a3e09b0472d79367921"
     sha256 arm64_linux:  "cc383a4e3e151ad5844be9ad095a22c508e3ca75b36fc5f09ec2e10e88fd9cb8"
     sha256 x86_64_linux: "c9fea09d24edb3a836a7f88c2557414970825924ebf79768740cb6d6b9a7e14a"
   end
@@ -40,6 +40,8 @@ class Pipewire < Formula
   depends_on "pulseaudio"
   depends_on "readline"
   depends_on "systemd"
+
+  deny_network_access!
 
   def install
     args = %W[

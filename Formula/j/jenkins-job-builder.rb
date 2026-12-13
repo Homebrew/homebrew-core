@@ -10,7 +10,7 @@ class JenkinsJobBuilder < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b118da423d58c4a8356f592f3fdbc93d49ac773f31648b82ff1380dd1ec70780"
+    manifest_sha256 "c5c23a4b29827bede34058f6df1330f0201dea9bd6df4006df3db5a63214b60f"
     sha256 cellar: :any, arm64_golden_gate: "e60a6850e0b1e690498ed333fd5912ef464d97f0b0e8729d9b67ee7dccea74bf"
     sha256 cellar: :any, arm64_tahoe:       "5252ba6e9cfdeaef90e93bb0353e73ed942db04e3fc43b78443dae2d6944af94"
     sha256 cellar: :any, arm64_sequoia:     "c52170a844f943798a345c47be9b2d87f0d1d737043286bb2b689194748bde2c"
@@ -99,6 +99,8 @@ class JenkinsJobBuilder < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

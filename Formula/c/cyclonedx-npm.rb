@@ -6,7 +6,7 @@ class CyclonedxNpm < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "98b7c9d5cb5f1581ebf00dc5b35748cceb9f77987bb048369830f56b894b8da3"
+    manifest_sha256 "b163a79c53b0202f50c9de08b4e01a5a9e0d7f8b553fba703e40b352d0be74ba"
     sha256 cellar: :any_skip_relocation, all: "d5377c6571ed4e5a7f278eb2b9cdf944c300ca0aa525bf0695fe9e41aea2429b"
   end
 

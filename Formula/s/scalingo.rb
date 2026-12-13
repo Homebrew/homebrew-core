@@ -6,7 +6,7 @@ class Scalingo < Formula
   license "BSD-4-Clause"
 
   bottle do
-    manifest_sha256 "099a0396fdfe03d76c4762d88b31bb091c513d20aebcd830d9a25979069380b2"
+    manifest_sha256 "190fdbcac6a035535fb9a4aab66b1c029af909e1f0f7cc9d5a80c2b0203345cb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e4881cdba9b9ef940e096e4516daedda36079673dc2481676127c61f19c5e25"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e4881cdba9b9ef940e096e4516daedda36079673dc2481676127c61f19c5e25"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e4881cdba9b9ef940e096e4516daedda36079673dc2481676127c61f19c5e25"

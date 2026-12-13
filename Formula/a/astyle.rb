@@ -13,7 +13,7 @@ class Astyle < Formula
   end
 
   bottle do
-    manifest_sha256 "746a4596c3426f743fca6d64f8b5b7bd4157f542b638d4a82574cccf8dbdfd2a"
+    manifest_sha256 "7189077b8e5fd5916b9a61ba48e0b75a54b70e11270c86334f0c2167c08d9706"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4dbef0b0d99497060a7c590cacfe9cf19073c4c3db66b4c0c21b1df21e3a68f9"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "96dfcecb80abb174b063ea50fc81d6dc0961440ac07aee02acf1d9a644c72088"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "321b9aa1f37ba1c1ca718742ed8fea08dddea159025d327b98fb98e2513d989f"

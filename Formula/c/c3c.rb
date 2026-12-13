@@ -1,8 +1,8 @@
 class C3c < Formula
   desc "Compiler for the C3 language"
   homepage "https://c3-lang.org"
-  url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.6.tar.gz"
-  sha256 "ce2bd6e7658b480278e3a3af7c999b7a55d8a042c26446e9ea317f9357a8416b"
+  url "https://github.com/c3lang/c3c/archive/refs/tags/v0.8.7.tar.gz"
+  sha256 "c64184b324f956ebe9f5d0dc0bd508cf18f2053dec41fd4f0fb822efa872b4a3"
   license "LGPL-3.0-only"
   head "https://github.com/c3lang/c3c.git", branch: "master"
 
@@ -15,12 +15,12 @@ class C3c < Formula
   end
 
   bottle do
-    manifest_sha256 "44dc0d64bc4a292b8726ebf92bfade8c97e511149682605f90429732219f6d39"
-    sha256 cellar: :any, arm64_golden_gate: "8bece8a87917947f3821815e7ff002dce4f34fbdfe4ebb73ee69cb2c9d4827b0"
-    sha256 cellar: :any, arm64_tahoe:       "38f77fd82605e4fb6eb596ccf393f251191307b476272e0904d76dfeda6eadfe"
-    sha256 cellar: :any, arm64_sequoia:     "b9a906948e6036e5c51a13c7a48a9a9eb163b83bb0b57858c73129d6f0d7cd35"
-    sha256 cellar: :any, arm64_linux:       "4c84fcbd0f8a1f9bab6862165d0ba4884a14a027a19fc8bbf17d6056e1874c5b"
-    sha256 cellar: :any, x86_64_linux:      "502ac9ae489105aae5f3a0b4c3ae4956ae4ac3851acda10b0add9d1a52d656cf"
+    manifest_sha256 "6583f4274533fd2636c03f3527c87fd19d7c0a2a99a1821016c664d9f2824a5d"
+    sha256 cellar: :any, arm64_golden_gate: "3ae3a74f098eb31f0cf9187136d16a2132378de220e8b92881bd914f0dc75391"
+    sha256 cellar: :any, arm64_tahoe:       "63cece109b800dad71aa29571434cdea1ebc9ff5cc1bb12b0fd4ff278a36b37f"
+    sha256 cellar: :any, arm64_sequoia:     "ab6fef246133ad176ffd042bb32cb8a78fb8004caefbce350232ff426edd2f16"
+    sha256 cellar: :any, arm64_linux:       "633e277fd9e40efdc38253633caa8fcff670b2799821ea99d031038eeb607316"
+    sha256 cellar: :any, x86_64_linux:      "714c938bca984ad24734276d374a447d3414d5bb7cd78b2415f003196d45450c"
   end
 
   depends_on "cmake" => :build

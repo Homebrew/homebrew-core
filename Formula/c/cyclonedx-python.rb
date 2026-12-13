@@ -9,7 +9,7 @@ class CyclonedxPython < Formula
   head "https://github.com/CycloneDX/cyclonedx-python.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3d1cf9efcd2a20b0ab992d797135b2adb938a9751e18171a7084f799aa9fe0f6"
+    manifest_sha256 "9704c36fc6b2e8abba893c491c7d91a5bd3354e701ca51ce2c3317fc3fdcefc4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eda242dd04f43a6cd174ddf6df93b1f7d9c139eaefcb20b095874321f26432f3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6da249184fbd15ab46f995650aaea3777ca087bbf570d8d575177e6d7bdaf9f5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9f0f5e30fb3ed6b7e0db4b6ea96542bfe9d09176bee236f42bfbba740d6a68f"

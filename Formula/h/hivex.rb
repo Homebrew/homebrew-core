@@ -11,7 +11,7 @@ class Hivex < Formula
   end
 
   bottle do
-    manifest_sha256 "3df9236d2dc932c825ffe54808e960c118db7d4280dbf7bd3c47c76dc2d6a8d2"
+    manifest_sha256 "2b728bc678a8d953ef6cf6c43e1c1757df8b0aa284bbc0b6abf4fed998a58290"
     sha256 cellar: :any, arm64_golden_gate: "ec313383f3abcfd9db18115aab2ec3c08bb9a32b5d53a8de5203cb309b5df0b3"
     sha256 cellar: :any, arm64_tahoe:       "6ec959283aab6130e734d11baa35e53914136472ab4ae739647e58132b8b83ec"
     sha256 cellar: :any, arm64_sequoia:     "b17a4231f2db752ddb3c1a746a31f3b32cb0491ee0c71a12bebfa24647f64c9a"

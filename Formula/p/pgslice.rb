@@ -6,7 +6,7 @@ class Pgslice < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3b17e5cde401c2f619843336c69a07769f4eff2f1bfe29dce46e9254c2007b11"
+    manifest_sha256 "6d3dc4b4be45d97de9e10c4050446f4462a250ad10b8734412eb456a128435d6"
     sha256 cellar: :any,                 arm64_golden_gate: "94d04e1bf056a172dd0386bdc0cd13d2abce8079fbc7b01a56aa5dec0f5c6796"
     sha256 cellar: :any,                 arm64_tahoe:       "11819b8c5a090be57c1d7122e5fc3462159fb7190e1ca5610f7e7eb637f7bebe"
     sha256 cellar: :any,                 arm64_sequoia:     "8f8dba8973d4a01f2fe35dec6df26d676f87078d7ca8ea3d709a3c2166eedcf2"
@@ -37,6 +37,8 @@ class Pgslice < Formula
     url "https://rubygems.org/gems/cgi-0.5.1.gem"
     sha256 "e93fcafc69b8a934fe1e6146121fa35430efa8b4a4047c4893764067036f18e9"
   end
+
+  allow_network_access! :test
 
   def install
     ENV["GEM_HOME"] = libexec

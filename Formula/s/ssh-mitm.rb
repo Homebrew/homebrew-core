@@ -9,7 +9,7 @@ class SshMitm < Formula
   head "https://github.com/ssh-mitm/ssh-mitm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "21da1366d7144ea94eae3903ef764413a305e7073155bf2b7f3a4da9c8227aba"
+    manifest_sha256 "8953bcc6e39bc3f37422e8924f8523f5c544e08f8df7006888078456a4cd13d5"
     sha256 cellar: :any, arm64_golden_gate: "5dac6a46ac8ec89e69421034a7b747559a27d35e0394f52548eb691dd76c1031"
     sha256 cellar: :any, arm64_tahoe:       "1aaf11d39f39551470a4ac3edcbc541d5a403fe82d1ee605957374f99479765c"
     sha256 cellar: :any, arm64_sequoia:     "7417e6d87ac118477d31bd19744b134a89fef313d9cf636473d729431decbae6"
@@ -200,6 +200,8 @@ class SshMitm < Formula
     url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

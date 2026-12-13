@@ -32,7 +32,7 @@ class Luajit < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "36cf0b55ef63b1d4aa71bb22665f14f0a448c9fb20732e472f492e10ebb9cf01"
+    manifest_sha256 "c30c3d2a2d0c776481aa241d037c4370130752f51b1fd7ffd9fcd9ac452a48bb"
     sha256 cellar: :any, arm64_golden_gate: "2f48cd91c9b092238caf5157f828100e8ce9c0adb8e975b9d4e61cbba038c0ac"
     sha256 cellar: :any, arm64_tahoe:       "c02c6be3b1533e9bd210c4e568565244e70926712844d34ee4959ebbb2f40553"
     sha256 cellar: :any, arm64_sequoia:     "56d0af8b0c783ead751b593e39cb4cc9c330d6d03e5b703ce6fef60ed2da33af"

@@ -8,7 +8,7 @@ class Jmeter < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "2d8fe434f5485210ed68da8aff096acd588b823347393e58fbbea50db4b6b04c"
+    manifest_sha256 "4f3a5f22ea51fe88c47f8793240b71184cd65b24eb3ce1a497f501296c491ad8"
     sha256 cellar: :any_skip_relocation, all: "13c89a34f46a525ba7131741a8c7c8f0ea789ed231762b20ac6e5dc5f0757b04"
   end
 
@@ -18,6 +18,8 @@ class Jmeter < Formula
     url "https://search.maven.org/remotecontent?filepath=kg/apc/jmeter-plugins-manager/1.9/jmeter-plugins-manager-1.9.jar"
     sha256 "b74ea9f498ec90cb48ea2de4c19b71007f2b33a9c2808febaf7c32b35412c13d"
   end
+
+  deny_network_access!
 
   def install
     # Remove windows files

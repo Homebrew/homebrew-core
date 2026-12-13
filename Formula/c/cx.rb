@@ -6,7 +6,7 @@ class Cx < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6b46494b5c21b8a35e8a66eb0f1847a2f2470339fa38d08a711ec579f2e7503b"
+    manifest_sha256 "f297787a6b18a7dfa725c79871c3559de3b3a204455f075698a190ed3dd1c956"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10a95bc53493839f70cbf5ac9d2745502fb5e0ba8b654452066fe386f7cb8908"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f87adfe339988414669435ef66da03ec596bf36694bd347f9e505fac2acad098"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d7165f8c9e8a244613480742067067f5f3317194140afae61572a47948deb48"

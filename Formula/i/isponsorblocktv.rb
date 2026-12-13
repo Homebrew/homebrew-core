@@ -10,7 +10,7 @@ class Isponsorblocktv < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "8ebc2af94ac0a933e5f8e865d3442d0cb47c3b673c3b5adefa4932003d4a0d5a"
+    manifest_sha256 "a1cc6d1d5f96705b5ebc4820bb9e67907c9cb51c2e0ed358fff5b0a9c11fbb50"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f548572871a9ff20ab764bd34ca874cf58e7b488cfb4bd581683b69840d7a2bb"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23d30f76dd55f0f6a22a72e8f7395b940cc50908d6402094d7f0fb1e97ded098"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac52112fb78bc64acb29f104b84656529d008f94a2ca0e8e4db9efed6bfccf4d"
@@ -192,6 +192,8 @@ class Isponsorblocktv < Formula
     url "https://files.pythonhosted.org/packages/09/ea/34bb185645ecaa18d34e5883bffea71aa9bffbbb994634884e8b2f3ad0c4/zeroconf-0.150.0.tar.gz"
     sha256 "a5fe7feab1de6ef5e541e0a3d07e534fd91629b813fc27281593584100f63164"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

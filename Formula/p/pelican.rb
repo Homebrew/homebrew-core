@@ -10,7 +10,7 @@ class Pelican < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d14d59b214c9267b8ce677ee596aacbd38070849d92b1dbd62ecf78df42c6751"
+    manifest_sha256 "f4cb0234c4571fddfb26eaafe4ae71c1793771bd11475a38dd7f93272de59b07"
     sha256 cellar: :any, arm64_golden_gate: "e4d4b234a114e63ac7918f18c23c817c9a6061f3ed342b4ff162e68ecdc23d5b"
     sha256 cellar: :any, arm64_tahoe:       "2b256eeecbffe79c2402b59de863d0fc6aea32c53e4aa3b24e9ef9dbce3a7d04"
     sha256 cellar: :any, arm64_sequoia:     "d68daee02086b1576fd7c06e5638dd420109def37f5fba8817e153251c9dcaca"
@@ -107,6 +107,8 @@ class Pelican < Formula
     url "https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz"
     sha256 "99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

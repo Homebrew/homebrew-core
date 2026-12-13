@@ -6,7 +6,7 @@ class Jjui < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "012e3c09912ee8f19c45ac3cab58970cc1f639f9ff836db0ee1f325e8d055fa9"
+    manifest_sha256 "a84ccbb105a7f6422dd542140b921d12e979767354317926de9f9658a1b56e66"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23d6b6e4ec3b0b6d5d25527ed959e78616e33630f7dabee9598c7e1496f7e467"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23d6b6e4ec3b0b6d5d25527ed959e78616e33630f7dabee9598c7e1496f7e467"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "23d6b6e4ec3b0b6d5d25527ed959e78616e33630f7dabee9598c7e1496f7e467"

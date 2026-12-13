@@ -20,7 +20,7 @@ class Gyb < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "eff3f4040fdcb8ec4d48fb76ba01685b4a9ab9d9830a6df740f23ba943cdfd6b"
+    manifest_sha256 "ca048678e8534e9938f58a8fd6aacc844b6e7a8c7420391d1109cb0185164ad3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4e711d50350b9c96c23618cbed520d84b4ac789739a61da98cf8d2d8015677b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c632f45a0e07f4124765b6401a6405f5c9154d9e8472ea0def244f42bf80e97"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82323a0defbcc6eb96769588f4bf351d88baf2c16c230dfec66b31c14f2348f9"
@@ -141,6 +141,8 @@ class Gyb < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # change user config location from default of executable own path

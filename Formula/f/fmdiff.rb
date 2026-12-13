@@ -8,7 +8,7 @@ class Fmdiff < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "53bcce0f206af373b744c144de6963b551d5620522e03c913a2e67a0051f444a"
+    manifest_sha256 "ceacbb526c555cf4b9b85ea275d98c18fb5e9f13ac118f306bbe6c719b6ee14d"
     sha256 cellar: :any_skip_relocation, all: "a2f4d1e3f09bde0fd9d7e7e146bf4f0709f94b67150a54991ff10959f85fa22a"
   end
 

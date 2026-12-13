@@ -7,7 +7,7 @@ class Fricas < Formula
   revision 2
 
   bottle do
-    manifest_sha256 "1346de6839d6aa39ef93eadcb8a004e5c467befe3a861d784fa989304803610b"
+    manifest_sha256 "b6a150bf011020cf9109ec78fb65d7b8818e74a30ab6bfbd6f02bd0c049362d1"
     sha256 cellar: :any, arm64_golden_gate: "3190bd494c72564670997fb5e8dbcc3a45b52ed3703784281320e8d7ece637e6"
     sha256 cellar: :any, arm64_tahoe:       "1ee180fd59d71d3e580ff9c68e0a05c43b7aaaf72b89fd66c52a53b3a18c2088"
     sha256 cellar: :any, arm64_sequoia:     "e5c2e0224d9cbb1a7262ab3ccf67b4596e85b2bec6cf7bbe1a79e826a14fcf6c"

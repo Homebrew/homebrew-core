@@ -2,16 +2,17 @@ class Gstreamer < Formula
   desc "Development framework for multimedia applications"
   homepage "https://gstreamer.freedesktop.org/"
   license all_of: ["LGPL-2.0-or-later", "LGPL-2.1-or-later", "MIT"]
+  revision 1
   compatibility_version 1
 
   stable do
-    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.9/gstreamer-1.28.9.tar.bz2"
-    sha256 "6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7"
+    url "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/archive/1.28.10/gstreamer-1.28.10.tar.bz2"
+    sha256 "f641245d0227deaf1ca4f257f53084e05a78ba5dce2b460dde7d6eb8a9c2ede2"
 
     # When updating this resource, use the tag that matches the GStreamer version.
     resource "rs" do
-      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.9/gst-plugins-rs-gstreamer-1.28.9.tar.bz2"
-      sha256 "e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1"
+      url "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-1.28.10/gst-plugins-rs-gstreamer-1.28.10.tar.bz2"
+      sha256 "117927484ab7531073276b374d0269c1ed7e2d3ccbd461dfcdcf9f64001a8833"
 
       livecheck do
         formula :parent
@@ -25,12 +26,12 @@ class Gstreamer < Formula
   end
 
   bottle do
-    manifest_sha256 "70821979d571ebc96a7a4d3433eca75893e0f32d6c4efd2263b5654763c7bcdc"
-    sha256 arm64_golden_gate: "496d3bb3aaa971637f9fc5d541e1c595b8c25453537dc9f125f5fe3281b499e6"
-    sha256 arm64_tahoe:       "a20f45ed31059eacd962fbbb1e5e28a195fe149a70115e51d3018fa58f197e79"
-    sha256 arm64_sequoia:     "1b23e3d429d32411476efe6fb0e69be45201e2a661eac5a0a3d3370a1937b7ae"
-    sha256 arm64_linux:       "1a92586fc41439d2ea22b56e34572ec38ffd9a0f6f8faaf1f0f0ae156c68967f"
-    sha256 x86_64_linux:      "735e4353792077b684c332348528baa8f4a87b5bd0e2db2303bd9910a9b83477"
+    manifest_sha256 "89e26e1fae16e5c3cf09bbd56dcc7049296e33cefc00cd64da6904b92866ebcf"
+    sha256 arm64_golden_gate: "bfce0d88ed2e300b6e2092dd21fbfce5ae5920e6355b0387c599fa1c4be2a74c"
+    sha256 arm64_tahoe:       "24aa13704197e593c63cde97759193694af2faa8a6e6e9cd2f926ca359a9cb69"
+    sha256 arm64_sequoia:     "a8d5e8cc69cbac3a9f9d5d4acc8042735ae9d9a670e30754a27aedde55841b35"
+    sha256 arm64_linux:       "fdc9e4e039accffa1b46497ce786b784dd0c6622c5a03609a31014b41014879e"
+    sha256 x86_64_linux:      "8368b82990f4c61e0004b937461199bb43acbc5a22c94907c58e9df5dda53221"
   end
 
   head do

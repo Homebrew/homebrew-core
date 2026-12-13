@@ -7,7 +7,7 @@ class Flow < Formula
   head "https://github.com/meta/flow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0ffd4dda586f82743c669bedc14c0c9b08c8e20956795cb437ac5378ff5b2388"
+    manifest_sha256 "4d82b832b60355320591e9a5d78b2a8a6370a4cc49490ea87ae345be4e1cabab"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a03ec1d7f5114677286d41140fedfca5a5c4fbcdebe0a76cad6e28e61f70a39d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dda6919a2b4e90aed3e6696f32da360241689962435e3bef445b0b6787f73c43"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d59438bf2966fcdfabbdd81e6016c745c0c9c0c3f178891d231a5325a467af4"

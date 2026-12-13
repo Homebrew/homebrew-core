@@ -1,9 +1,9 @@
 class Freeswitch < Formula
   desc "Telephony platform to route various communication protocols"
   homepage "https://freeswitch.org"
-  url "https://files.freeswitch.org/releases/freeswitch/freeswitch-1.11.4.-release.tar.gz"
-  version "1.11.4"
-  sha256 "981582e8a1b2ec1424314a4321f7e6e504911e9785bd1a3ddccefabd7c5403f9"
+  url "https://files.freeswitch.org/releases/freeswitch/freeswitch-1.11.5.-release.tar.gz"
+  version "1.11.5"
+  sha256 "dafd95e7b8cf390c82f7fcea7171e4b12da526fffe9c67489d88023f24418359"
   license all_of: [
     "MPL-1.1",
     "LGPL-2.1-only", # spandsp
@@ -16,12 +16,12 @@ class Freeswitch < Formula
   end
 
   bottle do
-    manifest_sha256 "f011e5193938352520f52988666eba3feda2708f7eb164f2dde83b49ddc7e8e5"
-    sha256 arm64_golden_gate: "5fd319a2da6039225a872dde62e7b7f0a353987f2d8dcfd7bfdfddb5785bc698"
-    sha256 arm64_tahoe:       "9288f91320436552d468af928717f050d87db91e54ef63d7cb520544ad82b571"
-    sha256 arm64_sequoia:     "da74f8944749ecc9d22c7303d60c46b77c5fcbeea64b203df4d4f23369d8f84d"
-    sha256 arm64_linux:       "1ddef8df0f8a98ebe327f3d3bbceef0a1922aa776fb5f0cc6193e8c1556a6168"
-    sha256 x86_64_linux:      "a069adb72286678e51e3e9b40996b6c335fc810d25f79a95be79bd67109f3854"
+    manifest_sha256 "57b9c9b93dbdaecaf72e54a33c8d693ed14be5738a689c44dcf79aefb06445f8"
+    sha256 arm64_golden_gate: "853f1ca344b86ff7e14863528b5a2491745ec2db5927e865330ec9eeb4ee7bec"
+    sha256 arm64_tahoe:       "f08f90ae46db89c4dfe8af0866d9674ea00167933099fe4bbadf07a750d7a88f"
+    sha256 arm64_sequoia:     "ad2a5148f384f029e4a602f4296f287b94996b165e4d5255552701c7429d2ade"
+    sha256 arm64_linux:       "d71c7e6cd5b51894d2b89d0ceedb06d223f1a1446765333d1c3aba7dcbb7a307"
+    sha256 x86_64_linux:      "1c8554fd6625c00820fb8a4b1eebe27e7a6028eac5bf1f2453950937f00eb8a3"
   end
 
   depends_on "autoconf" => :build # for `spandsp`
@@ -49,6 +49,7 @@ class Freeswitch < Formula
   depends_on "speex"
   depends_on "speexdsp"
   depends_on "sqlite"
+  depends_on "srtp"
 
   uses_from_macos "curl"
   uses_from_macos "libedit"

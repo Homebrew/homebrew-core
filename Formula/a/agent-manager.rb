@@ -12,7 +12,7 @@ class AgentManager < Formula
   end
 
   bottle do
-    manifest_sha256 "552aae4c22e69879cc5f57e08f1f3819a631768f2a1d6100ca0969c0966aacbd"
+    manifest_sha256 "e72b75443c19ff4a6d8ce195dca55e904c1aaba1a77ece7c7b45cf7bbea4d3c9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b03900d2c4e0ad4b79bd79c0078f41093b4e972ef103e08586fd15a2442dbe0f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21b2ae7dc46c22a9bd4a29fd25f57416f336642481b94aff7d7fba85327f27c4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9d2efe58776c09413540f6850217207b2244a8588e88dd8771f643bf3ca4432"

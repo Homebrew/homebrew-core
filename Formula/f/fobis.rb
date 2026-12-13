@@ -8,7 +8,7 @@ class Fobis < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "6feebe301441f2ae984349f48495d75aaf6b4a5b348b45d727dfd25450e4dce4"
+    manifest_sha256 "0153e625d1c74fbfe9afda76e490f98796a5359bf5472c9257cb37d3c0a35af1"
     sha256 cellar: :any_skip_relocation, all: "41770836ebd46b95bf9cc60d49896f389b893b7371e91f086430026874bcccc0"
   end
 
@@ -53,6 +53,8 @@ class Fobis < Formula
     url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
     sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

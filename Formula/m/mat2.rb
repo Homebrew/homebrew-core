@@ -12,7 +12,7 @@ class Mat2 < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6479d85295cb9d0710134139458e8f76aaeb567539122b1035f394401a166d26"
+    manifest_sha256 "da692f317dd31e3d2df0e696d63cf93b82a91505bacd39ea3567070789d44901"
     sha256 cellar: :any_skip_relocation, all: "a719f021ce410189759f2b39c86a8aa6cfb591d5783f0ea5fb2e82fde90d9732"
   end
 
@@ -31,6 +31,8 @@ class Mat2 < Formula
     url "https://files.pythonhosted.org/packages/df/70/1675da133ea92227da41bf5b24e1c66be597ff736a1533ade41da986852f/mutagen-1.48.1.tar.gz"
     sha256 "8f95637ab9f6f305cec6bd1294e197debe207998e3e068596563c74f86b0a173"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

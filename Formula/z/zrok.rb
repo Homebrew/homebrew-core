@@ -1,19 +1,19 @@
 class Zrok < Formula
   desc "Geo-scale, next-generation sharing platform built on top of OpenZiti"
   homepage "https://zrok.io"
-  url "https://github.com/openziti/zrok/releases/download/v2.0.11/source-v2.0.11.tar.gz"
-  sha256 "e635462229fcb8be6710f4858e290367ebec279a54f5cdd6832cd398f745b61e"
+  url "https://github.com/openziti/zrok/releases/download/v2.0.12/source-v2.0.12.tar.gz"
+  sha256 "764ea725f5d9e0e6d4f408b6f979c4946f4f39c91cd1b7ed7168e341eb323cda"
   # The main license is Apache-2.0. ACKNOWLEDGEMENTS.md lists licenses for parts of code
   license all_of: ["Apache-2.0", "BSD-3-Clause", "MIT"]
   head "https://github.com/openziti/zrok.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0e6c67e45d94b116f2cb4e831540c68ab72db34865f542e512935561fe4a2eee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b60d3864962c87a0da559fa9c2c2aa4828349aafcbefb63f88b3f98165ba6c8a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf42681f2c23e609dacd33a1f9221ff83142f73dc3ab275bbfb3b2a37ed88080"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "afc86526d636753f8a06ab89388a60289d48d64659ea5bed149fda85680a3818"
-    sha256 cellar: :any,                 arm64_linux:       "4dd33e51f5b65539ed073877b7cdc7bc81d6747eb7912e95c5695a57369ca711"
-    sha256 cellar: :any,                 x86_64_linux:      "c7dfd1f11cfe8e99fa24fc3ffa1c71a3758766ce0452177f34bd252123820a7f"
+    manifest_sha256 "162f4984b452a1298dd3821c6a6d9e935f5443f4c0e7c9e10086f0d000f226a6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c6f628b2770433b397e001435398a6d431491686d46ddc7f9e2e3b6ccd26313"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf34445b11e4f4777df7af075feeba1c4c2405cde639781813533e9136be7a96"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e2caf4057ecc8007a851846949e84e362175f74543f36be02330feb5a92fc19"
+    sha256 cellar: :any,                 arm64_linux:       "74d85d570077ceadfe4e22956410d2d5ef2b471c7ec79275f08c297525edd74f"
+    sha256 cellar: :any,                 x86_64_linux:      "afe1bb06701c661438f6a8a0abd68fbee13ce2371171585005ff6c770c761fc2"
   end
 
   depends_on "go" => :build

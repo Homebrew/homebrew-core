@@ -1,8 +1,8 @@
 class Bbtools < Formula
   desc "Brian Bushnell's tools for manipulating reads"
   homepage "https://bbmap.org/"
-  url "https://downloads.sourceforge.net/bbmap/BBMap_40.06.tar.gz"
-  sha256 "672aa3409168bcd8877b781abb80d324bd05375cbea7f447d0b8759638699472"
+  url "https://downloads.sourceforge.net/bbmap/BBMap_40.07.tar.gz"
+  sha256 "826b65ae795d7fdc35b5fd87efd2f01156709f50a9136a7ffd1878ca000ee963"
   license "BSD-3-Clause"
 
   # Check for the patched versions
@@ -12,12 +12,12 @@ class Bbtools < Formula
   end
 
   bottle do
-    manifest_sha256 "1ecfb3fad13e8a98669ae1a9540eee7fec47bf4d43eafe607fa39e987a091dfc"
-    sha256 cellar: :any, arm64_golden_gate: "7452fce62e08c0ef7a8dfa52ad9fba3c5a14c0cb25033b05e957911d9a76a763"
-    sha256 cellar: :any, arm64_tahoe:       "688f314ea90cba27ac3f215ebaa18243e098c54491f1014702d79bcf477b379d"
-    sha256 cellar: :any, arm64_sequoia:     "e1293ae2798c90a89d4f7aa3877ac2ec70d80898f73d730f3e5c1b878b485dab"
-    sha256 cellar: :any, arm64_linux:       "fc597aecf31a097340a84e0f1ea990afb06a3ce5daf2ee4a985f22b6c2660fe8"
-    sha256 cellar: :any, x86_64_linux:      "03c3e581b87baee5ecceffa2ec54bb84c1471591b78ee373de1a5b9b48e62520"
+    manifest_sha256 "b754ecebddef51d1b9457680fec6d0691aa972916d0d3e10e72a067d3db9e6ad"
+    sha256 cellar: :any, arm64_golden_gate: "f4c457626b1b901efc3b6e5ca974f87a44b6940f95f68763fe5fcae04da27af3"
+    sha256 cellar: :any, arm64_tahoe:       "5d350b2fd88eb8a27dba86020bd41d8eb23de8cd8eadf4e0b7b116abe2ed642f"
+    sha256 cellar: :any, arm64_sequoia:     "511a7dc7324731e85051812b7d1fb3ea2b4ca98d139102242316eab1887d94a6"
+    sha256 cellar: :any, arm64_linux:       "a1abbf7db16087030f6554c4688db87edcc66dad074cd9556a4bda80b39b0019"
+    sha256 cellar: :any, x86_64_linux:      "fcb1aabbbaa0aa807ef69c3c2c60cd40b2f7ca3ea8a2d9718e69bc5649a70250"
   end
 
   depends_on "openjdk"

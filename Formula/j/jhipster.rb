@@ -17,6 +17,8 @@ class Jhipster < Formula
   depends_on "node"
   depends_on "openjdk"
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install libexec.glob("bin/*")

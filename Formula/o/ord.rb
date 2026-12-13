@@ -1,18 +1,18 @@
 class Ord < Formula
   desc "Index, block explorer, and command-line wallet"
   homepage "https://ordinals.com/"
-  url "https://github.com/ordinals/ord/archive/refs/tags/0.29.1.tar.gz"
-  sha256 "58aae0aa6bce2cb022de51a9c0e36d4185945eabfb202e764bf1230aa564cefd"
+  url "https://github.com/ordinals/ord/archive/refs/tags/0.29.2.tar.gz"
+  sha256 "2b6f9d1e3d6ea57d7f2f13316cb1a0e2727366d2202d26198ae188ed7b70500b"
   license "CC0-1.0"
   head "https://github.com/ordinals/ord.git", branch: "master"
 
   bottle do
-    manifest_sha256 "69611eb7201b5b1552bfa19ea5f0b347ec17192fe02a9ad37158d4c532bfd501"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "feb807887702429fd13df6bf5200a3d40b81661f036e3cf39e63e19401e45040"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bcaa804722edf48ae2ea0168957fb27013f1c7e4ddfff7d11997b7d97a7a7baa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2648d262b9c0bf85ae5a027480b038a23c351dff1ff5040bc6160433410996d"
-    sha256 cellar: :any,                 arm64_linux:       "f909eef225c193c254758e71bd0d2d760d0109e486b96b9cbc5cb9617520022e"
-    sha256 cellar: :any,                 x86_64_linux:      "88812edfe4feef99ab05c792b004c1b103dbe91816c173a970e55fb4dd7b74c3"
+    manifest_sha256 "645893a8aa4db98c6cc452d3dc678fa42f7b8f92ea2ce4ef2ffad1086fe789bd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4daed86440f21d840755a65ed4e328443e854f65c1df07f1cfcc35bb24559af7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2debcfe1714242d775964fd596d37001df6028f2ebf48438afd5590a3570c6c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "57ed367cb23158f70375e26404ae38a7c123d054a64d89dbf74a66684ba72315"
+    sha256 cellar: :any,                 arm64_linux:       "a7e79491b296fb6ffcdcdca5197c5b275e9ce575c5aeaab180f99ea7f38451fe"
+    sha256 cellar: :any,                 x86_64_linux:      "70cd6ecc3370776077e881a5acb06c0004442552ff417e97a982cf27566c3158"
   end
 
   depends_on "pkgconf" => :build

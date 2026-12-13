@@ -1,23 +1,25 @@
 class Faac < Formula
-  desc "ISO AAC audio encoder"
+  desc "ISO AAC audio encoder and decoder suite with MP4 muxer and resampler"
   homepage "https://freewareadvancedaudio.github.io"
-  url "https://github.com/FreewareAdvancedAudio/faac/archive/refs/tags/faac-2.2.tar.gz"
-  sha256 "a93963573907c83e26e8cfabbf80d3a9c360f06ea4ecf1ea6cb74a202494d8d9"
+  url "https://github.com/FreewareAdvancedAudio/faac/archive/refs/tags/faac-3.0.1.tar.gz"
+  sha256 "add89f93bbbbe3b7df3c17124719853b47dc3ae1f07afc35bd57ecc2816044a9"
   license "LGPL-2.1-or-later"
-  compatibility_version 3
+  compatibility_version 4
   head "https://github.com/FreewareAdvancedAudio/faac.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0f3b07315a3662f85077bea5a55f282b4354ac987a5d56c5db3c53cf184707cb"
-    sha256 cellar: :any, arm64_golden_gate: "73cdcc4e8d2070975401d05242081e54c6b1f08e30e07c1a994177367af07342"
-    sha256 cellar: :any, arm64_tahoe:       "2e8407cca363bf76535a0cc71a2a705655eb6b8ebf5855a9e791b039b94eb0a8"
-    sha256 cellar: :any, arm64_sequoia:     "4cc581a53c9602b258a29b07723b453e884d85e0b82dc7f756563317f54d6305"
-    sha256 cellar: :any, arm64_linux:       "22d9ba59a47291063e0acd09bbd20fd4ddf4115708b6b9e2f8a94b985535916b"
-    sha256 cellar: :any, x86_64_linux:      "843f94b10755fef5317b0f31ac021632c4ce8f9e71bd6152e4cd70c27c7f6fb6"
+    manifest_sha256 "b6ed89853a73c33c21dd2a9008bdbbeb8e3ef3a7a2ffa34d6ce6e0b4b29ded79"
+    sha256 cellar: :any, arm64_golden_gate: "e026cbc635a4131b28c12a91fdaee4523ba69ad22c01725d58b2d1ece831dfbe"
+    sha256 cellar: :any, arm64_tahoe:       "7a409f96b219101f7fab0018b887704f5a79715d2c2667ded638ac01a03cbdd8"
+    sha256 cellar: :any, arm64_sequoia:     "10a2c567b30d93dd373d6455a991987c753b95383a1fd593493837af51ea0b56"
+    sha256 cellar: :any, arm64_linux:       "a292496664ddcbbbfed4ece3c03d7e210429837757e72c62a8e874697c5579e1"
+    sha256 cellar: :any, x86_64_linux:      "a6ffaf7f36d957f695b586cd71eaf69c7f6f956dea1e998368f021c2b66a22e5"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
+
+  link_overwrite "bin/faad", "share/man/man1/faad.1"
 
   deny_network_access!
 
@@ -28,7 +30,16 @@ class Faac < Formula
   end
 
   test do
-    system bin/"faac", test_fixtures("test.mp3"), "-P", "-o", "test.m4a"
-    assert_path_exists testpath/"test.m4a"
+    cp test_fixtures("test.wav"), testpath/"in.wav"
+    system bin/"faac", "-b", "32", "in.wav", "-o", "out.m4a"
+    assert_path_exists testpath/"out.m4a"
+
+    system bin/"faad", "-o", "back.wav", "out.m4a"
+    assert_path_exists testpath/"back.wav"
+
+    system bin/"faam", "info", "out.m4a"
+
+    system bin/"faar", "-r", "48000", "in.wav", "re.wav"
+    assert_path_exists testpath/"re.wav"
   end
 end

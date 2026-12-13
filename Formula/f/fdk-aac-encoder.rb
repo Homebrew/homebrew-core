@@ -6,7 +6,7 @@ class FdkAacEncoder < Formula
   license "Zlib"
 
   bottle do
-    manifest_sha256 "3c133519366da180f1462bdd29e0839920e6b937301f14d04e0ef836f82651ee"
+    manifest_sha256 "315c7efe1ead0b65a1ba0c79395474af8d9c51023714ae9f4e62a7a2c7747221"
     sha256 cellar: :any, arm64_tahoe:   "f1c1fa5d09f586ff7e3f04ef45245f493528edb401ce03e83f85eac867f5a7fd"
     sha256 cellar: :any, arm64_sequoia: "0ae138a3038c2e26515b4dc174562beb546fcd2e521dbccb1cd0f1f71ead14a0"
     sha256 cellar: :any, arm64_sonoma:  "368665916e8f662bf0ae024e7b2f0ae156e8b6af164043bcb2726bc88f909563"

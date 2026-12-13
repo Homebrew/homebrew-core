@@ -1,18 +1,18 @@
 class OpenCodeReview < Formula
   desc "AI-powered code review tool with deterministic pipelines and an LLM agent"
   homepage "https://open-codereview.ai"
-  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.9.tar.gz"
-  sha256 "ce12b3c8e40e4e16e8a14d2455a2a80e1086a7d857274ffd166a9f17549a5c02"
+  url "https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.12.tar.gz"
+  sha256 "a9e071b610d6e3bd5889eb13c9528481f0c10a2c8b01e2f265446eac96468c1a"
   license "Apache-2.0"
   head "https://github.com/alibaba/open-code-review.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2bbb31123fb16061337348298e82610e9d13bf5ad53c36116fa41a93850b66a4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "118f0ba0f80d570bc92646d210da84e793fe4468de278aabbe31a5cacaa7d98d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "118f0ba0f80d570bc92646d210da84e793fe4468de278aabbe31a5cacaa7d98d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "118f0ba0f80d570bc92646d210da84e793fe4468de278aabbe31a5cacaa7d98d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "576a3dd441ca76b999cded94b93d2bb0cc10c089dd5c84b7b66462c7c8a83709"
-    sha256 cellar: :any,                 x86_64_linux:      "e24f54cbb5bbb597e2b5a8c4fec765cbde7ab62c1430fbc15f37ba645dde134f"
+    manifest_sha256 "6622d69e1dac0ebea6a368afd10fc94dc9bbe4e6f52d33138225f1dd68afd364"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a73e917de954c9e53b61d7b5c7fa5d0e826b9670f57ca1a786575162a79b9af6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a73e917de954c9e53b61d7b5c7fa5d0e826b9670f57ca1a786575162a79b9af6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a73e917de954c9e53b61d7b5c7fa5d0e826b9670f57ca1a786575162a79b9af6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e44981a9d41b07a8e0679577b431052f1bb689d7b3a88a8e66868c73f98195b3"
+    sha256 cellar: :any,                 x86_64_linux:      "9bb606756e7bf7cd18dc33c452957c43103d764d51266550c1157c1bec293b1d"
   end
 
   depends_on "go" => :build

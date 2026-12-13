@@ -12,7 +12,7 @@ class WithReadline < Formula
   end
 
   bottle do
-    manifest_sha256 "314b417529043b0aff555170a3f812c0d35fb2dcece08fb9fb91bd85f723391e"
+    manifest_sha256 "316d539e32d2c6d941ff2e7564a25914c89e320ee396f0df559cf6330c51aaf0"
     sha256 cellar: :any,                 arm64_golden_gate: "672ee952f588ab8a251823b42b6a6a985db69d60790de09d384bff2dd749dac6"
     sha256 cellar: :any,                 arm64_tahoe:       "ea58369604289993c9794f0da96a40acea67e31660a6cd5f2b1ee0c86c5cde07"
     sha256 cellar: :any,                 arm64_sequoia:     "64699e89e796bf016bb6754677c5a76f881111becdbbea0ae532de8e9f398932"

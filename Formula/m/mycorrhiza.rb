@@ -7,7 +7,7 @@ class Mycorrhiza < Formula
   head "https://github.com/bouncepaw/mycorrhiza.git", branch: "master"
 
   bottle do
-    manifest_sha256 "905363550ef8c4e73f4c9c58170e2ea8b5ae623db50dfcb9594f9aa07efdf1e2"
+    manifest_sha256 "9aa5d38c89efc1858f7615d108d4c4f99233a2c3e7ca6f4e7cda1f55d851d3ee"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4793a43336385ab17b3e57356198492541d267afeab9effa897591055da25ad7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "305b4bcf27284fa0e77456a114983758ae166bd08c189ab653dd9acec4fdf6e2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b21a786e23b479f2aa495edcedb45dba1e23ad103d7d6af07aabb904bfa6159a"

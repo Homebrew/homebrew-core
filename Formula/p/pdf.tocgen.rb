@@ -10,7 +10,7 @@ class PdfTocgen < Formula
   head "https://github.com/Krasjet/pdf.tocgen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a39251087bffc0e56fd7fa4b36023a2d84c161ca382a1bc586641f7acde176e5"
+    manifest_sha256 "bf55ed990fb32b858e54b1f58c0e8a28bca5b32659c0335f3b60add72f4c53b9"
     sha256 cellar: :any_skip_relocation, all: "5fb44acf3659163c7de0e1e69ee6b809da266b5dfce1c77961ad4ec1a67589bf"
   end
 
@@ -38,6 +38,8 @@ class PdfTocgen < Formula
     url "https://raw.githubusercontent.com/Krasjet/pdf.tocgen/refs/heads/master/spec/files/level2.toc"
     sha256 "b32649c6c86738542720fcfb9eaa3f1dff0b50b27865ee9c1558271010508bf1"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

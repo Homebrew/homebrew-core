@@ -12,7 +12,7 @@ class Bismark < Formula
   end
 
   bottle do
-    manifest_sha256 "c8838d42813cc801c23f7f610d66d7929b01ab8fdc91f32e6037f80ce643e80e"
+    manifest_sha256 "1344a9ae2d24ea70351147ae9de91fff8bc71748547a20b0c2311f28f5ae9e3d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "592f9fc422436137bb26273aa36bf7b0851e041f901a5adedeeda720a91245c3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba5f61620432375f5dfec8588cd59fcfa391375cc74a932d631b43ca4d132ee5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7afa7542066861d3fb58bc727320fc73f7e06ef9dc69370918ebf29ab3456095"

@@ -16,6 +16,12 @@ class Officecli < Formula
 
   depends_on "dotnet@10"
 
+  deny_network_access!
+
+  def fetch
+    system "dotnet", "restore", "src/officecli/officecli.csproj", "--use-current-runtime"
+  end
+
   def install
     # .NET named mutexes need `XDG_RUNTIME_DIR` (or `USER`) on Linux, which build containers may lack
     ENV["XDG_RUNTIME_DIR"] = buildpath
@@ -25,6 +31,7 @@ class Officecli < Formula
       --configuration Release
       --framework net#{dotnet.version.major_minor}
       --output #{libexec}
+      --no-restore
       --no-self-contained
       --use-current-runtime
       -p:PublishTrimmed=false

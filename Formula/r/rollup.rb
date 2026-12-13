@@ -1,20 +1,22 @@
 class Rollup < Formula
   desc "Next-generation ES module bundler"
   homepage "https://rollupjs.org/"
-  url "https://registry.npmjs.org/rollup/-/rollup-4.70.0.tgz"
-  sha256 "2e7c4db498e6c24eba92dc179951bd7a5ba8512474d78241ef35debca546345c"
+  url "https://registry.npmjs.org/rollup/-/rollup-4.70.2.tgz"
+  sha256 "717a9c2e3eb4dc84cd4e4584eee543978bf10d02cd792f94b1b9c053befa8c66"
   license all_of: ["ISC", "MIT"]
 
   bottle do
-    manifest_sha256 "feffa23f727446de62abcddb9d076a0fd8c7950950cdfa4105456b55769ee0d5"
-    sha256 cellar: :any,                 arm64_golden_gate: "82b2298b08cd071cfc623d4849f9f60908137b413421d75a2e07af9dda32a130"
-    sha256 cellar: :any,                 arm64_tahoe:       "82b2298b08cd071cfc623d4849f9f60908137b413421d75a2e07af9dda32a130"
-    sha256 cellar: :any,                 arm64_sequoia:     "82b2298b08cd071cfc623d4849f9f60908137b413421d75a2e07af9dda32a130"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "30017180db76ebb35f75df0859607b0003193df560be8fcce0889508d4c4b0d1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ae161df45796e04b407c4a6eefd38591bef210e56b9f84139b8ad5f791c19f38"
+    manifest_sha256 "22a685890f1a4eef02e52e32ceef1c098fbe3c560e01972a5ff79e1baceb447b"
+    sha256 cellar: :any,                 arm64_golden_gate: "778a726b8e21a6a89dfbcd42cf1ad4cbdd53a2283854bb77e9fca83c54011f1f"
+    sha256 cellar: :any,                 arm64_tahoe:       "778a726b8e21a6a89dfbcd42cf1ad4cbdd53a2283854bb77e9fca83c54011f1f"
+    sha256 cellar: :any,                 arm64_sequoia:     "778a726b8e21a6a89dfbcd42cf1ad4cbdd53a2283854bb77e9fca83c54011f1f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a36158ef52b14405b8342cc000ba7622b712481b63cccc933f3eb8bf0ba0e9f0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "92697ecc7c66a200e891a1938e822e7efdce3803b9c91b820fc7c9b664572f2f"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

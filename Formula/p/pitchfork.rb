@@ -48,10 +48,9 @@ class Pitchfork < Formula
     assert_match 'ready_output = "brewed"', config
 
     port = free_port
-    pid = spawn bin/"pitchfork", "supervisor", "run", "--web-port", port.to_s
-    sleep 1
-    assert_match "<title>Pitchfork</title>", shell_output("curl -s http://127.0.0.1:#{port}")
-  ensure
-    Process.kill("TERM", pid) if pid
+    with_test_process(bin/"pitchfork", "supervisor", "run", "--web-port", port.to_s) do
+      sleep 1
+      assert_match "<title>Pitchfork</title>", shell_output("curl -s http://127.0.0.1:#{port}")
+    end
   end
 end

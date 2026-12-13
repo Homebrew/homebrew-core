@@ -9,7 +9,7 @@ class MoodleDl < Formula
   revision 14
 
   bottle do
-    manifest_sha256 "1ef9deefb5dafbd66d137a432df3632789aa7e37306ce5785dd34068ebea9823"
+    manifest_sha256 "bfec068ee786e13ea0859b476e37eb00cbcab6d4e2fb5dca3ada91e4267b6f36"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4efabee3ce54df573d8a94757e5d06651a0977d25e78071ad750cfbf9c5fed4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "239c283d849d5ccc486aa277c1c53427bbf471bd642a239d7a898ac4a61517bf"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58ad6896a227beafe6e1565cca27eddb034dd66a056274ec5b90f2ec9163fae3"
@@ -141,6 +141,8 @@ class MoodleDl < Formula
     url "https://files.pythonhosted.org/packages/1e/e0/832fa4ca334b766a06933a196066edc3dba37cdb6f14cd98d59bcc69a4b4/yt_dlp-2026.8.19.tar.gz"
     sha256 "9e213e48cea35c66b378e4447903f118f6392a5fa380a2b6d7070ec86f4e0af1"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

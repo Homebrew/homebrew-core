@@ -6,7 +6,7 @@ class GiteaRunner < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "426fca9cf64dd6ff62ca9abf86448cae6154c42fb9dc0e074f14c6cf37590300"
+    manifest_sha256 "b7b2a7da4c8b8d9d7deeada870c75acc1e3c2f72155e7db80ca22f5a8dcc87de"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e4b06dbadbf00158ddfff504fa33a03ac23ef0fcf2b11dfce461bd90b6f87e6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "549e09a9be7fd890fed5b798debadcf9360c899ec28e594201fcacb376e24647"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d833c1b507345571872742952d6383ec4b19d4b18aa4601a3122b2114ab90e6"

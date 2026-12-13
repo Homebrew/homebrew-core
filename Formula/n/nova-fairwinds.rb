@@ -1,18 +1,18 @@
 class NovaFairwinds < Formula
   desc "Find outdated or deprecated Helm charts running in your cluster"
   homepage "https://github.com/FairwindsOps/nova"
-  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.12.4.tar.gz"
-  sha256 "0bb556e6aeb26a18c81d0b3dae7804b7c9aafc2ae2b5155b028de5a55e697261"
+  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.12.5.tar.gz"
+  sha256 "f36deefe22a9bb44a7cfe1dbdaed77c9f9441beb18b5e8ef49eabf5655b39a99"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/nova.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6d86b17098aeee5eec9636c9c56766ca5daa8bfa81ee71575c2c1c1e0d77ea3e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac7d25c2c3123d418ad7b50cf35caceb112cfdc222f25045a6b73f9a5cc559f6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac7d25c2c3123d418ad7b50cf35caceb112cfdc222f25045a6b73f9a5cc559f6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac7d25c2c3123d418ad7b50cf35caceb112cfdc222f25045a6b73f9a5cc559f6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "60d9808500a4c8a6c980063bb81507aeb562130afb90f1a22540d3346e2d4c97"
-    sha256 cellar: :any,                 x86_64_linux:      "5ce7bf25f563e8c5cb7b0259a90826822ad92c9c0e5383afe62cbc152e934184"
+    manifest_sha256 "ed90b0b83b6628d06401f812058451172729ba3e85318028afe7216d870f5ef1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "888633ae2dc92b66dc38d5d2596b855976d3d8ec73b0bb47f94c86e39b6ecb80"
+    sha256 cellar: :any,                 x86_64_linux:      "72711e71dfd9cef6f16450d6ef7b2cee99db35fd742c32f00198ba97f69cfa08"
   end
 
   depends_on "go" => :build

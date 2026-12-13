@@ -1,8 +1,8 @@
 class Astro < Formula
   desc "To build and run Airflow DAGs locally and interact with the Astronomer API"
   homepage "https://www.astronomer.io/"
-  url "https://github.com/astronomer/astro-cli/archive/refs/tags/v1.48.0.tar.gz"
-  sha256 "985c9db632670c5434b5d36fa7a907a3635fdc9fd1eb29e4e644bebc805ace01"
+  url "https://github.com/astronomer/astro-cli/archive/refs/tags/v1.48.1.tar.gz"
+  sha256 "79a8e4298eb0fc772e3a63f38a59eb6c05dd695820e71b2e3e7803f3c22551cf"
   license "Apache-2.0"
   head "https://github.com/astronomer/astro-cli.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Astro < Formula
   end
 
   bottle do
-    manifest_sha256 "3d5c449e9bc19be74c14556d5acf87fb44af358db8670b29882eb5b007468e17"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eaf6e128efae2859a10be08ba19471f594c81bfe722d83801f1ac62ba59f8648"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69145b7f13144594dcd9f138af794244ac07ff4fc24c39b33ac2957aa5e24691"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e9bff377b91c2b33319e86761508b55b3628de2a759d5a362a7364e5d42e11b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "60162f827f8b5deaa92918b6d96aff0444813b77c5a621060ebbf2b7f1e96ceb"
-    sha256 cellar: :any,                 x86_64_linux:      "e15954311b8b177a5e395e5f066f20159ef4f6edc662ce2f18a48352f4839d10"
+    manifest_sha256 "30a0c65e839205a9e66935508431e7e0c8c78a4672171c52138cb65e40d00a31"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e65b8c7d5fb047361d9dfc94571787f7826f3b15eb31271a32722c8ffa30bb4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b06cde6b1f47e9c4070b3e9554e4de1e31c283223a8d49cf3b4c9f39cae3bdca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a906d0a1633d902335a0ada210f1c2e47557dbedcc6c2dee34439e98c7484d2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8038b37411419b74435e83f8872b03f1d2375198254f99c4209aaa60afa5ef1b"
+    sha256 cellar: :any,                 x86_64_linux:      "385b54492bd2bb66cc2785b2878d7498d8231200e507431857dd7a822b38e6b8"
   end
 
   depends_on "go" => :build

@@ -14,7 +14,7 @@ class Vtk < Formula
   end
 
   bottle do
-    manifest_sha256 "925a794e13dfc4318df0fc64287e218982d1f853ed706cac79dfaa396a7d64e9"
+    manifest_sha256 "8567b8c6b3a38771839e7f392c63011eeac89fc6fad958b0ac3b5626b227290b"
     sha256 cellar: :any, arm64_golden_gate: "249c00093ba8eadb2010fa9019385ef932d531ead7975b78b0606f054fe0bc47"
     sha256 cellar: :any, arm64_tahoe:       "ba221363512e2702f22f248d685a891b1566ea314f375f36548405720cefb524"
     sha256 cellar: :any, arm64_sequoia:     "4a50042400e92e315c9a09993f975c7cfd99c54e89810721135c3838e3650204"

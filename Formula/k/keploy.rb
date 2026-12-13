@@ -7,6 +7,8 @@ class Keploy < Formula
   head "https://github.com/keploy/keploy.git", branch: "main"
 
   livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
     throttle days: 1
   end
 

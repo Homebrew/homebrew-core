@@ -1,8 +1,8 @@
 class Plink1 < Formula
   desc "Whole-genome association analysis toolset"
   homepage "https://www.cog-genomics.org/plink/1.9/"
-  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "c1da6fc12829108743affc94866391d96021d3c55ed52735e110b89654af85b3"
+  url "https://github.com/chrchang/plink-ng/archive/refs/tags/v1.9.2.tar.gz"
+  sha256 "5db678dc0ccb1f2e23e099a29b8420706a7d39f71cc9a2f9d3609fb6f410a943"
   license "GPL-3.0-or-later"
   head "https://github.com/chrchang/plink-ng.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Plink1 < Formula
   end
 
   bottle do
-    manifest_sha256 "686b3c6d3e1f6c380474730e8b0aa637c20258a7c55207c1c17699fecd7b9a48"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "011c20a42ba25975af270bf7c29d6df52e74370dabc4bf3627819d0a3cffeafb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94a51199d23efa0ab5cd0e839f54c68df95a2aabb0153bedabe627bd9f9a2965"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c02013e508033a06cb15e6065c8a357653f74b3a25fc791c6a56850780a065a5"
-    sha256 cellar: :any,                 arm64_linux:       "238aaa239bf2eff6f3f9478fdfe1ccf8cdcabb602b6b1b4bfc830a64af89f2c0"
-    sha256 cellar: :any,                 x86_64_linux:      "7b99efde445ba5e65fcd60da9931e58bd456c2f116f20c0c652fc805e2c7c70a"
+    manifest_sha256 "4f91b8b729e7c82bc13f509e9845d2e8f54f9acad830eb574b33dedd80e59d0b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c739e2608d51c3a86f66578371d52a9ae5aa98b934be17199e55e11ade06aed1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5c26e26a68a2d814b9c8ae00329c99d1b2c8559b7231c2e1af5c8a49c1dadc82"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d23080d3cdb1bc86248717f9d118870f7eadb15c387e0aa5b561708d94bcf5e7"
+    sha256 cellar: :any,                 arm64_linux:       "5a37a067ff7559864fbb1b5269223ee1e85835611cc190d555fa3617ce23ba59"
+    sha256 cellar: :any,                 x86_64_linux:      "51ca85b2863b9a1bc30ed389471fdef604a84a2621bbbacc553240e39233058c"
   end
 
   on_linux do

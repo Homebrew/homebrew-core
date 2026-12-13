@@ -12,7 +12,7 @@ class Druid < Formula
   end
 
   bottle do
-    manifest_sha256 "01ac8377aff08f5e8555bbdd244476dc5387cf3ff5d0cbf84746b083168d629f"
+    manifest_sha256 "e432c66dd534c1cadbcb26b511cf74f834b7509b559dd8cc9caf4e7c03295a12"
     sha256 cellar: :any_skip_relocation, all: "72ad52abb73c276b34fc9cbbfa78d3e7361eba572f60a4ddc6b5d17995ab3861"
   end
 
@@ -26,6 +26,8 @@ class Druid < Formula
     url "https://search.maven.org/remotecontent?filepath=com/mysql/mysql-connector-j/8.2.0/mysql-connector-j-8.2.0.jar"
     sha256 "06f14fbd664d0e382347489e66495ca27ab7e6c2e1d9969a496931736197465f"
   end
+
+  allow_network_access! :test
 
   def install
     rm_r "quickstart/tutorial"

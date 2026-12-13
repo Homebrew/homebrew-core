@@ -15,7 +15,7 @@ class Expat < Formula
   end
 
   bottle do
-    manifest_sha256 "ca6a50360c0b3154394bce7022c0ba3addb383a8b3629d61ab9f348ef820b3e8"
+    manifest_sha256 "7657283d781d963d9657cb69599d820a5a47da96213c8f69d2668d14733d750f"
     sha256 cellar: :any, arm64_golden_gate: "0e8be62afddc9e967408bccb554fedb2388dd984b01c0ad66d17add2cbb126b1"
     sha256 cellar: :any, arm64_tahoe:       "60236e1bc7a8526ad2bbc8e80ea919e60521ced50d7fbae8e3505fb2574a3eb8"
     sha256 cellar: :any, arm64_sequoia:     "543b98eddd6d8067bd2188008c5344f611a346eb85bb7ba19318a04673a87184"

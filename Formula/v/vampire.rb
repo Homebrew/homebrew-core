@@ -11,7 +11,7 @@ class Vampire < Formula
   end
 
   bottle do
-    manifest_sha256 "1621cbc922cbbd3204ac422905f49f7fd0a510068c1a8bc034252d784eb2aa0a"
+    manifest_sha256 "b906413dc15f1b869e850813bf1d2658cc637de0bb7318a94dd2f615f634fd1b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a13da61c979eb8683edc6a9463872332c817634e651e2f275f1467e986555d19"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e8295fb3b8ddf45cb792430856c5c555125d31a43f2ecd131d89b0b8ab536d7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a2961eca77e5de741318d99970a2ecbb3672d2077eb91c6a9310ab728dd27e4"

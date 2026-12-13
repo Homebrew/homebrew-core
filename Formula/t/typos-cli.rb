@@ -11,7 +11,7 @@ class TyposCli < Formula
   end
 
   bottle do
-    manifest_sha256 "38d6e0acaee6ecd8877261381f1fa1cd933bc3976594a696be75a8a587e37820"
+    manifest_sha256 "630682d1ae01bdd59bb8e4e7ded337d31392a6bdb716762658e55e63a038b0bf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a59b4b8b506f79ee20162d651db2f4c71aa53e20818d935f6f9d8b6dc5a173ef"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec466231ff8e95f0efd66f90b1aee285c7eac7d2221f832db9f65aa993cdbe27"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed4063f8e15ff1310fc899a607b020cf6c6088097fd9373c9051bcb7c8406d68"

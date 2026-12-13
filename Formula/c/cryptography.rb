@@ -8,7 +8,7 @@ class Cryptography < Formula
   head "https://github.com/pyca/cryptography.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9cfc90cf8eb13424bc61287c504426cde84ed2a3036fb0bda3136374792d741e"
+    manifest_sha256 "22fc5635b642477b866ce7dbda46e64b5fdc63fa24c2a27f1dc6816fcd32c886"
     sha256 cellar: :any, arm64_golden_gate: "dab6682fe32b2e76107606f477756670c992b2e40b35add068a0fd23f42cdf87"
     sha256 cellar: :any, arm64_tahoe:       "5a2593a7ec136f6d932bff15dba7559486441afc65663cc2dc7579acec7a4ec6"
     sha256 cellar: :any, arm64_sequoia:     "49445f9c6fc21f5eea9cb1e3b65b7711e569ec90a8ac342a9b8bdc5c7d21421d"

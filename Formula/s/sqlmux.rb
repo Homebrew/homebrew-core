@@ -12,7 +12,7 @@ class Sqlmux < Formula
   end
 
   bottle do
-    manifest_sha256 "4c79b0806d61803720da54d7c732d2d7391797b36103dbbc5be0ad015c2c17d0"
+    manifest_sha256 "e214943c7a3a56ab98be5e27c9fd9a7d22ea5b7dc9b644f3eb41c2463191eab5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5427f0addf3544ce4fd567b8d4c6e8506aa0581b9679c24fcf743506ec380a32"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ca2c345a05e69691ba86b4e55e3d87b676f417b0a9569e475e7aa804d0b59c6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efaff20f137995ac1c7c6333dcfd8688df5bfaf060d79e9f2d72bb26566bf25f"

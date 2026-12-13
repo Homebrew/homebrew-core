@@ -8,7 +8,7 @@ class Fpp < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "1d148b1e23d28b824d1c45fa61829e9d2f916e64760dd6584f91ff7f6dfe4773"
+    manifest_sha256 "a04821318741bc695a680398cb75bda37b725c202409728a123df6330db2a4ab"
     sha256 cellar: :any_skip_relocation, all: "3cd7e3e25d729646c8cbb993eaa2c3d517dc128693dcdbc39bd1362c11429390"
   end
 

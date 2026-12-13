@@ -8,9 +8,11 @@ class RubyCompletion < Formula
   head "https://github.com/mernen/completion-ruby.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b038c226dc9b3793acd76c7c613cf7d33e690b2906e1171fa9b3059652624883"
+    manifest_sha256 "76783bc241a09a6f9fcdcd327099f8e178d4b0a13a8731d3373657783dbee6bd"
     sha256 cellar: :any_skip_relocation, all: "d42c9cca43af3e04b6f0f6afc91b09543147e9e0af69495cafc8f0d1f60dcc14"
   end
+
+  deny_network_access!
 
   def install
     bash_completion.install "completion-ruby" => "ruby"

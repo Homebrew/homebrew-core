@@ -20,7 +20,7 @@ class Cereal < Formula
   end
 
   bottle do
-    manifest_sha256 "e4b091355a7593cb271984638294c8f0fb6e52d984dbb525e1d507709c151828"
+    manifest_sha256 "46913cd3e2221e98d1f69bd5d41e132e1a2aa88cd1ac7333807ed04c273748f5"
     sha256 cellar: :any_skip_relocation, all: "dc981dc92c83e4642a9ae88b2f9c19df8eed192e09c458ff80d4ad7216c71f25"
   end
 

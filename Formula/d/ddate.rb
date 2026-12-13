@@ -7,7 +7,7 @@ class Ddate < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6ef1541e84940325ccd5f36e26a3873279e1d5482a7f6232f476f88f64ae44c4"
+    manifest_sha256 "61a0bfa4934c44d6394b14c44d07fe38d3c3cc0da32dbf7ba7044cea55fe7f18"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "75f7de4ef1d797aff85116e2e838dab951786886de171a46f918f17f8a2c40d4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "faa847a8ef33784d6e5337a6357a890437b7965ce6e8353940535165af5e050e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12ef0c2a08ae6e73c6cf73a94e662c513cd9d8cb46ed1567653236d5ca5e7b4a"
@@ -22,6 +22,8 @@ class Ddate < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "85848eab10e14e64a60ffd85a3c5bbd2e72fc3d554ad28fcff82db7f9a44a686"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "75baa9706ec0453896edf597bc5a9c52c012ea9188555654f698794f578d9f62"
   end
+
+  deny_network_access!
 
   def install
     system ENV.cc, "ddate.c", "-o", "ddate"

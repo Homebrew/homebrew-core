@@ -21,7 +21,7 @@ class Qtwayland < Formula
   end
 
   bottle do
-    manifest_sha256 "353f634534b1adf00b1ff29f69a105997f58ed6acf5547fe23b75fed7dd9d1a1"
+    manifest_sha256 "20cb3943959de862ae5b2fc2d2e7bf3d5b204ce3c335fd519449eef62f0cf019"
     sha256 cellar: :any, arm64_linux:  "e025e86c70c0b2d4063084ae3f26b05b8fe0efb60d91af542aa44fc2c7186a36"
     sha256 cellar: :any, x86_64_linux: "0e6d00a5cb7a9e788a480811f2406d803ccca8e7330bf1a3cea655601563895e"
   end
@@ -37,6 +37,8 @@ class Qtwayland < Formula
   depends_on "qtdeclarative"
   depends_on "qtsvg"
   depends_on "wayland"
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",

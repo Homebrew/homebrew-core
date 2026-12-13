@@ -6,7 +6,7 @@ class Lerna < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "eff8cbfdcaeb4da08604b15f7cd543241e95efc11c55f5b1e1fe6d0d0dfb1258"
+    manifest_sha256 "fd9ecc29fc0e8d9a40bb2ba23e7983d9abadcb03d5da6ef7cae2d2881c9322dd"
     sha256 cellar: :any,                 arm64_golden_gate: "37568a187d3ff22c3be0a765f89d6652f84fe36535032ded64310d339c1ba34b"
     sha256 cellar: :any,                 arm64_tahoe:       "37568a187d3ff22c3be0a765f89d6652f84fe36535032ded64310d339c1ba34b"
     sha256 cellar: :any,                 arm64_sequoia:     "37568a187d3ff22c3be0a765f89d6652f84fe36535032ded64310d339c1ba34b"

@@ -8,7 +8,7 @@ class Gosec < Formula
   head "https://github.com/securego/gosec.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5119db760301f41c42dc077b6a59a658209337a8496adb9b2d83c3088a0f4cbe"
+    manifest_sha256 "c75b49f1af452cd3f77e4f3b1fc830c8608a30688c6997a1e7146372f1db94af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7dba80f404f85b06207eadbbd40fb2ba5089f636e7ace683e7a4305460069d6d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7dba80f404f85b06207eadbbd40fb2ba5089f636e7ace683e7a4305460069d6d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7dba80f404f85b06207eadbbd40fb2ba5089f636e7ace683e7a4305460069d6d"

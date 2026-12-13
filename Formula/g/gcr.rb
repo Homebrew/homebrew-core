@@ -21,7 +21,7 @@ class Gcr < Formula
   end
 
   bottle do
-    manifest_sha256 "9b364e199cdd7160ce002144e61c490f9c9fb9ff3cad472148d2938ae6876556"
+    manifest_sha256 "56f5735a20901ef20b680a02334ccdcb9c516800ae2d6930910da905c3374b3b"
     sha256 arm64_golden_gate: "affdc242b6126b78c1b93d6107a4c2db71cc56c752ebf1fec8e9ab1a15d92aca"
     sha256 arm64_tahoe:       "711044b2de080a0874953f5b56d4cdac52023f5950dc6a517b79a524bb57876a"
     sha256 arm64_sequoia:     "8534179cbe65fb82115c099bc9ecd9a28ca4b476c17e0bb8cf94fc2d2bd84542"
@@ -55,6 +55,8 @@ class Gcr < Formula
     url "https://gitlab.gnome.org/GNOME/gcr/-/raw/9019498dfef15efec4d12eee8becc55781062a30/gcr/fixtures/der-certificate.crt"
     sha256 "bc23f98a313cb92de3bbfc3a5a9f4461ac39494c4ae15a9e9df131e99b73019a"
   end
+
+  deny_network_access!
 
   def install
     # Disabled GTK4 which is only for gcr-viewer-gtk4 tool

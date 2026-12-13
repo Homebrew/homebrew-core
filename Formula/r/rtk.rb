@@ -8,7 +8,7 @@ class Rtk < Formula
   head "https://github.com/rtk-ai/rtk.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "a25d06a8561a27fd034cba831686300c228a45859d1079f579a0cfc3cc373ea2"
+    manifest_sha256 "75dc76618de135ddb1611d2f9901bcbe3d199c0f9584822262ee24f8efa236b4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89560e59dc5e3ed11a833cca5c2dbe96d13bf8e18f21bd7d649ae908367ec3bd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3addee1a08ebfbc30cb8e458262e38f79426144b2dc344cc9982538193da704"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aaeec490c7eb63b1d092bd13ecf65a37ba56ab95281b13a64a424d2bd0b46c06"
