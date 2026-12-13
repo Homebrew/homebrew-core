@@ -13,12 +13,12 @@ class Fceux < Formula
   head "https://github.com/TASEmulators/fceux.git", branch: "master"
 
   bottle do
-    manifest_sha256 "65e78f1013201766d4f074e1aa32b1386c79fc370d0f328e72627140f7f3450a"
-    sha256 cellar: :any, arm64_golden_gate: "aa60849d5123d146642c6be3a28640f71d81aa16399140bdc5d9f40b7e0e2d43"
-    sha256 cellar: :any, arm64_tahoe:       "2f30f5585a422bd262f15414ec193c245d1c2f4605af4b612a6b8c1d5675d313"
-    sha256 cellar: :any, arm64_sequoia:     "262167890803f7de09bff8fdca2f3e01bfd43b169d3c99b3e893963b0eb433dc"
-    sha256               arm64_linux:       "a5759686608b2c85c9b144f1d1f4d89d6ac34efb6c64d50d5cb1f4512514923b"
-    sha256               x86_64_linux:      "23d22fb2639785aa6d1998efe6c0ecb1c3402d72874ad5b08773a9281b19fd0a"
+    manifest_sha256 "1d4f18f6759b32eef9bf4b7a59f6108e1beb1aee31cdd059ad3a62ae398d0c99"
+    sha256 cellar: :any, arm64_golden_gate: "3300d1a04a07a662199cdee5adc4c2d94eea0a1be6045a5d6ed671db7b66fec6"
+    sha256 cellar: :any, arm64_tahoe:       "6a88a953f2561489dba9b2d2f111733d7324267001cc5dedcf02d167402414c7"
+    sha256 cellar: :any, arm64_sequoia:     "d0fae9fd6741620f1a0763bc6beef4a1fb75cf74d31ace6c020e951ab401d581"
+    sha256               arm64_linux:       "f703177a02dc97f888e3f27325e159fc0f0e011f41a077c3151a94783411d204"
+    sha256               x86_64_linux:      "d181ac15435de3daf2ae7a8fc72241260688af39a0e74d36b953bd3dbbfd4160"
   end
 
   depends_on "cmake" => :build
