@@ -27,6 +27,8 @@ class GlobalArrays < Formula
     resolves "https://github.com/GlobalArrays/ga/pull/376"
   end
 
+  allow_network_access! :test
+
   def install
     args = %w[-DENABLE_TESTS=OFF -DENABLE_FORTRAN=OFF]
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
