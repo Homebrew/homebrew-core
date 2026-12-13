@@ -1,8 +1,8 @@
 class EntireCli < Formula
   desc "Capture AI agent sessions in your Git workflow"
   homepage "https://entire.com"
-  url "https://github.com/entireio/cli/archive/refs/tags/v0.13.7.tar.gz"
-  sha256 "ed1ae1fab7db991f83dc4c3a4be8e2b81dc5629d7fa05577aa5382becf2ab316"
+  url "https://github.com/entireio/cli/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "7b6d1656d3fcbc9db27660653c5688e2ed51b76e0d7250270c6805deeb9c0a63"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class EntireCli < Formula
   end
 
   bottle do
-    manifest_sha256 "5e4098833a89df896dab5d30b9bc5ca175b1cbf2ea1cb55e005849f89a9e5b9d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56cd280a31d794e56433c663fb95542ecbc06ce06dd5cee73cd0aadee5701b9e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56cd280a31d794e56433c663fb95542ecbc06ce06dd5cee73cd0aadee5701b9e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56cd280a31d794e56433c663fb95542ecbc06ce06dd5cee73cd0aadee5701b9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c497cb658a7f5eb19452673c74ebd378dcd92cfca7cfeed3fbec68c979350974"
-    sha256 cellar: :any,                 x86_64_linux:      "6ab47c6ad2be03a8b72871fa5292a1021cf96de8520f7ec51dbcd7ca4b4fa359"
+    manifest_sha256 "64df07c32cc28fcc49b10d6c0581e921647c0b06cb88737d48c4668edd79a073"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02c071497ecd6c17075c2f0efdd01ed2534479565fdf1e3da3b8a8275bcba103"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02c071497ecd6c17075c2f0efdd01ed2534479565fdf1e3da3b8a8275bcba103"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02c071497ecd6c17075c2f0efdd01ed2534479565fdf1e3da3b8a8275bcba103"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ca985afda1e540e7cb82974b1add1ca82b0529709c92bbf53d8ba99e9f20e627"
+    sha256 cellar: :any,                 x86_64_linux:      "94efe41d181961644a8ddfe56d657d0e3c7c2a03bcd90c56fa2daa2e4cd00c03"
   end
 
   depends_on "go" => :build
