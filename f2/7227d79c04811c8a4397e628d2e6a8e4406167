@@ -1,0 +1,14 @@
+Formula/f/figcraft-cli.rb
+  h_9df9c32c3f321d 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f27227d79c04811c8a4397e628d2e6a8e4406167",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
