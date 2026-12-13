@@ -6,13 +6,12 @@ class Badread < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4c735ae1a9aee9906833ccfd8a84be93778b9cd47813a643edf4ba262ce97dee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7cdb0f92903f07557ac3a79fdaf9d4217c1bb7f763f48e769a4a7a0d54914dd5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2bb8d984f5980457f37533b08732fc31f63a65b909c09eea43ff2fb518402ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "512e9b1c4cab516ccdb1771482c57ae3f9c9204e126c818984cda1d15d0ef5cd"
-    sha256 cellar: :any,                 arm64_linux:       "0f545a3c8ea2aa4f5c5abd37cc5acb4bf7ad11e941448a9866002ea5a64cd273"
-    sha256 cellar: :any,                 x86_64_linux:      "e8ddd468f896d5b1620a3be1c5212fe60ddb28df631cc105196ffcfcad4a5e30"
+    manifest_sha256 "8b66b927a122be57e8b5d43cdcd95e9c1664dbe876478276561877c9d314666d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dbd8e1b9778e8e53e2d49daa6b3b7503b116b16a63ec8a56eb596191cb6badc1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e2c7891de91a0fc9fdb84b9d38c8f481b8b194c040b5563959cce6b26e68f85"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f495ad4005bb2f8ef8e13e4910da94fc71095546d9f337c50b8ad4cbed0b98a8"
+    sha256 cellar: :any,                 arm64_linux:       "3aca5dab616cf4480159d08bf095f6c3d0a3b329b1485e30084fe65207d69867"
+    sha256 cellar: :any,                 x86_64_linux:      "4dee5736e6b6598aa5c17ed165111e54bee0d12a5d7d9b7cceaf6ddffb073bde"
   end
 
   depends_on "rust" => :build
