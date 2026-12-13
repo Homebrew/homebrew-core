@@ -23,12 +23,12 @@ class Teleport < Formula
   end
 
   bottle do
-    manifest_sha256 "3a4ecf7320b97e4328f6dcefa6ab9a6ad73304272f78a04ee8d3ab3eef7b4bc4"
-    sha256 cellar: :any, arm64_golden_gate: "9cb4711e5240aa51cfc3ffa4519a0d274189085ea57f43174171b2ec02007f27"
-    sha256 cellar: :any, arm64_tahoe:       "4bd92304878fcdd59275b244e0544e113a3f16a44760797bba102fe32f6cbe3a"
-    sha256 cellar: :any, arm64_sequoia:     "b6d0795370e95947875a2f542358a971186aaf7ab745e3130b8091bdb8aebd40"
-    sha256 cellar: :any, arm64_linux:       "67b8c6909491245edafaa58f104350047dc8121ac96ee6e2cf216d3608115327"
-    sha256 cellar: :any, x86_64_linux:      "95426cd2d0e556af209348735b57f46b25c0ee187eb8fc48dd2ce6c7d12e8b0c"
+    manifest_sha256 "f15f68ec73afae6190cbc9b3cd7fd49f1cfe536dfd8956c27915e9a840708c39"
+    sha256 cellar: :any, arm64_golden_gate: "4957dcfa8ad975cee02dcc0cb3fd1e3941c8e3e3c97d74263ebf0f986a071b45"
+    sha256 cellar: :any, arm64_tahoe:       "1316d6044e5937b2f36ff4c76bf09ce6d46bf0d5a7f96b01370e9635e088838e"
+    sha256 cellar: :any, arm64_sequoia:     "a87883746e9d8552cf135aa04066947810236578ea011838c55770ddaec4f1e0"
+    sha256 cellar: :any, arm64_linux:       "c6a7927cb5db8a22069808b6c13ae62cd18979ca5385d4cb276db7b8ee95cf86"
+    sha256 cellar: :any, x86_64_linux:      "8372c9b28c8fdae748a31164529ecb0edecb6282f9c96a9607a0fd6452a96d37"
   end
 
   depends_on "binaryen" => :build
