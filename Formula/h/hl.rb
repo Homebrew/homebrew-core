@@ -1,8 +1,8 @@
 class Hl < Formula
   desc "Fast and powerful log viewer and processor"
   homepage "https://github.com/pamburus/hl"
-  url "https://github.com/pamburus/hl/archive/refs/tags/v0.36.5.tar.gz"
-  sha256 "a40337288a0c113326ed739930166fdf9202d40f4f40583f05a5a27c1c043d3d"
+  url "https://github.com/pamburus/hl/archive/refs/tags/v0.36.7.tar.gz"
+  sha256 "5c31470cfcb8975223c9d406b2dcce36105414a6eb563686f84fe99141305e1a"
   license "MIT"
   head "https://github.com/pamburus/hl.git", branch: "master"
 
