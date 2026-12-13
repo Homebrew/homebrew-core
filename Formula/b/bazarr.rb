@@ -9,12 +9,12 @@ class Bazarr < Formula
   head "https://github.com/morpheus65535/bazarr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f6c5c2bce7f2242be9239a3aed647296c23e48bdae6f9819f0b90a4944bcf8e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e58983f1f3de93c38149f1435ba36e30808e5e1f34fefd9f2a5633f50e82f17a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b145ed2eb343887e98b0559155cb3d7d56033c6d6aab75c92065766ed08c73a9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "27983886e6e8fc41c148503b3c67acaa6fc962b9fa9236cc40a56ae266cafd44"
-    sha256 cellar: :any,                 arm64_linux:       "9d5869c1c7f132ec7b327e51687fb2e3f71bc34fcf28e3c11b622c79c5396eff"
-    sha256 cellar: :any,                 x86_64_linux:      "e2073bcab6df4c44e999c99abd5e681cd70ccebf176391912717fc2c3ae5b894"
+    manifest_sha256 "4719e76c76357a8527adb298047313c73bb95e8d4a5c132932b3f3be54971f16"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f92c12b1e4497f3b76ee2b5b8ad2e796d05d23fe7ea7ae313e3519ff01724674"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53a03532b80913ac145f6c76bc1365137164e76eee4e2b409e42735854550147"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d0ff4f32014ca411a77107410a3639ca380413afc2fd32170879c65fcd8efb8"
+    sha256 cellar: :any,                 arm64_linux:       "fab9ebdabaf1edd99fe2c91e0533a9ced7cb34dd37ce4a7a5c6b5105c1494d9d"
+    sha256 cellar: :any,                 x86_64_linux:      "214e0f5e045a478c38f2b110569ae5316613edcab55f4ecefd895eaab8655add"
   end
 
   depends_on "node" => :build
