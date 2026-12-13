@@ -3,8 +3,8 @@ class Gixy < Formula
 
   desc "NGINX configuration static analyzer focused on security"
   homepage "https://gixy.getpagespeed.com/"
-  url "https://files.pythonhosted.org/packages/0a/97/19259691ea464f173bb6121b5ee568bd04dbed823645917ce004ee257220/gixy_ng-0.2.67.tar.gz"
-  sha256 "e73eefdb494b63779c4f0e8509a42bee25986fbc3ae70aa636e9ca4edc479b45"
+  url "https://files.pythonhosted.org/packages/97/c1/09c583c88d7d13988cca5908cc610e9b62b6d4d2c09bc2d7b778ac2ab9be/gixy_ng-0.2.69.tar.gz"
+  sha256 "13969455a767611529ba25becfdc01ce945f16d2b8e2e07deb9589cc026fdc9d"
   license "MPL-2.0"
 
   bottle do
