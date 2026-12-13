@@ -67,6 +67,8 @@ class GitlabGem < Formula
     sha256 "27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
     resources.each do |r|

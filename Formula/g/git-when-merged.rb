@@ -16,6 +16,8 @@ class GitWhenMerged < Formula
 
   uses_from_macos "python"
 
+  deny_network_access!
+
   def install
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "src/git_when_merged.py"
     bin.install "src/git_when_merged.py" => "git-when-merged"
