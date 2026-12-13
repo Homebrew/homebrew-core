@@ -22,6 +22,8 @@ class Serveit < Formula
     sha256 "19411ec6912911fd3df13559110127ea2badd0c035f7762873f58afc803e158f"
   end
 
+  allow_network_access! :test
+
   def install
     ENV["GEM_HOME"] = libexec
     resources.each do |r|
@@ -35,8 +37,7 @@ class Serveit < Formula
   test do
     port = free_port
     with_test_process(bin/"serveit", "-p", port.to_s, signal: "INT") do
-      sleep 2
-      assert_match(/Listing for/, shell_output("curl localhost:#{port}"))
+      assert_match(/Listing for/, shell_output("curl --silent --retry 5 --retry-connrefused localhost:#{port}"))
     end
   end
 end
