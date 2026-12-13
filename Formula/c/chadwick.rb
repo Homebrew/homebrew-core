@@ -1,8 +1,8 @@
 class Chadwick < Formula
   desc "Tools for manipulating baseball data"
   homepage "https://chadwick.readthedocs.io"
-  url "https://github.com/chadwickbureau/chadwick/releases/download/v0.11.0/chadwick-0.11.0.tar.gz"
-  sha256 "c80d24dfd37707719c3e81883417a57339c4d60865e39ae73aebdbbfe2190259"
+  url "https://github.com/chadwickbureau/chadwick/releases/download/v0.12.0/chadwick-0.12.0.tar.gz"
+  sha256 "6e825827eaf877052b36eb1faf9329dd9ea95b4585d929266c15a2eeb3fc082b"
   license "GPL-2.0-or-later"
 
   livecheck do
