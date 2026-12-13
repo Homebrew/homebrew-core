@@ -10,7 +10,7 @@ class HttpPrompt < Formula
   head "https://github.com/httpie/http-prompt.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c9d95e713655471ce58723e498e26134b8d6b6aa7fce0bd58c4f9a00de923003"
+    manifest_sha256 "ff75c7b26c57026fa407ab4466d89da438e8586d1eecbc29b7574383b4428739"
     sha256 cellar: :any, arm64_golden_gate: "cf557ac9e70a76b9acc3fcadac64f959eaeade9ad155927c59cbac646d61c619"
     sha256 cellar: :any, arm64_tahoe:       "3110e32a38e1f7cf1a97ca03dbccaf198c624f151b8862cbe6d17033589b55e8"
     sha256 cellar: :any, arm64_sequoia:     "3f9e1624b4a615a25388de78cf4bbe825a4126d9a5d2f0f7c413ab20a8cdc97c"
@@ -128,6 +128,8 @@ class HttpPrompt < Formula
     url "https://files.pythonhosted.org/packages/69/4a/82d61476a1ccc20d43d0805724c5de4baa4971131a8db1816705ef53fe16/wcwidth-0.9.3.tar.gz"
     sha256 "dfe7cfbd4cb59db9fe0931bd6091ab4a95b3acc5d56bfb50fa9fef0ccba5dc5c"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

@@ -16,7 +16,7 @@ class Ffms2 < Formula
   end
 
   bottle do
-    manifest_sha256 "a93733f5ecb99ee7116b4e3bec5558cad38e17278b0d1a225cc1491ffaf0bdc5"
+    manifest_sha256 "5fbe6de6e10b306e85495ea42f4490b7f42b64b19297aac796350d66ecaa40a6"
     sha256 cellar: :any, arm64_golden_gate: "390bc343cb9bfb518424e86486b2caaf0795bb8e4b6d9259100244b25f10a280"
     sha256 cellar: :any, arm64_tahoe:       "e655531ea369437dc0207603d7a40b5d1402350f753f6da925a7aa02377a314b"
     sha256 cellar: :any, arm64_sequoia:     "b81d18042f0c46ca625e453167aa4e566742e195035a5ead37ecf76b97ab8c2b"
@@ -40,6 +40,8 @@ class Ffms2 < Formula
     url "https://samples.mplayerhq.hu/V-codecs/lm20.avi"
     sha256 "a0ab512c66d276fd3932aacdd6073f9734c7e246c8747c48bf5d9dd34ac8b392"
   end
+
+  deny_network_access!
 
   def install
     system "./autogen.sh", "--enable-avresample", *std_configure_args

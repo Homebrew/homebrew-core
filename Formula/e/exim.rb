@@ -30,7 +30,7 @@ class Exim < Formula
   end
 
   bottle do
-    manifest_sha256 "ee5b0287a70f21279c0f1340cf01a17f40ab7d7ff0d8c7f745cd44117f2c27e5"
+    manifest_sha256 "7f2a44a3505a1a665b506d90ae980c5bbd126c6cdba7a27e541bf9de2b3c92a7"
     sha256 arm64_golden_gate: "ad1d1dbb06853005bcf9e7f0771f5e76c2e6a1b9808d95eb0c83b9c57ba9a785"
     sha256 arm64_tahoe:       "5911727b595f059f3c2b73b03eb40fcd4ed5addb14f36208523fa200318d4d7e"
     sha256 arm64_sequoia:     "17481c9563d90b3ebdd208b1bb89518a40c23212c7ec160cb09896919c0c0910"

@@ -8,7 +8,7 @@ class Indicators < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e201c0bdd97a5defe1e092fe012cfe9620f5f076df1230cf87b8b7e6f04fbdbd"
+    manifest_sha256 "207f64c9b223c49f49d21515cfa5c34d5e00f258c8e4e4f04210ca6abfa056b4"
     sha256 cellar: :any_skip_relocation, all: "2322751e34abbf99f523edd2f22119089ce3ce2935ffc919e6ba6c2e2b6f72bc"
   end
 

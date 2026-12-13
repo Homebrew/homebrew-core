@@ -13,7 +13,7 @@ class OpenOcd < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "e4f629882e50e90bbe6d84ab92ce7fcd031fab09e27de2eec7d913b928dd93b3"
+    manifest_sha256 "e441c446eddedc344da599c5d8c46cd919b1c0581079d7e7498a927008fc150f"
     sha256 arm64_golden_gate: "dfe199d8c836ec42c9e880813b93fe18d4112ec02e0cf88d436ecf6b45d1e375"
     sha256 arm64_tahoe:       "af58401df37e165212644a5e597bec08d20c8e0672f9da6eea3568807dd0cd77"
     sha256 arm64_sequoia:     "ff00bd68a8c415de6c8952bb58c086f56f8c906c7bbcefec145c188ded3cc672"

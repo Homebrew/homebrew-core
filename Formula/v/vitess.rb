@@ -7,7 +7,7 @@ class Vitess < Formula
   head "https://github.com/vitessio/vitess.git", branch: "main"
 
   bottle do
-    manifest_sha256 "74003548176bfd22a773b6c0fd695e8c4434feabbb157cd7dd610e000149864a"
+    manifest_sha256 "c70787ce70ec35a919c50b9d439e3e80688bf1110af6da8b1a33a5e1b2f29d3c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d21b2536f12dfae3c65e7e02eb97f7dc3019b08c8d1aa00c6e8f80277033d84b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d21b2536f12dfae3c65e7e02eb97f7dc3019b08c8d1aa00c6e8f80277033d84b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d21b2536f12dfae3c65e7e02eb97f7dc3019b08c8d1aa00c6e8f80277033d84b"

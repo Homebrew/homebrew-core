@@ -10,7 +10,7 @@ class RichCli < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "9aa33479d7fc3260a621ffbb6a7d2acc5d6feed5e4eafc2a068c61021fcd5a0c"
+    manifest_sha256 "597306567aee5a18e8c31c58e464a47d92f2ee53ea2fa7a5055800ab8e12da7e"
     sha256 cellar: :any_skip_relocation, all: "3a369b9982741fb5cc3479091004ec62767e434a9ade7b118cf58c10fc2b18ca"
   end
 
@@ -73,6 +73,8 @@ class RichCli < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

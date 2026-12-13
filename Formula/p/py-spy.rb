@@ -7,7 +7,7 @@ class PySpy < Formula
   head "https://github.com/benfred/py-spy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8d2bccaa9ad8b25a94cf28c415ef2eb9bd82b23f876193f7ac877536000e6b73"
+    manifest_sha256 "2552a196a16757d3f39b9431ab44a98a5054c96442f7dfad18f01a26ff1ab347"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3c8c526cb6d765112f1067e19c5649e978556e319929e1128491fb48b1386b4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4dc7a584c166112133c331ccff2de17c67042fd0d5227aa0376438077d960866"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae0b2b51af798dc8e94ef38954eb5d1eb27c558bc37ce3bb3e4433fbe5a7d959"

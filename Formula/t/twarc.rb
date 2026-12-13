@@ -9,7 +9,7 @@ class Twarc < Formula
   revision 6
 
   bottle do
-    manifest_sha256 "653c75304fa0e17d75b9df056b3c738ad6129fde37cbde5426619df738b97c73"
+    manifest_sha256 "b53205da9d4f0e720120e838efc1e3a4a16bf9347e50513ea1f6bffe9f57b239"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "301420766927f86379fad6ab03bd6ff889e33bae0b910908ca5c1836452b21b7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37452918470d969d813ad9b0dd31fbb917d78094385ab511c6c616cb157f12bc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56e03475a85cf25772d9feb3ef1ca34de2227fa82908dfb1891e0854db72e7c5"
@@ -115,6 +115,8 @@ class Twarc < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

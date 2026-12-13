@@ -11,7 +11,7 @@ class ScalaAT33 < Formula
   end
 
   bottle do
-    manifest_sha256 "9288ca189081e7ee7c27f1af7f0ebbab6fdc7867f1b832fbc26bdd559cfe82d6"
+    manifest_sha256 "65d2f4c0456219fe623a5e91ba7b0dec615e1f6f08bfd665784e629931019c32"
     sha256 cellar: :any_skip_relocation, all: "540d168bd54712d33ca75e314174e2f48c0eac6af3bd041b1492335cc1ded200"
   end
 

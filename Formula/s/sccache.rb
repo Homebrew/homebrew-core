@@ -12,7 +12,7 @@ class Sccache < Formula
   end
 
   bottle do
-    manifest_sha256 "286a9d2564206238d84560ba3aaa0da424d1b1ace46dc499e2d8cffcce47070e"
+    manifest_sha256 "edc7f1247d868ffb981ff78525c1058e695a17ce3f92e96b54a2b72a0b3a13c9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d92be9bcd8e40763bfbb084136ca41c3a5c7895df2db2882cfeb775918fab92d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "adc6f057d117789a69d11c2499f6933022894aba921b8d740c735e2df845728a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3de147b02da621233ff502b4f6c7fbb789dedef1c186626d2fa1b4ad51de6a17"

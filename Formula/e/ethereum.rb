@@ -12,7 +12,7 @@ class Ethereum < Formula
   end
 
   bottle do
-    manifest_sha256 "da2877922c65f682ecd69a63d3148d3f38894af0cc5436631938416e206d79b9"
+    manifest_sha256 "8ecabf5eb0596d9099ac3897624f75d0d2cfb566e48db8ad51a996f87254cc4f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60108ce4e59a30a035b5bb7441671d336833bb5bed97d1db1fae1ac9608a7c1e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5adbbfea4ef790a83403dfcac57c43832a80fd8d18a4e35d2ac98a9e85938b3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e3370bbe71c7a636a7925e7871056a33e9d2ccabe54c6a9223b74d5837a99b4e"

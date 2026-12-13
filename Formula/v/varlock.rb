@@ -1,17 +1,17 @@
 class Varlock < Formula
   desc "Add declarative schema to .env files using @env-spec decorator comments"
   homepage "https://varlock.dev"
-  url "https://registry.npmjs.org/varlock/-/varlock-1.25.0.tgz"
-  sha256 "cac51a856bb7134e518a8b766ce30d526035caa227b56ea3cc807ea8cc4305c7"
+  url "https://registry.npmjs.org/varlock/-/varlock-1.26.0.tgz"
+  sha256 "c2ff2f6af38ad28dc1074e4cc7bce43cf3c7a3a90c9e4c414907179a6723ba83"
   license "MIT"
 
   bottle do
-    manifest_sha256 "d8f0de4277e3304068cec9023a468c143c45fabdcb027991b9df1ed7345c4d58"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37c8cce37f428c5ab8c8cbbd9beec9aa82330fe0e3635e3dea3f415394671a10"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37c8cce37f428c5ab8c8cbbd9beec9aa82330fe0e3635e3dea3f415394671a10"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37c8cce37f428c5ab8c8cbbd9beec9aa82330fe0e3635e3dea3f415394671a10"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "de0a89377af3a5cb78806395f07db919487362240c4f738ec2cdb0c31bfb5333"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f5d7727e836198afacb7f656440fc2bed695e7bdb3a3f0f0a6c81fcb0efdaf9e"
+    manifest_sha256 "4b852300701ff3cbf595a0d09ff6d81e97ea55f64831ccdcdc950cdb174bcf39"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8891f5be389ecb07a0bfcc1823166ee6cfc7c1dcd3cf847bccb68b61411743a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8891f5be389ecb07a0bfcc1823166ee6cfc7c1dcd3cf847bccb68b61411743a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8891f5be389ecb07a0bfcc1823166ee6cfc7c1dcd3cf847bccb68b61411743a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d205174363ae5c8745ba0f4374d1385875960caebff62203fe144fce7629b339"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "329b332e2fdbcc09dbf5d1626bd57e56508a88bf7b2c2a7351c9bf833ec98e94"
   end
 
   depends_on "node"

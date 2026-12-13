@@ -8,7 +8,7 @@ class Copier < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "311a3b3be30e0d19cc39556e6833f5cf3fc5b6d82e50b00b6d1c0e524bb1af35"
+    manifest_sha256 "adf45553c3402f43ab9ccd0a025712b745a07529554c92f55ecf2224ff677082"
     sha256 cellar: :any, arm64_golden_gate: "264774d30e5ca6ba028a39fc50ee435023b5ace9d58d7b2c846f009e05dbb5c1"
     sha256 cellar: :any, arm64_tahoe:       "7f904086013db8bfb694258ef9acedb7ba0e308a70c6c57f53b77022a921f9c6"
     sha256 cellar: :any, arm64_sequoia:     "f393c982943c5d312fd214174f538907577886d3b1f507897c607f096bfd1226"
@@ -96,6 +96,8 @@ class Copier < Formula
     url "https://files.pythonhosted.org/packages/f0/b4/7830542634bb2d3e62aa3b586a72d5b3b6c91c3168929e7000ef3fed041d/wcwidth-0.9.2.tar.gz"
     sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

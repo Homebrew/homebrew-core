@@ -11,7 +11,7 @@ class Mpage < Formula
   end
 
   bottle do
-    manifest_sha256 "9c3b3edc73d77d8c01ab803242762f4eda2101583ee8b39580993898f26e6183"
+    manifest_sha256 "3c0656ece552680750fb3f0dcf727ca3fb8c8e5367029a7fb4b1050b53835672"
     sha256 arm64_golden_gate: "27b84bf68003314ef94d6b7d4782965c975f69b0fb75c31617920ce53b97c536"
     sha256 arm64_tahoe:       "860aacd1390ce895e9dd5099c4811c708d2b3990e0fe41928cf56d5ac7af89c8"
     sha256 arm64_sequoia:     "a596325fba30e7574a19d7fcf3b338f02fa91e9074a13609c7d356b9bba67b29"
@@ -26,6 +26,8 @@ class Mpage < Formula
     sha256 arm64_linux:       "066fff24a4048340ee0cc2028a3bfb93432af6fd546aecf61106c7f33a70032e"
     sha256 x86_64_linux:      "6a4e4a8c70d9b83690c2e0c3bd94574f8e3e6a0cadcf12cc80ba197d79186c56"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

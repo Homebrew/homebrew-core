@@ -12,7 +12,7 @@ class Snap < Formula
   end
 
   bottle do
-    manifest_sha256 "3716d03587cf24c67d0c34ebe5f978b88ad9b485c0e98ee9e1e16a2c7b14454e"
+    manifest_sha256 "ae7b2b43607bd1c3f72dedf6871c6902b671c44edd76d22a6c29b5429d62d204"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "112d74d57a132f26cc59d79dde3d0692c011c6f30730c54749f4623cd0a4980d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "112d74d57a132f26cc59d79dde3d0692c011c6f30730c54749f4623cd0a4980d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "112d74d57a132f26cc59d79dde3d0692c011c6f30730c54749f4623cd0a4980d"

@@ -1,18 +1,18 @@
 class Ketch < Formula
   desc "Web search and scraping for agents"
   homepage "https://github.com/1broseidon/ketch"
-  url "https://github.com/1broseidon/ketch/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "08d46290aa03d44804d1f8793b5867f779776f68b6bc5011a7ef8a967e0b55e6"
+  url "https://github.com/1broseidon/ketch/archive/refs/tags/v0.22.1.tar.gz"
+  sha256 "46153e69a43918aca3cf2da0d047530f9406770fa5943384141ba2a14667519d"
   license "MIT"
   head "https://github.com/1broseidon/ketch.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0093004e91f31ba68f565a4c9d2a1fd318f40c80cc6528b2141fd1b8c4d0d17e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "66bd337dfd4559e59b21491594f5084decef57280b9658e7367c4c2fc8136f39"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "66bd337dfd4559e59b21491594f5084decef57280b9658e7367c4c2fc8136f39"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "66bd337dfd4559e59b21491594f5084decef57280b9658e7367c4c2fc8136f39"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b5a7b0d1117bc8ee4bcaece99829be1527da336fbd54754879dc36a67563bb69"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "370fea22826bbedd49c0b0a8630dcd33b305adb3b75a5ab55f24c97af307a3d9"
+    manifest_sha256 "0ec53922d2359d4ab69e92f0439a640117c92af7adbfd3cd47fcb1d85d1814e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cb47c99b5943efc1101a4a0d964b35cbd7e2cec2e2ff9248d24ba249ecc3ba95"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cb47c99b5943efc1101a4a0d964b35cbd7e2cec2e2ff9248d24ba249ecc3ba95"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb47c99b5943efc1101a4a0d964b35cbd7e2cec2e2ff9248d24ba249ecc3ba95"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1e31d1d3c112f973e03264455428849a8cc0eaf6204817d93952442fdcff7139"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1c69b969fce9b601a5f10c7f1c5cc85a525085488206ecb3a72e080f20acc853"
   end
 
   depends_on "go" => :build

@@ -3,18 +3,18 @@ class Pipenv < Formula
 
   desc "Python dependency management tool"
   homepage "https://github.com/pypa/pipenv"
-  url "https://files.pythonhosted.org/packages/a2/69/f845421d44b731af74bffda1ec131e75ead478c90ce9d16537c42c7bd699/pipenv-2026.12.5.tar.gz"
-  sha256 "4d59c8d5facbb68eb1cdc84ce16640d122601fdb5c655a6803903b3ed2b14a25"
+  url "https://files.pythonhosted.org/packages/6e/90/0f5f8e84a4ee4d238bce5060a49e968be3176a8a43d0a89f880dee08bc8d/pipenv-2026.12.6.tar.gz"
+  sha256 "055a826e9d9e304028b9045300c9bb17dc95d344605eed2c0193b3ac15d26f0d"
   license "MIT"
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "678b0c7d39902c269662d31b6e8a1fb46eb11b7f919962a89c8de11f16dc739a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "afcd874de55378f2d804484ef57081c3abddb7176a575e913c4267022bb2e665"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "afcd874de55378f2d804484ef57081c3abddb7176a575e913c4267022bb2e665"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "afcd874de55378f2d804484ef57081c3abddb7176a575e913c4267022bb2e665"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b7015e80b59d541f2fc957e4b671f898c17c79e3f67754770063f871c32ec4f6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b7015e80b59d541f2fc957e4b671f898c17c79e3f67754770063f871c32ec4f6"
+    manifest_sha256 "d9003c5e29eb95bee30e90c3a3a836ec9a95946f8b42814fa7d83e158d923ade"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a11fa7564bb6d0e94fccfd3f4b29931e39c0944defdae7847288ca98df7183f1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a11fa7564bb6d0e94fccfd3f4b29931e39c0944defdae7847288ca98df7183f1"
   end
 
   depends_on "certifi" => :no_linkage
@@ -62,6 +62,8 @@ class Pipenv < Formula
     url "https://files.pythonhosted.org/packages/9e/6c/e31a792707522130d4952a6a02c685514a31aee339bb88537badb39b021b/virtualenv-21.16.0.tar.gz"
     sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

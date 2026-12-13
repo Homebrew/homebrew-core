@@ -6,7 +6,7 @@ class Cdxgen < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "e5d20fe8657f0a629c5e21ee70aefeb3ea0422befb51f00e87c1cef619f75135"
+    manifest_sha256 "46a3290ff130c1d51e31ee90f6477e559a9e0f267d9654177a38a52bc53228e3"
     sha256               arm64_golden_gate: "185a939aa73b7ccf186a55c48f2c0b457c394f59ccd96b136783f06cb5c1bd0c"
     sha256               arm64_tahoe:       "d96d07c950fa5238b56a270960da0363a6bb4557c0ce284493e55bb3e47e8df4"
     sha256               arm64_sequoia:     "0dc6fa86186f59129466c761844aa79f9b5aa27ffc2a3ba0f6f322ec41214746"

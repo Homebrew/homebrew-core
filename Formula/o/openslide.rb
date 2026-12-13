@@ -7,7 +7,7 @@ class Openslide < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ad377984e4098d0af98338feaed35920be225ea994b3df8ecae8b7a1f05c9258"
+    manifest_sha256 "24f38281bbaee8474a36ba4f274912d3e1837fc7b1e9c209196ac0fef84c2747"
     sha256 cellar: :any, arm64_golden_gate: "aa5b3ce654b7cf6a544cd88b7fa9e97a56ea582c3d316dc9440ebd24732ce299"
     sha256 cellar: :any, arm64_tahoe:       "7cf048eea4e3bba759ecee695c16dc06f5a0f477a7190ce69f0e750ff0e891d2"
     sha256 cellar: :any, arm64_sequoia:     "5e0356dda9487bdfe10b972bee283fb9d1782a2ae54c5f236480d0a8079ec4cf"
@@ -44,6 +44,8 @@ class Openslide < Formula
     url "https://github.com/libvips/libvips/raw/d510807e/test/test-suite/images/CMU-1-Small-Region.svs"
     sha256 "ed92d5a9f2e86df67640d6f92ce3e231419ce127131697fbbce42ad5e002c8a7"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

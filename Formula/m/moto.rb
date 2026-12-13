@@ -273,6 +273,8 @@ class Moto < Formula
     sha256 "396182a5be302c02b50e7bc0f82bc08e12b82c351454318813cc4f1ce2a61c39"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end

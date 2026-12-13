@@ -9,7 +9,7 @@ class Notifiers < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6846505b8d3db8b11a0c7a8457193293fa894fe3a76ef5aa16bdab2b0f9aa9b5"
+    manifest_sha256 "dbbb51399677a8e1e159fc818e900eef1f3cd43f61a328d586f61d33d260a8f1"
     sha256 cellar: :any_skip_relocation, all: "e8ebdcde6d7bdda31d53b5b09a22328912e23e3b2b988298fb05d876bb7c1c12"
   end
 
@@ -43,6 +43,8 @@ class Notifiers < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

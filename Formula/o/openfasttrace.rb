@@ -6,7 +6,7 @@ class Openfasttrace < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "4e5beb56840eca9e91ebde9f95e05bdacf97d827f2b035a2bf9abe4242a32686"
+    manifest_sha256 "c670ea89fc45cb6dc144b8a44366fa1b493eecf71638ff084a071a7cd04042ea"
     sha256 cellar: :any_skip_relocation, all: "229d3155951351d5ae5616537cefd5134ee8362afcbd8e90130f249e0510165e"
   end
 

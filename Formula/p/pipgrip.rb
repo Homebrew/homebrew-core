@@ -11,7 +11,7 @@ class Pipgrip < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f9126829d6ab0b257ba717acb89545b7fd37eeae9753e2e8da96aa2a8dbe0dab"
+    manifest_sha256 "a0717bdda133b46ecf9e4ae59526ca7c6d49354ea8d3c8a6a08615cba636f7f7"
     sha256 cellar: :any_skip_relocation, all: "0e71e5476fabb370bca6b3ab997d770c6657a3f60718fdeca46145532898989e"
   end
 
@@ -36,6 +36,8 @@ class Pipgrip < Formula
     url "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz"
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

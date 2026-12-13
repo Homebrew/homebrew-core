@@ -6,7 +6,7 @@ class Openlore < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "cba1183f60afed015c88bde5af965e7abada5a230d59695642621c4d32c280cc"
+    manifest_sha256 "a7597920bfa90b534033b96244ae4879737c3fad0072e036f5942f1d72e1e693"
     sha256 cellar: :any, arm64_golden_gate: "ac905867f44fd95de4c54eeba469739574240b9c76e447a925d070e32b6b5164"
     sha256 cellar: :any, arm64_tahoe:       "6e42db5bf9c61d35d50abfdac9c0a84f36fdd2e5fcffd66bec105656018ce904"
     sha256 cellar: :any, arm64_sequoia:     "3978bd0ab51fc203bdfda2b9f93c3ad80e2d6cd8529c394d03b83b4d35621ac3"
@@ -19,6 +19,8 @@ class Openlore < Formula
   on_macos do
     depends_on arch: :arm64 # missing `onnxruntime` prebuilt binaries
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

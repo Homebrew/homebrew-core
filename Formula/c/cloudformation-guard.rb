@@ -6,7 +6,7 @@ class CloudformationGuard < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8084ba355cc4c909653a1fcf0e95626da3347b701b316314090b4f36bb83cf8d"
+    manifest_sha256 "bba03c19f22793b9c8a7976fba6ab8ca39f1960f6afe9e0206ddcc57b8882173"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ef8170d96069cb28b78d7917bc43212c362c52d9f938fafd785bf8718d33daa"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26241f0afca799bfb64d7ad59c65e8fb3c900ee1e1e5d73380972be61276d385"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "668569ba13b78f05582aaebc5295e65142985b73b4b5a123c528adb6dd1cc591"

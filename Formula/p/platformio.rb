@@ -11,7 +11,7 @@ class Platformio < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "81bce368cf3228fcf1388d55a49c3a997540a4a3fc51ef1adb24b2d8ff723fa9"
+    manifest_sha256 "ee6f7473261fb3e7a3ba5c06fbff9513d2e01e5ac5fc17de0d8868e5039766f2"
     sha256 cellar: :any_skip_relocation, all: "c5ecbf6dd0ba8e617952a1be5bca71b2c5f66dfb40eb2d3f8a76310474659a86"
   end
 
@@ -114,6 +114,8 @@ class Platformio < Formula
     url "https://files.pythonhosted.org/packages/c7/79/12135bdf8b9c9367b8701c2c19a14c913c120b882d50b014ca0d38083c2c/wsproto-1.3.2.tar.gz"
     sha256 "b86885dcf294e15204919950f666e06ffc6c7c114ca900b060d6e16293528294"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

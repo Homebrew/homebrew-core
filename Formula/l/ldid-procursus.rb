@@ -14,7 +14,7 @@ class LdidProcursus < Formula
   end
 
   bottle do
-    manifest_sha256 "3d09a026780017761614ca8f7aaff371e8298a569aa80e2ccb96bc30be5d3461"
+    manifest_sha256 "83f04a12ef08897a94196ce28453a0d9d44b91a42589e256eef9679394970a3b"
     sha256 cellar: :any, arm64_golden_gate: "7fc86491ac3977da934d01c17c6ce6d9da098ce0e6134bbef40421e21649d2cf"
     sha256 cellar: :any, arm64_tahoe:       "6c553b7a6d90b4da13987433251744f0db14ae1ad70310725cdd1cc774288d71"
     sha256 cellar: :any, arm64_sequoia:     "3f23496c0812e6e9defc561b8cf2c887136e410086d37c237f58221dddd2c781"

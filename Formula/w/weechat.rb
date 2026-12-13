@@ -7,7 +7,7 @@ class Weechat < Formula
   head "https://github.com/weechat/weechat.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9b13230f9527854b56605558bbc99296fdb0b9362b5e9e3d9531c0f60189d36d"
+    manifest_sha256 "bdf644ae8a5291005823811da67e0290688e154970d0ff5cbfb2994e6326547f"
     sha256 arm64_golden_gate: "62bb323ebbcfb483544a00807bdbd1f997661101a864bc81050e8f29b0788a88"
     sha256 arm64_tahoe:       "9cfcef3d9e56c6a1da27cab152e1b90208b96e8689e245feaa1f4678bc88b9c5"
     sha256 arm64_sequoia:     "ea3537c8f9ec8b8b659d43f4b088e7d8ff343f52b72b0102b32944f6ba39471b"

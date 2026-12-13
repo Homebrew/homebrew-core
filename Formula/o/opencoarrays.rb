@@ -7,7 +7,7 @@ class Opencoarrays < Formula
   head "https://github.com/sourceryinstitute/opencoarrays.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f2f598af8f96d37a2d5ae54366f28d07d19648744003b396531e594f2aac22f8"
+    manifest_sha256 "09c21f897010d2f59dbbfa8a636440d3d14f90947f1a0f2ed16e9aece9999096"
     sha256 cellar: :any, arm64_golden_gate: "55143e44e60d610c878cfd7e842442bc107c617dd12c5bb95f4abd11ab5b2309"
     sha256 cellar: :any, arm64_tahoe:       "0aee1c0422b4f8a3ac51a85ec8cb91301290a469af862012c168f87dd6cc46cb"
     sha256 cellar: :any, arm64_sequoia:     "9231a9bd05d305efc9bb1c2879ce2db374f20bbfe7ed69a50ef5fedadfdae467"

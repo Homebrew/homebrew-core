@@ -11,7 +11,7 @@ class MongoCDriverAT1 < Formula
   end
 
   bottle do
-    manifest_sha256 "f12712c273c336c1aa59cca74dacdbd36cbb7d54a00b301375dec9a7c749a200"
+    manifest_sha256 "01e1184f1c1ec602eee65992750c6040c97fb1d0b5d3a3259fe5d85de28e74dc"
     sha256 cellar: :any, arm64_golden_gate: "f86ca04341747b174837a6852270d531ee5aed94cc9db37eb62b230391cf5475"
     sha256 cellar: :any, arm64_tahoe:       "dd718bf8ecac947f4449e2c85a7411b04794ea72a333ce34dca036f1ecf08150"
     sha256 cellar: :any, arm64_sequoia:     "fbf48de8e803d527bd76ea5d50778d5f69ed3672c8e5855261a0bed83cac8bbf"

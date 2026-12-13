@@ -7,7 +7,7 @@ class Berglas < Formula
   head "https://github.com/GoogleCloudPlatform/berglas.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a1ff60bc164b44dccf3444c9aac2f18c5c6577fa758f9792672a88dd7b61a131"
+    manifest_sha256 "2abfde08a876e60168d50584dd9590a07567afcac69198b37f95db61a4c59cf5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "376253482aa1ee139666b0098a8e70b12f5102442a295e730b76ac1566978978"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "376253482aa1ee139666b0098a8e70b12f5102442a295e730b76ac1566978978"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "376253482aa1ee139666b0098a8e70b12f5102442a295e730b76ac1566978978"

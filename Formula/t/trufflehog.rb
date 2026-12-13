@@ -8,7 +8,7 @@ class Trufflehog < Formula
   head "https://github.com/trufflesecurity/trufflehog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7a36fcbb1127d4af572046353be0f5cc7b0aaf40849569dde4429718bdd262f4"
+    manifest_sha256 "4dff83ed7c2a75d5855378daeceb1a24c289bdc28a01c3517b38592dd29834bb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5eaf8f0673d13cad638c89547167f024fb50f4c103dcec237c69295c3be24688"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f7d61bab12ed70aac4611228b504b4451bef0faef752ab2e404779093e626e9"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1cef9dedcb8c333470364e614dd6da71f211a7816f814a3661135bad68661ea"

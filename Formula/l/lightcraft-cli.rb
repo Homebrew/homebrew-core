@@ -12,7 +12,7 @@ class LightcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "20b6d2238f1f909cbbd261f8aaa001d69c32f879bdf4a595f169b2eb99534b02"
+    manifest_sha256 "4461f36d4a3e5bac41c81909d8edbbbd075b010f9c57f39c58439217988f4cbc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "523b83edc5b079d9a0fd0933d0db83430b2caf5e4ea41067f8820e20e6449b91"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "253f267dea5fdf6efe6577a258cd306f21982d2c4f8a5b812e0265bfeee9d126"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "110f1924b2d2c140b5ab5816468c05d398db8b10b062c6aef109e48adcff9ae4"

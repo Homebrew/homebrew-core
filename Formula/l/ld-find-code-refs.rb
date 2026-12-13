@@ -7,7 +7,7 @@ class LdFindCodeRefs < Formula
   head "https://github.com/launchdarkly/ld-find-code-refs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5c9c30b17cbd4147fad069b73b62d0ff8f9fd3a3f87a4673dceb2e3ad3d03412"
+    manifest_sha256 "968b997775d01b2fe2f3a5cbb202cddbb4381a4becd05c88aca8d4344e4e4332"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26acdf803b336880349694719afa1f246b1c8888397bc8a92ebe526b8471e10e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26acdf803b336880349694719afa1f246b1c8888397bc8a92ebe526b8471e10e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26acdf803b336880349694719afa1f246b1c8888397bc8a92ebe526b8471e10e"

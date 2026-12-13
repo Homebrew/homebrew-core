@@ -20,6 +20,8 @@ class Metabase < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "metabase.jar"
     bin.write_jar_script libexec/"metabase.jar", "metabase"

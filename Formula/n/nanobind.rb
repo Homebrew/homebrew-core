@@ -9,13 +9,15 @@ class Nanobind < Formula
   head "https://github.com/wjakob/nanobind.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d5317aedbcd6f325a2bf64c56d7a4ca620251539a1954aa2b5a122cf26cf3225"
+    manifest_sha256 "785cdfa9a38bdfd5c6c28c14072b2e514394849183db6f4b4ec1ed786a21fa17"
     sha256 cellar: :any_skip_relocation, all: "41268df3f484c7c677093cd884e87f126837552113b74ae14b209dd860c2bfce"
   end
 
   depends_on "cmake" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
   depends_on "robin-map" => :no_linkage
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build",

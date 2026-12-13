@@ -8,7 +8,7 @@ class Cronboard < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c9ab16d7b74cebf91de9525575a9482d618cf1ef8cd1092969c06444618e0973"
+    manifest_sha256 "94b4f28fd12a3ce4ea3116baa260f8a5321caf04a2e2e21030e6d76be69078a4"
     sha256 cellar: :any, arm64_golden_gate: "6f9d18abbd8e4e04a78e38871ad9527f2083dc39382766185f3bb3bcbdfa5d73"
     sha256 cellar: :any, arm64_tahoe:       "993ab54a88e792f297be3cb26b4256dfd9af50c2495b6b93cd79236bc8bd0ff3"
     sha256 cellar: :any, arm64_sequoia:     "5547a4c0eb60b363341ef4f5a450eba149443a8cb5d1d291ff968ee05d614d07"

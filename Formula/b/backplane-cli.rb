@@ -7,7 +7,7 @@ class BackplaneCli < Formula
   head "https://github.com/openshift/backplane-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3843a4d7e5ae61170030c6980e4dbbdb4df073170aa4057740448d718a70b92f"
+    manifest_sha256 "2b573e6386b58ded9e8e221bccd96c57603984d48d5f1ce4f472e0e0a073d357"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a571384a42a92185c0603c3818641311130ebd7f598221d12dcf0ccf339e291"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1665321c7b0ea079b2ae2c7fc6e4b371c58125125957e6953ca1aee74a78161"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b26255e55d57df767c103fc09e7ac082dbf8db1ec9c57dbfb6dd71a360b43de"

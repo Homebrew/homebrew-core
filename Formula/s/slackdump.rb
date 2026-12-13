@@ -7,7 +7,7 @@ class Slackdump < Formula
   head "https://github.com/rusq/slackdump.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d001c47df58cf8b57d4ed58416325b8d2f16b0122dddec1369b76f327999e085"
+    manifest_sha256 "6cd298335de5acc2387d663e62d05e1e00a2683c8fc7ed852f5f25ab1a64bcba"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8dab2c298c4c8ec383abcea256b11dfaf9ee8fb8687c99ccc7c4392cb1bbe947"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8dab2c298c4c8ec383abcea256b11dfaf9ee8fb8687c99ccc7c4392cb1bbe947"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8dab2c298c4c8ec383abcea256b11dfaf9ee8fb8687c99ccc7c4392cb1bbe947"

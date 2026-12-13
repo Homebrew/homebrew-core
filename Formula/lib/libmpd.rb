@@ -12,7 +12,7 @@ class Libmpd < Formula
   end
 
   bottle do
-    manifest_sha256 "e90c3f3facf432ff216c48ad3ef3d04638594a02516c462edee145e161ffba1e"
+    manifest_sha256 "f7b6f093a6462d5f063bab731ab24369e61ab645a108c6c7a47210781827e426"
     sha256 cellar: :any,                 arm64_golden_gate: "983c47eaf26627f73d3695f0bf00274c77ec14b756df3b772fc7460b69fe6730"
     sha256 cellar: :any,                 arm64_tahoe:       "f636f9c6f31941eacaeb91c4a0dd733fd109071bd66df027cd2cb177b387523f"
     sha256 cellar: :any,                 arm64_sequoia:     "18186d5954681b7a246a5349ec9ba4a236266e8532850b8e5a6f06692981669e"

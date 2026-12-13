@@ -11,7 +11,7 @@ class JenkinsLts < Formula
   end
 
   bottle do
-    manifest_sha256 "9a1b2d39e2c52ccba589574eb90fd498baaf889bc46cc3e9ba83d7c3d20d5382"
+    manifest_sha256 "a3939e08a67b2026342886a41172a6388568f2803bfb124297dfc79eff33a604"
     sha256 cellar: :any_skip_relocation, all: "1264588db925a4f3d62de092b7a222cc95275032ebd8383320a0d6c1bc3f8fbd"
   end
 

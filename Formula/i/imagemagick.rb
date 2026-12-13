@@ -1,8 +1,8 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36.tar.xz"
-  sha256 "410cab5ed416329290e77cbd7833a76502671ea25a42d1cfe010f9067b27c2d6"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-37/ImageMagick-7.1.2-37.tar.xz"
+  sha256 "c90991757eaff744e6a03be56a6ecbce5d72447f009b1e2e742edaabfab4137f"
   license "ImageMagick"
   compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
@@ -14,13 +14,12 @@ class Imagemagick < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "33f24e42df7e1ff1203b96554e365a900a0cc53c7ad623f032f2ca16ac3a8ada"
-    sha256 arm64_golden_gate: "94814227d626f27c5fa015eea537ea0c45cfda4dbc4b4c3ed1c3b96b70354be9"
-    sha256 arm64_tahoe:       "6a87299f0e51ff8e9bf87d9a854aa6e8f657ecb3c550c4f2bd8aa71db4793983"
-    sha256 arm64_sequoia:     "4bcf85a748445bd6f57076833e27e8678f87e1ecbafd9c2465b0bb578098feb8"
-    sha256 arm64_linux:       "15c01468babb7d711236c3677a4d1f3ed2e3fa83881f8ede789fd1045b61fadc"
-    sha256 x86_64_linux:      "aab7be477c51a94971ddc41f7b534f648f5599b2bcf7c4a3a6894aa0c3dae6b7"
+    manifest_sha256 "0f15a3298e9f15d61f4b37eed97f8a32c1783473c89a0ad63ac623b5ccb4450b"
+    sha256 arm64_golden_gate: "8d0bf28b2fcde9775f63f525f274a6fee3435e90d7e3c91c4b79fd2befd1fe77"
+    sha256 arm64_tahoe:       "0c9ea890140303592f24bafdb3d5d0d54ea954b10da9fc0cb4b9e3c9970f789a"
+    sha256 arm64_sequoia:     "46636ecba53cdebb089439e98e8ac085546de9d763a986dfcba31e6ef0b56d89"
+    sha256 arm64_linux:       "bc1d2e7c2fe7744701dffc931e0bae4d213e1de0774cce3dbb7520cb3eb9e8af"
+    sha256 x86_64_linux:      "9c9ce2b569edc7d3d9cf2ce9adbbaa06b0e85b8c1452d7672967bd94008c394c"
   end
 
   depends_on "pkgconf" => :build
@@ -38,6 +37,7 @@ class Imagemagick < Formula
   depends_on "little-cms2"
   depends_on "webp"
   depends_on "xz"
+  depends_on "zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"

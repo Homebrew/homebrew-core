@@ -1,18 +1,18 @@
 class Pup < Formula
   desc "CLI companion with 200+ commands across 33+ Datadog products"
   homepage "https://www.datadoghq.com"
-  url "https://github.com/DataDog/pup/releases/download/v3.0.3/pup_3.0.3_source.tar.gz"
-  sha256 "991c391ff0956edbff1164411666fc91e2f5e3e19ea93114daf68a04073368a2"
+  url "https://github.com/DataDog/pup/releases/download/v3.2.2/pup_3.2.2_source.tar.gz"
+  sha256 "91e41e357184e12b6a490438e371c7defe74c100dda46b158100a6b042312a4b"
   license "Apache-2.0"
   head "https://github.com/DataDog/pup.git", branch: "main"
 
   bottle do
-    manifest_sha256 "02d22c5cc4d377c76bb4486820f63387e398cc156a4c76570619ef577a5e0002"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37f06a763ef30083f63db17aa9ceacdbea170689f50eeafd8203006827fb8841"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "835600e18df1ae23c9afc83a21530e3ac87de12ae48b5d3ddca25257a7778fec"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f398ad8fa243adc263609d7314d76b1e887d0639695277ac0ab36dc8aab9fd67"
-    sha256 cellar: :any,                 arm64_linux:       "9381db86835fcf4e5fc35257b46b190ed0b68d77662051498f7783881a34ce74"
-    sha256 cellar: :any,                 x86_64_linux:      "99495a706c603e6b6f708a4a0481ce7d51268f373cc9f1838f136743f48bc152"
+    manifest_sha256 "68b33099e89dd4c4036a285ee03031ec673f95ff96e0e1a61fd87eb2e054fffc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "034fa265cf025d5e7d1109c3217a8b37784fce278a5f6b1d111ad5f0127c0d61"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d21223a9672a601f22ce39867944e4a40c25fecf799794e1f72e9fbef9c44025"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02875352f27e820f0dfde28e341d048a0cf216eb341657479396a658dad5b00c"
+    sha256 cellar: :any,                 arm64_linux:       "8fd41478297f74c76acc3f9dfac678d4b3870fba5b10b9abb053ada03071fa3a"
+    sha256 cellar: :any,                 x86_64_linux:      "afd335c4dbf3804c7902965a67aaa1db37215583fe918b68bba630c5954f329f"
   end
 
   depends_on "pkgconf" => :build

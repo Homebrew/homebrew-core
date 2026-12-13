@@ -7,7 +7,7 @@ class Kekkai < Formula
   head "https://github.com/catatsuy/kekkai.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a38f78d56d467ef07f38c0ad5e869ecbc8d4de35dab5547024773db86fb710ea"
+    manifest_sha256 "3bd8e1f400491be09d34c94721cf97704989ba827bee65b7046bee7aac01512c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0de79defc7154b088adc138e76d8a21133091819e519e5f56fe2489e93f4315c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0de79defc7154b088adc138e76d8a21133091819e519e5f56fe2489e93f4315c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0de79defc7154b088adc138e76d8a21133091819e519e5f56fe2489e93f4315c"

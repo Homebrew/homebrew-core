@@ -7,12 +7,14 @@ class Solr < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "21ac76347be9d162545adfdf0b60cea25bb99d9a2db8fb52785180cf2c720566"
+    manifest_sha256 "4376b2853835410ff2a9939a4c026860bb3705a94f9e3d6094ea27f3943d68ae"
     sha256 cellar: :any_skip_relocation, all: "0c18cb7b04322b6468d1859e53c1ab38a0fb7bf8a8799b6cd5714aa36335e978"
   end
 
   # Can be updated after https://github.com/apache/solr/pull/3153
   depends_on "openjdk@21"
+
+  allow_network_access! :test
 
   def install
     pkgshare.install "bin/solr.in.sh"

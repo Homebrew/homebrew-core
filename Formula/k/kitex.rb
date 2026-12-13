@@ -23,7 +23,7 @@ class Kitex < Formula
   end
 
   bottle do
-    manifest_sha256 "eb4b57529572ce494f7fc36996a34c2844543bddef237bbaaf160bcd190b8af6"
+    manifest_sha256 "8818b3166ff11a0908ae68a32f34804c8d8620e879018a669620e84a879741c4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7716007a4332f6c906d96e19c327d6d845590127772b7aaa82d085549f4f52c5"

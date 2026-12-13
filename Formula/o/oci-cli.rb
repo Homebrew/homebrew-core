@@ -3,18 +3,18 @@ class OciCli < Formula
 
   desc "Oracle Cloud Infrastructure CLI"
   homepage "https://docs.cloud.oracle.com/iaas/Content/API/Concepts/cliconcepts.htm"
-  url "https://files.pythonhosted.org/packages/6e/ad/56d493c57737e969be282aa8f851b0c42dda4a950eb1ee326f3af55db656/oci_cli-3.97.1.tar.gz"
-  sha256 "2b9a954181b41df7d7191c5e2cfeb653660a4388ac8f1c74c59671551323d609"
+  url "https://files.pythonhosted.org/packages/a8/76/ec6dd49c2ad0d818550a2eae229c852c8779c873c835830268ccd9242eae/oci_cli-3.98.0.tar.gz"
+  sha256 "a1bc86571b9a7ab0cd0b5f09759bbb689253fb23a8aa305cc1fd84d757d62c55"
   license any_of: ["UPL-1.0", "Apache-2.0"]
   head "https://github.com/oracle/oci-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ee9aa1df424a880901d7aa04cea7dff75174a7ae7c9ec04cc5c9f93e5adbb228"
-    sha256 cellar: :any, arm64_golden_gate: "3f870690c853245af9914bad8bc152194d23645c7b76ebe20ca0bbd30b95eb8f"
-    sha256 cellar: :any, arm64_tahoe:       "1779f8232cf024a47295dce404630f3752a58aa533d61d1f52f357adfb95374b"
-    sha256 cellar: :any, arm64_sequoia:     "dbdbe7298cccedc998cd6213b14005486602f7d3c6802c6232d0014e0e36fdc2"
-    sha256 cellar: :any, arm64_linux:       "1deeee4ac8fdc792d9e0fd68d545267229fe6a59e591409aef4d071073732ee0"
-    sha256 cellar: :any, x86_64_linux:      "96c64424955a4aa4539e3032dda61e59784d2d1e6edadf4e59ede52caf96874a"
+    manifest_sha256 "a7e0ad1dd9b2b2267ccaa9c386ca96a8e5431a7b87772a0773142e25f725b319"
+    sha256 cellar: :any, arm64_golden_gate: "e65ca15f740d9cc8cb30453dea96899f7aaae96594028562df4527962ea170d5"
+    sha256 cellar: :any, arm64_tahoe:       "b3a8a2fc530a0e02e7d6680ff9b3a98262ed2311c2d966ee8963c30ebbef78f4"
+    sha256 cellar: :any, arm64_sequoia:     "e04f61d6feac9ac2b49dbce741244c4455dc6e84715c79888305ca88a79f51cc"
+    sha256 cellar: :any, arm64_linux:       "c44df3a2d2ba5167082110b3d56d6cca02360de3004e5e4ec384e1287b9b860c"
+    sha256 cellar: :any, x86_64_linux:      "f7223689f2895a85990e3078515f7ae3f75e748e01a3fdd12180cd1b396ce663"
   end
 
   depends_on "certifi" => :no_linkage
@@ -55,8 +55,8 @@ class OciCli < Formula
   end
 
   resource "circuitbreaker" do
-    url "https://files.pythonhosted.org/packages/df/ac/de7a92c4ed39cba31fe5ad9203b76a25ca67c530797f6bb420fff5f65ccb/circuitbreaker-2.1.3.tar.gz"
-    sha256 "1a4baee510f7bea3c91b194dcce7c07805fe96c4423ed5594b75af438531d084"
+    url "https://files.pythonhosted.org/packages/c9/8e/aa885632fcc762b236b66f99c129bb7ac2f9768d5c4b52d7ae8cfb766933/circuitbreaker-2.2.0.tar.gz"
+    sha256 "ad5309114688abcf19552c740cffc06808ddb801d73bb88109e33e1454a442e8"
   end
 
   resource "click" do
@@ -75,8 +75,8 @@ class OciCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jmespath" do
@@ -90,8 +90,8 @@ class OciCli < Formula
   end
 
   resource "oci" do
-    url "https://files.pythonhosted.org/packages/29/b6/89a4907d44ec55f53938480d11801ed9d1f58ce209b2d92687b73c405aea/oci-2.193.0.tar.gz"
-    sha256 "1cc6f08bee5a7a501e526d184b85d31c596e4ee49a1fbe6e22d07f98b88b626f"
+    url "https://files.pythonhosted.org/packages/f3/07/55052be2aa8d5a7349ef816c9f4910838bc9c4609e7bcf3a35635fd94c89/oci-2.194.0.tar.gz"
+    sha256 "309787eb324c24a5ddc35d67e29f116c7b66a7bc91bb6faac94682793e1c5016"
   end
 
   resource "prompt-toolkit" do
@@ -110,8 +110,8 @@ class OciCli < Formula
   end
 
   resource "pyopenssl" do
-    url "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz"
-    sha256 "28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7"
+    url "https://files.pythonhosted.org/packages/ae/f8/288355ae9e0b7e21b600807009cc3494bc90234c643b75c400ec51e9060a/pyopenssl-26.5.1.tar.gz"
+    sha256 "390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa"
   end
 
   resource "python-dateutil" do
@@ -160,14 +160,16 @@ class OciCli < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   resource "yarl" do
     url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_install_with_resources without: "terminaltables"

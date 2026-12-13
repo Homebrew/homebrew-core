@@ -9,7 +9,7 @@ class Gita < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "bc5b7eb0e60d252c4fe5980967f4d602ce987d349e3848db66e54f1d509c23ce"
+    manifest_sha256 "d80e367a2fc6c74724eecc5bfe3700e7072fb7b7845074e0b35dadabe932fb8d"
     sha256 cellar: :any_skip_relocation, all: "943024f299f7c09bca152aa9daa9070bc47264f23d710ed30fcf159d86e580d2"
   end
 
@@ -24,6 +24,8 @@ class Gita < Formula
     url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
     sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

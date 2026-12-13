@@ -8,7 +8,7 @@ class Pygitup < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "7d7ecdfbcedacbb9a279921e3cc054a915c11b03ae20b55b1272a68aa65768d0"
+    manifest_sha256 "dd6ec4287e4b894b78a37d1d376cf97ff8c87b0ccb0ec9d71264ac16baa06b12"
     sha256 cellar: :any_skip_relocation, all: "f19c7f12d11ee83705ee1f9cfebd477482cc6459bbc6872d8afc62797353b004"
   end
 
@@ -43,6 +43,8 @@ class Pygitup < Formula
     url "https://files.pythonhosted.org/packages/46/79/cf31d7a93a8fdc6aa0fbb665be84426a8c5a557d9240b6239e9e11e35fc5/termcolor-3.3.0.tar.gz"
     sha256 "348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

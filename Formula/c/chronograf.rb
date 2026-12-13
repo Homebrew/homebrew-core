@@ -7,7 +7,7 @@ class Chronograf < Formula
   head "https://github.com/influxdata/chronograf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ee3397d66aa05caf9040766818a74c46ff5be7f714a8aa967109f112bccbeb68"
+    manifest_sha256 "5114ebbaff8f395841115dada8ad65721e861ba04c28ac3441510aec93219b96"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bb96919434757304dd8fc9c2daa30d371e5ca96197ed368af659b17f0870604"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75e80c4c6f406d4f12d170310f4eb6c629154b45de557900e0246d0961277ce8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d3b0a33ca91e2947cbcfb6ff9fa154b883f7a732cd5a64f7a448c2dc04746246"

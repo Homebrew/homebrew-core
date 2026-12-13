@@ -2,8 +2,8 @@ class DotnetAT10 < Formula
   desc ".NET Core"
   homepage "https://dotnet.microsoft.com/"
   # Source-build tag announced at https://github.com/dotnet/source-build/discussions
-  url "https://github.com/dotnet/dotnet/releases/download/v10.0.404/release.json"
-  sha256 "c105fc81677985c6c845a74b8986e7388354a275579c188ec529eabfa7389363"
+  url "https://github.com/dotnet/dotnet/releases/download/v10.0.405/release.json"
+  sha256 "3b0d0733c53ac2c95cf5ffeea39c776c54f4c26e9c1ab1d450ab1ac516b908fd"
   license "MIT"
   compatibility_version 1
 
@@ -15,12 +15,12 @@ class DotnetAT10 < Formula
   end
 
   bottle do
-    manifest_sha256 "ad38172d3533dce23f11b05ca4f09bb5f8cf0b14d5bd468c678a66385a0de117"
-    sha256 cellar: :any, arm64_golden_gate: "3b820aad1ba0859db5ab9b5cba4678f7eacc92862715c6c89a537e556dc83e4f"
-    sha256 cellar: :any, arm64_tahoe:       "a0846d2bd5c5577b3bb8c58e4b9b8a21a5ce96f0dad568c54e178faa5482ed2b"
-    sha256 cellar: :any, arm64_sequoia:     "157118d4c8d95d6cdd7552309e17dad712b2ceaeda8e6b5db053b7d8df4b1294"
-    sha256 cellar: :any, arm64_linux:       "8f509716a7b697be5ce25b6012ff6367e64e87b7bbfe605c4f8c10ddb008099b"
-    sha256 cellar: :any, x86_64_linux:      "3eb4b72e4e4984063ba55c0b50995de2580c3dab4fcee698972e959175aa2492"
+    manifest_sha256 "5ccaa8d4aed95477d1c1a08dc38ebc03a9d1e70bf4efa2b7b6bcfaaf1018c254"
+    sha256 cellar: :any, arm64_golden_gate: "487178b3739a35ed7bc24416c19cd4a0b7c88b25e3baea75de429209fa135ef6"
+    sha256 cellar: :any, arm64_tahoe:       "cbb550c7b96ef7713c4b8d13621824b6e6a3803b3f3cc0d50701accd8a43c18d"
+    sha256 cellar: :any, arm64_sequoia:     "f01d6c9fbffdbeab851e84ca749b04fee8b0fd72228f7409489fabf1e4b8cced"
+    sha256 cellar: :any, arm64_linux:       "28f74fe7a82946c22ef811408cfc69606650a9feb5380ced596a56a292fe8819"
+    sha256 cellar: :any, x86_64_linux:      "585497089a7eb6b0348c212186f6282855000c1706467f7390648bdd8fb35bdf"
   end
 
   keg_only :versioned_formula
@@ -60,8 +60,8 @@ class DotnetAT10 < Formula
   end
 
   resource "src" do
-    url "https://github.com/dotnet/dotnet/archive/refs/tags/v10.0.404.tar.gz"
-    sha256 "e525145b764b2f0b19a1ab868482cc3e6334bbfc7c87837cfe077a106ad53224"
+    url "https://github.com/dotnet/dotnet/archive/refs/tags/v10.0.405.tar.gz"
+    sha256 "d5dfaa02c1b55af6ef5be5d19c46499cb76dbb721fbaa9d76527cb46e0640fe9"
 
     livecheck do
       formula :parent
@@ -69,8 +69,8 @@ class DotnetAT10 < Formula
   end
 
   resource "1xx" do
-    url "https://github.com/dotnet/dotnet/archive/refs/tags/v10.0.115.tar.gz"
-    sha256 "e3e4ece63a40c7e7c67ebf76ec342c4ef706bf43b1d5b9e320d3514782439be9"
+    url "https://github.com/dotnet/dotnet/archive/refs/tags/v10.0.116.tar.gz"
+    sha256 "bca3b081fa323619f9a567e1f4152e775c370d2f3204a43846e3ee75e39d5910"
 
     livecheck do
       url "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json"
@@ -95,8 +95,8 @@ class DotnetAT10 < Formula
   end
 
   resource "1xx-manifest" do
-    url "https://github.com/dotnet/dotnet/releases/download/v10.0.115/release.json"
-    sha256 "a73ff8d9c1ebdd96e6999f7a90b3db2e2e3a35ba4ed7e42a6ad890e85c6899d8"
+    url "https://github.com/dotnet/dotnet/releases/download/v10.0.116/release.json"
+    sha256 "4c40a030d3a614ea72c49cf9ecbfbe14f7cde582cbeb10aa870378659b07a2ea"
 
     livecheck do
       url "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json"
@@ -113,8 +113,8 @@ class DotnetAT10 < Formula
   end
 
   resource "docfx", :test do
-    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.81.0.tar.gz"
-    sha256 "55b492cab70a7f883ea5e9a7a134a23d25d70e97153b61d1083ad6b5fa6e2d68"
+    url "https://github.com/dotnet/docfx/archive/refs/tags/v2.82.0.tar.gz"
+    sha256 "e7aa596c5fc0b5918cda1f427e6559e17aa2d3aa2e5d24af282011d0621ebef7"
 
     livecheck do
       url "https://formulae.brew.sh/api/formula/docfx.json"

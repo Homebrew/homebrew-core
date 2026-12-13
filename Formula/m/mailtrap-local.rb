@@ -6,7 +6,7 @@ class MailtrapLocal < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3c1cef7defaea4e58fb915d18b2421eae2301b352389be7884bf99b62ec105ef"
+    manifest_sha256 "e44ca360ee440d96f5e31fac708a77cb855e6348e2b0c8a9914154250deebffc"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9ae0b039b8950dbf5d61e44f79bf1bfd78aa22c1864e41862bef246b6cb6630"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d9ae0b039b8950dbf5d61e44f79bf1bfd78aa22c1864e41862bef246b6cb6630"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9ae0b039b8950dbf5d61e44f79bf1bfd78aa22c1864e41862bef246b6cb6630"
@@ -17,9 +17,17 @@ class MailtrapLocal < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    cd "frontend" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     cd "frontend" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 

@@ -6,7 +6,7 @@ class Jhead < Formula
   license :public_domain
 
   bottle do
-    manifest_sha256 "5bd50b5cbeb36b004a584d0b8a13d0e123fe8978b17b11aba7960c2184ae848e"
+    manifest_sha256 "a17712c912e985d1e16d5a78a31e21f7b3c708870c18a69a7f0cb7af46559a59"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3fb4c986d650a41f207d1f9eea992573a805bfc68f0762e1c170e9fe7cf3ea6c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6695433af5f3468402173a67b2de5d735712c095f4bdbe8701e6b2354b43c38f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "891f4ab79df46ae9c29264f4cedff94944b4864c60db72d0e22ee015a381f3dc"
@@ -21,6 +21,8 @@ class Jhead < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "1c46927009697d53acc508449ef4b8127be41cb030a7e0fddb15561fff516b88"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "d662d7006eb88363b9c973252bc744915503dafa662ef2dc75d1892918101cc2"
   end
+
+  deny_network_access!
 
   def install
     ENV.deparallelize

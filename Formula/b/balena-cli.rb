@@ -1,8 +1,8 @@
 class BalenaCli < Formula
   desc "Command-line tool for interacting with the balenaCloud and balena API"
   homepage "https://docs.balena.io/reference/balena-cli/latest/"
-  url "https://registry.npmjs.org/balena-cli/-/balena-cli-25.3.3.tgz"
-  sha256 "07330edaccfae30024211bba4f9b1a49751fef6e1e9f6d3fe6d9a50f9d731c1d"
+  url "https://registry.npmjs.org/balena-cli/-/balena-cli-26.0.3.tgz"
+  sha256 "80b3d1022b54bca83414d94f053e1af6ccc71cbb7d8e9958589e793d9a55a57d"
   license "Apache-2.0"
 
   livecheck do
@@ -13,12 +13,12 @@ class BalenaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "70b80e0d1398b3a02651018881b0f58dbbefbdcd6eaa578317390329e3bc04de"
-    sha256 cellar: :any, arm64_golden_gate: "28eb2ed0edcc4366a605af263a1479329239d0cc1214faad92ea8c504766ae87"
-    sha256 cellar: :any, arm64_tahoe:       "b8f93711532f87dd562953596fd227719ef6fd2b36c2b36d39000e913bd4a109"
-    sha256 cellar: :any, arm64_sequoia:     "b8f93711532f87dd562953596fd227719ef6fd2b36c2b36d39000e913bd4a109"
-    sha256 cellar: :any, arm64_linux:       "46775d07829266813d80dc7c6281a0b2941a21d8bd0b8234c9b2f6c6db241d5e"
-    sha256 cellar: :any, x86_64_linux:      "9e7487d0c30a7a9fc5703d146bda9c2b5c738ef0a586c1843fa90191d3f18272"
+    manifest_sha256 "7294d2d99fa5092432f2c8672dd1623fd536246fc084a0f29831e5303d8990e1"
+    sha256 cellar: :any, arm64_golden_gate: "3b963d763e538ff20ac738efa77c5bfae79c4b87ea9c876ab2b26ce3dece0032"
+    sha256 cellar: :any, arm64_tahoe:       "3b963d763e538ff20ac738efa77c5bfae79c4b87ea9c876ab2b26ce3dece0032"
+    sha256 cellar: :any, arm64_sequoia:     "3b963d763e538ff20ac738efa77c5bfae79c4b87ea9c876ab2b26ce3dece0032"
+    sha256 cellar: :any, arm64_linux:       "b4853c19fd95ef14b6b8391600e8595e8b96512d603884c5e338642f62556b88"
+    sha256 cellar: :any, x86_64_linux:      "af643e8a362f3183b9f3710b39a933f359bb3e8f8f35f80879eb7befdf23da77"
   end
 
   depends_on "go" => :build

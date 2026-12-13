@@ -3,17 +3,17 @@ class Solargraph < Formula
   homepage "https://solargraph.org"
   # Must be git, because solargraph.gemspec uses git ls-files
   url "https://github.com/castwide/solargraph.git",
-      tag:      "v0.62.2",
-      revision: "78fbc880f5cfce587071bb9488be0fc7b8d7acf2"
+      tag:      "v0.63.0",
+      revision: "841781eb554d69608c998567c51b8bd87a640d8c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "88bbf141e50f792b23d898702784cafb5c1b6e0128169c31abbb38e7c1723923"
-    sha256 cellar: :any, arm64_golden_gate: "81546deaadd922af1e488870aaef46bd06d44946dcec872e4ed9db10c0ac8d84"
-    sha256 cellar: :any, arm64_tahoe:       "cfed1245205099533213d558fb48266981b6dd0a397851cd41cb3234fbbf7ab6"
-    sha256 cellar: :any, arm64_sequoia:     "beabc63948c42f1e39f030a722c788963a755085df740286578eec2b3beb4c8d"
-    sha256 cellar: :any, arm64_linux:       "8a3db410265f46aa1132722e92a5449aa1285c65c2754249ecf418e654a75724"
-    sha256 cellar: :any, x86_64_linux:      "950cf7929b74c28e089a0e47d67b9c043af6d68a18ebdcf1377ee0856b8dab23"
+    manifest_sha256 "d8969d71b9610b8b92d0367c370bb994024202fbc6166e3e38ec76f3c66295ce"
+    sha256 cellar: :any, arm64_golden_gate: "a09f77ec4d2fca1fa16f15145db2ccbdb84190cc10fa198526e60cdb78f85f2d"
+    sha256 cellar: :any, arm64_tahoe:       "fe7d11bb959e4d4cb8ee1590ed5fbb2e0cb6c3f0129ecc852d032b7b0eb0fb91"
+    sha256 cellar: :any, arm64_sequoia:     "984a98a7d377aa2a35a59e6380b3a804a4d2c3df1155f0d1338dc1d10f0e68a8"
+    sha256 cellar: :any, arm64_linux:       "15de64bd780a78ae8c41958b9b15a6425f52010c00970c402953d10cebca3d6b"
+    sha256 cellar: :any, x86_64_linux:      "a322fb20a632f4f64527612c3c0749e6e75f38da28495a747f69da47d3ae1ecd"
   end
 
   depends_on "ruby"

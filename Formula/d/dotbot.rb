@@ -9,7 +9,7 @@ class Dotbot < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "b9770b8bbc366b21793a9637c1629878bb5e42810fac8a1af416f6831df52d07"
+    manifest_sha256 "878a04d55526ad46af428454c1886a12c1119d64b6eac84d7f6297880de7654a"
     sha256 cellar: :any, arm64_golden_gate: "747b71ad01cbcc93da523220e9eec7032f2951d2290d8ebcb1c38a9bc51e8bc3"
     sha256 cellar: :any, arm64_tahoe:       "60dad598a032220dedcd96532ac8b38f5aa7f9150ac1cfad03ac1688696d2d6a"
     sha256 cellar: :any, arm64_sequoia:     "cb264c02e2061ecf7b6b8b6ee5bd3925af7381cf13b357edea1aa37d95dd9aba"
@@ -24,6 +24,8 @@ class Dotbot < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

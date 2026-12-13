@@ -6,7 +6,7 @@ class Pgformatter < Formula
   license "PostgreSQL"
 
   bottle do
-    manifest_sha256 "d42778b96b0b1be430b799e55dcee9f075e7104f7005a35069bdf3196e1ca6cd"
+    manifest_sha256 "45bd03147e8f0934af707173fd1cbcb281437e254a70fb16cc6908eb906517bd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba1843b9849b308a16ac7aa0b6ab7f3ffe983614ce231fd02910a420a5b861e1"
@@ -14,6 +14,8 @@ class Pgformatter < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "50dd65fd169020261191e953a65ffdf4df70565c65808b65a8ea7e78ab8d8bc0"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "50dd65fd169020261191e953a65ffdf4df70565c65808b65a8ea7e78ab8d8bc0"
   end
+
+  deny_network_access!
 
   def install
     system "perl", "Makefile.PL", "DESTDIR=.", "MAN1EXT=1"

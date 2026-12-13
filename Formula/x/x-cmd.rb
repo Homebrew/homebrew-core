@@ -12,7 +12,7 @@ class XCmd < Formula
   end
 
   bottle do
-    manifest_sha256 "f14d81080f938cbcd3871e445f23de77471b99cd781b41fc789a89949efbc14c"
+    manifest_sha256 "c41a5f68f68866b811cc5cdb74f3a455478bf1974e849d7c476e42a31684f050"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77436aa002f8ae440f61615f90adebb9d47a39c4527e014fd9cace41c4e3a92c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77436aa002f8ae440f61615f90adebb9d47a39c4527e014fd9cace41c4e3a92c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "77436aa002f8ae440f61615f90adebb9d47a39c4527e014fd9cace41c4e3a92c"

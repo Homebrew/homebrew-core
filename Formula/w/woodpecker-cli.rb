@@ -7,7 +7,7 @@ class WoodpeckerCli < Formula
   head "https://github.com/woodpecker-ci/woodpecker.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f40344fe910d93f8ee9470c9472608d63988c86d1cea493feac93556e7390640"
+    manifest_sha256 "0907a35962f153109938b6307e526b007b57cd2e50ffc2a2b73f4408de855ef4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b8e3b7c21065b9b9d2c2364b43ee141e3f92fed917b18b6d0d1bd769ab9c8d5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3b8e3b7c21065b9b9d2c2364b43ee141e3f92fed917b18b6d0d1bd769ab9c8d5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3b8e3b7c21065b9b9d2c2364b43ee141e3f92fed917b18b6d0d1bd769ab9c8d5"

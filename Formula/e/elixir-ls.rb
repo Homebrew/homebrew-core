@@ -12,7 +12,7 @@ class ElixirLs < Formula
   end
 
   bottle do
-    manifest_sha256 "7f1ea66b8388d963d1d0f7a13daf44f60743cef078843d419f8108c85d18f06d"
+    manifest_sha256 "06a04c2cdd1a9d9c97e32a2eef3ae383d9faf61da69ed6dc91b14201bff5be57"
     sha256 cellar: :any_skip_relocation, all: "0788f842a7ba329056572b0aaf459f265d1044e7493de645ac9e83c3713021d0"
   end
 

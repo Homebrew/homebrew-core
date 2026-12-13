@@ -6,7 +6,7 @@ class Slirp4netns < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "134301e0fdc6c271693080f3b336223cf5aa07417c1349d63f715548405a8937"
+    manifest_sha256 "40ca2aaf6b65e7913c821d2c8295934bc7fcf5d96d94694ae475c0e50ce28f7f"
     sha256 cellar: :any, arm64_linux:  "8628a9619875acdd2a6380c08d77f84ae95801590cb8b6fc37e9ae857c59fae6"
     sha256 cellar: :any, x86_64_linux: "840bdcbc56d6e9a3dfc9352ae159e04ca2fad21df2008cdb8a2a8c8b6570561c"
   end

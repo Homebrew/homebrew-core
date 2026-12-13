@@ -11,7 +11,7 @@ class NameThatHash < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "12f70505af41e0ec91c158e865bddfb5800bd81f679459dd3bcbcbba44ab407f"
+    manifest_sha256 "9d01d14111ab1a171259dd5b72cfba8740bde0ffa09de010d6225d6491ca4014"
     sha256 cellar: :any_skip_relocation, all: "f44e5a82d12675bdbf0d38b7747be30e84e8769c238ec60a478af83998d5ecdc"
   end
 
@@ -41,6 +41,8 @@ class NameThatHash < Formula
     url "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
     sha256 "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

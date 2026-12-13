@@ -3,8 +3,8 @@ class MaasClient < Formula
 
   desc "Command-line client for Canonical MAAS"
   homepage "https://canonical.com/maas"
-  url "https://github.com/canonical/maas/archive/refs/tags/3.8.0.tar.gz"
-  sha256 "9aad1f0a477498421921f12e823194f43a0f3f6f5969ad45f79d1319866860d2"
+  url "https://github.com/canonical/maas/archive/refs/tags/3.8.1.tar.gz"
+  sha256 "2e13fbf09ac6f8a9c69f0020b42e787d43f2437a93688356c3b78d53a12fa39b"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -13,12 +13,12 @@ class MaasClient < Formula
   end
 
   bottle do
-    manifest_sha256 "ad8417f0a732cfe6ff8af8c0b21596c6707d3a3be28df8face7fec19fdbd05cd"
-    sha256 cellar: :any, arm64_golden_gate: "40ad647889176d199a101e2995db866beff4755dcbb09c26302981d5f1ceafe6"
-    sha256 cellar: :any, arm64_tahoe:       "09213c16ae91209ce0b5274c97e7346a020f68615a2f3192d9e64eafbf714d5c"
-    sha256 cellar: :any, arm64_sequoia:     "ffa8067a32a3ad903b5a3b7a757c71ac89af549ca0ad96a065d8f2ade18958ea"
-    sha256 cellar: :any, arm64_linux:       "92f11095bc0ed4f9ea8204c6cb9724d5908872804806dc07cf0a0a5e605b82d8"
-    sha256 cellar: :any, x86_64_linux:      "5181fe2afb0917a6c8cb0cd24904a420a8dbce57ecae5f7b7ce2a1a5bd12a282"
+    manifest_sha256 "e7f2cc5f338b68d3360b9e5d148590133a46b646db3a2a5ee0aadfa8d3fac207"
+    sha256 cellar: :any, arm64_golden_gate: "398a8815e76e42cb2ac35941f406d374d5ef24d933c8e47ec6be50ce2c332a87"
+    sha256 cellar: :any, arm64_tahoe:       "ec31a935c852a87abcfc3cef7657534609930785644e9ea9c05cb696e0a34b10"
+    sha256 cellar: :any, arm64_sequoia:     "520c0c7f2efd2b21464b41d55e2afe0c8fae2f190cb40c7b89ee68f1287f8460"
+    sha256 cellar: :any, arm64_linux:       "cb3cadb833beff55c4398b1333a5c91cf254e22723628e7b2bdb32a2b2e721ad"
+    sha256 cellar: :any, x86_64_linux:      "4830ac1a7da15c82028c9f698e48163b97a0183125ad58cba386aa22381cd378"
   end
 
   depends_on "python-setuptools" => :build

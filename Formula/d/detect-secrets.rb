@@ -11,7 +11,7 @@ class DetectSecrets < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "87efe36b799d3f5442331beff834b8c23718f050f12a28ddb78d1f5e9d203d78"
+    manifest_sha256 "316d2347edeb1410b80cd6a9c4021fe35b946f08ca949781854bcfbb40fbe9fa"
     sha256 cellar: :any, arm64_golden_gate: "0ef04f26858a8d7592e83f41fd56f314b923ecaab18c8a2e0ffdf1a3290a113d"
     sha256 cellar: :any, arm64_tahoe:       "437d77b2c669a347fa5d5058bd6fafaabec1c664b16ab7d6f120494f8f79f4ef"
     sha256 cellar: :any, arm64_sequoia:     "bfaf53140bb7d49dbbbaeaed63990632219955ef839a164b56a0094d3f0d8ed0"
@@ -49,6 +49,8 @@ class DetectSecrets < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

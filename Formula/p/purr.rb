@@ -1,36 +1,30 @@
 class Purr < Formula
   desc "Versatile zsh CLI tool for viewing and searching through Android logcat output"
   homepage "https://github.com/google/purr"
-  url "https://github.com/google/purr/archive/refs/tags/2.0.4.tar.gz"
-  sha256 "ce8b4d31d6b56e79808f12a37795ea15127f3e01eb94f2becb1ee1cd8724844a"
+  url "https://github.com/google/purr/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "ef6419209cffde466925cc8610a07a473460b99e8bba59e7d11a6bc21c26449e"
   license "Apache-2.0"
   head "https://github.com/google/purr.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "57e66331e119c5ad068fb6821cb923fcbb29fd40378dbf115dbdbfd2fa8fecd6"
-    sha256 cellar: :any_skip_relocation, all: "8b49680bea9c23c42497fb937f830479971b2c5aa6a7d1fb4ba14b7a83da6baf"
+    manifest_sha256 "b76448776a6f75d2d12daea28d33285a679f7558cc023fe1242855e437e11427"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4bf70264ea73f1bf915cc095ea5a1d3fd0a8f56886746eb257c1fa187c8f1e69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22b81770107e98fb10d554a54508618c0076b124c097d9753c98cf1ee192bf71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd1f95f090b7ba533283ec3d9e734d00fc7a21baf9fe316af23f6eb36da19025"
+    sha256 cellar: :any,                 arm64_linux:       "507147df16516bbb591e3559ac68662047dc5c4316eb8337dc838c1bf156b93f"
+    sha256 cellar: :any,                 x86_64_linux:      "5f3431d1af718adfc8166bc72a7161495390b9867e6e5d807cdded13b570c8e6"
   end
 
-  depends_on "fzf"
+  depends_on "rust" => :build
 
-  uses_from_macos "zsh"
+  deny_network_access!
 
-  on_macos do
-    depends_on "gnu-sed" => :build
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    # For `sed -i` usage used to remove comments
-    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
-
-    system "make"
-    bin.install "out/purr"
-
-    # This is needed for test
-    system "make", "adb_mock", "file_tester", "OUTDIR=#{pkgshare}"
-    chmod 0755, "#{pkgshare}/adb_mock"
-    chmod 0755, "#{pkgshare}/file_tester"
+    system "cargo", "install", *std_cargo_args
   end
 
   def caveats
@@ -43,7 +37,7 @@ class Purr < Formula
   end
 
   test do
+    # purr is a TUI application
     assert_match version.to_s, shell_output("#{bin}/purr -v")
-    system pkgshare/"file_tester", "-a", pkgshare/"adb_mock", "-p", bin/"purr"
   end
 end

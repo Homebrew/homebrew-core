@@ -1,8 +1,8 @@
 class Biome < Formula
   desc "Toolchain of the web"
   homepage "https://biomejs.dev/"
-  url "https://github.com/biomejs/biome/archive/refs/tags/@biomejs/biome@2.6.10.tar.gz"
-  sha256 "a506b66b050358b98cc55b1de030557a455d5fbd323c7fc82c9bd2a09607fff7"
+  url "https://github.com/biomejs/biome/archive/refs/tags/@biomejs/biome@2.6.11.tar.gz"
+  sha256 "2d995b1295949c52e2de7dff7f7f0dc7e2d2300c8cd1457d59deb3b4456a193a"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/biomejs/biome.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Biome < Formula
   end
 
   bottle do
-    manifest_sha256 "a8154ca47606e8baa58cbebef9ff2cb57a799c4d568a416eea944d8d4407bbc1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f26693411a74e51d1718aac304090dc05db63333935b4142b84b75970c59512"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71b3aa7a9e046601bb526ec7f07f593c87e2bf72a2d2a261d285be46a4419966"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26b82cd1a99819058d30982481c4a3efbfddbd05ec380e9860e669dec991a832"
-    sha256 cellar: :any,                 arm64_linux:       "44e40168feb052e3ac52c9db13acc823a50d29068bb2b0a0617fc9fc2480f397"
-    sha256 cellar: :any,                 x86_64_linux:      "b0a4b1b09444a58efe8c47593c2942d8dcb666db2c5ec01bc2a551d0741011ab"
+    manifest_sha256 "4e66417ae491d7e4bb53506ae1f153188adedad0493168d7cf7ccc79cd567ac6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5c2e604aafaad8a9d21daf4632afca92f2c4e690e2aa9bea48fbd453c0c0301"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "413c76995d517f8ecc73b5d797b65fdf6c1b5662b6468160bcb04e8b7155c425"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "197924b4af5de942b507aee3302008d27f13168b2bc7949ec5e5e2f61c4bcf80"
+    sha256 cellar: :any,                 arm64_linux:       "52052fd47e219a715786caa9ffad64b1caa1d8d124d6b959252ff07cc7005757"
+    sha256 cellar: :any,                 x86_64_linux:      "0121bc5ab4f2363dc5b49bde77c8a5601f00b65b7b0a201d2260a12405a3531d"
   end
 
   depends_on "rust" => :build

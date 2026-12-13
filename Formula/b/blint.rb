@@ -6,16 +6,16 @@ class Blint < Formula
   url "https://files.pythonhosted.org/packages/1e/dd/725045c70ee77dfff3952bce3dedbb960bd80e059d81c232a795b725189c/blint-4.1.1.tar.gz"
   sha256 "3d8d5648e47d017d52951362bd7efe17a185c61d66e51856f3e58c01121d00b0"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/owasp-dep-scan/blint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "293a5b977eeeb31263d3486c84bb475358834f36f507abc161e40a0a49fcdb77"
-    sha256 cellar: :any, arm64_golden_gate: "34a284037838473aacea85cf6a364882b2c628bcf337d4042be489809fd82b59"
-    sha256 cellar: :any, arm64_tahoe:       "e013972a60d8c7abf13a6c1442c83c6c52a7258928fef1fff7f0e460739d7048"
-    sha256 cellar: :any, arm64_sequoia:     "a35e0f606fd1b80cbd95d58e889b30bbb9794e7ff5fa233c88ab570e43b2ed8e"
-    sha256 cellar: :any, arm64_linux:       "7336b8b4d07456c7ddd6e2c73f0f206244cea2db2ddce1553c6ff26a3caeed71"
-    sha256 cellar: :any, x86_64_linux:      "d53d2dc63e48c8316b8c820d5b5e6d8da722f829e7778ba467a5294172967faf"
+    manifest_sha256 "f857bc0157a7df96231c9611f646226ac510a7418800b653d659d188e1048cb9"
+    sha256 cellar: :any, arm64_golden_gate: "6468219619dd2a20e042947610c9651e3501ffbeddeb8bc7083f94d45b045f94"
+    sha256 cellar: :any, arm64_tahoe:       "ceeeee99b4e72925c1b71c8fd717bce4fe7386f63df093bb6d10da08ca0e48a7"
+    sha256 cellar: :any, arm64_sequoia:     "3d43492b2128fa81977babed66bfbfdc64278b8fdac6abae326d3419ff463f4e"
+    sha256 cellar: :any, arm64_linux:       "ae46797ca634abc0b267df1df085c263334d665f10f5e7a4931559edcc545543"
+    sha256 cellar: :any, x86_64_linux:      "c398bb1e1250985872807422436152e8fdd20b1202f9037c944a357df5de36f5"
   end
 
   depends_on "cmake" => :build # for lief
@@ -30,11 +30,12 @@ class Blint < Formula
   depends_on "rpds-py" => :no_linkage
   depends_on "sqlite" # APSW needs a newer version of SQLite than what macOS ships with
 
-  pypi_packages exclude_packages: %w[certifi pydantic rpds-py]
+  pypi_packages exclude_packages: %w[certifi orjson pydantic rpds-py],
+                extra_packages:   "meteorjson"
 
   resource "apkinspector" do
-    url "https://files.pythonhosted.org/packages/d4/8d/dd382dd4fd58799634d66d8f6eafe2c951a35971aacad6f6f3df6f111383/apkinspector-1.3.7.tar.gz"
-    sha256 "ea5a62f9c6a3127a6191901fa0cc32e23b05caf2034d7062193bd4c0539c7888"
+    url "https://files.pythonhosted.org/packages/f9/79/cb88a9c1b6b6f4d76305d97344b19323f5b9f2521ac5e02e521702120fab/apkinspector-1.4.0.tar.gz"
+    sha256 "845a6a1d7c153c362db233c5d9641501706cc89a34feb7869bfcf5d16b2baefd"
   end
 
   resource "appdirs" do
@@ -83,8 +84,8 @@ class Blint < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jinja2" do
@@ -122,19 +123,19 @@ class Blint < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
+  end
+
   resource "multi-demangle" do
-    url "https://files.pythonhosted.org/packages/c6/7b/56d77b4171d89276ad93a3ab11fbb2a44d85b0904c0467841cb9d41c5997/multi_demangle-2.1.1.tar.gz"
-    sha256 "e453c1c1286935e0653ffc570a327dc9b2509bba5c29170660d63a1640537366"
+    url "https://files.pythonhosted.org/packages/d5/3c/a40da0d36f1653ac0c55d1cdb2751188cb00c0410c4fa14d16254f0269f8/multi_demangle-2.1.2.tar.gz"
+    sha256 "0f2f0fec74cbcdea62608e8fae97bb580834a34ac4c69dd1cd3bee98350e4a5e"
   end
 
   resource "oras" do
     url "https://files.pythonhosted.org/packages/c0/92/45719088d695714259d768a286639b3563e931db8e46e3820427ca6040e8/oras-0.2.44.tar.gz"
     sha256 "4bc8ebf56f324f5ca8e2278e4ceaa906ffb5e5030d198b80c073e8338e54acf5"
-  end
-
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
   end
 
   resource "packageurl-python" do
@@ -168,8 +169,8 @@ class Blint < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/00/72/8b815ec1af19017aa9eacebb242715017d9950490a43319087af7758b19d/semver-3.2.0.tar.gz"
-    sha256 "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
+    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
+    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
   end
 
   resource "toml" do
@@ -205,6 +206,17 @@ class Blint < Formula
     livecheck do
       skip "Test resource"
     end
+  end
+
+  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+  # TODO: This is only a stopgap measure. Check if upstream has mitigated this.
+  # https://github.com/owasp-dep-scan/blint/issues/365
+  patch do
+    file "Patches/blint/no-orjson.patch"
+    type :unofficial
+    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+             "CVE-2026-120505", "CVE-2026-120506"
   end
 
   deny_network_access! :test

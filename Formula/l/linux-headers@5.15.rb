@@ -12,7 +12,7 @@ class LinuxHeadersAT515 < Formula
   end
 
   bottle do
-    manifest_sha256 "e4537963b422ada5d783b3dcd770fb5aebc3b34e182870408a543f478afcf4d7"
+    manifest_sha256 "784a3ab0c178e9d5887f3c36d269b6f7406e43e32cee315f581a7d309a629ef5"
     sha256 cellar: :any_skip_relocation, arm64_linux:  "dbc4cdba62b85604942481875815155c4c8c07e0d760028ec44ed82ef6a38f59"
     sha256 cellar: :any_skip_relocation, x86_64_linux: "1072391c5797bcc2ce62fb8151e58370135286cebfab097c841382f017c54dda"
   end

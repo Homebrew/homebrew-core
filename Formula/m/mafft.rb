@@ -12,7 +12,7 @@ class Mafft < Formula
   end
 
   bottle do
-    manifest_sha256 "0d233134689b375f2b9f75ffee97f1616b84f52268e65ff7d3dde68341039d93"
+    manifest_sha256 "e9616f46a42f51a3d8563b7875e47d1855e66b7b738c122ebb8fb0b9bf69159d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "22c25ba4ade1501fb9c0bf157d4ce40d1649d68a48e7380ad610df7bf2e50656"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc5c7bda0836109bd4bafa219c61bb3025b5bcc7e0c754cdd69806fca7d79081"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "435f07a25b111e3acb645fdb613854e7872c0fa7cb0134a084efcd45f5df5099"
@@ -25,6 +25,8 @@ class Mafft < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "90835e351fa993cae4c7be392839d812ec10c8186ab29833e600322b9ef2cd51"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "ee6f5f787b6cb179ae7c08d31b8b3f8be1f0ace537c2c9747bb2645f99df37a5"
   end
+
+  deny_network_access!
 
   def install
     make_args = %W[CC=#{ENV.cc} CXX=#{ENV.cxx} PREFIX=#{prefix} install]

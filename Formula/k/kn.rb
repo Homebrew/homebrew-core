@@ -8,7 +8,7 @@ class Kn < Formula
   head "https://github.com/knative/client.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fbdd831dea833685d1733dd8c30ddc896fb22061adaae9d9a9995839a181e4ac"
+    manifest_sha256 "64002d7882e8beba61ac415991a59a358d8a282bceb858522f6fb7df000b8ca5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a21863e18867ae4bf54f042df5073a777a8b018c8afe0891273c6a3f81bb7af7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a69b108aafe4b98092f4f5a9ddf193b082540514166537c403a2e28d5eec2a7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd366ddce67d97f65f91f35b49de6130f89569b99cbcfd92df59a07553498b57"

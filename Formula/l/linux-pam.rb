@@ -8,7 +8,7 @@ class LinuxPam < Formula
   head "https://github.com/linux-pam/linux-pam.git", branch: "master"
 
   bottle do
-    manifest_sha256 "605cb55121b58edad7e8c6ebe0097cfb561eeee3bc17d72d9486b36a4400fc3e"
+    manifest_sha256 "14cad233033fbbe429ade96c312737cc7f08973b8b74ff3a01e54602f5e90221"
     sha256 arm64_linux:  "2b092083ac1f799281c4c774b95e9d198490226d112009c4f715e8242cce1b8d"
     sha256 x86_64_linux: "42a4a5e0fa4f0c3e5a2ee90b2e4ff0ef6efecf76691eb9c48d8d7274359dc203"
   end

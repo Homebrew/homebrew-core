@@ -12,7 +12,7 @@ class Toit < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f5456fb455b5c8cf8a7c2b0c6718cdf2e6eb0a98a437c87272f9ccc502eaf0f6"
+    manifest_sha256 "b63a31beb06d4fdbb0b433d76ea5601cb6788a08e23b0617808cc0b6fd764bd0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85fd14fcab0bda2ef948b2868d5b4c6a3c7b685e7fa485dc2d2b6b98ed3a048f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0588b2697be25787cba0d12a414b165d3543fc98f7d2e9ebe1825745ea3456b0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92ce4a5832f1e44ce53a580cef9f6d553aaecc75ad6fd2772d3c9e2b14ab731b"

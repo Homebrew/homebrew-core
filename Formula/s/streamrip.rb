@@ -9,7 +9,7 @@ class Streamrip < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "146b7a75dd58555d92fec426cf0a753f8fe64dc008f84033f103d6b890f7e79d"
+    manifest_sha256 "483792ecabd343e4af6ecde596c9c6bdd393b920f2a13ff4ff0dce47412f524a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a6615144922f18822aff2ab2ad3de62f196d3bd185461afcd11fa2a5cade61a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f12de47b8857aa9fc99178607f80cd3b1c5d23a9b5b143e15c214a1bd04d16c8"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd1990c7fa67a2384d1559f6005bf435c642061e5ab468b03452d87c9837add2"
@@ -182,6 +182,8 @@ class Streamrip < Formula
     url "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz"
     sha256 "03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -47,7 +47,7 @@ class Pcl < Formula
   end
 
   bottle do
-    manifest_sha256 "b3343d144d0e16885cf1b84615e8c5e76c0c130f49dee28f66db60ae7a57722c"
+    manifest_sha256 "36a4ce545c11e92b29642d574b7d1aa505618540466064b59bdb860a78a2f413"
     sha256 cellar: :any, arm64_golden_gate: "f4b3b97dce4aef0957ef117f93235e26da2c8408b6fe55deb9d655614c3f7c19"
     sha256 cellar: :any, arm64_tahoe:       "baffacea051a9e1bbda7e787bbcc6963a8573d48b85416eda951e941ebc9efe0"
     sha256 cellar: :any, arm64_sequoia:     "82f943253cd648c34533bbc6397e89af5d5cbcb366a7a657da18a92ebd563e94"
@@ -85,6 +85,8 @@ class Pcl < Formula
     depends_on "mesa"
     depends_on "mesa-glu"
   end
+
+  deny_network_access!
 
   def install
     args = %w[

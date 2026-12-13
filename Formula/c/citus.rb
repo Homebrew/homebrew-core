@@ -15,7 +15,7 @@ class Citus < Formula
   end
 
   bottle do
-    manifest_sha256 "4bb7ab1fb6f80013d5e42760d7ef3eec16320610fd52a06362e6598d58ac80f7"
+    manifest_sha256 "1c61168b9ceaf0b5c9c181f3ca70b2d938e38450b5779700ffbce346a955804e"
     sha256 cellar: :any, arm64_golden_gate: "80651774bbd3804752ad557dc3a99d04df6bc12d40a6e9d73e8d6ccd092a54d2"
     sha256 cellar: :any, arm64_tahoe:       "f02a438151e43cefb843b9ce85cc87120c65f364ba315eda6f942a56ec1c5be9"
     sha256 cellar: :any, arm64_sequoia:     "2019bac886c7353aef0b81191d57d827a0d290eb694017f6c19e846caf4316a9"

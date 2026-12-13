@@ -11,7 +11,7 @@ class Dynamips < Formula
   end
 
   bottle do
-    manifest_sha256 "80ce7082406ce554385eef92d44f748459c86b1a4f31416ee73d05841ff3a812"
+    manifest_sha256 "50d4c37387632227497076517c5233ef0bff71a53fffb2b5faaa34e1bf6426e9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "585f23f528aaf8c31a72386bd6000e532ece3ca65a7bce463355c42b14b1fb0c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64b86745a50fb47e0b9e7a00eb3432e7ce236c8bd0e83a871d286ac7f1fd5197"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37cb6a5d3f6ff881c11d4088b5bc9e34186bf079aff0c90478975e9501089dda"

@@ -9,7 +9,7 @@ class TrezorAgent < Formula
   revision 5
 
   bottle do
-    manifest_sha256 "9be7753b37b70ee2ae317068e9d93099ee29bc8d8607c522819a38800ac1904e"
+    manifest_sha256 "b660591e7e052ccfbe8544e485d0892c48346d2d92e1677b7aac13702d7fed59"
     sha256 cellar: :any, arm64_golden_gate: "7166da3a3bc622a3a3e9065bbb0780983b9b246e4faaa2fa98b251ee4dd25a3e"
     sha256 cellar: :any, arm64_tahoe:       "32b8a773f3da33c82c4c6ec1b7df0745ffa349cc87c4be6fd944f8dbe01344c6"
     sha256 cellar: :any, arm64_sequoia:     "c12d55b3002e18babe47c5c7507c77ba5c3156a4dd6dd33e1ed85a86ffaff77e"
@@ -208,6 +208,8 @@ class TrezorAgent < Formula
     url "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz"
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
+
+  allow_network_access! :build
 
   def install
     without = %w[jeepney secretstorage] unless OS.linux?

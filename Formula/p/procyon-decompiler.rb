@@ -7,11 +7,13 @@ class ProcyonDecompiler < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "382821a9df0df6483021df7b1b8e07c07f4e62e35c0ce4d8dd8cffbeff58184f"
+    manifest_sha256 "bc7d981c9585319fc649647dcf8aa904462feafa553c834f2dd45466345780db"
     sha256 cellar: :any_skip_relocation, all: "6d383fdfc3e0cd6e98271bc33299c2553943305e40c4cc48b127ab4157dff604"
   end
 
   depends_on "openjdk@21"
+
+  deny_network_access!
 
   def install
     libexec.install "procyon-decompiler-#{version}.jar"

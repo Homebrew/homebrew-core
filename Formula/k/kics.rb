@@ -12,7 +12,7 @@ class Kics < Formula
   end
 
   bottle do
-    manifest_sha256 "d76767ce51283622d6ab3590b630f725c2f0732fa1b93d64bc49e44a4ddf3fa1"
+    manifest_sha256 "575b0c67633955d582b37894a129eea70f4211047b09f3440819eb05eb992d7c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "38e3fefb1b158de9a5ad605476f373eef58b75eecf2614ba4d47c9d8c63ad740"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "482be5c0b93ffdde6cf4696048b1f5d908d9009a4c9e893da32f0b8d994c241f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "be399bcb62f0011b22f7ab3b346d0aec1fc0aae70fc00b283b015054edc02331"

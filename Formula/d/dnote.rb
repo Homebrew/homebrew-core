@@ -12,7 +12,7 @@ class Dnote < Formula
   end
 
   bottle do
-    manifest_sha256 "103ebaeae68181118f444063113a26acf49ab1af17ef70875a17eab580082990"
+    manifest_sha256 "7bd40fdfffc5a48208bf565ae068436151a078859b5b163a1ca1e416d6006b6e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "423cce26c5fb6230f690c5ffb9546dc79b369559f6aa7e1bf74cee9650d4d4bf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7603bceb14252705998e94e569c5727e6544a4870b04091bdcae019073c1df0e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b190d70ab10dc033cb4441801539981233ecc3d3007e53614e2750016b94a0fb"

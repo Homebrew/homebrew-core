@@ -7,7 +7,7 @@ class Mailcatcher < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "57aa67670337c4cd24713a3cdd15177f0c5b172b5d14c80c16779a8aebfd0c40"
+    manifest_sha256 "48da57da7cf0e58c9b571c3b832dc07648fcdf498eb5557bbf39e3bd9d7563d3"
     sha256 cellar: :any, arm64_golden_gate: "ea74ae070fccad891c9fd20f08bf085e2ea95d8dea5a840f7db8eabb1379acf9"
     sha256 cellar: :any, arm64_tahoe:       "374eb24bc9b4bb16f262b72bdc74ad38aa486ebdf44dc2876ef9c058d4e1aa1c"
     sha256 cellar: :any, arm64_sequoia:     "f161cba4425310c55c772cfdd4e19275fb0053165003ac73bd9c0081c49105d8"
@@ -148,6 +148,8 @@ class Mailcatcher < Formula
     url "https://rubygems.org/downloads/faye-websocket-0.12.0.gem"
     sha256 "ad9f7dfcd0306d0a13baeee450729657661129af15bb5f38716c242484ab42e1"
   end
+
+  allow_network_access! :test
 
   def install
     ENV["GEM_HOME"] = libexec

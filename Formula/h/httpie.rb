@@ -10,7 +10,7 @@ class Httpie < Formula
   head "https://github.com/httpie/cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4dc74c8a505f2491516f3e429a7df3ea486e3de45c615df973366e03d50bb59a"
+    manifest_sha256 "c5872c445ca580429d487f2e04386b30a53f022cfb0fbe25883258442c393724"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e306852d0a5e75a218431613da34abf665372884bdd8b494a42360a505f1ba3f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed55babbf4a59a7d7049de97a814e74a1bc627111b6c94093f1ce00b284fc405"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c324153c25c231d37d45893e53ed46311829edad9e7338a43f6f2f2278817757"
@@ -88,6 +88,8 @@ class Httpie < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # We use a special file called __build_channel__.py to denote which source
