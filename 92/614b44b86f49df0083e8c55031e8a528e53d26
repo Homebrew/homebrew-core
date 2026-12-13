@@ -1,0 +1,14 @@
+Formula/s/sleepytoken.rb
+  h_9df9c32c3f321d 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "92614b44b86f49df0083e8c55031e8a528e53d26",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
