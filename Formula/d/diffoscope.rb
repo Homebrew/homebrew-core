@@ -8,12 +8,12 @@ class Diffoscope < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "c7629747d7d803c616a06e8b574caedad2e02820877282a9d8f418d7fd3995e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a9bc53dcaf436aa345c6e2eea42a49b68f069bfef9ae5b99fc56d481aff3108"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a9bc53dcaf436aa345c6e2eea42a49b68f069bfef9ae5b99fc56d481aff3108"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a9bc53dcaf436aa345c6e2eea42a49b68f069bfef9ae5b99fc56d481aff3108"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4294deb2c03924a9ba12ffa54b4b06c3c4ae9faeeff5e844bbcbb4815298211"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a4294deb2c03924a9ba12ffa54b4b06c3c4ae9faeeff5e844bbcbb4815298211"
+    manifest_sha256 "f46bd62c93df993c2c33b4170485d767a0cb49b95196639446f30e80aa0fbfd9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbdee6e57947f9e31c9dafd3253acfc3a4bd57db4cab5123f39b84c024c4564e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbdee6e57947f9e31c9dafd3253acfc3a4bd57db4cab5123f39b84c024c4564e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbdee6e57947f9e31c9dafd3253acfc3a4bd57db4cab5123f39b84c024c4564e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d4605f19dcba6a559f42dd667e6a530fcfebbdedb0d2ec242fb4bc18f6ce79a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "19bbe43b8836a0bff8880e6068c494ef42b847a65f717f0c62b7e75d34383a92"
   end
 
   depends_on "libarchive"
