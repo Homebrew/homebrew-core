@@ -4,6 +4,7 @@ class Vtk < Formula
   url "https://www.vtk.org/files/release/9.7/VTK-9.7.3.tar.gz"
   sha256 "2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 
@@ -57,9 +58,9 @@ class Vtk < Formula
   uses_from_macos "libxml2"
 
   on_linux do
+    depends_on "libglvnd"
     depends_on "libx11" => :no_linkage # dlopen by vtkX11Functions
     depends_on "libxcursor" => :no_linkage # dlopen by vtkX11Functions
-    depends_on "mesa" => :no_linkage # dlopen by vtkglad
     depends_on "zlib-ng-compat"
   end
 
