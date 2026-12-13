@@ -1,20 +1,19 @@
 class Icestorm < Formula
   desc "Tools for analyzing and creating Lattice iCE40 FPGA bitstream files"
   homepage "https://prjicestorm.readthedocs.io"
-  url "https://github.com/YosysHQ/icestorm/archive/refs/tags/v1.1.tar.gz"
-  sha256 "928dd541d15540a796a3d320122794d8d76acff90783de8c5747f613e474652f"
+  url "https://github.com/YosysHQ/icestorm/archive/refs/tags/v1.2.tar.gz"
+  sha256 "4fe8174e746826bd6af1e4791bced19103f99fb11f04237b5540d5a4641e5338"
   license "ISC"
-  revision 1
   compatibility_version 1
   head "https://github.com/YosysHQ/icestorm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3ba27aa3300cf94643262a89ddf8713dde2f8993869b1febf67add910883249f"
-    sha256 cellar: :any, arm64_golden_gate: "fdba6727b9028fba662c2c52f826cab7852e2533e415156add6fba0c5f72c191"
-    sha256 cellar: :any, arm64_tahoe:       "16d3eb61d416359779ab3686db2a2761c2557e7fa3d472a3a291aea191f95d38"
-    sha256 cellar: :any, arm64_sequoia:     "5f22368099b4364bb74d9d8a2c14e0193a76a0699c1096e1a4c2236d197dc67a"
-    sha256 cellar: :any, arm64_linux:       "5f7f97c344b00a1dbc4e68966fb690c9d45fe8cb24176b24c1a9b63c5436b0cb"
-    sha256 cellar: :any, x86_64_linux:      "5f009f8e4a25f80f657ef911b4b89b515cd0a45867bf78d08c1d6ef7306b6300"
+    manifest_sha256 "8efe2dec9fd1d3cb7879f211ad5c756c652db2432776aac760b481f537a5a4a1"
+    sha256 cellar: :any, arm64_golden_gate: "56754168e79ec8067bc9135fd0efdac17a1ff0625b6da32eb21bc8e09cda592b"
+    sha256 cellar: :any, arm64_tahoe:       "3abfc9d3bae7404eb8a064c78e083765fe5500b24a4f0f84eb7140e90cfbdb23"
+    sha256 cellar: :any, arm64_sequoia:     "d7fbe1b2c5c773f72f98a67498e3267346e60d5986e8020201f3a6253b0e99ca"
+    sha256 cellar: :any, arm64_linux:       "65d24122a435805dc24b4f56db38a6ba0e64846aac71115e0b5110c62b407b25"
+    sha256 cellar: :any, x86_64_linux:      "24218365bf79f51e711d31e8b258d31770e06fd1e325f7ff4902ccd13d9cc02b"
   end
 
   depends_on "pkgconf" => :build
