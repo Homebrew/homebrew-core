@@ -1,8 +1,8 @@
 class Jsongrep < Formula
   desc "Query tool for JSON, YAML, TOML, and other structured formats"
   homepage "https://github.com/micahkepe/jsongrep"
-  url "https://github.com/micahkepe/jsongrep/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "2467abc8e7f94219b70b5fd99a3a28937ca442721f1967fc910e3ce64dd0515c"
+  url "https://github.com/micahkepe/jsongrep/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "8721b6b34d658c236d91710e6f794bb7c8844f0447dde0c186e28c3ec744b82f"
   license "MIT"
   head "https://github.com/micahkepe/jsongrep.git", branch: "main"
 
@@ -27,8 +27,8 @@ class Jsongrep < Formula
   def install
     system "cargo", "install", *std_cargo_args
 
-    generate_completions_from_executable(bin/"jg", "generate", "shell", shells: [:bash, :zsh, :fish, :pwsh])
-    system bin/"jg", "generate", "man", "--output-dir", man1
+    generate_completions_from_executable(bin/"jg", "--generate", shells: [:bash, :zsh, :fish, :pwsh])
+    (man1/"jg.1").write Utils.safe_popen_read(bin/"jg", "--generate", "man")
   end
 
   test do
