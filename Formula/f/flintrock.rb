@@ -90,6 +90,8 @@ class Flintrock < Formula
     sha256 "c97dfde1f7bd43a71c8d2a58e369e9b2bf692d1334ea9f9cae55add7d0dd0f84"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
