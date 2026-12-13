@@ -23,6 +23,8 @@ class Gravitino < Formula
   depends_on "node" => :build
   depends_on "openjdk@17" # OpenJDK 21 issue ref: https://github.com/apache/gravitino/issues/7976
 
+  allow_network_access! [:build, :test]
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("17")
     system "gradle", "compileDistribution", "-x", "test", "-x", "check"
