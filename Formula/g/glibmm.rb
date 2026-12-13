@@ -29,6 +29,8 @@ class Glibmm < Formula
   depends_on "glib"
   depends_on "libsigc++"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Dbuild-examples=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
