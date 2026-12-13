@@ -3,28 +3,25 @@ class Dolphie < Formula
 
   desc "Feature-rich top tool for monitoring MySQL"
   homepage "https://github.com/charles-001/dolphie"
-  url "https://files.pythonhosted.org/packages/ef/1c/882a2ff5064617e35840b3503e2f6d24d01595442fa472b5524b4512cb1a/dolphie-6.18.0.tar.gz"
-  sha256 "fce7c250ec62d5f2289c59323d8c50d4b8d4b98e3595b97696198125956edad1"
+  url "https://files.pythonhosted.org/packages/ba/91/8905411ff0356c4c7abf1728409720116b9f880b6971d2a349003e9b4fb0/dolphie-6.18.1.tar.gz"
+  sha256 "63c35738e7df5e31eeb38465cdd56ad1c6b4295753d4b8b2d84facc352e5b293"
   license "GPL-3.0-or-later"
-  revision 2
 
   bottle do
-    manifest_sha256 "8b399439b3630bb7f412489a80af9d7377f292fd6ffcafbc816f3a266f6efeff"
-    sha256 cellar: :any, arm64_golden_gate: "08774101c59788bbb76749f341ec6efb335c0c1913ce17e6cfb138dba322ac84"
-    sha256 cellar: :any, arm64_tahoe:       "a7d24ad9f199bb08aa584779a12ce338f6d93ccc5b6785641614003e2aa9974b"
-    sha256 cellar: :any, arm64_sequoia:     "a99f303952f1a886b3b877a412d79af493a41b76631c8e6a32e5299612be31e2"
-    sha256 cellar: :any, arm64_linux:       "e91f5b570a2519fb9a4f3211210f27602e3801894dc8b1a901a7701d9f087050"
-    sha256 cellar: :any, x86_64_linux:      "31d7b386c5fd601d430e9707e90dc404ffa7ed7add57f8d2fd73a7bb316d25cd"
+    manifest_sha256 "f35e9b8590614e5c554f35e76eb8aa195f3614bdc69f24fb8a889c842fe9a032"
+    sha256 cellar: :any, arm64_golden_gate: "74d01cd9cec969a56346bbec06b17050fcc71a2906762a7e76a214a72803dea1"
+    sha256 cellar: :any, arm64_tahoe:       "588be0e876ad8b7e1e78b5aa9ab69be68b2f02217b9cb02a00011e099e95c4d7"
+    sha256 cellar: :any, arm64_sequoia:     "d8a1a6858154eb722976b1ee5a14b910240645163a0156667f408037e71935a2"
+    sha256 cellar: :any, arm64_linux:       "18cf474f7f15385c93ba9d2e5d4f51ce48334c9d932967582922c9bd0db308c4"
+    sha256 cellar: :any, x86_64_linux:      "94550a1f53135dd0086f3a138f0647ee12542b699ecba6a9bda59b443edc353c"
   end
 
-  depends_on "rust" => :build # for meteorjson
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
   depends_on "python@3.15"
   depends_on "zstd"
 
-  pypi_packages exclude_packages: %w[certifi cryptography orjson],
-                extra_packages:   "meteorjson"
+  pypi_packages exclude_packages: %w[certifi cryptography]
 
   resource "charset-normalizer" do
     url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
@@ -32,8 +29,8 @@ class Dolphie < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "linkify-it-py" do
@@ -61,9 +58,9 @@ class Dolphie < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
-  resource "meteorjson" do
-    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
-    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
+  resource "msgspec" do
+    url "https://files.pythonhosted.org/packages/7b/72/c9d89595763e54800d2c136efadfb65c8ae789bc85b8a0c890358f967667/msgspec-0.23.0.tar.gz"
+    sha256 "a0d57d3ca7734542eb6861e72d974ab051e6cf73ea6b01b263f77170593362be"
   end
 
   resource "myloginpath" do
@@ -139,16 +136,6 @@ class Dolphie < Formula
   resource "zstandard" do
     url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
     sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
-  end
-
-  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
-  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-  # TODO: This is only a stopgap measure. Check if upstream has mitigated this.
-  patch do
-    file "Patches/dolphie/no-orjson.patch"
-    type :unofficial
-    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
-             "CVE-2026-120505", "CVE-2026-120506"
   end
 
   def install
