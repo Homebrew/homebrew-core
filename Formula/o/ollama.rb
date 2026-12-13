@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.21",
-      revision: "e0e730131950d51c7a75b4381237212d9d1652e1"
+      tag:      "v0.40.22",
+      revision: "e6d2dbc2842c67bbb5d5c3fa84139e7c226fe694"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -17,12 +17,12 @@ class Ollama < Formula
   end
 
   bottle do
-    manifest_sha256 "53044f77b6f845c02490e78da302e91eca22032f33411be6170d52230b4152f4"
-    sha256 cellar: :any, arm64_golden_gate: "fced5b966732234c93571e66c7c982a9de04de5856a60ae98b71df22d21f299f"
-    sha256 cellar: :any, arm64_tahoe:       "4e824340eda656c8e001af262553e6bcd6511d6b827963a424904fbbca8e3d46"
-    sha256 cellar: :any, arm64_sequoia:     "1f380e80c975b18a10a27ed63ea80fe505d30b31425524e6bb2efddbc267b54b"
-    sha256 cellar: :any, arm64_linux:       "3c9dca28a7a19469708144763363aa0e94aacd542419e3ea67b9937dfa844a77"
-    sha256 cellar: :any, x86_64_linux:      "e8fe00f1844f359af47b0ae2c2f5cf0a5275dc89940b4a6b64eb1f6539e275e2"
+    manifest_sha256 "f1901ea4f2dae1cae16831842f462a6b913edd6c7946b9262dcc9f18cd345098"
+    sha256 cellar: :any, arm64_golden_gate: "7a79c27ab18bab2dc7efec13d9b7fb70f6976a84047d3be98df435e2e96aef9e"
+    sha256 cellar: :any, arm64_tahoe:       "5b7a0df7302eb1bfb0a493fdff4c8dd17d22b4430da85dd08452c7312c08dc38"
+    sha256 cellar: :any, arm64_sequoia:     "ca49436d839b48c4e61036e0e00203b1ffe93cf2afa4b78906186883739c6cd4"
+    sha256 cellar: :any, arm64_linux:       "85a8b75034cb0687456e66e027a80f8bcc06b885d95c66afb1d79de7f10cca98"
+    sha256 cellar: :any, x86_64_linux:      "95cb70980548cb229498861ad49edc1383f807f23fff2da830a341f22c6a4d98"
   end
 
   depends_on "ccache" => :build
@@ -35,12 +35,9 @@ class Ollama < Formula
       depends_on "mlx-c" => :no_linkage
       depends_on "xgrammar" => :build
 
-      # Build with the mlx-c 0.8.0 bindings for tagged MLX 0.32.4. Upstream targets a later MLX commit:
-      # https://github.com/ollama/ollama/commit/66ab8482e08035a3238dff04a5739c4371c61bfe
-      # `mlx_fast_scaled_dot_product_attention` has no `window_size` in mlx-c 0.8.0, so apply the window as a mask:
-      # https://github.com/ollama/ollama/blob/v0.40.12/mlx/compat/mlx-c/0001-mlx-c-sdpa-window-size.patch
-      # mlx-c 0.8.0 also lacks `mlx_cuda_get_arch_list`, only needed for CUDA builds:
-      # https://github.com/ollama/ollama/blob/v0.40.15/mlx/compat/mlx-c/0002-cuda-get-arch-list.patch
+      # mlx-c 0.8.0 lacks the `global_scale` argument that upstream adds to `mlx_quantized_matmul`,
+      # so always apply the global scale to the output, as upstream does for non-scalar scales:
+      # https://github.com/ollama/ollama/blob/v0.40.22/mlx/compat/mlx-c/0002-mlx-c-quantized-matmul-global-scale.patch
       patch :DATA
     end
   end
@@ -48,8 +45,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b12973",
-        revision: "59b716523f1ba73be12a9f0f51eb4c072b7fa523"
+        tag:      "b13085",
+        revision: "aa16847d7c49c1094d076dc8e1cdd2413b485a98"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -90,6 +87,12 @@ class Ollama < Formula
   def install
     llama_source_dir = buildpath/"llama.cpp"
     llama_source_dir.install resource("llama.cpp")
+    # Apply the llama.cpp compat patches as upstream's `PATCH_COMMAND` does, which the source override skips:
+    # https://github.com/ollama/ollama/issues/20232
+    cd llama_source_dir do
+      system "cmake", "-DPATCH_DIR=#{buildpath}/llama/compat", "-DPATCH_LABEL=llama/compat",
+                      "-P", buildpath/"cmake/apply-git-patches.cmake"
+    end
 
     rm_r("app")
     ENV["CGO_ENABLED"] = "1"
@@ -224,71 +227,28 @@ class Ollama < Formula
 end
 
 __END__
-diff --git a/mlx/cuda.go b/mlx/cuda.go
---- a/mlx/cuda.go
-+++ b/mlx/cuda.go
-@@ -117,21 +117,7 @@
- }
- 
- func cudaCompilationTargets() ([]string, error) {
--	targets := mlxCheck(C.mlx_vector_string_new())
--	defer freeVectorString(targets)
--	if err := mlxError(C.mlx_cuda_get_arch_list(&targets)); err != nil {
--		return nil, err
--	}
--
--	result := make([]string, int(mlxCheck(C.mlx_vector_string_size(targets))))
--	for i := range result {
--		var value *C.char
--		if err := mlxError(C.mlx_vector_string_get(&value, targets, C.size_t(i))); err != nil {
--			return nil, err
--		}
--		result[i] = C.GoString(value)
--	}
--	return result, nil
-+	return nil, fmt.Errorf("mlx_cuda_get_arch_list is not available in this mlx-c")
- }
- 
- func deviceInfoString(info C.mlx_device_info, key string) (string, error) {
-diff --git a/mlx/fast.go b/mlx/fast.go
-index f9927ca..20012fa 100644
---- a/mlx/fast.go
-+++ b/mlx/fast.go
-@@ -21,6 +21,13 @@ func FastScaledDotProductAttention(q, k, v *Array, scale float32, windowSize int
- // windowSize restricts each query to the most recent windowSize keys
- // (sliding window attention); pass FastSDPANoWindow for full context.
- func FastScaledDotProductAttentionWithSinks(q, k, v *Array, scale float32, windowSize int, mode string, mask, sinks *Array) *Array {
-+	if windowSize > 0 {
-+		if mode != "causal" {
-+			panic("mlx: sliding-window SDPA requires causal mode")
-+		}
-+		mode, mask = "array", causalWindowMask(q, k, windowSize)
-+	}
-+
- 	cMode := C.CString(mode)
- 	defer C.free(unsafe.Pointer(cMode))
- 
-@@ -40,10 +47,22 @@ func FastScaledDotProductAttentionWithSinks(q, k, v *Array, scale float32, windo
+--- a/mlx/ops_extra.go
++++ b/mlx/ops_extra.go
+@@ -112,20 +112,9 @@
+ 		b = biases.ctx
  	}
  
- 	out := New("FAST_SDPA")
--	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), C.int(windowSize), cMode, maskCtx, sinksCtx, C.bool(false), DefaultStream().ctx))
-+	mlxCheck(C.mlx_fast_scaled_dot_product_attention(&out.ctx, q.ctx, k.ctx, v.ctx, C.float(scale), cMode, maskCtx, sinksCtx, C.bool(false), DefaultStream().ctx))
+-	// The native argument requires a scalar float32 scale and nvfp4 mode;
+-	// globalScale is stored in that representation (ToMLXGlobalScale) but
+-	// callers may hold other shapes.
+-	var gs C.mlx_array
+-	fallback := false
+-	if globalScale != nil && (mode != "nvfp4" || globalScale.Size() != 1) {
+-		fallback = true
+-	} else if globalScale != nil {
+-		gs = globalScale.ctx
+-	}
+-
+ 	out := New("QUANTIZED_MATMUL")
+-	mlxCheck(C.mlx_quantized_matmul(&out.ctx, x.ctx, w.ctx, scales.ctx, b, C.bool(transpose), optGroupSize, optBits, cMode, gs, DefaultStream().ctx))
+-	if fallback {
++	mlxCheck(C.mlx_quantized_matmul(&out.ctx, x.ctx, w.ctx, scales.ctx, b, C.bool(transpose), optGroupSize, optBits, cMode, DefaultStream().ctx))
++	if globalScale != nil {
+ 		return scaleAndCast(out, globalScale)
+ 	}
  	return out
- }
- 
-+// causalWindowMask mirrors MLX's causal sliding-window SDPA: with queries
-+// aligned to the end of the keys, key j is visible to query i when
-+// 0 <= i-j < window.
-+func causalWindowMask(q, k *Array, window int) *Array {
-+	qL, kL := q.Dim(2), k.Dim(2)
-+	dist := Sub(
-+		Arange(float64(kL-qL), float64(kL), 1, DTypeInt32).ExpandDims(1),
-+		Arange(0, float64(kL), 1, DTypeInt32).ExpandDims(0),
-+	)
-+	return Where(dist.Less(FromValue(0)), FromValue(false), dist.Less(FromValue(window)))
-+}
-+
- type LayerNorm struct {
- 	Weight *Array `weight:"weight"`
- 	Bias   *Array `weight:"bias"`
