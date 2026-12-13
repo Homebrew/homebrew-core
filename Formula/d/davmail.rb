@@ -14,8 +14,8 @@ class Davmail < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "cba09e954361acb46ab729d7a1c8491a462cc37c422b9508ebeb70d9f498a2f6"
-    sha256 cellar: :any_skip_relocation, all: "c38ab83a35580e004cc1f5c7d30cfe89125a997bd0ed54057976e3bf342ae3b3"
+    manifest_sha256 "8eba45029fac08c2f8c4fe326df1aac15d16a9453ca654c1827049a7ae404942"
+    sha256 cellar: :any_skip_relocation, all: "5003f83955cc0b9ad12a378ded7e343a230d27ad4564332fbe99220985ed672c"
   end
 
   depends_on "openjdk"
