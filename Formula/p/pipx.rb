@@ -9,12 +9,12 @@ class Pipx < Formula
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bf14a65845776eccc86ad369d870e062553469da31d6c1f4e48cfc531771d2fe"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e031c769c3a5afbe1cf0307173aa5a4f6881ab50a106341ad4b243944b46cf1b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e031c769c3a5afbe1cf0307173aa5a4f6881ab50a106341ad4b243944b46cf1b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e031c769c3a5afbe1cf0307173aa5a4f6881ab50a106341ad4b243944b46cf1b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0c983451a7bc8e9fc06b2594cefcefe954b05eca7ebdb125ca017fda07e10a0b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0c983451a7bc8e9fc06b2594cefcefe954b05eca7ebdb125ca017fda07e10a0b"
+    manifest_sha256 "b86749f27436f421e12286c9fdd7deb2cfff0a711e8be19b6f8eb632868956d4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c59d55bda0c2d6b94fcc9c56869a507315a07e5d7423cf0862a03eb967c4403a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c59d55bda0c2d6b94fcc9c56869a507315a07e5d7423cf0862a03eb967c4403a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c59d55bda0c2d6b94fcc9c56869a507315a07e5d7423cf0862a03eb967c4403a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "160f6b2c3ea79683d5800183261acad54aeb540deb0f5ec3290f25ed3af14ea5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "160f6b2c3ea79683d5800183261acad54aeb540deb0f5ec3290f25ed3af14ea5"
   end
 
   depends_on "python@3.15"
