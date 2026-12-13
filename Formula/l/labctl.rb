@@ -1,8 +1,8 @@
 class Labctl < Formula
   desc "CLI tool for interacting with iximiuz labs and playgrounds"
   homepage "https://labs.iximiuz.com/playgrounds"
-  url "https://github.com/iximiuz/labctl/archive/refs/tags/v0.1.122.tar.gz"
-  sha256 "21ebf8cef6aa86a0451c77bc46514bd8bbc159434962083b95549f567ee96025"
+  url "https://github.com/iximiuz/labctl/archive/refs/tags/v0.1.123.tar.gz"
+  sha256 "7e8998e80a60c4c824f94c8e9b55804553edda3e53a42e7a17d651ff02fb9de8"
   license "Apache-2.0"
 
   bottle do
