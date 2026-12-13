@@ -3,18 +3,18 @@ class LuaLanguageServer < Formula
   homepage "https://luals.github.io"
   # pull from git tag to get submodules
   url "https://github.com/LuaLS/lua-language-server.git",
-      tag:      "3.19.2",
-      revision: "b144c872f081373a893b55979142fed651e4425a"
+      tag:      "3.19.4",
+      revision: "3118a3da0a6758930aa8586552dec61b4129132e"
   license "MIT"
   head "https://github.com/LuaLS/lua-language-server.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d502399c6141bf3b2ed5efe998ef1a07f8ac67513ee00f2da55985074f064ec5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e256addbc3a1385f5427c78691c2e1b4be4569c12adffa6b61ce0318c557f0c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14abaff25ecdc3f0682369270bcde3709c9130ce43e048cd83edde0a19b52273"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51dc7f8ee13a0872712f5e1aaf78a6b9bc86396d933bd5f7e40c0c392406a8d5"
-    sha256 cellar: :any,                 arm64_linux:       "369fd39b8c2e6eb1285e3a54a1409c1b91ec81526010ebe6ea51ff5f7b91a0aa"
-    sha256 cellar: :any,                 x86_64_linux:      "45f61ac528f2beb3045c3c274e980a13f496f458c7f3a364bdcfeedb8a734439"
+    manifest_sha256 "a69ad6e5ab83ba2c626ad4d865d8d43bc8187245277a602e4f8f0bc878d613e2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c259e4c25490742cac8d8070f4ce2a5b770c8ee70f0c514cbd53883320a88e87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c16556ed4f30914e6bfa4241ac7f3abfca0c5a3b9341c87cc0eb34c8f4a1d2e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47952ac2a2b0cdf17df9ac86a7cc5e531717102c98735370dd2432c5392947d6"
+    sha256 cellar: :any,                 arm64_linux:       "a5ee1854927b2c1591fb9c83c5f270ef56cfd6dcb2609e1a7afd83a2aa541c0a"
+    sha256 cellar: :any,                 x86_64_linux:      "5f220d27593d6242f475ba8257a57bdb27e96186d0030313ac1af04a3e629d68"
   end
 
   depends_on "ninja" => :build
