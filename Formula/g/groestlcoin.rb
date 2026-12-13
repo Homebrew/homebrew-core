@@ -4,16 +4,16 @@ class Groestlcoin < Formula
   url "https://github.com/Groestlcoin/groestlcoin/releases/download/v32.1/groestlcoin-32.1.tar.gz"
   sha256 "aef409fecb3e6ed69bda4ae3405e0bd86a21e00f5092d6b05368a88917aa9b2b"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/groestlcoin/groestlcoin.git", branch: "master"
 
   bottle do
-    manifest_sha256 "549f205d46808bd34d34061968909c145505141177eb7b42ed223a9c3305291e"
-    sha256 cellar: :any, arm64_golden_gate: "918dcf311c197f586146c7bcba5f26825bbf6adba592090dc38adecbf36aa7cf"
-    sha256 cellar: :any, arm64_tahoe:       "703dc610a5314074f99fdbdb757163f38d06ffc4d6187527fc9d82eac3a49ad1"
-    sha256 cellar: :any, arm64_sequoia:     "9c86aed76362809b2844bb6e9f9878c7f66e437e13f2642e67f0243d08583463"
-    sha256 cellar: :any, arm64_linux:       "7b80e8c2fb0cf8ba122d0807d852d4ea15111ccce40073f5fd6025b6d74fcdfa"
-    sha256 cellar: :any, x86_64_linux:      "3cdd25165d16dcd6546325a8f594049d5293e802f387739dc37f5a5cd711608e"
+    manifest_sha256 "6e630bb644412f0765104238c4de141aa3241afe24e6a344dbc6182b9ecae0a2"
+    sha256 cellar: :any, arm64_golden_gate: "1c614708a135e3200ec6161c2a4903aacee2785b62ca3edef6221742b55938ce"
+    sha256 cellar: :any, arm64_tahoe:       "0cdfd2d27db1f2ffbd7eb09bba01265ffd1708a4561552e06bfba9b577f2e781"
+    sha256 cellar: :any, arm64_sequoia:     "6a35507af364644cb22b9d0a5b81604c25aee558a707b864defb1118732889f7"
+    sha256 cellar: :any, arm64_linux:       "47dfd4515326f8a241b1fb6120cbc6a0c88687a07f9214063b073a78d00c2710"
+    sha256 cellar: :any, x86_64_linux:      "33c2ac062f2a34540364d1c43e3769f7469cb10fe1bd8548b2debccc6d214aa0"
   end
 
   depends_on "boost" => :build
