@@ -3,18 +3,18 @@ class YtDlp < Formula
 
   desc "Feature-rich command-line audio/video downloader"
   homepage "https://github.com/yt-dlp/yt-dlp"
-  url "https://files.pythonhosted.org/packages/c4/5a/1b6b13c8bf553841e7deaf204105dc63d4765aca9143def73a130da228c1/yt_dlp-2026.11.23.tar.gz"
-  sha256 "1db83772a8de7855a2dab551a94d7f617c88629dfdf506531c06b369b47f88a4"
+  url "https://files.pythonhosted.org/packages/14/5d/f6f733e90d147668e330c5570315b1bea85182ee8dd879aa6e93588459d5/yt_dlp-2026.12.6.tar.gz"
+  sha256 "3001cfa50c0f272c708a4c4b309fbfd0548334ae85b09d5488e338d878c62a75"
   license "Unlicense"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "5a1d98e8ad6ac7efa68e63af3be441c9d5c95e20d967cf16a54bc79fb85e368e"
-    sha256 cellar: :any, arm64_golden_gate: "60fabee5e07eeef48072f5ee905bde20f829bc627515fc018e1ce4fbae7cf756"
-    sha256 cellar: :any, arm64_tahoe:       "d74d69b8cd2683b85f6d539fb1f8807801a570a90e9784cb2ea68bdedd80be91"
-    sha256 cellar: :any, arm64_sequoia:     "38a9429c1dd4491b04b475ce1d55cb67f751f84466df479c7e23cf60b741b3e3"
-    sha256 cellar: :any, arm64_linux:       "c27c1e4df2fb4c96d60ee8c638743aa20ac4c48d43351d2a9225f7e27421d214"
-    sha256 cellar: :any, x86_64_linux:      "c9244e17325bb9c7a6d4b824902936e6604eb71a1f8b15c7cddd91835ac0d9d7"
+    manifest_sha256 "42e915623261aedf10097d5b8fe13f7a57be9545d38a0d9f52a1f6eb3a2f659a"
+    sha256 cellar: :any, arm64_golden_gate: "7eded12d706102028e0093d7a63137f66950ef5f88dd8cabc6bb0d9d0642b6ba"
+    sha256 cellar: :any, arm64_tahoe:       "1424f152e6e2600ef2875d6f2db466e00f61af0fe6357f6b3cdfa20080e5f54d"
+    sha256 cellar: :any, arm64_sequoia:     "cf5d41c0ff46be2fb59e2359d71123952b149a0d0a6f0b620904e7dc0a33942e"
+    sha256 cellar: :any, arm64_linux:       "f910663162f597a428108bb066ae61819c6a97c51fa9e890bb04359b75f528d4"
+    sha256 cellar: :any, x86_64_linux:      "2de60281f905df96740478d86f497a933faf9b2c07f5697a20b42e4d9a916ef6"
   end
 
   head do
@@ -50,8 +50,8 @@ class YtDlp < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "mutagen" do
@@ -80,8 +80,8 @@ class YtDlp < Formula
   end
 
   resource "yt-dlp-ejs" do
-    url "https://files.pythonhosted.org/packages/d3/e6/cceb9530e8f4e5940f6f7822d90e9d94f1b85343329a16baaf47bbbb3de1/yt_dlp_ejs-0.8.0.tar.gz"
-    sha256 "d5fa1639f63b5c4af8d932495f60689d5370f1a095782c944f7f62a303eb104e"
+    url "https://files.pythonhosted.org/packages/27/96/c5f49d5956321b53527da3081dba59f09b9485916e03208a66456045b734/yt_dlp_ejs-0.9.0.tar.gz"
+    sha256 "2a2c83c142f2db31bb088bbd40eb29ea3cd4740d501d7d4d895a7d29f3582561"
   end
 
   deny_network_access! :postinstall

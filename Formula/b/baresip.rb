@@ -1,17 +1,17 @@
 class Baresip < Formula
   desc "Modular SIP useragent"
   homepage "https://github.com/baresip/baresip"
-  url "https://github.com/baresip/baresip/archive/refs/tags/v4.13.0.tar.gz"
-  sha256 "688dbb92844340c2dd8dab7d93aaebccb3aa433af9215bb099ca598fafc0e0a2"
+  url "https://github.com/baresip/baresip/archive/refs/tags/v4.14.0.tar.gz"
+  sha256 "1aa4d65fdd86eb9e58a710b919884d26a89e5bc6e765a6115f547ab9379451de"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "09161697b72cc03936e49055f01d46d31884835ad5e99073d3b476a30d427a29"
-    sha256 arm64_golden_gate: "6aeb7a185595ea5cc105d40e0d559a5a7d137d86435ecd284dea0ba1db14b28c"
-    sha256 arm64_tahoe:       "feac662a7fc29c3c36c9073d3f669431c1f5e75dadc0faea4b756b556f471a2e"
-    sha256 arm64_sequoia:     "dd7e8aa9e2af2334577138bf8454d55a1471b8dd16ff86ce0368c37e52ba97bc"
-    sha256 arm64_linux:       "623c9f507dbbee2de2cb7fa40ee73a71621d2f61ed4055a0a35f049afa7b7332"
-    sha256 x86_64_linux:      "5801193d47d068327a59d69fd1df41d7bbdd8013d94554daf531e4ec16e23bb6"
+    manifest_sha256 "510444b2331674666ab5ee8153162ed398ed633ca25817499380c8e898b39eb4"
+    sha256 arm64_golden_gate: "b7261297fcb769f2e341986fa00dc6eb47bb1568ccce3b77dea04e8354701433"
+    sha256 arm64_tahoe:       "bf46bb0088fd082d344bfc2fc34962873a060078e1a1ed00456c79cd8ae59336"
+    sha256 arm64_sequoia:     "def1b4afa5170a078f4c3f1fff6199630e62b1bb44f7c53cf3637eeb800da228"
+    sha256 arm64_linux:       "c903662f2d0d543c7d369197017a7a9416c0a745e4372c4520e99101026570f3"
+    sha256 x86_64_linux:      "98234e1398ad644792c1ce67dbe3ebdbcc914aab65c5a618c8bccdd0ad7f3ff5"
   end
 
   depends_on "cmake" => :build

@@ -10,7 +10,7 @@ class NeovimRemote < Formula
   head "https://github.com/mhinz/neovim-remote.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d2ecbfeaac1cef1438ed08b7464f688f74f3e337955c43af4eb8547a5a2e3ac4"
+    manifest_sha256 "38f562ee7d3d5109a3818ec07fb6964860cd491c24a252d1f636f2681922689b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e274bbbdd1ed9c021169f57fe24f736dafa21ec75bc7fda50f018c33b4e37bb7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "45959030f1ca38d71c6a99994f17d6056a6ed41d4216cbb08729ee67b6f4bf18"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "79dd0fec95d39b071daef4dd4747169ae59449f9a8cc89fd85a39ed0acd3b4c9"
@@ -46,6 +46,8 @@ class NeovimRemote < Formula
     sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
@@ -54,21 +56,22 @@ class NeovimRemote < Formula
     socket = testpath/"nvimsocket"
     file = testpath/"test.txt"
 
-    nvim = spawn(
+    with_test_process(
       formula_opt_bin("neovim")/"nvim", "--headless", "-i", "NONE", "-u", "NONE", "--listen", socket, file,
       [:out, :err] => "/dev/null"
-    )
-    sleep 1 until socket.exist? && socket.socket?
+    ) do |nvim|
+      sleep 1 until socket.exist? && socket.socket?
 
-    str = "Hello from neovim-remote!"
-    system bin/"nvr", "--servername", socket, "--remote-send", "i#{str}<ESC>:write<CR>"
-    assert_equal str, file.read.chomp
-    assert_equal Process.kill(0, nvim), 1
+      str = "Hello from neovim-remote!"
+      system bin/"nvr", "--servername", socket, "--remote-send", "i#{str}<ESC>:write<CR>"
+      assert_equal str, file.read.chomp
+      assert_equal Process.kill(0, nvim), 1
 
-    system bin/"nvr", "--servername", socket, "--remote-send", ":quit<CR>"
+      system bin/"nvr", "--servername", socket, "--remote-send", ":quit<CR>"
 
-    # Test will be terminated by the timeout
-    # if `:quit` was not sent correctly
-    Process.wait nvim
+      # Test will be terminated by the timeout
+      # if `:quit` was not sent correctly
+      Process.wait nvim
+    end
   end
 end

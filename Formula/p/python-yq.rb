@@ -9,7 +9,7 @@ class PythonYq < Formula
   head "https://github.com/kislyuk/yq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "488cf8f2a61ae4e11e904bcdd0e6789a6eda4c13ab9a8c54e4927304efd13eca"
+    manifest_sha256 "d9e3dd64712b9d811fe4829c49ed3b9b93013b28d6e6f8bfecc0cd06d1933bbc"
     sha256 cellar: :any, arm64_golden_gate: "4780fc41aadaa1c5dd4da39884e55cc310a5bd32f308421a0f0ca5e074a37b7e"
     sha256 cellar: :any, arm64_tahoe:       "3756af0595a98639e30508e07c8ce6032fee1312bba81d7161272748e5037095"
     sha256 cellar: :any, arm64_sequoia:     "016af85998d6ba273239f7d3a45fcbc875c817d9501fb513c3e9d5467d98fbf7"
@@ -44,6 +44,8 @@ class PythonYq < Formula
     url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

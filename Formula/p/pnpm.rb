@@ -1,8 +1,8 @@
 class Pnpm < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.26.0.tar.gz"
-  sha256 "cfab0ce87ffd3678de43dbd3c183314b46902b7ca6c73fd67eba6dd987eb1fef"
+  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.29.0.tar.gz"
+  sha256 "b625af82df0424c4e5ce68de25417c2b35de4fba5980d70112e00bac04a2f946"
   license "MIT"
   compatibility_version 1
   head "https://github.com/pnpm/pnpm.git", branch: "main"
@@ -15,12 +15,12 @@ class Pnpm < Formula
   end
 
   bottle do
-    manifest_sha256 "0caafe013261005165bb07132fb8a122607362b243c4de06e0fb995d4449e60a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52015b5c111354865394a61b0d5e6c5a8032ee11e1fa8ce829492defe19bb7a3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47669dbb23519a1c813291e617af3607c45c3a57a1c88b8f79abe67700e13f20"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2e155fe553fa24f711495959fedd93cbc7fac0c9341bb883c61c3249eb2847f3"
-    sha256 cellar: :any,                 arm64_linux:       "991bd80cb228241118461089ff8032b3125ae0b1748e8c0bb92164f40a8e6a11"
-    sha256 cellar: :any,                 x86_64_linux:      "5bbb973c1b8af8c6ffa65a4cbabacaad82a9ce53f4dd7a8f6374b783a17d2ebf"
+    manifest_sha256 "24c97bfb837a3240619349a53b3758e5e991f35ede0419c8e9d9a2ecb57b0b77"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59901ee546c9747a37141c8309d364b904d5437e7918662f17afb06bb49d2e6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "282b6976a60b3cc7486f417abf262899435a7a95f9c4a2ec87e8bfd830b1ecdd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f85569282985d239ba16ff83b497beff74fba7e48abbc4811ff236b0a0a7723"
+    sha256 cellar: :any,                 arm64_linux:       "919d9f482048c3b351db3cfb26fa134d70190468be2d375864c45d68128c04e1"
+    sha256 cellar: :any,                 x86_64_linux:      "27d5f767f3e26e796b6e504ded1fa9141846b5247fe4cb9438be15cee2742c67"
   end
 
   depends_on "esbuild" => :build

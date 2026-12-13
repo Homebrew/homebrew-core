@@ -7,7 +7,7 @@ class Stlink < Formula
   head "https://github.com/stlink-org/stlink.git", branch: "testing"
 
   bottle do
-    manifest_sha256 "fab140ad3b776adc546986c37a822c9851287d1e0618af7b04aa11fcc03e36f3"
+    manifest_sha256 "18fbba0393b16a1a5f5a895e794db8dd7423e7255489ca6e1bad1e1307c9bc7a"
     sha256 cellar: :any, arm64_golden_gate: "ab7d64c9957c451a8b6883f3ce0b574580cc1acf15c969ca17f6031304771b29"
     sha256 cellar: :any, arm64_tahoe:       "0c7e6d248a855e8b2665b3b960d04f47b5eda457492b70f2f05660d047821810"
     sha256 cellar: :any, arm64_sequoia:     "be6827c8f82ac06d921aa3b140ab047303df80f741d71057b2417935ef840aab"
@@ -42,6 +42,17 @@ class Stlink < Formula
   end
 
   test do
-    assert_match "st-flash #{version}", shell_output("#{bin}/st-flash --debug reset 2>&1", 255)
+    assert_match version.to_s, shell_output("#{bin}/st-flash --version")
+
+    (testpath/"test.c").write <<~C
+      #include <chipid.h>
+
+      int main(int argc, char **argv) {
+        init_chipids(argv[1]);
+        return stlink_chipid_get_params(STM32_CHIPID_F1_MD) == NULL;
+      }
+    C
+    system ENV.cc, "test.c", "-I#{include}/stlink", "-L#{lib}", "-lstlink", "-o", "test"
+    system "./test", pkgshare/"config/chips"
   end
 end

@@ -1,8 +1,8 @@
 class Spoofdpi < Formula
   desc "Simple and fast anti-censorship tool written in Go"
   homepage "https://spoofdpi.dev"
-  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.6.1/spoofdpi-1.6.1.tar.gz"
-  sha256 "d222eb493d2499bcee31ef770ad5757c2e853d05e0d18a1a05665d669e77e36f"
+  url "https://github.com/xvzc/SpoofDPI/releases/download/v1.8.1/spoofdpi-1.8.1.tar.gz"
+  sha256 "99986c7284c53867cd19912eb4b8c0cf657fcd80070e183337b0b9d60b27319f"
   license "Apache-2.0"
   head "https://github.com/xvzc/SpoofDPI.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Spoofdpi < Formula
   end
 
   bottle do
-    manifest_sha256 "929404c4deb21f0f1580b9d6498ea3bf9c213bb5a10855a8a69f4b33f9d0e5c0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dcf2fc083a4efe942255b5f4b2f214607136da0577cdfb4ec52c7672a19077a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c7ba0bd4a94ae4c5baffac847ffc87a2a41eef45482b64bf03a1b2c10325fe9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c87bddfb467d5d38a55e27cae446ccc08294db8a0329e05e8e2fba7b2b3f76ff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5703f13c24a8cfc8fef37404371d7550acffe70fbcc87d80561dfacd07d4df8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4deaeae33c940161d66b58d136d2ac8dfaf4604984889d6ff3f71e7f760dfbda"
+    manifest_sha256 "172d06db19561afc3b1de8b63790bd68f11ace58e5b0177574952eec3e4f8195"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84259c97652799a8b378f75f018183935a109cc3f501d61de29ef21962b49aa9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05b407dc9a5903b6f0cc0e4f587611d5a2345cb77eacea618381b39d200cee41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0e08476b446b46b677ec19aa4033d191b411ad47e270ff674b1007b72396f8c5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c2a5035efd6db1dab7c5c2a4e754c7a17924d77b7e6072b7b41c6c194fac05f3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "02e9f387d983e6d1c6ed8dd9641ce56cdce5af7da11e2fc1eed82e0271862346"
   end
 
   depends_on "go" => :build

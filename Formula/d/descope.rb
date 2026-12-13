@@ -1,18 +1,18 @@
 class Descope < Formula
   desc "Command-line utility for performing common tasks on Descope projects"
   homepage "https://www.descope.com"
-  url "https://github.com/descope/descopecli/archive/refs/tags/v0.8.18.tar.gz"
-  sha256 "41c3af732258df9b8e5f786c4c73dfc0a9c5b16911904ae6d5800454da7eb36b"
+  url "https://github.com/descope/descopecli/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "639297309521c669cac1b8f34d5cf50fadcbc44acb97a5aea9d5fdeb3beb89ee"
   license "MIT"
   head "https://github.com/descope/descopecli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7460814c54cc9822d8273b82b92b13c26c57e207605ab60bf848b0ade94a5562"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f8e8d3c8de056d516d56457e0d58caafcb1885694bd954f4a74e59eebf25e54"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f8e8d3c8de056d516d56457e0d58caafcb1885694bd954f4a74e59eebf25e54"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5f8e8d3c8de056d516d56457e0d58caafcb1885694bd954f4a74e59eebf25e54"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e74a10375f75c74d40001400b6ac14e9ffd1a7e418660ba45c63e57682e530ec"
-    sha256 cellar: :any,                 x86_64_linux:      "687868cdbad6670e506e4f0e027105ddfc0bdd550a6eb3baa064329b7dc57c79"
+    manifest_sha256 "bd3ef244c959cdf01b9a18044c490b67fd93b25032e68fcb5ae41cf6292a773e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "489737648bd475088fdcce8404569e0e793b2e22c746270766cac063b427288e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "489737648bd475088fdcce8404569e0e793b2e22c746270766cac063b427288e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "489737648bd475088fdcce8404569e0e793b2e22c746270766cac063b427288e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eba808ada4f69804e5932fd0f00050b9d24d1da18164765c33c884dd1bdfd16e"
+    sha256 cellar: :any,                 x86_64_linux:      "10d0cf75cbb4289a62309b17517981347c8e753ac5ac37b367fd10f369649edf"
   end
 
   depends_on "go" => :build

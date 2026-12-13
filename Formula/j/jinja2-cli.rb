@@ -9,7 +9,7 @@ class Jinja2Cli < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6b5b31bd7573c7a3fc2ab7bafbf43dd64db9899cd158ee6e6b3e6ffdda7bd0ec"
+    manifest_sha256 "a53a035739d3cb0ecd9fc091becbc39740efe4c179692c84020a125e79e35a01"
     sha256 cellar: :any, arm64_golden_gate: "e3a373d7f7fb80aec73ec26a334e742b179a7fbe5ad4ca5c300ea59168000824"
     sha256 cellar: :any, arm64_tahoe:       "0e9f93450d68abc7749d8f680a2c30e39c6cbc7f56654626e3927d58ed502848"
     sha256 cellar: :any, arm64_sequoia:     "04fee8f85a04a7dcaf3e7be7a92d6e5aac69984a5e687e83417afd51217861d5"
@@ -42,6 +42,8 @@ class Jinja2Cli < Formula
     url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

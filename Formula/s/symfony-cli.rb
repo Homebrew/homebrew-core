@@ -6,7 +6,7 @@ class SymfonyCli < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "19cf2a84894bc465826a5a765aba08b6a22f891a77b28e4dd786d5fff3c4af24"
+    manifest_sha256 "0f9bf69e2d26f767d680b717d8607e6bcf86219f69c223005113ac9318e5b14b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53674a63a7ca5ffd661d3ed2b8521f66b2669a57af6e632e8510607955726e76"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb25316b26b40337fbcb3c4f5a6bc47883e285edc3f141c19fd7c0a5dd79102b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ecc750fcffbfc5ec0319435129c9f904ecafcfd8006cc480aeb1b819736dc156"

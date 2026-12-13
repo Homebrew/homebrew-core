@@ -12,7 +12,7 @@ class Electric < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "0c70e618c7ac0d6bbb30dabc6aaf3d509e5907557a9355ee20d63c80df491bb3"
+    manifest_sha256 "a1d1e09957fb77531bbf0e9b8cf3cb27870112a26cee706517b89ddd930079b2"
     sha256 cellar: :any, arm64_golden_gate: "84678fff7153f36807c3a80071fb73230d87c3099a070550497a668479871c1a"
     sha256 cellar: :any, arm64_tahoe:       "5c504225e9f608cc2add83506a75884851019564604aecb436cbcc38c2fd1e9a"
     sha256 cellar: :any, arm64_sequoia:     "888df4a0e5f45817c73f3f3346c46584ef49ca9eebf9cee3cca7eeb6246d41de"
@@ -22,6 +22,7 @@ class Electric < Formula
 
   depends_on "elixir" => :build
   depends_on "erlang" => :build
+  depends_on "rebar3" => :build
   depends_on "postgresql@19" => :test
   depends_on "openssl@4"
 
@@ -31,12 +32,27 @@ class Electric < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    ENV["MIX_ENV"] = "prod"
+  allow_network_access! :test
+
+  def fetch
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
     ENV["MIX_TARGET"] = "application"
 
     cd "packages/sync-service" do
-      system "mix", "deps.get"
+      system "mix", "deps.get", "--only", "prod"
+    end
+    cd "packages/sync-service/deps/esqlite" do
+      system "rebar3", "get-deps"
+    end
+  end
+
+  def install
+    ENV["MIX_ENV"] = "prod"
+    ENV["MIX_OS_CONCURRENCY_LOCK"] = "0"
+    ENV["MIX_REBAR3"] = formula_opt_bin("rebar3")/"rebar3"
+    ENV["MIX_TARGET"] = "application"
+
+    cd "packages/sync-service" do
       system "mix", "compile"
       system "mix", "release", "--path", libexec
       bin.write_exec_script libexec.glob("bin/*")

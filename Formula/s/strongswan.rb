@@ -1,10 +1,9 @@
 class Strongswan < Formula
   desc "VPN based on IPsec"
   homepage "https://www.strongswan.org"
-  url "https://download.strongswan.org/strongswan-6.1.0.tar.bz2"
-  sha256 "fe6c97481298767213cfc2e9a1da29fdd8018d481ff4cb9cf0283099654f20d4"
+  url "https://download.strongswan.org/strongswan-6.2.0.tar.bz2"
+  sha256 "d67e527b9d5c4293e5f018e58736e2617f51a2c1761665ca1b6ff34cf3a0421c"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "https://download.strongswan.org/"
@@ -12,12 +11,12 @@ class Strongswan < Formula
   end
 
   bottle do
-    manifest_sha256 "ba3f27222483c3fa68a423aed7a022cb5f056aa4ca80a54c7f38f3b1e06c9093"
-    sha256 arm64_golden_gate: "dbdcfd4cb3e7fab289441cd6bff5ed60d862f20c461cfddbde303f7fa95a59d6"
-    sha256 arm64_tahoe:       "17f42ae0f527c300c202edd8493c1a0712ebb06bf60dd681adbbfc6a106900e1"
-    sha256 arm64_sequoia:     "bccde74b4e79fe277f74013efd6c83ae3970dd02843b46edc0611c11ffd3cfda"
-    sha256 arm64_linux:       "71340c65a0ed2cd91646041324f2ccc1eecfd01d5f523f0f0116a2d23e2016e4"
-    sha256 x86_64_linux:      "d11806e02e78a35d4f6af0b60fa3170d6be9b58af74714a8432e0be57f230ca8"
+    manifest_sha256 "e29800cd54609fe1e9ddfc1150fcb52e08c3b3a35d554ddb7117c1508ba01773"
+    sha256 arm64_golden_gate: "3e96b0f5b33368bd13424da7257299771b1ebf14e51e797c374cc8e866caf92b"
+    sha256 arm64_tahoe:       "cf9a84a7fbc9b97ae6ead8515ae3c3001fc86c30ac6b4fd912f27c8391a8d387"
+    sha256 arm64_sequoia:     "802d14105145d15a4b47ea666dfebf1fb59df72acb32d4844c644342c6b31cec"
+    sha256 arm64_linux:       "69354248f1acfa419a8c6c23bed1b8592da4ddfcb36257d2ddd400a30bd174b6"
+    sha256 x86_64_linux:      "14eb788a27cbb0b519583095e0881be02fdf3bfa90133ef082c9a9d327e78bf3"
   end
 
   head do

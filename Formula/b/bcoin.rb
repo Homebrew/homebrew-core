@@ -9,7 +9,7 @@ class Bcoin < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "e0c046dcffae258aa9f0c5ebc611f8b97abec64bcd94b338deea0d6154669b84"
+    manifest_sha256 "cec66a686a83e32fc075d043e9df3b9ddf016df612635dad83aba6b4eab10d57"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "677ea7a4a3d06f46cc6794494acb07e4f9de5babcb6838320e0a6d081d35e44f"
     sha256                               arm64_tahoe:       "22cb74e6bd2ddf842240be2209f1412af7423eb335056fdc7a58616d2a9dd4aa"
     sha256                               arm64_sequoia:     "bcd872395d69686c004555e77f78998ca1a01e4d1a0f0d4f6315e5cc0a112be2"
@@ -27,9 +27,14 @@ class Bcoin < Formula
 
   uses_from_macos "python" => :build
 
+  deny_network_access!
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Use Homebrew's `node` headers so `node-gyp` does not download them.
+    ENV["npm_config_nodedir"] = formula_opt_prefix("node")
 
     node_modules = libexec/"lib/node_modules/bcoin/node_modules"
     cd node_modules/"bcrypto" do

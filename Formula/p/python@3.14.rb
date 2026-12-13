@@ -1,8 +1,8 @@
 class PythonAT314 < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
-  sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class PythonAT314 < Formula
   end
 
   bottle do
-    manifest_sha256 "cf81877e0f1f3c1d35fe26188a4e9acc7a95a9563e4d36d4e1cfa74a22f7acd4"
-    sha256 arm64_golden_gate: "8a4a8cb5daccdbd74863492b9a811a18ecc99254234a4a96167dba81edac6a8f"
-    sha256 arm64_tahoe:       "013959a783453ac8f90c1f15b00ed1cd4de8a9ec4fec77f7315dd623d2112e8d"
-    sha256 arm64_sequoia:     "3dcd45b223dd802e61f7504e1d4cfabd811d9c786529ae999cdce7d87e9aa3a8"
-    sha256 arm64_linux:       "2fcd98d4d57e77032984771e0865a6abdad5d8913529a9be8e18b5c3c89a4cd3"
-    sha256 x86_64_linux:      "641d0f0512a23bb516b02368c66d2f5287e4dd66f499488c1bbdc138bcf5d0b2"
+    manifest_sha256 "1d7cba767ea36a579cd4c529e0f1e3d7c8f29e0d5d992fb7198cf85b2a6911a1"
+    sha256 arm64_golden_gate: "affab7bdf3697889c65d1fbc87d2d3496e6dabbe96262b05be1d9a0fbe4e0c76"
+    sha256 arm64_tahoe:       "6949386339be1ff96183cdf1ae32e90082ac22ab5cab4d093ec2537bab478c32"
+    sha256 arm64_sequoia:     "561e40cfff6708475f6259fae8b9ed6c6ef0d16cf7197d07b3d33090bfa449ff"
+    sha256 arm64_linux:       "1ebe92cce83ec35c60541239876d9151b4d41c24ffe83c23706d7c8334410b60"
+    sha256 x86_64_linux:      "bcb240cd453fb81105d48f10633a293553128bd1a2523ab0c51994a01ea5dff8"
   end
 
   # https://devguide.python.org/versions/#versions
@@ -49,18 +49,18 @@ class PythonAT314 < Formula
                 extra_packages: %w[flit-core pip wheel]
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/e7/91/add211b38c357bf1b94900b4f79c34661a92be65c0243d2b0a3393c5092d/flit_core-4.1.0.tar.gz"
-    sha256 "62e12b63ead8335b37f59fabb977c7167fe476dafb5e41785dfa8c9aff843bc6"
+    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
+    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pip" do
-    url "https://files.pythonhosted.org/packages/fa/e8/0842d757e483e895e670f655084cfe8b8c72580c6769a76b30b2789a0608/pip-26.2.2.tar.gz"
-    sha256 "3a8e5c800492787f33a4114ef54444546c340df428974ebba17e0fd47e11af2f"
+    url "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz"
+    sha256 "6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"
   end
 
   resource "wheel" do

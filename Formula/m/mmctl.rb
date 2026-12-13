@@ -12,7 +12,7 @@ class Mmctl < Formula
   end
 
   bottle do
-    manifest_sha256 "96c1b33da6da39e74b4fbdacc6f135d51097f3915268b57b9c413f5bf49fd961"
+    manifest_sha256 "2042916c0c8771eac6445bc6968f74219b9e3c476218e5367c6cffc8b1588ba6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"

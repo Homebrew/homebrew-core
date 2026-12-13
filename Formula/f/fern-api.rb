@@ -1,8 +1,8 @@
 class FernApi < Formula
   desc "Stripe-level SDKs and Docs for your API"
   homepage "https://buildwithfern.com/"
-  url "https://registry.npmjs.org/fern-api/-/fern-api-5.238.1.tgz"
-  sha256 "d8977dcbeca1c650cf2163dead5feeb231fddf8b1f981b04ce8e3e3e9f4b7f0b"
+  url "https://registry.npmjs.org/fern-api/-/fern-api-5.247.2.tgz"
+  sha256 "3aaeb35b25dd97503d92276d21dd6a7f8535ded4dea2a329264ff7c792258c61"
   license "Apache-2.0"
 
   livecheck do
@@ -10,15 +10,17 @@ class FernApi < Formula
   end
 
   bottle do
-    manifest_sha256 "aaac415edfffc022346b3dbfce0f7702889aae1acfb6ce671273b384523fdf8d"
-    sha256 cellar: :any,                 arm64_golden_gate: "dd9be6767672e3616a08f5e4a93addf99ac1889540c13c5bdc41f131a31c0bfa"
-    sha256 cellar: :any,                 arm64_tahoe:       "dd9be6767672e3616a08f5e4a93addf99ac1889540c13c5bdc41f131a31c0bfa"
-    sha256 cellar: :any,                 arm64_sequoia:     "dd9be6767672e3616a08f5e4a93addf99ac1889540c13c5bdc41f131a31c0bfa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "073ef79eb16e06376bc0ea79f7a94b29042197009ff7ddadc87386b0da81f825"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88151e2016b84818c9a6f8eb153b7f78a7d1e545931178618b7220a89b15a07e"
+    manifest_sha256 "57747b6526ae7305fe9d158a21f6dc32a5c8e36c7498e5f5c7a58901e2f16d6c"
+    sha256 cellar: :any,                 arm64_golden_gate: "dff8a47bede1bb4be57b86ae73ff8a88bb68aac17cf5402ebae1f8c7d08516bc"
+    sha256 cellar: :any,                 arm64_tahoe:       "dff8a47bede1bb4be57b86ae73ff8a88bb68aac17cf5402ebae1f8c7d08516bc"
+    sha256 cellar: :any,                 arm64_sequoia:     "dff8a47bede1bb4be57b86ae73ff8a88bb68aac17cf5402ebae1f8c7d08516bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f4dcf78b76aa5c4498d90fa4be094dc2dd10bfdb7911c04dd83784c29f221f3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8a4b760b9125f94051de68f30bb3c9aef043c121158a97b6090821741389fbc3"
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     # Supress self update notifications

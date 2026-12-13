@@ -11,7 +11,7 @@ class S3cmd < Formula
   head "https://github.com/s3tools/s3cmd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3f8293806d033048a8dc6766e0ea01a1540c15bdf99d55cefe38fac02ca5724d"
+    manifest_sha256 "bd47ebb9447ec784fc3c445a3e954aab0fb42f2577c569872fa849ecea0cfefe"
     sha256 cellar: :any_skip_relocation, all: "1631a1bb7891333d5ecce1b16c49e861aea505efcbb21d660408819593565ae8"
   end
 
@@ -32,6 +32,8 @@ class S3cmd < Formula
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources

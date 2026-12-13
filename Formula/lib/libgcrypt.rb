@@ -1,8 +1,8 @@
 class Libgcrypt < Formula
   desc "Cryptographic library based on the code from GnuPG"
   homepage "https://gnupg.org/related_software/libgcrypt/"
-  url "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.4.tar.bz2"
-  sha256 "d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e"
+  url "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2"
+  sha256 "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Libgcrypt < Formula
   end
 
   bottle do
-    manifest_sha256 "f90b55cc6af9b18d060a17cd4bf47facfee526bebc2b7681a30b85a67f14d914"
-    sha256 cellar: :any, arm64_golden_gate: "6531ea6476a9e9c35f5c9b5420779da758edac7f486ee97a2aad8a18ee5d6fec"
-    sha256 cellar: :any, arm64_tahoe:       "18f7d112e7d1596592b3ef268bb223217cd97725659012c5c3a9041b2999f284"
-    sha256 cellar: :any, arm64_sequoia:     "c314eec8280f768dba978c7c55a569d3944505d7d709285e4721f24ae765748c"
-    sha256 cellar: :any, arm64_linux:       "969e21ed2fcdc94ddb61cb6418b3bd12b56681b8ae8e8b8c6b51ec0bd4ccb116"
-    sha256 cellar: :any, x86_64_linux:      "41109424f2982ccaccab52cad5e543d8aac6331fbb1959b2a482ceb89868ad44"
+    manifest_sha256 "e92ad33407ae83516a945fa22f7b0f331230e7241b080ba6be056b1dda0880d6"
+    sha256 cellar: :any, arm64_golden_gate: "902143a4847c9e1b24fdfee18ca50b9b6a241eeeafeff04ce843b4fe2d2c3e00"
+    sha256 cellar: :any, arm64_tahoe:       "439c1b2d3e13be48b89cf3bc50237062c969f57265a0089cb91164fc9b12f7be"
+    sha256 cellar: :any, arm64_sequoia:     "452b70db44ac1f61bd517b583229a67d63c7c594ce272be6f728734a5d964ed4"
+    sha256 cellar: :any, arm64_linux:       "34cdd8aa6c33f6619c1673a70cd3d01b8629f2b7ef4ff3e7df282c806069fed0"
+    sha256 cellar: :any, x86_64_linux:      "2c9fe47503c3f0e2833cbf5f33ab93fb051098360e1da6cf9902ca40f9084937"
   end
 
   depends_on "libgpg-error"

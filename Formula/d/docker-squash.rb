@@ -8,7 +8,7 @@ class DockerSquash < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ec0b534d0b18a14d18749ff390d681049f4fcf34292a587d2539784787acd204"
+    manifest_sha256 "2112c36f3077d6938f1530ccb4a021d6a413e2b080fcab7c72b9a1fca9d2129c"
     sha256 cellar: :any_skip_relocation, all: "1b43f5d5a4af98262b217c49fad55d560d2ec97da126753e7cfd6e847b292a41"
   end
 
@@ -46,6 +46,8 @@ class DockerSquash < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

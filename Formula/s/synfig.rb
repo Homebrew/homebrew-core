@@ -14,7 +14,7 @@ class Synfig < Formula
   end
 
   bottle do
-    manifest_sha256 "3fa92480852684e8530c1177d3396f9bacd487e10ae19f1d4241425395e637a0"
+    manifest_sha256 "e6b2e969944a83c2a4b3eba596b7e5682eb8ff0ddc1f8357d0c4d039da65ebb5"
     sha256               arm64_golden_gate: "264304d9b59910752a4d577e20648198a582158ee7167947d6ff6ad0e1ce66f9"
     sha256               arm64_tahoe:       "16fe8f69855e148c4bf4da83d6d93c5893ff909f42a8d743072b841a44db5fee"
     sha256               arm64_sequoia:     "4ee5480bb90b35595571e8fdfe6dbb1ff758a7caf577610ec8c683a4346434df"

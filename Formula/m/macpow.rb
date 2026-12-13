@@ -1,16 +1,16 @@
 class Macpow < Formula
   desc "Real-time power consumption monitor for Apple Silicon Macs"
   homepage "https://github.com/k06a/macpow"
-  url "https://github.com/k06a/macpow/archive/refs/tags/v0.1.22.tar.gz"
-  sha256 "ebbb10c734b947db20a026b61dff8e3fd8273f31fc8fc96010e5cc39efee519d"
+  url "https://github.com/k06a/macpow/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "5afdf2cb96497eb7f6adbb2f6ee69e32654a0482db0bf6dd79bd6c73331c445d"
   license "MIT"
   head "https://github.com/k06a/macpow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "85f06f9c72092bb1d940ec5b9bf92e243c14333d4202957bd2c126bdaa1df7ec"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0538b091fc5c1e210eca389d4501042b0206ce9dc498f390e06c0afbed70c7dd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "965590c7e5a83b21658be46c53e7bf7de3148da425c4edf370aba248c2070326"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "122c2cb7524fc41cc0518f608074124481f5839ccfc47f7a78a19bc60d91ed21"
+    manifest_sha256 "9c198426af91c4f30ffacddde5d8d7dc782b0494856fe2216656386bce442159"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a382b2bca51fb2cc6045139fe48148997db1b8103ef1704c5e1129cf9290e4ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d2b4439d38bd0207be1ea35a2a91c6a8059d17ed5b2843a7f402fe8511d3a85a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa0df6b9653a86e1905dd4f02b9a97f5dda69d764c643bb387c3c582269ce89a"
   end
 
   depends_on "rust" => :build

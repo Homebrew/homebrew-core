@@ -1,18 +1,18 @@
 class Pyrefly < Formula
   desc "Fast type checker and IDE for Python"
   homepage "https://pyrefly.org/"
-  url "https://github.com/pyrefly-org/pyrefly/archive/refs/tags/1.5.2.tar.gz"
-  sha256 "dd8af0498eff90ae93b50dcb39dd8bf563fcb5b82a0104d84f12a98b19fd5f6b"
+  url "https://github.com/pyrefly-org/pyrefly/archive/refs/tags/1.5.3.tar.gz"
+  sha256 "57687cdca896e12a40bf0044c44b60f7d0b6459f65bb6b979dca7dc41674b2e8"
   license "MIT"
   head "https://github.com/pyrefly-org/pyrefly.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a07826fb5d33525b5d5078fffc378c3d33a18b89b955429ba9d28f66f32d844d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c104291113d7b5b53678ed46fd659c9d2b8007f2d611cc12d17250a723d768a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca5c672f3e67888f42b356dd4494f3f3cfb12a314e5d680d80e37728a8f5ed82"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c93a98e6134829a1e2238b7268890c1850130c0d9e8d5a628581333e5e18ac9"
-    sha256 cellar: :any,                 arm64_linux:       "ff25dd29f465d2dfb08b2de0d37a766e0931739c8a0d13312e25344722c34296"
-    sha256 cellar: :any,                 x86_64_linux:      "ea7324eee8d9b070274df8a15c06a6f3cc3381e4f5286abab53fc31f0ed93ca8"
+    manifest_sha256 "f102e992cbb954cd16710d509c5a49da9d7601d72033a524e3015fc016c0e8e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19aa0cf4e005d95b330a3f6f51d9f2a0352fb0bcec8373e030b3e3d79f813aaf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb9275232de9f74bc06d2aa1987b7b9e391d2c99b9666ee852bd7a4af0c8448e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bb3d3ee2a00128ac879ff1158915a2257faf2b03a76695a5557d4085932cbcba"
+    sha256 cellar: :any,                 arm64_linux:       "7189ad1766618421e3bd0e21464f8195b3a6198e2e57a30105a14b54495b652d"
+    sha256 cellar: :any,                 x86_64_linux:      "ec4025cdca649d95751615c43819f5c8e02b93295c295056efec05b2f49fbde5"
   end
 
   depends_on "rust" => :build

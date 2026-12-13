@@ -1,18 +1,18 @@
 class Gogcli < Formula
   desc "Google Suite CLI"
   homepage "https://gogcli.sh"
-  url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.2.tar.gz"
-  sha256 "fdefc2d810c5d581536cdae8645b8870156ea710c7bde9bfc91220e5853d85b7"
+  url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.49.0.tar.gz"
+  sha256 "46da5aad07c534b3dd5b43a331e5cf18a52fb4ab2144fdf6a2c3e7b61ba35de7"
   license "MIT"
   head "https://github.com/openclaw/gogcli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4d39cf0ef90c155438b83ab368d8f044695bfa397f39200afc6c0e1ea1cbb7a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9621f12f68b02d4dd21efc63aa61c2ced14c70fb027daae66e164fccf90dac4c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b53fd84c57871a2fd7f9d15aab6de6c214516695b43705614a17cbd4210d968"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8cb752366648665baa8d921c4422f8c535fccc567c8b4557a41a49efbf04102e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7eb74396d3e691b908f37c755d2edccd412aec8c1b5f9873f864a0a1f7d5bca3"
-    sha256 cellar: :any,                 x86_64_linux:      "a9aa3bc21ea9174b01a705a8a1133227593ed2de35593afec03225b21da0321c"
+    manifest_sha256 "e7204351e18969506164c3079a98ba72587a915e10f0dd1bd7db84587941766f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b8d36ab973a466557b92f5e5ec1beeb110ec021df516b7b428285f09ca35456"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e113a04185d5fc9c5cef36d39d54b3d72da93c215ebd01b4f5a7a2762ae4c9b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "83f4062412520f6a25139341de536fb45cf9b9a89fe380b79b625b94c547a2fe"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b0235628731d7c4de0946a4d3ff22eac90d2d865896ce0ba472ade91611e0e55"
+    sha256 cellar: :any,                 x86_64_linux:      "4e633bbb8105b96f8b548074675f328ae1ac0e6c9ee3e7e94ffce7115c1b4c1b"
   end
 
   depends_on "go" => :build

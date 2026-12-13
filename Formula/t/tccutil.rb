@@ -11,7 +11,7 @@ class Tccutil < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "487deba591e8c4703e7f6960b6fe11204f6ded67d6dfd30645ad37ef4110dc18"
+    manifest_sha256 "dd87835909fa89160d4f38364153f9851b06cb3e58ee639d06c5ca650ef6c37d"
     sha256 cellar: :any_skip_relocation, all: "b8c38cddd25c2f2c46b5c38d4f424abd6280ed51c0565a389d81dbb8515e3121"
   end
 
@@ -25,6 +25,8 @@ class Tccutil < Formula
     url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
     sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)

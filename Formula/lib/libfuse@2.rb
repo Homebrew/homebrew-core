@@ -11,7 +11,7 @@ class LibfuseAT2 < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "da5b3b1fba39f7a01bb843e8ca21183fc13198ee4d45934a60221326c7fc5a75"
+    manifest_sha256 "ea4e20b6607013c5f8bbfbce0e00ab4f0d7a6205bd104e2143baff4c36bd6c15"
     sha256 arm64_linux:  "df8b668765d688eb5a516eaa67a73d1750b5ce6bab91b1924def3b7fd0d85aac"
     sha256 x86_64_linux: "2f5566126dd96e6a9c0329b6321db145d1815690cf5d4cf51d62b762493ca19b"
   end
@@ -41,6 +41,8 @@ class LibfuseAT2 < Formula
     sha256 "97360b7353903f3968aa10c9fd95ee42372049fea748d2be78f1c054e750bed0"
     type :backport
   end
+
+  deny_network_access!
 
   def install
     ENV["INIT_D_PATH"] = etc/"init.d"

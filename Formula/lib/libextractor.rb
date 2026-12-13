@@ -1,19 +1,19 @@
 class Libextractor < Formula
   desc "Library to extract meta data from files"
   homepage "https://www.gnu.org/software/libextractor/"
-  url "https://ftpmirror.gnu.org/libextractor/libextractor-1.20.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/libextractor/libextractor-1.20.tar.gz"
-  sha256 "f4fd6c67076e04e907a3032e42bbaa7c0b35aa3a503393c5d74e303ec3eb84b4"
+  url "https://ftpmirror.gnu.org/libextractor/libextractor-1.21.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/libextractor/libextractor-1.21.tar.gz"
+  sha256 "f409b721c4116d97bc3934ffb7042ffd3d86c20197ab425d3a0de1911093722b"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "202ecf3d964e7b3e7b706e7f1003988107a7275fae0853fac97695d706b577b9"
-    sha256 arm64_golden_gate: "6b4f3dfd054c316e7f54a1b6d5bee13d96063fc57b795fbc0c6727299e96e60b"
-    sha256 arm64_tahoe:       "3117b6f4404da2f184146ca6472b46635983430bd5a37079f806d14c9ef9cad9"
-    sha256 arm64_sequoia:     "6824f4de236a442a273e1363dc40bb8a95a2e50d0d7bcb6e729ed89e3d829758"
-    sha256 arm64_linux:       "866349c001137b555b147ea84dcfe1ba81f9d57a6a04a777184168dce06d7b77"
-    sha256 x86_64_linux:      "26a7ed9531f1de6fa9d481a1d056138ce7f74f4da1e3e4248f00d5136005f8fb"
+    manifest_sha256 "93581a23c25f329158edcbf571ad49a0b58027fb6f5972d582cd0030f4f255c1"
+    sha256 arm64_golden_gate: "cb3025b03f7df71a302b0f9274e3d146005934733823108c1e2ffe4d6e65f2e0"
+    sha256 arm64_tahoe:       "7c46a162c7725bfaeeae8992d17d3672f72f82f4a7c0a89376d36276b6ec7791"
+    sha256 arm64_sequoia:     "7848e8f0c64c9b2ff4beaa8ff31cfa3786ef5699eeaa46b24036a52725497268"
+    sha256 arm64_linux:       "8fa77c7b447b358915a3900910c22a1f69e3c17129002ee3271788a2b0845133"
+    sha256 x86_64_linux:      "0d4f9e71ac17222902dada47c3556ed57e1efe81ba0b413e7c537366cdc71d58"
   end
 
   depends_on "pkgconf" => :build
@@ -29,11 +29,6 @@ class Libextractor < Formula
 
   def install
     ENV.deparallelize
-
-    # macOS defines ntohll as a macro, clashing with the local definition
-    inreplace "src/plugins/qt_extractor.c",
-              "static uint64_t\nntohll (uint64_t n)",
-              "#undef ntohll\n\\0"
 
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"

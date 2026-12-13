@@ -8,7 +8,7 @@ class Trafilatura < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "32c144046b2d365b429429a2d2a89c53039ad9519e2d2a6d0cb4dd1c33ab20e4"
+    manifest_sha256 "f018031309978f70f12d800de0f6f1945e808429fe4fb3af85b48e104231cb37"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8df48495f3f2ee419823a211b9907e7a18fa6a9ff4e275e27ba12e04d5fdaa22"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43dc4817c3193bf9d06d83a888ed7434ba94d8b34ce7968926296edefd2595e4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "014e5d3f8f0a077a19b63d5423baf37ad088b4207713a83d074d35561d89d0e3"
@@ -78,6 +78,8 @@ class Trafilatura < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

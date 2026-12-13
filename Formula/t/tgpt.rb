@@ -1,18 +1,18 @@
 class Tgpt < Formula
   desc "AI Chatbots in terminal without needing API keys"
   homepage "https://github.com/aandrew-me/tgpt"
-  url "https://github.com/aandrew-me/tgpt/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "1c679a67b6cef8f05f0fb432ae9e005a9dd4550905d299b96fad807c3436e17b"
+  url "https://github.com/aandrew-me/tgpt/archive/refs/tags/v2.17.0.tar.gz"
+  sha256 "babeb74ba164ed9014fddf8503588b3f9750d53990b9f6253dc17a3789e21f7b"
   license "GPL-3.0-only"
   head "https://github.com/aandrew-me/tgpt.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9e3618d05d2e43414b29cc6c38f28ab1615874c2b95283d83610c6700a890c84"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a367231f8fa89977cfd19cab193d2fca284aa116262cc88570e60108dcf4b5d1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ee2dea159ec543f126f51ef4260c80415d30a9d6a71355df64baa3dd6b4e3d72"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b54e0032eb2f5eee8732be62ba7ea4d73329cd4023321a24a3893999bd357707"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c227bbb4c0e9c9bf30825c7ece7071ae2af44d46abdf6413e00425c681391d89"
-    sha256 cellar: :any,                 x86_64_linux:      "d2c5ce365d7b19e4d42d158dcbd7f108b3bc901ff1671d3feb391b3972b3e005"
+    manifest_sha256 "116cace7d75fb6c9f41e67ab045ff2d2c8f34dbc85937a6371217bb6c5495ee2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6fec475ae18a4b539e32d0903210492a86a2b964d61748f91f84a8987814cd0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "692e05864bef1d5dee33c400373351805143b2030a41415580d37a90156a054d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "552deec53bc5bdab295488d3459c5fbefc164e7eb0862c2821046b3cbb3d84b7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7773c5c41c071e39c3677a201d9c69a2cc6329b5742996d1f2effe2d04f8c50b"
+    sha256 cellar: :any,                 x86_64_linux:      "bc0a66f8c16f3d224035c9b0e6beef9cff34072831ee58a3b82a882025139054"
   end
 
   depends_on "go" => :build

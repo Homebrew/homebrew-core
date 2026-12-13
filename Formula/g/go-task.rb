@@ -7,7 +7,7 @@ class GoTask < Formula
   head "https://github.com/go-task/task.git", branch: "main"
 
   bottle do
-    manifest_sha256 "30ee26047c56b141ba668e2245ae61a79c8cdeea7a431a2b40b9c9aa33d90f10"
+    manifest_sha256 "7c99411ba00eea1d9abfcc2402491993656205c0fc5690290f3f5ff27cb50a89"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "483e491e5874a0ae5bcfa08527c2c276880be093848aa4cab684774163815ad5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "483e491e5874a0ae5bcfa08527c2c276880be093848aa4cab684774163815ad5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "483e491e5874a0ae5bcfa08527c2c276880be093848aa4cab684774163815ad5"

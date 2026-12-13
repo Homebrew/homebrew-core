@@ -11,7 +11,7 @@ class Px < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "ace185a71fe0107db7ac726b17f7d8facb282ff3ef0b2579e17cfde01b814509"
+    manifest_sha256 "e160a0dba40e03adfcc1d3a003a475a49d278f20281d5e240e0e2b0dba633ca0"
     sha256 cellar: :any_skip_relocation, all: "f6af2261c23ffcb1f1af3a80a3a7d8707307a3f91d4143b71fba4098ef171c59"
   end
 
@@ -21,6 +21,8 @@ class Px < Formula
 
   conflicts_with "fpc", because: "both install `ptop` binaries"
   conflicts_with "pixie", because: "both install `px` binaries"
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

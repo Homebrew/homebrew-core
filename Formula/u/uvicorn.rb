@@ -3,18 +3,18 @@ class Uvicorn < Formula
 
   desc "ASGI web server"
   homepage "https://uvicorn.dev/"
-  url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-  sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+  url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+  sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   license "BSD-3-Clause"
   head "https://github.com/Kludex/uvicorn.git", branch: "main"
 
   bottle do
-    manifest_sha256 "864da69708b2a12b5084f5ad81314579cd880e745af773d1c60653a75abddc3c"
-    sha256 cellar: :any, arm64_golden_gate: "cd38194f9ba3465e6660a6b0df871e2f034ccdb26381314f75b869b155cc37d7"
-    sha256 cellar: :any, arm64_tahoe:       "411a6ab321a855cf565120b368584519725350e65dbb5a99966ccde4d1892c5a"
-    sha256 cellar: :any, arm64_sequoia:     "8399e2cb080c3cf4e4af0efa283452873d56d20418c5150c20096abaa54bbf70"
-    sha256 cellar: :any, arm64_linux:       "c08224e15ddc1b8fe8dadcce4b2e5eeb808b336755bbcd655026a73745008047"
-    sha256 cellar: :any, x86_64_linux:      "8c4aef16ef63904fde3800e7bc7ded90a0db49fab580e58a10c811f9a834e145"
+    manifest_sha256 "342dcc12e662a868f9735d90a6b2c9e7231a37a7b0cb53b3888fe01e0d989664"
+    sha256 cellar: :any, arm64_golden_gate: "6be015577ce72f7399420423705257e1b403c6353d34b60f680276ba9388b595"
+    sha256 cellar: :any, arm64_tahoe:       "b79b1c66b5a215db9a09e670174b8fd901b26824924a1609c3129eff684e19ed"
+    sha256 cellar: :any, arm64_sequoia:     "a0d4fdcdb7f17b46a48e638ee59cc98338ec389b30e2fe2d385d87d99ff68596"
+    sha256 cellar: :any, arm64_linux:       "d0a09e11c6aecf0d5f33709827f5c28ee26af881407c6058df86b7ef4b720693"
+    sha256 cellar: :any, x86_64_linux:      "d926c99cf11fff017b0f9ece0dc9b8bb02662914e9dc2961f52128da513acebf"
   end
 
   depends_on "rust" => :build
@@ -44,8 +44,8 @@ class Uvicorn < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "python-dotenv" do

@@ -11,7 +11,7 @@ class Peru < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "45b725b046d4df6a57e2f4badc96058c4c88e36bd001ef374a994578064c4f05"
+    manifest_sha256 "3825a0a9b3588070509b32d01ae0e8174923d578799b4a3898b00bd99ffe91a8"
     sha256 cellar: :any, arm64_golden_gate: "b58c5fd45085887e66448ce84898bfd92416acf768c6e450095ab3d4fd9611ab"
     sha256 cellar: :any, arm64_tahoe:       "1225528b3151402c59e607982d0686643d77ae510b05ede6a829776cb05ab638"
     sha256 cellar: :any, arm64_sequoia:     "3024f57fa07ba7b6251605bc99af6af490dd9463ba135e76b3b4a17993e2bd3a"
@@ -26,6 +26,8 @@ class Peru < Formula
     url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
     sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources

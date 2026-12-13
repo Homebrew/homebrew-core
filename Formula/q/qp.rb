@@ -6,7 +6,7 @@ class Qp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "a6949519c6be7037f3fc035c5c6469fd9db63f73cd895b2306329a48ad1b8601"
+    manifest_sha256 "bafa87ae86b7139e2e9923f75453dcc3b301fe42b701e6c82657960dd4391903"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "23e630dd94f2963ab23a91e3bfd2fc9283020ac0097430b6a54d56661a636be6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f2ce20d5b9492b790930a30e31d9cc0676ff4620e89ab8ce1175fd918915f52f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "057596b8dcd5522e27c794855e7660cb04ca8573e49f1fbeee9ed62fad13d985"
@@ -28,6 +28,8 @@ class Qp < Formula
     url "https://unpkg.com/@paybase/csp@1.0.8/dist/esm/index.js"
     sha256 "d50e6a6d5111a27a5b50c2b173d805a8f680b7ac996aa1c543e7b855ade4681c"
   end
+
+  deny_network_access!
 
   def install
     mkdir bin.to_s

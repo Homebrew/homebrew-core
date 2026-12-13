@@ -1,21 +1,17 @@
 class Rogcat < Formula
   desc "Adb logcat wrapper"
   homepage "https://github.com/flxo/rogcat"
-  url "https://github.com/flxo/rogcat/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "8b4d90dd1254ff82bc01cadcb8a157dc4d66d2e987471ae3c3eaa99f03e34ba3"
+  url "https://github.com/flxo/rogcat/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "39fcc386212d0f4c37bbb838e8c51503706e298e4e27b4ac20b974554ebf30b2"
   license "MIT"
 
   bottle do
-    manifest_sha256 "87b8f9627ff31249476c2cab50c1755ec1a2ce11a9f55aaa4072e67f67585c7c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0837da9609b49d1f7933f7150b4151f44edd2441e43df51d7c0ed999b3915e3f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1dd3b52bb78be0697f011c4b822049cbb3458c442bfaede275a8f2bf601edf35"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03ed4acdf899875651f2b7a66e3ed51b0864cea322411ceb19288dec67b2226d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "eed5b19de42f726126da7bc2cb2b7bc8b1850e0fbfcb9acbfa69335ebbf5926f"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "9740ffa33292f023d3f022ef9163fa2229edc22c70f2f15fa3895c88e3fbcd97"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e379f5d4de1e946270892f79a61530443c059f96e58aa4de9efbc012b909f511"
-    sha256 cellar: :any_skip_relocation, ventura:           "d4f5fb5c2f78c91a879c848a8806662e58c791b5b71f1ced85bec4636e059ee0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "804c7881f8a8cde87ff51033907d9169c8c1b2769900ee1b7aa003dbcbfce62a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0bbec1da8e32cf17191a67928887276c14b89863ca3cfa8654741166a19ee5da"
+    manifest_sha256 "2fd88d521a133664ef2461735307bcd7f7a9042b80f23f58314af3453139e585"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be2b39dc2d58ed7db154dd7abc8257e6faec90537315ad4b3a8383690d3df92e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a35b5acd28642f33e73b22f6a83ce1f3679f59bdb0798b9203f2995d73be318"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ec3e7d75531899ee6fec240db566acad997b1c9b765d02cc57fb83e3c70aadc"
+    sha256 cellar: :any,                 arm64_linux:       "d3fe4e336b0bf6d80b4de10c61670267a58f5686fdb3c5f7797176c7851e2dae"
+    sha256 cellar: :any,                 x86_64_linux:      "9e990e3ed90d8d9d399e995ae970cfacbe9518395e5e11db5fa02c97869e5208"
   end
 
   depends_on "pkgconf" => :build

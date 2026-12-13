@@ -3,17 +3,17 @@ class Gixy < Formula
 
   desc "NGINX configuration static analyzer focused on security"
   homepage "https://gixy.getpagespeed.com/"
-  url "https://files.pythonhosted.org/packages/ce/b0/2ce6455741358066ae65bd7e8b6f14880d0dcedb0b9996014ba8d7e24c53/gixy_ng-0.2.64.tar.gz"
-  sha256 "3cb264372f5ab70316a0221a62488891fd89665b115a15926efa753f90392278"
+  url "https://files.pythonhosted.org/packages/0a/97/19259691ea464f173bb6121b5ee568bd04dbed823645917ce004ee257220/gixy_ng-0.2.67.tar.gz"
+  sha256 "e73eefdb494b63779c4f0e8509a42bee25986fbc3ae70aa636e9ca4edc479b45"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "0c2a926aa7137d7212f8eedfb2004e929f5243908bb5ee4f7deab1b85050f1d9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5f4ca46afa6754597207f1e41e709138253051c969471b1b7b3596a1aa52b27"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab6dae70e56ab24593344dbbaa0444e84af6d0d2e2a474bcfaba86443033336a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34dfa4ef40e8d08e304f665a338fdd06e3578104a00a42768073d43e3c31b757"
-    sha256 cellar: :any,                 arm64_linux:       "cee0193a157695bdb57e7ae94a5267468960362cb4132ce09b00cf355d651836"
-    sha256 cellar: :any,                 x86_64_linux:      "73aefaac4831ab8a9a492f5c48218d8cbf521b446dd0b527e195f003d26ab037"
+    manifest_sha256 "9f638129ee0cb5a17c89c360e12b945bdc18ed264d6b35998d9d6e119788a3c6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d070c4f3b05d040b4fc46331ce4840702fe90299c3144454938096c03547fe8f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8781b09a2301740530a4d9bf28aa6c9ef55d52903f8b8bb856a64b186df660f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6001fb829817fc55987eb572bd716af311272808b7e9ef7bad4d87e9d9415295"
+    sha256 cellar: :any,                 arm64_linux:       "e6f5fc7bf2f5bc043808fbbf47f043bdb22a3c8374b16e4dd0b3d4b933b99ff0"
+    sha256 cellar: :any,                 x86_64_linux:      "69d93f0f010b5092f425b72e5ad01f2de0b2f6c2bf36b310c32d55fbaacace32"
   end
 
   depends_on "python@3.15"
@@ -34,8 +34,8 @@ class Gixy < Formula
   end
 
   resource "ngxparse" do
-    url "https://files.pythonhosted.org/packages/35/2e/b6247bc5ebaeb5a70c81c865451c140fa30d8c3a6e81598a659c0497e525/ngxparse-0.5.16.tar.gz"
-    sha256 "33746d1693d93903ab0c2b37ba16b8a4743a2767b1959dc125a2417d253b7e3b"
+    url "https://files.pythonhosted.org/packages/51/ed/f5200aa4f5c022ff149e136ef8bc2e6173c0558d3fd94088a0359c1503c3/ngxparse-0.5.17.tar.gz"
+    sha256 "d334e03d004086ff571f8607d0db59ce66ed28316662ef6ed16a4cc35bcf312a"
   end
 
   def install

@@ -1,8 +1,8 @@
 class Kepubify < Formula
   desc "Convert ebooks from epub to kepub"
   homepage "https://pgaskin.net/kepubify/"
-  url "https://github.com/pgaskin/kepubify/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "bd8053d3927440a9bd54022bbda697b937ab0365e55ad70b73c998233e57c030"
+  url "https://github.com/pgaskin/kepubify/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "e5475851a9ebff090e56b9a41ec4c65fbb279d1c88775cb289a86fd07a5104fc"
   license "MIT"
   head "https://github.com/pgaskin/kepubify.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Kepubify < Formula
   end
 
   bottle do
-    manifest_sha256 "0c85d2275035f15735b1b61836652b1d277b110af82ce899687a0618de3a78f5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a520c236a3f9d8dfb8055f500a2826e417072010547a74b5ed81367841d08d9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a520c236a3f9d8dfb8055f500a2826e417072010547a74b5ed81367841d08d9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a520c236a3f9d8dfb8055f500a2826e417072010547a74b5ed81367841d08d9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b43edf639f63ce668fcbdde284ad17b646d9f8e57ae1ca5c639fdd88d76cd1d"
-    sha256 cellar: :any,                 x86_64_linux:      "637894bc3fff2644d4cc84b2fe5156697dc027122e4167798228b58361762529"
+    manifest_sha256 "be0cfb796ecf90ff309b8f0c353b72de5fd4fc129b5f8698ece4a4d98782b450"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "946098b307a7779c4d7a5ce00378edfbe8717d573006836ef5bccd4d11365fd2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "946098b307a7779c4d7a5ce00378edfbe8717d573006836ef5bccd4d11365fd2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "946098b307a7779c4d7a5ce00378edfbe8717d573006836ef5bccd4d11365fd2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f4013b4eaf9b098d338aa95d5bf96da58122a57918a329ea188c73099c9ace0f"
+    sha256 cellar: :any,                 x86_64_linux:      "a6fd36c6ee7d4cb89667d14ae9bd69b652687af2add0a423fb75cdad46f37f3e"
   end
 
   depends_on "go" => :build

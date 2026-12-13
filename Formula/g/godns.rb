@@ -1,25 +1,25 @@
 class Godns < Formula
   desc "Dynamic DNS client with multiple providers support"
   homepage "https://github.com/TimothyYe/godns"
-  url "https://github.com/TimothyYe/godns/archive/refs/tags/v3.4.7.tar.gz"
-  sha256 "8eee3dab5c894ac42aaf3797508c889f7d2f431778a58ceeb7b13cf41eafc1f3"
+  url "https://github.com/TimothyYe/godns/archive/refs/tags/v3.4.8.tar.gz"
+  sha256 "a24bbc944d8f328b28ee83e6e61571eaae1150292f04fe4ccffb4be97fbec3d7"
   license "Apache-2.0"
   head "https://github.com/TimothyYe/godns.git", branch: "master"
 
   bottle do
-    manifest_sha256 "835f134657d40b66fb798b5597d22033fa7d1b15bbac561c56dbd77eb4f33f30"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d1d4ec4850feb1d9a05527f552347b0c91d6aa3eb92109717a5b806acfcffcc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9145bcf55e28ebb68a49c595de061d46375795b98ad4bbc9bc883a6019c7b5dd"
-    sha256 cellar: :any,                 x86_64_linux:      "86e8da21fe992c2549af8aaaf8b2c4142dfe053c9af0129d89282f037116f948"
+    manifest_sha256 "de001e6f00da36e04fde83df3a5fdb23b5e9b8aa98fe256721cfb23335135614"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe03868f2cf5b42f55a442346631e1c5adf5bdc05448121c293b7cd6d967d0de"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe03868f2cf5b42f55a442346631e1c5adf5bdc05448121c293b7cd6d967d0de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe03868f2cf5b42f55a442346631e1c5adf5bdc05448121c293b7cd6d967d0de"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "488f2caf7f7492ef1d529ca4a4a07e865dc69d6ef0ced65dff84c2fc9d06633c"
+    sha256 cellar: :any,                 x86_64_linux:      "380c79046c5a2ba62448eaa016dcefd50ea748718372d91a73c6ec7ab5324421"
   end
 
   depends_on "go" => :build
 
   resource "web" do
-    url "https://github.com/TimothyYe/godns/releases/download/v3.4.7/godns-web-v3.4.7.zip"
-    sha256 "6f8363b33c8e41290262a592b57b0bc1505e4aee26fd579b70436d5cf5889390"
+    url "https://github.com/TimothyYe/godns/releases/download/v3.4.8/godns-web-v3.4.8.zip"
+    sha256 "5923a81f15ead1a8d305182570af5f84c4d1ae8eceac2714f861e90a82dc0549"
 
     livecheck do
       formula :parent

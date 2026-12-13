@@ -15,7 +15,7 @@ class Floresta < Formula
   end
 
   bottle do
-    manifest_sha256 "240fc5920b9141f7efb15f1fa5f9115531304ff3b23bf1f76b779afe24607b61"
+    manifest_sha256 "dc66096b0b9b08eca1a352fc4cc2f1130618a45ab3440697bbd853aa17ed4d43"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7110e171368143ded5455d58859992bad165df499d1234a4e60a649be75f7df2"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "84484810a6b1741f79869c3b2936b7033a9d8be92f9fb8c735038301fe255a5b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2d2cf34f0f0767985577ec2fd55eaf5ade8a81ac68061823d3d25a3a7405bfc"

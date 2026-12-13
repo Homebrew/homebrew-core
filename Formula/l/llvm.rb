@@ -2,6 +2,7 @@ class Llvm < Formula
   desc "Next-gen compiler infrastructure"
   homepage "https://llvm.org/"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 1
   compatibility_version 2
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -23,12 +24,12 @@ class Llvm < Formula
   end
 
   bottle do
-    manifest_sha256 "5900b912d8cc33dbb6a24cc76e04f818d69ad10bad2bce80cdc76f28287d20e8"
-    sha256               arm64_golden_gate: "aa16e6a3814b23d2edb45227e4e351a1543e3f7181e4dd7f91224710865bc295"
-    sha256               arm64_tahoe:       "18db9b8efac1f1b49a88753718257f9652c0423c8c89025c1beb545359555a40"
-    sha256               arm64_sequoia:     "47fb0cac14656908de024d58ea254894aef0415a15b2c3f70c6475764a029e8a"
-    sha256 cellar: :any, arm64_linux:       "642f427f5d5a23a161bcf8459ce8bdaa70ae7907da4a090d691b3b012603af8b"
-    sha256 cellar: :any, x86_64_linux:      "46f6fd415849ce7e72ef77efd707b2f0d7b4c909b7b8eaf49b0114078afb24b6"
+    manifest_sha256 "96fc472a1e0bc6482a1c2aa04f219d6b2e29a1e8478fed8dbc8e410c9caecac6"
+    sha256               arm64_golden_gate: "a5a000b1c9730fd5dacd62ade8a4b58070095198d17ff47082bbd05715ec691f"
+    sha256               arm64_tahoe:       "a78f2056866adf23d643c8656da97c19d52dc22732fd480491b945c95e5166e7"
+    sha256               arm64_sequoia:     "c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8"
+    sha256 cellar: :any, arm64_linux:       "6e6a517bdaa566f3b01b4efba617fe3c5bc5ea2b23d73c7b5aec89d1a20db581"
+    sha256 cellar: :any, x86_64_linux:      "f5f1a7a40c150f98a1ede989f5003aa8d098eef99e2cc3be85dae3017de8517e"
   end
 
   keg_only :provided_by_macos

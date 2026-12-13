@@ -11,7 +11,7 @@ class Xgboost < Formula
   end
 
   bottle do
-    manifest_sha256 "507094d0a9545b30bb3f08475daaacf5d9c0550e76936872d3bfc0fd7d6db4c4"
+    manifest_sha256 "ac848483d11e00e75e9c851028bdbe6385f27f2b6872ade350814519a20b4717"
     sha256 cellar: :any, arm64_golden_gate: "8c7010d13aa0aea07d8d3bf7cc8b98578b97fb27b60b75036d23de86365d1bba"
     sha256 cellar: :any, arm64_tahoe:       "a26aa009019faf8c69d33624635fe38898a2e96b8e92c164b7e39ed5364cb776"
     sha256 cellar: :any, arm64_sequoia:     "2938c45519450e0e9e5c26f2c281c5f9439c6f3051e76fdb71cda5dad124c136"

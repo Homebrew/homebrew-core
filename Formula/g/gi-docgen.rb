@@ -11,7 +11,7 @@ class GiDocgen < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "f43899b1d1b86b64e1af3e95fb69f0bcf9472575fb3896f6a965936c832e3cf1"
+    manifest_sha256 "79fe238ec026b4aa96be8f52fd89c865e59fcf0392202e56684b01884b76cd5a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51de041c1e7c0251ac6f23cbbf9b552bfb30f9be5bb54ad6b3ba5479886753be"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e8bd069b7b033e0ad35a0091eb760418ac8395fc0e9b2553105842bacba0730"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1930ae861501550ec82c48d91faac19067bd9b768b79083ebb2360453fe2416"
@@ -55,6 +55,8 @@ class GiDocgen < Formula
     url "https://files.pythonhosted.org/packages/93/8c/b73fe0050bbf67c172b7c6d0c74c356939de0e891e669667f20381c099a8/typogrify-2.1.0.tar.gz"
     sha256 "f0aa004e98032a6e6be4c9da65e7eb7150e36ca3bf508adbcda82b4d003e61ee"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

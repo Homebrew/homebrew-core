@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/45/c3/e7756024e64a8f62032a54bc15ba8d8a02c67d2b3c05d06f77b30fc2809b/flexget-3.22.16.tar.gz"
-  sha256 "8df50e6e05c0674cdf53f2211ff057e27dc07f9913e95b47648e7fdae1fdbd78"
+  url "https://files.pythonhosted.org/packages/9c/0c/8ed2375355768e92d62444a456d1fabd69895cc4481b6a4d0616ff7a6d01/flexget-3.22.20.tar.gz"
+  sha256 "e7233259a2bf61fc1655b2b72b7ff0bbf1847f1dba0e0c75d3222d0877b9c274"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4ca05fd7988bbf733a3012d9584b31037e2e8fc48a110e3627efbf99604e0c36"
-    sha256 cellar: :any, arm64_golden_gate: "e4439ad6af5d284258c73e6144e9a73b3d076fa2be5d2479a01ff7c5f4dd17e4"
-    sha256 cellar: :any, arm64_tahoe:       "2af78614cdc181cbac8e51f26c8e5986968295bae084fdd1fcb5555f5f1f2c6c"
-    sha256 cellar: :any, arm64_sequoia:     "2fbc3d4a2b6b3ee674d4fd0f7e1ae610031c308fad27703ac76508e80f591add"
-    sha256 cellar: :any, arm64_linux:       "6745c6394452a7f4991108099d477c3c6ede5774171ff7340e2e8b7b80daa5c2"
-    sha256 cellar: :any, x86_64_linux:      "1212ca7defa4d29ed00c20bb83e0b105978799f1e75686a6d6f588f786374062"
+    manifest_sha256 "3d0453d9954a4c746d7f614c4e514dc10d2fe7692c3dec0226ff5ae9cfb06b26"
+    sha256 cellar: :any, arm64_golden_gate: "e68b5edf44d8a6e80cb424ec04fe9d6674d891939a51b40793b1df41c789bf11"
+    sha256 cellar: :any, arm64_tahoe:       "35a101e0b853291665c3aaa049045c65b00b1c44879bdf69ec1e78be5772f8c5"
+    sha256 cellar: :any, arm64_sequoia:     "885aa7f8cabd0939dbe2b51e0e385b5aa38f74855414944cf6221e555260372f"
+    sha256 cellar: :any, arm64_linux:       "9ff564568fbe610682d88e66761093bc0e5cd2b4475ce690f4b75950873d985b"
+    sha256 cellar: :any, x86_64_linux:      "e8d3b563bfce3c5b80c6fa44c4a166c74d351c4299dc09f39bc2805b04cf6d55"
   end
 
   depends_on "rust" => :build
@@ -94,8 +94,8 @@ class Flexget < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
   end
 
   resource "feedparser" do
@@ -305,8 +305,8 @@ class Flexget < Formula
   end
 
   resource "rebulk" do
-    url "https://files.pythonhosted.org/packages/a3/d0/c001bf43b776fdeeb076c6feccb3b484aa837df6e7abb578ed5b85e6db11/rebulk-6.0.3.tar.gz"
-    sha256 "279ee02bb83d6b9c2bd1a54805ef0db30e0721d0c7653fe59c4565b47e2a0800"
+    url "https://files.pythonhosted.org/packages/8b/b3/481f58f8b5adbf053c0199dbebd2f4c27d9f452e0ebf41f3afd773cfc449/rebulk-6.0.4.tar.gz"
+    sha256 "9ea1ac67179c3950f15ce66f5958b024433b83909ca8a57f41635df38940c525"
   end
 
   resource "referencing" do
@@ -345,13 +345,13 @@ class Flexget < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz"
-    sha256 "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08"
+    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
+    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
   end
 
   resource "sqlalchemy" do
-    url "https://files.pythonhosted.org/packages/3f/69/b87a540f6888ebc1f63a6e6138e8dc0827331a9be7c5eb15e3bd40a76281/sqlalchemy-2.1.9.tar.gz"
-    sha256 "d700a8b2edfb26282a470333d6bc4a454c4acda4d201a3bea7b72fa76c217d28"
+    url "https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz"
+    sha256 "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
   end
 
   resource "tempora" do

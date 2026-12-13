@@ -1,8 +1,8 @@
 class Clusterctl < Formula
   desc "Home for the Cluster Management API work, a subproject of sig-cluster-lifecycle"
   homepage "https://cluster-api.sigs.k8s.io"
-  url "https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.14.4.tar.gz"
-  sha256 "0d22b58ffeb5b6bddb9085a1b35c059e2109507e8cfddec7b54b1fad87f49849"
+  url "https://github.com/kubernetes-sigs/cluster-api/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "4055a8b9ea3eda95937950df048a9f27f061a79d720e1205e2903d4ac1869235"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/cluster-api.git", branch: "main"
 
@@ -17,12 +17,12 @@ class Clusterctl < Formula
   end
 
   bottle do
-    manifest_sha256 "b027641db4c4ede6daa6e90015c677c106e7efb8b7309a35f46657e4796b6431"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8cd0f584485a43479b374bdde20a0b9c6adade5b5f32c5b77e2bab18c58caa5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "623e4ed97822c0fa89a3122c19e7a995497eab53bc3598ce0484a61a2b74d6b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "382cad8939aa3acc8d93f21bb8163f53c15ef5a8f8a970d1b9228c8cfd7f6b4f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e6663e9dc64ac2cefa5a11fdf01608059ccc928290cafb1e9c4b567cdadda85"
-    sha256 cellar: :any,                 x86_64_linux:      "ed54cda8dba24c61d72200e2d4306838ffbbf2f6251f2c7e267e43ab485ca564"
+    manifest_sha256 "7e5f860a8d894ed84f515aa54e3f5f801b2e7316b2b70ac87b4d44ee1d3e620d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b67f86ed2f1606256fc4f53cd4ffee58b3c58436f07d50b6f7c4c0b65d754aa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4f5b9a270378bdb9f8adbdf2141a34954f58b86cf3e8867c492ae8da06321a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6abfea935e2e798b1a485b7aa621cbc82f6c17031e4b03cd841d096250743a6e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c308edd622c4df6a2531669437daf5434a1a0ed4bd2b0f212f32e11e88747a4"
+    sha256 cellar: :any,                 x86_64_linux:      "8ce428340c8eab238dc88f5d1784701803c59bc11e552309bb514623a1bbb4e7"
   end
 
   depends_on "go" => :build

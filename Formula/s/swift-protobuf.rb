@@ -4,8 +4,8 @@ class SwiftProtobuf < Formula
   # We use a git checkout as swift needs to find submodule files specified
   # in Package.swift even though they aren't built for `protoc-gen-swift`
   url "https://github.com/apple/swift-protobuf.git",
-      tag:      "1.42.1",
-      revision: "e4042831ebb4b6774a88d8c7fa75df6e1b25cd1b"
+      tag:      "1.43.0",
+      revision: "0c8bd809d31c7322762454fbc2395ce25d1e661f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/apple/swift-protobuf.git", branch: "main"
@@ -16,12 +16,12 @@ class SwiftProtobuf < Formula
   end
 
   bottle do
-    manifest_sha256 "594012b1b19f7cc2890fc6ab16eb0af3c2f837d3dcd2fef204522d1a1815ac06"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "450adbbc6e49d1397abe70d39e653b892929ac1e465515b388b9d60730e4ab50"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "efdec143943dafd49572109841046bd05cc7ce7955c14c4f6eee18663d672e52"
-    sha256 cellar: :any,                 arm64_sequoia:     "4120f333d3bd0056489e08c4050e0d24ff8907c79d3c7efdde39639ef684059d"
-    sha256 cellar: :any,                 arm64_linux:       "6bff44cfc9fe2aba99bfc79416543a5b39f085ed59d54294773bedbb12e9fabe"
-    sha256 cellar: :any,                 x86_64_linux:      "01464c6e314fbcdec1bf51850ccb8281368d626009c227f56f2e392ef413ce53"
+    manifest_sha256 "e898556f54e28178c4b5e68e2b9726fd11875bf0ab65c24557b1537443eb7998"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac3efc50256dc607b66280f1973418d98d80268b4f196db961ab247a04fc4e62"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6858e1e02c2616d7256f6f083a0f00669fdda93f386fe995b3c82d9174770f2b"
+    sha256 cellar: :any,                 arm64_sequoia:     "426845d1c9c2fce1ae501ee0989234f193c42ef06a39aa77c932cc942a0f10d5"
+    sha256 cellar: :any,                 arm64_linux:       "b48a8921f37066c7af93fd12531628e641422ec6df05c3d2addaef3331144933"
+    sha256 cellar: :any,                 x86_64_linux:      "8204fd83cbba105d30167dfe46ee7b4971fdfb82ba32dc9b0e5bb33ac622d031"
   end
 
   depends_on "protobuf"

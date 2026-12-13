@@ -16,7 +16,7 @@ class Qtgraphs < Formula
   end
 
   bottle do
-    manifest_sha256 "5f6ba61ff662a7755ca682df7198dee5513b5a4925fd06fb725c283522680a1b"
+    manifest_sha256 "8ed86dbe6d1feaa14aa9209047ad2e5dd4ec18faf03981aa7fad9b83327ffc56"
     sha256 cellar: :any, arm64_golden_gate: "cfae3cd4bdc49293734dc9d1b21d5863fe2cf13a24444557fc22d887e42a64ee"
     sha256 cellar: :any, arm64_tahoe:       "c8551772ae58fb02325eb1f70cd4db60eb7e7000ae05968eeaf7a1d81ac03b09"
     sha256 cellar: :any, arm64_sequoia:     "44f438fdae4f12bd5db0e519480816640d8eee2ce73b2f79ba57ffc0c90a3139"
@@ -35,6 +35,8 @@ class Qtgraphs < Formula
   on_macos do
     depends_on "qtshadertools"
   end
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

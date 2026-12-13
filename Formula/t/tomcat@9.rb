@@ -1,9 +1,9 @@
 class TomcatAT9 < Formula
   desc "Implementation of Java Servlet and JavaServer Pages"
   homepage "https://tomcat.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz"
-  mirror "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz"
-  sha256 "f217a5ba31336742d73eaf928ae020227e68da777103bf402a1951f3bd817f1a"
+  url "https://www.apache.org/dyn/closer.lua?path=tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.tar.gz"
+  mirror "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.tar.gz"
+  sha256 "cdde875a3114caf1138dd24c83cc97e7c4a45d23e6954d71b538fb4607f211e0"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class TomcatAT9 < Formula
   end
 
   bottle do
-    manifest_sha256 "7cf55a5eb29d6065eb6cb3485acfd578b92c751072fc40ff3016d90a9de9ae24"
-    sha256 cellar: :any_skip_relocation, all: "ed9177976a6f90a32ca4acc27d70e0f5c10323fb65abbb397939a2d75cf6604f"
+    manifest_sha256 "dc03225b854e47cf31dfc2be238fdfe7be35fc6e332cb24e1dbb473b55b48878"
+    sha256 cellar: :any_skip_relocation, all: "0e24d1fe01563ac1f9f56d1e43e06b0ee8a4349348af807e67d1752e40a4d166"
   end
 
   keg_only :versioned_formula

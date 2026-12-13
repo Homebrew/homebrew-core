@@ -12,7 +12,7 @@ class CargoC < Formula
   end
 
   bottle do
-    manifest_sha256 "24f84ceb9134fb49da2811c54c2bbc3e582fe87d424ac79b29fa230592c6e543"
+    manifest_sha256 "6f85b17b7a68e1502bce0d62f1769ed0fb70e3f305ec0eaa5d985ca5152f8e52"
     sha256 cellar: :any, arm64_golden_gate: "491d993ce0acda5c585b78106ca3629bfd0b931b7469eefc796bf6935b38c8db"
     sha256 cellar: :any, arm64_tahoe:       "afddb667cf33c86a8c91c9fc8136fd1e13ae1dd09e1cce41b0c665f940c8d4e8"
     sha256 cellar: :any, arm64_sequoia:     "d924c51f87e7003b36aa2cd9e24f10e914573812be4e92672a614cd7201d64a6"

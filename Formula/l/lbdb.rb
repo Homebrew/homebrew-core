@@ -1,8 +1,8 @@
 class Lbdb < Formula
   desc "Little brother's database for the mutt mail reader"
   homepage "https://www.spinnaker.de/lbdb/"
-  url "https://www.spinnaker.de/lbdb/download/lbdb-0.57.tar.gz"
-  sha256 "212fe2e40df5ed3e5496bc5e821e4b0683a6c9523b8885e7e87b634bcf923a88"
+  url "https://www.spinnaker.de/lbdb/download/lbdb-0.58.tar.gz"
+  sha256 "cdcdb9790c6a97a688d54c070857f8966c9ed0c904f45803c78a60c85d8b2150"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,14 +11,12 @@ class Lbdb < Formula
   end
 
   bottle do
-    manifest_sha256 "287ba729c6260cd060944f0abdeee610e0e809d5e483a108c2b1601a7af618ec"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8f9625eb5fe3a9caa6f9363031413c14fbb2eedb9678466b69f44b4266988be4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2120f8513be26847edc720538c984096ce0db0e578e72861da8bfe24e901193"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5fdebcd4e348d44fa5db0210b5cfeb7f8ccd991f20366f8cd6159ec3379889a1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "c87f48b3bcc0a881dd88b442fe41ba82ca074b16e5fb3b2ecea2f8e84c33d46a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "95f58929f611fb23c2760e602fa24bd697ee4143806cf288997d15af850645fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a6e4f84e4507fc2466f448de00796e0b094fdebd9e1293186d44ce99427b680c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "141c0b2ca83409c152474550675f2e8da9ff5989855141abcba1a782c1fd0d7e"
+    manifest_sha256 "a08fdaf7674e01eb9b57a520be6fbb5dbef0c1aff12609b62b5e530d0f20fb02"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfb305e3443f7de7cb34f44995175a41be1edf3811ace11536c68d205e9cbb4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d3a9455bb353c697bc81b4a207cd05dbe9d470dd1f52d0a9586fc076f396f75"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2472c086b0ff1adb3f1d93948da4e6919488560823dd42510993495c1062daa8"
+    sha256 cellar: :any,                 arm64_linux:       "1b6801b8bb9b558f2ef8e2ec3d02aede1d30b7df492cbd667b92a04522c5d164"
+    sha256 cellar: :any,                 x86_64_linux:      "be06db61464ec1b40ff6d166b3dfa6d148565470ed0df2ff505d25de1634a406"
   end
 
   depends_on "abook"

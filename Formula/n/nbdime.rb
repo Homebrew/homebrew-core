@@ -9,7 +9,7 @@ class Nbdime < Formula
   revision 11
 
   bottle do
-    manifest_sha256 "35f3ded62861192893789734542ec087b69040897e896a0809d963fd049e07dd"
+    manifest_sha256 "e0f5677878507153176d3673a153dab0417d0a94209862fd200445ea76feebea"
     sha256 cellar: :any_skip_relocation, all: "aab36f5cb0fd79a6e740257fb5de98a16825e067fb41198c8c7792196610835a"
   end
 
@@ -53,6 +53,8 @@ class Nbdime < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     # We already have jupyterlab, but don't use --no-build-isolation since

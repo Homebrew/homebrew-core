@@ -3,18 +3,18 @@ class Hf < Formula
 
   desc "Client library for huggingface.co hub"
   homepage "https://huggingface.co/docs/huggingface_hub/guides/cli"
-  url "https://files.pythonhosted.org/packages/75/2a/b00ccb0cb53e46f2d1fef791bab4daefcdea5ec8deae478efee52a67b988/huggingface_hub-2.5.0.tar.gz"
-  sha256 "6ad8a9ea6f7e7b193f16cd94616cd2291fcde073bd20c28a73b567bfcc2ed94d"
+  url "https://files.pythonhosted.org/packages/fa/32/78e91fba3951e7676f285427272cd78b1e72efbd40796ee75e549c9a9568/huggingface_hub-2.7.0.tar.gz"
+  sha256 "b26eb4d291078cb7dfa29f7673e58c9656e2f6cdefb6af7ea409b2e372e52e4c"
   license "Apache-2.0"
   head "https://github.com/huggingface/huggingface_hub.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8d3d18d8f842e9cca02ce30cb821eec3ac605128ce8d4e8c85c70af17ba09e93"
-    sha256 cellar: :any, arm64_golden_gate: "bd1b76d6946cf27ad51643bf2bb3f6a62bf56899cc598f008719491cb8e3e75d"
-    sha256 cellar: :any, arm64_tahoe:       "a7be6e1f297eee8829e0aa301995c3ebe009f43d3282af36fb55973455a87aa0"
-    sha256 cellar: :any, arm64_sequoia:     "ef7db79552e9917b374818f5d61ff369343f17ffad9f99322d1583a86b5ef2f9"
-    sha256 cellar: :any, arm64_linux:       "d98dceb2fe3d81112e166ed25739e501be38d435b7ab8250ba9cc7e22662748c"
-    sha256 cellar: :any, x86_64_linux:      "23b022ae735436704b48276c11da94dff1aaf04700968b2bd5198b0d415407ed"
+    manifest_sha256 "88f5065641a3295fe488fbb21e10a7b7bb50ec59dae624de63ca7761b6cef907"
+    sha256 cellar: :any, arm64_golden_gate: "dec15f9f7e18a4aea8b6f2f65b70f7aaa431c6475f84fb97fc888668426f2b94"
+    sha256 cellar: :any, arm64_tahoe:       "58381e25e62efdec467b73ce40c73393a9c2c534d3616edaf6b2216259bfbac3"
+    sha256 cellar: :any, arm64_sequoia:     "45712becbca7481df00843e8a7b5ac14c658e25ba0c24111f5da8638a7c47a3d"
+    sha256 cellar: :any, arm64_linux:       "04d63bc700f46a2df4ae6b20b35313c190ee0627d142a7edef5712f05d82794f"
+    sha256 cellar: :any, x86_64_linux:      "de5198dc42f67b6902011e62a6a83c94d4f7f53e14336e70c513fb2b19904a4c"
   end
 
   depends_on "pkgconf" => :build
@@ -43,8 +43,8 @@ class Hf < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
-    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
+    url "https://files.pythonhosted.org/packages/7c/39/51b235d04c19e43a3ab4c5ea5176449aecdb42d67ecbc0ea6cd212b4941b/filelock-4.4.2.tar.gz"
+    sha256 "e7b6e583ddc6ed5c6989122d4d01ce7b3f7a7fbcf1399397cb6a35b0bec849ce"
   end
 
   resource "fsspec" do
@@ -58,23 +58,23 @@ class Hf < Formula
   end
 
   resource "hf-xet" do
-    url "https://files.pythonhosted.org/packages/2f/18/d91c20f815df6cc496a5d0ad8db6d274dad5c0cfcd59babfa2440a9aba44/hf_xet-1.8.0.tar.gz"
-    sha256 "10ed23b51dacf7917d64f335c25048deb470efa755e9989b218fc0531386138e"
+    url "https://files.pythonhosted.org/packages/57/16/670f8c1f11c6ffe28390804cb8e0164fb1db17b263e4a898633b21ef8d8b/hf_xet-1.8.2.tar.gz"
+    sha256 "bc5440eace7757dd6353bc93e55f8b22e3c3903f26373440fb70032758f0887f"
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz"
-    sha256 "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz"
-    sha256 "748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "packaging" do

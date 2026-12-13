@@ -3,13 +3,13 @@ class Httpx2 < Formula
 
   desc "HTTP client library for Python"
   homepage "https://httpx2.pydantic.dev"
-  url "https://files.pythonhosted.org/packages/c3/06/10c186f8d1a72d7e025260ce5c2b2509e59a0d18e41813fc604018838c38/httpx2-2.17.1.tar.gz"
-  sha256 "8d5130ce59b9fd78e1ee0c5bee4fe738ada7968897580e1037b7f68aba064dd3"
+  url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+  sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "5e0f3d68f7c3f006ea83287363c409b4c5e2bda2477f5d7952d88167c4c494f6"
-    sha256 cellar: :any_skip_relocation, all: "00b4ead670e33385dd9ebccfbf2bf86cc9ef42fdb512dae17e64d0b5bba613af"
+    manifest_sha256 "7d322cd12bace0bb391c5e5ac9e4792cec30123b23a4d778fcbe135b3077afbf"
+    sha256 cellar: :any_skip_relocation, all: "63b010fba70594e983532be5f595002f0ea6f283803ed2b95a922bcf5061cb45"
   end
 
   depends_on "python@3.15"
@@ -42,8 +42,8 @@ class Httpx2 < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/7c/bb/5f89529f945a2d9c100694ba38b0f2629e80ebcd4eae1722ecd4f5005afa/httpcore2-2.17.1.tar.gz"
-    sha256 "5bc23de02364943da9b1171a554a25f2ff318fca4c8812c0d1bd42890e47e8b0"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "hyperframe" do
@@ -52,8 +52,8 @@ class Httpx2 < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "markdown-it-py" do
@@ -80,6 +80,8 @@ class Httpx2 < Formula
     url "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz"
     sha256 "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

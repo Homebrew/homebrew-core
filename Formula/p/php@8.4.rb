@@ -37,7 +37,7 @@ class PhpAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "8bb6a26cfb839b03040afae882aba851112a4d0e44948d9e4e22f2ecf9c49482"
+    manifest_sha256 "300dddd4fcef0c1696f111f5322966b78a87f83e83676c2bb902789ca005d11e"
     sha256 arm64_golden_gate: "672748e6b5adc2a314f0f72beeee4abdf4d36705e3113ae3f33f888823a62bf1"
     sha256 arm64_tahoe:       "25b725388712e0fa450e5fc3d6a2b21ff30eb1151d017539cbd046b3fae33e3e"
     sha256 arm64_sequoia:     "8b31fe501116a173559f711fda77f7439aefae0c24a7d2ab8fd4157d312fb20f"
@@ -374,26 +374,15 @@ class PhpAT84 < Formula
       </FilesMatch>
     EOS
 
-    begin
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf"
+    with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd.conf") do
       sleep 10
       assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
+    end
 
-      Process.kill("TERM", pid)
-      Process.wait(pid)
-
-      fpm_pid = spawn sbin/"php-fpm", "-y", "fpm.conf"
-      pid = spawn formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf"
-      sleep 10
-      assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
-    ensure
-      if pid
-        Process.kill("TERM", pid)
-        Process.wait(pid)
-      end
-      if fpm_pid
-        Process.kill("TERM", fpm_pid)
-        Process.wait(fpm_pid)
+    with_test_process(sbin/"php-fpm", "-y", "fpm.conf") do
+      with_test_process(formula_opt_bin("httpd")/"httpd", "-X", "-f", testpath/"httpd-fpm.conf") do
+        sleep 10
+        assert_match expected_output, shell_output("curl -s 127.0.0.1:#{port}")
       end
     end
   end

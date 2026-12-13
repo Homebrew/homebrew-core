@@ -3,17 +3,17 @@ class Ocrmypdf < Formula
 
   desc "Adds an OCR text layer to scanned PDF files"
   homepage "https://ocrmypdf.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/66/4f/c7262015e4fe376f48f8c1c233520a0abc8f591ad16a26dd539e82cdbcb9/ocrmypdf-17.14.2.tar.gz"
-  sha256 "6dc0be8db27019050ca91ac351bc0b9f0523f44601bd0cd6504a1b1750731dee"
+  url "https://files.pythonhosted.org/packages/4d/98/f879434e6da569c1a7d006f1e66d1ceea3bebe917a87f8bafcfcbf1b5ab5/ocrmypdf-17.15.1.tar.gz"
+  sha256 "fc3cd70ef14bd4b555cd96debb2aabebb657b0b46067f447c2165f6d0a3ebd18"
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "d876859802ab3854b017283d62d23ca78abd73be1df8b89259f82372d27427da"
-    sha256 cellar: :any, arm64_golden_gate: "a689160823c5aa389ad74e5c2beafe59cdcab39307435257874494c7702cae46"
-    sha256 cellar: :any, arm64_tahoe:       "e9501293341597ced1f0c43239f9ff50e4ff406ad4eb726581425f0847a37d43"
-    sha256 cellar: :any, arm64_sequoia:     "d9392365ab284f1b8435fec5f4087504d9e2f903558af7031271ebae94491d8d"
-    sha256 cellar: :any, arm64_linux:       "b2400cdac0f15a2f1ca1411eeb258cbb24210cca183e59c130eadb633349b569"
-    sha256 cellar: :any, x86_64_linux:      "a9d594a8954eeb7ae155e2ee8ee4ddb464eccf68afe85572d698a964b5bc333a"
+    manifest_sha256 "a1d16aa798f97ec223082cd2a64f4a7514d3c5e962d3b865c129cd7f7319a60c"
+    sha256 cellar: :any, arm64_golden_gate: "56fccb35e04028076f587257c31d644c6c73d9e4c4da29b7e054b023cc4cab15"
+    sha256 cellar: :any, arm64_tahoe:       "5eab1c4930f0374400e85f401b5ebe8341fa3a161050169b1047bc7213370cd9"
+    sha256 cellar: :any, arm64_sequoia:     "c432a75359d49ce4c24a95c0dc36d55674b054c0da59f06f3bde49e7d8e4a759"
+    sha256 cellar: :any, arm64_linux:       "8d86efb4267b346aab0bbf60c211b4cc4da1f5fc824c696b50a91192ff4f9259"
+    sha256 cellar: :any, x86_64_linux:      "8b18e135e8e4d53eb26f0cb911166f9abca4fb665877eb34d35cae56bd7b1fc7"
   end
 
   depends_on "cmake" => :build # for pikepdf
@@ -47,13 +47,13 @@ class Ocrmypdf < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "fonttools" do
-    url "https://files.pythonhosted.org/packages/0c/b5/672312ae80ce8b8eb9779c56052a24c8f36652aa7293a1a420553bcf03e5/fonttools-4.68.0.tar.gz"
-    sha256 "73294e233070f71e2b3653b6bd8564af676d57f26d075761fb06d1ab2e4a7a5d"
+    url "https://files.pythonhosted.org/packages/06/7a/83dd380d74b56a57c3eafce90265035d8727469d05ca4d2942d14367a6c7/fonttools-4.69.1.tar.gz"
+    sha256 "d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe"
   end
 
   resource "fpdf2" do
@@ -77,8 +77,8 @@ class Ocrmypdf < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markdown-it-py" do
@@ -92,8 +92,8 @@ class Ocrmypdf < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pdfminer-six" do
@@ -102,8 +102,8 @@ class Ocrmypdf < Formula
   end
 
   resource "pikepdf" do
-    url "https://files.pythonhosted.org/packages/3b/03/b6e74f4e6c2dda1f0afa0a98fff902cab6c24c38e6eb6324f27d8cf1d5ab/pikepdf-10.18.2.tar.gz"
-    sha256 "b32ee8b0ffe606059dbf3386ebe1dae6e2601098277e22e8c75c2ee982436b43"
+    url "https://files.pythonhosted.org/packages/07/49/7956d9efa9eba169257e507abdaa2822fcc0c81348a52bc06a576eb808b3/pikepdf-10.18.4.tar.gz"
+    sha256 "897b3644dc7931f9575fb98489a5f1c225e23be4862d88db95b9f1fc252f985e"
   end
 
   resource "pluggy" do
@@ -135,6 +135,8 @@ class Ocrmypdf < Formula
     url "https://files.pythonhosted.org/packages/e6/48/0b293baafb87b5ccfec082f427fb1e81ce4d27098a8b2ac8db6c76e07e65/uharfbuzz-0.57.0.tar.gz"
     sha256 "55136df18a9dd09fec36d1ceb77965f3108de6d86c338b3825feedb0730d84b7"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

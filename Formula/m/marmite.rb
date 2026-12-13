@@ -7,7 +7,7 @@ class Marmite < Formula
   head "https://github.com/rochacbruno/marmite.git", branch: "main"
 
   bottle do
-    manifest_sha256 "04327f5953939fa4b1e1db8d69d83fe5ae3eeabfc78f3500e4038338a3877ff1"
+    manifest_sha256 "0e6177270a06a512d3508e9b15ea7c81110954fb208a322aed000bfd0883f227"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2fbde9eeacd1274af7a06d34a5f7efdf64d222fc451640f036830166a38a2276"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae174323a61beaaaa537fe0f388778e50a2df669712fc7a3411ec03a080ba964"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7bbf503cf34afdf2df594ffa2bd5e8e5976a04585436678ee9c8855bdb3ea566"

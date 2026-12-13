@@ -1,17 +1,17 @@
 class NetlifyCli < Formula
   desc "Netlify command-line tool"
   homepage "https://www.netlify.com/docs/cli"
-  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.23.0.tgz"
-  sha256 "7198b09442ddd3e9a53a4a626294133c13676cfb529a19ecbfd7a68c70b8f342"
+  url "https://registry.npmjs.org/netlify-cli/-/netlify-cli-27.29.0.tgz"
+  sha256 "c2ff781ef44d56033161e46fe79906763900e549402d72abfe00fa468d8ab65f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "93f7641107c157fed02dbacc60d13592d66199655b03c88843c85c8b452d4d7f"
-    sha256 cellar: :any, arm64_golden_gate: "ad1aa30f3d32308430fe98b6c557be6077073b3f8e94db175b5d5a8f3f41b07d"
-    sha256 cellar: :any, arm64_tahoe:       "06da5d2b25e2d0e8812346c49a3a4123a428ee551b21be07099b2abf25ee5d0b"
-    sha256 cellar: :any, arm64_sequoia:     "a9e20aa2cdb73600d766c745b53f8703f4ea885113e25bf94bb7f9038849c794"
-    sha256 cellar: :any, arm64_linux:       "0da0efeb0da5839ff2c3e7e15b5483c1031a96f538b93629ef3bacdfbd77c403"
-    sha256 cellar: :any, x86_64_linux:      "b46bbaac9eac471070ef9e5c3778ddb8a572ad45ad91529720793ebff82dbb2a"
+    manifest_sha256 "866f2e2d293bc479efecfbd02199191b4c3ce282648a5c84f00fcbd1dbd4a2f8"
+    sha256 cellar: :any, arm64_golden_gate: "4de75fd1835d28cd078d8929e2752afb837fb333b4406297530bd95eb48fe8dd"
+    sha256 cellar: :any, arm64_tahoe:       "6f7bba1840d58b4bd4304a903874466a57c119e462c6e3fd6b2588b19dd6f01f"
+    sha256 cellar: :any, arm64_sequoia:     "4eefc3b83ac89d9414e98a5bf37e0ced27e505cb9e9cacd3f386eec6fa7e5ad7"
+    sha256 cellar: :any, arm64_linux:       "64f46fba95604cfa4af4e72cd9518feff925094cadfb282dcd5095cfa3596cd8"
+    sha256 cellar: :any, x86_64_linux:      "42c0380a6b01f0e6963e850c4e4f4be9a7a2c35640621ade14646028ac0d6ac5"
   end
 
   depends_on "pkgconf" => :build
@@ -33,12 +33,22 @@ class NetlifyCli < Formula
   resource "node-addon-api" do
     url "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz"
     sha256 "4cd65698541b19a33f798f1dc25c02c6ed1c9d7749b8824b1a1ccecdd197c8ea"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
+
+    livecheck do
+      url :url
+    end
   end
+
+  allow_network_access! :build
 
   def install
     ENV["SHARP_FORCE_GLOBAL_LIBVIPS"] = "1"

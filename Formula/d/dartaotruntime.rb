@@ -2,8 +2,8 @@ class Dartaotruntime < Formula
   desc "Command-line tool for running AOT-compiled snapshots of Dart code"
   homepage "https://dart.dev/tools/dartaotruntime"
   url "https://github.com/dart-lang/sdk.git",
-      tag:      "3.14.2",
-      revision: "00891b1a251ec6b56a9819c6e2fedad7a9de5372"
+      tag:      "3.14.3",
+      revision: "a1c36d80a694895d4174b7229251261d7d524d2d"
   license "BSD-3-Clause"
   compatibility_version 4
 
@@ -12,12 +12,12 @@ class Dartaotruntime < Formula
   end
 
   bottle do
-    manifest_sha256 "433bed14fa00dc42144f16dc9cb40db7f1b5b73a39dd7cd9063b06416147279a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c28cc0fe562eeb118f3541d9711e6e4f0f9e58c7361262937b3f3b24bea44f11"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a72b24667fe35d3d50101d4ca7b26ed8f99111c2504e8df77a52e9982056f99"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c7d689b943c863d115d1d8a52deafb55dfd64ff48cfedecc5cb4457d504bb6a5"
-    sha256 cellar: :any,                 arm64_linux:       "4382b877a690d0ba679c16b97183a59a5ab2b14a1ecb713460cdc5b4449141fd"
-    sha256 cellar: :any,                 x86_64_linux:      "539c56dbe001e90a9f1f857b5c37405f54bb8cb4d4cf77ed5aca35c3c4754c00"
+    manifest_sha256 "5195441d3cea7086c347e738a2444987ac7e8de426cb5de3cf153d2ca2c75641"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c5d39900e9d8d1edb50083bf65016f49fbb9472b398ba46b366a381b217d5e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43d7c345e0ab734cfad4a6d957f2bc136bb5733d3517e345a0c4f8db69a989b7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10681cf997c8bfd619855b92ff58bfc8768ab745a5d6dbda5c21305ca9631028"
+    sha256 cellar: :any,                 arm64_linux:       "66fc62b947ca71a2481be007c519adcba570214e601b5c8dd64a12adc9f11de7"
+    sha256 cellar: :any,                 x86_64_linux:      "c791dd2ee6c4d8b51a5dc7cc63d632df5a72be53e74a9747aafc6408956510bc"
   end
 
   depends_on "ninja" => :build
@@ -33,8 +33,8 @@ class Dartaotruntime < Formula
   # always pull the latest commit from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main
   resource "depot-tools" do
     url "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        revision: "82ce5edfbbb5fceb92ad43f5a5f1c91cd2cbb2a5"
-    version "82ce5edfbbb5fceb92ad43f5a5f1c91cd2cbb2a5"
+        revision: "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
+    version "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
 
     livecheck do
       url "https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main?format=JSON"

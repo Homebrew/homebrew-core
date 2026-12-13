@@ -1,8 +1,8 @@
 class Steampipe < Formula
   desc "Use SQL to instantly query your cloud services"
   homepage "https://steampipe.io/"
-  url "https://github.com/turbot/steampipe/archive/refs/tags/v2.5.5.tar.gz"
-  sha256 "6c5d3b7e5b35c99d9f037cf6603048d8b5f6c31b2f7b06e31373a8659344ffdc"
+  url "https://github.com/turbot/steampipe/archive/refs/tags/v2.6.0.tar.gz"
+  sha256 "d13c2d33c89a8f87a690679c2c00b865cd6ccd51287f52b3ee08a34fd9deefd9"
   license "AGPL-3.0-only"
   head "https://github.com/turbot/steampipe.git", branch: "develop"
 
@@ -12,12 +12,12 @@ class Steampipe < Formula
   end
 
   bottle do
-    manifest_sha256 "5d80c316a3e775431d16dbb8a495b411a2992964c33156855d7277ae0c6d6172"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ba851c30e05fe86d390ecbe5bf38ec6f9e1f89305df171c8c5a5ad5ee84d0c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e874f2e0e60262d48afca230db722d9ee2412d50aa1c7b6e2ed6bb29b32193e8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e779551d9918c10bb2b8dd6a302cf4df513cb82cd521a6155223d03412ec087c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6049d6ac80bb44bb0482163be3e22ac1c40de0ec8d1b311f29c5a1bb2c12c549"
-    sha256 cellar: :any,                 x86_64_linux:      "ef5e3d651efcdb420f5fb4d8133028f1ce7828bac68df8d2251be7246f74a93c"
+    manifest_sha256 "6e9620a211c0b958d7c18d42743b55a09b3a1d98e80714e099fe9ba8d37cbcbf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "730c8c234dd383aff1e80a9418ef75e7be060bc00b55b56266342e5a6d6c6057"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a3c0039f5f6f0bfee2fefeb04bcde5329d626533ef4194baef1a18399b2d556"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0dd7fd326a549ddf4bd992e6502c40d1162e5113eb159bb88e14e8684f4c0d6d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "501e3e85db48859f1644646974c48de466d08aa52aeb995e15681b4ac065d1e0"
+    sha256 cellar: :any,                 x86_64_linux:      "02285969c6b24967e7dc10b71fdf180a768adf3f67ceec44c406a837a05cda99"
   end
 
   depends_on "go" => :build

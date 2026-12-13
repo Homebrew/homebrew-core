@@ -7,7 +7,7 @@ class Glow < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "52a1e019ae7197d616132124c168eb29afbdf11701206af3c19a46c1e7d4f3b2"
+    manifest_sha256 "6eeab4d67bf3e42ff59953cf1a052c7c480f9f34f2d561a9c611059e90ea176e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5dc0c43012a12bf2366a806d43ae3e91b190fd9d9129e5b99535178d68f9429"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5dc0c43012a12bf2366a806d43ae3e91b190fd9d9129e5b99535178d68f9429"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5dc0c43012a12bf2366a806d43ae3e91b190fd9d9129e5b99535178d68f9429"

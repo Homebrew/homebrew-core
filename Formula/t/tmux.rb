@@ -1,8 +1,8 @@
 class Tmux < Formula
   desc "Terminal multiplexer"
   homepage "https://tmux.github.io/"
-  url "https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz"
-  sha256 "e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e"
+  url "https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz"
+  sha256 "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9"
   license "ISC"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Tmux < Formula
   end
 
   bottle do
-    manifest_sha256 "84efad24260af4c6060b8ca3ff22dcfe6d7aea59dbd9237c17614af26673b31e"
-    sha256 cellar: :any, arm64_golden_gate: "c01ce1665582878b8d62f8768b220409195c9883d9c34820aa9cb58cbc27f37f"
-    sha256 cellar: :any, arm64_tahoe:       "7af474204938c09cb35aef901d32e2633b90a27505eac076ac551170c3c393de"
-    sha256 cellar: :any, arm64_sequoia:     "b436a1f261f94981c3b99429131bf719a8d56437896502815caac53a735db041"
-    sha256 cellar: :any, arm64_linux:       "7c195f80f626a955f6d7843e543342b23bd9a3aad6d696734ef960d508437370"
-    sha256 cellar: :any, x86_64_linux:      "464256bd8654358881e8a29043eac0f9c154b0eb5c82568761728f8f28c5e710"
+    manifest_sha256 "05ff7272c5bc8599d64be284375bf4d26bfa46c3ecaf95916fea81f982ec2770"
+    sha256 cellar: :any, arm64_golden_gate: "84dd587577f472fe616f8d1c8ddb275aa1c3faeb47bb4cc2dd0dd2872d69207f"
+    sha256 cellar: :any, arm64_tahoe:       "34d1e91979cb773a1dec834d13cc0a5af22e9748504d340bb55a10a2c832c6ef"
+    sha256 cellar: :any, arm64_sequoia:     "1094f24ca51c4f4cf659a57c065fdd4b38042173067719083873977d4cdf36fd"
+    sha256 cellar: :any, arm64_linux:       "557ddc0e13d3e41b4e24525dfc66467ae9013487cae2a9f4d12ecaa64302633c"
+    sha256 cellar: :any, x86_64_linux:      "f3086aac8e9bbcea175bee386c62485cf1e6d8c3a2b280328514ab2a3480c965"
   end
 
   head do

@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-4.1.tar.bz2"
-  sha256 "3f4a2c6ac201dc03eaf4b2ca2591376f2d9531e0b6d1407a554c48a965cfdb39"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.2.tar.bz2"
+  sha256 "8d22734505f7dba923ead9fd8d27b032190e64243206ff95bce727e5909377d5"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -13,12 +13,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    manifest_sha256 "223ecc32dfa935e84c3b3ba2bdc4897a282b97da9c892cac624d6ebd735b8ecd"
-    sha256 arm64_golden_gate: "bfbf785f1aea842f28998159208195f1c5ccf9060526a19c2e9d2cc009a0bfb1"
-    sha256 arm64_tahoe:       "f166306e3bbec43e5a5307f6557f9268fe1ec9c4b3c81607f67847e3b180d159"
-    sha256 arm64_sequoia:     "45213913eb4563f04615c548bbfe4ef477ba7fedc7b909138d28abfb3e500b09"
-    sha256 arm64_linux:       "ef662a70eec62c99dbd7bbcca504e6a8211675ee37241abc54c310d2fbbec58e"
-    sha256 x86_64_linux:      "d4d917b53b79d1b32d3e011075bddc5573b0e87e521d873d7477b3e7988b73fe"
+    manifest_sha256 "1df986dc12ea02cdc635fc65cefffebecf5b8c7ee074230abbb447bb47fa5000"
+    sha256 arm64_golden_gate: "567264c8cbdb11046ed9a05c37cd3f3bb1759cb83d2d8fd1ca5ab244e03a966c"
+    sha256 arm64_tahoe:       "f2390e366b53cb5a7aa4b227bb4f3b109cb97d4be4cd06f95b09476de7b8084c"
+    sha256 arm64_sequoia:     "1a9400c60e3e59eeec8c781709571ef88f47cfb6bd04471cadd95873c8c030fc"
+    sha256 arm64_linux:       "116d8828ddeea59b48a698c897481e7a2d2750d4173e34e1ba5aa3d03d4c34b9"
+    sha256 x86_64_linux:      "f73353c7c7644483eae3c70862b332fdf29ca99cca6bfef0f4e44d5a9915131a"
   end
 
   depends_on "cgal" => :build
@@ -67,8 +67,8 @@ class GraphTool < Formula
                 extra_packages: "zstandard"
 
   resource "zstandard" do
-    url "https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz"
-    sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+    url "https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz"
+    sha256 "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
   end
 
   def install

@@ -6,20 +6,13 @@ class Btparse < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "4ad05a65ece633ded88033e5b8243ae55116d389a6df4a66b1c820a5ab53e4d7"
-    sha256 cellar: :any,                 arm64_golden_gate: "9d281a266bd62034ccf2f4d890cb9be10a378c5a1652a2c896ea6f900c38257d"
-    sha256 cellar: :any,                 arm64_tahoe:       "6bcfac3d46e83b1217a57419de338fbea65b77c71d9a4f6de49665990e93b746"
-    sha256 cellar: :any,                 arm64_sequoia:     "7da3060367c602412a91935267f6f8eef48d2c15fc0e5fcfd7a8bc42423ba281"
-    sha256 cellar: :any,                 arm64_sonoma:      "783d3d629c204b19bfcfa7e64dc138f89432392c29838999b95364d814ab6445"
-    sha256 cellar: :any,                 arm64_ventura:     "d58ac5298bb8bfc1859e5333d541ea89ce1dba5a629c1360b48857eb307f6350"
-    sha256 cellar: :any,                 arm64_monterey:    "32ee64dd04210dd27edb63ba2d3a635995f379e54d60b9e797e52a913201b546"
-    sha256 cellar: :any,                 arm64_big_sur:     "d69e49048e5366097bd7fe06b5ab9e40e3e97602896c613706559ab2c7aa4295"
-    sha256 cellar: :any,                 sonoma:            "2c03d25c93b9dd5a6ef76494499f0504d38fec90f3e098fced14b4f9b1bf0236"
-    sha256 cellar: :any,                 ventura:           "79122577ccff4c437a09ca3d3a7f0fcb5270ff5b1b90be60442f420c3e1ee830"
-    sha256 cellar: :any,                 monterey:          "3330e9fe95565967827105cbe3009bf533b1363f8b4454c3fa34a7bca72f9502"
-    sha256 cellar: :any,                 big_sur:           "6080f2a4c252d49a4b265807ce77c290bd881b5339b7b2c19c5efc8a7f40b871"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a38cb6010173a8291ff7f70a323775f1131adfcdb6a755a7ebdf3e8269397353"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eb28ef3caa60d179c008ab9fbd54395014c35119cb9b1c1f2168a3e6bde294d0"
+    rebuild 1
+    manifest_sha256 "b23bceeeb2d7aca4205f4a3d11a67773f80dff73bbe35d7e3339874610ad0339"
+    sha256 cellar: :any, arm64_golden_gate: "ed21f5ae41ae731b7b09fcbd41ec3de1753a90683ab114fac541241c2ea15da5"
+    sha256 cellar: :any, arm64_tahoe:       "3328727c6845d552da87a1fc1d5f7c42e16a978608b1542552ea049fafc07199"
+    sha256 cellar: :any, arm64_sequoia:     "51bd5fa978cdd2fdd63f089269d1a93c66d1284f63fb7a77312f0781b71ee916"
+    sha256 cellar: :any, arm64_linux:       "d46aa89ce25760501096ccf1886c963fdd139690cabab44d97b72f6e08838f92"
+    sha256 cellar: :any, x86_64_linux:      "aef217eda2c7eb689d37f0fa5f3b8458fbcbc3451486d23df985deca02281c85"
   end
 
   deny_network_access!

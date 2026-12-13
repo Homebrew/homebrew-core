@@ -12,7 +12,7 @@ class Swc < Formula
   end
 
   bottle do
-    manifest_sha256 "85235ec471a10c42b4d2f42a6a2f9c97ebe2b05b42e8669b500c341809c3ae20"
+    manifest_sha256 "4ba8599e3afcc5693134e811b7f72bd4541103cca1a17b9f01f324e096029973"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b5e79740b32637bc68fb033dec30b1404f7b9e1c632692f79d7e9faf39a7e7a"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4fdc382f9a5b9805d4620e5fc064a6d0303484fc5e4914a6b0477f6258c45be2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2686631c1313828b460bdba6c62541ca924c13052c19def7388b0c29cd83f468"

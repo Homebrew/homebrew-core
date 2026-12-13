@@ -1,18 +1,18 @@
 class AstGrep < Formula
   desc "Code searching, linting, rewriting"
   homepage "https://ast-grep.github.io/"
-  url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.51.3.tar.gz"
-  sha256 "2a40a15fe439f24e24a88d2dd0bd3433a47bbd5032d43f6a4aa2522e397e8def"
+  url "https://github.com/ast-grep/ast-grep/archive/refs/tags/0.51.4.tar.gz"
+  sha256 "b6a87a22016482fdb4e5850c06235c48bb30d16c21ff13947b867a800820396d"
   license "MIT"
   head "https://github.com/ast-grep/ast-grep.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ab16fe80d5dde377f3a1fb683794318e1cbe150460aeb05e5c2e9ab500a05a87"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "54df9855efe886f9413974a21413669fc006487a985f8dc2301b70eed1c2fe04"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98f9375de25ecb18d58249869fe1e2bee11899a214e1f79637c0e1d376c0bf39"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d1b12f637e6f2bd04c8783253d9e30a702236e7ef40d6d837c6ff95dd60932b"
-    sha256 cellar: :any,                 arm64_linux:       "0efc858fa0b75b6cf561c9d6cece3ce19c166494af541478708e403d0861a97a"
-    sha256 cellar: :any,                 x86_64_linux:      "cb5ce2f66180721df6e309039316303b9a6b790018fa792b4e500d8f40be6f58"
+    manifest_sha256 "6545b06c7a1f2dd91256e222405079c41a333ba4deebe10b2c1dd52416956c8c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f1e023884c8a13640adce5ac36277c6c48984a88b698dabb102141276251c605"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "effcc83adb89348e0f37a4ab49accf1fdce213c445c3199a30f50aea7a42502b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97219be3b45b5050ae2314e916ec19aaa990c4241323ff36fb33c55d20be8705"
+    sha256 cellar: :any,                 arm64_linux:       "7363ecc7ccf672785d56442c9fe49540738f2d7bbda1b6e49f902700bafe1a3b"
+    sha256 cellar: :any,                 x86_64_linux:      "b6a980fb326159ddad1ac1077881358bd2312822b64336bfb5785e1eb96d9f44"
   end
 
   depends_on "rust" => :build

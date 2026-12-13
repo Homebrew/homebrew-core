@@ -1,18 +1,18 @@
 class B4n < Formula
   desc "Terminal user interface (TUI) for Kubernetes API written in Rust"
   homepage "https://github.com/fioletoven/b4n"
-  url "https://github.com/fioletoven/b4n/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "e810c7faa7d5c05e25b796e30b29449b06254071653b6d042828c59d1efc91dc"
+  url "https://github.com/fioletoven/b4n/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "086c7a19fa7940bf0bf1fe085a9dbec71d61cd0c995ebbc47f25e8a4e05c15b5"
   license "MIT"
   head "https://github.com/fioletoven/b4n.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e11799320b1bdf61457fddb1d0dd9c95d2e63fb020efc6e744a44a7b4e507189"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "595f7ea8364ce79bb46c113095ceef2318828224317d45e46a9f2037d8ef0962"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3a90b1478ba38ceeb02943962062c74e32b40bd2df0adfab248f3d1de39c447"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9039961d191c6c4acf680cbea0d0fea974082445fbbfed81f5507821a44bf034"
-    sha256 cellar: :any,                 arm64_linux:       "16f0140ec298680f0194be72538f2d59ae81d68efae7af0a9554619e06b5c757"
-    sha256 cellar: :any,                 x86_64_linux:      "d8bb773068c81eb45bd93ed12341fbc3326fe7ea806ebe9f680facbf6d3450b4"
+    manifest_sha256 "74d662ebfe528ae4692e19f8d449efeddbb5f5ba75b72c82429f785a29cb475e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a462fcde7f6592266a7039adc2141a3a070a5bc049b7368ef0670fec9ccfddf4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd845937b03e3500682a1e04d72670396709547e6e83109a6e861dff8d4b27d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0500b4021d42de02594189cd829e589fccc9b89e7c6f543513b13c6098a8c4ee"
+    sha256 cellar: :any,                 arm64_linux:       "441f7b5844c4e3ab94a105e23076adea33c21bb884838bff448ab728ace3e2bd"
+    sha256 cellar: :any,                 x86_64_linux:      "600655ad6a830f16d49d6763d66071b3e4d67212ff80cf41320009c915118d2b"
   end
 
   depends_on "rust" => :build

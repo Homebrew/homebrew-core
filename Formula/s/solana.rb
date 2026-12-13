@@ -1,8 +1,8 @@
 class Solana < Formula
   desc "Web-Scale Blockchain for decentralized apps and marketplaces"
   homepage "https://www.anza.xyz/"
-  url "https://github.com/anza-xyz/agave/archive/refs/tags/v4.4.2.tar.gz"
-  sha256 "34294541cd5302b7a627db15362a3226cbaa282f6f6fec2845370f1e76dfa66d"
+  url "https://github.com/anza-xyz/agave/archive/refs/tags/v4.5.0.tar.gz"
+  sha256 "bb8ff00a9cc702dac30d3bad968624257a15adfd4e0bd40907900bc6300d75d6"
   license "Apache-2.0"
   version_scheme 1
 
@@ -12,12 +12,12 @@ class Solana < Formula
   end
 
   bottle do
-    manifest_sha256 "34d7b849160fbb003f05d707218db78f423edfbf05e65506d911dcb4c3c80d93"
-    sha256 cellar: :any, arm64_golden_gate: "9469e38716bd4752721489a220e5019100e3a1d6e72052d7908c38ed74acb038"
-    sha256 cellar: :any, arm64_tahoe:       "854016e52a90d4025c84290417acdf327fcec928515ad0ed27a4325236297f57"
-    sha256 cellar: :any, arm64_sequoia:     "c34c41320aa0b75ea446c77fba250d570b01f5f93480f7c82dfb45cced858f02"
-    sha256 cellar: :any, arm64_linux:       "0f954b18734c78905dbb0927ddda03bcbb5bdb89cac37dc564eaf611d341875d"
-    sha256 cellar: :any, x86_64_linux:      "369bbc65e9755d82d4bf1964435d015a64fc55a2a01152339e30838d94f559e2"
+    manifest_sha256 "321c2c2999b1710e02ca9eed7690ea9580de72728c5deef48eb241a5f1c53be4"
+    sha256 cellar: :any, arm64_golden_gate: "06a3c129812849b0c1f40fe7936a36e1ce7bca642357b905d2602ec5325749f4"
+    sha256 cellar: :any, arm64_tahoe:       "8c98c316fd9d0b843895dd891282eabb366e52d65b162510ed7e9357d9a4c72f"
+    sha256 cellar: :any, arm64_sequoia:     "220821e67ce757f62669c623d7cab634ba70af0f2507e61351cc77e2e2d2e56e"
+    sha256 cellar: :any, arm64_linux:       "ef78785cd17abbf263375c6b83d0a8d726d1fe4f167948a9665647cee326813f"
+    sha256 cellar: :any, x86_64_linux:      "7f8bb94e40a467a0218d929162cbbceffbe67757a006765be840d24b3da5bf0e"
   end
 
   depends_on "llvm" => :build # for libclang

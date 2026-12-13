@@ -1,17 +1,17 @@
 class McpInspector < Formula
   desc "Visual testing tool for MCP servers"
   homepage "https://modelcontextprotocol.io/docs/tools/inspector"
-  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.17.0.tgz"
-  sha256 "3691c0e16f17205595e9fb42ba11b5558d175e2ad0cdbb8d5fa79b7ddcd13c1b"
+  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.19.0.tgz"
+  sha256 "3c5512bcbce51de3c0c7a158519d2361a86b7a26ff58a7b311d8632ff246c88c"
   license "MIT"
 
   bottle do
-    manifest_sha256 "1f59c8cf65cb437754c5594cd0b36f59731ba32c9e3c5e4de6cda00fa8affe46"
-    sha256 cellar: :any,                 arm64_golden_gate: "81fca6a7f18cc55c846175a1e341910e666000bedfafdc33a5e039ed35bf6c1b"
-    sha256 cellar: :any,                 arm64_tahoe:       "601ce86b2e21fe61fd89bc42e6e6fe943be4c23ded718d21a9847243a32ebb2d"
-    sha256 cellar: :any,                 arm64_sequoia:     "217eeb668c7bc33575de6a78dc1a5c0aecf45f8bd030182054d3cf6298cf5985"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "12b7ae810dc54767d12fb40f917bd254fa00b86990374742ee6609ba1f38a293"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8953352dc2afb4bdd5cfd5394669389411c781ff1f32733d2a69963fee65a151"
+    manifest_sha256 "affc4bd7389d3ce39b00fa8c2084f94bf57cdc664ed21dfe9f7f045012c4220c"
+    sha256 cellar: :any,                 arm64_golden_gate: "42712810e875b395f7ba695d842ac6dd17332b8d3f695ead9f1712835304741a"
+    sha256 cellar: :any,                 arm64_tahoe:       "4afafc716f781a38ac3920dc327e7773f18c1d7f634aac31ede78ab259f552b3"
+    sha256 cellar: :any,                 arm64_sequoia:     "dce6ad0848fb55faf676805b1656ca4270faed87c288eb9e43eaff1871db93bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "938c6d99316f35651a410458b1157ac75a9f1b0d26887c179a3a7ac7c9a644c8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c30c9f08a88a4b7edd6506157e90d7af0d384e473fcde8079f06f18d988cd597"
   end
 
   depends_on "node"
@@ -74,11 +74,10 @@ class McpInspector < Formula
     ENV["CLIENT_PORT"] = port.to_s
 
     read, write = IO.pipe
-    fork do
-      exec bin/"mcp-inspector", out: write
-    end
-    sleep 3
+    with_test_process(bin/"mcp-inspector", out: write) do
+      sleep 3
 
-    assert_match "Starting MCP inspector...", read.gets
+      assert_match "Starting MCP inspector...", read.gets
+    end
   end
 end

@@ -1,18 +1,18 @@
 class Kingfisher < Formula
   desc "MongoDB's blazingly fast secret scanning and validation tool"
   homepage "https://mongodb.github.io/kingfisher/"
-  url "https://github.com/mongodb/kingfisher/archive/refs/tags/v2.20.0.tar.gz"
-  sha256 "c0ce20db798567a78e4ffd32d2b06d8fbb377565c024a73934dfbdc1010d60bd"
+  url "https://github.com/mongodb/kingfisher/archive/refs/tags/v2.22.0.tar.gz"
+  sha256 "d4ceed8a6ae948a70cfb62750b49a72f3bdf9f5a490ff86dee727ff462a25f71"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "a6c36b8d357660bccaa8c2beb3ff365d9db994d075cab73944c8f57bd36653c1"
-    sha256 cellar: :any, arm64_golden_gate: "3ff341205d3061f5d515edf8a69ee2a66360e1c21582c6a12f0557f0f219cf22"
-    sha256 cellar: :any, arm64_tahoe:       "a96cce444ed7d814adb381d7b839b71974ace60dbbbca0a26951d9d2d0e24af8"
-    sha256 cellar: :any, arm64_sequoia:     "fe5fb44e1a45dc5d366ff1bd69cf9bece6a739261b6bc9e2676e4ac283cfb142"
-    sha256 cellar: :any, arm64_linux:       "9c82dcb53e93c6e3c7092be271a63867c896d61c1083eff88275f43e2d361cea"
-    sha256 cellar: :any, x86_64_linux:      "c0c4ceccb1cb853eb4408162e809e8e5aea27eb18820b950d8dd03e827991597"
+    manifest_sha256 "4d6a4d9ff55d03dd82b650183a5e87e64023d4d3c27d18e834869a5723494991"
+    sha256 cellar: :any, arm64_golden_gate: "cad195fe2ac8c782d2b15ed661d432c5666ddce1100c4ab515e6454faa63a816"
+    sha256 cellar: :any, arm64_tahoe:       "4a50720ec54465d1489efaf0263d297b2067f2f4e7454bef58781e4cbcdf9384"
+    sha256 cellar: :any, arm64_sequoia:     "2b442a934bd35d793ba0463d4196c7066cec9e5c5599b7287c35b405d1ec175e"
+    sha256 cellar: :any, arm64_linux:       "01ad3f2705881385648b92bd2f846ad436e528b7e9d6b560a7577685a79d6f13"
+    sha256 cellar: :any, x86_64_linux:      "53d018ed2e1414fab574d1e1088771b9781072276a7d9d88ff64987579535269"
   end
 
   depends_on "pkgconf" => :build

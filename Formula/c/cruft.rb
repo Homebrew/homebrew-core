@@ -10,7 +10,7 @@ class Cruft < Formula
   head "https://github.com/cruft/cruft.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e99e7813fd7ffcf20e0d18437427b1794547058da3c681a1649d6f9b34d09ce2"
+    manifest_sha256 "bc7fa05e30fc5248e7a7b9aff160025194c703e975a83edcace2a468586150c0"
     sha256 cellar: :any, arm64_golden_gate: "9a191f8bc568b4650903c106808cc5d21db9e430b7d2a907a551851846e05242"
     sha256 cellar: :any, arm64_tahoe:       "5f2571b5d4a8d137056e0f2afd4010aac6210a19989a13acbfea5e64e3f543d2"
     sha256 cellar: :any, arm64_sequoia:     "f76451d0ed87d8002ef8ff764a943959c04e59b66d4ca9341863480ad3a2967b"
@@ -153,6 +153,8 @@ class Cruft < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # Turn on shell completions option

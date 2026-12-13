@@ -7,7 +7,7 @@ class RustfsCli < Formula
   head "https://github.com/rustfs/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "735e6af7c7c1e5e7ef6e263399016e4441743aede9d0912fe0955bacb00e522e"
+    manifest_sha256 "92f041eb4aed2489dc24a8c3cddf89e1fce8b345bf74c85fa8137a111bda1d32"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "06c5825dd2335275d430c3773048d114d50c4b5b6d064a868c3e8be1034622d8"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27355f63078564b536c061646ed19ea44b77165ed604708ae70ba2fb0fa5da31"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea3c457f1a24e43ce6f47ab2e8141a166e2222cb4a43d6dfefa5d0286831debc"

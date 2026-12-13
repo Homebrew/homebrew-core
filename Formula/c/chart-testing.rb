@@ -8,12 +8,13 @@ class ChartTesting < Formula
   head "https://github.com/helm/chart-testing.git", branch: "main"
 
   bottle do
-    manifest_sha256 "11af492340901609133f8197710c5595ee3f19d49763c50860e2e8e0ff451576"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b93e26f8d7b204fbe9df598dfb786e8a8180071ca1790566fc6e9271dd33bdc9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b93e26f8d7b204fbe9df598dfb786e8a8180071ca1790566fc6e9271dd33bdc9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b93e26f8d7b204fbe9df598dfb786e8a8180071ca1790566fc6e9271dd33bdc9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "02e58a5224634b08f22405a15c0d814af02877fa3ae42eb45992a5f39e29066a"
-    sha256 cellar: :any,                 x86_64_linux:      "7f4cc7ac78d260193a07c7ba36d1b2ef056ed7092803683c22bc8b29af22f513"
+    rebuild 1
+    manifest_sha256 "886a4c9145343ed2fffa10250b7ec68b1ea11ffe9f0dc87c57fb01926bcac9d9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3640c66db8a97f6080b7aed6c978420dd17a5ce469f1fee1cc6130b993e56e41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3640c66db8a97f6080b7aed6c978420dd17a5ce469f1fee1cc6130b993e56e41"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3640c66db8a97f6080b7aed6c978420dd17a5ce469f1fee1cc6130b993e56e41"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e5942ce78b0dc4d2e85fb91beb42adcbf064094b817a8d8ba8ac9dcb22e89f83"
+    sha256 cellar: :any,                 x86_64_linux:      "9f5ee609f468254243f251003196bc389b4568595a20c5bf0d5585581511edd6"
   end
 
   depends_on "go" => :build
@@ -39,6 +40,7 @@ class ChartTesting < Formula
     ]
     system "go", "build", *std_go_args(ldflags:, output: bin/"ct"), "./ct"
     etc.install "etc" => "ct"
+    generate_completions_from_executable(bin/"ct", shell_parameter_format: :cobra)
   end
 
   test do

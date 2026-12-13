@@ -4,18 +4,16 @@ class GmpEcm < Formula
   url "https://gitlab.inria.fr/zimmerma/ecm/-/archive/git-7.0.7/ecm-git-7.0.7.tar.gz"
   sha256 "cfc1c0745694e7b24a8a373d8e854f8ab42cff177dbd98beba3b093e3858ca8a"
   license all_of: ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
+  revision 1
   head "https://gitlab.inria.fr/zimmerma/ecm.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "97e00e771ae90d7c24b77608018ae8fcb6c45dedee128a7fd5d38a0c38964d5b"
-    sha256 cellar: :any, arm64_golden_gate: "d22859d1c9cc8bb391b53c2850d9845bd4abaa512a2fec6339bf70fcdd2e8894"
-    sha256 cellar: :any, arm64_tahoe:       "910a4e7d0f0571f1c81ff8911ce572848b8a0f9b0418078b14212f2631b54e03"
-    sha256 cellar: :any, arm64_sequoia:     "2751998af4e5ac3635c65af6e7ad8cc9d6903e12f10fd4c8d0fea310a3d37f08"
-    sha256 cellar: :any, arm64_sonoma:      "208c99b0b737ee4c2a49a253c1e66d6ee60cb0cb7f2b250cd674d92afd39cc28"
-    sha256 cellar: :any, sonoma:            "548c687bccc54579afdfde56b4f3f22efd32c38aaed35774ecab1549933aeae3"
-    sha256 cellar: :any, arm64_linux:       "8f397ecad250210a53655b2f102c034d1ff25aba705be4160abef37f82720c4f"
-    sha256 cellar: :any, x86_64_linux:      "434fca76ae486e7df0ca2ce4fbb365b497963b81ed8e30c38879dc40b7bb9a6c"
+    manifest_sha256 "56f876a1c828d5e46bb6600790323bbd661aca0a7c854de15bfddb999bde0808"
+    sha256 cellar: :any, arm64_golden_gate: "dd9d2253af093552e71db059efcaae6d32390376b1a5358019d65d99c79fe827"
+    sha256 cellar: :any, arm64_tahoe:       "ad89de7153eb51a0b4f5535b9c0783019c58d00d0f1917262a9458a3c642a1e5"
+    sha256 cellar: :any, arm64_sequoia:     "ef1194b6a73bce758e758bae7d6adadc17b1a4bb4e059945767086c4763475ab"
+    sha256 cellar: :any, arm64_linux:       "260ab8bd651bd1708989b2be5773fe8dd96df587443d61b91412a4d1efb0c8fb"
+    sha256 cellar: :any, x86_64_linux:      "e531bdff40a6ea5ac9e0bc92032463e508782303ea5336f773116dcea33daa46"
   end
 
   depends_on "autoconf" => :build

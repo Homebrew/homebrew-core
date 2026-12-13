@@ -7,7 +7,7 @@ class Openapi < Formula
   head "https://github.com/speakeasy-api/openapi.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3470c293d6f78fb1ceca71d3dea7440bc53b261c9a4c75a6fe5f2c3ce8dbabc6"
+    manifest_sha256 "cd8c6b96c8dbbf311276d89c8cf8a171acaaabfdb805c2d08fc04ae4b730de51"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "302db710e32fb3f346dba707131dbcc1454ff35edd1ef9a250ce4eb0247fdf9b"

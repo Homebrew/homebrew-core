@@ -17,14 +17,16 @@ class ParallelHashmap < Formula
   end
 
   bottle do
-    manifest_sha256 "1620f8b16f850b7117abf6c10cbfebde8ff93589dac64328f064b5a60795a6b5"
+    manifest_sha256 "7d12ae7908fb36681ce9193fc2ce0e0f3d8c417283de5d912fb6ea7e8c8b8866"
     sha256 cellar: :any_skip_relocation, all: "467ea7c77a227175572912f7b8e4e5491df72f219e51f97babca53b82809d96d"
   end
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-DPHMAP_BUILD_TESTS=OFF", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

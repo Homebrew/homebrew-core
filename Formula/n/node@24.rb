@@ -1,8 +1,8 @@
 class NodeAT24 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v24.23.0/node-v24.23.0.tar.xz"
-  sha256 "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e"
+  url "https://nodejs.org/dist/v24.24.0/node-v24.24.0.tar.xz"
+  sha256 "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd"
   license "MIT"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class NodeAT24 < Formula
   end
 
   bottle do
-    manifest_sha256 "3022e44249c966cfca79d91ddf8e929774f16a0a1bee6c7637833b7662d47ef3"
-    sha256 arm64_golden_gate: "051c91e220a72742ea851e816d8148fed16309999be24c22bcea95a83a131947"
-    sha256 arm64_tahoe:       "e3a007a2b80158d069537f9104f984059baf228b3fa2e702cfd57770b8445ea2"
-    sha256 arm64_sequoia:     "a8b797c9bdcd88ec118a875e7fe606899b1341488c838fff1b6b5b06b0caefd4"
-    sha256 arm64_linux:       "b54a7b0635dcec759991507b900673a11286a66ed277f2bf9425bd3bf1873bb8"
-    sha256 x86_64_linux:      "c0ebf52c9e68a70316e3de74958257eadc80ed85443fd0ed9872e0e4914c86ae"
+    manifest_sha256 "f209fde40a9729b5d470680680f96273b9b653d5d5096b69cf023d2c958e7872"
+    sha256 arm64_golden_gate: "45cc281f9aa0f091bb8d1c607fbb9cb1f5a796b0c2854141a997beb352494bd5"
+    sha256 arm64_tahoe:       "3048ec1f801f62d66b05000b00ad2f6bf8c69c482078f8e93594abf5718b6b65"
+    sha256 arm64_sequoia:     "99f409d001a12cd64f1a1d4aa95d4d55113f7886457fbeac40e6bf8f2e8bdd94"
+    sha256 arm64_linux:       "e69cd10fcd07c678dd76e1829cebc3754271df8c21bccd4d7ced2073a5428084"
+    sha256 x86_64_linux:      "7b5a17c26b73b07cfcda0edddff74bc24f81a66bc35da0156b7d9f589670c687"
   end
 
   keg_only :versioned_formula

@@ -1,18 +1,18 @@
 class Buildkite < Formula
   desc "Work with Buildkite from the command-line"
   homepage "https://github.com/buildkite/cli"
-  url "https://github.com/buildkite/cli/archive/refs/tags/v3.71.0.tar.gz"
-  sha256 "9194630249fea5ccdbb75057921cdb0bb9366aa86e9743d65c18153530458553"
+  url "https://github.com/buildkite/cli/archive/refs/tags/v3.75.0.tar.gz"
+  sha256 "c53961ec6bbe509f10aa41e227a57296602859fa81f31c5700a54c7069206dac"
   license "MIT"
   head "https://github.com/buildkite/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e9b6e907093e05169d60234ea26835b24eebaf5214705dfdfe31c110952b94be"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d183cbb981a276cc509c5c93e62c2c75071d3590e3e742ab04c36e3a18d2973"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d183cbb981a276cc509c5c93e62c2c75071d3590e3e742ab04c36e3a18d2973"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d183cbb981a276cc509c5c93e62c2c75071d3590e3e742ab04c36e3a18d2973"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9c6854aaa096232794895a3d39ca9c6c4c78df3b280e918bc569d16168a7eb7f"
-    sha256 cellar: :any,                 x86_64_linux:      "6863e0fe8c7efa347f1f49d47600691e8af67ae9f9a6537b6e870198524dc4b2"
+    manifest_sha256 "bbeba51fee2f59dcd1f8dd7184733769076c9d157179cfda8f947fed9a5a32b1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9bb8839c982fbca3dbe416b2a5a0552d8c4e47743b591a6782af348afeed57a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9bb8839c982fbca3dbe416b2a5a0552d8c4e47743b591a6782af348afeed57a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9bb8839c982fbca3dbe416b2a5a0552d8c4e47743b591a6782af348afeed57a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cbd46af29f509a92ff3bd61fb51b52d2dc68e71010ac03e84eab95566a9f3a30"
+    sha256 cellar: :any,                 x86_64_linux:      "0f32ea439e0705148c296d805ec2a04f32ea47e62cf2cfcdab12732f8cf3f71e"
   end
 
   depends_on "go" => :build

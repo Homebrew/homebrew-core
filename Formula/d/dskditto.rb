@@ -1,17 +1,17 @@
 class Dskditto < Formula
   desc "Ultra-fast duplicate file finder TUI/GUI"
   homepage "https://github.com/jdefrancesco/dskDitto"
-  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "bb017dea15bcd2a4b5877b33945b299afbfec903e07e75f8f3f0ec43112a0efa"
+  url "https://github.com/jdefrancesco/dskDitto/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "f7fe86b18b007bcd2506d356664574635563c4db14b57980921bedf2856ab118"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3702f1a68798e31a893907bf854a30fd3b4586a20f15b464f387e119468275db"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc3b03b384127ac8ea76b3c4cb94818c0e723b1723c3d73d3adc51ce36d5c53e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec7db1d2e4da9ed21f7ddf628adbb460fac9e6bd2f69688e1d30bbfc48217233"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "891c1d95587e1f64db1457a9248bb39676cd76fd7b86b25593b764c92c1f7797"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9065b44504b537f8c85d979b19cef8788a3a8bd2ff08a487435a545420d7a14b"
-    sha256 cellar: :any,                 x86_64_linux:      "d0623d67f84ec0e3fa537a2a3c405902625436e5793b1060559d9d18a5f1410d"
+    manifest_sha256 "f91f6172cc0b86adff2da36fac104f3bab5c77f6d8c4fdb936a52cea681024fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98266d03e36b0beba5795107543e781e18ba828f4802e37f7ed43dd7a408ec5f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f7b3f44d3375326f892e7e16433de53f4908dae1c2f0902714f24dd703311b5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8af61fd35093119f0885d90e9e5b37dcd98680f590d44128b0ecedb4217e5a78"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "778b63480d5f8265f9780fd0bc0e13cad6d83171ab2e0d22311e0b326c73dcd6"
+    sha256 cellar: :any,                 x86_64_linux:      "489461e6671b96cdfac90206e1da62e92730aabd35c9ce9d66bfab30d6b1aa50"
   end
 
   depends_on "go" => :build
@@ -34,7 +34,7 @@ class Dskditto < Formula
     (testpath/"a.txt").write "This is a test"
     (testpath/"b.txt").write "This is another test"
     cp testpath/"a.txt", testpath/"c.txt"
-    output = shell_output("#{bin}/dskditto --remove 1 #{testpath}")
+    output = shell_output("#{bin}/dskditto --remove 1 #{testpath} 2>&1")
     assert_match "Removed 1 duplicate", output
     assert_equal 1, [testpath/"a.txt", testpath/"c.txt"].count(&:exist?)
     assert_path_exists testpath/"b.txt"

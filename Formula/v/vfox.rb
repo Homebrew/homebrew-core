@@ -1,8 +1,8 @@
 class Vfox < Formula
   desc "Version manager with support for Java, Node.js, Flutter, .NET & more"
   homepage "https://vfox.dev/"
-  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "0ebd9ebd3e2c49f286cde749664b67665849360e193b2f78633223ffe57e5f54"
+  url "https://github.com/version-fox/vfox/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "c4fff681a533705b3bbf7f3a4423b57db66c8efdf5f7ff6f2567186fb99dbae5"
   license "Apache-2.0"
   head "https://github.com/version-fox/vfox.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Vfox < Formula
   end
 
   bottle do
-    manifest_sha256 "4353f6270fef3526fe91108a40ce92501d6f97e81a4334ec9c857529bc7d840e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f7686da7d7d19d26904f0619adcbd6e93be6b0605d9ab12f813a5484633e2204"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c371dc0e90b8e6298d7184d423845d8f5e59fda3d2018a2e0a9c499f2f0762b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a356161e940da69a33a3f3e83d100512387d695d3e3f5ce1758d88a087d4371d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "83a5d50dd4ef89ff06b082520f3720122f6a7af484a229397974e8b6e9e5a33a"
-    sha256 cellar: :any,                 x86_64_linux:      "427ae257cf0a9f737fb11d7ccbbeb37ed21ab75ac85da08258abef3050f829eb"
+    manifest_sha256 "3b2cf1882d2db1a1440008402fbd198b5f338fb42096da58cf9faf999a18bcea"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "179d5c0498fc1e962eef8e020a3ecfd698798a3e52f1ad4026308739f50a509c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "179f3758fa4e619c9b4621366d5a3a3ad2439cf4b394306a7ee3efdcc2f5352f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e75bd63368d825ebc5b56fb5a3b5d8e66d04fb60a317ab872b4377adfc96fcb0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7c6ee3738708e906ed1248430d832448fa89cc1a1c79d2ad9686e7c7fbcc4d5"
+    sha256 cellar: :any,                 x86_64_linux:      "13d22e82683b817460b1cd1ab6d0a3e69d1f5fd022580e26ad13088c7328d6e5"
   end
 
   depends_on "go" => :build

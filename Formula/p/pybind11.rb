@@ -13,7 +13,7 @@ class Pybind11 < Formula
   end
 
   bottle do
-    manifest_sha256 "072d8929763f0a264bcff69a8b76c6350e9d8bfb577d29a0900e4b431a70b321"
+    manifest_sha256 "12d4cba9d14fa36a71b2df0135e9734f942865af2d7998ff7af174ff95f2785f"
     sha256 cellar: :any_skip_relocation, all: "50efc761973bd6d81b9cb1d5dc4c75680edecc65d1ebae73e33e586058e8e82e"
   end
 

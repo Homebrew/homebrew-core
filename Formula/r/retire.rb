@@ -6,7 +6,7 @@ class Retire < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8b34809854fa77760ad621c1a24c067e7330711426e76a808c01be14e5d6c30c"
+    manifest_sha256 "5337249a07bd5b893266f48326c8385254455aba9d10d6be9cd7b6635942479b"
     sha256 cellar: :any_skip_relocation, all: "c2b652ec63bf3295fda5a3b9ff9cd24ce01ed6a96119836186e6a990fad47b28"
   end
 

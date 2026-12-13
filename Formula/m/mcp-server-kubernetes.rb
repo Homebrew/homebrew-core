@@ -1,17 +1,17 @@
 class McpServerKubernetes < Formula
   desc "MCP Server for kubernetes management commands"
   homepage "https://github.com/Flux159/mcp-server-kubernetes"
-  url "https://registry.npmjs.org/mcp-server-kubernetes/-/mcp-server-kubernetes-4.2.4.tgz"
-  sha256 "42f59686bd3b52bdcd67dfee01430e19101e587dc6b7f8d8c379c92f5ab1f9a6"
+  url "https://registry.npmjs.org/mcp-server-kubernetes/-/mcp-server-kubernetes-4.2.5.tgz"
+  sha256 "2a6402035c9c21a04577466059d401e52347940b660cc3bee319d879334f044f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "aab560e3532a6dd29c68ff00a50d3d6e4e1396f4c7182549b115d4c8d5a79658"
-    sha256 cellar: :any, arm64_golden_gate: "e1eead8bcff0eeb9797e15f4348d9419f760be4bb81060b6227f21b91810e8d3"
-    sha256 cellar: :any, arm64_tahoe:       "e1eead8bcff0eeb9797e15f4348d9419f760be4bb81060b6227f21b91810e8d3"
-    sha256 cellar: :any, arm64_sequoia:     "e1eead8bcff0eeb9797e15f4348d9419f760be4bb81060b6227f21b91810e8d3"
-    sha256 cellar: :any, arm64_linux:       "f0c3d426cbcf0aaac8c6f3897efa3fc6da657432086490d03e170ec8b066dfbf"
-    sha256 cellar: :any, x86_64_linux:      "6af8e5470083c40c8c5346568076172155ff7a971429cedb4cb338fd6337a04b"
+    manifest_sha256 "55bc956c30b32baec7d85486fb757a6a0e7ef168fdccc5657de14f80631d43b7"
+    sha256 cellar: :any, arm64_golden_gate: "8be8508c7a18eb1ac242fcc8d9b3974bfdd65300950005a0c772d8c0c62e12f6"
+    sha256 cellar: :any, arm64_tahoe:       "8be8508c7a18eb1ac242fcc8d9b3974bfdd65300950005a0c772d8c0c62e12f6"
+    sha256 cellar: :any, arm64_sequoia:     "8be8508c7a18eb1ac242fcc8d9b3974bfdd65300950005a0c772d8c0c62e12f6"
+    sha256 cellar: :any, arm64_linux:       "b7a50395fbf52530a849fa3f1b6f2cafb44fe41133a550b6badb4f1e0d16d8ce"
+    sha256 cellar: :any, x86_64_linux:      "70f24016286a19601daa19dca80c8a2dea4272d4a1d6e10841393f3d1150fe7f"
   end
 
   depends_on "node"

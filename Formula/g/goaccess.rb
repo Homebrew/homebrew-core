@@ -1,8 +1,8 @@
 class Goaccess < Formula
   desc "Log analyzer and interactive viewer for the Apache Webserver"
   homepage "https://goaccess.io/"
-  url "https://tar.goaccess.io/goaccess-1.12.tar.gz"
-  sha256 "3aef5f6d5061decc6fc4946339b3a61b170bd256f80b4e861194b095df83ec86"
+  url "https://tar.goaccess.io/goaccess-1.13.1.tar.gz"
+  sha256 "52d4ccaecba4d17342f5c2eb7a89f1ba23b3218289d79f598497d0b36feeeaaf"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Goaccess < Formula
   end
 
   bottle do
-    manifest_sha256 "bf5ba8e769f7f449fec66f812993c08dfca9b7f88b7a2f34a84bf74e50c5592c"
-    sha256 arm64_golden_gate: "28598cdadafc44cc2bf2aa8657faecc7feeb1d761090d2e0c5477ad673b4db13"
-    sha256 arm64_tahoe:       "e718f0d4c244e03e9fe8598864e27aa04b12a34b3dd316de308dab48d4700b2d"
-    sha256 arm64_sequoia:     "b8e456822cbc356e0d5cedc96a437947dc1efb83ac3c8a5e7b91f87697c3fcc2"
-    sha256 arm64_linux:       "b6f1e983bcb2a5504ac9dd4f701d872e3096cfe561a54fea598e91aa81afadc3"
-    sha256 x86_64_linux:      "7dce0adedf72e4ad07bc8817dbfe97661ab7ed983631011c5108eef11e8ea309"
+    manifest_sha256 "1675e0fb46acb73d8a0f85ab9f504a5e25d20435658d9629661e25e170367dc5"
+    sha256 arm64_golden_gate: "66c64f018680313ad9758dc56ff73d8f9767a9c22a454b80397fc923eed71eaa"
+    sha256 arm64_tahoe:       "78290245830cad1a1c0cb46746c990027fb68df669f44f5c1779105428fe11f0"
+    sha256 arm64_sequoia:     "b69648df4014f490ca81587814fd3835d5455c40de329179a95dd256f2e9c426"
+    sha256 arm64_linux:       "485ff238c66309794a5f9a6192d290f1b9e8e4b2ed1840f275d502f7b8097422"
+    sha256 x86_64_linux:      "0153eae97a720d00d3a74f7667fdf0c8a9b2930e99aa38d1d3fdd651492b30c3"
   end
 
   head do

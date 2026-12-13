@@ -8,7 +8,7 @@ class Pandoc < Formula
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7a415a517a9942f0032a639b8fb216724abf5b1c74f79026f542fb99e8847465"
+    manifest_sha256 "5d7deac9670c547b2a83ffdf2a3e1b072bec57abb845b813c03718bc7eba198a"
     sha256 cellar: :any, arm64_golden_gate: "db3c668261bdc18566b44f2dcb89a172a0b1e5485b5c72fcf343d2f7d7c2ac8e"
     sha256 cellar: :any, arm64_tahoe:       "6fc0e13edce13abfa4dce87b16793d9fe2e859396c4f59c0f4010cfbc0cec77c"
     sha256 cellar: :any, arm64_sequoia:     "f08452641481cdb0a29e8c5b2029395b32756185153f691094bc857e8f1cbc35"
@@ -27,14 +27,17 @@ class Pandoc < Formula
     depends_on "zlib-ng-compat"
   end
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+    system "cabal", "v2-configure", "--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"
+    system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args, "pandoc-cli"
+  end
 
   def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"]
-
-    system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args, "pandoc-cli"
+    system "cabal", "v2-install", *std_cabal_v2_args, "pandoc-cli"
     generate_completions_from_executable(bin/"pandoc", "--bash-completion",
                                          shells: [:bash], shell_parameter_format: :none)
     man1.install "pandoc-cli/man/pandoc.1"

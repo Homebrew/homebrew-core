@@ -13,7 +13,7 @@ class LlvmAT18 < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "fce56b5777e13f52bc58141a351bae4de2bcd714a96ffbc26492c1f638ecaa32"
+    manifest_sha256 "85341fcfb957960699d911bef8004c5ff86b1d40598429bde495017672c3f576"
     sha256 cellar: :any, arm64_golden_gate: "8695d745db18541547d954d19ac8ede8a2032c3e712ba4470a1937d1c9c6fba1"
     sha256 cellar: :any, arm64_tahoe:       "c1fe00517036c5518e478899177fb505bcc3cc545cb52622057e0a00e5a896b4"
     sha256 cellar: :any, arm64_sequoia:     "196f7ed71ae73b3b857908c1cdc482048e13feffe4698c69ae807f35ecfd7575"

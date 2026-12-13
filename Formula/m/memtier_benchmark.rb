@@ -1,8 +1,8 @@
 class MemtierBenchmark < Formula
   desc "Redis and Memcache traffic generation and benchmarking tool"
   homepage "https://github.com/redis/memtier_benchmark"
-  url "https://github.com/redis/memtier_benchmark/archive/refs/tags/2.6.1.tar.gz"
-  sha256 "355ba99f511a45dc12edbffa963ed186b6a20554ace98dfcd72814565cf6eea7"
+  url "https://github.com/redis/memtier_benchmark/archive/refs/tags/2.6.2.tar.gz"
+  sha256 "61c1f380a398740e99efe0dea14fb4d9c36b2d39cecda7794d9b24530d43f9b0"
   # https://github.com/redis/memtier_benchmark/blob/master/debian/copyright
   license all_of: [
     "GPL-2.0-or-later" => { with: "cryptsetup-OpenSSL-exception" },
@@ -10,12 +10,12 @@ class MemtierBenchmark < Formula
   ]
 
   bottle do
-    manifest_sha256 "ac6c86aa048d0973f6cbf5874a642e2434ff67ba281b7e64a9866600733eb4a5"
-    sha256 cellar: :any, arm64_golden_gate: "6a51da7c122049b5c29d8a4425b45f740923c488757f470a2ce4310901218bf5"
-    sha256 cellar: :any, arm64_tahoe:       "ae40da1fdff8aa72c39fa0758f74ac7d1a0135558f5e6d0082b73b69d394e29c"
-    sha256 cellar: :any, arm64_sequoia:     "a590b1b16b663598a3e20934c6c84d812d7ed7a1531b9317dcb9be32d5f419df"
-    sha256 cellar: :any, arm64_linux:       "6c0bc5141039bccb5399f8d858f91492fee28730bad5c0c4ad79ba08327448ce"
-    sha256 cellar: :any, x86_64_linux:      "daa668a5eb67b043e8089db5cf58ad0d12907a96db6326d38b7af5987a78f17a"
+    manifest_sha256 "f000d27fd0dbd4061f82ddfde11503731fc76cac64060b4df7a8e4775ac6e328"
+    sha256 cellar: :any, arm64_golden_gate: "c8dfc31a8b8fb738e15f008b06dcd41a8148fae6a6b5d150dfc8688f737b44de"
+    sha256 cellar: :any, arm64_tahoe:       "17bc11778aba5911433d83d0d8352b3fc6d15a2b88dda3d7cabd271b753c2635"
+    sha256 cellar: :any, arm64_sequoia:     "422d4423b569e126093abf14d5e434688c84be88dab69e633a3dadd23a092ac5"
+    sha256 cellar: :any, arm64_linux:       "59c434d5695c4b5fa8e1ca29cf428bf217c9a429118aab397dda352ca8bff76c"
+    sha256 cellar: :any, x86_64_linux:      "89adead37cfdc054d114d958e25d5b5486b04236d6b7f9d750cf2b9ffb49bc46"
   end
 
   depends_on "autoconf" => :build

@@ -4,7 +4,7 @@ class Darkice < Formula
   url "https://github.com/rafael2k/darkice/archive/refs/tags/v1.6.tar.gz"
   sha256 "52807d887d60646776110b63543d3845ebe9ed52d3eea44bed7c4bdd95b6575e"
   license "GPL-3.0-or-later"
-  revision 3
+  revision 4
 
   livecheck do
     url :stable
@@ -12,12 +12,12 @@ class Darkice < Formula
   end
 
   bottle do
-    manifest_sha256 "5d5768da6d176eb8e1ffc514a757439c1c883dee12106966f9b9e1cd670ab652"
-    sha256 cellar: :any, arm64_golden_gate: "744a5e14a51612494cf8e3d12309793158b230554e63c7d2ac96363232fb7acc"
-    sha256 cellar: :any, arm64_tahoe:       "7faeeeafe0d8fe698edc5d398ec2352a91724df5bc46f8d1161d918202ed4ef9"
-    sha256 cellar: :any, arm64_sequoia:     "e85c04e13db9d2f29031a5f1113cd39f0ba94bbb9ec9a42d74be052ed590b0bb"
-    sha256 cellar: :any, arm64_linux:       "ea51ebe3e6c6a2e17eb028a5c24346e37525f3d04c048b0d40e403064671becd"
-    sha256 cellar: :any, x86_64_linux:      "0c6ace886ee388b3b94dc0d56ddf7681c1562d305f4c17a7af7c8d0ac0b77519"
+    manifest_sha256 "bfdd5ffa2a726f5b3d58e3db91b7979ed32472f9f19ad3ecd9eca6b97d040399"
+    sha256 cellar: :any, arm64_golden_gate: "3e2ad7ac7851fe290c44dc0ddd56e5cc10fbe1b97a29cde85b9b524506624947"
+    sha256 cellar: :any, arm64_tahoe:       "97caade664f97a8c060a7a73d77ff6dfa85b3ec238236057fd8ec181b8efebbf"
+    sha256 cellar: :any, arm64_sequoia:     "0441a7852c8c5eee8c632d6e914951751bcd745200cc17c92ac0f7a5ded5d1fe"
+    sha256 cellar: :any, arm64_linux:       "c6d36958c48b40c4a7fc12efa6e593208ad93866a0dd9940c1fa82125d4a8753"
+    sha256 cellar: :any, x86_64_linux:      "483b6169faca771fb387d6d51afdd95428b20ee6b5ab89507c803976e54c5d4d"
   end
 
   depends_on "autoconf" => :build
@@ -53,6 +53,15 @@ class Darkice < Formula
     directory "darkice/trunk"
     type :unofficial
     resolves "https://github.com/rafael2k/darkice/pull/216"
+  end
+
+  # Support faac 3 ABI (`faac_params` renames, whole-stream bit rate)
+  patch :p2 do
+    url "https://github.com/rafael2k/darkice/commit/65d7f14c05702d021f1f2e70d51ff5e2fec5454f.patch?full_index=1"
+    sha256 "00e9e73ee41e9bc7cd17fb9d334728f2c25ee0ccaaaa24fc67cfcca5f030390c"
+    directory "darkice/trunk"
+    type :unofficial
+    resolves "https://github.com/rafael2k/darkice/pull/219"
   end
 
   deny_network_access!

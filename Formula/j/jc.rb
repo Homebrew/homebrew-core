@@ -8,7 +8,7 @@ class Jc < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "52461d529c94825f6f131dfba0a3984b3ac189f9c83581a4234cfe7497b3fda4"
+    manifest_sha256 "953e2a92a364efbc1e13b56be0f7ba655fa165511294646dbc50a52c58578041"
     sha256 cellar: :any_skip_relocation, all: "565dd88a98c0333036935935dfa83ac0ebd8bbea63cb0501ca6b80b7cf0982b2"
   end
 
@@ -29,6 +29,8 @@ class Jc < Formula
     url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

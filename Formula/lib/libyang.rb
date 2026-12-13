@@ -6,15 +6,17 @@ class Libyang < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "f34d9ed4e6a32989ba5cdae020e518e3512204bbc70b99d35d279bbbc738bfda"
-    sha256 arm64_golden_gate: "cda40e72aaeca6bcfe1fce5de806d3327822c60219ee4e6ab96791ae10ea10a8"
-    sha256 arm64_tahoe:       "2b2f9e9250633843249a274168940e6103a785691cef820a4da691ee46a19591"
-    sha256 arm64_sequoia:     "0736495a772692d11043f9cbee93372540930db413ef1514fa2c2e0b3ba940e0"
-    sha256 arm64_linux:       "5a2d7b9519e87c08a374be74c4b92fe541c079e1f815812f6d17975403e2f823"
-    sha256 x86_64_linux:      "32000a77ae1eca071c483bb578cf496d581b3d52259fe8eb6e05c48b9ba49f08"
+    rebuild 1
+    manifest_sha256 "680a880b3b4bfdfe59d0f994543cf55c20988e818c8ce2a2cbf92c3d0d3085ba"
+    sha256 arm64_golden_gate: "cf2ed679894c08af63adb4448a097a01d346dc5b02aeed73ba4494e39f704498"
+    sha256 arm64_tahoe:       "282fb843c34bdf5bca16466b0e5c5338ccbb1228387ab227b879513d1cba4ed8"
+    sha256 arm64_sequoia:     "963569741da67086269cde070cbaada0d6f9db65e2e4711deda7cb544b97e5c8"
+    sha256 arm64_linux:       "2048489135cc8a00401299c9a1e96a36aa26542c80291e5461f91bfe78e61407"
+    sha256 x86_64_linux:      "b488a6220b94080db9d069bd41150d80076e33efe0d50cd25f9d047c55d6c461"
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "pcre2"
 
   deny_network_access!

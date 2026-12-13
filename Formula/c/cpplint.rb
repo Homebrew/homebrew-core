@@ -9,14 +9,18 @@ class Cpplint < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "b82b5a73b96b51841de7e46685d7527181c23554ce18978308e29eb2f8e3fdbe"
+    manifest_sha256 "b979510d4a823baa0c46c270485cc1b929b03a981c2fe729f0dc4580a55f8d9e"
     sha256 cellar: :any_skip_relocation, all: "225ee7243776ebb17a4617d5c70a5b925cf4f983d3d68a983f0c0c6a4c7794e6"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
+  deny_network_access!
+
   def install
-    virtualenv_install_with_resources
+    venv = virtualenv_create(libexec, python3)
+    venv.pip_install_and_link(buildpath, build_isolation: false)
 
     # install test data
     pkgshare.install "samples"

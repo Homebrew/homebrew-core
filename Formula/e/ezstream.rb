@@ -1,11 +1,10 @@
 class Ezstream < Formula
   desc "Client for Icecast streaming servers"
   homepage "https://icecast.org/ezstream/"
-  url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-1.0.2.tar.gz"
-  mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/ezstream/ezstream-1.0.2.tar.gz"
-  sha256 "11de897f455a95ba58546bdcd40a95d3bda69866ec5f7879a83b024126c54c2a"
+  url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-1.1.0.tar.gz"
+  mirror "https://mirror.csclub.uwaterloo.ca/xiph/releases/ezstream/ezstream-1.1.0.tar.gz"
+  sha256 "3b6b2292339a4857ce2db6586f15b1f62875f862a43ad5400c53766578b8c10c"
   license "GPL-2.0-only"
-  revision 2
 
   livecheck do
     url "https://ftp.osuosl.org/pub/xiph/releases/ezstream/?C=M&O=D"
@@ -13,14 +12,12 @@ class Ezstream < Formula
   end
 
   bottle do
-    manifest_sha256 "404cc64454a688bf425671dac6dbdd35d3fc93ef23aaa8936e2648dc384dc7e7"
-    sha256 cellar: :any,                 arm64_golden_gate: "5b7bcdc6284937ef3f65169fe75ad58c520b83ddd1db3594ed0b8f29eb2e9948"
-    sha256 cellar: :any,                 arm64_tahoe:       "985d55fee7a55d60c0d2cfa98a71f35e87b1e03272c9ecece67e267e14f53eae"
-    sha256 cellar: :any,                 arm64_sequoia:     "6d75b37759ae3b6c4345e1ed4a137e860919c432e918b68e706937f99c049b90"
-    sha256 cellar: :any,                 arm64_sonoma:      "886d97ef61a1b7cf365634c4c1ffe893cc50242f1cc228e6d22a92f418bb4735"
-    sha256 cellar: :any,                 sonoma:            "9d21015b77c920498b613d65a7467749cb595e76a48358ddd7461cf8c3eb1d13"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "953f775b15e5a138f324c0a65ac9147202c683d4ca3395e3d7718c3c30045772"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ff747b5e7626436d26008c0c4f328e9817e6bf61b78ec187e2dab279cea25029"
+    manifest_sha256 "800f1a01e6eda65d4abde9e7809c57c10b8fce06e227321c91a97e309d225c82"
+    sha256 cellar: :any, arm64_golden_gate: "9dbbae8908379162140e13f056d7b1bf786271b01e07cbd5dda9d2bcfa26d0f3"
+    sha256 cellar: :any, arm64_tahoe:       "df4fc73a53131db5cc51e5fa377cfc2522cc8003c3a36080b2ff4eb518ccb3a7"
+    sha256 cellar: :any, arm64_sequoia:     "e0462a7b69471a5b52dfcd8bbc332dc6c839bbfbc75fff7d6327fafd1c9a8cab"
+    sha256 cellar: :any, arm64_linux:       "4b4200a989f160ddd11c086ab1ac5f735556c516a9060628e4fdb42202d79c78"
+    sha256 cellar: :any, x86_64_linux:      "eefce708e79d5426eeaa655f2692040feb28b41417e6ce3e516761e1460524d2"
   end
 
   head do
@@ -38,14 +35,6 @@ class Ezstream < Formula
   depends_on "taglib"
 
   uses_from_macos "libxml2"
-
-  # Work around issue with <sys/random.h> not including its dependencies
-  patch :p0 do
-    url "https://raw.githubusercontent.com/macports/macports-ports/fa368818e58ecee010bd43f3c08e51c523ee8cf6/audio/ezstream/files/sys-types.patch"
-    sha256 "a5c39de970e1d43dc2dac84f4a0a82335112da6b86f9ea09be73d6e95ce4716c"
-    type :unofficial
-    resolves "https://gitlab.xiph.org/xiph/ezstream/-/issues/2270"
-  end
 
   deny_network_access!
 

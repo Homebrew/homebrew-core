@@ -6,7 +6,7 @@ class Uni < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ee7ee7b32795d0425e53ce68ccd4f9204ccb44c6c822e4bb446f4285d7d7b6da"
+    manifest_sha256 "20a07418b3a11d42891ffe68863ff25d7a0b7b9465adc7afe0b80ac7abece541"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a9b47963c51754df65c9c0c9b2ea8839aac66acd891a7136707a31816caf649"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a9b47963c51754df65c9c0c9b2ea8839aac66acd891a7136707a31816caf649"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a9b47963c51754df65c9c0c9b2ea8839aac66acd891a7136707a31816caf649"

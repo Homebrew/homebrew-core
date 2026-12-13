@@ -7,7 +7,7 @@ class Numcpp < Formula
   head "https://github.com/dpilger26/NumCpp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e6eadea70c93c4b43f39de2e9e9d8b1dd5fc6e49e256310f025cd9b15f499d96"
+    manifest_sha256 "982453e9ab9fab9e744194174dd4f490fc6f7f518678b015c7151cac04a4bc72"
     sha256 cellar: :any_skip_relocation, all: "b898008a21d765e5da50b4090cd789fe2004d60f2785c379e5bc4d3067e8c8f6"
   end
 

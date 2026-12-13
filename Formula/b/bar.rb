@@ -7,7 +7,7 @@ class Bar < Formula
 
   bottle do
     rebuild 2
-    manifest_sha256 "99a05e68a483c55f2ddc1ad724216c280df3dd1e9794220bf19ec555e00978bf"
+    manifest_sha256 "630fa8699aae10de24a5b0a9d8c1982d6594151b84d8ddd77ab9c368c79a5992"
     sha256 cellar: :any_skip_relocation, all: "0bfd47d83744c345b9d102b66f8f7f580757d90ec821789a76364ad8b1cb13eb"
   end
 

@@ -1,8 +1,8 @@
 class Mise < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.3.tar.gz"
-  sha256 "eced06289a2e524e845f7256783ced2ffdfc72fe89a807dd5bcfa8833bef30c8"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.7.tar.gz"
+  sha256 "471e9daa77f14e8cb6da1a5a84af8a48636f64ae3e3a056aa08a8abb8b8f7797"
   license "MIT"
   head "https://github.com/jdx/mise.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Mise < Formula
   end
 
   bottle do
-    manifest_sha256 "7b6d20c77dd6d6165d363c33377674640531cc8bde8ef9a58dd91adb7eab35f3"
-    sha256               arm64_golden_gate: "2e70c4bb5424892361f166ae70129648db6665e714a6680316773e4bb75d497e"
-    sha256               arm64_tahoe:       "dbc8742b81d8d520f338697e2278e416f77dcecba8f53091cf13bbdd04439276"
-    sha256               arm64_sequoia:     "9670cf77c2825dc8016c13fd571e793dc171a9f9cf56d026743c7d4bcea7e63a"
-    sha256 cellar: :any, arm64_linux:       "4ba29fadd07fc982a6ae39052c4c9fd601f6c3caf679a215ffa6958ffa831860"
-    sha256 cellar: :any, x86_64_linux:      "f8c303d80273cbeb9a024ab74ec50aa433c0df33b62ef7d3ffb6c5cdfb817d4b"
+    manifest_sha256 "785ccb40b165e6672846472c117423fe745da4f0c88a36e2f9cbb9a886c58fc5"
+    sha256               arm64_golden_gate: "ec11072a4ca49f5543cd5a07011cfb4b39f521483db92ec5acf9af14f98e7501"
+    sha256               arm64_tahoe:       "3a3371a63dc7273eb82aa7042dd0334532af6ded6a32dcbfa70585c2ab02d489"
+    sha256               arm64_sequoia:     "9abe394151f577cc9d26651f894e725f701070ae30c14b634d9d5d8d7e0139d5"
+    sha256 cellar: :any, arm64_linux:       "0e9648adc127eec9ae6b6ba45d38014e587ffcb35315c0439e81028aeba4c869"
+    sha256 cellar: :any, x86_64_linux:      "a74f7cfc23847c843001d6d93b312831af2b9b85028644fa5b68bb1938263ab2"
   end
 
   depends_on "cmake" => :build

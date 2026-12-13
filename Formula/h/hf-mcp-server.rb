@@ -1,20 +1,22 @@
 class HfMcpServer < Formula
   desc "MCP Server for Hugging Face"
   homepage "https://github.com/evalstate/hf-mcp-server"
-  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.3.tgz"
-  sha256 "157ea73ba3b8d3cd731d21e07e8ff68a9d5776e95913ca1d5bb8640ab4ea1c67"
+  url "https://registry.npmjs.org/@llmindset/hf-mcp-server/-/hf-mcp-server-0.5.7.tgz"
+  sha256 "8ba7dd2ce3bc4fc46d27658cca5e522af9b10fe78b6d92d408469a4b8ac4177d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "451425bbb57b1ad72253e007f9757513b5ecb0bccd2434a0bf6db8fa8e81788a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "531268bcffe21b1d9718cb81450fdefd349282b78b561ba29e456e7b30dcbef7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e595714c04581f19f5f848ea4d6f9a8493fe1b72815e61ff414d250505ec0401"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e595714c04581f19f5f848ea4d6f9a8493fe1b72815e61ff414d250505ec0401"
+    manifest_sha256 "44e11776da9623ab264c8ea9a24b439e3c46d200b3b7f1a981d6266b8766033d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98a64d10f493f24a5c28b04561ed6ac7e65b377805edef662be330c17b9cda29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98a64d10f493f24a5c28b04561ed6ac7e65b377805edef662be330c17b9cda29"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98a64d10f493f24a5c28b04561ed6ac7e65b377805edef662be330c17b9cda29"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c6723c2f8a9728fa1481e110c3a0a07eac17dbf9b7b13911b43d9c7181f1443"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3c6723c2f8a9728fa1481e110c3a0a07eac17dbf9b7b13911b43d9c7181f1443"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

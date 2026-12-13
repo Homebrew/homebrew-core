@@ -7,15 +7,15 @@ class Klee < Formula
   url "https://github.com/klee/klee/archive/refs/tags/v3.3.tar.gz"
   sha256 "baa73ad3d4bc345d28434c9aa54c639bfb504cd71c26852d1da1dd7cb22bfb48"
   license "NCSA"
-  revision 2
+  revision 3
   head "https://github.com/klee/klee.git", branch: "master"
 
   bottle do
-    manifest_sha256 "51b41c3b76e0993e09ea222e2c7aa370bd55582a55a3c58e550e5ca6bb7d2635"
-    sha256 arm64_golden_gate: "c1c591802a460aceae21559f6967749fad07b7fecd1168c090181fb3c271e4a6"
-    sha256 arm64_tahoe:       "9b9d55f472d672d42a84f074c2601faccc3e8a9f4c2dcf564875a5b40f2eb46d"
-    sha256 arm64_sequoia:     "36dbb1977c48ad8e5825d22f152ab0ff2360647890d3361c1a7891ed4323684b"
-    sha256 x86_64_linux:      "243875b84465be8b9b8c963a07d446f1c9eea4845b31c39c18b1d2970ff1c06d"
+    manifest_sha256 "bb214dfb249c747c1eae3703c55bf002df24619a9c64dead49f202bf08568712"
+    sha256 arm64_golden_gate: "cff70b24cbc1bd4c69d47a7799298e0d8490dfca28e857b1945e28e861756e80"
+    sha256 arm64_tahoe:       "b7b4d02e9c627a9421d2ccf030735328741ae23cc4a04e35781152aa9e8b084e"
+    sha256 arm64_sequoia:     "fbf067820b04d25c4b1087b58edbc7b7e45d02a7c318fa3bcc44d7e7e3d9b1ed"
+    sha256 x86_64_linux:      "03c1567fed945009212dff624f4bbad426d554f101eb46539d68c9cca356f7e6"
   end
 
   depends_on "cmake" => :build

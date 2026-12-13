@@ -6,7 +6,7 @@ class Nrpe < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "7820c141b6f32b99fc874f7ff1c4d702b1e4b23e868ed83c50040e332cccf045"
+    manifest_sha256 "67ead533100fe2313b2d51292371129a71d0171cfedf78750e0c198acdbe22ab"
     sha256 cellar: :any, arm64_golden_gate: "53a9deab35083b2965d61f1984df70dd46f845bad0fec3b9d7758d7b69ac6fa0"
     sha256 cellar: :any, arm64_tahoe:       "573e537c720f51d9d7bc3c35100c0f89366369199194aab434bdace272f1486f"
     sha256 cellar: :any, arm64_sequoia:     "039145ca0194d851d6f147b2b0538be03ffaee183772b2745cd4981556e387ed"
@@ -63,20 +63,19 @@ class Nrpe < Formula
     cp etc/"nrpe.cfg", testpath
     inreplace "nrpe.cfg", /^server_port=5666$/, "server_port=#{port}"
 
-    pid = spawn bin/"nrpe", "-n", "-c", testpath/"nrpe.cfg", "-d"
-    sleep 2
+    with_test_process(bin/"nrpe", "-n", "-c", testpath/"nrpe.cfg", "-d", signal: "SIGINT") do
+      sleep 2
 
-    begin
-      Timeout.timeout(1) do
-        TCPSocket.new("localhost", port).close
+      begin
+        Timeout.timeout(1) do
+          TCPSocket.new("localhost", port).close
+        end
+        pid_nrpe = shell_output("pgrep nrpe").to_i
+      rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Timeout::Error
+        flunk "nrpe did not start"
+      ensure
+        Process.kill("SIGINT", pid_nrpe) if pid_nrpe
       end
-      pid_nrpe = shell_output("pgrep nrpe").to_i
-    rescue Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Timeout::Error
-      flunk "nrpe did not start"
-    ensure
-      Process.kill("SIGINT", pid_nrpe) if pid_nrpe
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end

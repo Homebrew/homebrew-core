@@ -1,18 +1,18 @@
 class Levelrail < Formula
   desc "Command-line client for the Levelrail self-hosted deployment platform"
   homepage "https://levelrail.com"
-  url "https://github.com/glincker/levelrail/archive/refs/tags/v1.5.20.tar.gz"
-  sha256 "b4941f1fb547aee815a01e1e7e820ecc66ea603f903315d253b28cf901c7d7e6"
+  url "https://github.com/glincker/levelrail/archive/refs/tags/v1.7.3.tar.gz"
+  sha256 "74f59b0c2155913a3c61214a50bfa4c949adafce33c551ae52b3c2d1a54e9013"
   license "Apache-2.0"
   head "https://github.com/glincker/levelrail.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d3e4bf7c84b776a0b257d60ad527e199e90de0d7734dd5f18fe1a8ff3298e849"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3157110482f8145c73117f81456b3b507ef18235af750cb9b4578088e0c5c897"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3157110482f8145c73117f81456b3b507ef18235af750cb9b4578088e0c5c897"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3157110482f8145c73117f81456b3b507ef18235af750cb9b4578088e0c5c897"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9394db2cfbf688de852c75eed427e0c835927ef3a27b3d79faab2e7e4278c042"
-    sha256 cellar: :any,                 x86_64_linux:      "64588d3cb7db99d4cf6acc1b032424eb246df64e3753c0fd800952c793d7fc9d"
+    manifest_sha256 "0e6bdecf0611f513e297db32d0eb5d10e6a6fec8ebcf4434b9c338bfad1495f8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e6cea711a06c277962f72cb45683452c39ba186f9af62fd1052d496f9550d18"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3e6cea711a06c277962f72cb45683452c39ba186f9af62fd1052d496f9550d18"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3e6cea711a06c277962f72cb45683452c39ba186f9af62fd1052d496f9550d18"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "246780029a4c7c14a40f388a8d1e3654947bcab28589e0d0017854a24d59ea8e"
+    sha256 cellar: :any,                 x86_64_linux:      "38bd01fed4cba322139268584d11726cced57308880837332a24033ad9525394"
   end
 
   depends_on "go" => :build
@@ -24,12 +24,14 @@ class Levelrail < Formula
   end
 
   def install
-    ldflags = "-X github.com/GLINCKER/levelrail/internal/version.Version=v#{version}"
+    ldflags = "-X github.com/glincker/levelrail/internal/version.Version=v#{version}"
     system "go", "build", *std_go_args(output: bin/"levelrail-cli", ldflags:), "./cmd/levelrail-cli"
     generate_completions_from_executable(bin/"levelrail-cli", "completion")
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/levelrail-cli version")
+
     (testpath/"compose.yaml").write <<~YAML
       services:
         web:

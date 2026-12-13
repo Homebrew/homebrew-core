@@ -3,19 +3,18 @@ class Beets < Formula
 
   desc "Music library manager and tagger"
   homepage "https://beets.io/"
-  url "https://files.pythonhosted.org/packages/b0/5e/ad1f57f5de4846e7b274f2fa3b9df4dd7a641cb35bf047698a99b5179279/beets-2.14.1.tar.gz"
-  sha256 "b25dc7bf8ed093d8b6e043e88013736902c1082c958b81a598af5db5275539a5"
+  url "https://files.pythonhosted.org/packages/bd/ac/11d73d5dec2255bf4eeb6dbdecd80b6f14578c89f7d0f47b7484961b5501/beets-2.15.0.tar.gz"
+  sha256 "667ef8da61e2ca3c61ecfeac7bed6312d1576449f5c984f2156fbc3586202f32"
   license "MIT"
   head "https://github.com/beetbox/beets.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "37ab50dd89d8a209ab824a383f74b32f56e446f4cda07e0198abb28d7cff2a38"
-    sha256 cellar: :any, arm64_golden_gate: "a4cc5e3c46f4e3543baa14023dadee80beb67d1e097a81de17f7c5f5921a158a"
-    sha256 cellar: :any, arm64_tahoe:       "3c1713c9bf78c79d738adad1d4518e38783775143022d9b2cd86c7fcb20e11d2"
-    sha256 cellar: :any, arm64_sequoia:     "1d9ebce6310a960ca48ac9543a3b1d219d70c2fb91b6747523cc04a566499bed"
-    sha256 cellar: :any, arm64_linux:       "4b9566fa7646da01dd59e06860e4a3fe673bd1b4093c5a19f307e04eb9403f16"
-    sha256 cellar: :any, x86_64_linux:      "72a2c56784dc19a32cafbc4bb6e05a952aaee388e65582657dc2bf0532ff9490"
+    manifest_sha256 "f2e62aeeba738dbff9a60b8e6f79616926c988f5b1911eb884be271b24ea8467"
+    sha256 cellar: :any, arm64_golden_gate: "f5e306d198b1f4be6477b6c9f59495c97c308dc10ac9ee4247f41289b706df4f"
+    sha256 cellar: :any, arm64_tahoe:       "1454c7912254f1c5d12e8fa2fa431a68d1c83e8f3dbd6495b992406882d22b36"
+    sha256 cellar: :any, arm64_sequoia:     "53f648d8b900512750cbbfae639679f6d5bf0341f1b3998672fa7bfc6f085160"
+    sha256 cellar: :any, arm64_linux:       "f95fec86f32c5e3dc080d00c2204aea4ab9aa4fc6d39f5aba36f47a592114ab3"
+    sha256 cellar: :any, x86_64_linux:      "06aab65f66c25d1bfc33aca0d2313b25a44f89cce02251694d1a7cb67ba1685b"
   end
 
   depends_on "cython" => :build
@@ -29,13 +28,13 @@ class Beets < Formula
   pypi_packages exclude_packages: %w[certifi numpy]
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/e5/3f/143b048436775b0f76ac3eec145c019e8173ccc2885c8f20319b996d5e83/charset_normalizer-3.5.1.tar.gz"
-    sha256 "6117b84ea48435e5356dc737f5121485c30920ba43375fa7b434fd753df0eac3"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "confuse" do
-    url "https://files.pythonhosted.org/packages/98/45/3ad821336a7953a2322e7e2d062488cfe179748725e5165117151b88a121/confuse-2.2.1.tar.gz"
-    sha256 "8e7600c3261852122eb5f17b24b06ab8e5437b21d6224853c1420c38ac469d3c"
+    url "https://files.pythonhosted.org/packages/03/6a/e5d29ede8bbeceee09be1f23659ca321d0bd1c1b4449063a709e97bc3d38/confuse-2.3.1.tar.gz"
+    sha256 "b51cd33c36319cf8ab4bade81d16df3e7135af01ffa3f51a60e131b9d5156cd3"
   end
 
   resource "filetype" do
@@ -44,18 +43,18 @@ class Beets < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jellyfish" do
-    url "https://files.pythonhosted.org/packages/0b/14/fc5bdb637996df181e5c4fa3b15dcc27d33215e6c41753564ae453bdb40f/jellyfish-1.2.1.tar.gz"
-    sha256 "72d2fda61b23babe862018729be73c8b0dc12e3e6601f36f6e65d905e249f4db"
+    url "https://files.pythonhosted.org/packages/b4/61/24eaae3dc47f3d3e2019b230439655db73b320fe7fac6a822e5243a3e25a/jellyfish-1.3.0.tar.gz"
+    sha256 "fd77ba8e1c9835d2c56b11bde6765380cbcac333037974c4ba4b60092c383212"
   end
 
   resource "lap" do
-    url "https://files.pythonhosted.org/packages/f1/ae/5cc637c2e5158b7dcf1a9744d33b11dfc21d9309931169402f573e4d1ee3/lap-0.5.13.tar.gz"
-    sha256 "9eff7169e3ca452995af0493cc20d35452c4bfd06122c36c06457119ffbd411b"
+    url "https://files.pythonhosted.org/packages/e7/57/acf44b2f4be1f25eb1c8d07586ea07cfd27f5a6bc95daa7a59f9784bba32/lap-0.5.14.tar.gz"
+    sha256 "06488beb256649a291dc1d8bbd11920c8dc70c3e61057645f68131c479a2a549"
   end
 
   resource "mediafile" do
@@ -69,23 +68,23 @@ class Beets < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/58/b9/8adc4e1b422b27fd88540ec7bf1f406f77ef393ec070e26fc430e914cde8/platformdirs-4.11.9.tar.gz"
-    sha256 "e2c66a8d384596cd98e3c4aea2d761df7bac95d9d8a2cc3946daa8cdafdaebc1"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pyrate-limiter" do
-    url "https://files.pythonhosted.org/packages/62/43/48693393af06b9fffbaea6bb8fe03be3c3f17be5d1423dab347d1aad1dde/pyrate_limiter-4.5.0.tar.gz"
-    sha256 "098345fff3a52b84dee9bcf6973f184c8b3ef8d34e1f4f781ac0773e3984598b"
+    url "https://files.pythonhosted.org/packages/c0/6b/e7b8b1068c86bd9bc4397b80a0e89a0890706a8441c76df118afac17972e/pyrate_limiter-4.6.0.tar.gz"
+    sha256 "9530258e021193e776ff348a95106c88569e033fa43248e5fc484959ae9d4b40"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do
@@ -116,13 +115,8 @@ class Beets < Formula
   allow_network_access! :build
 
   def install
-    # TODO: Remove when jellfish supports python 3.15:  https://codeberg.org/jpt/jellyfish/issues/237
-    ENV["PYO3_USE_ABI3_FORWARD_COMPATIBILITY"] = "1"
     ENV.append_to_rustflags "-C link-arg=-Wl,-undefined,dynamic_lookup" if OS.mac?
     ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)
-
-    # Allow python 3.15
-    inreplace "pyproject.toml", 'requires-python = ">=3.10,<3.15"', 'requires-python = ">=3.10"'
 
     without = ["lap"]
     venv = virtualenv_install_with_resources(without:)

@@ -3,13 +3,13 @@ class GlobusCli < Formula
 
   desc "Command-line interface to Globus"
   homepage "https://docs.globus.org/cli/"
-  url "https://files.pythonhosted.org/packages/4d/c6/0b0f5482eed6600e3110e41298bea7982fec708910401f2d0b74f18ffff6/globus_cli-3.44.0.tar.gz"
-  sha256 "44881798eeeff7c41a56997c48c7d0de4ba9ac3149cbdd5125f4dfea43d6375a"
+  url "https://files.pythonhosted.org/packages/a8/59/fd5d6929478165fcc238e14cf8a8c5039d388e542f8c9767c4fc4544d6c7/globus_cli-3.45.0.tar.gz"
+  sha256 "25a7d4eb561903796c9ab717a1bcf058b3a1af19f91c2a9c948fcbc8927889a7"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "29761dba6b86388dd4b402553e4d33a94c7161c940254d62757410cad696e5cd"
-    sha256 cellar: :any_skip_relocation, all: "89ca8b216e03917813554bbda7b4e3d27ae22e6a7fee9478d9a61beb06d4a939"
+    manifest_sha256 "efd8b7fe701c1778e63ea831243ba494e88b83bbd5ba036bfee0cde977fd6910"
+    sha256 cellar: :any_skip_relocation, all: "41211ab866b15f39d16f8e69e00fb09c5980c4b9bb88de94ff56cf25a35f1519"
   end
 
   depends_on "certifi"
@@ -19,8 +19,8 @@ class GlobusCli < Formula
   pypi_packages exclude_packages: %w[certifi cryptography]
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -34,8 +34,8 @@ class GlobusCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jmespath" do
@@ -44,8 +44,8 @@ class GlobusCli < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pyjwt" do

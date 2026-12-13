@@ -12,7 +12,7 @@ class NodeExporter < Formula
   end
 
   bottle do
-    manifest_sha256 "64d33f182871b694a39598fbada6a464f9ef962c232bd5310c468d52feadf01c"
+    manifest_sha256 "2b1a19dc4c10d60d076bd237e3bc8e0beb5a4407c32644856e482a951ed5a0cb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "702964d827c7ca970e073f3e0681c3e1b902f785067e3df0bdc826d7485c6a26"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "13b1fdde02ad167e31075517222295e2848dff26061d2041f27abab36e6fa5c2"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edeaa3b350ca40d43b40aede00fca2b4e64b4e2f9b9564470f2b95b49b3ff7f9"
@@ -62,8 +62,9 @@ class NodeExporter < Formula
   test do
     assert_match "node_exporter", shell_output("#{bin}/node_exporter --version 2>&1")
 
-    spawn bin/"node_exporter"
-    sleep 2
-    assert_match "# HELP", shell_output("curl -s localhost:9100/metrics")
+    with_test_process(bin/"node_exporter") do
+      sleep 2
+      assert_match "# HELP", shell_output("curl -s localhost:9100/metrics")
+    end
   end
 end

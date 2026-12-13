@@ -14,7 +14,7 @@ class Basex < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "70ca45a90d7625960814ae67e150fc2d45ccadb14b575e6a09488f8941fdc6fc"
+    manifest_sha256 "c26456d99617686b584777f95697c83b7a10524be12d2a8b346e2613c71affa1"
     sha256 cellar: :any_skip_relocation, all: "7e0b2d0fd153d90a266ad1444f60bc209dc603f09d25ef81328cc9b4988649b9"
   end
 

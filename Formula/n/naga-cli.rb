@@ -1,18 +1,18 @@
 class NagaCli < Formula
   desc "Shader translation command-line tool"
   homepage "https://wgpu.rs/"
-  url "https://static.crates.io/crates/naga-cli/naga-cli-30.0.2.crate"
-  sha256 "473dda3f32f3e73239cc348210f8ad88e52995749f0a7c0ce14093039534b140"
+  url "https://static.crates.io/crates/naga-cli/naga-cli-31.0.1.crate"
+  sha256 "ed47d7828abc152e46ce1d3f82384aa32e4ff1fc1d497455bb7edd93bf7011b0"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/gfx-rs/wgpu.git", branch: "trunk"
 
   bottle do
-    manifest_sha256 "529bd33070924ca87e334e06aaec8fcab1fcccc9721f3372311182fe6e7af052"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "61a51981367ac9e931239f66cb5421b57e25806704666d95213e8b6ac8b39d83"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "18205ddf1be0fd9c7bad1c3c34d7207ea6a89b47d67bbdbfc528424d5048354e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef305a85f7f190f0f4efffb01db7bf6cd5e38971feddd0d4ad05583e34288371"
-    sha256 cellar: :any,                 arm64_linux:       "e7bd8696a3360ca017ee16c2ddc4bd5af148f02c91e089b98964ae2baaac5957"
-    sha256 cellar: :any,                 x86_64_linux:      "4788bac76c22dbb75b2c707ef302d351dcb415d7f2e40bbaf46d264820d67daf"
+    manifest_sha256 "c96933c7851c10907de24f13afe83f84f27a51dbbb7b50069a8971dad4d5d7e4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e099102e7dcef20e7499de13ea394533dd2a0c39dcae60e81c843b3b4909e8c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e89f4ce361f61fd11c2be367b595b3a6cb4c3c9f9b23d715b9c6fc9f20ec234"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf116856ba2b62dc391953dda3f1c18f53aac0261747d3ee2f7d8e30912b6821"
+    sha256 cellar: :any,                 arm64_linux:       "5b5fdef24fc2d2e70301fd2688b7df660bc48e50cabbeddf51263b075bb9eaf9"
+    sha256 cellar: :any,                 x86_64_linux:      "610aba08dc850f0e1767e928a948cbbe0c111a38210a0c34d73001798801e9f2"
   end
 
   depends_on "rust" => :build
@@ -50,7 +50,7 @@ class NagaCli < Formula
     system bin/"naga", test_wgsl, test_out_wgsl, test_out_frag, test_out_metal, test_out_hlsl, test_out_dot,
            "--profile", "es310", "--entry-point", "derivatives"
     assert_equal <<~WGSL, test_out_wgsl.read
-      @fragment#{" "}
+      @fragment
       fn derivatives(@builtin(position) foo: vec4<f32>) -> @location(0) vec4<f32> {
           let x = dpdx(foo);
           let y = dpdy(foo);
@@ -105,7 +105,7 @@ class NagaCli < Formula
 
       float4 derivatives(FragmentInput_derivatives fragmentinput_derivatives) : SV_Target0
       {
-          float4 foo = fragmentinput_derivatives.foo_1;
+          float4 foo = float4(fragmentinput_derivatives.foo_1.xyz, 1.0 / fragmentinput_derivatives.foo_1.w);
           float4 x = ddx(foo);
           float4 y = ddy(foo);
           float4 z = fwidth(foo);

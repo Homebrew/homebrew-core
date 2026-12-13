@@ -3,18 +3,18 @@ class Jupytext < Formula
 
   desc "Jupyter notebooks as Markdown documents, Julia, Python or R scripts"
   homepage "https://jupytext.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/73/d5/b3bea5a85c57f79affd632b1a844417dc3f99063a99463f1a725b8c6c4a1/jupytext-1.19.7.tar.gz"
-  sha256 "5d440c437d7784edee1b2ff3a652420164c30f110cd8441189dfc2df766fde68"
+  url "https://files.pythonhosted.org/packages/56/d9/fd8050d6a8a0a7ddbbfe4eba46fa82328ca40f751ddb4834aaa8472c13e0/jupytext-1.19.8.tar.gz"
+  sha256 "ba399ad73f3e25800852c58c70abebf97f1ff3d737a7a967e52724ca2fc73716"
   license "MIT"
   head "https://github.com/mwouts/jupytext.git", branch: "main"
 
   bottle do
-    manifest_sha256 "334b675dc2ae1298f7bff8c0047424a2c48149297cb44fbddebfc405b6525674"
-    sha256 cellar: :any, arm64_golden_gate: "78cbbe1bb9999eb7b16c0e56edc5844497ffe2fa1a4cb37b72d5ec9db8c0bcc0"
-    sha256 cellar: :any, arm64_tahoe:       "0174613267898c5c953dcd4bd53f16415f62a1ce0891aa8fa12ea340c20e411c"
-    sha256 cellar: :any, arm64_sequoia:     "b8c1f1510d58f2ff19fe558fe8c1175120114034a389f6ad427564ad9044e0c0"
-    sha256 cellar: :any, arm64_linux:       "cc847f3940604ae1061f8583d1ecdec10e1a05b98599bc2d36ee4d521b02adac"
-    sha256 cellar: :any, x86_64_linux:      "ce9751a1a8c1e0033cf04772ba760d2216ea6960c6a26366076d492f5e951dca"
+    manifest_sha256 "5c1ba432ae6c5d1c42856bf40dc39d60ec473f0c074c3fc856ff1327c4999ff8"
+    sha256 cellar: :any, arm64_golden_gate: "00a677aa20a3032cc8d401202f00769ff46e9bcb0be95c317e8ee7fe8d5d2eb4"
+    sha256 cellar: :any, arm64_tahoe:       "597d8fba9f5b8ff574e86728df26efd03eec08eaba901bd418b53124b368e9fe"
+    sha256 cellar: :any, arm64_sequoia:     "32a960afb1c8a92bfe137736fabc314020f641e1172521ffde8577e22d070462"
+    sha256 cellar: :any, arm64_linux:       "ebaeb33c7fa1aa35c4a7e8c8485595ef49873a25f8d39e6957e9ffa2c5ee46de"
+    sha256 cellar: :any, x86_64_linux:      "e855b966954a0c120993850cfd9414443a1e4bdea7989f8d87b27d137b4f7829"
   end
 
   depends_on "libyaml"
@@ -69,13 +69,13 @@ class Jupytext < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/71/18/0b0d99f5bf164f04a7a9534c3dbdbe4d5fd2b382667685ad40c192c4d3d1/platformdirs-4.14.8.tar.gz"
-    sha256 "96893d686e84e9e6f358a9ea41a8de544df66dbf2ba6cda250e7dc73acf85b9b"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pyyaml" do

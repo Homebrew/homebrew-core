@@ -6,7 +6,7 @@ class ActionsUp < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f75dc3d87432fcd7e624a28faaab57ef8c778ab03c8b34b647bb050033f89677"
+    manifest_sha256 "379799c1dd7df0f4af9fec7dd567e6a1f52568afc156a1d6faaa36b6168845ee"
     sha256 cellar: :any_skip_relocation, all: "3cba487166123ee1c0a56ec58113367d3571eb6208ec62ce163f0469bf8a41f7"
   end
 

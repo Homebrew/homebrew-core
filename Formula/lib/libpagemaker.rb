@@ -11,7 +11,7 @@ class Libpagemaker < Formula
   end
 
   bottle do
-    manifest_sha256 "ab0f23cc8d69058fcb2918f531f9706b3213610b6b3e5da42344f0fcd71fd0cb"
+    manifest_sha256 "003b1033593a30fbbc77466cf267e51f627f4ca9952b2834bfe720df38825f61"
     sha256 cellar: :any, arm64_golden_gate: "b7af0cf455c59a651b1e6ef8c32d291bd397354d67e65b7d56ff7fb898587d03"
     sha256 cellar: :any, arm64_tahoe:       "324d71173cf90d87141d4a59ac2b2c61b997791c1ca00a45a1730d4548609ead"
     sha256 cellar: :any, arm64_sequoia:     "2cc3bec5517d68a7e38efba0d9ee1b32af7668689aa031857d63684582ffbf3c"

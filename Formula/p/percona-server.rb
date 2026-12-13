@@ -1,9 +1,10 @@
 class PerconaServer < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/source/tarball/percona-server-9.7.2-3.tar.gz"
-  sha256 "df8dee9cdcfbb57c65aae864e6878aec43bf841c28b5c1fba60a12237351a053"
+  url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/source/tarball/percona-server-9.7.4-4.tar.gz"
+  sha256 "ff701158fdc707697f5af43865bcbfb9679dd5e5802c84d086e9adf0f2d13741"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -22,12 +23,12 @@ class PerconaServer < Formula
   end
 
   bottle do
-    manifest_sha256 "927c57e57fa52ddea44aaeda5a7511da8048339375722b0e60e2395173c0cbb2"
-    sha256 arm64_golden_gate: "ae0b47be8e9d412638196a528c6dd4d5eb4e08bcdba5c720d589b6582177e87c"
-    sha256 arm64_tahoe:       "9566af6e35a5cc63a3f77b9d51839c378cb3499fc972e31405d7d05b5fb776f1"
-    sha256 arm64_sequoia:     "008c4b37d4438429890b6bfce865c65eb8c8077d86b280530d3208a33b445ae0"
-    sha256 arm64_linux:       "0b6251e0a59c5301a227c25cfa1db0ffeaafa1869c078595c98c39ddc0567422"
-    sha256 x86_64_linux:      "99b048a80b3190dce683d21571c294314766fbf90f978824604f255f9a346555"
+    manifest_sha256 "030268faf36c6ee561a4a04a6a860d41a6ad553c95653cad091991249a00cb46"
+    sha256 arm64_golden_gate: "049d2ace764500d6cf6f0c9abb168c97b1e72278aef64e51277a7808c43000a5"
+    sha256 arm64_tahoe:       "0b95e2405b62eece62ca816d26c353dec73b79e5f217cec3b6ebb62e472f7ede"
+    sha256 arm64_sequoia:     "779da6cebe0bf746c0a3cd1f1b9916585a83431adc71f99e961f4ef205143316"
+    sha256 arm64_linux:       "8c47023c67f032ef6b7bcd4f68523eb103d1baf39654a25677e43bd33fccc92b"
+    sha256 x86_64_linux:      "67661bf6b70aa65e5deb2955e2b4e49310ddbac551fe08dd13edafd931475f5e"
   end
 
   depends_on "bison" => :build
@@ -215,14 +216,12 @@ class PerconaServer < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

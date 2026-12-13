@@ -1,19 +1,17 @@
 class Geni < Formula
   desc "Standalone database migration tool"
   homepage "https://github.com/emilpriver/geni"
-  url "https://github.com/emilpriver/geni/archive/refs/tags/v1.3.3.tar.gz"
-  sha256 "4b12e63bf71e283381d923f108f1a48e52fe7e16ffcb21a082d2deb89e74e023"
+  url "https://github.com/emilpriver/geni/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "2a57169850dded856604ff39f58e935b8678cc59b4d29be116a53557dc040d4a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "51ed650826cde0787dac28184373016b7e5fb6e14aeeb68027248067978651ee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de84d7ff790a008d13c04f382f4784c25dc4b5a1e1427dee42e64aa27c796b6e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f7507ca58394b9a0e014e3323d773b358aab04c262c39a6ea599a539606b2b1a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4eb0295124e7ae440c6bbc75b6a262d843c2f71fa3b33987b085a069440a2c39"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2798f5808f864aba80bb68e79e07533f09d054a746dfa102cdc536a49c2ad2c4"
-    sha256 cellar: :any_skip_relocation, sonoma:            "e65489dbe80063cd87240ac08824e653120e8e7e053f9ac3daef3e8c06116298"
-    sha256 cellar: :any,                 arm64_linux:       "c5aaabdd9522376af256a022020b1a27df4db219ca19157743241d1340d222db"
-    sha256 cellar: :any,                 x86_64_linux:      "08599be811efc494b33ea7a712da82fa949f10a2d2c56bff7309afb11b76fcf6"
+    manifest_sha256 "1c89accf4af8e4ff085a43f3173cf835d871ed1519dd88f4b13d2e44edf7db3c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f85de71d95f1e2196dd5ff7a9aa8112e6fdeb7ab772e43d8f582225330d2eff5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e898ce6d76bbaed220dadc127b92eff4c3126248945cafd4aebbc4fb300fd85"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "22471864ad6f91e46e18242dbc9656cb9bd850a42b9ddc1fb3244f91880216d9"
+    sha256 cellar: :any,                 arm64_linux:       "f4a8b10ef011dd62fd754be9e7e120658f5e148f3c148227e00031b8292b8b71"
+    sha256 cellar: :any,                 x86_64_linux:      "d8190253211cbb35a9138c8aca8f2c3120e6a4639d7af89c6b479b36a3e741cc"
   end
 
   depends_on "rust" => :build

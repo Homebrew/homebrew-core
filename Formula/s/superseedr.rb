@@ -1,18 +1,18 @@
 class Superseedr < Formula
   desc "BitTorrent Client in your Terminal"
   homepage "https://github.com/Jagalite/superseedr"
-  url "https://github.com/Jagalite/superseedr/archive/refs/tags/v1.0.17.tar.gz"
-  sha256 "f3d0f61aa910631d03f3cc649a8f7f80a5d838618902d5cd3e2bd577b330922e"
+  url "https://github.com/Jagalite/superseedr/archive/refs/tags/v1.0.18.tar.gz"
+  sha256 "688bb9ffe87b3cfcd7f5a6769ac4d2d175cff8c3011f4d36e50d9b48b89092a7"
   license "GPL-3.0-or-later"
   head "https://github.com/Jagalite/superseedr.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d4cd8b075a63d6f5421cdb441bc675444a4e436f6ab236f1cde80b76de4c0c76"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2be13009e012232ed9c3d317919030a86618f66d6e6b9d63a3387a8fd2ac127"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d07c73721cfe6ede7e452f0f1cd64629b1af2ecb4dcf4a91309ecd61ca09fce6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f72c7b38c20f1cff1e8cd632ec4c0c54798d16365401225935feb618990294f3"
-    sha256 cellar: :any,                 arm64_linux:       "de744245fcd34868bce5346fc2b81466418ab96f803b69e0358dc3a9c1da3dd6"
-    sha256 cellar: :any,                 x86_64_linux:      "1f6edf8787e272a15d23881e781f42e3b55f3ea2d3a36c34403d8fead912ec00"
+    manifest_sha256 "aaa17741aadac84ae3149d1ed616aa2494dfbc5f7d8f0886a1aced36284583c9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f95fe51e49ec078853f94e8de051612a086fe6682bb81f64913e40307404ff41"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4937b3161a43fc679cfc37f6e2e5446faff38edd5029eeab316115fcdf222dc1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f3d4a4b54d7fa153dfeb2be9a551bc27f394942669c8edc67aa9c9bcdfd50f94"
+    sha256 cellar: :any,                 arm64_linux:       "2125be40c91d67dec104e20739663576d78984ba5e96c2936ce66c961e60018a"
+    sha256 cellar: :any,                 x86_64_linux:      "b69387c5b989599e104c98a5d778904f5286e75b0e40a71a035309f671955890"
   end
 
   depends_on "pkgconf" => :build

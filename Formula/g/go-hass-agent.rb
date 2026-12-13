@@ -1,17 +1,17 @@
 class GoHassAgent < Formula
   desc "Native Home Assistant agent for desktop/laptop devices"
   homepage "https://github.com/joshuar/go-hass-agent"
-  url "https://github.com/joshuar/go-hass-agent/archive/refs/tags/v14.19.0.tar.gz"
-  sha256 "43eac861d8e8765dfacc803e64ac3b73c8b5ef74683c621e4ab08283e0df99aa"
+  url "https://github.com/joshuar/go-hass-agent/archive/refs/tags/v14.19.1.tar.gz"
+  sha256 "91e1f0757e66bbc67eab0784eec4543ed9044a3aee966c7c7e791581918449ae"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7c51944a0f52be45f6aa205995c42264d557b0b0923f7823c87e647d0b2dc0f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf0298d5c0a7d2d13cf799b80db3141146bab25aef5e303b131df91041ace23c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c45fd2e28fe3a53fc9d5e84769ca40a8dab16cd3797661ace913b8425ba6300"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2f4e108904abff277ab95fec8d6a01f5e4fcedf49cca5547bee005f9592730b"
-    sha256 cellar: :any,                 arm64_linux:       "27a070f1a2024376e2460cb5cae17b98216c0ac437500a5ec3f00c10c3528ec9"
-    sha256 cellar: :any,                 x86_64_linux:      "582b42fb0d09a25ab35717f57e8672095befb7d485a66e3d29f3bcfa5540a4c1"
+    manifest_sha256 "6d933179dfcc482a3e6c2398e9f1d7078d3a6c7f9fc1c417aa8e978351a7facf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9673a649eeb31c3c2687501100f462e1e1692be52c7be4c191618afb86fa73f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec20da0ef5d63990bd2279b6a6b731c03e02ef7856ba811e29a980f15915ca0c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab4afc3b6e2c7fb13ce2cb5e072a03a2772c8adc3055ddd20684e81230d3b68c"
+    sha256 cellar: :any,                 arm64_linux:       "4b5dbf772e96acfb556900269b4bd7656a1f0f24b364e5f6f7dc651eae63129b"
+    sha256 cellar: :any,                 x86_64_linux:      "fd9ca962b53a673e0a33e0dbc6774f4b4a1ba182f9604bcf879361fbde438e65"
   end
 
   depends_on "go" => :build

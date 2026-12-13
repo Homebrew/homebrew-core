@@ -8,7 +8,7 @@ class McpProxy < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "1e44669d17351ca40026e3c8f554d02566d423f3d2033e6d65dcbb3446d6db06"
+    manifest_sha256 "6733caac6be2f23b36e28aeda03f043370137bb1b445a4f04dc4186e24286ba7"
     sha256 cellar: :any_skip_relocation, all: "effe44193cbbcac227e98d2e67dd10383cfef5ba7b7c0b55eaea58f0dce94f50"
   end
 
@@ -120,6 +120,8 @@ class McpProxy < Formula
     sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end
@@ -171,12 +173,8 @@ class McpProxy < Formula
       asyncio.run(asyncio.wait_for(main(), timeout=15))
     PYTHON
 
-    pid = spawn libexec/"bin/python", testpath/"server.py"
-    begin
+    with_test_process(libexec/"bin/python", testpath/"server.py") do
       system libexec/"bin/python", testpath/"client.py"
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
   end
 end

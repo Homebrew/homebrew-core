@@ -1,18 +1,18 @@
 class GiteaCli < Formula
   desc "Official command-line tool for Gitea"
   homepage "https://gitea.com/gitea/cli"
-  url "https://gitea.com/gitea/cli/archive/v2.0.0.tar.gz"
-  sha256 "93e204e19c1a0a1b03968cf79f49f7b046e87770150a8c942940b0f15bef3f53"
+  url "https://gitea.com/gitea/cli/archive/v2.1.0.tar.gz"
+  sha256 "1e19d30013aaece63d69fdf36e0218344ce609dc87b44dcd332083226c420957"
   license "MIT"
   head "https://gitea.com/gitea/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9b9d288bde7a511e5fb068e7bd685c23f63f7d2b0481b0562f0490d32e1a0d74"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba6860fc515dfa8dbd0e52c42b47415627bf35f2555e87c08f24041aa28ee41f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba6860fc515dfa8dbd0e52c42b47415627bf35f2555e87c08f24041aa28ee41f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba6860fc515dfa8dbd0e52c42b47415627bf35f2555e87c08f24041aa28ee41f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b19e74a39d7c156a164648b9140930499dee814ffc54d2286c6fcd3dd49afed5"
-    sha256 cellar: :any,                 x86_64_linux:      "9de89af2cdc1d091ee9536945fb66846fcf1a2e7131a4b835ed6936273062d74"
+    manifest_sha256 "94c7493ec8247588fbe840a2514ec39b0991698f9007e2acddfeac9f0aa47980"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c649cffdb0360df7aa2414cd568f28b733be42a0cd5fdea1442900fd8fb8b28"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c649cffdb0360df7aa2414cd568f28b733be42a0cd5fdea1442900fd8fb8b28"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7c649cffdb0360df7aa2414cd568f28b733be42a0cd5fdea1442900fd8fb8b28"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7fefa984859edbe1ea1a702308c50632bdcbdc52a58d35984f89dbde181bb1d"
+    sha256 cellar: :any,                 x86_64_linux:      "940add3d7104eb7518ba7f10f8a2d61ded49c594f377c897a32786d1a6336c51"
   end
 
   depends_on "go" => :build

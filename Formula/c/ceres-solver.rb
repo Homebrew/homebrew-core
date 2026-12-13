@@ -1,15 +1,12 @@
 class CeresSolver < Formula
   desc "C++ library for large-scale optimization"
-  # TODO: Update homepage after https://github.com/ceres-solver/ceres-solver/issues/1218
-  # homepage "http://ceres-solver.org/"
-  homepage "https://ceres-solver.github.io/ceres-solver/"
+  homepage "https://ceres-solver.org/"
   license "BSD-3-Clause"
   revision 6
   compatibility_version 1
 
   stable do
-    url "https://distfiles.macports.org/ceres-solver/ceres-solver-2.2.0.tar.gz"
-    mirror "http://ceres-solver.org/ceres-solver-2.2.0.tar.gz"
+    url "https://ceres-solver.org/ceres-solver-2.2.0.tar.gz"
     sha256 "48b2302a7986ece172898477c3bcd6deb8fb5cf19b3327bc49969aad4cede82d"
 
     depends_on "gflags"
@@ -25,12 +22,12 @@ class CeresSolver < Formula
   end
 
   livecheck do
-    url "http://ceres-solver.org/installation.html"
+    url "https://ceres-solver.org/installation.html"
     regex(/href=.*?ceres-solver[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
   bottle do
-    manifest_sha256 "4525427b3792199dc2120dbbc5eb67da6a9663e122b5d63255adbe55d091f98f"
+    manifest_sha256 "f1b2f43bfa4ea0cea36c1caa5942465bf1145595be1d3b859856e0f5319722c5"
     sha256 cellar: :any,                 arm64_golden_gate: "9d27f4a4963615280f74b88bfc54b46fc2245f39ed76822f6f6e5f27dc71001f"
     sha256 cellar: :any,                 arm64_tahoe:       "8bca5dac2f24d423391151bf8fb69c53b119eb94e5ba899f95fe961cac036ee7"
     sha256 cellar: :any,                 arm64_sequoia:     "05cf5a6bb6673ae173ed0832fdd1fa8fcfe5a7fd4db1947510f0f61501d94984"

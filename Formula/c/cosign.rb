@@ -8,7 +8,7 @@ class Cosign < Formula
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c19b4d38a9761b8312ba603fb10bdde9dc7243fede31abdc3c589c4e7e72127d"
+    manifest_sha256 "7c86d6e442fb465b06f6338d77baca58f31645c38cb41672281811453a1c1a22"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48551a51ac041e96a674992554f393815ba533b5b2cace343c0f32e014d93947"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48551a51ac041e96a674992554f393815ba533b5b2cace343c0f32e014d93947"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48551a51ac041e96a674992554f393815ba533b5b2cace343c0f32e014d93947"

@@ -1,0 +1,59 @@
+From 6a88698709908a61a6358734948382d6d351802d Mon Sep 17 00:00:00 2001
+From: botantony <antonsm21@gmail.com>
+Date: Tue, 8 Dec 2026 00:53:54 +0100
+Subject: [PATCH] fix: free old `eap_ctx` fields only when `HAVE_MBEDTLS` is
+ defined
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Build configuration with `-Duse_mbedtls=false` fails to compile because
+of this error:
+
+```
+  ../src/proto/eap.c:1646:43: error: ‘struct eapsrp_ctx’ has no member
+named ‘authenticator_bytes_salt_old’; did you mean
+‘authenticator_bytes_salt’?
+   1646 |
+free(ctx->authenticator_bytes_salt_old);
+        |
+^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        |
+authenticator_bytes_salt
+  ../src/proto/eap.c:1647:43: error: ‘struct eapsrp_ctx’ has no member
+named ‘authenticator_bytes_verifier_old’; did you mean
+‘authenticator_bytes_verifier’?
+   1647 |
+free(ctx->authenticator_bytes_verifier_old);
+        |
+^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        |
+authenticator_bytes_verifier
+```
+
+These fields are defined only when `HAVE_MBEDTLS` is present. Add `#if`
+guard that prevents compilation failure
+
+Signed-off-by: botantony <antonsm21@gmail.com>
+---
+ src/proto/eap.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/proto/eap.c b/src/proto/eap.c
+index c865bd0..9850e5e 100644
+--- a/src/proto/eap.c
++++ b/src/proto/eap.c
+@@ -1643,8 +1643,10 @@ int rist_enable_eap_srp_2(struct rist_peer *peer, const char *username, const ch
+ 			if (ret == 0)
+ 			ret = librist_crypto_srp_create_verifier(n, g, username, password, &ctx->authenticator_bytes_salt, &ctx->authenticator_len_salt, &ctx->authenticator_bytes_verifier, &ctx->authenticator_len_verifier, true);
+ 			if (ret != 0) {
++#if HAVE_MBEDTLS
+ 				free(ctx->authenticator_bytes_salt_old);
+ 				free(ctx->authenticator_bytes_verifier_old);
++#endif
+ 				free(ctx->authenticator_bytes_salt);
+ 				free(ctx->authenticator_bytes_verifier);
+ 				pthread_mutex_destroy(&ctx->eap_lock);
+-- 
+2.56.1
+

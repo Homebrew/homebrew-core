@@ -10,7 +10,7 @@ class Legit < Formula
   head "https://github.com/frostming/legit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3f83ce76ee053e14d975db6b933c08352f0426e2c1d6a36bb34038ed09621628"
+    manifest_sha256 "3cd36f5813fe0f22622cecfaecc4aac75ac9de8458a80d949181c0529f069d4a"
     sha256 cellar: :any_skip_relocation, all: "dedb03cc4874bbf8f8b7cb562d143c8bc76a56eae6e03542fd32c369a615ccfa"
   end
 
@@ -60,6 +60,8 @@ class Legit < Formula
     url "https://files.pythonhosted.org/packages/1f/ea/49c993d6dfdd7338c9b1000a0f36817ed7ec84577ae2e52f890d1a4ff909/smmap-5.0.3.tar.gz"
     sha256 "4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

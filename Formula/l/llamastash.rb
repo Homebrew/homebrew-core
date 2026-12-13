@@ -12,7 +12,7 @@ class Llamastash < Formula
   end
 
   bottle do
-    manifest_sha256 "e50987e4a7feed4d9adef7916c79463612ba1784411b63fd8a4f46805f9207ae"
+    manifest_sha256 "1895cad999db57a373922b2ac604155ec7ead30d0e40584a9b0147a67549973b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5d70fce706189f96a7dc36bbf8b0a7b5d2a973e7e1a07debe588a89e52a5beb"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6037f9ff7a8a98fee33c9db2e20036d2a64fa84a762f7eafd8bf3f78260d89dc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a36b93299b65fb1bb6d5462b4cde1be57ca2a76703cb5fd6e3fe3b12f2cd7c7f"

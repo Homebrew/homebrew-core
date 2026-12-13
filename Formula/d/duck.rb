@@ -1,26 +1,26 @@
 class Duck < Formula
   desc "Command-line interface for Cyberduck (a multi-protocol file transfer tool)"
   homepage "https://duck.sh/"
-  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-5-4.tar.gz"
-  version "9.5.4.45528"
-  sha256 "dce8e54c5f7b813b3cc42595f939b1f0135679cb4c802a5c0a1c4464a7086c75"
+  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-6-0.tar.gz"
+  version "9.6.0.46406"
+  sha256 "5f7e04a2c3ca32f7d35069f4d53b7d424f8b8f31936656fb6df68a011f21ff02"
   license "GPL-3.0-only"
   head "https://github.com/iterate-ch/cyberduck.git", branch: "master"
 
   livecheck do
-    url "https://dist.duck.sh/"
-    regex(/href=.*?duck[._-]v?(\d+(?:\.\d+)+)[._-][^"]*?\.deb/i)
+    url "https://version.cyberduck.io/changelog.rss"
+    regex(/Cyberduck[._-]v?(\d+(?:\.\d+)+)\.zip/i)
   end
 
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "07567d9483ed19359af6f289dd86832ca23b69dce79be8b103c1e98895c8bf81"
-    sha256 cellar: :any, arm64_golden_gate: "d1b4fa4464ab9db587b0b9b6da38012af08d61963fe21d4143a9b137f82bb987"
-    sha256 cellar: :any, arm64_tahoe:       "b7febceeea6a50e7976c10fed24eb8f8231ec871b0a0306e20f377ae09e1659a"
-    sha256 cellar: :any, arm64_sequoia:     "c4598837c09438d328ca8a3cb4a79db36e3d2ac29bcae607b0145e39fe4132a1"
-    sha256 cellar: :any, arm64_linux:       "66c1b771f99c36eefb9852f0d2f7a8ee9fc1f38f707a599b0db2d6d02ffb3571"
-    sha256 cellar: :any, x86_64_linux:      "4381fe1fcf8a18605401ac1c6a15336fc59e982363fb30b41bb6237392bbc3c6"
+    manifest_sha256 "7a04c725b78822422d008f24ecebb339696915bd50974a8eee7cfa0a12995e67"
+    sha256 cellar: :any, arm64_golden_gate: "9c621c590ed681efb4b04611c38bea956188c41ac98c52e2a8656c4a576940c8"
+    sha256 cellar: :any, arm64_tahoe:       "4788f4c18971e3c2f4faa78033968e682cdcde58d7ea231ea760e53549a1ef44"
+    sha256 cellar: :any, arm64_sequoia:     "c3bf3ef4d2989a21302e7970fd6ae2036a81ab8b120613eb47f6b44b52a59fef"
+    sha256 cellar: :any, arm64_linux:       "c4f08a754662f86980174bf2044732df6f0f03f3d152380f41a80115096e83db"
+    sha256 cellar: :any, x86_64_linux:      "b29c69145a7a5a12001cf77efe0050d2c5944d37c221f5d639d2cbcb28da779a"
   end
 
   depends_on "ant" => :build
@@ -66,6 +66,9 @@ class Duck < Formula
     url "https://github.com/apple/openjdk/archive/refs/tags/iTunesOpenJDK-1014.0.2.12.1.tar.gz"
     sha256 "e8556a73ea36c75953078dfc1bafc9960e64593bc01e733bc772d2e6b519fd4a"
   end
+
+  # Skip the build number plugin needing `.git` and the unused Linux rpm/deb packages
+  patch :DATA
 
   def install
     # Consider creating a formula for this if other formulae need the same library
@@ -156,8 +159,10 @@ class Duck < Formula
     end
 
     revision = version.to_s.rpartition(".").last
-    system "mvn", "-DskipTests", "-Dconfiguration=default", "-Dgit.commitsCount=#{revision}",
-                  "--projects", "cli/#{os}", "--also-make", "verify"
+    args = %W[-DskipTests -Dconfiguration=default -Dgit.commitsCount=#{revision} --projects cli/#{os} --also-make]
+    # The `installer` profile building `duck.bundle` is only activated with `CI` set
+    args << "-Pinstaller" if OS.mac?
+    system "mvn", "verify", *args
 
     libdir, bindir = if OS.mac?
       %w[Contents/Frameworks Contents/MacOS]
@@ -195,3 +200,30 @@ class Duck < Formula
     assert_equal "93fb96b0f48a20ff5be0d9d9d3c4a986b469cb853131f9d5fe4cc9cecbc8b5b5", (testpath/"test").sha256
   end
 end
+
+__END__
+--- a/pom.xml
++++ b/pom.xml
+@@ -844,6 +844,7 @@
+                 <configuration>
+                     <repositoryDirectory>${main.basedir}</repositoryDirectory>
+                     <runOnlyAtExecutionRoot>false</runOnlyAtExecutionRoot>
++                    <skip>true</skip>
+                 </configuration>
+             </plugin>
+             <plugin>
+--- a/cli/linux/build.xml
++++ b/cli/linux/build.xml
+@@ -51,12 +51,6 @@
+         <copy file="${setup}/deb/duck.postrm" tofile="${build.resources}/postrm"/>
+         <copy file="${license}" tofile="${build.resources}/copyright"/>
+         <antcall target="jpackage">
+-            <param name="type" value="rpm"/>
+-        </antcall>
+-        <antcall target="jpackage">
+-            <param name="type" value="deb"/>
+-        </antcall>
+-        <antcall target="jpackage">
+             <param name="type" value="app-image"/>
+         </antcall>
+     </target>

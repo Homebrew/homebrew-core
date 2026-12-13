@@ -3,23 +3,23 @@ class Overturemaps < Formula
 
   desc "Python tools for interacting with Overture Maps data"
   homepage "https://overturemaps.org"
-  url "https://files.pythonhosted.org/packages/c0/c4/8b6ad247e074dc7690123b176a025e8144e39ffcea7e72a6f3b194c98875/overturemaps-2.1.1.tar.gz"
-  sha256 "c8cdaf330271e348f70666fe5fde14a9f152037b59713e1fc355ab49b4249d9a"
+  url "https://files.pythonhosted.org/packages/8a/87/b83bb3dbdcb1e252cc88bf4ddd09729118d96aeda341cda6a29c35745f3e/overturemaps-2.1.2.tar.gz"
+  sha256 "7e89b3bdff9ecb27c663ab406d289539449b96d7ed54cd41992a70904aaf5676"
   license "MIT"
   head "https://github.com/OvertureMaps/overturemaps-py.git", branch: "main"
 
   bottle do
-    manifest_sha256 "20311baf711d93fe4e1aa6a866cd31c7538d4d7746046cb01f465bbe79af36ca"
-    sha256 cellar: :any, arm64_golden_gate: "f3143d40e11e8facee1238487bb436ca8d47925f6fdabe30974e2151369a1dd3"
-    sha256 cellar: :any, arm64_tahoe:       "cf0f3e0cd7d574160403bbdfd0a488e189fb743807fa30a1bc72f4e2dc158b6c"
-    sha256 cellar: :any, arm64_sequoia:     "c7c7f3bd43a892bfcb8cb8a7a971230313dc3bd03e3ed685c2cad8e3dddf8a9a"
-    sha256 cellar: :any, arm64_linux:       "6f00f34f372cb65daca21bc16b63fefd1fff1d313bc7802db7be82499d361c21"
-    sha256 cellar: :any, x86_64_linux:      "d4313f21827c0dff4a062ebe8121a2a32ae97f61cbd44a6b714591159f0f1855"
+    manifest_sha256 "d94d94b6cf75b10b50a09958a7f540a2e01ac0e8dcad03ec90c47fef5c41f767"
+    sha256 cellar: :any, arm64_golden_gate: "6821876bc17fa95d19642f1c7da43f8a56714dda6a18c7940d02541f5ed93925"
+    sha256 cellar: :any, arm64_tahoe:       "f2ae5efadbc0257209031a14fc50fc1f5f47a0ecec52b58c26a586605b31a432"
+    sha256 cellar: :any, arm64_sequoia:     "f2cbf2a64f3d7923c06f1e0d4d895142751dca3d733d3e691e0cea5f7fcb65c4"
+    sha256 cellar: :any, arm64_linux:       "5080489a23ef36d5255f4a66b60658fd8d818e1ef7b5bf64af0def5a91502df1"
+    sha256 cellar: :any, x86_64_linux:      "248d9d0caa92dad6b5e52bb9f530f057782b3405be2ba02e197ae6aba131b011"
   end
 
   depends_on "cmake" => :build  # for pyarrow
   depends_on "ninja" => :build  # for pyarrow
-  depends_on "rust" => :build   # for orjson
+  depends_on "rust" => :build   # for meteorjson
   depends_on "apache-arrow"
   depends_on "geos"             # for shapely
   depends_on "numpy"
@@ -41,9 +41,9 @@ class Overturemaps < Formula
     sha256 "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  resource "msgspec" do
+    url "https://files.pythonhosted.org/packages/7b/72/c9d89595763e54800d2c136efadfb65c8ae789bc85b8a0c890358f967667/msgspec-0.23.0.tar.gz"
+    sha256 "a0d57d3ca7734542eb6861e72d974ab051e6cf73ea6b01b263f77170593362be"
   end
 
   resource "pyarrow" do
@@ -65,6 +65,8 @@ class Overturemaps < Formula
     url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
     sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
   end
+
+  allow_network_access! :build
 
   def install
     numpy_include = formula_opt_lib("numpy")/Language::Python.site_packages(python3)/"numpy/_core/include"

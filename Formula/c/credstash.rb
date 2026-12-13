@@ -11,7 +11,7 @@ class Credstash < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "24ccbb6bb2d6c6abcd9cc72d39e5aef916d3fc3ca01a00858d067b89acb16f6d"
+    manifest_sha256 "a0b3c9d2fbf28798e4f5ad58a0e7a5fc0318791294ff6ca167059576434308da"
     sha256 cellar: :any_skip_relocation, all: "92634af6ebef01e2aaa55fb62a4b61e2a0c576a7ccc7ef32feffebfb8e134e6d"
   end
 
@@ -54,6 +54,8 @@ class Credstash < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

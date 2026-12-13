@@ -6,7 +6,7 @@ class Tsshd < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "270e77029beff1ed941181c9df35e76c9ace0b56a4fab0f2829dcfdc7e202a92"
+    manifest_sha256 "cbcc7480e3eae43608f7b66288234ec46751542dbb512ad253934b18dd27f2af"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acf91f65451a59ae2f0f46386261206fac63146a014605aa0fc04092f6dbe4d3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acf91f65451a59ae2f0f46386261206fac63146a014605aa0fc04092f6dbe4d3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "acf91f65451a59ae2f0f46386261206fac63146a014605aa0fc04092f6dbe4d3"

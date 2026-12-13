@@ -11,7 +11,7 @@ class Qrcp < Formula
   end
 
   bottle do
-    manifest_sha256 "cd179d7cddcf6694f0c874e2a887c8294578f1e69de6e218ab4e7f5b072cef87"
+    manifest_sha256 "31aad07f7e1589a003b51fa2554cc1a766b4092d1ef93656816b708ca330a171"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2245506a6b1b0cb89f7edee65212f2057993007fd9cd136fae05faa11f06d3ee"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2245506a6b1b0cb89f7edee65212f2057993007fd9cd136fae05faa11f06d3ee"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2245506a6b1b0cb89f7edee65212f2057993007fd9cd136fae05faa11f06d3ee"
@@ -53,10 +53,11 @@ class Qrcp < Formula
       }
     JSON
 
-    spawn bin/"qrcp", "-c", testpath/"config.json", "--path", "testing", testpath/"test_data.txt"
-    sleep 1
+    with_test_process(bin/"qrcp", "-c", testpath/"config.json", "--path", "testing", testpath/"test_data.txt") do
+      sleep 1
 
-    # User-Agent header needed in order for curl to be able to receive file
-    assert_equal data, shell_output("curl -H \"User-Agent: Mozilla\" #{server_url}")
+      # User-Agent header needed in order for curl to be able to receive file
+      assert_equal data, shell_output("curl -H \"User-Agent: Mozilla\" #{server_url}")
+    end
   end
 end

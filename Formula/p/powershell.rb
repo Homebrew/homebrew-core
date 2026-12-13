@@ -2,8 +2,8 @@ class Powershell < Formula
   desc "Command-line shell and scripting language"
   homepage "https://github.com/PowerShell/PowerShell"
   url "https://github.com/PowerShell/PowerShell.git",
-      tag:      "v7.7.0",
-      revision: "5c95ed61735c05eb99543aabf196529b5f267602"
+      tag:      "v7.7.1",
+      revision: "abbce1456961d285e94183bc2e0a243a5cf3fa79"
   license "MIT"
 
   livecheck do
@@ -12,12 +12,12 @@ class Powershell < Formula
   end
 
   bottle do
-    manifest_sha256 "d87fc90901dd3e74c7916ef46bf55f7c344c88e02a6bcc4518f094e83ad97fc1"
-    sha256 cellar: :any, arm64_golden_gate: "ce2df10df0a1cd31d271f4237e9020a0bb1150b5759fa66c50712ff99a11e6a3"
-    sha256 cellar: :any, arm64_tahoe:       "b8ebaf8a76f974ffb39ee3644ebcfe7b0e22af724b48d693e7b604ca3821c282"
-    sha256 cellar: :any, arm64_sequoia:     "2cbcfd2ccc2fbeaa328cac4e36d19b8242052b570d0343cfa759a265b27aba8c"
-    sha256 cellar: :any, arm64_linux:       "7cd5e3c8c1c2f87ddccd259200e585875f8153be6a757284a5abe563ea0e8705"
-    sha256 cellar: :any, x86_64_linux:      "42143fde435f7ea113e53b612c6aa26698fab1d1bdf62a478774da425b1c4961"
+    manifest_sha256 "920e058766608b5bb5b4958ff6eeef996f5c278f54c35e64f499a22996db1148"
+    sha256 cellar: :any, arm64_golden_gate: "852c08d0d8156d9c800b2114c24cb0c83944b0918a560a0b04e4b2791d5367b6"
+    sha256 cellar: :any, arm64_tahoe:       "e47fbe82973dfc1a0c54b927ac9376280c3f563c2b6f4f9e183cedec419bc688"
+    sha256 cellar: :any, arm64_sequoia:     "dad0a09c431f2fdc6d8ae0f511aec8b0a0660b5caa14049af455b7dc7d260ed3"
+    sha256 cellar: :any, arm64_linux:       "25b869be7b40eb8d5ccf489845d0f4c6d714a89232985aa5d0c55b65bec4e867"
+    sha256 cellar: :any, x86_64_linux:      "6e7602908e52296af1b4881fcbe849494510cb14a64e18f01d55a27ed9a0e09f"
   end
 
   depends_on "dotnet"

@@ -12,7 +12,7 @@ class RocqMicromegaPlugin < Formula
   end
 
   bottle do
-    manifest_sha256 "fe9df333d1862b2e2e935834f42dfcc2499eaa2835f2dac4352df25ae9e18f7a"
+    manifest_sha256 "0fa0cb690701238221f7258706cef9d3e8e7d2c9b7e115920dc2c95e4113635e"
     sha256 cellar: :any, arm64_golden_gate: "4b61122933daf696aba011bbf672e659c06797cc0b47b72100070ddf11facc7c"
     sha256 cellar: :any, arm64_tahoe:       "72299b6cf652119400036cdf1a4cc790bc233609c940e43975f8360ec8cb7241"
     sha256 cellar: :any, arm64_sequoia:     "c299c9706a5f5c24d579f34d8c01eeacbcb414f997fcb027669f0d74a99a4380"

@@ -12,7 +12,7 @@ class Tbox < Formula
   end
 
   bottle do
-    manifest_sha256 "375ce50d63b24fc8495cafcdc5cd2c6b44c01286dd0a66ada5338d0d2900162b"
+    manifest_sha256 "77905360b032b597aa36d8cd3c8664e4a1ffe6bc64b2cb2804b8297f95401bf3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeccc890daca6000f1e101e55f79cb6ae945709c40178fd3aeb113dfb403c20c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a5afda62c72b2290f05d66d09a9eb0c01fe9a98f484f06579749cc431cb762f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e59219b7fd04a7fbae576c73957bf58cc3eec4177f0243c9cd4237325541e8c"

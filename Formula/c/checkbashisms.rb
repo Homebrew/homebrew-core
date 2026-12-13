@@ -11,7 +11,7 @@ class Checkbashisms < Formula
   end
 
   bottle do
-    manifest_sha256 "56010a48049f22242fd37c9e9355eb9180712ae0dec651f26605c5ef892b967f"
+    manifest_sha256 "1469982929e9c53ec558c35b001b3287faca3e7e3779e55c3ba99e27ca737205"
     sha256 cellar: :any_skip_relocation, all: "8c2065480ceab130bf1fe63265cd08330bc4bce578800ddfef2b9a238b3d0566"
   end
 

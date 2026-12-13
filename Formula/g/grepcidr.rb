@@ -12,7 +12,7 @@ class Grepcidr < Formula
   end
 
   bottle do
-    manifest_sha256 "a567fe7f7a44c2bedc19a8f21e899247f0f3e72579e1765736d03694211d1cbb"
+    manifest_sha256 "849973d8a76918e31ae1f850ba5b3ebb1bbef00ade921df76be921b94ffe2414"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53d85d8fc2a1e544ff0101c03fc29fee0417c90147f523167f0f0424331a9a63"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "abdf37c44368707f096b0fe3d2b5bfab47418823ffc48cf5137e4efdd58670d3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5eaf72370f021e79e6cc7d25139a7789fad25fdef67ce5ceaa0f69dbd655b97"
@@ -27,6 +27,8 @@ class Grepcidr < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "09dad0097782fb44285be071fa851331a56913239bc33dd6c868e28a1e133a75"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "cb0c1384a2e7e8c25c10ca2c767732ba49a4b57d7e2249ce415d11b76c4dadc0"
   end
+
+  deny_network_access!
 
   def install
     system "make"

@@ -1,18 +1,18 @@
 class Dprint < Formula
   desc "Pluggable and configurable code formatting platform written in Rust"
   homepage "https://dprint.dev/"
-  url "https://github.com/dprint/dprint/archive/refs/tags/0.66.1.tar.gz"
-  sha256 "a8a8619fc9f99f3561d090b7e530c4ab6f1ce565ba51e2cd1b12083afb00bba2"
+  url "https://github.com/dprint/dprint/archive/refs/tags/0.67.1.tar.gz"
+  sha256 "65e13184be346ae3ee55044842c286dd6c9fb97df892fcd64113479307e9b69d"
   license "MIT"
   head "https://github.com/dprint/dprint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "692e66ed721fba7152b4dbc59a9dcf7da2f1e511f34deed7312a2a8f733834f9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "519d7def727a012e897f038337255a1aa592d9b3c473806f27b120531e39d959"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b225185ebd8719031fbde363faed3577190c449c7b9fae83c8499aad2c84c6fc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3332eca018e4effb4423f11442ef19557681f4479a2aef36fdf2e61615c41584"
-    sha256 cellar: :any,                 arm64_linux:       "b784b2e8ee1ff8594a0406145bc11270c221b18d466563036e8840059cac34d1"
-    sha256 cellar: :any,                 x86_64_linux:      "7a057331d91df96f7d2aa7a0948387d622a667d7fa9a67518f5c77d2f659e0c7"
+    manifest_sha256 "5fcde9d2ba5fb00b90de894497464192529ffce2754aa75d19982078ba02f0c5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27bc5d978bc80b6d1151ccc5a9b1c1dd234392c488477698ffd33ef11d9be6f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac1a613c2a210a38c72c1f9e3e166e54d88ec61c17efb340995be8dca439bada"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dacec44d8057a09b53aeb45b1ee0ce7c1535a181be2a6439d2701cc5000e07cc"
+    sha256 cellar: :any,                 arm64_linux:       "4f023b76beb1cec2dd63edb62f6f73dd723c885a8c547e124c61cde65956fbf2"
+    sha256 cellar: :any,                 x86_64_linux:      "4c53866988b0051a7b12e606bd54d5b60b61552194212a7a9d6a484fcace74df"
   end
 
   depends_on "pkgconf" => :build

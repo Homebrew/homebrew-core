@@ -11,7 +11,7 @@ class BazelAT8 < Formula
   end
 
   bottle do
-    manifest_sha256 "c5f6c040071f775cb7f1fa5ef8ec8db29485b4c35bda81df7a0b684facc93b3a"
+    manifest_sha256 "9c28c123cba6af517dc28a15a06426fd04b94200cfe757617b2887b57b71ba3c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82145d357e631aa73fa9387ace404d2263f425a55c4c1829ff08d306c5b6f45e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24e1bdc956e3f3805883bb024aaeaac924e92a43094a29e131ae3892a71f4dc0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "803f273f969a3ac5cf78ad637b4c423ff0a84e92e23dbb59869d675c85cb2f85"
@@ -42,6 +42,17 @@ class BazelAT8 < Formula
       depends_on "lld" => :build
     end
   end
+
+  resource "bazel-completion.fish" do
+    url "https://github.com/bazelbuild/bazel/releases/download/8.9.0/bazel-8.9.0-completion.fish"
+    sha256 "79c1ed68bba9607cb14a9c206afe1686a71c5d3bb7e5a5ca3e11b570265a836a"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  allow_network_access! :test
 
   def bazel_real
     libexec/"bin/bazel-real"
@@ -87,20 +98,15 @@ class BazelAT8 < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
+
+      generate_completions_from_executable("./output/bazel", "--batch", "help", "completion", shells: [:bash])
+      fish_completion.install resource("bazel-completion.fish").cached_download => "bazel.fish"
+      zsh_completion.install "scripts/zsh_completion/_bazel"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
-
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
-      zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.

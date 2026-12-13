@@ -10,7 +10,7 @@ class PocketTts < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "4bce21eff572931b51732e967d24f3a51bcbcf78d84be31bd8baf6f8c30cfbfb"
+    manifest_sha256 "e5d54d3634cb0ea186248865fd2d054320cf1efca478fa0c4f8c2e9a4654ee8b"
     sha256 cellar: :any, arm64_golden_gate: "5cb18ae2f8193b7ed0e72568c9723ef5cce4cac2fdc3817e70e8cc5b0dd48eab"
     sha256 cellar: :any, arm64_tahoe:       "fc0f3418f2765f2a77fb7942fdb90d0540b6aff631d085556459446ae4a982c6"
     sha256 cellar: :any, arm64_sequoia:     "0ed0105139276b6bc588e5961fd500890b91568ddcbc14b1ff14bcefbe51d7de"
@@ -184,6 +184,8 @@ class PocketTts < Formula
     url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
     sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     # `tokenizers` builds a PyO3 extension through maturin.

@@ -1,17 +1,17 @@
 class SatelliteTracker < Formula
   desc "Terminal-based real-time satellite tracking and orbit prediction application"
   homepage "https://github.com/ShenMian/tracker"
-  url "https://github.com/ShenMian/tracker/archive/refs/tags/v0.2.2.tar.gz"
-  sha256 "f09223c10ae65d8b6e92a6ce2fac6489c6f0f110fb014514988160ef47f2cd1a"
+  url "https://github.com/ShenMian/tracker/archive/refs/tags/v0.2.3.tar.gz"
+  sha256 "d6e6e4769c8dc8836d329fcc58cffe53a9fe6112fd6890d2f9e518e7d88abf5d"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "8a5ac94f9bb43602fa1f37f7e1f3196e398e908a9dc06975c294152238858042"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "449f90c16cf63783f9a5cc7c8267c89b9ee374fb138878a98c1f4aa217b42d22"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7dcc00926d667b08827468779c5bd6f21a654e200bc1861d8bf176d99be751ff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "891082793dede1336b80e8ea07abac8db7053d2296768027b3b7530c59b5692f"
-    sha256 cellar: :any,                 arm64_linux:       "047292109959d07d3867c8b95d60933945af2fa6c5716208f5c8b61a14d5f947"
-    sha256 cellar: :any,                 x86_64_linux:      "8093bf71f10c6dd322873c93cd1bdffe979b2b8af01e58ec2ce69a24df2820e8"
+    manifest_sha256 "d5eb7a40351232e3ddd9e9ac615d3b92a1f904aa721b4681786dd716e050c00c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62d74610fd418da5a793146fc3b3dcfcb0327dd36f44ddf9412b416c427ea9a0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "056399b474fcf363f36480aefab44fa1c81487be2a8a9ed7941e4ff901871aea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "587d5f3b9de256ff41d51d44ab3115ac65587055e75a94adc1699c4b34947673"
+    sha256 cellar: :any,                 arm64_linux:       "decc74941094c735fb4b1a694a1b73e536e47cbffc936d75d615dd1f62873b4a"
+    sha256 cellar: :any,                 x86_64_linux:      "0812cb24eaaffb5f38421441cc6b59e7cd42febab4b6c19907dd1f22cedf610f"
   end
 
   depends_on "pkgconf" => :build

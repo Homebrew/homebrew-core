@@ -7,7 +7,7 @@ class Pueue < Formula
   head "https://github.com/Nukesor/pueue.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6f777143513cce0277243ffd1f300230c26b31b8748698a0fdea35a807cd87a9"
+    manifest_sha256 "c8d96fdd07e0c3f79c46cb71e37256f6b2dd1429ed6ef5b19b27679afceb1703"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b37bbaad431b3349abb6b27bfbcf26e634425949c472ccddf67d30dc63c114c7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b55ac7e5eca5131d0345cd70c6a42cadcb36f336fa6b7ddbb21eb6301f9da4b3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4a775e37b5f599224adc910daa597381b1e4f6a53ad8b5b5f11415d211a3abb"
@@ -38,8 +38,7 @@ class Pueue < Formula
   end
 
   test do
-    pid = spawn bin/"pueued"
-    begin
+    with_test_process(bin/"pueued") do
       sleep 2
       mkdir testpath/"Library/Preferences" # For macOS
       mkdir testpath/".config" # For Linux
@@ -52,9 +51,6 @@ class Pueue < Formula
 
       output = shell_output("#{bin}/pueue status")
       assert_match "(1 parallel): running", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
 
     assert_match "pueued #{version}", shell_output("#{bin}/pueued --version")

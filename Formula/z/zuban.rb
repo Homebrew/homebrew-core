@@ -1,18 +1,18 @@
 class Zuban < Formula
   desc "Python language server and type checker, written in Rust"
   homepage "https://zubanls.com/"
-  url "https://github.com/zubanls/zuban/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "68ce3e0802e98d63f516a850eea987f43222988977bf597156ada414d442b093"
+  url "https://github.com/zubanls/zuban/archive/refs/tags/v0.11.2.tar.gz"
+  sha256 "6e4a95cdb22d1653cffc6f9ae38f287edfc190f2cc9a0f994539efb17b1b0ced"
   license "AGPL-3.0-only"
   head "https://github.com/zubanls/zuban.git", branch: "master"
 
   bottle do
-    manifest_sha256 "26f6cfb7b50204348de1e1041d54e1178a36e6b2a2d23c17131c55e85aa26c92"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbfe8a6aba41dc2b2e392b53afbad1f3940b372fa6bd434943119631cd9f81ef"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "01573d28dca3ee5cc0995176252f8a2fe3e4c1a9a81a66a9026d395863fed73f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "862285f14cd98040fa1966ae1d350ba3907a0f36491da9e034b092b629388f2f"
-    sha256 cellar: :any,                 arm64_linux:       "1e80648e469d25d1d09cb461fd71a1cdb225fe7058c771b7ca4d9117b9777ef7"
-    sha256 cellar: :any,                 x86_64_linux:      "822c0696e2eabe9228382f4024bb17b4c64982c663974e7540a350a50fc94385"
+    manifest_sha256 "a060fd51cbc7220dcbe1712b7a0f5cecd79f2733b6184184f8189ab9e6980dbd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "53ae9a8f59875ceef3aadc0de7a6548e0600f5521fd0462d1eaeb0abd58b9f83"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cc3640fb2cbfba8e7f36d166fdca020e641331d828d070398094692eb1621c0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0a6671e5dcde17f6a3c1446c91f6f2cf7a589783ab5f682977d833732e66b064"
+    sha256 cellar: :any,                 arm64_linux:       "fcee924de1f243f785988d622e3cf66b26dec7c59c351f746b31e763c9b9b40c"
+    sha256 cellar: :any,                 x86_64_linux:      "3e994cccc9a428d9d61a7a58a07a1e147ef13fc5129089ad69c0e345925dc459"
   end
 
   depends_on "rust" => :build

@@ -1,18 +1,18 @@
 class Swiftformat < Formula
   desc "Formatting tool for reformatting Swift code"
   homepage "https://github.com/nicklockwood/SwiftFormat"
-  url "https://github.com/nicklockwood/SwiftFormat/archive/refs/tags/0.64.7.tar.gz"
-  sha256 "1ab244207e2d15dbfbe61646be26513fa9060799792fb44ce0a180845fc8d971"
+  url "https://github.com/nicklockwood/SwiftFormat/archive/refs/tags/0.64.8.tar.gz"
+  sha256 "587b2d2eb33da484bc5d7649f5953bb622528bd3540e1aec84d4c19550617976"
   license "MIT"
   head "https://github.com/nicklockwood/SwiftFormat.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "8be9eb8e2627cb6c7a79c9ff989e1a6230d033c4f652bb6eb4c3b77f4f9ff308"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ed6116b46cd2b08a7f05277d2ae4fa5e6032840471251a48214c0f3ac2b4479"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99c82bc462391682d55db112e03356ef2bab944b1500b2e3718b1b65c16b50c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26de6076cc1f4db2b2ff021ed3619e768e73e34ba2712d57febb05a8e4664930"
-    sha256 cellar: :any,                 arm64_linux:       "7d138c6b471b77712abbf1882596a42c3ccc506451a5fd64e7ef744087593fac"
-    sha256 cellar: :any,                 x86_64_linux:      "66c595f1d104c42252c451bb5978f7792354adc2c92dfd51f1833637423cf5a6"
+    manifest_sha256 "db1c9a9279d6f0a0870204a0a02d10da5e3308a8b281406460966e56d093a88f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e766a1d97c9071211828db50f5cca39e0e1b786c533561ff79a18bcf6ab68715"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "736a89648f733dfa4d6f631d9d1741e86f2dbf8b5abad0ebc730df61f5f707b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc604cbad6a043f2da667e2b15cebb87b1e939fe6363867b5dcc1d1c33ffdcab"
+    sha256 cellar: :any,                 arm64_linux:       "8de5a9a2a252786cfe8b9eb5fd7311e380caff1b95fcf835eca9b64a5c60fe6b"
+    sha256 cellar: :any,                 x86_64_linux:      "68920a8abc925c389f1873c6a39759ccff3bd6bbddb7e2c6470869d71fb14163"
   end
 
   uses_from_macos "swift" => :build

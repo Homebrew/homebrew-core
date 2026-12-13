@@ -1,20 +1,18 @@
 class GraphqlInspector < Formula
   desc "Validate schema, get schema change notifications, validate operations, and more"
   homepage "https://the-guild.dev/graphql/inspector"
-  url "https://registry.npmjs.org/@graphql-inspector/cli/-/cli-7.0.11.tgz"
-  sha256 "61c8200f9c04fbf6f23f448ec84e7b57b8da14a82016ad03154e9f684cc4433a"
+  url "https://registry.npmjs.org/@graphql-inspector/cli/-/cli-8.0.1.tgz"
+  sha256 "099e30149e2e779d3fc68218d4104045b338592a6b78174c2cce41e2eeaf724d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "72ff5c184e0267d6189a6c0cac34aaa961b9c29f8ebf721de5d5d83206c6e21e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5884e6c6c908d5d1eb3654fb9a3bb9c933e9767e4da142bfb8bc2de363c75fba"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6c03845e78e813f1352ff23f06aeb61c8675051ffcd1e7968cc8eacbf1b2ba3c"
+    manifest_sha256 "555e898fb36f8d3230637d264fe8c1da6112af83852d952b7174ea486fced8be"
+    sha256 cellar: :any_skip_relocation, all: "a8f75d6a63e8f33484778c99e509d2177974da6d92749b696d49588af6e1a219"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

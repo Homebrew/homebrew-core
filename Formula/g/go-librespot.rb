@@ -1,18 +1,18 @@
 class GoLibrespot < Formula
   desc "Spotify client"
   homepage "https://github.com/devgianlu/go-librespot"
-  url "https://github.com/devgianlu/go-librespot/archive/refs/tags/v0.10.7.tar.gz"
-  sha256 "dc249e97cfd33993c8642da256cc025b32ae3584ae4bd049eee8c390b37d1184"
+  url "https://github.com/devgianlu/go-librespot/archive/refs/tags/v0.10.8.tar.gz"
+  sha256 "aca6152722d8ee218466f41b9d4436f62fb25b42a86a4170cce41ccb5071ed96"
   license "GPL-3.0-only"
   head "https://github.com/devgianlu/go-librespot.git", branch: "master"
 
   bottle do
-    manifest_sha256 "59be69d60478b4f1e1c3f79b7222379000fdfd27525ddd29d761343057291e1f"
-    sha256 cellar: :any, arm64_golden_gate: "cebc8b3b5e82b2b04661a27e45cc8a707da8d26663b418d4871ccff95e9356ec"
-    sha256 cellar: :any, arm64_tahoe:       "9c44f9814a81bf068b70220989f89f45a1fd97d314884f55490076e27e022a27"
-    sha256 cellar: :any, arm64_sequoia:     "9b5920f20633bd58413a074402920f92c530390b197850af08375b3dda17a641"
-    sha256 cellar: :any, arm64_linux:       "ef97613a6291813cef6ca697aeccaa2879dafcad85862c370c536525940e4197"
-    sha256 cellar: :any, x86_64_linux:      "589d92db462962ddc88c4ebfa5097f62267e812446b2e6d439fbf2119e3d07a6"
+    manifest_sha256 "d63e533fe66ad3e4bb3e6593e41527de61e90b1529be45e6390d74fa8cfac0cb"
+    sha256 cellar: :any, arm64_golden_gate: "230dbe68d96af73b23e30e7ad74db8fd1176212c8abc437a61d1e08c716d0f50"
+    sha256 cellar: :any, arm64_tahoe:       "7009860dfde39edf2c069e97a9e33252a07de89874a5848a0c4981a8856a9c92"
+    sha256 cellar: :any, arm64_sequoia:     "7b2153d1b892ba7868e301e1877470a5eaf65df3b9772ad03436aa34d93aebc2"
+    sha256 cellar: :any, arm64_linux:       "b506e769ffd177d4b97c626d497f27e9121d139f5115807729f3f9adeea7fc66"
+    sha256 cellar: :any, x86_64_linux:      "548e392a36aad022c6389098f56b6c4604ae275a3686b197e32f5b38e6785caa"
   end
 
   depends_on "go" => :build

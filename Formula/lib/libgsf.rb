@@ -7,7 +7,7 @@ class Libgsf < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e68c576f2e1e19f2ccbf5bfab920c8b21de40b7d9cf5ddc9fdd78125e62e7939"
+    manifest_sha256 "71e7d4058e7445483668e0cdd2369c714660d4ad64b8c02b52c363da27f39c5e"
     sha256 arm64_golden_gate: "bd7a9f597df56731ef5cf30da0056daf00bf28db02147bdf0edf7be435c586b4"
     sha256 arm64_tahoe:       "b51950a7ba586233cb5d8a39648db343adf549bcea8e4e14fc55407ea63391c8"
     sha256 arm64_sequoia:     "c5f8fafc3c614c14054d1efe32a590f7ab071ae1994a4bd5803603268fbdd842"

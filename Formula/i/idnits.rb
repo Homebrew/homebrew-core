@@ -1,8 +1,8 @@
 class Idnits < Formula
   desc "Looks for problems in internet draft formatting"
   homepage "https://author-tools.ietf.org/idnits3/"
-  url "https://registry.npmjs.org/@ietf-tools/idnits/-/idnits-3.3.0.tgz"
-  sha256 "6103dd8d4e721fd59946e51a462e1fc679e747d4ad805cd55ac3a76c5a2678be"
+  url "https://registry.npmjs.org/@ietf-tools/idnits/-/idnits-3.4.0.tgz"
+  sha256 "5af29c0cef971e99ff036b96b5bdf101abe9ad6409c128f0e88d8767dd8ecc33"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,8 +13,8 @@ class Idnits < Formula
   end
 
   bottle do
-    manifest_sha256 "2d74a5591e53dee9d4e98ed080f896503ba0fd810b90ecdce8c4a5f7828a31ca"
-    sha256 cellar: :any_skip_relocation, all: "c1dc336ce88447beec8ff60b6a741b8a0174aa0169038bb88fa9075a8d08c0ed"
+    manifest_sha256 "af094f394908d2c6ee8c22b089963e3feb4e6eb628860f7d032e9f9cc39fe5e8"
+    sha256 cellar: :any_skip_relocation, all: "72ef94654596063ded69b40e77a8acaa487409b27355257d03d090e3c36bd08d"
   end
 
   depends_on "node"
@@ -23,6 +23,8 @@ class Idnits < Formula
     url "https://datatracker.ietf.org/doc/id/draft-tian-frr-alt-shortest-path-01.txt"
     sha256 "dd20ac54e5e864cfd426c7fbbbd7a1c200eeff5b7b4538ba3a929d9895f01b76"
   end
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

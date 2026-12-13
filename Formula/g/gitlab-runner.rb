@@ -13,7 +13,7 @@ class GitlabRunner < Formula
   end
 
   bottle do
-    manifest_sha256 "a350da19f9a357f11d3dda517e70b561eece2dc486cfa606bcd6bcd4cddca7b6"
+    manifest_sha256 "b18477e09ebfcebd725e68906359663d8c908982111c7698e98e7c3caae141be"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe8d87cf69648c4f8b981f186ed769d435bbaf8dc3d602dc031092316826342d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "136b3a58b85b53cd2d35eb30e1e89d04bad6dea7b9d39a20dc1cd47e09464cea"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b1cd0b4323794064eb3c1915426d39edb8f85ee80ee3e7fb6562a357e40ae70"

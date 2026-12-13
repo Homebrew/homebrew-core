@@ -11,7 +11,7 @@ class BazelAT7 < Formula
   end
 
   bottle do
-    manifest_sha256 "8dc3671e0fff66ebb709556b21bc203e5fe07d36a7410cb50d1a0b934ab7046a"
+    manifest_sha256 "bd635c1220262b61ac1856e14db43e77279a626ee38df6b184ef6f23e31d32a9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8d6f123b0cc0e6a686502ac1a669687ee3703360eb2a18023df5d40acea5b89"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f93bcbb668388b2b97b1ab21d56c7295cf2836fad157b1219f5c8a9839640779"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8826b681e3ce36c8684fefe9c7e54ff5a9883588b36fd1d561a687c96549a0e3"
@@ -36,6 +36,26 @@ class BazelAT7 < Formula
     # but this means brew cannot rewrite paths for non-default prefix
     pour_bottle? only_if: :default_prefix
   end
+
+  resource "bazel-completion.bash" do
+    url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-completion.bash"
+    sha256 "0d3e8feb0bb007ad43ab9da22517c523837ceb47b02db61253a15d85e07279a1"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  resource "bazel-completion.fish" do
+    url "https://github.com/bazelbuild/bazel/releases/download/7.7.3/bazel-7.7.3-completion.fish"
+    sha256 "9aa47c4aa276d0901ea36ed504aa70a9d891fed35659b70b66411f2a44b18582"
+
+    livecheck do
+      formula :parent
+    end
+  end
+
+  allow_network_access! :test
 
   def bazel_real
     libexec/"bin/bazel-real"
@@ -76,20 +96,15 @@ class BazelAT7 < Formula
 
     cd "sources" do
       system "./compile.sh"
-      system "./output/bazel", "--output_user_root=#{buildpath}/output_user_root",
-                               "build",
-                               *extra_bazel_args,
-                               "scripts:bash_completion",
-                               "scripts:fish_completion"
 
       bin.install "scripts/packages/bazel.sh" => "bazel"
       ln_s bazel_real, bin/"bazel-#{version}"
       (libexec/"bin").install "output/bazel" => "bazel-real"
       bin.env_script_all_files libexec/"bin", java_home_env
 
-      bash_completion.install "bazel-bin/scripts/bazel-complete.bash" => "bazel"
+      bash_completion.install resource("bazel-completion.bash").cached_download => "bazel"
+      fish_completion.install resource("bazel-completion.fish").cached_download => "bazel.fish"
       zsh_completion.install "scripts/zsh_completion/_bazel"
-      fish_completion.install "bazel-bin/scripts/bazel.fish"
     end
 
     # Workaround to avoid breaking the zip-appended `bazel-real` binary.

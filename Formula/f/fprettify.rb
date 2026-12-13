@@ -10,7 +10,7 @@ class Fprettify < Formula
 
   bottle do
     rebuild 6
-    manifest_sha256 "eadd187487551dcaf842c40609f288210978004155b59db25f8da49a95812253"
+    manifest_sha256 "eb4cdbe3a35243b888c1137a6082c13f0f1213cf709a35f129d41a81f97e4cf8"
     sha256 cellar: :any_skip_relocation, all: "2eed8e7434178165e755f3a4862a8b79e045d89b08754c9e7abccfd918b4c5b1"
   end
 
@@ -21,6 +21,8 @@ class Fprettify < Formula
     url "https://files.pythonhosted.org/packages/5d/ed/33c0ba7f0b5be384ff8a2101ce77728f219e816b2104819f1651477e1ad5/configargparse-1.8.0.tar.gz"
     sha256 "22a417f4d7b00149f0af82ef7c491f8ecc4b1d5454633fd319b386f5eb806f92"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

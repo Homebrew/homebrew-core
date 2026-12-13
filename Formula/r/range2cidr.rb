@@ -11,7 +11,7 @@ class Range2cidr < Formula
   end
 
   bottle do
-    manifest_sha256 "ffa8779ad9d38e2d2e2215d9559f1f415da8ea6c4091a30523ee5f8862882de7"
+    manifest_sha256 "73ebff8378350c068a23ded73ae79a330c6489b48a3d0ce168e98a987064d18d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cf311bec29e8f58692a4b1dd01ebb667fddc281f00d4b0974836f4e6d787d7fd"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf311bec29e8f58692a4b1dd01ebb667fddc281f00d4b0974836f4e6d787d7fd"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cf311bec29e8f58692a4b1dd01ebb667fddc281f00d4b0974836f4e6d787d7fd"

@@ -1,13 +1,13 @@
 class BibtexTidy < Formula
   desc "Cleaner and Formatter for BibTeX files"
   homepage "https://flamingtempura.github.io/bibtex-tidy/"
-  url "https://registry.npmjs.org/bibtex-tidy/-/bibtex-tidy-1.15.1.tgz"
-  sha256 "f911be78ea301c6079f9a90c3c1a42b7c85d130dbbf73fd80a462532fc8b20b8"
+  url "https://registry.npmjs.org/bibtex-tidy/-/bibtex-tidy-1.16.1.tgz"
+  sha256 "a7a4b6d1984e8dd0002759ecf26113d49e24ab220b30cfb815e89f9af77f1b73"
   license "MIT"
 
   bottle do
-    manifest_sha256 "fa915681be4dd764245f3b5d3ac1b42a523dcaf03f4eddf25ec1c98868b2be28"
-    sha256 cellar: :any_skip_relocation, all: "0fac33a0a8b25b4b467f1d89346a199da86adca5d0988283fdc7080dca540b8d"
+    manifest_sha256 "2174f90e8970a27cba3f3e77f1afe573eb9fd37f3d667f04a598630a16e647b1"
+    sha256 cellar: :any_skip_relocation, all: "30739678d50a622455a348c07eb51e51e2815c4ca6f6af81fc8f008851eb256e"
   end
 
   depends_on "node"

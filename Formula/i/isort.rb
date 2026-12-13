@@ -10,7 +10,7 @@ class Isort < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "d0398cee27259b8002cececc45c27f8eb592c45357d9dce772c3bb0276512ec0"
+    manifest_sha256 "ded90b40b524b073bb78a9abd43e93d5ec136347e9c50407be6f87807bf54421"
     sha256 cellar: :any_skip_relocation, all: "a5a99acedabaae197c453882a363e463fe7ff273e1b6a7d192d07faeaf037caa"
   end
 
@@ -21,6 +21,8 @@ class Isort < Formula
     url "https://files.pythonhosted.org/packages/a2/6e/371856a3fb9d31ca8dac321cda606860fa4548858c0cc45d9d1d4ca2628b/mypy_extensions-1.1.0.tar.gz"
     sha256 "52e68efc3284861e772bbcd66823fde5ae21fd2fdb51c62a211403730b916558"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

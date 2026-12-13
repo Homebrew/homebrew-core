@@ -8,7 +8,7 @@ class Instaloader < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "9b09877dc8307ee3da7801dadf7d21c4c9b347522a638b3485140bd683047fc6"
+    manifest_sha256 "c0494792869691017d4d29b05b981c89b5b2735102bf1f61254248458b41ff37"
     sha256 cellar: :any_skip_relocation, all: "263ab64552bad3e400149b07fe9726996c94bf32130ceb73c5bebc5cbae36818"
   end
 
@@ -36,6 +36,8 @@ class Instaloader < Formula
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

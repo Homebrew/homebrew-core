@@ -1,18 +1,18 @@
 class DdnsGo < Formula
   desc "Simple and easy-to-use DDNS"
   homepage "https://github.com/jeessy2/ddns-go"
-  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.18.0.tar.gz"
-  sha256 "9bb699819cd40ec17dae986ae58b2c87bc18c678786c3b2d20bcdc8a8917eac0"
+  url "https://github.com/jeessy2/ddns-go/archive/refs/tags/v6.18.2.tar.gz"
+  sha256 "3c16cf58bc46fc46ecefd0035124878c5449e6f1d7a4175702d2f8656716311d"
   license "MIT"
   head "https://github.com/jeessy2/ddns-go.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d6aef19fad8366b3f924fda1705a77e80a6385b48459289d58e7da1bbb5789e1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "893885618cfc374da6a299bb430201d5864e111e54f7416529683ef405c7444c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "893885618cfc374da6a299bb430201d5864e111e54f7416529683ef405c7444c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "893885618cfc374da6a299bb430201d5864e111e54f7416529683ef405c7444c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fd77398dabe041871db308acac68b6364884896617fd06b6e3c1bf5389c41427"
-    sha256 cellar: :any,                 x86_64_linux:      "529382026918083034e92f405d7937e7bd5fc3de83211a6efb89004047646cf3"
+    manifest_sha256 "5d0aa94c1feabec3449672275fb86d90c1657d4ae7b1baef5db514bc6bf3d796"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "34d28cf6c47c70021451f7fded5d1b927a898541e5965ea704bf6fe03157cb5a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34d28cf6c47c70021451f7fded5d1b927a898541e5965ea704bf6fe03157cb5a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "34d28cf6c47c70021451f7fded5d1b927a898541e5965ea704bf6fe03157cb5a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1623c67fece9262c9644ba894777639e5e14688c54af1fca550f3600cac9b0a8"
+    sha256 cellar: :any,                 x86_64_linux:      "10ff516529f511218c683cfbba386bb6e35e49b76b240576d34a4af763408a85"
   end
 
   depends_on "go" => :build

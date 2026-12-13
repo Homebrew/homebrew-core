@@ -4,6 +4,7 @@ class Lldb < Formula
   url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
   sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 1
   compatibility_version 1
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -12,12 +13,12 @@ class Lldb < Formula
   end
 
   bottle do
-    manifest_sha256 "82d956acb0057f4fbb6bf9b0495057104abb8681310129ad63aa47c953ad6795"
-    sha256 arm64_golden_gate: "b46ddebfe23a174dfeb03a2c54e0329e47982345bfbe66e58d29f6bf9b18fbdb"
-    sha256 arm64_tahoe:       "8cde7d2e8f92fca03298e13ac136a9b72bb399351409a324a87d8f0cfa04e081"
-    sha256 arm64_sequoia:     "f803ed17a99045d64fee144e1fa4636291c65f76b7f8bc3a404e37f76ee7cce9"
-    sha256 arm64_linux:       "2247d250b8f04d1b6d8ea63b317f70ab3c8dcbba0ec9b7092771a69a24ae6282"
-    sha256 x86_64_linux:      "01fbca199ab0ff629804d22ae1a4fa6d21b9ee6ff0e9d87d3fc9ffea054a8151"
+    manifest_sha256 "bcb31c44be4c8cb5d1ea79acebc94cd05053c446667c665b3937aeb9f7ee4a32"
+    sha256 arm64_golden_gate: "b7f93623a49841dade061b53654ca2d5ce9e7fafd019df6b467c4eea93b99cc4"
+    sha256 arm64_tahoe:       "24835eb74c8270681e3ebaf75fd13a725415e8a0477afa530c99ca658ecb16f3"
+    sha256 arm64_sequoia:     "70a9d2f4eaa9e4d82a5b3d1fbb36ec5985ba1cf8790168afe25bc92b89e3e7d5"
+    sha256 arm64_linux:       "58859de10251fa623809e4fa7dac6453ea8e9177f762ed723a35d4c3764b94d1"
+    sha256 x86_64_linux:      "d13e651225ec068e4925980bca05694eb91ea713a93215b945c1b7988ae1b180"
   end
 
   keg_only :provided_by_macos

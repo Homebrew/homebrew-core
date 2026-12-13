@@ -1,19 +1,18 @@
 class CargoUpdate < Formula
   desc "Cargo subcommand for checking and applying updates to installed executables"
   homepage "https://github.com/nabijaczleweli/cargo-update"
-  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.1.tar.gz"
-  sha256 "570d009f6ddd83d54ea478b63f369e08617feddb7119a9cb1d5c6a050d213c28"
+  url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.7.tar.gz"
+  sha256 "4b660af764afb26fbb31f2a74d2ef353dda810ba629c421c0ace3ff693bc4fec"
   license "MIT"
-  revision 1
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5cfdfa879074cdc3798d7fea6b03918098cd5f4c316ca8a875995ecec374e308"
-    sha256 cellar: :any, arm64_golden_gate: "032dc9f0c810e4be4158d8afe7b3b9c6274730b459170783b85a978e7377c6e7"
-    sha256 cellar: :any, arm64_tahoe:       "56f5bfc5c1b6063b0098e8ec20710ae4c39f602772e25d987add317755aa5fa1"
-    sha256 cellar: :any, arm64_sequoia:     "4c801fd3e601f078fcd3eef25f6078cd2237a045a9a8d234caa5994ea5272e81"
-    sha256 cellar: :any, arm64_linux:       "56603352a0a90fa491ae645c5349884f843fd20b168b0c8389e6c306e376982e"
-    sha256 cellar: :any, x86_64_linux:      "c554036b44b1844cabb94aa51a53588185cd75b215bc6424d239b91a0e2c7a64"
+    manifest_sha256 "d4bf59bfe31eb317743a0b236360bec9b484382831c690fce7354bcbdee51fc6"
+    sha256 cellar: :any, arm64_golden_gate: "9ca7e8aa97f4dce96c2414f788eebbf9b757d7e9b1a0de503e32072fe7019df6"
+    sha256 cellar: :any, arm64_tahoe:       "75b7bc64c1db22a7c6023e38e0e8c612adf904acaf53b22ea27008a1b3fb83ef"
+    sha256 cellar: :any, arm64_sequoia:     "18e02b737f72a0a303dcda0da844a64f8c3f6bdfa99baeddec8e9110a07a1e30"
+    sha256 cellar: :any, arm64_linux:       "4f57df75fd3a9358b7ac715e115cf12526e402db7b7a4c4e35478be69f778358"
+    sha256 cellar: :any, x86_64_linux:      "f47dc2666f7e4e1af349d7eba34df41589b13f04ed6273185e7f3ac630ed3e13"
   end
 
   depends_on "pkgconf" => :build

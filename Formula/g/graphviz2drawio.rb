@@ -10,7 +10,7 @@ class Graphviz2drawio < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "aec77587e4ac071c7f76fcb6efffe6b17fe1250e4d5469f4a0000c40a5fee23b"
+    manifest_sha256 "b2d49af552bc8c65504724552a16096146fdfdccfdad7170ddb5d2a588e8431a"
     sha256 cellar: :any, arm64_golden_gate: "49f7844247d564318b3fcfb31fb67116a79f0efae17318889d5d77aa43c59b9d"
     sha256 cellar: :any, arm64_tahoe:       "621009f437e1b4249c4586c858ff1aa6e958cff04b966b46a09c52a894c9cb59"
     sha256 cellar: :any, arm64_sequoia:     "82ed2505d04133f3714dda02d2f4b28a79c7103f4cd654a7e5b05eacbb184c1f"
@@ -36,6 +36,8 @@ class Graphviz2drawio < Formula
     url "https://files.pythonhosted.org/packages/33/a0/4983cdedf62c3a1dd42b698813312fc51dd159983333fce9ec4189cd83a9/svg.path-6.3.tar.gz"
     sha256 "e937740a316a7fec86acd217ab6226e112f51328078524126bb7ea9dbe7b1ade"
   end
+
+  allow_network_access! :build
 
   def install
     # Work around pygraphviz source-build discovery and runtime paths for nonstandard prefixes.

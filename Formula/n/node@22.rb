@@ -1,10 +1,9 @@
 class NodeAT22 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.xz"
-  sha256 "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a"
+  url "https://nodejs.org/dist/v22.24.0/node-v22.24.0.tar.xz"
+  sha256 "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102"
   license "MIT"
-  revision 2
   compatibility_version 1
 
   livecheck do
@@ -13,12 +12,12 @@ class NodeAT22 < Formula
   end
 
   bottle do
-    manifest_sha256 "51d91d761be8b0badd46b6444018e97c346a05ae7dcd7b4651920c503adcc775"
-    sha256 cellar: :any, arm64_golden_gate: "42d01bc030acecb8ebf3ec8cdca29db88e268a7ecd60b31753adbf0ba08af6b8"
-    sha256 cellar: :any, arm64_tahoe:       "6d820f9f46943de1d9d5849b62f0e1a1ba9780374f86f18d5dcc7b6c1b434f8a"
-    sha256 cellar: :any, arm64_sequoia:     "f635a35579530cf229a4f4949eb85b940ab026e47bb92d11c59571dba79ab04e"
-    sha256 cellar: :any, arm64_linux:       "43ab621005fb4ae30d87e4aaccbbc350326200f75b746e4ba7b4ac1a0517b06f"
-    sha256 cellar: :any, x86_64_linux:      "68751eb8219e8fe142fa8eda77b9f8edc86df182ca6546ad0e7f5fb12066050f"
+    manifest_sha256 "836e1df9058675fbf1d95c83b5abdb46832b7d8f2413a7110a01aafa28e68ca4"
+    sha256 cellar: :any, arm64_golden_gate: "1c8e14c5080e6ad75fc9e324c94235052f4e99ffcfadf93eb8b3584033916a4e"
+    sha256 cellar: :any, arm64_tahoe:       "6cd40925d9784585a829570be6ab732afbf91368767647f47f3c258655963e4d"
+    sha256 cellar: :any, arm64_sequoia:     "67b158d558f70266e2d69b257b480447d07317dbda11092d8e7806b8f471fcf8"
+    sha256 cellar: :any, arm64_linux:       "3432e8c99f5983b82ff59f1dba219b7a2195ec585dfd99d71f42f14d6327fb98"
+    sha256 cellar: :any, x86_64_linux:      "1aeb1212443dd8d0cc3af25915daaa1497ff4865baad0336e7fa52a927aed2f2"
   end
 
   keg_only :versioned_formula

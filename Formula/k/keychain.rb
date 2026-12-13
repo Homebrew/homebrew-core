@@ -3,8 +3,8 @@ class Keychain < Formula
 
   desc "User-friendly front-end to ssh-agent(1)"
   homepage "https://www.funtoo.org/Keychain"
-  url "https://github.com/danielrobbins/keychain/archive/refs/tags/3.0.10.tar.gz"
-  sha256 "9e2b68016faa6eef0f67584aa5f2889bcff71369b9246251095dc38fb839d035"
+  url "https://github.com/danielrobbins/keychain/archive/refs/tags/3.0.11.tar.gz"
+  sha256 "e5db14dd44caab2b479c00a7b3e2ce801d7ef6577a8bbf4f5295cd238da86115"
   license "GPL-3.0-only"
   head "https://github.com/danielrobbins/keychain.git", branch: "master"
 
@@ -14,8 +14,8 @@ class Keychain < Formula
   end
 
   bottle do
-    manifest_sha256 "435b5a1123023e8c39a78b85b357a515cc90a9505b902e740365942a99b0ee48"
-    sha256 cellar: :any_skip_relocation, all: "f0e239b2dc35c2ce8fcb51c11d384defa420a410665d9ada3a20b5bb732ad9fa"
+    manifest_sha256 "893417b27ff68d0b66fc0cb47239d97dcd2d0ba737eb09b749b3549f873aaed7"
+    sha256 cellar: :any_skip_relocation, all: "2bb96d48ab302f94dc2b0c945583d50ba259f693d4523712b6f8aedc63561b0a"
   end
 
   depends_on "python-setuptools" => :build

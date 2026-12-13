@@ -3,17 +3,17 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/54/d2/e46f97fb26021486064b43587c33d59a40b30f93b172e31da35716b26fcb/mycli-2.32.3.tar.gz"
-  sha256 "11a22c98cfb4bb609558a3849087f374a893b2b36f0f0818007873dec93a549c"
+  url "https://files.pythonhosted.org/packages/5b/33/a743659958bdee02c3f831785814d212199d6476fed0d5e280d62ebe01e9/mycli-2.33.1.tar.gz"
+  sha256 "1679b3dd292717c0e77194b32438cda23523a73fb4af2471c2a7b32e59c38afd"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "30c4b58afb5a038a83c0e3091fe256d1e6569243224b6e7ff6047e63fc1b33b5"
-    sha256 cellar: :any, arm64_golden_gate: "bb39c21c954ccc50a6486f5f35d527153571b13a3eba927e1ee4238c2b724ef8"
-    sha256 cellar: :any, arm64_tahoe:       "2ad2d7b5166047b5984c474294d7cda315874071b75d0246e451c991330b7131"
-    sha256 cellar: :any, arm64_sequoia:     "37359c21b2d32c3844ed64f700c85a73c643dcd4f8b5c3c42c49a32636ccacf1"
-    sha256 cellar: :any, arm64_linux:       "9dd6e5857a9e243c744be898e385f5e5acc7e61494762f456b04579a7a4f195f"
-    sha256 cellar: :any, x86_64_linux:      "386b8b3c73c9a67c23aa66bfb287db1d49118f573ff690622a3fcaca870338f2"
+    manifest_sha256 "6d33ce537a749b882e7bce6ce61cc6adbee0fbb887f271d1b46097743b826b1b"
+    sha256 cellar: :any, arm64_golden_gate: "4bc4021ee7dceac43765451f0b105dcfae29fdee0d63649bdfdd78ba0fecce1a"
+    sha256 cellar: :any, arm64_tahoe:       "0527981a74a4e30eefab0fc113ff5cbfe44f47c286e69073b87ca650a71249f8"
+    sha256 cellar: :any, arm64_sequoia:     "4ee75d991a8c393dbb9068827ebd9ec6ad17f373b3e841b0633dee4660fcbffb"
+    sha256 cellar: :any, arm64_linux:       "fbeefa400886597f0b98394b278240b71e5b5717a0c1250bee86cd96ecbb8aca"
+    sha256 cellar: :any, x86_64_linux:      "e0d7ec6e11e5a85bb11f5147b2ca9e74c0643604cd0215b4eb017ae18d215ed4"
   end
 
   depends_on "cmake" => :build # for rapidfuzz
@@ -52,8 +52,8 @@ class Mycli < Formula
   end
 
   resource "cli-helpers" do
-    url "https://files.pythonhosted.org/packages/6b/23/9906aa34a809c5a4c3c57c7c1eadcf3b71405dd0ac50f1b45b6aaa894c4b/cli_helpers-2.15.6.tar.gz"
-    sha256 "5b2c4c07601cb2e4289cfd83cc1e1ab0cbfce4e7aa1f2aafc7a53823f5554bbb"
+    url "https://files.pythonhosted.org/packages/6c/3e/06f818e286f5b7f5804fa52aeb2979b99b6cac87f1297453f73ab49d4e65/cli_helpers-2.15.7.tar.gz"
+    sha256 "bd86ef652b370c5b994f5c037f7bb69d96f1115cdb4e951e9290d67b8b203ff7"
   end
 
   resource "click" do
@@ -87,18 +87,18 @@ class Mycli < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz"
-    sha256 "cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040"
+    url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+    sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz"
-    sha256 "807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f"
+    url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+    sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jaraco-classes" do
@@ -147,8 +147,8 @@ class Mycli < Formula
   end
 
   resource "llm" do
-    url "https://files.pythonhosted.org/packages/48/06/1dfe0e38273099f5694dfe672f009ea87935327179c158de9782fff8c6db/llm-0.37.3.tar.gz"
-    sha256 "a612077ea32ed0a407a00571138341f7b362048fc7d5838f2a9bf6254a49252e"
+    url "https://files.pythonhosted.org/packages/98/ce/74e7e92cf75a22cdb220dca230e8ba630ee720ecf2e68139dba8765fc442/llm-0.38.tar.gz"
+    sha256 "cae379f24c5c6965381464c3a1be577f90a48d04c51e562b2090162bb3f893bd"
   end
 
   resource "markupsafe" do
@@ -162,13 +162,13 @@ class Mycli < Formula
   end
 
   resource "narwhals" do
-    url "https://files.pythonhosted.org/packages/21/bd/32c2662552830d075410d310abde00955c1ade094f51e01ad250e15bc42f/narwhals-2.30.0.tar.gz"
-    sha256 "ccd50c05e38f94ced64b2b0835c606d91f28d08b186dbec35e0a43a11a091dd5"
+    url "https://files.pythonhosted.org/packages/bd/9c/99e9985bc677f8ec846638c3ba2bc359ffa26f73bf5e598168b5dcfcd39d/narwhals-2.31.0.tar.gz"
+    sha256 "f41ade477d3e252841b2dc89b6085933f598560859fc32413f8b0dab636a8aec"
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/0e/09/8a37514fb228f011d1f579ee6b43d80444fefbdd73c2927c9f7393f56fe2/openai-3.62.2.tar.gz"
-    sha256 "5e8e1dcfd6155fb045d6405f7c6f915a261fd23b54c08dcf27932074244e1eac"
+    url "https://files.pythonhosted.org/packages/2a/bc/3c0d9bae5d46d714a40b39477eb205e2fac3fef76945865d01994b4e4c63/openai-3.66.0.tar.gz"
+    sha256 "2764e304af68a61827c3f27f9e6aaf613fbdcad7c37a34b098f5a51e5fe4c934"
   end
 
   resource "packaging" do
@@ -182,13 +182,13 @@ class Mycli < Formula
   end
 
   resource "polars" do
-    url "https://files.pythonhosted.org/packages/b9/da/c27daf205a824f89f71172a75ad0098c5837a5a31ddeaac7f8737ea8574b/polars-2.1.0.tar.gz"
-    sha256 "9eee488d6e10773c028753dfc8dac647fd60a708108dcb818a733e85d33df253"
+    url "https://files.pythonhosted.org/packages/83/a3/69b118378276da546b6721b6b41a35c5a3de87f39c75779e4ef289f1aa56/polars-2.2.0.tar.gz"
+    sha256 "fce26202b9b6c3b6f4139dccef29ed46303d9461d30d9dab9965cc552e44c8b1"
   end
 
   resource "polars-runtime-32" do
-    url "https://files.pythonhosted.org/packages/e0/a6/46e09af693326735b1fba3a8bf5a725b57136fb1342e707e75d3113c826b/polars_runtime_32-2.1.0.tar.gz"
-    sha256 "c575f5f3cdb8a5f9be65477b9b4202b062593687fe62a0082add87fbd4571067"
+    url "https://files.pythonhosted.org/packages/ab/28/bd0d5105c29fc0531bbaa2f12e079beed0af6a6499ca2a813c22d81b4da8/polars_runtime_32-2.2.0.tar.gz"
+    sha256 "cdc981fc9b4b046b5abf1fd79b5f09e41ecdcdf3017d394fedcc77c7567e2e41"
   end
 
   resource "prompt-toolkit" do
@@ -262,13 +262,13 @@ class Mycli < Formula
   end
 
   resource "sqlglot" do
-    url "https://files.pythonhosted.org/packages/ff/bd/3885516929bfea13c635d5721c468e664defe56a89c073ecf8640f5a5c8a/sqlglot-30.25.0.tar.gz"
-    sha256 "d2d6e4d4865a210b1e33a801b105a6782ef12280cc2b6d0969bdc2634aef427a"
+    url "https://files.pythonhosted.org/packages/e2/4d/4d544c0ecc71c6decd643297c9ca8150aaa3477e285ccc50bc7549b1eb04/sqlglot-30.35.0.tar.gz"
+    sha256 "cca0d94bd12026184b0ba9f0f9c78a34a932d730a598de7893de448debb0149d"
   end
 
   resource "sqlglotc" do
-    url "https://files.pythonhosted.org/packages/24/c8/d2e141765c351a58c5c41e603917bd5fc69df21de7be25c28fff2013cfa6/sqlglotc-30.25.0.tar.gz"
-    sha256 "d7eba1885ccb69a8a89d8a7f88ab515a9920ab94af461954370c609dbc1f6c3a"
+    url "https://files.pythonhosted.org/packages/d3/78/f312bf8eeaae800fa510e4eed83911f47385c9c47662dd1d3446fed2dd88/sqlglotc-30.35.0.tar.gz"
+    sha256 "6c1143822aa6a416a0df1ff0c0d414b54524b2a75c5602b5e3784316aca5f205"
   end
 
   resource "sqlite-fts4" do
@@ -292,8 +292,8 @@ class Mycli < Formula
   end
 
   resource "termcolor" do
-    url "https://files.pythonhosted.org/packages/46/79/cf31d7a93a8fdc6aa0fbb665be84426a8c5a557d9240b6239e9e11e35fc5/termcolor-3.3.0.tar.gz"
-    sha256 "348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5"
+    url "https://files.pythonhosted.org/packages/ec/5c/8e81131dd555c64be29dd764533d6ad6ea716416f0c8818bf11d2ab87516/termcolor-3.4.0.tar.gz"
+    sha256 "06089fbd67abe6b4b3547771a2119880ddec0da03b2649c4462d2b9a94b05af5"
   end
 
   resource "truststore" do
@@ -312,8 +312,8 @@ class Mycli < Formula
   end
 
   resource "wcwidth" do
-    url "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz"
-    sha256 "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
+    url "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz"
+    sha256 "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
   end
 
   resource "yaspin" do

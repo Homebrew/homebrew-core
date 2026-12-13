@@ -1,19 +1,19 @@
 class Fb303 < Formula
   desc "Thrift functions for querying information from a service"
   homepage "https://github.com/meta/fb303"
-  url "https://github.com/meta/fb303/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "05b0e206c6774c9c90962a9c8e8e4d4e820a0025fccd8bbca3d6dce0e53b186f"
+  url "https://github.com/meta/fb303/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "20760f2b314ffba3badda72045b826009a5cf5ebf2273da89e66d2c3aa4caa42"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fb303.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fefed037a68ad374f942bbcd5b0f8b4be5b394c77a37aac00abbcf583e5235d1"
-    sha256 cellar: :any, arm64_golden_gate: "f7599670126e8f3900d54cc643fca41f54d833696a73a7b4fea2ea0b14daff12"
-    sha256 cellar: :any, arm64_tahoe:       "fc03e17d184447f74cde9d791e0ca0fa09f75303f6ae5d18947fc684830e9ef9"
-    sha256 cellar: :any, arm64_sequoia:     "44cd31547f1ca8c83001428e1f8cf9e2ced701dc9283fab7a8ef5fc6b85572d3"
-    sha256 cellar: :any, arm64_linux:       "2e7905c616100175c1ea4f3305dd849e68c5de924eb550d7c004fe1bcbb83f6a"
-    sha256 cellar: :any, x86_64_linux:      "f48a01604b7f1b8f67cf2bbe05da40fef9ac9b1c89a18098e7b602a5b398a75d"
+    manifest_sha256 "217074600df74be4aa38a7e4bdca56fd0ac06925a5825816ba4eda9471edb821"
+    sha256 cellar: :any, arm64_golden_gate: "a336071e46bbd7ecbcdf149a31877e52ef6ade759dc1a7930bac1e76ef94e3d8"
+    sha256 cellar: :any, arm64_tahoe:       "1e5d30d76f9e86da35ceac308d2c2f3c362c31de8c0ed634bf5bbb598fa78330"
+    sha256 cellar: :any, arm64_sequoia:     "e1f4fcc85e3d23b05156593ff303c5f68ac1d17f0652d151053beed18cef5a21"
+    sha256 cellar: :any, arm64_linux:       "78c046b84f706df732337d446efc2120e84ad555240f1af29b8615f151c092b2"
+    sha256 cellar: :any, x86_64_linux:      "68c9bcacc01d933598caa23969d6b0cbf397f7f49ca95a4ed60821dad9c7d086"
   end
 
   depends_on "cmake" => [:build, :test]

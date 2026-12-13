@@ -11,7 +11,7 @@ class Aube < Formula
   end
 
   bottle do
-    manifest_sha256 "1abe12fac562b97217234f51f0c5b52e48c8716fbb0498c97c8f3143423bacd6"
+    manifest_sha256 "2371522e1d8e5d6aeed3db1c702eec74b404b972b89d523e2b132159ca55870a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ecd146143a480c042adfd4fa999ca18d5ad9b76b1bb656d06318957a69dd1754"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3bbad5e39702ca8d922855093d281e3a1b3edb3c67955c06798a72a367b55842"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cce51475a92f52e84dcba620bd92c37523f0b882c7a25d440afd2d90007f8fc8"

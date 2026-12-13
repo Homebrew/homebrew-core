@@ -12,7 +12,7 @@ class Armadillo < Formula
   end
 
   bottle do
-    manifest_sha256 "f490b879599355054696a5b0542489fc3abc89fa949b7c819555e002c67dd391"
+    manifest_sha256 "f7f08b2572038ec9667b6869edacf2f64775492e1c785eb335222d55505709d1"
     sha256 cellar: :any, arm64_golden_gate: "8c498d9abbd41ec283841b81a21278a82f3be6629ed3f51e125b89deb0b404ec"
     sha256 cellar: :any, arm64_tahoe:       "2365840d78427e6b65a6007bb2b16886eb73746a76f9c1ceceb07bcda88ef87b"
     sha256 cellar: :any, arm64_sequoia:     "09ee08ae6547ab399669162bccbe0cc5c79f16164b3a5efebe88c824027517ca"

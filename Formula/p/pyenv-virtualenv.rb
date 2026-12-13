@@ -14,7 +14,7 @@ class PyenvVirtualenv < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "6caa7748fdfaafb8cbf509d5fcc530779163241f5e58ca288d1fe2a38d3bbb89"
+    manifest_sha256 "21c559d4667823070e514f7c621df68fff32fe09323664d781339ad647fb8e95"
     sha256 cellar: :any_skip_relocation, all: "ee63ed267269fbf5d37a77a7823ec5c301d13f799907ec4d13ceaa1bdb74b6b9"
   end
 

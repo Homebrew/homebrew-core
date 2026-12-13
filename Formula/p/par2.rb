@@ -12,7 +12,7 @@ class Par2 < Formula
   end
 
   bottle do
-    manifest_sha256 "9432d1e84a579a6629a83b4bfcf7286ba6985fdb60c8d5790e3cf5b163c70b5d"
+    manifest_sha256 "22bce848b0b0b7f9e26b46bbd201d8e799be0e9ffae0332bc7e8e92d1db86acd"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b9d6252add89cda91cb8cf9eac9346edef079c79a1c44d62b413d60af5d4d16"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93652d2a76d6096ee2ae582e4ec62b052ba0f1a335c02c37ecce282c5fb2dc5c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fb11a7b04831ac7dd90ad7fee4281661f9d86ef0bf12caaf3743d3b3b616124"

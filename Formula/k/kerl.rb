@@ -7,7 +7,7 @@ class Kerl < Formula
   head "https://github.com/kerl/kerl.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a062582ec6f275e649e5653c0ac5b702a1a283db071b6f1f77c9098b989715b2"
+    manifest_sha256 "c5d185691cf921d245e187b347412a38fd2c73efcb6755e35a4153a98e02feb8"
     sha256 cellar: :any_skip_relocation, all: "9e44f6243554ba4b4ff9c6e84a77328a7fd893d842786f402d1a03dde413b3e9"
   end
 

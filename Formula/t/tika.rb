@@ -1,22 +1,22 @@
 class Tika < Formula
   desc "Content analysis toolkit"
   homepage "https://tika.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=tika/4.2.0/tika-app-4.2.0.zip"
-  mirror "https://archive.apache.org/dist/tika/4.2.0/tika-app-4.2.0.zip"
-  sha256 "c610c35c3ec09855be28fa27c64f0488864da6f2006c054aad59eb6ded010ccf"
+  url "https://www.apache.org/dyn/closer.lua?path=tika/4.3.0/tika-app-4.3.0.zip"
+  mirror "https://archive.apache.org/dist/tika/4.3.0/tika-app-4.3.0.zip"
+  sha256 "274a0766f9ffc98e28d7e5fa0f2e4f8165d24b8bbd71ef3e8145bdb5974e980b"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6b866ed7bc3f25167cf13227fb18c29f1aceaef389a5a194c2c41e3c4daee366"
-    sha256 cellar: :any_skip_relocation, all: "cc2780dea7bdf3384f6ffcf17319b2412b0c3bec0a1344986c0a7c29501294d7"
+    manifest_sha256 "c286947e197e7f057ea6215eb0c82295240dda2b4a779eb1ba40b502d338880f"
+    sha256 cellar: :any_skip_relocation, all: "86ef539924245964b5f8f2043da6a6d9570b6bedcca0a662e541ff431270be8d"
   end
 
   depends_on "openjdk"
 
   resource "server" do
-    url "https://www.apache.org/dyn/closer.lua?path=tika/4.2.0/tika-server-standard-4.2.0.zip"
-    mirror "https://archive.apache.org/dist/tika/4.2.0/tika-server-standard-4.2.0.zip"
-    sha256 "4cc31eefdea6739811ce7451a7a8b9ee782d5b7799a0554b7d4f599896edbef1"
+    url "https://www.apache.org/dyn/closer.lua?path=tika/4.3.0/tika-server-standard-4.3.0.zip"
+    mirror "https://archive.apache.org/dist/tika/4.3.0/tika-server-standard-4.3.0.zip"
+    sha256 "3a5b5599ff570ccb5cffd13a8d2bda15c4e8f6ca46f09f43dcd55fc2eda5c674"
 
     livecheck do
       formula :parent

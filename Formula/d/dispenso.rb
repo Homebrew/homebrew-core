@@ -1,19 +1,17 @@
 class Dispenso < Formula
   desc "High-performance C++ library for parallel programming"
   homepage "https://github.com/facebookincubator/dispenso"
-  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.6.2.tar.gz"
-  sha256 "9641511a6b14a77f68817f1a6e72fa9e55bc3ef2628a10011dcab07c6ba10539"
+  url "https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "b79da1abfb2fe3bf51043976bb62db516da9d1b22f0415d1f80e3cb601a26a37"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5f1d35f5c2663333b749ed78564761037db9b529d1d274c8d892e36299c01cb3"
-    sha256 cellar: :any, arm64_golden_gate: "895ed79851badf3b801474edf6d501e2f50c254b0e01e3d950ee8d8f47e6a53b"
-    sha256 cellar: :any, arm64_tahoe:       "1683251bb66439c05113af8b801ec85da7cafaea986a322dc03f0cab906e174d"
-    sha256 cellar: :any, arm64_sequoia:     "fad3b39753c1ccf1437783ab5bcde5d416d3980669fd8133d2f080b8041bf23f"
-    sha256 cellar: :any, arm64_sonoma:      "4193ee973260262457af019855da0170697bdbc66ae2cbc9ade2a44494f97857"
-    sha256 cellar: :any, sonoma:            "c1648469d0d8b1ade806d0230eaafb2d04bd16b45dec6bd2d8bfcf3bbea09626"
-    sha256 cellar: :any, arm64_linux:       "2151910393738f931e6e5b87727c9e8f96dda2a86c0fc8e202bf8cbc440c3cb6"
-    sha256 cellar: :any, x86_64_linux:      "ca370ab686b76575790531ed190070a358146ee849fce6c43635d4140a165f01"
+    manifest_sha256 "65a246393553cce33e0783da6f896a457a048bf063916a09f9d74980a70719c8"
+    sha256 cellar: :any, arm64_golden_gate: "96eb86b7e0c3bf7f110c962abce5b019304677be608b62670a31f2111098d89b"
+    sha256 cellar: :any, arm64_tahoe:       "8ceeeca7dbb7b1a5556c9ca7ec8b7658359e52cd836d9b0181feeea5b7d3aa32"
+    sha256 cellar: :any, arm64_sequoia:     "2d540159e8982846580e6b3637830883c3f988eb2953bf803e7c8068bd0987d1"
+    sha256 cellar: :any, arm64_linux:       "fbb4b3cf341fe7b2fa719f728bcad5dd42f9dfcd0c4d526012b4e2de52f3054b"
+    sha256 cellar: :any, x86_64_linux:      "1dff759af57ff94b92ac25d5e5355eabf072bde5560e34d28ff82fcef3abe3e1"
   end
 
   depends_on "cmake" => [:build, :test]

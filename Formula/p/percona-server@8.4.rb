@@ -1,9 +1,10 @@
 class PerconaServerAT84 < Formula
   desc "Drop-in MySQL replacement"
   homepage "https://www.percona.com"
-  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/source/tarball/percona-server-8.4.11-12.tar.gz"
-  sha256 "9cd754cec8f2494622edf5458a31348680ba1d4868c38b2312c5f0f28c257be1"
+  url "https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/source/tarball/percona-server-8.4.13-13.tar.gz"
+  sha256 "e69c12d5a59d528234a94df1e730691cba28cededf114c2c8ba3a67e1168ec9a"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
@@ -21,12 +22,12 @@ class PerconaServerAT84 < Formula
   end
 
   bottle do
-    manifest_sha256 "8df2dfa3ff4a52d0ee0701c0551b1223d744ba41e6f8618ef7242f7af7294ed7"
-    sha256 arm64_golden_gate: "add2efddb3585b052628be4e86939d88ad10bf66002fe9a4b63fe5636b4337f5"
-    sha256 arm64_tahoe:       "030dcc84c143d228b416ce00541e904ec7954d4021f44e4fa28ed99fc305fd36"
-    sha256 arm64_sequoia:     "41da6ecac6730a14b9e9f36dd46b0df6a76c09f05a8cec01e6995c1dea0e8c20"
-    sha256 arm64_linux:       "3260e698662ce1563e0ddd8780546c3808b1344343bf3efb08a3da9ddc0b248c"
-    sha256 x86_64_linux:      "27bde79b0ff1d8f56f90a5fd5073433e4b69c84b59b5d005b1054e78407b1c3b"
+    manifest_sha256 "3d58a35ec4b0322155645b769f65470ba300f7815a9da4b510bb2a7374050400"
+    sha256 arm64_golden_gate: "59d6159a6e147c2ba099647bd64b7411a9cc20126b463cff94dd93d23f85e870"
+    sha256 arm64_tahoe:       "ac225d45a3e862e0aff628aeeb47ad5e7a5dad25e60092013272538032a8e0f7"
+    sha256 arm64_sequoia:     "74774865a4aec82db362b9541404a8f4f186381c2e7a0664591f6894d90c55fa"
+    sha256 arm64_linux:       "55284ec2ac0c32244a0edc1d29feadcb4022d69ea34f1064a01d4319b130edc9"
+    sha256 x86_64_linux:      "2b3aff2a7adc6c362665b23fd9c9b2d4a65761141af849057b5f1cd82a4bc4f7"
   end
 
   keg_only :versioned_formula
@@ -210,14 +211,17 @@ class PerconaServerAT84 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
-      sleep 5
+    with_test_process(bin/"mysqld", *mysqld_args) do
+      # Startup can take longer than 5 seconds on CI macOS VMs
+      60.times do
+        break if socket.exist?
+
+        sleep 1
+      end
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end
