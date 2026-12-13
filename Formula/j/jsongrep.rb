@@ -7,13 +7,12 @@ class Jsongrep < Formula
   head "https://github.com/micahkepe/jsongrep.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7b7928532a9ca0957ac84151a7b225a8fc12fc956dc23c0aab433dc7b79dcd69"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2270c46faa7bf96376c94c17fd1d082331aa13481a2e2cf990f662b90d4962e7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6a64b2104bc9e6a29df9e9ece2e68e3b19d10f93ed2deed7887d181f1c68a5d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aeebe70980bf32c52f3168cc8a59357964bcd54e2ff7f611082b5021d8bd7de0"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7f22f19d0c8e48400a2cf06415f5503bd1cebf2cc9dd6ff9f40da0e9cf9b1704"
-    sha256 cellar: :any,                 arm64_linux:       "ea334655006e48a68a91a1cc14d13b62b41ab62f8a8bd2667c0daa748de09541"
-    sha256 cellar: :any,                 x86_64_linux:      "30c37b071c068beed522c514fadb4f78d8272f54a0693c11a5fd88c9dd6d2ff7"
+    manifest_sha256 "5d3fba03305c5cb14a069ddf54e4467313e18c54b499ecc758dda6fb8c86fe0e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cdddd31fbd3ebd59d2ab900e17d1a9edbfe810d94b52ebfbcbeaf55efc90352c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57b84bd6803e92d52db812ddade1257f9e104b7da56ffa081ba4d69cf4e5bc58"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61fede98bcba4f9a7a5a6159266e416bb5d4527db296e96968ec3cb565e771ca"
+    sha256 cellar: :any,                 arm64_linux:       "fbaba8ef3eaa7f596712f211dc8b802aca592d974acd8c92e26f830cfe429dbc"
+    sha256 cellar: :any,                 x86_64_linux:      "e3ee3c32e8c610297a2eafac3435b25c948c65f562d4b7fdf4fe64ff653a2a72"
   end
 
   depends_on "rust" => :build
