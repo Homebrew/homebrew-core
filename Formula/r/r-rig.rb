@@ -11,12 +11,12 @@ class RRig < Formula
   end
 
   bottle do
-    manifest_sha256 "fed19ebdd038ee943f96aaac3958b6281ec24bc277764c0e6e0762f6508d32a7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "930e63fcb6daaeb0c0737b4872bb980f1ce4d24ae0643f441babc0d02e81e1de"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "00d7873e7fe117e0851062d991c1431cc51da993d135258c504cacfdc2c9d761"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8a547dd661605d52f41651e9da9fff524465d0f8680da7056203508b23d5920b"
-    sha256 cellar: :any,                 arm64_linux:       "c6856624e03c1e9bdb9056c3bbe66e741eb72a48b5b52bb6ea7db2f6916a675b"
-    sha256 cellar: :any,                 x86_64_linux:      "afc9a23e7bbf9928d5b76e4f1610abc1e00dbdb46a9ab4bf19b1eb100401515c"
+    manifest_sha256 "1ee6d8b4712d02305946f871de9791045d7e4dc473412a313387e523aecc7834"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cf0ae162f7ad21613999d50fe53c2332ae6a0cdccb1317bc5282c75ec27348c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "463a8fba4134e12dfc91e171fa3b1f18903f7991684ba4e25f165653163042b1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d01cb4549b75147b4c8c441ea27cb63c1eb481e81faf23f3c5ecd0d2aa40bea"
+    sha256 cellar: :any,                 arm64_linux:       "2a326abab4e7e3948edcb753a0864be8229bb3ca226805ea0bf0dc2c8a1357ef"
+    sha256 cellar: :any,                 x86_64_linux:      "5621f0fdf63cdddb7ae82868b0642df2da4bbf0908b5d7413488f9c115b5c818"
   end
 
   depends_on "rust" => :build
