@@ -46,6 +46,8 @@ class Gitlint < Formula
     sha256 "8cc73c0a0bfca7dbfa59235d60b2eff82231dee33f53d206db1acd9173cfc0a7"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
