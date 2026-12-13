@@ -9,12 +9,12 @@ class Nuitka < Formula
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "50659b060266bc44984779fd7bda0e644856ebdf477933a695489b61b58c0e82"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ef4095e3f52f96dc34242264dab3e1adb55d1b5ba8b61533689be48d960018e1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71aeb732233379d3a44a3b1ee304f7b4789150ff226df06a95fa13cc69a527bf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aefad6aef3ac864adf5d50588e391d1f4e69461d1da38acc74de74ba1b126087"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7878b3ba0dbff64adc7453a36095919e6fd04913c61272190085c61e0e98d1ea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7f418d3c0c4bc6f009adc106cba07748e01259b54d113c2456162d7af9f00a63"
+    manifest_sha256 "2ddbb42bacbbd490a9db550ee5a72230552a97dbc710fffc94d7dbaa2b4808c5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bada26cd16f9f535485a3ec02808f98d7a26370434ecefdb8603ef80909258ba"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac84884188d3e14da7ab6c82c118d207e48a5f56bf60464e2d8d68d20f84ebb9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7cc009f6b1f07834a6a3142624297f5d0ae02c187427e1b00b56882c3e75ced"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "403b32db2d8e2f5233144abb426ba765fe92786062a248b85ca7ac205bb5a7d3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f802ff46ea6b1d85ce198c91923ebc4d160b3ae89558d843a6e3277f8590f168"
   end
 
   depends_on "ccache"
