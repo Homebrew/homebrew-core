@@ -1,8 +1,8 @@
 class Vpcs < Formula
   desc "Virtual PC simulator for testing IP routing"
   homepage "https://vpcs.sourceforge.net/"
-  url "https://github.com/GNS3/vpcs/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "1d5443366db189d50331d2b83a23bdb172568b3b77bb0890d9cc8307e58d0023"
+  url "https://github.com/GNS3/vpcs/archive/refs/tags/v0.8.6.tar.gz"
+  sha256 "01eb64be05b79601ff78e5e898ea08eabe16b9ba53ac89beceee6c27fb9511f2"
   license "BSD-2-Clause"
 
   bottle do
