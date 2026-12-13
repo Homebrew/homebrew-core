@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-4.2.tar.bz2"
-  sha256 "8d22734505f7dba923ead9fd8d27b032190e64243206ff95bce727e5909377d5"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.5.tar.bz2"
+  sha256 "63c4089eadce53200e2abeee162e7d63a80a391bd40d6fa37727d6c4250cd4eb"
   license "LGPL-3.0-or-later"
 
   livecheck do
