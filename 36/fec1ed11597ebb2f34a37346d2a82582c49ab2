@@ -1,0 +1,14 @@
+Formula/d/dogwood.rb
+  h_9df9c32c3f321d 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "36fec1ed11597ebb2f34a37346d2a82582c49ab2",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
