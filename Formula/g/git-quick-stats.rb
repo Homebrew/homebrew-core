@@ -18,6 +18,8 @@ class GitQuickStats < Formula
     depends_on "util-linux" # for `column`
   end
 
+  deny_network_access!
+
   def install
     bin.install "git-quick-stats"
     man1.install "git-quick-stats.1"

@@ -14,6 +14,8 @@ class GitOctopus < Formula
   deprecate! date: "2025-12-14", because: :repo_archived
   disable! date: "2026-12-14", because: :repo_archived
 
+  deny_network_access!
+
   def install
     system "make", "build"
     bin.install "bin/git-octopus", "bin/git-conflict", "bin/git-apply-conflict-resolution"

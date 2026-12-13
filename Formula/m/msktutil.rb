@@ -1,21 +1,17 @@
 class Msktutil < Formula
   desc "Active Directory keytab management"
   homepage "https://github.com/msktutil/msktutil"
-  url "https://github.com/msktutil/msktutil/releases/download/1.2.2/msktutil-1.2.2.tar.bz2"
-  sha256 "51314bb222c20e963da61724c752e418261a7bfc2408e7b7d619e82a425f6541"
+  url "https://github.com/msktutil/msktutil/releases/download/2.0.0/msktutil-2.0.0.tar.bz2"
+  sha256 "1e1d036bc21598adb8bd22c2d1077ec63606dffeafc897f38dbbd482847ac494"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "a9614a646684e521bdc75b818568ece4ab26cdc0c26e1d739e508800ca5b6a9c"
-    sha256 cellar: :any,                 arm64_golden_gate: "84824647b4cd1ce9321bcf14fb2607cd50debc4493c8f6b8cfad5a26c5a35173"
-    sha256 cellar: :any,                 arm64_tahoe:       "637b97314f04b43d95e6fea26acf3f8f531270aa5d1ce61e6b1622d9f54e6b22"
-    sha256 cellar: :any,                 arm64_sequoia:     "1d4a594ffcf5627ca1fb5781078661711c3a1c63b5b8542a140c0a0f44bbc4e3"
-    sha256 cellar: :any,                 arm64_sonoma:      "a9c6eb346f0a7bbc6f71fd72742fc908ded087b432c75ffaeab22b9308492af2"
-    sha256 cellar: :any,                 arm64_ventura:     "dafafc71f2995c54f1b3ec393dda0fd0b68961d7bfd943ef795a26a8a5e18172"
-    sha256 cellar: :any,                 sonoma:            "3fcc25c8edbcb71d193079ba3108263410cc9b9057b51f9d995ba499982795cc"
-    sha256 cellar: :any,                 ventura:           "02776a3d462787e70fc5fc13dcda29929faa694c073db369119d6c34e16f7e40"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "69a7a6390216722bbba0e2b1c6b3dcf7aef66cfd3625c2ff4a93c9647d14f157"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "667123d6e8cd021378d8fd1bc556d0756dd9e694972b29c0fbc282716c8626a7"
+    manifest_sha256 "fae55c7ce3eb352ec091857c747f8db42a8e625bdf5d354bac4017a1838b8193"
+    sha256 cellar: :any, arm64_golden_gate: "80495ccfd2b6edf8b2c43f4658a7d73cd08fc8613a1167aa8b7fe8d42a182f8f"
+    sha256 cellar: :any, arm64_tahoe:       "17642f6a9f96fe218e3deb97603e43aae6833b3724349d4fe2560ce79004e0df"
+    sha256 cellar: :any, arm64_sequoia:     "6d195a0aa271f626437e3e22d4946464b28cd7ec320a87eda2d01a1c04b4064c"
+    sha256 cellar: :any, arm64_linux:       "e843d234695af1a1e0073346d353ce929b4dfa3d3f0b4166e46ee335bc60bc0f"
+    sha256 cellar: :any, x86_64_linux:      "519e3bb2f73210321087726ed8cf62bc05ad5c350a442aa59e54d33294a139d1"
   end
 
   # macos builtin krb5 has `krb5-config reports unknown vendor Apple MITKerberosShim` error

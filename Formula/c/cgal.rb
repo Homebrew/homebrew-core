@@ -12,8 +12,9 @@ class Cgal < Formula
   end
 
   bottle do
-    manifest_sha256 "0010a727b4515551dd9f6174de344c45344c3b679fb90a50d2ea3e69ec126180"
-    sha256 cellar: :any_skip_relocation, all: "a630bdf209970775ad7b3b96efbff3f67d901d923c8a1c43e964353123ecd604"
+    rebuild 1
+    manifest_sha256 "5491563015223e90bcf9a7f542fb3ff031d85440790f16c975c328860940c165"
+    sha256 cellar: :any_skip_relocation, all: "97a7d85633400637d8c0f286c19fa3ec23aaef7ee399156fef803638f15549dc"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -22,6 +23,13 @@ class Cgal < Formula
   depends_on "eigen" => :no_linkage
   depends_on "gmp" => :no_linkage
   depends_on "mpfr" => :no_linkage
+
+  patch :p2 do
+    url "https://github.com/CGAL/cgal/commit/70f296ef508d49de62421f165d817f176f9bacfc.patch?full_index=1"
+    sha256 "8acac29df243a2cb6ccd6848b8238fe8b697c1266aaad5310a3255914a041e84"
+    type :backport
+    resolves "https://github.com/CGAL/cgal/pull/9584"
+  end
 
   deny_network_access!
 

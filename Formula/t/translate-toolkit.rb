@@ -33,6 +33,8 @@ class TranslateToolkit < Formula
     sha256 "9bd38cbd89338b5d16f8a029c37d4d5743e1c2c91602a1df860bb5661b8e8a0b"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

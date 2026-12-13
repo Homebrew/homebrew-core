@@ -11,7 +11,7 @@ class Ngt < Formula
   end
 
   bottle do
-    manifest_sha256 "485bdf1481a068da6bb5fd734a764423448c538c2a7fef050f2d8a418b1c8627"
+    manifest_sha256 "036c3ff0dff9e72fccba626b403d3caca2d74729eb3339d042a413f8fa600af4"
     sha256 cellar: :any, arm64_golden_gate: "afb47754f127dbeb2d93d1a999ba661c7c0c60f3bbaf3f20dc83328d0b7b2bfa"
     sha256 cellar: :any, arm64_tahoe:       "1968e9c2675a7437103aa75f534e94beda9e4013642c86957f02df3caf7d1904"
     sha256 cellar: :any, arm64_sequoia:     "df22119df9dfd9e93fc065a87417201e107971d01be2b1bccead75ec60626d9e"

@@ -11,6 +11,8 @@ class GitOpen < Formula
     sha256 cellar: :any_skip_relocation, all: "142aaeed12d42b049c0414d59f19f8dfddf1c1c83dee8f208b1af1e745fd432d"
   end
 
+  deny_network_access!
+
   def install
     bin.install "git-open.sh" => "git-open"
   end

@@ -36,6 +36,8 @@ class GitCola < Formula
     sha256 "db744f7832e6d3da90568ba6ccbca3ee2b3b4a890c3d6fbbc63142f6e4cdf5bb"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -6,7 +6,7 @@ class Quint < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "600718c07dab3580801a238155fae5eccd1d3037b3f094c986df2f0168991ca5"
+    manifest_sha256 "172e5bc9d6f1563376cfea6f204734b11955e26b4f81eeee2c47cef020ad7a1e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f5097812431675b629dec625caf8d4ed4e09ecf1eeb019c6a90abba6be1c47b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f5097812431675b629dec625caf8d4ed4e09ecf1eeb019c6a90abba6be1c47b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4888de52bdbcb9077c8b76571ad3400d540763bd53119f793daa532d80070fbb"
@@ -15,6 +15,8 @@ class Quint < Formula
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

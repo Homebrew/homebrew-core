@@ -13,7 +13,7 @@ class Runc < Formula
   end
 
   bottle do
-    manifest_sha256 "c031930e71880abb06faa00e88d6115fe647d0a536abf452e45a1773b51a607f"
+    manifest_sha256 "ae011b37b84b6002d88207d8a49191b0e9839db25d47c1f9cb5abf117164b171"
     sha256 cellar: :any, arm64_linux:  "be5cd92eac812d6aae25109193ef42eda3a00c9a8ae58e7a3a7f39662a71ca0f"
     sha256 cellar: :any, x86_64_linux: "e3b1b7015793a40956ff83f5bcf849a7564b3e4d0aa84af6fd994bb45e18cc00"
   end
@@ -24,6 +24,8 @@ class Runc < Formula
   depends_on "libpathrs"
   depends_on "libseccomp"
   depends_on :linux
+
+  deny_network_access!
 
   def install
     ENV.O0 # https://github.com/Homebrew/brew/issues/14763

@@ -1,13 +1,13 @@
 class Npq < Formula
   desc "Audit npm packages before you install them"
   homepage "https://github.com/lirantal/npq"
-  url "https://registry.npmjs.org/npq/-/npq-3.27.7.tgz"
-  sha256 "15712108be985a20a94888dd8952552fb26e47f8e87ae711c05d8eefd516e457"
+  url "https://registry.npmjs.org/npq/-/npq-3.27.9.tgz"
+  sha256 "4d8d1d8a2c6fd967c0d9c959b74fdcc7b1d9e397dbddb0304bcbe0cfeb35831c"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "75ce449d4c088c9c6516622532e342494880aa006223d54e9236ff49f0fa0608"
-    sha256 cellar: :any_skip_relocation, all: "6443b36d60049dd1959ed44617e2ce65a077470d50533c64a566c1eac421da0e"
+    manifest_sha256 "ac91626d0ac2db1681d57b4bca7c344bf80c0aa3ca8730ac5336ac1ed8e8ed28"
+    sha256 cellar: :any_skip_relocation, all: "80eed28ed1030f1c8c4d96c1d291c5e516a6100f211067ca907ff47c739b2c80"
   end
 
   depends_on "node"

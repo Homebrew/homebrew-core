@@ -3,17 +3,17 @@ class Bittensor < Formula
 
   desc "SDK and command-line tool for the Bittensor network"
   homepage "https://subtensor.vercel.app/"
-  url "https://files.pythonhosted.org/packages/61/ae/412e03547fb7fb801a9831ab18bbc66c9958ef6c96beeec94fe3739e0175/bittensor-11.3.8.tar.gz"
-  sha256 "d7047cae0f5852c836d340c9e50ba85ab4ed119086bc9958563e07a3f04c03f1"
+  url "https://files.pythonhosted.org/packages/20/e6/c085f5aa062c8b465a17e6228f50a3354303f30ede373625c18fcd524e3d/bittensor-11.3.11.tar.gz"
+  sha256 "a1fb05c5bc5c7e163c8fbdf5447d0b89ae6821aa5b1c7dcb48258885c44a7821"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "89e838f2affa3c66f34bb2a75140e3c8e752f9ca9d008218e288963d7034c70a"
-    sha256 cellar: :any, arm64_golden_gate: "ecc5d13a66db69a33aa78353be2949c911d44235983e07c12e064bf5052a4db4"
-    sha256 cellar: :any, arm64_tahoe:       "995dc0da459c12e73f1ce38ce02d667f3acb911a3f0164afe569acf6316dcb0c"
-    sha256 cellar: :any, arm64_sequoia:     "c8ef3f195d673b0987a3f3b3ab63529afe3d4eef5b08eec0e16d485de977374d"
-    sha256 cellar: :any, arm64_linux:       "bb154eb6f4ca6c1ccc7f524bcc5995beecda70946ffccd09a24265c4946acc61"
-    sha256 cellar: :any, x86_64_linux:      "c1415a8a92538377c3bf648e24b56e3388d55520cba10887f5575becee44aa2c"
+    manifest_sha256 "85ba7d0c67ccc3773b47bfe80276b866ca6f2807e9fb5495fbbe8ec6b3a551ef"
+    sha256 cellar: :any, arm64_golden_gate: "4496fa57280b06ef809b523c40f8c27f68082c65c938499349a34bdebef3ee04"
+    sha256 cellar: :any, arm64_tahoe:       "86d62c723dd849c1d0a49927710fde3c5c87cda48629cee22db9499697eeb7b0"
+    sha256 cellar: :any, arm64_sequoia:     "029d8ebd9ca9f2a5760eb831d42c0106b03c1dbaf663b06c90570e476cbe666d"
+    sha256 cellar: :any, arm64_linux:       "53795c517d8aac121b717c59b6877ad4b3a13a54ab88d011743a2f399dc2fe89"
+    sha256 cellar: :any, x86_64_linux:      "870bd33e850d4571fe45a754a89286d74d47158a1b57a0ca248848e8586af042"
   end
 
   depends_on "rust" => :build # for bittensor-core
@@ -24,7 +24,7 @@ class Bittensor < Formula
 
   conflicts_with "btcli", "btpd", because: "both install `btcli` binaries"
 
-  pypi_packages exclude_packages: %w[pydantic]
+  pypi_packages exclude_packages: "pydantic"
 
   resource "annotated-doc" do
     url "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz"
@@ -37,8 +37,8 @@ class Bittensor < Formula
   end
 
   resource "bittensor-core" do
-    url "https://files.pythonhosted.org/packages/76/ed/ef2864430a5a59e9af6539b0cd393b6e8d99ab2ab6febedc4e557472eba2/bittensor_core-0.1.15.tar.gz"
-    sha256 "f2020ff902212fc5b56ef7f05e65e9b0f809cd2ca292a8bf27ceb7d64a157e93"
+    url "https://files.pythonhosted.org/packages/83/cb/8337e1afb8fdd86ecd8f05c7fa56819581cf38bf2fba0e0fd5af39181ea9/bittensor_core-0.1.18.tar.gz"
+    sha256 "8f70329929f5572a6eb67f9cfaab4233b6fc0c1b0fda66fb55f68e8df4edb59c"
   end
 
   resource "ckzg" do
@@ -132,8 +132,8 @@ class Bittensor < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz"
-    sha256 "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   resource "rich" do

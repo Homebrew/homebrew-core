@@ -21,6 +21,8 @@ class GitExtras < Formula
   conflicts_with "git-sync", because: "both install a `git-sync` binary"
   conflicts_with "ugit", because: "both install `git-undo` binaries"
 
+  deny_network_access!
+
   def install
     system "make", "PREFIX=#{prefix}", "COMPL_DIR=#{bash_completion}", "INSTALL_VIA=brew", "install"
     fish_completion.install "etc/git-extras.fish"

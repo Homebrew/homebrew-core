@@ -9,7 +9,7 @@ class Mediamtx < Formula
   head "https://github.com/bluenviron/mediamtx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "18570ca54298daf00aea0552dce0ca112ef73062e9dd0d13f1695fe0346ea110"
+    manifest_sha256 "cb76979aa82a098622e71d4a55877ac871cf0067513c374425131bb5c2ab48a8"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "333962c8ed29ba2366dc7105a5290c4a43a9596a3308fa6b804d3ad0ada29981"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "333962c8ed29ba2366dc7105a5290c4a43a9596a3308fa6b804d3ad0ada29981"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "333962c8ed29ba2366dc7105a5290c4a43a9596a3308fa6b804d3ad0ada29981"

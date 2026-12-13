@@ -7,7 +7,7 @@ class Oasis < Formula
   head "https://github.com/oasisprotocol/cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "19de81203d4dca0644d5c3252a5071547d05a527bf632c984475134887c81cdd"
+    manifest_sha256 "b6a6c29c48226d9c688f4d37d7dfee5b29947f7ef0ecbbc4cd1407ed30837794"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "825982858e2859939c7a6f700d66d213ce6e8c000a623d6a8cf783516c437de5"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "18399ee1e5bd86d24d3e938631340097636cbd885c473b43d174f6f932f8a661"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "751baceea3e1ff3be45e0424eb537bfe81ac83d30a225c22a310f934f58ebb25"

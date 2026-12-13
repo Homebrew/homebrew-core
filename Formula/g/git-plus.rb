@@ -18,6 +18,8 @@ class GitPlus < Formula
 
   conflicts_with "git-recent", because: "both install `git-recent` binaries"
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

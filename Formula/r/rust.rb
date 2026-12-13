@@ -84,7 +84,7 @@ class Rust < Formula
   end
 
   bottle do
-    manifest_sha256 "75e0aecf2625d44e5b20770a3c91d1e6a5e2c39d8520382293630b44c1a5cc5b"
+    manifest_sha256 "438ce7aea791d1f3021bcec4060cd143dcf61dea68c41d982b55ec5241a2a70d"
     sha256 cellar: :any, arm64_golden_gate: "983df8951b0dd6f842f9467bef41f6fbe5b113b01c8b51c5105a74ffe76c490c"
     sha256 cellar: :any, arm64_tahoe:       "ec589afbb4144a2c613282760010ba6665490ccf0db6c082e9a995eda66ff130"
     sha256 cellar: :any, arm64_sequoia:     "dc458d36dbf85969623ed67d31fcf32747d4d8d50f3afb0ea8aa9a11ff9cac65"

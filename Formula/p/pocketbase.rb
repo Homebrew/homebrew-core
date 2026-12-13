@@ -11,7 +11,7 @@ class Pocketbase < Formula
   end
 
   bottle do
-    manifest_sha256 "e5245056214ccd7b31e66afbab53267701fee5e0014e0436fc95bfaae18dec1d"
+    manifest_sha256 "2a33b97e81de665a1f0124c65530f8952f5ca99044d42cb42bd679acc0fadfd0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6668ffde605a269067cfe7ac3e0a1b78ed95d5b73f9f6c367b43bcd35e4d9438"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6668ffde605a269067cfe7ac3e0a1b78ed95d5b73f9f6c367b43bcd35e4d9438"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6668ffde605a269067cfe7ac3e0a1b78ed95d5b73f9f6c367b43bcd35e4d9438"

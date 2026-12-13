@@ -1,19 +1,19 @@
 class Supermodel < Formula
   desc "Sega Model 3 arcade emulator"
   homepage "https://github.com/trzy/Supermodel"
-  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261210-git-48a9ee5.tar.gz"
-  version "0.4-20261210-git-48a9ee5"
-  sha256 "1c0b96f6b7dc76acec4f2bc6beb4e280c3aa34ad6ebff78b76673f5424c2052f"
+  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261212-git-0e1bb67.tar.gz"
+  version "0.4-20261212-git-0e1bb67"
+  sha256 "719fddfa8c1cfa9a83c87eeb42a7c01a62d08d0e556c495baeb07f1aefef0fa3"
   license "GPL-3.0-or-later"
   head "https://github.com/trzy/Supermodel.git", branch: "master"
 
   bottle do
-    manifest_sha256 "de802bd2463dcdb04b0a533d0b47bb15b14e1959cbea9ba8b66149f0de730137"
-    sha256 cellar: :any, arm64_golden_gate: "c9cf106e3ace8d93b2219f9634c656c1fc9a3fa1a77dd422e834ec7b932b734e"
-    sha256 cellar: :any, arm64_tahoe:       "fb7540b27d53ce29914961a7eb44fa05bf4301e96594d3f80967d4e2f81c6634"
-    sha256 cellar: :any, arm64_sequoia:     "f6c045aa6d42161b01cc0458a9a586f5d7b42156c09fd6d8bbeeb3bd5d2fa4c1"
-    sha256 cellar: :any, arm64_linux:       "2fb52735837e4566fb867880dbccf71bd392b6b9a52e4416f525c134484cf157"
-    sha256 cellar: :any, x86_64_linux:      "3f0f1796f435dac964409bc360c549b879dca9da5f7235ac9df9bd6e84934106"
+    manifest_sha256 "e5718aad82228698a531e4db09b9e929c4b1628c8977e4460f38e5c5b2e24219"
+    sha256 cellar: :any, arm64_golden_gate: "cee1d4a3e0ffa8435e86a1a5c28fec51e3718e8c5021a100d1b87320a89a8a52"
+    sha256 cellar: :any, arm64_tahoe:       "69263af79d8dfc768824ac8f29c46f6d21e6e7fc0f4c401551c1147b4a20b3f9"
+    sha256 cellar: :any, arm64_sequoia:     "b3b7ad64408aced28a8d91e321612a24c95d854445c7bac0053589f1a91e8328"
+    sha256 cellar: :any, arm64_linux:       "49c8abd949c9ac1ee88bf9f86b73bc4c01761b51c158309a31f4b71de42b9564"
+    sha256 cellar: :any, x86_64_linux:      "b55ddfb508fb828744050198e19346c4bd4edb7d7c953c5e305b8a6d50568513"
   end
 
   depends_on "sdl2-compat"
@@ -33,6 +33,6 @@ class Supermodel < Formula
   end
 
   test do
-    system bin/"supermodel", "-print-games"
+    assert_match "No games defined", shell_output("#{bin}/supermodel -list-games")
   end
 end

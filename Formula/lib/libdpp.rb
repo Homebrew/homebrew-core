@@ -6,7 +6,7 @@ class Libdpp < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "cedaa78a1a5614bfa817078aee2734f0a63c52ff8aef27175979513ff42ece20"
+    manifest_sha256 "117ae9315539cd18d3469e4b5e5bef2761abddc88d18e5875e4a60299af310a0"
     sha256 cellar: :any, arm64_golden_gate: "fcce5e560af5581007c332089beeadd86c75275ffb6571a8fda84863565c873d"
     sha256 cellar: :any, arm64_tahoe:       "448af35de1b5813dcd645143d8fff1a80642cd2c22e9ab44b6172694b13cfce5"
     sha256 cellar: :any, arm64_sequoia:     "7b0f0153434d10dffdc32cef9afb47b74cc582452a74beafd96c2cbfb24ac486"

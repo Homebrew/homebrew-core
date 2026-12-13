@@ -12,7 +12,7 @@ class LibtorrentRakshasa < Formula
   end
 
   bottle do
-    manifest_sha256 "1c36ae0fc0e389e607026e59eacc273f4620d5276a19f055dbb6ae8b79ec36bf"
+    manifest_sha256 "9e151efc0e3931c899914fef934d169b891c163a8d04a230266f7613c801ecd4"
     sha256 cellar: :any, arm64_golden_gate: "dbab7c5dd132524933c8d79a21bc9ba3a52f201502d273676a2a9c306346ea62"
     sha256 cellar: :any, arm64_tahoe:       "7e4504f9a86eb0199ae34cf0e59c8999bf0d40752e8de729bb52b03b1a38145b"
     sha256 cellar: :any, arm64_sequoia:     "0cd9f2e20bbafb17f3c1bbec4a0bfd2bd036ff42d3aaf2cb1fd71cbed2079e44"

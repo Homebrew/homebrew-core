@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/f5/63/f2aeefc037d4057c2c8d81fe7f1062c62e62a33b3e04339a2b5f5e036e65/fastapi-0.166.0.tar.gz"
-  sha256 "187beb3fa5a749e0644fe90fd4b4cd9f0569e67dc04901b04da9a941a19c2db7"
+  url "https://files.pythonhosted.org/packages/55/bd/f8baf322449c82a5482d7a14255fead0ce1f8466e7c609f905270c8a3f2c/fastapi-0.168.0.tar.gz"
+  sha256 "7f7f382445916c61eea70106ba4929099f661c17caf63f4e1d05e8013ec4e78d"
   license "MIT"
 
   bottle do
-    manifest_sha256 "310c2c759c084820ba30415196c6895166751667aa99c2a7ae76a8a809e2a11d"
-    sha256 cellar: :any, arm64_golden_gate: "c31633d0ff3fbe702508a9281f0ef0ab631c4005437222ec50ba4681e819762c"
-    sha256 cellar: :any, arm64_tahoe:       "ba35cfc2eb90ef52ce601f9407a3018f5f68838f47d56960c3fecbfd6e30e8b1"
-    sha256 cellar: :any, arm64_sequoia:     "2da32c4702556a65108a3a2dad1f3bfe9a282e415d490c1fc6b49693a07782df"
-    sha256 cellar: :any, arm64_linux:       "815d71a976c79039425c4258d9aa45c447af1633730f2af86223393855b8db10"
-    sha256 cellar: :any, x86_64_linux:      "0338bfe0b5cadaab52432f457fb259fca2799d185fee26d12220f6524209b4db"
+    manifest_sha256 "0679f5b77c7f4ef23216c31cd390fb8714019ca9bbd984655fb1f37cd0198774"
+    sha256 cellar: :any, arm64_golden_gate: "51f560d35dfd040442d799a00ad520602127baf4fe487bf66b32b8fe5c1e47be"
+    sha256 cellar: :any, arm64_tahoe:       "cce270d4470cd9444a9ede502907edac0d36fe6cb1ba46097386c890edbf47cc"
+    sha256 cellar: :any, arm64_sequoia:     "f3eeb808ac8e9a38154bcc047945b8340fd4aeb2fcd75da9fc378bb736cf6323"
+    sha256 cellar: :any, arm64_linux:       "54e4ac338648b74ef93a56ca9a45f5afa064170d40af29d12e3ef348344b63eb"
+    sha256 cellar: :any, x86_64_linux:      "f2318821afa8179c7d4612a3b889e543e131f54396baab5e08fdcb5444a4740a"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -71,8 +71,8 @@ class Fastapi < Formula
   end
 
   resource "fastapi-cloud-cli" do
-    url "https://files.pythonhosted.org/packages/66/a3/14ff1443c97be8fd49aa9888d04498a28f8d4e028620a6f8dcae75fe6aac/fastapi_cloud_cli-0.29.1.tar.gz"
-    sha256 "f005544c02aa25661d937ed449e6125a17ebf2c3c4aa51dfa5e6e9d38a1f671c"
+    url "https://files.pythonhosted.org/packages/b4/20/0d650e79b1f8f19f33ab26cc761dc4dbb8543008ea4ff2da34a48b456eaa/fastapi_cloud_cli-0.29.2.tar.gz"
+    sha256 "4d1faf158d7d6d04b9e8a8b1a8246216f10a9aa134499d52453bbd8d8ed71718"
   end
 
   resource "fastar" do
@@ -116,8 +116,8 @@ class Fastapi < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -181,8 +181,8 @@ class Fastapi < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "pydantic-extra-types" do
@@ -236,8 +236,8 @@ class Fastapi < Formula
   end
 
   resource "sentry-sdk" do
-    url "https://files.pythonhosted.org/packages/63/94/c83bcad2118a98b6d4c2dd095323a5cc464f773531bbdc8daf4e8fbb3439/sentry_sdk-3.0.2.tar.gz"
-    sha256 "373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da"
+    url "https://files.pythonhosted.org/packages/0c/35/9e197be685a532adcb86a4cf7f791b2a590e072b9b65389429e5fdec9c47/sentry_sdk-3.1.0.tar.gz"
+    sha256 "f1c58b825e0399a75b79b624011ad68df74569c4da6b7095d938d5b04639668b"
   end
 
   resource "shellingham" do

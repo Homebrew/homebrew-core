@@ -2,8 +2,8 @@ class Julia < Formula
   desc "Fast, Dynamic Programming Language"
   homepage "https://julialang.org/"
   # Use the `-full` tarball to avoid having to download during the build.
-  url "https://github.com/JuliaLang/julia/releases/download/v1.13.4/julia-1.13.4-full.tar.gz"
-  sha256 "55bb4442c887a3e99f287b53c467fdd5e78e376344ea2a84865742d13a27d71c"
+  url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
+  sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
@@ -17,13 +17,12 @@ class Julia < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "103743fed4b314fb7f043bc2b915e5936abcfb22cb8eef0774948e9d4e2d531a"
-    sha256 cellar: :any, arm64_golden_gate: "a42109fc93eae5528c6d43177bbb452d0c0bb6d58c60521cfbe81bbd37192c84"
-    sha256 cellar: :any, arm64_tahoe:       "7e2b9925ba19c5aa80c7c698c19f613adf2e697cb7fc1d6c5d7c04acfe8e2dc2"
-    sha256 cellar: :any, arm64_sequoia:     "5d2b265e53d298c6ed6e0748cec21d73fe105b334d1854da25a7fbbadf8cebc3"
-    sha256 cellar: :any, arm64_linux:       "29f6c5af85601e1807bc1c8f3a7a85a9f97f0cca636b4a192bcdfb41b61f11cf"
-    sha256 cellar: :any, x86_64_linux:      "85ae6d9383dc2e8c972bf2b45211d52066122a53b276e1c8f84f53d8a48e43fc"
+    manifest_sha256 "3f6996683ef22f18707366fce18c09eb8198f49a78edf58d359013cf2ec6b0e5"
+    sha256 cellar: :any, arm64_golden_gate: "79dde015efe16885a00f9c37b6f9f9437eb0d222397879bc4dd3963b9172ac92"
+    sha256 cellar: :any, arm64_tahoe:       "e26b814477bc9669c5b3e45c2f5cba660478971a39765a7ea2a44785f34004bc"
+    sha256 cellar: :any, arm64_sequoia:     "7d7ae5204206dc1e95ccb7ab1b1bfc24e4b940f4318213e98c81aa26809abf3a"
+    sha256 cellar: :any, arm64_linux:       "0a61af8278a7dac9de988bfea6a138e7dcd89b4bfb7a20b73c86ceb6ddcf76a8"
+    sha256 cellar: :any, x86_64_linux:      "93a29af05764e7fb3c136878a87e985c49efd7aee426ecc9b0ca432462872622"
   end
 
   depends_on "cmake" => :build # Needed to build LLVM

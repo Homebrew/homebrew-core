@@ -3,18 +3,17 @@ class LanggraphCli < Formula
 
   desc "Command-line interface for deploying apps to the LangGraph platform"
   homepage "https://www.github.com/langchain-ai/langgraph"
-  url "https://files.pythonhosted.org/packages/16/30/6674fdb6f03731a7f5c4a90e14ba97daa3de2c255e67cd333d805679ff4f/langgraph_cli-0.5.0.tar.gz"
-  sha256 "5d68543a3c473b0709b5ed818c31b1481386e2c4bfc7f176b84adbf7878898cc"
+  url "https://files.pythonhosted.org/packages/66/a5/6f9cbc19e12abb85e648fb811fef66e6a0d6d85ab7af87d6aef3025e0fd2/langgraph_cli-0.5.1.tar.gz"
+  sha256 "55fafa5298a24b394b16731bdfc8716c8f8802a60ac6a3ef5668804d81b6ad26"
   license "MIT"
-  revision 1
 
   bottle do
-    manifest_sha256 "08955bd29ac69c5c9fed8f568f98ebf5cff2126c401c47049a64d5a5ae765896"
-    sha256 cellar: :any, arm64_golden_gate: "602a4318bcbf26e1b853186a15aee8270d718bf3a86ab4900f05e7c1effc8ff6"
-    sha256 cellar: :any, arm64_tahoe:       "5efb258f5a11ab4ef98bb5a81a2caf23e85afe1466900ec1fd7616630bdd546e"
-    sha256 cellar: :any, arm64_sequoia:     "a3146aa4e735d6bce893c56ad57a72c6a281ccbd69ce973a79f5684ff6e29eaf"
-    sha256 cellar: :any, arm64_linux:       "e0d047b37d01c6689e07d0099874a5d30051a719f99da9b86b6206f326b7a8f9"
-    sha256 cellar: :any, x86_64_linux:      "ed007bad23d415b5ceb469b8f0a656763ff62549a40ee167fb7992f8eddbf023"
+    manifest_sha256 "92c1bef3fb5e0f2f33a48a24aa9625f36578254b69104ca968f57234c7d38b9d"
+    sha256 cellar: :any, arm64_golden_gate: "2530f6e2b69d33aedd10dc6fdf0eff2bf4a397d464597cd70117b913cfaf5653"
+    sha256 cellar: :any, arm64_tahoe:       "c5d937d1cd1891303182be60490f737fc6fb54bfeb6473d38fb772e0814d589f"
+    sha256 cellar: :any, arm64_sequoia:     "e80e7951017a7f09d693a73e5c9b45cc1277b48d5a1ed6b285b121a6a1939ee0"
+    sha256 cellar: :any, arm64_linux:       "c13ac029c41f20d6255ba1e997a45245fcb750757020b7c449a047c79cf34856"
+    sha256 cellar: :any, x86_64_linux:      "29e082da2d05993c89f9fe1107ef49a305209be202be6d2adceaf1747e86f761"
   end
 
   depends_on "rust" => :build # for meteorjson
@@ -73,8 +72,8 @@ class LanggraphCli < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jsonpatch" do
@@ -88,8 +87,8 @@ class LanggraphCli < Formula
   end
 
   resource "langchain-core" do
-    url "https://files.pythonhosted.org/packages/d3/5f/436d99f6a6b38abce39308821252a64a84266850b549b6a4ec909c211005/langchain_core-1.9.3.tar.gz"
-    sha256 "a92523cb5010380be076003aab4c08639a420197c9a4a76e120b08d4c5a5dcd6"
+    url "https://files.pythonhosted.org/packages/5c/1c/97345c3caa7cc4218ec2d9399570222bd0acb63336b91b0c6ed99e883ff1/langchain_core-1.9.4.tar.gz"
+    sha256 "024eab72cff607554e5e4ac87d06459c92124c60a17c0f6626a43258f36c3a29"
   end
 
   resource "langchain-protocol" do
@@ -103,8 +102,8 @@ class LanggraphCli < Formula
   end
 
   resource "langsmith" do
-    url "https://files.pythonhosted.org/packages/60/a7/f01f3c20957d3bf83e0eee6073e77f18d60e5a807b446974c58bd6ebc5d4/langsmith-0.16.11.tar.gz"
-    sha256 "49ad5cdb92d95b3252ffc11856a534a581c77d39298a38da519d3167b70f56b2"
+    url "https://files.pythonhosted.org/packages/62/98/cfce2a047626e7d3425d01df5e78c6d0edb55153d2b4dcd2ff360079956b/langsmith-0.16.12.tar.gz"
+    sha256 "b65956df0c2719847422cc2fbc786b21c231d4d5f98d0c8ed543d0a087c87bb9"
   end
 
   resource "meteorjson" do

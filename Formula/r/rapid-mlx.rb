@@ -3,17 +3,17 @@ class RapidMlx < Formula
 
   desc "Fast local AI engine for Apple Silicon with an OpenAI-compatible API"
   homepage "https://github.com/raullenchai/Rapid-MLX"
-  url "https://files.pythonhosted.org/packages/ca/6c/678a60ed35b1ce48e21b710980d75b5e3479f5ab5ef98249eed6683d52ef/rapid_mlx-1.1.7.tar.gz"
-  sha256 "e9f3262829045df722a2af28f1fe53b85faba8c84c0ceef53f9c9af51ad3b728"
+  url "https://files.pythonhosted.org/packages/c0/3d/ef53bc3c52d7bc3ba74f873321c0db99585aa86ee3c8f69526afee4e6351/rapid_mlx-1.1.8.tar.gz"
+  sha256 "5e28417ec140c677610e359cf687ef8f0b994add08f92cfbf8585bf75be714ef"
   license "Apache-2.0"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "dc4deee97b4c8300eab3862947d49646d0db8ba9915600b15dec38a94b457335"
-    sha256 cellar: :any, arm64_golden_gate: "7a988fb8754ce1086813c71093063af0bdcbbfc462d4a9c479e55b2fa5b7f4f6"
-    sha256 cellar: :any, arm64_tahoe:       "1ff9c7461c254dd1c5f729e34dc6185638e8da411e9fa1659f4b09306aaa1506"
-    sha256 cellar: :any, arm64_sequoia:     "bcd14128cdb16d364b0e4c75681eaf57911b5fb78ab32232d427f89236254db6"
+    manifest_sha256 "618b95789142ed6ee9b0a71a6c9c0bfb48e72cd2d26ae05dfe9a571a6f90ab44"
+    sha256 cellar: :any, arm64_golden_gate: "881cf64f8017b4c91482080db6b62b1351fb3083e7302463e8cfa22f4d207294"
+    sha256 cellar: :any, arm64_tahoe:       "3a81cf715303c303d6b583d8caafdd93a714f071f5e9f325fa09feca674db92a"
+    sha256 cellar: :any, arm64_sequoia:     "dbdabc5f8fbebcbca2d9770ce1e7f1fab0c7d5e3e6063c65fd1704c969063815"
   end
 
   depends_on "cmake" => :build
@@ -60,8 +60,8 @@ class RapidMlx < Formula
   end
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
-    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
+    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
+    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
   end
 
   resource "attrs" do
@@ -135,8 +135,8 @@ class RapidMlx < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "imageio" do
@@ -225,8 +225,8 @@ class RapidMlx < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/2a/bc/3c0d9bae5d46d714a40b39477eb205e2fac3fef76945865d01994b4e4c63/openai-3.66.0.tar.gz"
-    sha256 "2764e304af68a61827c3f27f9e6aaf613fbdcad7c37a34b098f5a51e5fe4c934"
+    url "https://files.pythonhosted.org/packages/79/75/9f68682c4c9841c696d4903b2d90938713208bf1b63b8fcfb6bd5ac0d82c/openai-3.67.0.tar.gz"
+    sha256 "ba94628a464f6c96ef8726f26f02efccc8064d90eb1d7c146c8a0b22cabd5ff4"
   end
 
   resource "openai-harmony" do
@@ -315,8 +315,8 @@ class RapidMlx < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/39/cf/07491202f8d68f879107319bf5cce7fff868b2fef58536644fc3701ff7e4/regex-2026.12.8.tar.gz"
-    sha256 "1fe00ea3db025f9e659ae54effd018fe88f24c4935794ed3a9444be7d7c45459"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   resource "requests" do
@@ -428,6 +428,8 @@ class RapidMlx < Formula
     url "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
     sha256 "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb"
   end
+
+  allow_network_access! :build
 
   def install
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG

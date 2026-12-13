@@ -12,7 +12,7 @@ class PythonAT313 < Formula
   end
 
   bottle do
-    manifest_sha256 "2f723a653d086160697b3bee722b2947074b8a448b8c5fe059e7098fcf0383b6"
+    manifest_sha256 "99667562a1d1a027ad42ef882a4ebfacf455a3d260d7a750e0ab27f7a9f37003"
     sha256 arm64_golden_gate: "05ac01d533d6b241e54d408c96943adc08fb207961de4a199883af815177f2ad"
     sha256 arm64_tahoe:       "c736bf7cd6bbfab274f43f34736eed62bd7455c0c152a4e5499b4c8120a9afee"
     sha256 arm64_sequoia:     "7284c95ec2d37b2f0aa6492e781264d2cd07e9e14c8f9cea41a2c9b628a35b27"

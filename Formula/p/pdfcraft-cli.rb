@@ -12,7 +12,7 @@ class PdfcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "84dfbdb9d916759c8aec26285da31b619c3aa862d27d81e35354e1f92f3e9c37"
+    manifest_sha256 "ed15ff8eb27160f729fc028b080853a7f24c2df3aa0983d143483c241a65bce1"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17cba5d1705c403efdabe140c31b0553150e8fc5de769fda15d87fb5183b111b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "131e488c6deded523bc591102d6a64f5caa59cfd1856bbfc05e9c2d9b297c634"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "799a48980b165fc1711dfa40bcf55b1ce4b96380aefa9291d83deeeabe7d7c0e"

@@ -6,7 +6,7 @@ class Nedit < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "721a0a1a61e99e0ca60ef39522ee0c793a6efe07b8732b6e00eeb95c0b7e5aa4"
+    manifest_sha256 "2d02e18305d5a784f485e9741645feb2b2522a8dde3b0835f4f900f468abaa21"
     sha256 cellar: :any, arm64_golden_gate: "bbc79c190c25002dc961691dc5d96224326c2ef57bdb6d3f174861b967cf01ea"
     sha256 cellar: :any, arm64_tahoe:       "47ace151655ef0f93cb34997782a66940747c649a23bd9029eea941f4f93cdba"
     sha256 cellar: :any, arm64_sequoia:     "ddbc911ffc162c5b889bf2f023eb2cea669004275d468a980d365e08755b4171"

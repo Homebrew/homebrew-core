@@ -6,7 +6,7 @@ class Tnef < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "ca50ec62d9a54871684273ccbfeaa67f131ee74e7462237e36e7fe92847b48e8"
+    manifest_sha256 "f5706aef6767c2c579c948b8f53e3dcd0a3605c0b40dab2a2f18461a76cf9e54"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37ea3716f28fa08540bcc9b5f392d76f9b75150d336bfc647f072a07d6bf4397"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2a3da05be728448c575afe5cb90f10076eda11b13249c9545b6ee3f7f8a79a7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "587454e192168e610baa1e87448b34a653de74738fbcb73462aeb37c6fca8113"

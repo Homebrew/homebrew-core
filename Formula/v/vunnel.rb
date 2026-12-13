@@ -3,19 +3,18 @@ class Vunnel < Formula
 
   desc "Tool for collecting vulnerability data from various sources"
   homepage "https://github.com/anchore/vunnel"
-  url "https://files.pythonhosted.org/packages/04/68/6909f0155af888a8298ffd15c6914c55d25aa995c2ef799f9c11a6bbc9ab/vunnel-0.68.0.tar.gz"
-  sha256 "506d2aa67878cbc6401a22970047a11785f9aef378967051e170fa42dddfa7dd"
+  url "https://files.pythonhosted.org/packages/19/23/1a0a7b8d2272eefa04caadca8b32a9ed89f9e46143cfa1be95fdd7e10ce7/vunnel-0.69.0.tar.gz"
+  sha256 "b462083b79bd041a16d267d2a3607377a09f348db55e723f25a26cd4ed29aa58"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/anchore/vunnel.git", branch: "main"
 
   bottle do
-    manifest_sha256 "db508012dfaa7016ada501d3780376671518f5c5a607c672a6d3c7baccbaed22"
-    sha256 cellar: :any, arm64_golden_gate: "f5abe02c0530e93ee3db2e75b6d3120a3b332fe63c56e3f5664a4fd53c631946"
-    sha256 cellar: :any, arm64_tahoe:       "2d4f8e355f16b2ef45cad65a3d74dfa2ccc7c1ce22c66f6c6e737496818f8d94"
-    sha256 cellar: :any, arm64_sequoia:     "cad3fad4ce8f9aeea6764b10f2545f6c2b45abc651f06531b383acf6db7a127a"
-    sha256 cellar: :any, arm64_linux:       "b8b1537857fb1e00eba5c7b219057cd39e5d2a761f494974497285ff24ea4f16"
-    sha256 cellar: :any, x86_64_linux:      "724ff30e9460700f1cbd535e4c9875cc74bf2a79545cc5505fae53d23bba242b"
+    manifest_sha256 "c479e8f2e1dea0f9bf6cd41d949754c555ea20521d06b12554711bf6728bf979"
+    sha256 cellar: :any, arm64_golden_gate: "d25a7c7066b381fe30f5e22e240863d3a7abd614c5384e02ad143d140c0b71b5"
+    sha256 cellar: :any, arm64_tahoe:       "6bd212fc8d2863d00a9b752a0dc7043d42ee02cf92828780e614efed37b8b4c3"
+    sha256 cellar: :any, arm64_sequoia:     "a9543904d32f3db53829afc64842124c91718c283cf15857f0b1c28b7d31d1f9"
+    sha256 cellar: :any, arm64_linux:       "c5e907d8ed9a61aa38b98e1bc6a40596fbc4c5d84be88814f9323261bc46de6a"
+    sha256 cellar: :any, x86_64_linux:      "13a326bc5682cec405b2564fa249825113063abac5c5603b6bb6d0871e7fd171"
   end
 
   depends_on "rust" => :build
@@ -193,8 +192,8 @@ class Vunnel < Formula
   end
 
   resource "ruff" do
-    url "https://files.pythonhosted.org/packages/df/8e/6929d337aa5380aafc7355f3149f3ccfe55cba5fdd34a045697ebaceb5a0/ruff-0.17.6.tar.gz"
-    sha256 "2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c"
+    url "https://files.pythonhosted.org/packages/5d/6e/144432ea761177edcc09d4e31d9ef7492ef83ca0fdafe0be5869b32080f8/ruff-0.17.7.tar.gz"
+    sha256 "74362b58b8ddc34a6f7072b338e2d03022c4469debaad8a9b8079fe8ee73cc8c"
   end
 
   resource "sqlalchemy" do

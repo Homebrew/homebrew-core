@@ -50,6 +50,8 @@ class Iconsur < Formula
     sha256 "bb7a23941fc8d7866578dbc84e56140efd343a1d28510f530dd1dbf80807daf4"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
 

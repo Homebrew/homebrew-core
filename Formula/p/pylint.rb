@@ -54,6 +54,8 @@ class Pylint < Formula
     sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

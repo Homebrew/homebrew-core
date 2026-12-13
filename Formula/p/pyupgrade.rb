@@ -10,7 +10,7 @@ class Pyupgrade < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "0ed452c0a3f976b30b263d77102c954edc63df78cb7711831576fe8798979d27"
+    manifest_sha256 "3033acac27fbb8fb7836f202bfb9c305bf6f0961c4a7fda05ad184f2b9143947"
     sha256 cellar: :any_skip_relocation, all: "a366d5259683277433d658a4e5198dcd5b5c277ef7c0a58879913287a4b68da4"
   end
 
@@ -20,6 +20,8 @@ class Pyupgrade < Formula
     url "https://files.pythonhosted.org/packages/69/ed/8f07e893132d5051d86a553e749d5c89b2a4776eb3a579b72ed61f8559ca/tokenize_rt-6.2.0.tar.gz"
     sha256 "8439c042b330c553fdbe1758e4a05c0ed460dbbbb24a606f11f0dee75da4cad6"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

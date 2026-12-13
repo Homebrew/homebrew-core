@@ -22,6 +22,8 @@ class Isort < Formula
     sha256 "52e68efc3284861e772bbcd66823fde5ae21fd2fdb51c62a211403730b916558"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

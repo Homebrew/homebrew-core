@@ -11,7 +11,7 @@ class Restview < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "ca1ba9630a72aa8e63ab2a12dfdf7203eb4fa264d405b99716d997b7b19d174b"
+    manifest_sha256 "baf778a1a166f25f89a699445088c44a65a3b983279416364cb38aa6fac40853"
     sha256 cellar: :any_skip_relocation, all: "1748f0fcbf60c7a1b82fd8ef7fbc89e336d4dfe198d03cacc5bb484f1d2540ed"
   end
 
@@ -41,6 +41,8 @@ class Restview < Formula
     url "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz"
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

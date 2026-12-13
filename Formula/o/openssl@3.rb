@@ -13,7 +13,7 @@ class OpensslAT3 < Formula
   end
 
   bottle do
-    manifest_sha256 "17e3fd232ff2a6bdf93d3ed68eaf5095b8865471e5fe63e270f0b81a84d12ba2"
+    manifest_sha256 "0833735223c12d8a9652b6a36f50a13801553a34ff32aee6c20bb9a8c81096cf"
     sha256 arm64_golden_gate: "c4a227bd0b48b17941afa50594a4694baae152874cf7a9f37055c79bf8bedee4"
     sha256 arm64_tahoe:       "1fed5d2f0cda8d96635396c25ef1e277ec4c8adac3f452d1b0d0eea460280e8b"
     sha256 arm64_sequoia:     "eb56ed4fdd3af6052b641db5185817375af1549d17ec94cdf081c95e680bfe68"

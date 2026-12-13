@@ -11,7 +11,7 @@ class PythonMatplotlib < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "1f5fd6c7bc7357a21d236979c820373278d71691152b347916cc0365f724c874"
+    manifest_sha256 "e16b84e988cc94b066acfaeb007e0498a3e34463dbc3dee77fd25cf37b244a8d"
     sha256 cellar: :any, arm64_golden_gate: "cf7c50426b19581dd31233b58c3234566da59d3c419fd37568d2f5ad4d04e4c3"
     sha256 cellar: :any, arm64_tahoe:       "7fd471f2dccebc96a0f3baa35075c7865fe140a32649313bb7a57b29ab08e6a0"
     sha256 cellar: :any, arm64_sequoia:     "63172942e9ef3b5afd6ba916a611a90a4de2fdb53dd4e68dbcc8e526dfdaf6e7"
@@ -75,6 +75,8 @@ class PythonMatplotlib < Formula
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(libexec, python3)

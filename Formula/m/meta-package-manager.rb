@@ -10,7 +10,7 @@ class MetaPackageManager < Formula
   head "https://github.com/kdeldycke/meta-package-manager.git", branch: "main"
 
   bottle do
-    manifest_sha256 "409a00af8c09059f212ec3dedbb3ac77d0d44c936c02dec6fef0deabeb0e6b3b"
+    manifest_sha256 "dcfa3c8bd052a9998e0f2ae7795f5965281d155460616f09b5c66651d834bd4b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fae1b4b20e8a6ca050c64525581a9fffa37021169f8409eadb86df67244ae2f6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "506d15294a10a37f617769d694f34bfd9a740f1f538c645dcef511ad9745076e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63f13b304a667680d33861daf9f10776d23a60bb9415ab0ca39a1a9b0288d98d"

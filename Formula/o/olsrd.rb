@@ -12,7 +12,7 @@ class Olsrd < Formula
   end
 
   bottle do
-    manifest_sha256 "f3e61618d5719b3be42bc2592a5e96f178a1d9fee254fdb202496703de34a7e4"
+    manifest_sha256 "67a09a0ecdd7ecc53edcd9f910b6d62c7344c8339d6c2ec7099a5c78b3cd95f3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "251cf96cab79bc721c39a34108f66d64551414fa7e29b1507659f8ad4b790426"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24353431ac1cd81eebf2d8279efcce49ec4c4c9a3c57735fad457c7e7963a10c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad0ed6461d43a57ebf0bb24ff2bbfc553e3afea0b979ea209f3aa023ff517f10"

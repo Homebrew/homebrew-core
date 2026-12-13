@@ -91,6 +91,8 @@ class RobotFrameworkRobocop < Formula
     sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 

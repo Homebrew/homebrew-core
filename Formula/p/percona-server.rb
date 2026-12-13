@@ -4,6 +4,7 @@ class PerconaServer < Formula
   url "https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/source/tarball/percona-server-9.7.4-4.tar.gz"
   sha256 "ff701158fdc707697f5af43865bcbfb9679dd5e5802c84d086e9adf0f2d13741"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -22,12 +23,12 @@ class PerconaServer < Formula
   end
 
   bottle do
-    manifest_sha256 "d271dc2a0e4a333967aff976045f0891d22bcbbf91b34664b4bb3411643fb1b6"
-    sha256 arm64_golden_gate: "21efe1ec2478e108130c906b5336b214e47a54d4b1267a23c20f09c52a5a5ee9"
-    sha256 arm64_tahoe:       "9ed8565f305a814bf1c03e9cb7e29aeffbb22abc7c201c07ae203e0a1d2e985f"
-    sha256 arm64_sequoia:     "7716e61230b3aa26d3d2d47c928a1c5eb3ff706afdbfc549925cb5742ce92cae"
-    sha256 arm64_linux:       "c36604a6eea5a7667eb65651cf2ba5a30ca84a857afa237601b0cedd3eff5354"
-    sha256 x86_64_linux:      "52260cd6c7f0972f414d6a92c040c3c6d5a54d9bfb3538892cdee5894a8e9f63"
+    manifest_sha256 "030268faf36c6ee561a4a04a6a860d41a6ad553c95653cad091991249a00cb46"
+    sha256 arm64_golden_gate: "049d2ace764500d6cf6f0c9abb168c97b1e72278aef64e51277a7808c43000a5"
+    sha256 arm64_tahoe:       "0b95e2405b62eece62ca816d26c353dec73b79e5f217cec3b6ebb62e472f7ede"
+    sha256 arm64_sequoia:     "779da6cebe0bf746c0a3cd1f1b9916585a83431adc71f99e961f4ef205143316"
+    sha256 arm64_linux:       "8c47023c67f032ef6b7bcd4f68523eb103d1baf39654a25677e43bd33fccc92b"
+    sha256 x86_64_linux:      "67661bf6b70aa65e5deb2955e2b4e49310ddbac551fe08dd13edafd931475f5e"
   end
 
   depends_on "bison" => :build

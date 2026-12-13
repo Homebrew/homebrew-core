@@ -7,7 +7,7 @@ class Valijson < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "9dd18c589d20689a8485d184f4901b7aed00f4702624f17e4ef4872af1e63c62"
+    manifest_sha256 "11384b319b7553490b3a33dac3029ae84e3a9c8f48c71f340f32772d2f524002"
     sha256 cellar: :any_skip_relocation, all: "33fe5a38f5fd406b971f2116607f33a705b41377ce314448e142d3a29ca92aa5"
   end
 

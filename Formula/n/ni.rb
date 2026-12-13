@@ -6,7 +6,7 @@ class Ni < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f90acd30c5cbed4e184728a163eed3154b261a029a2a282ad80ecde804847928"
+    manifest_sha256 "1fd5f9f7f5d7c94cdc9ea9ed57a26d9710727099705939840cf7b28b6858a6e8"
     sha256 cellar: :any_skip_relocation, all: "1995b47b6d5180a6870fa3bcf69dcb109780e50c9d7797f47b6d1404aa62d507"
   end
 

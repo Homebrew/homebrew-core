@@ -3,10 +3,9 @@ class SyslogNg < Formula
 
   desc "Log daemon with advanced processing pipeline and a wide range of I/O methods"
   homepage "https://www.syslog-ng.com"
-  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.0/syslog-ng-4.13.0.tar.gz"
-  sha256 "e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297"
+  url "https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.13.1/syslog-ng-4.13.1.tar.gz"
+  sha256 "aba5e2d59185974c6fcfa3ea0b9841d51e11d5ed5563809aa2049cb3993db13b"
   license all_of: ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
-  revision 1
   head "https://github.com/syslog-ng/syslog-ng.git", branch: "develop"
 
   livecheck do
@@ -15,12 +14,12 @@ class SyslogNg < Formula
   end
 
   bottle do
-    manifest_sha256 "0dd49726b5948a486e3216bf8e91456b7bd8716f734f319f88e84017ccc24aa1"
-    sha256 arm64_golden_gate: "a56a778a4042de1b7820a276f0d541bd683e7c53fc79920d219aa47e5eb3122f"
-    sha256 arm64_tahoe:       "4be2fd11fdab0dd7eda8845a46e0099067b87ab2e63c105d8986578fb8245fa6"
-    sha256 arm64_sequoia:     "3a07ad556c3459149bfa77a02ad8cf4add9b64f839d51fd70b8e4f00b3dc23a2"
-    sha256 arm64_linux:       "a70c700fb70888b9e157c82c773336fc207622e5d8c011e862ad81595fd78c97"
-    sha256 x86_64_linux:      "0e3f598578a4955c8428e7b9a573383faec1ed4f42dedfc68b94dca84d4d318f"
+    manifest_sha256 "8d62ad9f02d6570adca4108834c57c9c661b6b9058d765957975b6e364077cfe"
+    sha256 arm64_golden_gate: "62711d6fd06f4ac44f91c1c97cc37624e1ad5fc116e3f215995a8d242a4338b9"
+    sha256 arm64_tahoe:       "5611a39342b2268f1388d1f2f3e7b08f5a9a1b8f58860c10e6496a37d7341049"
+    sha256 arm64_sequoia:     "dfe79d176f8af5d53d0cd68f71da00564350d3534c275ddf5f15e413f474ca0c"
+    sha256 arm64_linux:       "50a3ee47c40188dcc140b9c9d22b2bd43b805429dc2f4cf7129e60b3b55b7a60"
+    sha256 x86_64_linux:      "6107270140fbf59d7077b4b8a4904d525db89192b8e35c06d0c8c1c81303e4dc"
   end
 
   depends_on "pkgconf" => :build
@@ -57,6 +56,7 @@ class SyslogNg < Formula
   end
 
   on_linux do
+    depends_on "libcap"
     depends_on "zlib-ng-compat"
   end
 

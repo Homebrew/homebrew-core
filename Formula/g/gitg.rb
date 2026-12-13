@@ -62,6 +62,8 @@ class Gitg < Formula
     resolves "https://gitlab.gnome.org/GNOME/gitg/-/merge_requests/410"
   end
 
+  deny_network_access!
+
   def install
     # Work-around for build issue with Xcode 15.3: https://gitlab.gnome.org/GNOME/gitg/-/issues/465
     ENV.append_to_cflags "-Wno-incompatible-function-pointer-types" if DevelopmentTools.clang_build_version >= 1500

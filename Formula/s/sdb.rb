@@ -7,7 +7,7 @@ class Sdb < Formula
   head "https://github.com/radareorg/sdb.git", branch: "master"
 
   bottle do
-    manifest_sha256 "53001e089c02c51fbca85e679b3bba6058caea06a4a96f637d35df553562ad4c"
+    manifest_sha256 "f6d928c32780f36c36af5789a56ca43bde79ff88ddabe1985f7f06ba88a8ddf5"
     sha256 cellar: :any, arm64_golden_gate: "2929f1d105af7d1c9849ee7dfefab612be14a58b430ba5ada9a80d8c342f38ed"
     sha256 cellar: :any, arm64_tahoe:       "8a23a4f2fcf1142bf86b99ce53eb4afd3a40d36fc405f77cadcdab7249fe4692"
     sha256 cellar: :any, arm64_sequoia:     "a6029a62474ee69354867a2f7f2b14a08e3a56d212f0b86ef170f3f727a9e12a"

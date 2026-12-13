@@ -9,7 +9,7 @@ class Libiconv < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "03e2f30bf0e0f68fe962262e772b570ed52044127a857f400f62d613b81da9d2"
+    manifest_sha256 "7880226db2f8dad773e15d0199b5233a112a3515e8aae1ae1d9461970fda9931"
     sha256 cellar: :any, arm64_golden_gate: "f84633ee2d2e32efe68d3c829d413eb47a3910649a4c3c5eeba0afeb17988254"
     sha256 cellar: :any, arm64_tahoe:       "dd971e307d7f56270bc990789d492a6a76223c89850a52f1ffebe4f53ce803f7"
     sha256 cellar: :any, arm64_sequoia:     "5ca919781f43941f0f3c625abd01f858a0e7e381c0f369a60f564391083d5aa2"

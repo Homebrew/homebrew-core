@@ -1,17 +1,17 @@
 class Labctl < Formula
   desc "CLI tool for interacting with iximiuz labs and playgrounds"
   homepage "https://labs.iximiuz.com/playgrounds"
-  url "https://github.com/iximiuz/labctl/archive/refs/tags/v0.1.121.tar.gz"
-  sha256 "029af2caaefd098b03af9aa1874c31860f4246d678e3ffbb381361aa3393adf5"
+  url "https://github.com/iximiuz/labctl/archive/refs/tags/v0.1.122.tar.gz"
+  sha256 "21ebf8cef6aa86a0451c77bc46514bd8bbc159434962083b95549f567ee96025"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "32448590f6670a259f709cd6ff6df3b74f06989de4a21d47b32ea759601d82f0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3180e56d03c31bb8539c49be7505c862dc8aa2be8b8860c0ff4b048e6ca84ced"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3180e56d03c31bb8539c49be7505c862dc8aa2be8b8860c0ff4b048e6ca84ced"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3180e56d03c31bb8539c49be7505c862dc8aa2be8b8860c0ff4b048e6ca84ced"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "971617d263fa4c9aabcf11f8695fe1a72d9c705f083ab4da64d7adb1f5628d97"
-    sha256 cellar: :any,                 x86_64_linux:      "db244a1463d10b679826ed535de650076480848885ad499b112cf8a478923029"
+    manifest_sha256 "3c4bdb67de4f824c2a098f3291e66c042bd6adf9329197bcd8589a46c7553670"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6da7cf651eabcc867cc850969ab6da5e02c9ee0320de4c7a629340d97574b29f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6da7cf651eabcc867cc850969ab6da5e02c9ee0320de4c7a629340d97574b29f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6da7cf651eabcc867cc850969ab6da5e02c9ee0320de4c7a629340d97574b29f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd030cb7d95328ccc4be2e5f403019932a3700db8114a4f05f439a9f2fb1248b"
+    sha256 cellar: :any,                 x86_64_linux:      "d47a0e74b6b7f98ec16778b1d699e1b3fcda592a6018e93697311ba2aa63bd21"
   end
 
   depends_on "go" => :build

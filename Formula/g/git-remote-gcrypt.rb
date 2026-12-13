@@ -29,6 +29,8 @@ class GitRemoteGcrypt < Formula
 
   depends_on "docutils" => :build
 
+  deny_network_access!
+
   def install
     ENV["prefix"] = prefix
     system "./install.sh"

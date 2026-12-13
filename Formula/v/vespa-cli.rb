@@ -12,7 +12,7 @@ class VespaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "1e13b9c3cde3bc632616e3020129e2219f69dbb9d3ec78ce5e075b2ba531b66a"
+    manifest_sha256 "ae7cb412736453aa92c63b9af8b9f729892afecf5d75d07d217af0f2f2183ef4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04de386876d824f0d109b8d8f211db9ed9500b70ba4b563558f8234c6a85406d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d734c84b7ec9a8abab2482b3b3d199f4a3d273b44921743855efd725f8cf7df"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a8ff4195f08cb24681b142d10d9b0ffde725712c2bd3bead11b296f62d50372"

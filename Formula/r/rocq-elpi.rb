@@ -13,7 +13,7 @@ class RocqElpi < Formula
   end
 
   bottle do
-    manifest_sha256 "1afe32a79d1d7cd7432dcd1da00e071a047f05737de3b0c56b942c5e738a59f0"
+    manifest_sha256 "c494ed596982847c800c818824aa7805ad9ad3fa087854fdd2320b4624d679ce"
     sha256 arm64_golden_gate: "ffd404ffd4a781379d0d69c5bebdca461aec61e3320601cd38082f9dae751f57"
     sha256 arm64_tahoe:       "83dea0546e214eb04530f1a86dc9d056764b74b60048649dcde3a9f6b2073012"
     sha256 arm64_sequoia:     "51f2af5496c857f970e43e0c362908e9c9f5f95b42d6d5c94c38b5eaa2f4ed2e"

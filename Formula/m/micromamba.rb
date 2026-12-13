@@ -16,7 +16,7 @@ class Micromamba < Formula
   end
 
   bottle do
-    manifest_sha256 "82489240e2abcfe76d8a90e52849461e279c536b68bdac4583f2faf90ea303fa"
+    manifest_sha256 "569bcc7160f494e3603e5ae9ea78afda1b596f032401cf9358956d6038160018"
     sha256 cellar: :any, arm64_golden_gate: "d9b08ba2ae0e72a03993a30ba83f91ec628af84b239ffff849fe5fca88b8bd01"
     sha256 cellar: :any, arm64_tahoe:       "72ea46627aa06a8aff0a3ed9b9a41b85868df7d279fb2826640e24cf0dca1d03"
     sha256 cellar: :any, arm64_sequoia:     "14d6cf93b8b08beef4cb420483eebd666ca16b8c4a823c0677b9453623881cfe"

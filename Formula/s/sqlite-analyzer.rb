@@ -35,6 +35,8 @@ class SqliteAnalyzer < Formula
 
   # https://sqlite.org/draft/sqlanalyze.html
 
+  deny_network_access!
+
   def install
     system "./configure", "--with-tcl=#{formula_opt_lib("tcl-tk")}", *std_configure_args
     system "make", "sqlite3_analyzer"

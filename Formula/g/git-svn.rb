@@ -24,6 +24,8 @@ class GitSvn < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     perl = DevelopmentTools.locate("perl")
     perl_version, perl_short_version = Utils.safe_popen_read(perl, "-e", "print $^V")

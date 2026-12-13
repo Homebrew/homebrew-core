@@ -15,7 +15,7 @@ class Nss < Formula
   end
 
   bottle do
-    manifest_sha256 "56e777d410be1128c13b12bb03b6d01f031dcc54e2bd85ea26f3def5aab59be3"
+    manifest_sha256 "d351e4e61fff654dbe97b511deec9b09a32aa43f74cc9b02cbe087a877c89c3c"
     sha256 cellar: :any, arm64_golden_gate: "6d3e93b35392feaa70e1b70b485f8ecce61165abb0281a196b535680089daced"
     sha256 cellar: :any, arm64_tahoe:       "b862523dde74f473b097d45682c201ab4844dbde51b0488cd04b84659a232508"
     sha256 cellar: :any, arm64_sequoia:     "b6ab72a82645f5efce3dbdda1ae4c811995e38ce39ccaaa92517d084471524c5"

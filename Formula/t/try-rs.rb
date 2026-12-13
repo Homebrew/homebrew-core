@@ -7,7 +7,7 @@ class TryRs < Formula
   head "https://github.com/tassiovirginio/try-rs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b638eb51b077dd1a942d16fe977f627e8a060799fa6bcd0b3c253bef68b204a4"
+    manifest_sha256 "b5bbf270fdac7b68e3f0f1ed7c4064d10615ee5b4fd6fca1b658543e94243f6f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2a8c5028ba10d362346c850e852c9e91743faafabd7b686b1fcc5955f1003461"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10ed064e3e890c1d4b1b2d390ced3fca55dc91108f0bf232487269c0d728937f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb99258ed3bea096fadcb2f028094483f5acdf621e60d9b319150a53f507260d"

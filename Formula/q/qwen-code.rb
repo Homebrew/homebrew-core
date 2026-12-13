@@ -1,17 +1,17 @@
 class QwenCode < Formula
   desc "AI-powered command-line workflow tool for developers"
   homepage "https://github.com/QwenLM/qwen-code"
-  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.8.tgz"
-  sha256 "5548b5c58f4ccba76cd06fa5b57e6c40e75d6888c07f6ab02cbb1a95e3e2e882"
+  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.9.tgz"
+  sha256 "4b861be1407164ee314f5be1ff055d0a2d7f1aff2ed9e61a03985b6e5510b332"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "7eb42f702ef767ec1eb4a06c466240a45ef557b8a3f23618459e60411d00322d"
-    sha256               arm64_golden_gate: "69039224d7bad2ea0195606069fe1c4091a4c25c1f391c253c84f2f089fd708d"
-    sha256               arm64_tahoe:       "69039224d7bad2ea0195606069fe1c4091a4c25c1f391c253c84f2f089fd708d"
-    sha256               arm64_sequoia:     "69039224d7bad2ea0195606069fe1c4091a4c25c1f391c253c84f2f089fd708d"
-    sha256 cellar: :any, arm64_linux:       "1e0a5089e7267b0867f2d8e472da755da6f62ff0c878c55694e9f99f1d07b77d"
-    sha256 cellar: :any, x86_64_linux:      "5cc98decde41eb00964f46c20f0b85695e8ba8324478dbf21e772f9ac9aa73d8"
+    manifest_sha256 "dd6e0a51b6a9f13914f93dddf84b03daaef3d01749d1acdb54f4f0f2782228ba"
+    sha256               arm64_golden_gate: "0aacbfa1e2e979fce896001e013d64af1c9ba509ea24fe6ecf1e496c0416fc74"
+    sha256               arm64_tahoe:       "0aacbfa1e2e979fce896001e013d64af1c9ba509ea24fe6ecf1e496c0416fc74"
+    sha256               arm64_sequoia:     "0aacbfa1e2e979fce896001e013d64af1c9ba509ea24fe6ecf1e496c0416fc74"
+    sha256 cellar: :any, arm64_linux:       "4789ea08c42bd72c0d16a39e368de9fc404cf5098bba24595f51b3a47030c853"
+    sha256 cellar: :any, x86_64_linux:      "79b6acfc4556a34b65cb591ae6122dd56fb8b7b8c07eb4ae519ba5cb6342b49f"
   end
 
   depends_on "node"
@@ -19,6 +19,8 @@ class QwenCode < Formula
 
   # OpenTUI loads its native library by path, so keep its relocatable install name.
   preserve_rpath
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args
