@@ -1,18 +1,18 @@
 class Felinks < Formula
   desc "Text mode browser and Gemini, NNTP, FTP, Gopher, Finger, and BitTorrent client"
   homepage "https://github.com/rkd77/elinks"
-  url "https://github.com/rkd77/elinks/releases/download/v0.20.1/elinks-0.20.1.tar.xz"
-  sha256 "5e12f62622f4817bc91e8562c73f06435997294ec7924230e873d9058e3d8800"
+  url "https://github.com/rkd77/elinks/releases/download/v0.20.1.1/elinks-0.20.1.1.tar.xz"
+  sha256 "ea41cf073277ca2870e1f078a28dded7d45b52f67833dc38b4fef134e3f64860"
   license "GPL-2.0-only"
   head "https://github.com/rkd77/elinks.git", branch: "master"
 
   bottle do
-    manifest_sha256 "265a16935b9522ee32e77f8e0b1d2be5255171a864ed0a8bf226757b2a8e5177"
-    sha256 cellar: :any, arm64_golden_gate: "9178a2fb6f79a70eab2a55ff6069523211fcd62163acc3782270161ef099e5df"
-    sha256 cellar: :any, arm64_tahoe:       "f6a196daa7f02ec2c89345fa15e1d277cf60b82d9b3532ff047a2e7b66eea3f1"
-    sha256 cellar: :any, arm64_sequoia:     "6b3516dd5b96160efe12b09b576846a52fda46bdbf8d95c95781c58f2359f28f"
-    sha256 cellar: :any, arm64_linux:       "99c3b200b0a62ae1be2e76979ca6c834355c8b5b52d77d654afd2d287bdac02f"
-    sha256 cellar: :any, x86_64_linux:      "443e81480b25e319eac7ae7ec06562325db4e72f9023800587af6e61802a67c0"
+    manifest_sha256 "f6cad3737280abb25db155d6665303b5f9b3e2f5aab54b7572bc049a5d520771"
+    sha256 cellar: :any, arm64_golden_gate: "99a4f86cfaedc8336dd8cdd9c2d77527567e5c1ab69d96306c71db341361ba84"
+    sha256 cellar: :any, arm64_tahoe:       "047a8aa8376c9f8c15fbcee04671be1ebd88bf086848b91f9f357170446d3592"
+    sha256 cellar: :any, arm64_sequoia:     "505f971a72b609359d31b04aac790f8db2671bf789b3bc6c2038817bff9512f3"
+    sha256 cellar: :any, arm64_linux:       "7699e94f8b337277bad6e5e9dcff03169649f1f0cc237d12eac101491ec7eab3"
+    sha256 cellar: :any, x86_64_linux:      "61e5466b810258d642cd628976f0f5eb5e3575de0b297b639243d046d770ecba"
   end
 
   depends_on "meson" => :build
