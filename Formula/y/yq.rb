@@ -1,8 +1,8 @@
 class Yq < Formula
   desc "Process YAML, JSON, XML, CSV and properties documents from the CLI"
   homepage "https://github.com/mikefarah/yq"
-  url "https://github.com/mikefarah/yq/archive/refs/tags/v4.54.3.tar.gz"
-  sha256 "93143d49b2a3bd6cb723477f585366b29f70c636af4653191d61b49b0c47de7f"
+  url "https://github.com/mikefarah/yq/archive/refs/tags/v4.55.1.tar.gz"
+  sha256 "5b1d6a76c9e2f86dc7b8440605de6416701fcfcd0749ddf98aef5dbd9dd16678"
   license "MIT"
   compatibility_version 1
   head "https://github.com/mikefarah/yq.git", branch: "master"
