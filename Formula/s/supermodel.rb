@@ -8,12 +8,12 @@ class Supermodel < Formula
   head "https://github.com/trzy/Supermodel.git", branch: "master"
 
   bottle do
-    manifest_sha256 "094cbc50e0e9798ebc22187a9ee22c67f8f7f94766a833a0b6a40ed0ead85f38"
-    sha256 cellar: :any, arm64_golden_gate: "7ac7b69876ec28a914b79301ba3ff4a523e74475fc5657a8427f34c39d024973"
-    sha256 cellar: :any, arm64_tahoe:       "de6ae6a96705be7c09dc2d02a292d6fa931885383336a44c76e1e3d4cebbea10"
-    sha256 cellar: :any, arm64_sequoia:     "17a62048d4c86ca6e872ae830734c7ca4bdcd676130198220fc53e6852f29b50"
-    sha256 cellar: :any, arm64_linux:       "dfc42ae800543f9b41b9581551681cafcaa4e07c17b315f3643a5ea5c48b07ea"
-    sha256 cellar: :any, x86_64_linux:      "fa8dbb464ea7f7df3d969c6c755407f8128beb1dd25ca0ce6af2a8e24dbe9d5e"
+    manifest_sha256 "e5718aad82228698a531e4db09b9e929c4b1628c8977e4460f38e5c5b2e24219"
+    sha256 cellar: :any, arm64_golden_gate: "cee1d4a3e0ffa8435e86a1a5c28fec51e3718e8c5021a100d1b87320a89a8a52"
+    sha256 cellar: :any, arm64_tahoe:       "69263af79d8dfc768824ac8f29c46f6d21e6e7fc0f4c401551c1147b4a20b3f9"
+    sha256 cellar: :any, arm64_sequoia:     "b3b7ad64408aced28a8d91e321612a24c95d854445c7bac0053589f1a91e8328"
+    sha256 cellar: :any, arm64_linux:       "49c8abd949c9ac1ee88bf9f86b73bc4c01761b51c158309a31f4b71de42b9564"
+    sha256 cellar: :any, x86_64_linux:      "b55ddfb508fb828744050198e19346c4bd4edb7d7c953c5e305b8a6d50568513"
   end
 
   depends_on "sdl2-compat"
