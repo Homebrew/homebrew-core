@@ -1,20 +1,18 @@
 class JsonFortran < Formula
   desc "Fortran 2008 JSON API"
   homepage "https://jacobwilliams.github.io/json-fortran/"
-  url "https://github.com/jacobwilliams/json-fortran/archive/refs/tags/9.3.1.tar.gz"
-  sha256 "301a8d205bc7510b21c731130c30babd552c33e3f20568ce732b5e165b1f7a86"
+  url "https://github.com/jacobwilliams/json-fortran/archive/refs/tags/10.0.0.tar.gz"
+  sha256 "da1230f175acc1bc582325f39017326232802da3f135adf5da98fda5e239f56b"
   license "BSD-3-Clause"
   head "https://github.com/jacobwilliams/json-fortran.git", branch: "master"
 
   bottle do
-    manifest_sha256 "562e1aa5019c2f72d0f08edb63bafceeae708b76781358e5579fd28680c3aede"
-    sha256 cellar: :any,                 arm64_golden_gate: "359a3ab754da0efdd7e0d63fc878f9d4ecce58df8da86c7bb991da02c532ab1a"
-    sha256 cellar: :any,                 arm64_tahoe:       "0bfbf56faa41240ada69ead84c20f1e006c1515fffa7836f78a6e742b9bfc026"
-    sha256 cellar: :any,                 arm64_sequoia:     "e96de8e36a76969b8113dbbe77459698ddbb49fe0ea892a2ad37c6fefa3b5bfe"
-    sha256 cellar: :any,                 arm64_sonoma:      "eaba5780f22a68e2fa8e106ebfe7363cc7c7debc33388c7cd2a7e1f43b983dfc"
-    sha256 cellar: :any,                 sonoma:            "f9d4bb1fdd94e6fca2b385edfbd9ef405e32b164758d92ce962acf16969c45b8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bc25a87494b26cfe74b3d2d731d318ec0e1bd7251f66751c4b3414f632aab67e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "444ca14a92e02ef5527fea110463c6ef368888ee96ac353ba4ce903eddd6ac0c"
+    manifest_sha256 "bb7b1e7ca926ba97f5e0509189fa1212ac09aab55935a81a3090ce70db0fc299"
+    sha256 cellar: :any, arm64_golden_gate: "2c0a2e857bc0cd67e536d0ee0f0575c9f34a127d961ec672513c61cfc86efe26"
+    sha256 cellar: :any, arm64_tahoe:       "aac7143cc7e9caef1f4cbcafd035abd0c717cbdbd72f184dacdac6c6393a4db0"
+    sha256 cellar: :any, arm64_sequoia:     "d938335be6ace13f146df5cae58a852ea79c32b6f1507ca6fca52376f28635ff"
+    sha256 cellar: :any, arm64_linux:       "6ed57088d23138454a66c89124eba49e0daa71366ede78c959b541ca075c2b74"
+    sha256 cellar: :any, x86_64_linux:      "f9811a347e70d9ffdde5272801664dd43c50e8d0cb15dd31eca11ab4976fa6eb"
   end
 
   depends_on "cmake" => :build
