@@ -9,12 +9,12 @@ class BumpMyVersion < Formula
   head "https://github.com/callowayproject/bump-my-version.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8de7982fe65c8d24c71e8ce19613e68c6f86dc0b18e86006eb4c3b464479e616"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c37e850b64e74e3d6ffac3d52054f7cd0732bacd589d9fba5446de2b30dba6e6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e294abd04e9c452a76242dd84564109590ca404a85c7050adf9a84c7ff21f36b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70c7f2c340352d5959d65f682ed3117f6b465f8fea4f647e2df236279fb3733f"
-    sha256 cellar: :any,                 arm64_linux:       "420eb1002763fd528a67cc5accc2c6bb849b5ce77216dcfa19845146e090a55c"
-    sha256 cellar: :any,                 x86_64_linux:      "b12a2b822ef9cfe1e6a78b3aca16728fe6d4602cb91648a2a71393e342699600"
+    manifest_sha256 "9516b1121ae1e3ff986697b42d633815ea6867f261fe565900b2122949e2e656"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eb2a890dab4c60116f33f54e35bb69e19dbcb02666944f421e471f69ed77506a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed56c975d6a93ef516b7ee04bf3740a895d5ed879ad12bec405010a3d97ae04b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7bc1ce27c639a484d583320f859837bad394172d2f21c343bdacd0df90c48523"
+    sha256 cellar: :any,                 arm64_linux:       "d8715af2b87fbe4145a8fc1088ccaf9ab7b8bd1214bffc4794a9cddcc333becc"
+    sha256 cellar: :any,                 x86_64_linux:      "2e43a8bb036622a8ab1a80ca4bd59c72238160dd3ed8bf00583f94de76f7571b"
   end
 
   depends_on "certifi" => :no_linkage
