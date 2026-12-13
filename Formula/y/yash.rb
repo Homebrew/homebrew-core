@@ -1,19 +1,17 @@
 class Yash < Formula
   desc "Yet another shell: a POSIX-compliant command-line shell"
   homepage "https://magicant.github.io/yash/"
-  url "https://github.com/magicant/yash/releases/download/2.61/yash-2.61.tar.xz"
-  sha256 "a214966f4ff8b293aa5521a4d3ef6e87d707579eee616aa2f8218edaa920d447"
+  url "https://github.com/magicant/yash/releases/download/2.62/yash-2.62.tar.xz"
+  sha256 "e420fadc622f4b3f49aaf1df76acde62e4e0a61d488f3b922124e6131d03bffb"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "07657f7af2aa486456090b4fb835cce2431b645143020165c22b0e1ca753e8a4"
-    sha256 arm64_golden_gate: "092d5b6db53105733c712510f51b21b5d7616ccc3b4e6014629c9b97d1db32da"
-    sha256 arm64_tahoe:       "46f099f162e3f4662a0175e1c63afbf9021bf504863a8fce232234dd1ffe018b"
-    sha256 arm64_sequoia:     "3aeb8587ce93e7cc6f20ad085aa182c8566e8f200ddf5ffe89a4dade16b8ae66"
-    sha256 arm64_sonoma:      "92bd275d4409ac5a5008bebd24b8ad0d33a894951c33109d33bf3d12aa7bd5ee"
-    sha256 sonoma:            "285ef911cd740e054a202981e84afe4675fd23ae13bb2a67c0c21b009d38537c"
-    sha256 arm64_linux:       "5c532a1a557fcd41f9db0992442d8565c678404f14f3b1903cd45cfa48d4d55a"
-    sha256 x86_64_linux:      "7e73a8a59ca2879eee08bcd2e4a3b4262685536ed0197b6cadbc6977aef87ede"
+    manifest_sha256 "013fab3ae1e1455fec8d19caa49966eb1ccb0517f7d567516a04bc92a40fcb7e"
+    sha256 arm64_golden_gate: "feb6932a881df37a4750353c8249245738a970f27e1f2146e6956f0a3f80acdf"
+    sha256 arm64_tahoe:       "8016fdf0286645b14f38c8006beccb89beb72af29aa33d4832aab422290947fa"
+    sha256 arm64_sequoia:     "23a51a757f096534abb56ca9a1d2257c2aa12ff384f3c65b7a7d509f21805831"
+    sha256 arm64_linux:       "15996beb193a19ee71cdab76c5aa63fe1d32afc4bd2546625298f60a9a280d0b"
+    sha256 x86_64_linux:      "f756de663261755cb53ce9662d60961886a770ba39b3a00159e19359bdfbeb81"
   end
 
   head do
