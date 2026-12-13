@@ -3,8 +3,8 @@ class Shub < Formula
 
   desc "Scrapinghub command-line client"
   homepage "https://shub.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/70/c0/bd84bf1831769db659c682d68645538aaec083dda54c43c2aaeda82701b1/shub-2.19.0.tar.gz"
-  sha256 "18bdfda7628e8da66743805746002b7b87a7e482dd30e69b350175da43363ce2"
+  url "https://files.pythonhosted.org/packages/40/ae/7dd2b0393ea7f32be8205c79ee5021f4399c32092d5805882fc3a01618f6/shub-2.19.1.tar.gz"
+  sha256 "3c8450112f73d59af9a22418a9d235d4569bf9c076d5f856791df5c7019414c3"
   license "BSD-3-Clause"
   head "https://github.com/scrapinghub/shub.git", branch: "master"
 
@@ -39,8 +39,8 @@ class Shub < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "packaging" do
