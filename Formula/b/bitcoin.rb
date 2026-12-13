@@ -8,6 +8,7 @@ class Bitcoin < Formula
     "BSD-3-Clause", # src/crc32c, src/leveldb
     "BSL-1.0", # src/tinyformat.h
   ]
+  revision 1
   compatibility_version 1
   head "https://github.com/bitcoin/bitcoin.git", branch: "master"
 
@@ -17,12 +18,12 @@ class Bitcoin < Formula
   end
 
   bottle do
-    manifest_sha256 "ad3a0aae2dac970c5728da6fe2ff1c96e5228393d6a2a6849d6b21b5238a16b1"
-    sha256 cellar: :any, arm64_golden_gate: "e9502cc4440192d61a49fabd022dd68c4e5bad09f87e72d24e73f2b0d20d7530"
-    sha256 cellar: :any, arm64_tahoe:       "41844a3bed604c3502bd3f06c7a2b60ce02b73384505724dc045c6fe449e7f8a"
-    sha256 cellar: :any, arm64_sequoia:     "2bfe12dbe4fd5ce393b0cbad559ed32f58384ca55969ebfb332209c8d74b94ca"
-    sha256 cellar: :any, arm64_linux:       "0c4663dd2158cad1916999fecca55a27d4fe96a9dc37441fd5cf479f80806335"
-    sha256 cellar: :any, x86_64_linux:      "e15c6221e2a3b65af4f0aa55ab8825ce14480e5364ec65157ded6cc9972e9b43"
+    manifest_sha256 "e1656417f5a8af4cf34067b2a5e77c503d6b0c5a66e413aa634aaa5d26c890ae"
+    sha256 cellar: :any, arm64_golden_gate: "8c3396253b6985a27a2a416779a6d1e754da77ee4facf9302a1f5c657e3e63f2"
+    sha256 cellar: :any, arm64_tahoe:       "65658843f49b94a0cac915a73672b49c5bca624c0be42cd148295cc5b970b1ed"
+    sha256 cellar: :any, arm64_sequoia:     "03ef5e6880dbe69eabbf705dafec232ddf1027a8a6160b6729137a20c24f0752"
+    sha256 cellar: :any, arm64_linux:       "126fc739bde7b892da3ea73adba99fdc0902d5c1c4ffb70262fcae0ffd0d8845"
+    sha256 cellar: :any, x86_64_linux:      "c4e2a8a936cf86c3422e080232b265ee794c5af9a8dd629d2c6e025402d79f2b"
   end
 
   depends_on "boost" => :build
