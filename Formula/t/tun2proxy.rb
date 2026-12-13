@@ -1,8 +1,8 @@
 class Tun2proxy < Formula
   desc "Tunnel (TUN) interface for SOCKS and HTTP proxies"
   homepage "https://github.com/tun2proxy/tun2proxy"
-  url "https://static.crates.io/crates/tun2proxy/tun2proxy-0.8.7.crate"
-  sha256 "62fe12ec15b4555ef3068d1082e5fab7d366bd65ba59127990cb917ed5a1f2e0"
+  url "https://static.crates.io/crates/tun2proxy/tun2proxy-0.8.8.crate"
+  sha256 "545a7a3a54d7e96bdb8733ca7b44dbeefe1446b3d7e47bd90c6e6cd104bc38ca"
   license "MIT"
   head "https://github.com/tun2proxy/tun2proxy.git", branch: "master"
 
