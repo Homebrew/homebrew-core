@@ -15,6 +15,8 @@ class Flamegraph < Formula
 
   uses_from_macos "perl"
 
+  deny_network_access!
+
   def install
     bin.install "flamegraph.pl", "difffolded.pl"
     bin.install "stackcollapse-aix.pl", "stackcollapse-elfutils.pl", "stackcollapse-gdb.pl", "stackcollapse-go.pl",
