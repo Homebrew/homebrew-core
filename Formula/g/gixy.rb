@@ -38,6 +38,8 @@ class Gixy < Formula
     sha256 "d334e03d004086ff571f8607d0db59ce66ed28316662ef6ed16a4cc35bcf312a"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

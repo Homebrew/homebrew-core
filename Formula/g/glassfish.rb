@@ -20,6 +20,8 @@ class Glassfish < Formula
 
   conflicts_with "payara", because: "both install the same scripts"
 
+  allow_network_access! :test
+
   def install
     # Remove all windows files
     rm_r(Dir["bin/*.bat", "glassfish/bin/*.bat"])

@@ -21,6 +21,8 @@ class Gitwatch < Formula
     depends_on "inotify-tools"
   end
 
+  deny_network_access!
+
   def install
     bin.install "gitwatch.sh" => "gitwatch"
   end
@@ -34,7 +36,7 @@ class Gitwatch < Formula
     system "git", "init", repo
     # The sandbox denies FSEvents, so make `fswatch` poll instead
     watcher_args = OS.mac? ? ["-e", "--monitor=poll_monitor"] : []
-    with_test_process("gitwatch", "-m", "Update", *watcher_args, repo, signal: "-TERM", pgroup: true) do
+    with_test_process(bin/"gitwatch", "-m", "Update", *watcher_args, repo, signal: "-TERM", pgroup: true) do
       sleep 15
       touch repo/"file"
       sleep 15

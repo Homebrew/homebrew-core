@@ -37,6 +37,8 @@ class GlibNetworking < Formula
 
   link_overwrite "lib/gio/modules"
 
+  deny_network_access!
+
   def install
     # stop gnome.post_install from doing what needs to be done in the post_install step
     ENV["DESTDIR"] = "/"
