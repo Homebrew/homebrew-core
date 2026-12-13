@@ -9,12 +9,12 @@ class AwsSamCli < Formula
   head "https://github.com/aws/aws-sam-cli.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "b37984a747fd08edc77de9477de850cb185cdd744ef9d5fa2bcc6670cd24110d"
-    sha256 cellar: :any, arm64_golden_gate: "d3e6dfb6827ab730dd6e672e90ffa8ce7aa2683b3e13fbae869e054aa18de984"
-    sha256 cellar: :any, arm64_tahoe:       "5d17a4030c5d727d1d45a1917b7b3fc642b01d2de592ccdedb0b2e5707a8379d"
-    sha256 cellar: :any, arm64_sequoia:     "82652aca916e94e6f08799d88fdbd96a73a9384c52d7ea6fc36f4b360aa6668b"
-    sha256 cellar: :any, arm64_linux:       "39e6818a98e8a097dcf553c31359a589dedf656931aa1457f1ff06b4644f8f15"
-    sha256 cellar: :any, x86_64_linux:      "452c639b762f8c976b79318f4620a3b7e8434b475dbe89507456a3a487824bff"
+    manifest_sha256 "6a59a942d827a8e9615937d1a43a55b3045fd69dd3d6a02ad78082768acb34ab"
+    sha256 cellar: :any, arm64_golden_gate: "ffb5f2e0cf7e6a929b2413fa24992e7bf22354bfcc1f3280cc3c1d005ea987cf"
+    sha256 cellar: :any, arm64_tahoe:       "e55b32d5dc976d7213a10e970d95c0e2c09b111c5b0f32202c4503b6fa0b6f8e"
+    sha256 cellar: :any, arm64_sequoia:     "772a02aaa94b8530646aee1c0c90da82c8377ba3c213708d02814663b6ca57e0"
+    sha256 cellar: :any, arm64_linux:       "c5e7af361fd580e75c793a1bf99455cc46fa076bddcd711ae02596e3769384ea"
+    sha256 cellar: :any, x86_64_linux:      "3bc2a1059780e83a405da81a0c6a085ae7cebf0cef8388f96ec77eea8ce85eba"
   end
 
   depends_on "go" => :build
