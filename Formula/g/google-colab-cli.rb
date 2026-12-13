@@ -7,6 +7,15 @@ class GoogleColabCli < Formula
   sha256 "1b18f3e2de60822bada959aebdf4bf576fad5afb2c6cb52f892494632a69bba6"
   license "Apache-2.0"
 
+  bottle do
+    manifest_sha256 "f5fb9a6b92307e34928e23cce55845ca221891b217cf7c8d1d5a0e0d189e29e3"
+    sha256 cellar: :any, arm64_golden_gate: "881f6066abd2560113ca64965eb673c844762da7e20aa5f28f525499d2f2a321"
+    sha256 cellar: :any, arm64_tahoe:       "a14caca29f63af4cb01c666de4a267786b5758fe35a0166296cb1a9721dc4f07"
+    sha256 cellar: :any, arm64_sequoia:     "cec654d6d160d6c148347c2402ceb491b57cc5d586e57737921e180b1892a3bd"
+    sha256 cellar: :any, arm64_linux:       "57347c12778a1f009c20fa1196fa5b9b26741c71edcbe3a85c74ff00819626c8"
+    sha256 cellar: :any, x86_64_linux:      "071f34ee259716a5ae982bac6e8c8ad5c4c169e8dd9e7728a013de092b7ba5dc"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
