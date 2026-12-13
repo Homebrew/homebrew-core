@@ -1,17 +1,17 @@
 class PiCodingAgent < Formula
   desc "AI agent toolkit"
   homepage "https://pi.dev/"
-  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.9.1.tgz"
-  sha256 "35f8dcc9b9b33cdde3411fa2ce8068a9914217a3445a5fbb33d825e68e4f3aa4"
+  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.10.0.tgz"
+  sha256 "a8b6f0e05aa30d86a01151faea1a5571b894783fb4c2aefc181005a119f2a7f4"
   license "MIT"
 
   bottle do
-    manifest_sha256 "591174c810f71270dd1a7facd9feca4af2d476f752fe10fa77579f217d29f5ba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
-    sha256 cellar: :any,                 arm64_linux:       "6b54094b10e45729506f9ef423161e3d4c89f12b070339dfe4816ba927543fa0"
-    sha256 cellar: :any,                 x86_64_linux:      "26ced2e2292df60364fbc25e2c517a92204a7ecd08caed6532b3aa69dfea30f3"
+    manifest_sha256 "d70f46154fd13231b9c86b41ce1f2a3d38d5ccf941a3e8ecfdae45e1594b4e2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b44d7d59c4f8eef04e51a67b5c35d231c5f71835af1d99b06819960570298635"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b44d7d59c4f8eef04e51a67b5c35d231c5f71835af1d99b06819960570298635"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b44d7d59c4f8eef04e51a67b5c35d231c5f71835af1d99b06819960570298635"
+    sha256 cellar: :any,                 arm64_linux:       "3b81e0126c19f75de810a7cd9204a49898b93e174e7863c2348d5c3417987af7"
+    sha256 cellar: :any,                 x86_64_linux:      "2dce2c082aa4d9d98b281e5247329f9edfc16b29135e59aa12e8786262725d56"
   end
 
   depends_on "node"
