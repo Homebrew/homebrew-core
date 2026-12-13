@@ -15,13 +15,12 @@ class Fpc < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "219cc8d569aa51e7ad7dc7ced0178f710acd5cad1b64f4eb0f64cce463108393"
-    sha256 cellar: :any, arm64_golden_gate: "580f3bdbf3f5578d13113ed8f65827f3d8136f7fb5793a9e80110074966961f1"
-    sha256 cellar: :any, arm64_tahoe:       "83461758109bbaece09f36f9083f5e95f9be24c2d189de5f5551c0a0b36c1b5c"
-    sha256 cellar: :any, arm64_sequoia:     "4f9b1d19a5fd90777cfffdb6b792054d408308735d4861e02795059accfd30c8"
-    sha256 cellar: :any, arm64_linux:       "535ae21dc27a96e9160ae96766280db184f95ac515af3e634537b02d011e124d"
-    sha256 cellar: :any, x86_64_linux:      "55961a517076fa7ab67805974379d6b82eddb3c4b9576650ec24bcbdccfba25e"
+    manifest_sha256 "65ac03862259c26f9995b2a3609c45339d4ed084bc3625d69ca1c95a9d2d873f"
+    sha256 cellar: :any, arm64_golden_gate: "9ad72cfa3896fdb003025817401149c8e8d88ccc246fc21a69200a78f98ffd38"
+    sha256 cellar: :any, arm64_tahoe:       "05b283f10fab1a483b54430cc92c706291dba8cf9e84a1921f7cc129457cb668"
+    sha256 cellar: :any, arm64_sequoia:     "68b06f6be709d4ec05f58db0f38e38f4a873bcda70eb2b7ee7dddebb35a7cfd5"
+    sha256 cellar: :any, arm64_linux:       "7d02c1f469113ebc94805b30581b05b74c2e10beea8a0ad8aabfa01ea6acc787"
+    sha256 cellar: :any, x86_64_linux:      "bc8302a2bcc978af7b31feae02a2818567101c171794b5ee502c26009eb556a0"
   end
 
   on_macos do
