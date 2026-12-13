@@ -43,6 +43,8 @@ class Gmsh < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Remove some bundled libraries to make sure brew formula is used
     rm_r(%w[

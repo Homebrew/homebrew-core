@@ -31,6 +31,8 @@ class Glulxe < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     glk = Formula["glktermw"]
     inreplace "Makefile", "GLKINCLUDEDIR = ../cheapglk", "GLKINCLUDEDIR = #{glk.include}"

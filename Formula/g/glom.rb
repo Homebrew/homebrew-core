@@ -30,6 +30,8 @@ class Glom < Formula
     sha256 "8183d94bc248baaea855a9f8445f97a22a9988908e60abddccc6e251da77c4c6"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
