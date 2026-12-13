@@ -7,9 +7,12 @@ class Purr < Formula
   head "https://github.com/google/purr.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "19ee37a36a7aef69d23abe338f5b02750e0b9b5286cbf1dca4121472d553f28b"
-    sha256 cellar: :any_skip_relocation, all: "8b49680bea9c23c42497fb937f830479971b2c5aa6a7d1fb4ba14b7a83da6baf"
+    manifest_sha256 "b76448776a6f75d2d12daea28d33285a679f7558cc023fe1242855e437e11427"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4bf70264ea73f1bf915cc095ea5a1d3fd0a8f56886746eb257c1fa187c8f1e69"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22b81770107e98fb10d554a54508618c0076b124c097d9753c98cf1ee192bf71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dd1f95f090b7ba533283ec3d9e734d00fc7a21baf9fe316af23f6eb36da19025"
+    sha256 cellar: :any,                 arm64_linux:       "507147df16516bbb591e3559ac68662047dc5c4316eb8337dc838c1bf156b93f"
+    sha256 cellar: :any,                 x86_64_linux:      "5f3431d1af718adfc8166bc72a7161495390b9867e6e5d807cdded13b570c8e6"
   end
 
   depends_on "rust" => :build
