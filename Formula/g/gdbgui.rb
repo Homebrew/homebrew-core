@@ -125,6 +125,8 @@ class Gdbgui < Formula
     sha256 "ad565f26ecb92588a3e43bc3d96164de84cd9902482b130d0ddbaa9664a85065"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end

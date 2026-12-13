@@ -98,6 +98,8 @@ class Gdal < Formula
     resolves "https://github.com/OSGeo/gdal/pull/15042"
   end
 
+  deny_network_access!
+
   def install
     site_packages = prefix/Language::Python.site_packages(python3)
     # Work around Homebrew's "prefix scheme" patch which causes non-pip installs
