@@ -1,8 +1,8 @@
 class EntireCli < Formula
   desc "Capture AI agent sessions in your Git workflow"
   homepage "https://entire.com"
-  url "https://github.com/entireio/cli/archive/refs/tags/v0.13.7.tar.gz"
-  sha256 "ed1ae1fab7db991f83dc4c3a4be8e2b81dc5629d7fa05577aa5382becf2ab316"
+  url "https://github.com/entireio/cli/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "7b6d1656d3fcbc9db27660653c5688e2ed51b76e0d7250270c6805deeb9c0a63"
   license "MIT"
 
   livecheck do
