@@ -3,8 +3,8 @@ class Teleport < Formula
   homepage "https://goteleport.com/"
   # Check https://goteleport.com/download/ for valid versions as some git tags
   # aren't marked as GitHub releases but they correspond to official release
-  url "https://github.com/gravitational/teleport/archive/refs/tags/v18.11.10.tar.gz"
-  sha256 "59462f339440cda54cef30e554e0e1322a05eadbff84d062d1085e4a8ed7eb6d"
+  url "https://github.com/gravitational/teleport/archive/refs/tags/v19.0.2.tar.gz"
+  sha256 "4ebbc70768a06b64284d76cfea21f9f05c5733830db92fe8d8d766ce9fe187a5"
   license all_of: ["AGPL-3.0-or-later", "Apache-2.0"]
   head "https://github.com/gravitational/teleport.git", branch: "master"
 
@@ -23,12 +23,12 @@ class Teleport < Formula
   end
 
   bottle do
-    manifest_sha256 "ca01a3f649fa2ccb2dd42fb6e8c313dfaec9759eebf5d78543aecd75889aa7dd"
-    sha256 cellar: :any, arm64_golden_gate: "9cb4711e5240aa51cfc3ffa4519a0d274189085ea57f43174171b2ec02007f27"
-    sha256 cellar: :any, arm64_tahoe:       "4bd92304878fcdd59275b244e0544e113a3f16a44760797bba102fe32f6cbe3a"
-    sha256 cellar: :any, arm64_sequoia:     "b6d0795370e95947875a2f542358a971186aaf7ab745e3130b8091bdb8aebd40"
-    sha256 cellar: :any, arm64_linux:       "67b8c6909491245edafaa58f104350047dc8121ac96ee6e2cf216d3608115327"
-    sha256 cellar: :any, x86_64_linux:      "95426cd2d0e556af209348735b57f46b25c0ee187eb8fc48dd2ce6c7d12e8b0c"
+    manifest_sha256 "f15f68ec73afae6190cbc9b3cd7fd49f1cfe536dfd8956c27915e9a840708c39"
+    sha256 cellar: :any, arm64_golden_gate: "4957dcfa8ad975cee02dcc0cb3fd1e3941c8e3e3c97d74263ebf0f986a071b45"
+    sha256 cellar: :any, arm64_tahoe:       "1316d6044e5937b2f36ff4c76bf09ce6d46bf0d5a7f96b01370e9635e088838e"
+    sha256 cellar: :any, arm64_sequoia:     "a87883746e9d8552cf135aa04066947810236578ea011838c55770ddaec4f1e0"
+    sha256 cellar: :any, arm64_linux:       "c6a7927cb5db8a22069808b6c13ae62cd18979ca5385d4cb276db7b8ee95cf86"
+    sha256 cellar: :any, x86_64_linux:      "8372c9b28c8fdae748a31164529ecb0edecb6282f9c96a9607a0fd6452a96d37"
   end
 
   depends_on "binaryen" => :build
@@ -45,21 +45,13 @@ class Teleport < Formula
   conflicts_with "etsh", because: "both install `tsh` binaries"
 
   resource "wasm-bindgen" do
-    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.122.crate"
-    sha256 "c1686f9fe038f84b892c10d3b7489b291eb110537450159eb97e5f846b3045bc"
+    url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.130.crate"
+    sha256 "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
 
     livecheck do
       url "https://raw.githubusercontent.com/gravitational/teleport/refs/tags/v#{LATEST_VERSION}/Cargo.lock"
       regex(/name\s*=\s*"wasm-bindgen".*?version\s*=\s*["'](\d+(?:\.\d+)+)["']/im)
     end
-  end
-
-  # Use native-only Rust archives with Go's linker-input validation.
-  patch do
-    url "https://github.com/gravitational/teleport/commit/16490c6cdc8b3846aa71a4ba893643072bca0663.patch?full_index=1"
-    sha256 "18b85d1c3f65875b903bd7b9f9d79f47e85e4efc307605caa03ff0cf822be9ea"
-    type :unofficial
-    resolves "https://github.com/gravitational/teleport/pull/69975"
   end
 
   allow_network_access! :test
@@ -111,6 +103,10 @@ class Teleport < Formula
     # Linux-only `teleport-update` needs Teleport's signing keys; without them it refuses all updates
     ENV["TELEPORT_UPDATE_DEV_BUILD"] = "1" if OS.linux?
 
+    # Go 1.27.4+ rejects `-l:librdp_client.a` and Rust's LLVM bitcode `.rcgu.o` files in the `-L` Cargo target dir
+    # https://github.com/golang/go/issues/83307, https://github.com/gravitational/teleport/issues/69974
+    ENV["CGO_LDFLAGS_ALLOW"] = "(-l:librdp_client\\.a|.*\\.rcgu\\.o)"
+
     inreplace "Makefile" do |s|
       # Workaround for Homebrew's installation layout as rust cannot find rust-wasm
       s.gsub! %q(RUSTFLAGS='--cfg getrandom_backend="wasm_js"'),
@@ -127,7 +123,8 @@ class Teleport < Formula
               "integrations/terraform-modules/gen/"
 
     ENV.deparallelize { system "make", "full", "FIDO2=dynamic", "LLVM_DIR=#{formula_opt_prefix("llvm")}" }
-    bin.install Dir["build/*"]
+    # Linux `sessionhelper` is embedded in `teleport`, so skip its standalone build artifacts
+    bin.install Dir["build/*"] - Dir["build/sessionhelper*"]
   end
 
   test do
