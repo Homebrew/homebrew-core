@@ -1,8 +1,8 @@
 class Pixlet < Formula
   desc "App runtime and UX toolkit for pixel-based apps"
   homepage "https://github.com/tronbyt/pixlet"
-  url "https://github.com/tronbyt/pixlet/archive/refs/tags/v0.55.1.tar.gz"
-  sha256 "d24f93517d0c0887bc657b82aace61c84f2c836b4ea5eacfb3866cdd6fc2a0f6"
+  url "https://github.com/tronbyt/pixlet/archive/refs/tags/v0.56.0.tar.gz"
+  sha256 "1867e867efe7442c52e9a05363a2cedfa537a23dd9411cf4644b48f1ef5bb7b7"
   license "Apache-2.0"
   head "https://github.com/tronbyt/pixlet.git", branch: "main"
 
