@@ -9,12 +9,12 @@ class Overturemaps < Formula
   head "https://github.com/OvertureMaps/overturemaps-py.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b4204a257d6b07114b440f17681596737d2c2482fa7d8a9dc4dcecc8b50fb1c3"
-    sha256 cellar: :any, arm64_golden_gate: "c7091f6ef3c8b642c08211289e872d1100d235e5320eca43fb187d5412aaea58"
-    sha256 cellar: :any, arm64_tahoe:       "e53e796b4adcdd67e14bf6ecc3758e65128e36c501a4ecc78c85059b7b4b7cad"
-    sha256 cellar: :any, arm64_sequoia:     "19b803f3e4997a554adabb2e08e436c9dd890242838b441a793e95aedb337587"
-    sha256 cellar: :any, arm64_linux:       "fbd0508d8cd2929f73ed490cbd0baf77658e7f2d6044426ec424c84126127151"
-    sha256 cellar: :any, x86_64_linux:      "fa7ab09efe7e5842e65f0e7e8d9fdf20bdaed1fec3edc6197e4b96084acd7116"
+    manifest_sha256 "d94d94b6cf75b10b50a09958a7f540a2e01ac0e8dcad03ec90c47fef5c41f767"
+    sha256 cellar: :any, arm64_golden_gate: "6821876bc17fa95d19642f1c7da43f8a56714dda6a18c7940d02541f5ed93925"
+    sha256 cellar: :any, arm64_tahoe:       "f2ae5efadbc0257209031a14fc50fc1f5f47a0ecec52b58c26a586605b31a432"
+    sha256 cellar: :any, arm64_sequoia:     "f2cbf2a64f3d7923c06f1e0d4d895142751dca3d733d3e691e0cea5f7fcb65c4"
+    sha256 cellar: :any, arm64_linux:       "5080489a23ef36d5255f4a66b60658fd8d818e1ef7b5bf64af0def5a91502df1"
+    sha256 cellar: :any, x86_64_linux:      "248d9d0caa92dad6b5e52bb9f530f057782b3405be2ba02e197ae6aba131b011"
   end
 
   depends_on "cmake" => :build  # for pyarrow
