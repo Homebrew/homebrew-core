@@ -1,17 +1,17 @@
 class Classifier < Formula
   desc "Text classification with Bayes, LSI, kNN, Logistic Regression, and TF-IDF"
   homepage "https://rubyclassifier.com"
-  url "https://github.com/cardmagic/classifier/archive/refs/tags/v3.1.0.tar.gz"
-  sha256 "e44ce07e8e7720ec12b4c79c2d632e42ee379024138680e26436d3cb7dfc92b2"
+  url "https://github.com/cardmagic/classifier/archive/refs/tags/v3.2.1.tar.gz"
+  sha256 "dd4e579a5a1e74ae2f5e6d802b7ab907795e8de539a38974aac3f98f859bf2a1"
   license "LGPL-2.1-or-later"
 
   bottle do
-    manifest_sha256 "019a71d06fef93e3824e29dccac626a34db4ea511260f93c1d3209e86c8ffb05"
-    sha256 cellar: :any, arm64_golden_gate: "f8b28f3a2124d89e0a2587717a4ec051ba1044fbe3f7e2ebb38574dbbb5540ba"
-    sha256 cellar: :any, arm64_tahoe:       "8932157971d3c179f37a1a54496f6f58ee9c674f9fbaff3b7415cded28faed63"
-    sha256 cellar: :any, arm64_sequoia:     "b4be8c0bc6171b29c58289b8e626c9e99e38952b5abef0f59f8c064d41c47ac5"
-    sha256 cellar: :any, arm64_linux:       "69b0e150927ce3aa4e10bdcc402cb6625f932edf825f33373e0539ee007f4bd3"
-    sha256 cellar: :any, x86_64_linux:      "4ae19dc9de7d186794ff591069d7442b49cdfa5ba8427fd9868e6349e4b7b9f2"
+    manifest_sha256 "07a4aaf6a19472639850ee8252337e653ff30be587a90c3022eb7c57f2e23311"
+    sha256 cellar: :any, arm64_golden_gate: "9fddb9115b40120da7d8898513394364af241da44a4c198f844d03736bade3a9"
+    sha256 cellar: :any, arm64_tahoe:       "d67031b8f248c0e1f82d7167dec22e40f19f662317cb7a1d1c37f3249860deee"
+    sha256 cellar: :any, arm64_sequoia:     "eb9ee048e6c57395119c521dd03f4957782245143a146479ab42362d02b48737"
+    sha256 cellar: :any, arm64_linux:       "dcbb164d546a3a62933579eacf38ade199c1c7c8bd236097123e566c48da6102"
+    sha256 cellar: :any, x86_64_linux:      "c1c260ddde813642ff23be8df87f864f40e88db4536ac47c0e21e238b6b100c0"
   end
 
   depends_on "ruby"
