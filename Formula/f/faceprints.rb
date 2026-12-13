@@ -26,6 +26,12 @@ class Faceprints < Formula
     sha256 "048c91e6714608d7aade38be43ef18c60a8b6fd3a86e8abfd20af6751b042b0a"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", *std_swift_args
     bin.install ".build/release/faceprints"

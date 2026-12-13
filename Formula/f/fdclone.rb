@@ -39,6 +39,8 @@ class Fdclone < Formula
     file "Patches/fdclone/3.01b.patch"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
     system "make", "PREFIX=#{prefix}", "all"

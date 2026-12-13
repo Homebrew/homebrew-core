@@ -18,6 +18,8 @@ class Flank < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     libexec.install "flank.jar"
     bin.write_jar_script libexec/"flank.jar", "flank"
