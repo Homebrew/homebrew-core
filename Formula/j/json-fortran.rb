@@ -1,8 +1,8 @@
 class JsonFortran < Formula
   desc "Fortran 2008 JSON API"
   homepage "https://jacobwilliams.github.io/json-fortran/"
-  url "https://github.com/jacobwilliams/json-fortran/archive/refs/tags/9.3.1.tar.gz"
-  sha256 "301a8d205bc7510b21c731130c30babd552c33e3f20568ce732b5e165b1f7a86"
+  url "https://github.com/jacobwilliams/json-fortran/archive/refs/tags/10.0.0.tar.gz"
+  sha256 "da1230f175acc1bc582325f39017326232802da3f135adf5da98fda5e239f56b"
   license "BSD-3-Clause"
   head "https://github.com/jacobwilliams/json-fortran.git", branch: "master"
 
