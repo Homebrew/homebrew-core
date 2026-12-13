@@ -1,10 +1,10 @@
 class Packmol < Formula
   desc "Packing optimization for molecular dynamics simulations"
-  homepage "https://www.ime.unicamp.br/~martinez/packmol/"
-  url "https://github.com/m3g/packmol/archive/refs/tags/v21.2.3.tar.gz"
-  sha256 "b26af58d407b1c8d786aa6c2bb6bfa40d741aaa0424db51300fdd6fd66dd4813"
+  homepage "https://m3g.github.io/Packmol.jl/"
+  url "https://github.com/m3g/Packmol.jl/archive/refs/tags/v100.4.0.tar.gz"
+  sha256 "bd5c2b5703eefad30ce382de348957aa335e77938912f8aee079e073e28f18cb"
   license "MIT"
-  head "https://github.com/m3g/packmol.git", branch: "master"
+  head "https://github.com/m3g/Packmol.jl.git", branch: "main"
 
   livecheck do
     url :stable
@@ -22,27 +22,47 @@ class Packmol < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "7cedd3c08ab2a8215cb18f527ef1c36c0466df83f58e85ee0d6ca34a9ca76b5f"
   end
 
-  depends_on "cmake" => :build
-  depends_on "gcc" # for gfortran
+  depends_on "julia"
 
-  resource "homebrew-testdata" do
-    url "https://www.ime.unicamp.br/~martinez/packmol/examples/examples.tar.gz"
-    sha256 "97ae64bf5833827320a8ab4ac39ce56138889f320c7782a64cd00cdfea1cf422"
+  resource "homebrew-testdata", :test do
+    url "https://github.com/m3g/MolSimTestFiles/releases/download/packmol_tutorials-v1/packmol_tutorials.tar.gz"
+    sha256 "3475bc493feada562c4365fe37e6662291df889108f9ba94487463c9276b3539"
   end
 
-  deny_network_access!
+  allow_network_access! :build
 
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
-    system "cmake", "--build", "build"
-    system "cmake", "--install", "build"
+    ENV["JULIA_DEPOT_PATH"] = buildpath/".julia"
+    ENV["JULIA_PKG_PRECOMPILE_AUTO"] = "0"
 
-    pkgshare.install "solvate.tcl"
-    (pkgshare/"examples").install resource("homebrew-testdata")
+    # Link against brewed `julia` instead of bundling a private copy of its libraries
+    # PR ref: https://github.com/m3g/Packmol.jl/pull/155
+    inreplace "juliac/build.jl" do |s|
+      s.gsub! 'rpath="@bundle",', ""
+      s.gsub! "bundle_products(bundle)", ""
+    end
+
+    system "julia", "--project=juliac", "-e", "using Pkg; Pkg.instantiate()"
+    system "julia", "--project=juliac", "juliac/build.jl", "build"
+    bin.install "build/packmol"
   end
 
   test do
-    cp Dir["#{pkgshare}/examples/*"], testpath
+    testpath.install resource("homebrew-testdata")
+    (testpath/"interface.inp").write <<~EOS
+      tolerance 2.0
+      filetype xyz
+      output interface.xyz
+      structure water.xyz
+        number 100
+        inside box -10. 0. 0. 0. 20. 20.
+      end structure
+      structure chlor.xyz
+        number 20
+        inside box 0. 0. 0. 10. 20. 20.
+      end structure
+    EOS
     system bin/"packmol < interface.inp"
+    assert_equal "400", (testpath/"interface.xyz").readlines.first.strip
   end
 end
