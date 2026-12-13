@@ -22,11 +22,19 @@ class Gobackup < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  deny_network_access!
+
+  def fetch
+    cd "web" do
+      system "npm", "install", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     revision = build.head? ? version.commit : version
 
-    chdir "web" do
-      system "npm", "install", *std_npm_args(prefix: false)
+    cd "web" do
       system "npm", "run", "build"
     end
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{revision}")
