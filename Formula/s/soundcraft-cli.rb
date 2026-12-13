@@ -11,6 +11,15 @@ class SoundcraftCli < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "58b16bdfa609348f36846251d2de69e952f4bf3e1dffa7ca0d17267b363974ab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac2b2c9d9e40c30941c65330a8cbb3108f721123b6366a1519893a90edbb0074"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d5cc6e7885bfcf20e58ac20690feeee67ba118d66ed5bcef69fe1e03a80747e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "018d48b235dcd88e3c6cc72d2cb28fb867583dfa1ffea57c896413ae5307994c"
+    sha256 cellar: :any,                 arm64_linux:       "4bee21bb04842d7491c2578aa99416725894c27d10d681b80387b308539afa36"
+    sha256 cellar: :any,                 x86_64_linux:      "b1e76291138ac6200f1178780eba380016dc6dbb8b098ca74a5fd394d4cb2add"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
