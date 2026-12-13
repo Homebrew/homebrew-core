@@ -30,6 +30,8 @@ class Flake8 < Formula
     sha256 "592beb57058eb82eb190fb7514f2081c555c51000b029ff71286a681e6cf2f83"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
