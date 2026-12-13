@@ -12,12 +12,12 @@ class Gambit < Formula
   end
 
   bottle do
-    manifest_sha256 "989015633398bbc045de3b5ee34dcfbb16d5373b82947056cf1e7a91cfd8bbc7"
-    sha256 cellar: :any, arm64_golden_gate: "f46acacbe1b2876f9e40c0302a4a1450d41e918a6f18330940fef2f25e6f5030"
-    sha256 cellar: :any, arm64_tahoe:       "bfdbad8876f7eff5732d31db66adfb98272a4e72f08da46aa19e9f1e40f65203"
-    sha256 cellar: :any, arm64_sequoia:     "d1247f5d4adb15e628ef6aabf123aae33f5f813a0562d1038542590d42f23df1"
-    sha256 cellar: :any, arm64_linux:       "0a2e15bfe04acb20cf5519f6dc346b079880a0bac3c8599da5fa1e9669cd502d"
-    sha256 cellar: :any, x86_64_linux:      "e8a5dac55b39e52e558c2447b44d1af9581b70d2cf34823d2ad5acd5851fe0eb"
+    manifest_sha256 "cb7b00294564a5fc29a84c675fc7ef9c2349edbf35a89c74433e712394b702a3"
+    sha256 cellar: :any, arm64_golden_gate: "328cf0fca238abb6531e64d4469c556b906e6ae4898d79db540d7909e20c597a"
+    sha256 cellar: :any, arm64_tahoe:       "b7f4f23a9caf98011d4c5b35e962505b8126a8cd5a974ff7b04d53003203e379"
+    sha256 cellar: :any, arm64_sequoia:     "338422417725ed37d2153a304b1d80eb3de7a969182c8326f0cc31ece13a7851"
+    sha256 cellar: :any, arm64_linux:       "87d33d2b3bed2e2abf44e9caf0d8957b60899a9a2153a23238cd3e1e52407e1b"
+    sha256 cellar: :any, x86_64_linux:      "910b32c3e094afd2503e9afe13429172fa3d8f9946b8b0447f02f2ebc32b9e40"
   end
 
   depends_on "wxwidgets"
