@@ -1,18 +1,18 @@
 class Bibtexconv < Formula
   desc "BibTeX file converter"
   homepage "https://www.nntb.no/~dreibh/bibtexconv/"
-  url "https://github.com/dreibh/bibtexconv/archive/refs/tags/bibtexconv-2.2.6.tar.gz"
-  sha256 "dcedefd1c8accc8614b1f7ecae584dfeaf81c4e51c0f52e6fb3f744b99b4a9a0"
+  url "https://github.com/dreibh/bibtexconv/archive/refs/tags/bibtexconv-2.2.7.tar.gz"
+  sha256 "54c8fd99ff8a94d65897b121862ddee29b70c9209b6857d45b763bbb3598f592"
   license "GPL-3.0-or-later"
   head "https://github.com/dreibh/bibtexconv.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e75abcbfdbd2ed5d599ff293a2de0fa97bc5530baba427b580e189a569488b65"
-    sha256 cellar: :any, arm64_golden_gate: "eb533124fe0201f4d3737d008ce0b8349d9169c5cb76e5289341b46f390fb240"
-    sha256 cellar: :any, arm64_tahoe:       "00fc44e8bbf97beef89cba1ce804dd308843728d60a1b73951f040bd66fb4f10"
-    sha256 cellar: :any, arm64_sequoia:     "d59b053805324e7d8e030fef5c749dba5172576d1063cbd6290076a9c4058fc1"
-    sha256 cellar: :any, arm64_linux:       "f37f0caf2153941ec29d04bcc6f3b8f57dbb6f9d9efe666b724f7e00544907cd"
-    sha256 cellar: :any, x86_64_linux:      "59a2e60f5580d72b4a46b7e1ec6abcaa344181df5df77fa2b7fd423e8887fcf5"
+    manifest_sha256 "92c856c0c2599b412d4c0cf6e2e6de697f1ebaaa4f80c41aad6e76780efd5001"
+    sha256 cellar: :any, arm64_golden_gate: "4fa4bbb0f410fdc425c757b4bf21472bb8e8c3f848d02a7b376552be692cf5c6"
+    sha256 cellar: :any, arm64_tahoe:       "610929b82638ad084240bfae304b57bccb11f14e277bcb4b8832e82fba583926"
+    sha256 cellar: :any, arm64_sequoia:     "ae49482756b102fab4142b5a8f073cd858d5a29d7c60911477456dd6b6ef33a2"
+    sha256 cellar: :any, arm64_linux:       "3196a6e30f657a380cb088426f50b5fee624b2aa0c1b1f2fd7fe4dcfb8aa2cf9"
+    sha256 cellar: :any, x86_64_linux:      "c0b87593b941d3becceab17bb407a41add42513a97448c21c4d292db2e9917a2"
   end
 
   depends_on "bison" => :build
