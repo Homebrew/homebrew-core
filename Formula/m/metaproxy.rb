@@ -1,8 +1,8 @@
 class Metaproxy < Formula
   desc "Z39.50 proxy and router utilizing Yaz toolkit"
   homepage "https://www.indexdata.com/resources/software/metaproxy/"
-  url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-1.22.6.tar.gz"
-  sha256 "9d28790771a5591d546ec24b1b4df6894d9ff95031dcd3db9814f65636cc1081"
+  url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-2.0.0.tar.gz"
+  sha256 "b66dbec913c48caeb78efed1de34376df775d2518be600c344bc71565d84ed8f"
   license "GPL-2.0-or-later"
 
   # The homepage doesn't link to the latest source file, so we have to check
@@ -13,12 +13,12 @@ class Metaproxy < Formula
   end
 
   bottle do
-    manifest_sha256 "825ebaaa97f65d2b13c995b80a399905f622ec3d0cb23526ffb6e678d981de48"
-    sha256 cellar: :any, arm64_golden_gate: "9c51140d7ecfca5e7d1d759934596ab050bb82cbde37d065398ade10d5a911b4"
-    sha256 cellar: :any, arm64_tahoe:       "a3b3de88d330fa735075471ad5e50262c57ef195c24c1e9b2c51ca829fec746d"
-    sha256 cellar: :any, arm64_sequoia:     "2ecf2023469f197da35250a30bc93d2bb604995e094039fe753b7bc34e94f119"
-    sha256 cellar: :any, arm64_linux:       "b3ed0ebf094790ab8ac8f6e0e9880e5ee32bafd4a052b54325cacbb293f09a8d"
-    sha256 cellar: :any, x86_64_linux:      "9a2f0df20d599311fc2a96975a7479d6d495a1e0d14159bff6a44d0da08b971b"
+    manifest_sha256 "6a6d300eded8b0c868280a60bd382e4b98980340852f36d9459f55faa9336e20"
+    sha256 cellar: :any, arm64_golden_gate: "451d70d0004ff35e4308dd9eeb2f948338bb47315676100382477b62a7309c23"
+    sha256 cellar: :any, arm64_tahoe:       "1dde3b7f8dbb572682d1ad358edd8cd0e86443568a6fa2a9507eea87eec1ebe3"
+    sha256 cellar: :any, arm64_sequoia:     "ee9236c1a3059dcbb60f17a6db94d2747cb99774843eb9bbd602db9c33a8cef6"
+    sha256 cellar: :any, arm64_linux:       "53658923650b5aed7bcd1324005cd284b9479de5a8fbb4e84175daf888458f78"
+    sha256 cellar: :any, x86_64_linux:      "cd30a50002bc1da22179e490deeaff1a73d280b7d70609ac45b6410910a794da"
   end
 
   depends_on "pkgconf" => :build
