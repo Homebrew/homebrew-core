@@ -1,8 +1,8 @@
 class Frei0r < Formula
   desc "Minimalistic plugin API for video effects"
   homepage "https://frei0r.dyne.org/"
-  url "https://github.com/dyne/frei0r/archive/refs/tags/v3.9.0.tar.gz"
-  sha256 "55255455fdb9d1c5431f93a1da02ab598bc9805dcdda2b0bc716d02dfe950e9e"
+  url "https://github.com/dyne/frei0r/archive/refs/tags/v3.9.1.tar.gz"
+  sha256 "8bc246393b7b59136bc92abf9ead368ee0a964369ef88d99bb95cddfab07ffd1"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
