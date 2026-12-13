@@ -35,6 +35,8 @@ class Flashrom < Formula
     sha256 "14cc45a1a2c1a543717b1de0892c196534137db177413b9b85bedbe15cbe4563"
   end
 
+  deny_network_access!
+
   def install
     ENV["CONFIG_RAYER_SPI"] = "no"
     ENV["CONFIG_ENABLE_LIBPCI_PROGRAMMERS"] = "no"

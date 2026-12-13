@@ -44,6 +44,8 @@ class FreeradiusServer < Formula
     depends_on "gdbm"
   end
 
+  deny_network_access!
+
   def install
     ENV.deparallelize
 

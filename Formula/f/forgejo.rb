@@ -20,6 +20,8 @@ class Forgejo < Formula
 
   uses_from_macos "sqlite"
 
+  allow_network_access! :test
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
     ENV["TAGS"] = "bindata sqlite sqlite_unlock_notify"
