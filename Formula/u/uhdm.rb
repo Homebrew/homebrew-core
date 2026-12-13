@@ -6,6 +6,7 @@ class Uhdm < Formula
   url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v2.0.tar.gz"
   sha256 "2636d2ba8c21d093994625e5f07a50184843c8d1fd0b1b59735cb14745c2206d"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
