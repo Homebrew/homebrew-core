@@ -1,8 +1,8 @@
 class PocketId < Formula
   desc "Open-source identity provider for secure user authentication"
   homepage "https://pocket-id.org"
-  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v3.0.0.tar.gz"
-  sha256 "6f4e86c9920fa4955217a375a1e0d0f1ecbacca5c14f3a233ae4fa236d2ef9c8"
+  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v3.1.0.tar.gz"
+  sha256 "2ecdee7517f9dd6fae8d8ee6db4fb6ce5ed85b6cbd552fb2a2195d94acfa8bce"
   license "BSD-2-Clause"
   head "https://github.com/pocket-id/pocket-id.git", branch: "main"
 
