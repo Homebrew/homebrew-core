@@ -4,15 +4,16 @@ class Libheif < Formula
   url "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
   sha256 "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
   license "LGPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "561b08a5c7de7579cebb4374c56fffefcb68bd63865a56468ba12f7bf665e504"
-    sha256 cellar: :any, arm64_golden_gate: "d5af967d356fde118a4aa06c24c7a2b2a94f66212ef19751d749b3f1a7d01ac6"
-    sha256 cellar: :any, arm64_tahoe:       "fbd2a57774b892db8fbfc27a480e2df3d0873dfb89060eab07430185971f9fcd"
-    sha256 cellar: :any, arm64_sequoia:     "e9b55aa4e52656b23436826996bfaa1f42f9d27f6126b6694ab216f2b0aac656"
-    sha256 cellar: :any, arm64_linux:       "c02e710a43db46377d21d3a451c54ef8e9fe3e8fff656a9a26c68dd1199f9fea"
-    sha256 cellar: :any, x86_64_linux:      "20528e568f06ecd5d786f0123654079a9d03a8c93182121fe90b754f7cb3a1ea"
+    manifest_sha256 "9e63db6f79739fbbeeea7c50a728a608cb16a266508842d7632f92f088e79f5e"
+    sha256 cellar: :any, arm64_golden_gate: "95511c400a41eea898ed27ad02b32e1c73beded5cc142a814638ca97ef4cc62f"
+    sha256 cellar: :any, arm64_tahoe:       "d47b8b0929fef8df9e90baf42b3f9d938f6bfe1f6173a03beae30bcb1a98f426"
+    sha256 cellar: :any, arm64_sequoia:     "976ccd9343ec96c81db48d061733814372b0b65bd77158cfe311e726d6804428"
+    sha256 cellar: :any, arm64_linux:       "e31d1e8a60d05017a13a80453b7a1175fc57399d9f52dfc682fea09b6d0fabc3"
+    sha256 cellar: :any, x86_64_linux:      "fbc86dbefd5e138bbd81b7ae2d946d00718b28a8f1536b44748a2cc054e6fc22"
   end
 
   depends_on "cmake" => :build

@@ -2,7 +2,7 @@ class Siril < Formula
   desc "Astronomical image processing tool"
   homepage "https://www.siril.org"
   license "GPL-3.0-or-later"
-  revision 2
+  revision 3
 
   stable do
     url "https://free-astro.org/download/siril-1.4.5.tar.bz2"
@@ -18,12 +18,12 @@ class Siril < Formula
   end
 
   bottle do
-    manifest_sha256 "920e28c516c1323d8a34781896b236a4d79cf373ee87e067d9a9380143d031ae"
-    sha256 arm64_golden_gate: "8587ebb5b886d51cab9b142512ca5d2abdd2e130025331ba98d9245dbcf69b76"
-    sha256 arm64_tahoe:       "60743f6e38bfe6c96d4356bc2577af1fa698d43b43fee669797a81bfa316096d"
-    sha256 arm64_sequoia:     "9339d7e28a329aa22d59d8a3f371654397519d7721b4ac5af82bfd9e95396cab"
-    sha256 arm64_linux:       "e677d1f0cc85d276753678da304ebc72e43009e37e64737c39aefe4cd3040003"
-    sha256 x86_64_linux:      "168ee661310e8a6b5ba79aa72b3bb260a3d9b113ebae5f33381fd4dac1d2063b"
+    manifest_sha256 "04a177f3903ba8b8a46b9a26956289c4ee356ce4ff9d1164299d747a1f3f5914"
+    sha256 arm64_golden_gate: "8b55cfb6aa47f0dafda23eb9d51118861fc2d9e86540c5ca7a73e12903d6dd8d"
+    sha256 arm64_tahoe:       "a7cc01422f52aea1c1dcd907595a8ae9778a44dcc6b2b7e4746ae65b6fdb699b"
+    sha256 arm64_sequoia:     "fe5f360e4c6121afaca6ef14ccbcd72bc955dedf26c8ff4a8270c4af18cc7159"
+    sha256 arm64_linux:       "4cb8e3e2d87725bbcdc1f4e9cc825b0748a87052694edafc6210c67c9a540412"
+    sha256 x86_64_linux:      "9aa9c6d179c6eea36b30b5c6720338a88939e480055186221343168ebe927b21"
   end
 
   head do
