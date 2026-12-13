@@ -4,7 +4,7 @@ class MlxC < Formula
   url "https://github.com/ml-explore/mlx-c/archive/refs/tags/v0.8.0.tar.gz"
   sha256 "ea6251d37968ec3a7975982d2eb38b008ee2a6bfa75bee1132cae178a39765e2"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 3
 
   bottle do
@@ -28,12 +28,12 @@ class MlxC < Formula
     cause "Requires C++20 support"
   end
 
-  # Pass the `window_size` default added in mlx 0.32.5
+  # Support mlx 0.32.5, adding `window_size` to SDPA and `mlx_cuda_get_arch_list`
   patch do
-    url "https://github.com/ml-explore/mlx-c/commit/5f8c364064f5acc2aec3d31ab564690d26677b2c.patch?full_index=1"
-    sha256 "890699bf4590eb646f145f89af2a4a650a27550357ad78af16fb15ee0b2c8faa"
-    type :unofficial
-    resolves "https://github.com/ml-explore/mlx-c/pull/145"
+    url "https://github.com/ml-explore/mlx-c/commit/c7fb7448013aa46ca8bc7b229426728433255377.patch?full_index=1"
+    sha256 "65f6208fc241290a0dfbe27879637a7078337514491330af321d1f0a01813e5c"
+    type :backport
+    resolves "https://github.com/ml-explore/mlx-c/pull/148"
   end
 
   deny_network_access!
