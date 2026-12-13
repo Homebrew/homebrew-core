@@ -1,10 +1,10 @@
 class Capnp < Formula
   desc "Data interchange format and capability-based RPC system"
   homepage "https://capnproto.org/"
-  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "0d2e4bea0a07566cc610530ec361662d1d0ff6be99e9de8adcf9d48a3c96e3db"
+  url "https://github.com/capnproto/capnproto/archive/refs/tags/v1.6.1.tar.gz"
+  sha256 "b293b30426b0cb7cf528a24c118ba484aaf9fbed887b723aded02ce4f369bfa2"
   license "MIT"
-  compatibility_version 4
+  compatibility_version 5
   head "https://github.com/capnproto/capnproto.git", branch: "v2"
 
   livecheck do
