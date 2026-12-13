@@ -1,14 +1,14 @@
 class Vnu < Formula
   desc "Nu Markup Checker: command-line and server HTML validator"
   homepage "https://validator.github.io/validator/"
-  url "https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.12.9.tgz"
-  sha256 "d035e0e95b96ff100859bd7604e5bb1f05700d7bc60ea86d92b2cf46c6956e21"
+  url "https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.12.12.tgz"
+  sha256 "8606142813c74d6ddd2e3449cb5eec9842e7a5c21caaff317145a720a73a08ef"
   license "MIT"
   version_scheme 1
 
   bottle do
-    manifest_sha256 "5ceef08f18ef4535e5b4027e2b3c4336cf408aa81d6a9de9c7b5e36fb6ac0f63"
-    sha256 cellar: :any_skip_relocation, all: "fae09f01faaf31b29467ab875b5a6f6f75a022f7ab9697dc5b0c8609c1290f4a"
+    manifest_sha256 "f7b9e9b4afe947cb2da37c8438b70a6fafc56749e977c251830a01e9ab166970"
+    sha256 cellar: :any_skip_relocation, all: "fb3cb868eb279bea4f26c9ad0be34eda49a9cdcc9a561e268cd5a1a93a401e34"
   end
 
   depends_on "openjdk"
