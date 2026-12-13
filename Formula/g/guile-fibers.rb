@@ -1,8 +1,8 @@
 class GuileFibers < Formula
   desc "Concurrent ML-like concurrency for Guile"
   homepage "https://codeberg.org/guile/fibers"
-  url "https://codeberg.org/guile/fibers/archive/v2.0.1.tar.gz"
-  sha256 "abc742b2df3feca5cf2c36b72a4a19149f2b635afc50f676549a76e866906869"
+  url "https://codeberg.org/guile/fibers/archive/v2.0.2.tar.gz"
+  sha256 "2c21515efcc64c23e7ea477cc7b727f4cdfd5e5467167c22b4b4cc3f0a88a46d"
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
