@@ -208,6 +208,8 @@ class Glances < Formula
     sha256 "9f87b19b773f0a0744a38f3afa36a803286dd3197f0bb35d9b75293ec7002d19"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
     generate_completions_from_executable(bin/"glances", "--print-completion", shells: [:bash, :zsh])
