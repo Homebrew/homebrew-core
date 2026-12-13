@@ -1,8 +1,8 @@
 class Aide < Formula
   desc "File and directory integrity checker"
   homepage "https://aide.github.io/"
-  url "https://github.com/aide/aide/releases/download/v0.19.5/aide-0.19.5.tar.gz"
-  sha256 "6b004557e9493048ceb5fa84fb44b904c16e23bed8850dc21316e7c44247a350"
+  url "https://github.com/aide/aide/releases/download/v0.19.6/aide-0.19.6.tar.gz"
+  sha256 "8e7ac66ed002e79667edcbdc1ad6694f4b38a8926968367b9778919031091dbb"
   license "GPL-2.0-or-later"
 
   bottle do
