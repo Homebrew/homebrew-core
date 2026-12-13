@@ -17,8 +17,14 @@ class GoHassAgent < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "npm", "ci", *std_npm_args(prefix: false)
+    system "go", "mod", "download"
+  end
+
   def install
-    system "npm", "install", *std_npm_args(prefix: false)
     system "npm", "run", "build:js"
     system "npm", "run", "build:css"
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
