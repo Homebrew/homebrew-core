@@ -26,6 +26,8 @@ class Fcft < Formula
   depends_on "pixman"
   depends_on "utf8proc"
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "-Ddocs=enabled", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
