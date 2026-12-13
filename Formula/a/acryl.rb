@@ -5,6 +5,15 @@ class Acryl < Formula
   sha256 "97a98ea2f7eb61c8e9e9eda1a9d8748e5031d0ada7bc59a1e3816df45124ca35"
   license "MIT"
 
+  bottle do
+    manifest_sha256 "b0f928068e89be206b2c64494ebd2d0315467b77356c1a5fbd43c5a621505a5d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b374b2e4893c9948bb1003da91820650c702eb7d89953c455d4a5280827e9d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1b374b2e4893c9948bb1003da91820650c702eb7d89953c455d4a5280827e9d0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b374b2e4893c9948bb1003da91820650c702eb7d89953c455d4a5280827e9d0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6509a401268e142dcf19104757411b8f8a3a9e3637efa8daf6a6df14072ad26b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6509a401268e142dcf19104757411b8f8a3a9e3637efa8daf6a6df14072ad26b"
+  end
+
   depends_on "node"
 
   deny_network_access!
