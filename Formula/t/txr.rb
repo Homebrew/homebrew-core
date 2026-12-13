@@ -1,8 +1,8 @@
 class Txr < Formula
   desc "Lisp-like programming language for convenient data munging"
   homepage "https://www.nongnu.org/txr/"
-  url "https://www.kylheku.com/cgit/txr/snapshot/txr-304.tar.bz2"
-  sha256 "39fadc770505e83147004f877e2494d1082cbb2cabc2f66debf80379e4fd839a"
+  url "https://www.kylheku.com/cgit/txr/snapshot/txr-305.tar.bz2"
+  sha256 "5b9fe005fd12541b1827de1f8138f9191e0ae2997f6bd26d1257a46969a0f85c"
   license "BSD-2-Clause"
 
   livecheck do
@@ -31,6 +31,9 @@ class Txr < Formula
   end
 
   def install
+    # FIXME: 305 `hash_equal_op` pushes `lcell` for the right-hand hash, so `equal` fails on reordered hashes
+    inreplace "hash.c", "push(lcell, &pending);\n    }\n  }", "push(rcell, &pending);\n    }\n  }"
+
     # FIXME: We need to bypass the compiler shim to work around `-mbranch-protection=standard`
     # (specifically pac-ret) causing tests/012/compile.tl to fail with an illegal instruction
     if OS.linux? && Hardware::CPU.arm64?
