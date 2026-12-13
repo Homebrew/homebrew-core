@@ -1,8 +1,8 @@
 class Grails < Formula
   desc "Web application framework for the Groovy language"
   homepage "https://grails.apache.org/"
-  url "https://github.com/apache/grails-core/releases/download/v8.0.0/apache-grails-8.0.0-bin.zip"
-  sha256 "9e8b67c62fe83b8777a6a8142aa86f59d5621fe13cfee7308a320583d50b8d03"
+  url "https://github.com/apache/grails-core/releases/download/v8.0.1/apache-grails-8.0.1-bin.zip"
+  sha256 "5f0086afa1ef95b7754d5f0e36beb4a3c6612d1c898813d48ddc22d6d5da3658"
   license "Apache-2.0"
 
   livecheck do
@@ -11,8 +11,8 @@ class Grails < Formula
   end
 
   bottle do
-    manifest_sha256 "2fa79015227d3eff61ea37bf29041f1c12b6c3b6baaa62f18b0367b7c9bacec8"
-    sha256 cellar: :any_skip_relocation, all: "1a8d6d39b7687850f7e3f28b0b8805627249a4d2126cf2b46e10aa454459c651"
+    manifest_sha256 "269ea018253948118ebe07786bf0571e22c0454646a76e4c4eb8d7f65a073f49"
+    sha256 cellar: :any_skip_relocation, all: "7fbe0fca219cd54eb628f6603cb3f89cf3a99ba761f7f0750194eaedf7a01af3"
   end
 
   depends_on "openjdk@21"
