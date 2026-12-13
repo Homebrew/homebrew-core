@@ -7,6 +7,15 @@ class Zensical < Formula
   sha256 "d8596afd707c5ba6479e0ccb829a43718120c4bb943d6cb55f94a8d5494b8108"
   license "MIT"
 
+  bottle do
+    manifest_sha256 "321196fc19d3e63b76a0fb336928647d31abfde77b79abfd201fa0046edefb12"
+    sha256 cellar: :any, arm64_golden_gate: "5e55ae0f8d85209b2696edc6cd19207ec809593b95a8c41af19b894fa63b117a"
+    sha256 cellar: :any, arm64_tahoe:       "169a10fa24b1ec355547880d10cdad724d1904fa4b4b8408bf2f5bc6ab3a330c"
+    sha256 cellar: :any, arm64_sequoia:     "0339784d04997513282ec44ddd073d939bc8cdcca3456fab7010146a9aa56851"
+    sha256 cellar: :any, arm64_linux:       "71921b3b4fcfe2391882086b8c16bd822ba35e9bf3fe33fde989a3d384cc4b98"
+    sha256 cellar: :any, x86_64_linux:      "8894e9bd6e490e6d1a70d466d953f3378b58962fb30980ecf0e259c2df180caf"
+  end
+
   depends_on "rust" => :build
   depends_on "libyaml"
   depends_on "python@3.15"
