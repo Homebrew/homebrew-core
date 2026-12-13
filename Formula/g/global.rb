@@ -43,6 +43,8 @@ class Global < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
+  allow_network_access! :build
+
   def install
     system "sh", "reconf.sh" if build.head?
 
