@@ -1,8 +1,8 @@
 class Certgraph < Formula
   desc "Crawl the graph of certificate Alternate Names"
   homepage "https://lanrat.github.io/certgraph/"
-  url "https://github.com/lanrat/certgraph/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "2f4cfc8bea214db05d958bc0faf468e97e646b0b2e6c9dba45f4ff122393cdc0"
+  url "https://github.com/lanrat/certgraph/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "9de80fc57d78ef1cab9681de1bac09c00c6a6dd0e03c9e0906aa6c4cec1ebd39"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://github.com/lanrat/certgraph.git", branch: "main"
