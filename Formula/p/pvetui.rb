@@ -1,18 +1,18 @@
 class Pvetui < Formula
   desc "Terminal UI for Proxmox VE"
   homepage "https://pvetui.org"
-  url "https://github.com/devnullvoid/pvetui/releases/download/v1.4.5/pvetui_1.4.5_source.tar.gz"
-  sha256 "1cd5ead5cb9f2ed1177044cef7e22f7766f393e6f02adc0f19d841d62e546709"
+  url "https://github.com/devnullvoid/pvetui/releases/download/v1.4.6/pvetui_1.4.6_source.tar.gz"
+  sha256 "ec439af00aef39df881054788f1418ea41bea0e903ce3e9341cd52f2b772c02f"
   license "MIT"
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
   bottle do
-    manifest_sha256 "58c74b394123c6e40c3cbce0c63959e0d1bcd4da3e8ede712f6202d8b4018d39"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "edbe5f7a77e16aa0b1e949f12619ecd2a5747e5bba5b2909641357cf55ed62fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "edbe5f7a77e16aa0b1e949f12619ecd2a5747e5bba5b2909641357cf55ed62fe"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "edbe5f7a77e16aa0b1e949f12619ecd2a5747e5bba5b2909641357cf55ed62fe"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "717457072516be9a79ffff251e9961321811a4b034ec40044c4f902b46f54120"
-    sha256 cellar: :any,                 x86_64_linux:      "52874e7acb571eb75e16df94ae126a1e7ebdf63a45894327208162a0c73dc8ba"
+    manifest_sha256 "a20b1a11e1fa659303c37e9d1c0fa06fc3f1089ecac4bc057652348d27631c73"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5abdb912f96efdc3fa3801bd116524289eeafb3f318803b8036689ffbf9da0d7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5abdb912f96efdc3fa3801bd116524289eeafb3f318803b8036689ffbf9da0d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5abdb912f96efdc3fa3801bd116524289eeafb3f318803b8036689ffbf9da0d7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f3dc97cc89531e03e49403e5185ebfd39e9d347ac725ab77da41d66c58fc8583"
+    sha256 cellar: :any,                 x86_64_linux:      "58586339693f2f7b079fca3e841f1c1ad151abeebd29e03f58659c79795b8c16"
   end
 
   depends_on "go" => :build
