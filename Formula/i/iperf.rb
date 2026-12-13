@@ -1,8 +1,8 @@
 class Iperf < Formula
   desc "Tool to measure maximum TCP and UDP bandwidth"
   homepage "https://sourceforge.net/projects/iperf2/"
-  url "https://downloads.sourceforge.net/project/iperf2/iperf-2.2.1.tar.gz"
-  sha256 "754ab0a7e28033dbea81308ef424bc7df4d6e2fe31b60cc536b61b51fefbd8fb"
+  url "https://downloads.sourceforge.net/project/iperf2/iperf-2.2.2.tar.gz"
+  sha256 "4008e1dc7cdeb68605747e11e954a5b25f4646ab6d71207d979acec5de7d385a"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,16 +11,12 @@ class Iperf < Formula
   end
 
   bottle do
-    manifest_sha256 "b58ad13b14024e5159636a8c3888dd107280c18d02e2d7323e6c26de4852da77"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5cb8057354a66f09f2d3e55c779160d00a5742bea396dfec5483d6a7cf918ce3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cffb79e318b18bb8ffe58ddec42841b7de49ad42c167a421df93758608a78958"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db6efa4665fb211a816b35f09bcfa864a730c6e4090db7980237fa59a21a3ca2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "1c37a56093641d787d93ae9bfe6f703c2cb135426118ea840206b6cf65b6b839"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "7175c66a9b8d7b696e90924d5143cd7c4c6f70d3882a2786f3074cc76acd1771"
-    sha256 cellar: :any_skip_relocation, sonoma:            "aed94aa9afebab06799f8029472589ceec497c794a787cff72b266485d747e07"
-    sha256 cellar: :any_skip_relocation, ventura:           "64ed221535508fd70d50c162cf827e21e3753a831cd806d7a81949f9251503af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b82dd7aea8a7176b9de78654e8fb38b5ea3fac1a68ecf538d5fc8c00cd1ddbfc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "30cab186caf9720f6d1758b086d8df5978ea56022a32ad4367f232ab82c1750e"
+    manifest_sha256 "566f17f33057a7fc9ea6ae34b95a799889a8284342556717eaaf48aaa32e1270"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3867c067424922a2c79aba68babd4e753e34f96883d3bce39a45d23553f96a84"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f155fe9ba229ce63293d62f75c892f4da6cff6ceede97824e7ecfdfc9c634ca3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "05801e23aba69bcbbeb8f5688421cb9c1b5782cc608d31f94805afed666f002f"
+    sha256 cellar: :any,                 arm64_linux:       "4e4c40d03c94f892151f2b3c11bbe05feb00d3e473542621ea82032b509ec749"
+    sha256 cellar: :any,                 x86_64_linux:      "72af988206e313f0cd1504ce2e6cd0c7ab3b84f63add62b3b8a40f22ef15f7ae"
   end
 
   allow_network_access! :test
