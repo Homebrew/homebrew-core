@@ -3,18 +3,18 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/4d/a8/7aaf068e3328c1e5fc4505aec6a90ca5e2854d97899984faf9563db41742/pipx-1.21.0.tar.gz"
-  sha256 "7f04513e369727e0b28e49126799e70a87b9f9e4d800b1eefcbe51e0971c5058"
+  url "https://files.pythonhosted.org/packages/37/4d/7ba1ff893abbe968d44504336a65210dccf05c8946bd7c9812d78c5f9727/pipx-1.21.1.tar.gz"
+  sha256 "f66cbf312a784fdfbe42d9a83f5ffc1388d671fe021e2febe3e15cc8174ba044"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "be0b25a07b2853851072ed1849919edd957b0a10392c54501f71086a97afffa7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b450197d7c9de0e78264ab2edd87f7f6dea494b7315b411e261cfdfa11267852"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b450197d7c9de0e78264ab2edd87f7f6dea494b7315b411e261cfdfa11267852"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b450197d7c9de0e78264ab2edd87f7f6dea494b7315b411e261cfdfa11267852"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "382a12e3e6dbd79a3095996baa32d2a2e3e1d0415c911b480d75b4217f0eabe6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "382a12e3e6dbd79a3095996baa32d2a2e3e1d0415c911b480d75b4217f0eabe6"
+    manifest_sha256 "bf14a65845776eccc86ad369d870e062553469da31d6c1f4e48cfc531771d2fe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e031c769c3a5afbe1cf0307173aa5a4f6881ab50a106341ad4b243944b46cf1b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e031c769c3a5afbe1cf0307173aa5a4f6881ab50a106341ad4b243944b46cf1b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e031c769c3a5afbe1cf0307173aa5a4f6881ab50a106341ad4b243944b46cf1b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0c983451a7bc8e9fc06b2594cefcefe954b05eca7ebdb125ca017fda07e10a0b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0c983451a7bc8e9fc06b2594cefcefe954b05eca7ebdb125ca017fda07e10a0b"
   end
 
   depends_on "python@3.15"
