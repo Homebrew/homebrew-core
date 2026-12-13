@@ -1,8 +1,8 @@
 class Xcsift < Formula
   desc "Swift tool to parse xcodebuild output for coding agents"
   homepage "https://ldomaradzki.github.io/xcsift/"
-  url "https://github.com/ldomaradzki/xcsift/archive/refs/tags/v1.7.5.tar.gz"
-  sha256 "0a0ee7941053ea83e70220f9e478a2d1db10dae957b05baa0c312b2161904fec"
+  url "https://github.com/ldomaradzki/xcsift/archive/refs/tags/v1.7.6.tar.gz"
+  sha256 "6002ea03adbcff1e002766455925aa34c6fd196864118b5f7d4923615feed981"
   license "MIT"
   head "https://github.com/ldomaradzki/xcsift.git", branch: "master"
 
