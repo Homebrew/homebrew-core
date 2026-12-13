@@ -1,8 +1,8 @@
 class Sleepytoken < Formula
   desc "Schedule overnight tasks for AI coding agents"
   homepage "https://github.com/erkamyaman/sleepytoken"
-  url "https://github.com/erkamyaman/sleepytoken/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "40e7d894f898202a9d5b17a0b7989c7339f063ebf58450450489a12e28cafb7e"
+  url "https://github.com/erkamyaman/sleepytoken/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "89ba9e43ec1df7c8c1db6a8f6fd54d25204723c62125e08ce08e9fa3a83f840d"
   license "MIT"
   head "https://github.com/erkamyaman/sleepytoken.git", branch: "main"
 
