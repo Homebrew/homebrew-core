@@ -1,13 +1,13 @@
 class Ncc < Formula
   desc "Compile a Node.js project into a single file"
   homepage "https://github.com/vercel/ncc"
-  url "https://registry.npmjs.org/@vercel/ncc/-/ncc-0.45.0.tgz"
-  sha256 "b9f6fffbe1db54510b548433170d891431bb6ce9a76acc0be769f8a7695786cf"
+  url "https://registry.npmjs.org/@vercel/ncc/-/ncc-0.45.1.tgz"
+  sha256 "1b201fc5f5536d28a532cb64ad55ed8ac666c100727f7f71a9389e8ba86b0363"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7e6e90a2f4555b06c5e915554624679cb1502f6fec6f2e7cdc853c1ec37e7fb1"
-    sha256 cellar: :any_skip_relocation, all: "c3a5e1e497e8dfbff6fc57270f30baf0ad1e55bb8ec193441dd0a986c18c4409"
+    manifest_sha256 "c2d434c079ee30ce220ad4fef685689e1c764038f6cc41a53ded487795195269"
+    sha256 cellar: :any_skip_relocation, all: "5ef274610e926897116b4670f80454d28e7756dbf56d7a3d98b62c31c7403419"
   end
 
   depends_on "node"
