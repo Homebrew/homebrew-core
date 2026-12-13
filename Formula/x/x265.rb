@@ -8,13 +8,12 @@ class X265 < Formula
   head "https://github.com/Multicorewareinc/x265.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7e497ed2d33baec7c4dbe42d4974d0f33db24c2d51280b24fbdf32805c43a9ea"
-    sha256 cellar: :any, arm64_golden_gate: "df60f322e2ea139e4f3075fcf93e09d02249f183084d1ffa2d8f0cc9427de882"
-    sha256 cellar: :any, arm64_tahoe:       "46dd2b3656ec8e99438a789b627e41a25e3a24407dc76a3a6b88cf159b447858"
-    sha256 cellar: :any, arm64_sequoia:     "18e89a5822e2f4f91f919c5bf2fbac31433a561c48174fc15e13b4911a1232ac"
-    sha256 cellar: :any, arm64_linux:       "f30cc9469b596d98729aec68017e7a671d5cc5244e72314583bc6a08eec4a7a6"
-    sha256 cellar: :any, x86_64_linux:      "d9ce6c22591a7e62792420fafc0d717daa6e15ecf90d5ee58d8c8440f3408c31"
+    manifest_sha256 "fe4eeaf107050a3366b992adee0d0a5ff2648c0815bdefce7500ca31a8e07435"
+    sha256 cellar: :any, arm64_golden_gate: "6d34d210d20ba4503be93f1bc758e3b20f82b8080d938efc77e13903bf924137"
+    sha256 cellar: :any, arm64_tahoe:       "5e6cf8ee46f344d17fcfb1a2d5c5ac80b08e109d4b02f4965f8b5257175df5be"
+    sha256 cellar: :any, arm64_sequoia:     "7268266dd001db61227e5d26196f2271398340de502672dea5867fc8b9844555"
+    sha256 cellar: :any, arm64_linux:       "661891756857071d477a642f23ad838bb43bc9ea66a7b1fca3214fdbc55db936"
+    sha256 cellar: :any, x86_64_linux:      "3bf8bfd9219635346ad4499a347efff176680f578e72d59778741a08b3a6c8e3"
   end
 
   depends_on "cmake" => :build
