@@ -1,8 +1,8 @@
 class Cahute < Formula
   desc "Library and set of utilities to interact with Casio calculators"
   homepage "https://cahute.org/"
-  url "https://ftp.cahute.org/releases/cahute-0.7.tar.gz"
-  sha256 "d74ec4d6ae52f707d9e9496a1205825bf0ce0cbf075825fe593cd8d050b95f52"
+  url "https://ftp.cahute.org/releases/cahute-0.8.tar.gz"
+  sha256 "df75fc1d487972bb52d65260ea3ffbb0c1c1c7938699989a9a57d444864194dc"
   license "CECILL-2.1"
   head "https://gitlab.com/cahute/cahute.git", branch: "develop"
 
@@ -25,14 +25,6 @@ class Cahute < Formula
   depends_on "python@3.15" => :build
   depends_on "libusb"
   depends_on "sdl3"
-
-  # Fix compilation failure on Darwin
-  patch do
-    url "https://gitlab.com/cahute/cahute/-/commit/8ed72dba3bf432d4ddd1489859ddd3e08a8382b5.diff"
-    sha256 "003f38c18b629ae7d11d5eb4e3bd2c6325c26ff0a66f1af44e0a78cd5863229f"
-    type :unofficial
-    resolves "https://gitlab.com/cahute/cahute/-/merge_requests/200"
-  end
 
   deny_network_access!
 
@@ -108,7 +100,7 @@ class Cahute < Formula
       }
     C
 
-    pkg_config_cflags = shell_output("pkg-config --cflags --libs cahute-0.7 libusb-1.0").strip.split
+    pkg_config_cflags = shell_output("pkg-config --cflags --libs cahute-#{version.major_minor} libusb-1.0").strip.split
     system ENV.cc, "usb-detect.c", *pkg_config_cflags, "-o", "usb-detect"
     system "./usb-detect"
   end
