@@ -1,10 +1,9 @@
 class Icestorm < Formula
   desc "Tools for analyzing and creating Lattice iCE40 FPGA bitstream files"
   homepage "https://prjicestorm.readthedocs.io"
-  url "https://github.com/YosysHQ/icestorm/archive/refs/tags/v1.1.tar.gz"
-  sha256 "928dd541d15540a796a3d320122794d8d76acff90783de8c5747f613e474652f"
+  url "https://github.com/YosysHQ/icestorm/archive/refs/tags/v1.2.tar.gz"
+  sha256 "4fe8174e746826bd6af1e4791bced19103f99fb11f04237b5540d5a4641e5338"
   license "ISC"
-  revision 1
   compatibility_version 1
   head "https://github.com/YosysHQ/icestorm.git", branch: "main"
 
