@@ -1,17 +1,17 @@
 class Ryl < Formula
   desc "Fast YAML linter and formatter written in Rust"
   homepage "https://ryl-docs.pages.dev"
-  url "https://github.com/owenlamont/ryl/archive/refs/tags/v0.30.0.tar.gz"
-  sha256 "6c005e39d0952dec7b937a0e9efb27a381979621a880ae6dee29777a641a94af"
+  url "https://github.com/owenlamont/ryl/archive/refs/tags/v0.30.1.tar.gz"
+  sha256 "91eca1ba45b2694cb0f499e1962329b2cd32a7a4227c6d71cc7e4ef1669853dd"
   license "MIT"
 
   bottle do
-    manifest_sha256 "c28746ec4eac4c9d9ec5a1cadff88ce5cd96365f912f68fa21022a548119c82b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0a465e2aeaa73c8d8358b671e49d0d3aa7e8e618e976c77b98ba9a9898f005f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d89cfda8f932d4ce20af70d64cc25cfa09d30d429c8f814057b43db5fff3a440"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "efc348b8f226fddea45572aced8b2cdacd4c982139d588760698d1281c9c23ab"
-    sha256 cellar: :any,                 arm64_linux:       "1fe834104297c70f54e6634aba6cad1a36b2d1eaea27bf9d9611fec1e8d76550"
-    sha256 cellar: :any,                 x86_64_linux:      "54b7606053639d8320d2845cf76657b1cd0d68d3c7569d4aebf443e9366226a2"
+    manifest_sha256 "3b7685214462491aef38fe2430097cf86ff128d340183853670ba03e798f44c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "183f9ec627ccbdcf44863b090365f472a478e9c889dd964663c40cfc7f326586"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c21022bfc7c17b3ae014ee3f63349f45a696e935759b3a6d4ab335940eab57d8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ed171d5cfb9731b7e524ffa13a388b8a06b53bfe6d46caa8da74865edb15b0a"
+    sha256 cellar: :any,                 arm64_linux:       "91de74d4a5cf585eaef6f6822b83d0ae04c4008fb338abf34a48c7822e10d290"
+    sha256 cellar: :any,                 x86_64_linux:      "6461782844944f3854d278f5714b5b5880056071385c1471c4e6eb910cd851b5"
   end
 
   depends_on "rust" => :build
