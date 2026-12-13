@@ -6,12 +6,12 @@ class Dskditto < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f91f6172cc0b86adff2da36fac104f3bab5c77f6d8c4fdb936a52cea681024fc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98266d03e36b0beba5795107543e781e18ba828f4802e37f7ed43dd7a408ec5f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f7b3f44d3375326f892e7e16433de53f4908dae1c2f0902714f24dd703311b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8af61fd35093119f0885d90e9e5b37dcd98680f590d44128b0ecedb4217e5a78"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "778b63480d5f8265f9780fd0bc0e13cad6d83171ab2e0d22311e0b326c73dcd6"
-    sha256 cellar: :any,                 x86_64_linux:      "489461e6671b96cdfac90206e1da62e92730aabd35c9ce9d66bfab30d6b1aa50"
+    manifest_sha256 "29f684bbbe9b4350f1b05e258a870238197436209bdcaff8284b2d17ab8479f4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e97fa584bf9fadfb00bb0dfde89635437308331dbeaa8f8b588809227d488fac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b41ea6eb83a775f0d68e961fe4885ed5a004731e24b4d304a1c3c875030e754d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b277e36291fd13fa74672b6ac61e8b034f53facfb4a069b4b98c40b961b154c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f26e271fff6d80424a532d033bf7f27d81cd8ec92cd0e659384ef539c54da53"
+    sha256 cellar: :any,                 x86_64_linux:      "fbaf3fcd027e312aa338d82330b244140db8b93ae1981ebdb1599a34f0987072"
   end
 
   depends_on "go" => :build
