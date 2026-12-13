@@ -8,7 +8,7 @@ class Gowall < Formula
   head "https://github.com/Achno/gowall.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e9d7d26ae2a687cab10bd89787b5cad562f0cbc92b015ac19df211b560b822c5"
+    manifest_sha256 "ea005a5b04fe903ea6ed3d830c39a1a8dddb88b6991b7608b83f14996c312f66"
     sha256 cellar: :any, arm64_golden_gate: "f55468bfe8a4d160d2ebb9478282186acf0379d6cf451066ecde523f73a335dc"
     sha256 cellar: :any, arm64_tahoe:       "6ca6dedb15953b65022ccf281006fa59fbd54e6f785660ddbd9c7af7b0e0c403"
     sha256 cellar: :any, arm64_sequoia:     "740c8fecb39b822a8245dac3e148df96af9b4903781041516f55461744e5ded6"

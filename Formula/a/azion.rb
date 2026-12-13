@@ -1,18 +1,19 @@
 class Azion < Formula
   desc "CLI for the Azion service"
   homepage "https://github.com/aziontech/azion"
-  url "https://github.com/aziontech/azion/archive/refs/tags/4.28.0.tar.gz"
-  sha256 "b9b8a8b85e09a6ae91642fc3f243c1b7556e695bedc47ca09393edab87fbf503"
+  url "https://github.com/aziontech/azion/archive/refs/tags/4.29.0.tar.gz"
+  sha256 "a61e123fb3a9d700de134dd7fdab5792d70006f4d3f4814b51f299face6a9463"
   license "MIT"
   head "https://github.com/aziontech/azion.git", branch: "main"
 
   bottle do
-    manifest_sha256 "46a90b0296044164ad136ea93a2e186c301b90a720cf2e0ceb03d807f70f05e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "91959586b4bf66f5c4f170d8ec12973854e85506ce781ac8d7989f1e75cfc558"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91959586b4bf66f5c4f170d8ec12973854e85506ce781ac8d7989f1e75cfc558"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "91959586b4bf66f5c4f170d8ec12973854e85506ce781ac8d7989f1e75cfc558"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a2fe557fd79ee2c2b0ebb78eaa51d14ec2ce0df7e2543ba92a1fc0b0b74e612"
-    sha256 cellar: :any,                 x86_64_linux:      "de67f5e97c99fb6a853af7bdca1271762c3bf64ebebe37e4ab2d9db83bb045a9"
+    rebuild 1
+    manifest_sha256 "daf1e710caf71205c4de7acf4c588dd80b5beb0e46641c119d9435b5c6195dfa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2afc20e9dfb6becfadb47b9c649d5437b781c7dfe329fc7354c5c96054820be8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2afc20e9dfb6becfadb47b9c649d5437b781c7dfe329fc7354c5c96054820be8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2afc20e9dfb6becfadb47b9c649d5437b781c7dfe329fc7354c5c96054820be8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79241927dfa3ab7a206dce4cab9b2b009418cdab05ac0b57f5e994a2ebeb9c57"
+    sha256 cellar: :any,                 x86_64_linux:      "8aac7d78ca75e758b067eb8d750d3401248ec5820126ea657e61078dbe5b1963"
   end
 
   depends_on "go" => :build
@@ -32,6 +33,8 @@ class Azion < Formula
       -X github.com/aziontech/azion-cli/pkg/constants.AuthURL=https://sso.azion.com/api
       -X github.com/aziontech/azion-cli/pkg/constants.StorageApiURL=https://api.azion.com/v4
       -X github.com/aziontech/azion-cli/pkg/constants.StorageApiV6URL=https://api.azion.com/v6
+      -X github.com/aziontech/azion-cli/pkg/constants.S3Endpoint=https://s3.us-east-005.azionstorage.net
+      -X github.com/aziontech/azion-cli/pkg/constants.S3Region=us-east
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/azion"
   end

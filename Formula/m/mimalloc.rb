@@ -12,7 +12,7 @@ class Mimalloc < Formula
   end
 
   bottle do
-    manifest_sha256 "fd959ab3a26cf46829d2078fddacc75796640255c5c35e2895c31854c2abaa0e"
+    manifest_sha256 "9312d8dc3272089e6871d320ee27c0cac7ecab3292b03e4d276c14ef1a917364"
     sha256 cellar: :any, arm64_golden_gate: "c06417f33667b010903b28993791cf033c93c3e04990a7ff6bb4ed8d0c06e673"
     sha256 cellar: :any, arm64_tahoe:       "43ee7f52cb820e10ebb5f343f7a9c1aeb303d69666aae2dc9fe7bc3af207e015"
     sha256 cellar: :any, arm64_sequoia:     "74ca6e1191501bd34319769865bc67962ca393799f5d5f56037f216c72c310ee"

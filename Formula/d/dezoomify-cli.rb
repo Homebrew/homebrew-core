@@ -1,23 +1,25 @@
 class DezoomifyCli < Formula
   desc "Download zoomable images from museum websites, image galleries, and map viewers"
   homepage "https://dezoomify.ophir.dev"
-  url "https://github.com/dezoomify/dezoomify/archive/refs/tags/26.12.7.tar.gz"
-  sha256 "dc007acfd4695ad66419f1cd1cd96cb7ff0b855c269b8de807fa152a487ddb45"
+  url "https://github.com/dezoomify/dezoomify/archive/refs/tags/26.12.9.tar.gz"
+  sha256 "7b2990e98b3e8bd4736a2b78a4f8ad06f0580de5e1c206d27f8d3acd93e681b9"
   license "GPL-3.0-or-later"
   head "https://github.com/dezoomify/dezoomify.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6210ffb8fa7ed0fc693a9b43a9670fe099697906fb3b49b35b62691115718e20"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dd8512cdd9fa6940728bf9c2e50d2142ffdc0dd91949a728a794009b29940920"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bdab25a8ebcfb73dacdcb7e5941f4eda9bad2df47c070f51ab2eb8da1b868d37"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53e0d8644a9910f888731de3ade24401f5375e5fc1ac7deeda62bf78208deb8a"
-    sha256 cellar: :any,                 arm64_linux:       "21440baaf0b596044c7f4b141e1036117fdacf9af2fe0986edaedf7ed4984d56"
-    sha256 cellar: :any,                 x86_64_linux:      "80d18d5a8bf9297844e616eb4317df7c2f3866e3660593d942afb2bbe86afa0e"
+    manifest_sha256 "cccaff985fc29b15fb4cd3656915d8b275837a248fe3b3a3fe31b95de320bc59"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e69673d0722df7aec3b12796c410866a56ec922935245cf2b4b3633591729291"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3e503459e6f1caaa2c915e80cdf2fb0ab6474143633ca89d75d73d7f28125e2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4ff64680a48012e9e4ae4d93dea3b4e66578440508b909316337689648c7ee19"
+    sha256 cellar: :any,                 arm64_linux:       "a1826d56c792bef856d9a150b2a52289f3098352fbb3be382ed93a3020dcb660"
+    sha256 cellar: :any,                 x86_64_linux:      "4eec24e6c88a12d0319f351733af0d9d0ca23039ce821274f114d1c415890ea7"
   end
 
   depends_on "node" => :build
+  depends_on "pkgconf" => :build
   depends_on "pnpm" => :build
   depends_on "rust" => :build
+  depends_on "openssl@4"
 
   on_intel do
     depends_on "nasm" => :build

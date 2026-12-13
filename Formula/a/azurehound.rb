@@ -1,8 +1,8 @@
 class Azurehound < Formula
   desc "Azure Data Exporter for BloodHound"
   homepage "https://github.com/SpecterOps/AzureHound"
-  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.4.tar.gz"
-  sha256 "2d584bd094cbbace984076bebb1cdc1949a00702fad23c6f9bb8c2a4526e51b5"
+  url "https://github.com/SpecterOps/AzureHound/archive/refs/tags/v3.1.6.tar.gz"
+  sha256 "a0636f2d29d972c8c0558dfcbea3f0175d28cf58909a6c49c42e1be7ca8ee035"
   license "GPL-3.0-or-later"
   head "https://github.com/SpecterOps/AzureHound.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Azurehound < Formula
   end
 
   bottle do
-    manifest_sha256 "1f70af1afe9acb028275905f0c4514d8aada983f26a2669ed8bf236147bc15e8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dfabffc512923820a6a00526021e33c2be79f80dab8d2b1d8b3f14196ad961f4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dfabffc512923820a6a00526021e33c2be79f80dab8d2b1d8b3f14196ad961f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dfabffc512923820a6a00526021e33c2be79f80dab8d2b1d8b3f14196ad961f4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "27eedb0e4031c8aebac2ae421c605f1a85cf1da88758b658154bdc44f08d63a3"
-    sha256 cellar: :any,                 x86_64_linux:      "d47c683f729a14f2d902fda95a1a8306b4e816d08a9babd278cec292944b965d"
+    manifest_sha256 "f5f9473979387b35c6b3ba308595196f4484237d626806a682a094896adbf553"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2da6c499765bc0d83eb4fcfd16d66071bc4681a7234f6b727e4714e4c3de3c7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2da6c499765bc0d83eb4fcfd16d66071bc4681a7234f6b727e4714e4c3de3c7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2da6c499765bc0d83eb4fcfd16d66071bc4681a7234f6b727e4714e4c3de3c7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4144e04e44517a56c9f3aa0a7568acafd1836bbae4d9ad809d57133b5353a381"
+    sha256 cellar: :any,                 x86_64_linux:      "df7d6aa0a464d14493afa0381a2dfc2b8525b0cf61ed8d1520fcbacfecf39041"
   end
 
   depends_on "go" => :build

@@ -7,7 +7,7 @@ class Samurai < Formula
   head "https://github.com/michaelforney/samurai.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7ec2970f9a5cebf66637fa05172c5ac02fc85da1850eefdd1aea418a6b24d6c9"
+    manifest_sha256 "82bb8f583f51f7d931ad96ffc9d4cce56530a9f008dc3c4865af057d365d5e66"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8dcf45596cbbda0f92829c086787a5208f15d5da09b013be30841ceb4408954f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aba1f0aaecc11ec62b7efd2fefe64ca540bc3388d9e13c59b9227aef61eb8b5f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9239dbde688bc3d1031a14374fb412ccb54539d6d6a333ed5feea64f102d82b4"
@@ -16,6 +16,8 @@ class Samurai < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "30965d4a7769dadd1ed40f18a36234be72597452f5358ccca7c24ab2ab72beae"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "e94dd3b80ffbddb9853e86dcaf2a8ee4a4031b00eb7a3f9d587cb34c4f9e8aaf"
   end
+
+  deny_network_access!
 
   def install
     args = ["PREFIX=#{prefix}"]

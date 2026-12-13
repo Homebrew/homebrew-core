@@ -1,14 +1,14 @@
 class Wireplumber < Formula
   desc "Session / policy manager implementation for PipeWire"
   homepage "https://pipewire.pages.freedesktop.org/wireplumber/"
-  url "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.20/wireplumber-0.5.20.tar.bz2"
-  sha256 "8413b8e860ce87ff3414da7ec4c975780844a9db151346ffc446a06223336549"
+  url "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.21/wireplumber-0.5.21.tar.bz2"
+  sha256 "b5da3bbcd2c4f5cbb2527533718403b4414fd4c3e7a334cc2e4f5f5da3ee97aa"
   license "MIT"
 
   bottle do
-    manifest_sha256 "1a017c07814cee829975462ce64701d5b29233d389d4a095a01956bf2068a33f"
-    sha256 arm64_linux:  "6bc0777b3dff6c3a2481f3d0740b7ee344ee55ef30d0a2149bac6de37cc45d0f"
-    sha256 x86_64_linux: "a4b19994f2fdcecceab8621eb52ab44afce4e5f85d4aa4f9302004a9a388e5dc"
+    manifest_sha256 "fde0ee0a7a0ea1d6f8ef31933d646c367be144352adb7669856775fd0abaf2f1"
+    sha256 arm64_linux:  "35f6a974ae51dd3739b18a5b3996fd66913b5b00c0cc03c38a07217f377acb56"
+    sha256 x86_64_linux: "717eb23564f3b0494c7eecd2b4a72a64805ca783126666f466b18ecfe312c7a2"
   end
 
   depends_on "meson" => :build

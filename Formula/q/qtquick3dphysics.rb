@@ -17,7 +17,7 @@ class Qtquick3dphysics < Formula
   end
 
   bottle do
-    manifest_sha256 "26d06b0b5191a1d24efcb9fad4df30c16748363ada7e7925f6425037d638b60b"
+    manifest_sha256 "4536ff88a6963b7e9d1dde953a43808bdcf4011393d4d1004fa78af989fd26b8"
     sha256 cellar: :any, arm64_golden_gate: "e59257d7e83a9640a78ed62bb7209a402ce084f6b7e118cfa48a5e883f21f957"
     sha256 cellar: :any, arm64_tahoe:       "91e3648d1f9062498f6159ec6783da514d59aa9144b895d2e8f94d27eea0edb8"
     sha256 cellar: :any, arm64_sequoia:     "103741c5fc9dc92974b963660b1fc72694a13876132d1bc73fb214140f4d6a66"
@@ -35,6 +35,8 @@ class Qtquick3dphysics < Formula
   on_macos do
     depends_on "qtshadertools"
   end
+
+  deny_network_access!
 
   def install
     args = ["-DCMAKE_STAGING_PREFIX=#{prefix}"]

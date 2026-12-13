@@ -15,7 +15,7 @@ class Pixi < Formula
   end
 
   bottle do
-    manifest_sha256 "426f31973606669bb8413515560e79c53a893901345bb9f67d4c8ed28493ff89"
+    manifest_sha256 "a57fd948dc4a0c5c3c5fdeff647030174eaec29ff7a02fb379fe3eac9aa2b36d"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2472638571d3cc31b6eee956d7cf94a2f0938fab44c821eaca93422258793fe7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5150386150eba9b3707a0d3c04666dd0178b3fda68d8e175acf62578c7ad10d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c5afd4df1054aaf8bb0806732e158375fb054253a3cb72beb681a1bb3c0ceaf"

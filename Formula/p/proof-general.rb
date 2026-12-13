@@ -20,6 +20,8 @@ class ProofGeneral < Formula
   depends_on "texinfo" => :build
   depends_on "emacs"
 
+  deny_network_access!
+
   def install
     ENV.deparallelize # Otherwise lisp compilation can result in 0-byte files
 

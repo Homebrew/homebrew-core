@@ -1,18 +1,18 @@
 class Buildifier < Formula
   desc "Format bazel BUILD files with a standard convention"
   homepage "https://github.com/bazelbuild/buildtools"
-  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v10.2.0.tar.gz"
-  sha256 "5af90068e9e8812abdc455ad04cc474470bccc8bbabc8b571e3f58a66799680f"
+  url "https://github.com/bazelbuild/buildtools/archive/refs/tags/v10.3.0.tar.gz"
+  sha256 "702c430e765721c7936e60904bbd61d66a1830940caefc03b8f0df08281a50f1"
   license "Apache-2.0"
   head "https://github.com/bazelbuild/buildtools.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3ad6f2b91ccc24652bb9b1b7c1ed8ed528f75d3f67cd918830b46313e55b99a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10d4dc24173998a32a40ca6bd9465bc4448356c80450058eacaba09e58576ebc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10d4dc24173998a32a40ca6bd9465bc4448356c80450058eacaba09e58576ebc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10d4dc24173998a32a40ca6bd9465bc4448356c80450058eacaba09e58576ebc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "87a822a5c59047ea72149c9f2e9a0fc18ca2eb22e4b570ec45cbc87ee2ed85f2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "528759254f8f6d0428adef80e51883822be70d31c725aa34b30ac837667e9d19"
+    manifest_sha256 "9eeab05339917aabc4838c37b15db46f4a26657d8df4061f2e2312a9136d9e36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b2446ff56c3e7293dbb6d163845377f555122af5f0881a1c407ca157ac8c792"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b2446ff56c3e7293dbb6d163845377f555122af5f0881a1c407ca157ac8c792"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4b2446ff56c3e7293dbb6d163845377f555122af5f0881a1c407ca157ac8c792"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "941e50b5ce0c25ab355b6d4f22cf823f7ccdf01f759876b89dc5f97843c6595a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0e63ad40e922219fa142797bd6c0b8bebf64de031f4d853e9189dffefc69d30b"
   end
 
   depends_on "go" => :build

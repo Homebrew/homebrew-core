@@ -1,8 +1,8 @@
 class Baml < Formula
   desc "Programming language for agents"
   homepage "https://boundaryml.com/"
-  url "https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.1.tar.gz"
-  sha256 "c577dc73dcdc69c287116fe5480d39f4ba84d61226e19e326c39207f8ed826c5"
+  url "https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.2.tar.gz"
+  sha256 "d6b8dcf8202e2ce4d523f2680b26e30aae0b12cd8e4d0007675b9c9f44ce0dc9"
   license "Apache-2.0"
   head "https://github.com/BoundaryML/baml.git", branch: "canary"
 
@@ -12,25 +12,17 @@ class Baml < Formula
   end
 
   bottle do
-    manifest_sha256 "d1541675a552754c1019881dc235255b59c86c41e2db9d9686b004631093c728"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b908e88f8265bc7cae165d55e9b88e47a5d6255a710033a08a915f04f96b0d6b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7cad0e3cecad999c47a5bad277507f6005dbce5bdbbefe19419f800747ac16b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ffaae3f0e9e17450e0b677586362b27304a7ca36df9065aa8f7a476e04be235"
-    sha256 cellar: :any,                 arm64_linux:       "aa4f8bd2b462b31c6dd0590f7041dac40e1a671d899c1734576f0f3860b83736"
-    sha256 cellar: :any,                 x86_64_linux:      "5bbcad4fbadf80034825dc7ec77856d3a2cd02d8614a2b12e32f626e88c8a020"
+    manifest_sha256 "7ff89d278ef049eb53c0ee115899f3ac663250c4e0b369fa07bad22c5567979e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c4ddc28f001e70df298e814b1a2b7a61be66cdeddcf3a5ed4d821869578dddf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a9a2f4027e11876a44eb8fbc92334274298ca543dc30c27b61f1f852d4b61e1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5cb676993ddffe4ee68c4d10a88b617c9e598e74fd160fbd4560d7b623291aa"
+    sha256 cellar: :any,                 arm64_linux:       "09d481ddedfa05578759a9496c6567ca3fec0113d94410c2ed1495e673c5ed57"
+    sha256 cellar: :any,                 x86_64_linux:      "d3c798ee25c3613fb7297d68655337719ccb8f92b657df39ca01de78e4017847"
   end
 
   depends_on "cmake" => :build
   depends_on "python@3.15" => :build # For build script
   depends_on "rust" => :build
-
-  # Create missing output directories when packaging the wrapper.
-  patch do
-    url "https://github.com/BoundaryML/baml/commit/666885a7b9ae4f75db9062091b5d6d07cbebb86f.patch?full_index=1"
-    sha256 "bc3166312ac861bc0b280e7977b83f137fc37525ac27a3a8ad36681fb5495047"
-    type :backport
-    resolves "https://github.com/BoundaryML/baml/pull/5664"
-  end
 
   allow_network_access! :test
 

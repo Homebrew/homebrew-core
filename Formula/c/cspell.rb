@@ -6,7 +6,7 @@ class Cspell < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "1b3732f19628f3a94c10add01978cf7b0983dbe621afa9dcaa4ccb470bbf171a"
+    manifest_sha256 "9c314228c2fcd86892bec6d791f536610f8d3ede126ad29d507f32111928ce15"
     sha256 cellar: :any_skip_relocation, all: "f7bfbbb4819869071e1347b13a1e6f52dc30a233e8587c59c132169896807146"
   end
 

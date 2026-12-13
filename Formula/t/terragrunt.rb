@@ -14,7 +14,7 @@ class Terragrunt < Formula
   end
 
   bottle do
-    manifest_sha256 "bd35a91272a04b4af0a964cee0a10758f3e272cd140e022d9d36e76e0cc8c635"
+    manifest_sha256 "d81202ec7393e6a8fc01a985f325f1b8b80d65513f46e859b6bce104e55df62b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99f37080f947e1f44c1e602aaa3d28aa461982bfcd2bf3543c49bf99a03eedd7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "99f37080f947e1f44c1e602aaa3d28aa461982bfcd2bf3543c49bf99a03eedd7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99f37080f947e1f44c1e602aaa3d28aa461982bfcd2bf3543c49bf99a03eedd7"

@@ -8,7 +8,7 @@ class GnuWhich < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "2a3e3797dceda262d014ffb74d9c2c5d7759ccb64519f818be721665be80f647"
+    manifest_sha256 "e218a12c049e189e237a725285b7d7c360913eb23ec0111ff9fcbba4de9a0b7e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de82ad0140ea0b55e81ee61e81cb4d372cbf8da21b8eacbb728eee592d8f2e61"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "63ea2b93195dec34612ba6a5fb09788041a73f5e7058d9f2039baa141850ba8b"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e58b8e68927ecdacc3b7ba72472d6daf30599dad8d4ccb254d42014e8a8c767b"

@@ -1,8 +1,8 @@
 class Libnpupnp < Formula
   desc "C++ base UPnP library, derived from Portable UPnP, a.k.a libupnp"
   homepage "https://www.lesbonscomptes.com/upmpdcli/npupnp-doc/libnpupnp.html"
-  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.2.tar.gz"
-  sha256 "eedf9d9d05d048f88200d5226db065c16f7dcc2e3baefb0fed823185fa3fc024"
+  url "https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.3.tar.gz"
+  sha256 "4cbe4fcb1c4e44c3d1124ed75ec0c201adb4c332fd79a969f2eef94c109bfa8e"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://framagit.org/medoc92/npupnp.git", branch: "master"
@@ -13,12 +13,12 @@ class Libnpupnp < Formula
   end
 
   bottle do
-    manifest_sha256 "a768a594ef548962459672959c664adca0712ac554fb56186fa4c1c39041abc7"
-    sha256 cellar: :any, arm64_golden_gate: "2c4028fae8cf4dd3dd0cb509f8648f8692439ed60df8edacc5b40a4be5376fba"
-    sha256 cellar: :any, arm64_tahoe:       "0780a3e3b7b65755da1d6a75f3e9dc400b1d6201f2135365ea83045f86106af4"
-    sha256 cellar: :any, arm64_sequoia:     "68b8e8af5de23debfca2d81c53493568bbf15550fff6192dd8f90f43f0dfdf15"
-    sha256 cellar: :any, arm64_linux:       "1c46d587a93f1954990839583aca215c961ad52ce1b5eef33b9bd01ce75e37b0"
-    sha256 cellar: :any, x86_64_linux:      "7653c5d8fa2cad066a6f8d67965e7e98c7caf04e62b85a8fc58912cb654dbe21"
+    manifest_sha256 "a90b020942dfecf6fabc7bdd42a7d7b35ef9d75cb8fd662d6d34ab2d3227d98c"
+    sha256 cellar: :any, arm64_golden_gate: "c60bf5f6444b74166b642d12dbd06b1d0f7ad79af9bccdb09e7fd40970d9753f"
+    sha256 cellar: :any, arm64_tahoe:       "4eb1f20ba29b2e295cf18f607c51950866edeb1602e156915a4e75c46ee801e7"
+    sha256 cellar: :any, arm64_sequoia:     "a7b1e0c18b128dd9c54168cbc8a7c4563469310b194c5c05cb34192dbc0b6def"
+    sha256 cellar: :any, arm64_linux:       "b8f64db2afc7eb78e56c7f365858bddcb7fe5c4a328b74feaa09a81cbfd28117"
+    sha256 cellar: :any, x86_64_linux:      "9c23dfe6905791db0dbcf38866fae53cf908c3e4bddbcad6b94dc3107d3bd9e7"
   end
 
   depends_on "meson" => :build

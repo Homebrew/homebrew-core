@@ -13,7 +13,7 @@ class Dnsdist < Formula
   end
 
   bottle do
-    manifest_sha256 "9a37fe531b4f3eb0885a6662560f8b871623c4c0872a78a4f0318d1e4f25c23f"
+    manifest_sha256 "0e242959be2ed04d918de8f90fbfb0cd41fa09da2d834359780007a639340614"
     sha256 arm64_golden_gate: "0f94c442b4bec949ff9327de9018d158e85dd40c83433fbcdec783877a460c40"
     sha256 arm64_tahoe:       "a37899adf14161f196a445a783271e8da7df9bb0198c2ff9bd845c9f68f1876c"
     sha256 arm64_sequoia:     "cf30a8b788b2aed45aa37ec1eec5fb88e51bf29d856e7bc242cd3dd7c55017cf"
@@ -42,6 +42,8 @@ class Dnsdist < Formula
     url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
     sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(buildpath/"bootstrap", python3)

@@ -1,8 +1,8 @@
 class Dnscontrol < Formula
   desc "Synchronize your DNS to multiple providers from a simple DSL"
   homepage "https://dnscontrol.org/"
-  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.11.0.tar.gz"
-  sha256 "305dd713ba9faf44e233805aa1f90b1bb75c19a552b033fc313ff93e3db80460"
+  url "https://github.com/DNSControl/dnscontrol/archive/refs/tags/v5.12.0.tar.gz"
+  sha256 "39c12122053d14362f1dade3a1b23e91a6829d7aab56d53452f0e063408ea2f7"
   license "MIT"
   version_scheme 1
   head "https://github.com/DNSControl/dnscontrol.git", branch: "main"
@@ -16,12 +16,12 @@ class Dnscontrol < Formula
   end
 
   bottle do
-    manifest_sha256 "079245ed10d490ecb4d10d6320edffe4670669f8145b86a82b970f18d9e49a1b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c712d70e2182015cd6efa701877ebc039a2da02a1c90424b19f4fafab78d319"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d9da34811a78df58368cfe93f698feefc7d4a933ce0011877631aee9ee455bd7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb480b0e22a4a9d810c5c9b1077989688e62d71533e05260744b908c0d2f870b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b5a423b28f56ed3af39d7a5cae4c4290f00c16824fda6145415ed037ab24b6b3"
-    sha256 cellar: :any,                 x86_64_linux:      "e5c8f5622c1bcbb7a2a1bd120bdbe97ca4a48bfdea3f1c5d71e85ccb3e7b66d9"
+    manifest_sha256 "0a34c4a9b9d4ea9c396937d6dab9e9f262569dc9a6df42b38fe1aa1b5483a1c0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e644b4067880fa473e588a366209a326c5dff49c9d2f4599e37f819ebd935a9c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ba00c79da8d75dd164213dd7631b7a018019498c500dbc697a2bf47e7f695b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8a70512af7f09940a269c45d21db320859e8e55e7dc5a046783e64f5a9ab7122"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f2fc6eccd9a0433d3684790f89f31722e91920203698001257dc2ccf3f00ffc3"
+    sha256 cellar: :any,                 x86_64_linux:      "8ac17946798f11d18755d03735fe5bbd2e2ceed4c18ace24cacdfb26be75d177"
   end
 
   depends_on "go" => :build

@@ -1,19 +1,19 @@
 class Passenger < Formula
   desc "Server for Ruby, Python, and Node.js apps via Apache/NGINX"
   homepage "https://www.phusionpassenger.com/"
-  url "https://github.com/phusion/passenger/releases/download/release-6.2.2/passenger-6.2.2.tar.gz"
-  sha256 "753e74b89ffc7e0e9525b00c936d71da28f279f849e94781be72e7c19c617994"
+  url "https://github.com/phusion/passenger/releases/download/release-6.3.0/passenger-6.3.0.tar.gz"
+  sha256 "752c039907e9226da294807c7c2bb2c4937f57c8b39afa0d7ef571239e58304f"
   license "MIT"
-  revision 2
-  head "https://github.com/phusion/passenger.git", branch: "stable-6.2"
+  revision 1
+  head "https://github.com/phusion/passenger.git", branch: "stable-6.3"
 
   bottle do
-    manifest_sha256 "8de5cb09bb26dbdb345bc0b224b22975c99a322b65353193bdcdd614327eef70"
-    sha256 cellar: :any, arm64_golden_gate: "4262cf895100b6f04bfd0893e43cdaa49ffb164b58c2a7a63687019acb254575"
-    sha256 cellar: :any, arm64_tahoe:       "5f189ba2207857686966fab505052ed6344a752e8c07106148c21612ba984869"
-    sha256 cellar: :any, arm64_sequoia:     "1e787111d1e7ed0cf035a74916110e6457e62b412cbcba4944434c59e8c0de9d"
-    sha256 cellar: :any, arm64_linux:       "60e71b08ecd397eb7636e76e1534d07683582a9eab1c6455d98b1de41f96e4cc"
-    sha256 cellar: :any, x86_64_linux:      "79062fe262df3487aafc39f263a6b8e4819b20e6d492c981b835f30dd033b230"
+    manifest_sha256 "d0cedda93536a4f7eaffe6865256aa171d90a7282b616a5dac04126adfa23f62"
+    sha256 cellar: :any, arm64_golden_gate: "27fc2c2fd7173c7c6eb61471ca5a1497534878b0f7c60fe701b5a8d9552dceb0"
+    sha256 cellar: :any, arm64_tahoe:       "1040883dbfba5b44c0197af2ca95900ab2ea069382b80c63690b7010e12754dc"
+    sha256 cellar: :any, arm64_sequoia:     "cf78b03bc66e210433b5264165cbfaa4377fdcf8f4d933f3eae3a4a1dafb24eb"
+    sha256 cellar: :any, arm64_linux:       "a997f6ca7a54fa21c0962f26959b20afff4727cfcd6485d12abc8b7238af9a6d"
+    sha256 cellar: :any, x86_64_linux:      "4f44d4fd065c7fc3c31b30cd4beb178c1a34f0d137047d6caa884e2f4f4fac02"
   end
 
   depends_on "httpd" => :build # to build the apache2 module

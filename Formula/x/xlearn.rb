@@ -6,13 +6,9 @@ class Xlearn < Formula
   license "Apache-2.0"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9bac3ab3ad6ddab00deca779324cb9d276e7caccc76842fd8a185050a24c10c4"
-    sha256 cellar: :any,                 sonoma:       "7ec1cd645264843122f75e157e366c1cc0ef84be1b8a4a0d3705d9e04619d256"
-    sha256 cellar: :any,                 ventura:      "c0ecafbd0f8f1103d6a01ff267bb86a11ad8515a4421acda57ff9b2c0d33250a"
-    sha256 cellar: :any,                 monterey:     "36bbe9dd0cc0deb15f9bca3a0f8db3da4e57cf4c62f3cfb2138b5bb88f7f4587"
-    sha256 cellar: :any,                 big_sur:      "a28e91b107a782fe4bfa9894ba647a36ed7669f25978bc0cec1ce25627d19b6d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "988336d4ee9d33798bc18e46135225033cbbf083aada8ba0e7bdbfa968718229"
+    rebuild 2
+    manifest_sha256 "b89990003b3481de237db52521fd6b43f4fce8d55e58f2c65a0ea230c5c22d94"
+    sha256 cellar: :any, x86_64_linux: "8f82992d0fe82afbf692b54a4297d93335153ae1f308ee789f33b8f148641534"
   end
 
   depends_on "cmake" => :build

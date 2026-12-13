@@ -12,7 +12,7 @@ class Xk6 < Formula
   end
 
   bottle do
-    manifest_sha256 "ea8d212151bd1b32b9ecf1d0cde59a9eb96bc3c9b10cb1a604fc44049e51e5e1"
+    manifest_sha256 "b99b06a19ceb5408cbedd52473898507d07dfd4f7244d2b8603168e48d680ed6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b44182fb5efaeecaf0f4361a828d522fc74a25275676525d2c5e9dd9afde3b4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7b44182fb5efaeecaf0f4361a828d522fc74a25275676525d2c5e9dd9afde3b4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b44182fb5efaeecaf0f4361a828d522fc74a25275676525d2c5e9dd9afde3b4"

@@ -5,8 +5,8 @@ class Moon < Formula
   head "https://github.com/moonrepo/moon.git", branch: "master"
 
   stable do
-    url "https://github.com/moonrepo/moon/archive/refs/tags/v2.6.8.tar.gz"
-    sha256 "ca8d1d03c3b607f7ae29bfb71253874b0911230586f0b017819f2f61d2d911ed"
+    url "https://github.com/moonrepo/moon/archive/refs/tags/v2.6.9.tar.gz"
+    sha256 "28ec9a9b49495719e2a1fab3558d25e4f7c462608917835448e4850898ca19a1"
 
     resource "git-url-parse" do
       url "https://static.crates.io/crates/git-url-parse/git-url-parse-0.6.0.crate"
@@ -28,12 +28,12 @@ class Moon < Formula
   end
 
   bottle do
-    manifest_sha256 "f1dd2bb90357b1750fff0efb52c8e9e0991e27c8c6f127fa39beb7754d6356f6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "254ae72168479a890d6706738ff4be3db2b0767d778c4aed22597d1a340fc15c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "916bf6aa6dfaca0e075b875f421e9931b533e51c2ef84f73df73b0cb9439d70d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ada398484a24ba9b7bfcd8cbf76d4191c7a1c75b18838eb3509fdf04786a20aa"
-    sha256 cellar: :any,                 arm64_linux:       "1e48e4adcb1c00c3db805ed9bb388e042cab21056090ccf4f862ed29481cf32d"
-    sha256 cellar: :any,                 x86_64_linux:      "b7c4c709ce2357565e83dd242f1dc390b166590e60f5fa42d38ddd8b157725b3"
+    manifest_sha256 "f87fc92739fedc51230446f1425f271edfaf00d17d079ad217e31815ed78518b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dbbf0e6a63d5430c2cc1223ac9f3d249b1bfbbcd392a8a98274a177ebc5c9f22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b56751404f554e2e925d8c154541537c13a72e42c45949df4454a8db4350f94a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d73413ee66e9642d042706e16b6680b07ccc0d0aa3f62034f6d5881c07c916e"
+    sha256 cellar: :any,                 arm64_linux:       "4f05455ac2abf09b04b39f42290011215b644427ef079b0851cf4e414c548bcd"
+    sha256 cellar: :any,                 x86_64_linux:      "6d0c2cdf0912cf4166697d89895a69ef993f44d0408274810da00323e03987b3"
   end
 
   depends_on "pkgconf" => :build

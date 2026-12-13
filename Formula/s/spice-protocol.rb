@@ -12,12 +12,14 @@ class SpiceProtocol < Formula
   end
 
   bottle do
-    manifest_sha256 "e843f4239a113186c649a136c076401583c836f27807f242fd2b9231ab4726d3"
+    manifest_sha256 "c2fc78d39cb63ab1ecb45eecc2fb2bcff17a62640effa4178fbbecc46e7d2e82"
     sha256 cellar: :any_skip_relocation, all: "b2fc7486dfc635ac1e89eb2f38d7eebeddf5f51d3fcd5e8f52c35c6ecd70ebea"
   end
 
   depends_on "meson" => :build
   depends_on "ninja" => :build
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args

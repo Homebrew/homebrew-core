@@ -6,7 +6,7 @@ class Fileicon < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "afce14785e8b30840ef49e60b7d1ec575e69ccf99af13fd39783682e05f34028"
+    manifest_sha256 "3185d0d4aafba81749e5926e27fc8d88e7e34c13574b8ccd5ac4d98ea16070c8"
     sha256 cellar: :any_skip_relocation, all: "f949b99b0a677468c315be200854ef1480a72e225a3f3cef028504030389a62e"
   end
 

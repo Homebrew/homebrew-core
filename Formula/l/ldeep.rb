@@ -9,7 +9,7 @@ class Ldeep < Formula
   head "https://github.com/franc-pentest/ldeep.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4769ba94ea23f3706f9738cb28061e721765eaf0443e46435f625a8cdec394d8"
+    manifest_sha256 "4911ddf2afd6433f40b0a73c8ff22d1cd2f1c75eebcf6ddbccbd6ffa383b3bc9"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7595632fb1c25cd068f2900c08b2165533c8671655b23b8205c2ee904475c30b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1019cb59a3b033c012276dc574563c9fd4c67c49f537fd75220519b117c48ba7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19dd32a3c9484a4d95fb519e6460b81059f89c135ff5c8971c3d3a07f48b3410"
@@ -84,6 +84,8 @@ class Ldeep < Formula
     url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
     sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
   end
+
+  allow_network_access! :build
 
   def install
     inreplace "pyproject.toml", 'requires-python = ">=3.9,<3.15"', 'requires-python = ">=3.9"'

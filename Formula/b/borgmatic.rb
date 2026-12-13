@@ -3,18 +3,18 @@ class Borgmatic < Formula
 
   desc "Simple wrapper script for the Borg backup software"
   homepage "https://torsion.org/borgmatic/"
-  url "https://files.pythonhosted.org/packages/9e/a8/5a9330b0a2d86c4b9d18c43614bf414193f3b7823f6082e493558e964092/borgmatic-2.2.1.tar.gz"
-  sha256 "b43ec682140d4077cf791045dea94a168bedaef7c843eed7c96c80ebbb315b7b"
+  url "https://files.pythonhosted.org/packages/ed/1e/304ca85fa85c673293dfd7c078f8b955ad93ab90830d670d4d7093311687/borgmatic-2.2.2.tar.gz"
+  sha256 "dadeaa9f67e6490cbdf41ec5b4c0543b3490afedea417ded8101bd26d37a86e5"
   license "GPL-3.0-or-later"
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "084deb71dc55a8cf3abf3a561d5ad449da1983e422757415870eeb0971355ae5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d383ef460a0b6d5945849462c9532ab290e0468afd3e1f1653fff075b3cc07fd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f9429dbfb0807af382fa953c6cace14029874ae1d8bfd94dbf401932e76a9192"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "35e37652a856df0d8c99b7f7fd48ad9372ebafe7debe225595dad56808742745"
-    sha256 cellar: :any,                 arm64_linux:       "d7eef1697d1afe354493a9d04b21b224b96c86f5cf047c112f9fe842ab00a2f5"
-    sha256 cellar: :any,                 x86_64_linux:      "a8bc6131a7971bef2821caf0aa52c928f1b341fa379264c54cd70a973535f903"
+    manifest_sha256 "0fdfe6d9db9f5fb40e85fabd115dfef824bf9e8a6723d12134b95a019f4e0f61"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08aab2467a327fc55e893c2db62505a2c87fe2d0c37cfc390ce59c7d5e6cfc88"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a02c5e27b7de15e4924c4faca75b593385a989c8465eac22a8a8963330aa7e30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0f9f700b5799b137c5df6b2b563c7b831fa3e3e48cf8bcdc29466f2395e58ab3"
+    sha256 cellar: :any,                 arm64_linux:       "3ad7e1e63ef674eb23fa4caf29b89c0818d425dbba667b3f2dc1f195d56482bb"
+    sha256 cellar: :any,                 x86_64_linux:      "2e2c512eb0d28bad2f95a5cfb4e3344b9d1ab3ab2e99f3b35e20c12478dd139c"
   end
 
   depends_on "certifi" => :no_linkage
@@ -34,8 +34,8 @@ class Borgmatic < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jsonschema" do

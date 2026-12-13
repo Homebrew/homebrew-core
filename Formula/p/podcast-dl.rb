@@ -7,11 +7,13 @@ class PodcastDl < Formula
   head "https://github.com/lightpohl/podcast-dl.git", branch: "main"
 
   bottle do
-    manifest_sha256 "182b428eb0f59916d9bc7d866e56c30b6af853bb9f2837c0fc4fb3c127f4683d"
+    manifest_sha256 "bfd11af1881875bea0482ff69f5fb597f266478fe00f99ea7e5fa7cff591c318"
     sha256 cellar: :any_skip_relocation, all: "a2c282f99eb7947a8f54df8ab22e1bea4358fe5e6bef2fb2c686856828573149"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

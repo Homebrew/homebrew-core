@@ -7,7 +7,7 @@ class Nmstatectl < Formula
   head "https://github.com/nmstate/nmstate.git", branch: "base"
 
   bottle do
-    manifest_sha256 "650c31c83c47f27fc5e99d395e43a65808d3a8a7dbb1084c9ffd024103fbfce4"
+    manifest_sha256 "9c57835f6a19d0ec65f42cdd4db8aeb455a26ca7a6a964acd3a1e3af1d5b0b10"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad371427d4f1ae1e53aa59df8d5afd23455f8735e2bba0ca66722943a1410a60"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e34a2709199c9e7d3285eb45723738ad4f34b9c4baf65dfb7c1bccc3472d507"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "89c42e783a48c7826755ac114c9ef59184d77311d2bfee8eb4b6b0ca821e0bc6"

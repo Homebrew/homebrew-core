@@ -1,0 +1,91 @@
+diff --git a/blint/api.py b/blint/api.py
+index 12261f1b7ae52e5282e9d4f431571c0f78a76531..bcae0998addc83dfd692cd3508f71d20b9c22b6e 100644
+--- a/blint/api.py
++++ b/blint/api.py
+@@ -36,7 +36,7 @@ from collections.abc import Sequence
+ from dataclasses import dataclass, field
+ from typing import Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from blint.config import BLINTDB_IMAGE_URL, BlintOptions
+ from blint.lib.diff import DiffError, diff_binary_metadata
+diff --git a/blint/lib/binary_common.py b/blint/lib/binary_common.py
+index 33a9b91f252505b969c50321baa6e47a33c4670e..583272e251b3df840b429610cea89e16cabd91dc 100644
+--- a/blint/lib/binary_common.py
++++ b/blint/lib/binary_common.py
+@@ -15,7 +15,7 @@ import zlib
+ from collections import defaultdict
+ 
+ import lief
+-import orjson
++import meteorjson as orjson
+ 
+ from blint.config import (
+     get_float_from_env,
+diff --git a/blint/lib/cache.py b/blint/lib/cache.py
+index 73139c370009b36b27bbb1ed3a67c6f6c13ae136..3db8b9d07bfbf5e0420134b5f7459aba42692d4a 100644
+--- a/blint/lib/cache.py
++++ b/blint/lib/cache.py
+@@ -64,7 +64,7 @@ import zlib
+ from typing import Any
+ 
+ import apsw
+-import orjson
++import meteorjson as orjson
+ 
+ from blint.config import get_int_from_env
+ from blint.db import _apply_runtime_pragmas, _execute
+diff --git a/blint/lib/diff.py b/blint/lib/diff.py
+index c8da0f3bfbf07c32549cfab92629b307cff3f84d..5c04911153484d2d91e19d908d8b581df819dfac 100644
+--- a/blint/lib/diff.py
++++ b/blint/lib/diff.py
+@@ -42,7 +42,7 @@ import re
+ from dataclasses import dataclass, field
+ from typing import Any
+ 
+-import orjson
++import meteorjson as orjson
+ 
+ from blint.config import BlintOptions
+ from blint.lib.finding_ids import (
+diff --git a/blint/lib/sbom.py b/blint/lib/sbom.py
+index 0ef74b9f0387fb43deed98c1efa9c537b526e3c9..03b1a0db411f1d411e9ae781ab4ef35930e422d6 100644
+--- a/blint/lib/sbom.py
++++ b/blint/lib/sbom.py
+@@ -11,7 +11,7 @@ from datetime import datetime, timezone
+ from typing import Any, Literal, TextIO, cast
+ from urllib.parse import unquote
+ 
+-import orjson
++import meteorjson as orjson
+ from custom_json_diff.lib.utils import file_read, file_write
+ from packageurl import PackageURL
+ from rich.markup import escape as _rich_escape
+diff --git a/blint/lib/tbd_index.py b/blint/lib/tbd_index.py
+index 3e354da77db30d72c9e75b80bd197f6c0efb7ac5..37a8b8557840447663510346268ed6a098a840b8 100644
+--- a/blint/lib/tbd_index.py
++++ b/blint/lib/tbd_index.py
+@@ -79,7 +79,7 @@ import hashlib
+ import os
+ import zlib
+ 
+-import orjson
++import meteorjson as orjson
+ import yaml
+ 
+ from blint.lib.import_attribution import is_library_name
+diff --git a/blint/lib/utils.py b/blint/lib/utils.py
+index e70cc6d9ff48e03275111d32cb043671922e85b7..2a3e0960045f69650fd8cbff1e7f11948a0ec243 100644
+--- a/blint/lib/utils.py
++++ b/blint/lib/utils.py
+@@ -18,7 +18,7 @@ import multi_demangle
+ from ar import Archive, ArchiveError
+ from custom_json_diff.lib.utils import file_write
+ from defusedxml.ElementTree import ParseError, fromstring
+-from orjson import orjson
++import meteorjson as orjson
+ from rich import box
+ from rich.markup import escape as rich_escape
+ from rich.table import Table

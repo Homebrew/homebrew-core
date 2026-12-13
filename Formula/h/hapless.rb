@@ -11,7 +11,7 @@ class Hapless < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "983fd90ab4c9b348d906995d1a811dfc8a74fb434070c9c4382853ddb85ea2b6"
+    manifest_sha256 "46da1b0db50b6f94f042d1b7464d4d765c6e9ca35b45e6336eb6329b871063ff"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8c4a8abad7a825e0af46936d46b1d7c37dbf3a3bdff7a94c2e119b0a27f37eea"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "773eaf7faca505c02feaa8cc7a710414fcc832dbc6a7dde21612637bcf9ff1fb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0210b50e7a01cfb54fbd8c11007103b568e5265bad5d8b5368341d191342f1f0"
@@ -65,6 +65,8 @@ class Hapless < Formula
     url "https://files.pythonhosted.org/packages/ef/52/9ba0f43b686e7f3ddfeaa78ac3af750292662284b3661e91ad5494f21dbc/structlog-25.5.0.tar.gz"
     sha256 "098522a3bebed9153d4570c6d0288abf80a031dfdb2048d59a49e9dc2190fc98"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,19 +1,18 @@
 class Merve < Formula
   desc "C++ lexer for extracting named exports from CommonJS modules"
   homepage "https://github.com/nodejs/merve"
-  url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.2.tar.gz"
-  sha256 "8f19c2132447b9113545ffd399cb2bc1e61c6166743921b04883f8e1d778d69e"
+  url "https://github.com/nodejs/merve/archive/refs/tags/v1.2.3.tar.gz"
+  sha256 "22d237880c3037dae1373a940a5f2b31624aca58afad7efc3fd64232149264a7"
   license "Apache-2.0"
-  revision 6
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "0f642453391c7b81bd7f60232ff3d8b0f2e2b26e6b59757707c8348535599541"
-    sha256 cellar: :any, arm64_golden_gate: "2d2ce0d702215cc9726018f254b14eb747932ca8f9f74696386d5c268df30a14"
-    sha256 cellar: :any, arm64_tahoe:       "7631432fbdb9d78efa3281e869a57c6409a5fc69cd263320b240a1b0c7a8d3a3"
-    sha256 cellar: :any, arm64_sequoia:     "c2fecdc5d96e2ea4ad3c50fa35c53c51be34f62102cffb5c46cce4d0383c6927"
-    sha256 cellar: :any, arm64_linux:       "a12fac2929035447edefb83bf77f102dadceec1b3bb53586bec0b6b1e1d4ac42"
-    sha256 cellar: :any, x86_64_linux:      "8c55af72207791390168600dbf1eb5cc1bf6bf7fa50b69f46c1cb5126c9cdd42"
+    manifest_sha256 "6f89f750f941e6e71c814a5fec8f97b4ceec6fd5a796bd8c63f1e4692acb54b9"
+    sha256 cellar: :any, arm64_golden_gate: "3b413446d7239488b57bba953ef459060877941f179f20355866df86acdba279"
+    sha256 cellar: :any, arm64_tahoe:       "5311e0a87d47e37b449dd3d18a911253cd29ec0fddb78b12377053cfea694ec4"
+    sha256 cellar: :any, arm64_sequoia:     "20dc53c36cac94c6058f95698dd24d3aec0a637ba42fa68e29f1899e4355eb16"
+    sha256 cellar: :any, arm64_linux:       "651ee57eceb8d49413864ad80ba1ca55c05a9e78cd76b64ad42e32ea70096e93"
+    sha256 cellar: :any, x86_64_linux:      "1e9ab60200306373230d129cbc66975e64bbf62d0d5f45e1236670aa5f440e94"
   end
 
   depends_on "cmake" => :build

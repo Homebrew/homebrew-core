@@ -10,7 +10,7 @@ class Psutils < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "99819c595f398ac7807813173f6c7cffd3492d232936684913fc9fe2b7292321"
+    manifest_sha256 "ac4be6381aef466fde076dd00c266fcb934add17544b060c68c8785498104bb7"
     sha256 cellar: :any_skip_relocation, all: "4495a52c945c5889bf08b4dffa9e143daf03745f42121b567670fea2e71afd30"
   end
 
@@ -31,6 +31,8 @@ class Psutils < Formula
     url "https://raw.githubusercontent.com/rrthomas/psutils/e00061c21e114d80fbd5073a4509164f3799cc24/tests/test-files/psbook/3/expected.ps"
     sha256 "bf3f1b708c3e6a70d0f28af55b3b511d2528b98c2a1537674439565cecf0aed6"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

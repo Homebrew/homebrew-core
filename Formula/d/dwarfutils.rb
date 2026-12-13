@@ -13,7 +13,7 @@ class Dwarfutils < Formula
   end
 
   bottle do
-    manifest_sha256 "5912badc7c97c82571639cf281ba9af4f64cb5a3e468add5611d3c76b5e278f1"
+    manifest_sha256 "c0e65a3f258f99e2fbe0a1958f05a1eff62a7f083c848efab074d4ddade2f77d"
     sha256 arm64_golden_gate: "8ac7739814a82cbe0cebea3366403cc4f438dce8261d94f80e0deb7068c5514e"
     sha256 arm64_tahoe:       "40f61b040c0dc5a0b0d580e73822070540805ec3ba1c23fcc39a24d8a375c636"
     sha256 arm64_sequoia:     "55970a345a30b39994d6153202050a18d4b3a2ad8061729cacd5acea65a5ffab"

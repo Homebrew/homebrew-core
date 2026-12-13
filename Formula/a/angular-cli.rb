@@ -1,17 +1,17 @@
 class AngularCli < Formula
   desc "CLI tool for Angular"
   homepage "https://angular.dev/cli/"
-  url "https://registry.npmjs.org/@angular/cli/-/cli-22.3.0.tgz"
-  sha256 "cb7eb35f2aa5242e5e161c5a906eaf2f72dd78423d3dcff1b564ef8a23646336"
+  url "https://registry.npmjs.org/@angular/cli/-/cli-22.3.1.tgz"
+  sha256 "9152785310cd2c311c58a5d23a84a7d84dc8b0296ae79a9663cd01509488138f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "c6e0f4abaf0c2fb1925a102479943c94e086a355c8e0d33ba0f1acfe42521c51"
-    sha256 cellar: :any,                 arm64_golden_gate: "0d570cccad2b6113affa89b9a5acdd9b29badf457117e4143a6401f57112e7c7"
-    sha256 cellar: :any,                 arm64_tahoe:       "d42f7af670da8c9cbbbb0d8599354611caf701fe565e52e839805848a821a898"
-    sha256 cellar: :any,                 arm64_sequoia:     "0aab1e9039d340eb6724a6288cc6e77e2a14bd5c80d59b4e6e15f6a519a7cc1a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "556d1216c9aff4ae2554ecf7dd5c5f3d3d1acc4cbd33e07ac7fa6934e22cb0d7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b9c5bf939b37630ed859e7d564f59cdd544c2ba5ec18d65cc2023eb815ffe377"
+    manifest_sha256 "25711cb7bc551442c3ec6330114387b354c85fb1ad87967204f0e8315a8d6f24"
+    sha256 cellar: :any,                 arm64_golden_gate: "e45b6d2596f13da669bd7e37da845f372f6043d12d84beff60ee65389bff30de"
+    sha256 cellar: :any,                 arm64_tahoe:       "b5a7ce9279e1fbd031ba520251772e91038b93a6ce510456d1d936aee53eb74d"
+    sha256 cellar: :any,                 arm64_sequoia:     "e253600776c0b19d2f03070c6c3a4a95131e3500b3f4eba40389eea9c13b92d4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b358b5b2486d8db0f7471fd15bd50d7d3d6287bc5a19db57548762c03d49f76d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "21ae870cfb681ddc7eb99ccf15e6487b2f3c01723f54350aae96029528dfc226"
   end
 
   depends_on "node"

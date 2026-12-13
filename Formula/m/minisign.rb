@@ -1,17 +1,17 @@
 class Minisign < Formula
   desc "Sign files & verify signatures. Works with signify in OpenBSD"
   homepage "https://jedisct1.github.io/minisign/"
-  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.0.tar.gz"
-  sha256 "32d44d4b093a10ee428e2fe2180e01368cb4cf23e287651c2995ecc12706cdfb"
+  url "https://github.com/jedisct1/minisign/archive/refs/tags/2.0.1.tar.gz"
+  sha256 "7e3667e239d991f4741e2ad5471e789007fdd76bc753a20e9147c942ff47a6fb"
   license "ISC"
 
   bottle do
-    manifest_sha256 "69eaa628277e83f00b8c9e4ff1b14d206e0fbe3bee78869b7e138725d6ead2e2"
-    sha256 cellar: :any, arm64_golden_gate: "ae0059dd5412ab815f7e5b2e677c97079789644831cee0e246d5ffd88caba1bb"
-    sha256 cellar: :any, arm64_tahoe:       "f7c921833b4dc1500413728c9e595ab9329b2ecdd54eca2cf081c4ee3cb9fab6"
-    sha256 cellar: :any, arm64_sequoia:     "150176c235b7da8d7346867320e3d0e09c0e2deb3c2575bd7baa4dd458969a03"
-    sha256 cellar: :any, arm64_linux:       "fb79f521c3ff540a289c39cf51814943fa2e68139cc1bf7060e8b8b09b94e337"
-    sha256 cellar: :any, x86_64_linux:      "861966d0e80b14126140bdb8c40988d09a071a029100cb9fb0ceeda41e5c79a1"
+    manifest_sha256 "35d0d31af74f8592789ee79998aedf8270cb68ea132f6ee46a623a5961661f06"
+    sha256 cellar: :any, arm64_golden_gate: "b1d3ea6773e0ac137d269df8f64949474d75187df488e6e256e57c5066099c9e"
+    sha256 cellar: :any, arm64_tahoe:       "a7bc4c2241d371ed329244d7352cdbb088deca65447f5925b0cd77b9198141b7"
+    sha256 cellar: :any, arm64_sequoia:     "c137449c44b1db1b108cbd4830d7c9cc3f5470ba7e8b39f8daf8efdcf0299f65"
+    sha256 cellar: :any, arm64_linux:       "c274d4c8dd9d27ab90fa49e948227089ba58bcd261b80cb3b914789840f5cc47"
+    sha256 cellar: :any, x86_64_linux:      "e68007923eeaf0cac4a5d7054c8d26bbf99226a05020a1828f5c8a6cf6fed4d2"
   end
 
   depends_on "cmake" => :build

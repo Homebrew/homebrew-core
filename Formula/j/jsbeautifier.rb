@@ -9,7 +9,7 @@ class Jsbeautifier < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "78c6a1ec8f52d3f8957bfcd6eab192eefefc10cb92bbaac0d8fc69698d04a1a0"
+    manifest_sha256 "f60fc02552fe8ec53d230c7aae895310ac11d64d477cdf4e868467e29d28c79f"
     sha256 cellar: :any_skip_relocation, all: "cfb7f587cfe2ee456f8f27a32d269fdc17fdaf6d889cc563a66a14a75ffd7b57"
   end
 
@@ -21,6 +21,8 @@ class Jsbeautifier < Formula
     url "https://files.pythonhosted.org/packages/88/3a/a61d9a1f319a186b05d14df17daea42fcddea63c213bcd61a929fb3a6796/editorconfig-0.17.1.tar.gz"
     sha256 "23c08b00e8e08cc3adcddb825251c497478df1dada6aefeb01e626ad37303745"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

@@ -1,19 +1,18 @@
 class Gator < Formula
   desc "CLI Utility for Open Policy Agent Gatekeeper"
   homepage "https://open-policy-agent.github.io/gatekeeper/"
-  url "https://github.com/open-policy-agent/gatekeeper/archive/refs/tags/v3.23.1.tar.gz"
-  sha256 "8d49585365c26e809754850b4119b0f97eaba608071b1c99bc3e68b41038272e"
+  url "https://github.com/open-policy-agent/gatekeeper/archive/refs/tags/v3.24.0.tar.gz"
+  sha256 "94307777681a5e1fade92bea282aa2431996cb11b98240117a25187000f9053b"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/gatekeeper.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6c67b2094536cd2ca7111ecb2a117bb5950e91e4d9612cc543033e43ba31796f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df0936763fbfabc3f3cf24242ee63a71937e04075b0f6a5276aeb30b1f42201b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "423be7687b4db3cca8c9ae5042c069b417c9f1aabae49922758655e66f6edffb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5d9b2d6dcc1e159c7a801f300eca892be33861c1e2d334be706a34dac4d13a1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "29a19ec57db72a315f9cc072cf79e5ec76823b12b01f708699500c5be4c5ca9e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b9d97e5edd417bae826f948f7b2231b35b54f55eb1248ea923d9e11caafa2a40"
-    sha256 cellar: :any,                 x86_64_linux:      "537561379ebb1ff867c4326d4bb4c46d81729dfe5cd3200fbc46a157918aba72"
+    manifest_sha256 "2132a801507a21273ab5211c93955edc342bc7712878a6f9cdfa3c740986638d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe4a609539f45433138659bb6921404340aa29b197bcfaece5d9f895baf0faca"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1dc5aa82f994524a07813395b2b2b280bb9aa6816ed3c55f0c2abf5853e9d85"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a3d42b3be437e03d675826807eb5c0602b8dda6d431d736f792a7e819fdded1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "21cc6bc5f40c336a935ba2a5edc12323fa2e8587f3ea60751260f8a12cb9fc33"
+    sha256 cellar: :any,                 x86_64_linux:      "3d361673ed30a9de5313cec7fdf85c3a8145f078cbdcc8420b147ef900f8cae4"
   end
 
   depends_on "go" => :build

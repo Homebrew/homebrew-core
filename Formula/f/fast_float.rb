@@ -8,7 +8,7 @@ class FastFloat < Formula
   head "https://github.com/fastfloat/fast_float.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ecab30458bbd35002f6dd97ee2370fe155715678d7a24aa92da7977fd157d95c"
+    manifest_sha256 "1b0f22519a4fb9029093e922bbbef2437fd014c3dcb253d07efad07d78a5fa47"
     sha256 cellar: :any_skip_relocation, all: "79a3d84576d692d2c7ba4dfa4ca57e981e94cd35d7a15d604e54626373175ae2"
   end
 

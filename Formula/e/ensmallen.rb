@@ -8,7 +8,7 @@ class Ensmallen < Formula
   head "https://github.com/mlpack/ensmallen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0a3305a817afa33325a2eec72c8c0b12698ac8cebdd0dc940654c5358dbe001a"
+    manifest_sha256 "8d7f59e4d5a39218569b459cbbf66bcdf6056269741f3fa4a7b0ef7224c0dcb4"
     sha256 cellar: :any_skip_relocation, all: "621cea513b26bd04e09b20c0e8d67d55f6dfb8a01f3896772f0b09a901ead6a7"
   end
 

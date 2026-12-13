@@ -8,7 +8,7 @@ class Rocksdb < Formula
   head "https://github.com/meta/rocksdb.git", branch: "main"
 
   bottle do
-    manifest_sha256 "43679f73c9981c4714ecf0381977ef7756ef9ead177725d6fc0bad3d73534750"
+    manifest_sha256 "fd462b19b5410d2ab67b3147beda8c7ee42e5a41c9f9f6783d3c393697f5b2d7"
     sha256 cellar: :any, arm64_golden_gate: "68a4e1cc4542ff4f9c33f470b76c89fd5060b1fdcf7ff469f59b8e21ad4f5af4"
     sha256 cellar: :any, arm64_tahoe:       "d1cf08a2b651bd4480d87f75742101975ff3d1c4985a35ab75c5f22fb1fb4f9f"
     sha256 cellar: :any, arm64_sequoia:     "6c53838d5748decd884868eb876cbb7448ff7abff1d42213b3ba205e1b3a2833"

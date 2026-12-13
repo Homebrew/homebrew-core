@@ -8,11 +8,13 @@ class Pex < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "bca8d157bd9e63befe681aa8ce7aa855c5aeda03142b341e6bfadcf1e7f9d15e"
+    manifest_sha256 "ace848a564f7a134353077ce6be180dc9ba1c8670ff9092de4015906c7416ac1"
     sha256 cellar: :any_skip_relocation, all: "81df4ae64bf5d25705cdb0fbaf1c09ab32bc0aecb2280fea08568ecfb10ac301"
   end
 
   depends_on "libpq"
+
+  deny_network_access!
 
   def install
     system "make", "install", "prefix=#{prefix}", "mandir=#{man}"

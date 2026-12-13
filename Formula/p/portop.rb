@@ -7,7 +7,7 @@ class Portop < Formula
   head "https://github.com/padovanl/portop.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1fc7243a92df847c5b148e651ca7bbf36c9428055822e41b2749ca1c61875ae2"
+    manifest_sha256 "d6a26a258ddae8adc64b538732c84de2ea946c545856d9928b55cb0b59da2086"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "10a9d918513649913bd81addfb4ea76527b0de71f13bc9e955f59e0ba5b66007"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "10a9d918513649913bd81addfb4ea76527b0de71f13bc9e955f59e0ba5b66007"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10a9d918513649913bd81addfb4ea76527b0de71f13bc9e955f59e0ba5b66007"

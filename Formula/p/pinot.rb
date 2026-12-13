@@ -8,11 +8,13 @@ class Pinot < Formula
   head "https://github.com/apache/pinot.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f312d34805db4466c24b50f125c9c7f430f44bfa704a68fb892924ad4f094074"
+    manifest_sha256 "24d87da51da2d6359a9cdb275f0dec7225428c2240ce16ebb79a5bc280c547df"
     sha256 cellar: :any_skip_relocation, all: "6357ed9ee896909e0618d8a04032a0f84a163b180bf4d77e606376072ca1ca2c"
   end
 
   depends_on "openjdk@25"
+
+  allow_network_access! :test
 
   def install
     java_env = Language::Java.java_home_env("25").merge(PATH: "${JAVA_HOME}/bin:${PATH}")
@@ -38,19 +40,16 @@ class Pinot < Formula
     zkport = free_port
     controller_port = free_port
 
-    zkpid = spawn "#{opt_bin}/pinot-admin", "StartZookeeper", "-zkPort", zkport.to_s
-    sleep 10
+    with_test_process(opt_bin/"pinot-admin", "StartZookeeper", "-zkPort", zkport.to_s) do
+      sleep 10
 
-    controller_pid = spawn "#{opt_bin}/pinot-admin", "StartController",
-                           "-zkAddress", "localhost:#{zkport}",
-                           "-controllerPort", controller_port.to_s
-    sleep 30
+      with_test_process(opt_bin/"pinot-admin", "StartController",
+                        "-zkAddress", "localhost:#{zkport}",
+                        "-controllerPort", controller_port.to_s) do
+        sleep 30
 
-    assert_match("HTTP/1.1 200 OK", shell_output("curl -i http://localhost:#{controller_port} 2>&1"))
-  ensure
-    Process.kill "TERM", controller_pid
-    Process.wait controller_pid
-    Process.kill "TERM", zkpid
-    Process.wait zkpid
+        assert_match("HTTP/1.1 200 OK", shell_output("curl -i http://localhost:#{controller_port} 2>&1"))
+      end
+    end
   end
 end

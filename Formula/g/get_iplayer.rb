@@ -7,7 +7,7 @@ class GetIplayer < Formula
   head "https://github.com/get-iplayer/get_iplayer.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8dff0c9704d4de35816fd5811497e8fe4d4e2497e9581b5f5eba53741dfa71d5"
+    manifest_sha256 "ca8595e378cd981fee86b90950e237792a11ee3f0ab142156c1af582b7b014e3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a31b648b73bdcc4dc67d1dfebb442243ca8cbfcb3c43f226adf54a5ca9b69155"

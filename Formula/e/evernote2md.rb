@@ -7,7 +7,7 @@ class Evernote2md < Formula
   head "https://github.com/wormi4ok/evernote2md.git", branch: "master"
 
   bottle do
-    manifest_sha256 "91489f13eff2e6118179bdd8ec3282d0e20bdf68cc109052fba3a84df93114a0"
+    manifest_sha256 "496e68eaa1ba34e3dc82f20ce5b74db15c41d89f75509bcd4c3d9165926f1025"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac7a19982998fc35c9786876e02fbf5fa8493e09c0ce9661854aade52341140f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac7a19982998fc35c9786876e02fbf5fa8493e09c0ce9661854aade52341140f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac7a19982998fc35c9786876e02fbf5fa8493e09c0ce9661854aade52341140f"

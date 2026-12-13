@@ -1,18 +1,18 @@
 class CcSwitchCli < Formula
   desc "All-in-one assistant tool for Claude Code, Codex, Gemini, OpenCode and OpenClaw"
   homepage "https://github.com/SaladDay/cc-switch-cli"
-  url "https://github.com/SaladDay/cc-switch-cli/archive/refs/tags/v5.12.0.tar.gz"
-  sha256 "d99c6e28d2442a807833e8dbc14dca831447f200cab2d0b5ed6623b4b1c8e210"
+  url "https://github.com/SaladDay/cc-switch-cli/archive/refs/tags/v5.13.0.tar.gz"
+  sha256 "1d78e9721582dc3d0b190094309256025ae361d441fd779a1f793dc1e34f6681"
   license "MIT"
   head "https://github.com/SaladDay/cc-switch-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "41e1eb944fbfdfb553f15082d84149b5c763bc56819a115a7eb26d2b9c881a7c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "00780a14939d8e9e8a44d716619af9f5501262eab5846e8bdfc004e1ee05ae9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "caff7448e69df38e275ce127dba465dd6d2226f43e440c94f81446b158188753"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c654fcd2b117d02b01d03894851b5496493049c813f33de13b7b73606d5c54fd"
-    sha256 cellar: :any,                 arm64_linux:       "8d782b4a5513ee6e6d2e12f36129be2d714ebbceca8f56e5372d656b0454c90e"
-    sha256 cellar: :any,                 x86_64_linux:      "5d30932a5f02c2c43deb6120baa6f532880f40811744445759c8ec9fe6631c5b"
+    manifest_sha256 "744b7665b629cd0ce2e326a8e844f920b7dce5bd41bb3383a5311eff3c567b1b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3d4c468f46f6cf42e6c7a00939e82f4e571d176d3d4fed1da14a60f341c0580"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "255a1976c8fa02bca637afd889d99a8678c7971928b5f0a87799099d8f68cee6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d0a95d413151605c3e1bed6bed2a251a2569e948c3c37780763bcb31bd5c679f"
+    sha256 cellar: :any,                 arm64_linux:       "2b0e64e565ca35731c99eb216c85614ca003f5318d54bcc99c76ea84c70aa9b6"
+    sha256 cellar: :any,                 x86_64_linux:      "0acbff183a71463cefb1894ccb2a0f800ae5b7e06869bac760e7db0eaeeb433f"
   end
 
   depends_on "rust" => :build

@@ -9,7 +9,7 @@ class AnsibleLint < Formula
   revision 1
 
   bottle do
-    manifest_sha256 "411cd9e53e684b97fd557229733323fb6081da3290d793ed83f8dbfce548d5e2"
+    manifest_sha256 "ba64efe32a4748af9b34ed4333c2be39c91b48ffa13c08a65ab5834872efbd89"
     sha256 cellar: :any, arm64_golden_gate: "bae2b60dc85f95195e3c8372c80a2131cd9be29ff5b1313f3e1bf5f3fba560eb"
     sha256 cellar: :any, arm64_tahoe:       "41f6569af44e73ba671694573a4bcdefff1dd253ddb68c159381851c7088e0b5"
     sha256 cellar: :any, arm64_sequoia:     "ffb06f3e7453ff7530714d81ed130ed64c9367a376d68438c63a7f358e6345af"

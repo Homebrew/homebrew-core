@@ -26,7 +26,7 @@ class Libpinyin < Formula
   end
 
   bottle do
-    manifest_sha256 "e1d347d7a4ef570daba8d72997ee1c7723efbee4eb1c29e5c82120b48c367506"
+    manifest_sha256 "4aa238792dead02a2d04c1551770bcbf040774afff4eb3682112ac9dba94c099"
     sha256 cellar: :any,                 arm64_golden_gate: "a934dfd8b84c59e7293b06057bff81ce472f8064bd62f2a8acec565fca6a2d77"
     sha256 cellar: :any,                 arm64_tahoe:       "de407b23ef3deebd69bdda4160591705884a7b45fcf63518867f7218534dce74"
     sha256 cellar: :any,                 arm64_sequoia:     "73fe3debe8e55d78e4e2ba3fc01fa84aa97ef89dd60adf41596eadee37ddb040"
@@ -58,6 +58,8 @@ class Libpinyin < Formula
     url "https://downloads.sourceforge.net/libpinyin/models/model20.text.tar.gz"
     sha256 "59c68e89d43ff85f5a309489499cbcde282d2b04bd91888734884b7defcb1155"
   end
+
+  deny_network_access!
 
   def install
     resource("model").stage buildpath/"data"

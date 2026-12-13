@@ -7,7 +7,7 @@ class Ioping < Formula
   head "https://github.com/koct9i/ioping.git", branch: "master"
 
   bottle do
-    manifest_sha256 "907947cc82125a53cab56cf1e9874e837cc5988c4a6152859a56addd384389bc"
+    manifest_sha256 "e6cef6460bada1924665ecbdf2d277851038ce4a50b766f360682adb069c3eb0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7add7da3cf5b507b290e1209fb24ce411850b6250be379b8aafd810cdd5ce891"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "89b62c484eb018e00e48c62aa6913d204e5a21d52b24b28906032c13ec278e87"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52741ce205f6edd2660c7848d815fbf708aeecf69439a47984dedd602c0aa783"
@@ -22,6 +22,8 @@ class Ioping < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "d215c9fae718ae0a3114e38361728c177e3d842db90b61f596d7b835041f3cd7"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "19e6f04bd51ce45365b256877f1b894023415a07f8966bab528c9eeba9feacb9"
   end
+
+  deny_network_access!
 
   def install
     system "make"

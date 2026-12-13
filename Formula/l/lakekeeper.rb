@@ -1,18 +1,18 @@
 class Lakekeeper < Formula
   desc "Apache Iceberg REST Catalog"
   homepage "https://docs.lakekeeper.io"
-  url "https://github.com/lakekeeper/lakekeeper/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "8d8e0bd868aa718d1a0e10d1d2ce6ab6dde363ecaf781ab25c512e67ce895e67"
+  url "https://github.com/lakekeeper/lakekeeper/archive/refs/tags/v0.15.3.tar.gz"
+  sha256 "57c97268ee65e7ff88ac0f98ddd536c10c221e67f89d880c3d12b6bb1939c455"
   license "Apache-2.0"
   head "https://github.com/lakekeeper/lakekeeper.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f88b7df3859dcf2260548deb5b0d1eadf927c690c337888db7ade58949be9ed4"
-    sha256 cellar: :any, arm64_golden_gate: "670d579105e528ae2a378100d099cfa6eb1bdffd621511f466c9a5df8a8230cc"
-    sha256 cellar: :any, arm64_tahoe:       "42a6633dc8a60f166b2d6766a1cd0787092a92bb0b567c2fc682ac91d34d5460"
-    sha256 cellar: :any, arm64_sequoia:     "9c8e736fde43dad0f93174e5a0f2024e3cd93d2b3608c7ac962c485195ffb955"
-    sha256 cellar: :any, arm64_linux:       "f5f90265e4afefab1d4035df18cef765f724ab9651619d459b0aad40f2d3a36e"
-    sha256 cellar: :any, x86_64_linux:      "536c222737d9a45201215948e15dcd5306e34b132fa56a373fbb2d8e5027f268"
+    manifest_sha256 "d8ec2de872fd4f02bd1f1c101e9d1f8b04bd414c9b5b629107dd026f70ebacf1"
+    sha256 cellar: :any, arm64_golden_gate: "cf898c81d6b49daa2bb204e91e9a07176f9acec06004fe89c3833ca63a422457"
+    sha256 cellar: :any, arm64_tahoe:       "67f9fd66b1db14d143faac6418b5939e628291e4b1dbe1eb3b1b6431c753d0f8"
+    sha256 cellar: :any, arm64_sequoia:     "155a3746ac48209d3a94816696bc97130f8dbb82ef4cb4393065432615badf0a"
+    sha256 cellar: :any, arm64_linux:       "cf2c48ca9d4ea97de821fb12562c6f8e8a83b1cbe1bd8776e8605f156ec52dcb"
+    sha256 cellar: :any, x86_64_linux:      "6cefcfaaba848006237782e17c5caf0761d5431722f754551fe9e82b22e6fb07"
   end
 
   depends_on "cmake" => :build

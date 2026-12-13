@@ -12,7 +12,7 @@ class Manim < Formula
   no_autobump! because: "`update-python-resources` cannot determine dependencies"
 
   bottle do
-    manifest_sha256 "aee8ccc9db6930be12e797ec913b889eb3a943c66e11d79a1cf87b79bc97abc1"
+    manifest_sha256 "4f73cb5d8124f3925719a33b39b6f753f4bd3a6fbb7b2ad4a0fc818967188792"
     sha256 cellar: :any, arm64_golden_gate: "1a5ce42ae6a657afe9231c976ba93627159405d375dd133cb9a4f4ab7b55851a"
     sha256 cellar: :any, arm64_tahoe:       "db6b335419741ed8aac15dbbddb8e904d1a4bce2c33092bb848950f3ab63291a"
     sha256 cellar: :any, arm64_sequoia:     "4bb6fd1df6d9e2aba038ae69e5782dbcb9a50acd1ae7de20e4e904c653edefd9"
@@ -208,6 +208,8 @@ class Manim < Formula
     url "https://files.pythonhosted.org/packages/db/7d/7f3d619e951c88ed75c6037b246ddcf2d322812ee8ea189be89511721d54/watchdog-6.0.0.tar.gz"
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
   end
+
+  allow_network_access! :build
 
   def install
     if OS.mac?

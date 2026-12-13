@@ -6,11 +6,13 @@ class DockerfileLanguageServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4d0e031e2062e05c827f6fa5ed0e6899e0a47a73de327003d6d29db3c022c82a"
+    manifest_sha256 "b80593e1ed838468ce50f06a96dbac8f8d79e60d65fe89137469fd9bef2769db"
     sha256 cellar: :any_skip_relocation, all: "7e63595a7c55824a185f84aeef01ba0c0ad797c217fcbabd23a0990614ff7795"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

@@ -7,7 +7,7 @@ class Aerc < Formula
   head "https://git.sr.ht/~rjarry/aerc", branch: "master"
 
   bottle do
-    manifest_sha256 "3b73825ac6a78200b5929d5e7b70fda99738688270a459a50d2f009f4af23fa8"
+    manifest_sha256 "8b6011768e252b34bfb4d61bd70b4c30ee949b646c008cc9191563e716a919bc"
     sha256 arm64_golden_gate: "2cf415d0082b553a66f6d8ce374f0187255a2685fb7aaa20d0304b99f2bc79fd"
     sha256 arm64_tahoe:       "99cf4432f2931d44ae031f100a8e54ffd6b6d0b16f7a8afe464ef69438e61f6a"
     sha256 arm64_sequoia:     "5ecd557bf90d19e839979b2a6ebcc6146d6a5f7aed92b375b17f059d9bb9ea82"

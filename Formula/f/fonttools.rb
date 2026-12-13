@@ -9,7 +9,7 @@ class Fonttools < Formula
   head "https://github.com/fonttools/fonttools.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6ddbe01fed1c0dbac14723a8ccd928a5abb4a746a28c378690351f7016c1d3e1"
+    manifest_sha256 "df9a85677a7f437ab6e0c71eaa4f01e40ae359dfda8c95f1fc8e914f1b20b9e0"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40416ec5a9685137b460bf41f3e85b1d620530dd9e6483bd15fdf1d885ec7396"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f465a1ab6fd74e9592de39158112ae782d953295e597cf359d816caa310662ea"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36b90fc365b79d50a8dcf18732fb132dc15b112771697cdcf2f466e19a357c85"
@@ -38,6 +38,8 @@ class Fonttools < Formula
     url "https://files.pythonhosted.org/packages/74/21/3b6af43a663b22b00e738bb0642931a2579e15da6852613d56c6aa535d28/zopfli-0.4.3.tar.gz"
     sha256 "d3a50f91a13cea9bafe025de8fd87a005eb26de02a4f0c193127ddbf23ac8ebe"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

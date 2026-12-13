@@ -8,7 +8,7 @@ class Qjson < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "42d24553db00ccdb365e6259c84b90eb94e88942947a76e5934355aa25d23cfb"
+    manifest_sha256 "562c67d83e760f4608df0eab76770b498e9b3e1104552d945742c764840969e2"
     sha256 cellar: :any,                 arm64_golden_gate: "28caf07e5c18fea680fd4a3cdfde12ac218223cb24f392223aceb9314371ba70"
     sha256 cellar: :any,                 arm64_tahoe:       "0e477768711d2b9e0aca6455293f497e860e54455b2eb4fbf7fbfec1ad3754ba"
     sha256 cellar: :any,                 arm64_sequoia:     "d2d3a43592241e2217ea2508fa0ac418058d95d774f5d9fac89cbfe6ec031af0"
@@ -30,6 +30,8 @@ class Qjson < Formula
 
   depends_on "cmake" => :build
   depends_on "qt@5" # Qt6 issue: https://github.com/flavio/qjson/issues/122
+
+  deny_network_access!
 
   def install
     # Workaround to build with CMake 4

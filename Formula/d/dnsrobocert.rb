@@ -370,6 +370,8 @@ class Dnsrobocert < Formula
     sha256 "99d5059f92f721020998695fd9c85289ccb03ec5a2398ad49c6dbe43f19cfb94"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end

@@ -7,7 +7,7 @@ class Act < Formula
   head "https://github.com/nektos/act.git", branch: "main"
 
   bottle do
-    manifest_sha256 "abf13eabc5ebdb9bccb30692a9739269eb99a21f552ada8ec7bd3f0168f2ffad"
+    manifest_sha256 "2734e0f6e71aadd5923651385923ec137cb36a82742756f4f5278ac562eb013f"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "566e93d083f933aa4dee9c48fb91d71e684e655550f197b4b8631f8332ac3a03"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "54e1c0ec76c032aef7413523785006cc0828572431894af7340a3945d566ff6f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c22154f9e4f20c3af6cccc49ed89c1e432497f95d1700499442a6713b7878329"

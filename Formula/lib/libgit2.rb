@@ -14,7 +14,7 @@ class Libgit2 < Formula
   end
 
   bottle do
-    manifest_sha256 "a8d4947d5217dadb60997ddf0791a697daf0acbd2fa991e2f43d8179f7d07eea"
+    manifest_sha256 "50406edbddc6c41c2a0515a2ecb63e802c80c7f5fa1e115f612db1dedd6e91eb"
     sha256 cellar: :any, arm64_golden_gate: "ac8302a353e99e2363bade101a3c06ea9e505c0f9016d98763b912326bd6069e"
     sha256 cellar: :any, arm64_tahoe:       "07b2c990cdbe02cbe2106a73ed4edc78b203e840f3e0871ef17a7d7726120ecf"
     sha256 cellar: :any, arm64_sequoia:     "112875d4c14206bf4e7a771d5e0ff6d883d6815fb9c4164a666242a2031b0928"

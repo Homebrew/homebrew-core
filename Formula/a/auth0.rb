@@ -1,18 +1,18 @@
 class Auth0 < Formula
   desc "Build, manage and test your Auth0 integrations from the command-line"
   homepage "https://auth0.github.io/auth0-cli"
-  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.40.0.tar.gz"
-  sha256 "c7b060e6290bfca852a3069961dfe3abffd7e5e5fcc4e92791b39c663a867473"
+  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.41.0.tar.gz"
+  sha256 "40cd6fdd7008bac1b2987cd126513f976b8a51edcf3a24d09be32dd263e81ead"
   license "MIT"
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6ab9f8b914a943d6caed78b1ee3bb93076dc0a6065c9b65c22aa7d9121d17e2a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "90b21b1fd26c57fcc1dafa20729bdd4010ee5e1ed87eefb433811b225df79171"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "90b21b1fd26c57fcc1dafa20729bdd4010ee5e1ed87eefb433811b225df79171"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "90b21b1fd26c57fcc1dafa20729bdd4010ee5e1ed87eefb433811b225df79171"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c980621b7277bd1cf65cf7003b66dadc7e47800d25e6931535472c7ac0384b3f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "861c37aea85a0e7de42c133abe4b18cf5963ef283aaa703111a6ac5b07ba3307"
+    manifest_sha256 "e2908db2563af97467355c2dd0e16ac61dbc4d53f6a4ec27e2040ac8a7d7173a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "982da6ceb93177907d1f9019bcdc95316f0449f6fe75da2b9b27f4965c97725b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5162f5b63d27a0c02a26747a8291a6e6d7fc76ad9a46962fb3bc916eab7ae9e3"
   end
 
   depends_on "go" => :build

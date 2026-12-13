@@ -7,7 +7,7 @@ class ZshGitPrompt < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "3f645767039253d401392e508d0e4d5975a2f83e9bcc5b83d6695c6d7aa2b130"
+    manifest_sha256 "8fa65861caceb7a7d1a9f0af4d2af0d94aeb8baa92c2bdc249339129f2145520"
     sha256 cellar: :any_skip_relocation, all: "a2808fdcf382e27b8cec87840d95e6bbc55b8766a663bc58060b2a6831081bd7"
   end
 

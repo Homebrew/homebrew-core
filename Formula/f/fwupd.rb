@@ -9,7 +9,7 @@ class Fwupd < Formula
   head "https://github.com/fwupd/fwupd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "57c222b4cfb868f2397d73cf49c5198328704bcd358a0813e79507d3019d8b6e"
+    manifest_sha256 "4332c817cb68e931a8c24554133ac0a61747b9b485aa48add36d9a3a4425d9d8"
     sha256 arm64_golden_gate: "e4fd71b1c53999fdeb720ecc39a6c6d06da841691e41f09e06b9e8a6616c77bc"
     sha256 arm64_tahoe:       "470ab3b92d3c0c6c6b8ff277b46822bcae2c84ce714a6c4176c253d2dd43656f"
     sha256 arm64_sequoia:     "8a99217b06ab51d145bcb532bfeb3374b67d2f519600d87f9f461991f569db2d"
@@ -59,6 +59,8 @@ class Fwupd < Formula
     url "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz"
     sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
+
+  allow_network_access! :build
 
   def install
     venv = virtualenv_create(buildpath/"venv", python3)

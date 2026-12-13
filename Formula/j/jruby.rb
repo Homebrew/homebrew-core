@@ -11,7 +11,7 @@ class Jruby < Formula
   end
 
   bottle do
-    manifest_sha256 "f7e3eeef781e16392aefa1703bfdc69d8de17872fa02facd6040892e27981bda"
+    manifest_sha256 "7f7fc1f06c06c8a888aa3d9567e54db38290bda804fbf01028b0779aa3b4276d"
     sha256 cellar: :any, arm64_golden_gate: "6a1f63f649053b7df5651a028000ea45bcf54c5100ce0feb56286261e88964bc"
     sha256 cellar: :any, arm64_tahoe:       "fa6ee8434741da5f04281c5ddc032da598dde735dc90a1f78561dc5e4689d0bb"
     sha256 cellar: :any, arm64_sequoia:     "02f0a689f9ce1d3d5b15a2359f61b663ee884818fad93d7bc8552ff34efc18ad"

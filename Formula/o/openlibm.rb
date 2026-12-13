@@ -7,7 +7,7 @@ class Openlibm < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "c38091e2c33dbe85e22f86df23d3254620f04b5651a802c8fa03dade5c876c0b"
+    manifest_sha256 "87b40180f5dbbeff7587c3d6828a2ecc722e88a9565e857e04eb8a7cac87fd00"
     sha256 cellar: :any, arm64_golden_gate: "00ac0e24b2cebd94903caf33e0726cd32134bddd943b3412403f3b8e287bc91a"
     sha256 cellar: :any, arm64_tahoe:       "609b5d04e458eefa10f8db06a8b93c4abe876ee8165b0ed3bc4e4917be80ee9a"
     sha256 cellar: :any, arm64_sequoia:     "0af5df82bd1ba0f2aff8ab11de68706bc4c64a921625a1c5203361b332845293"
@@ -15,6 +15,8 @@ class Openlibm < Formula
     sha256 cellar: :any, arm64_linux:       "0dfb4f0544a19cbbfcf1f29fba79ee6103cd393810da14048188cf47ab075da2"
     sha256 cellar: :any, x86_64_linux:      "4924638ac4d74c1e4717d843e6132ac4b37f3a88fcf99f9a5c2f79946b89e5b7"
   end
+
+  deny_network_access!
 
   def install
     lib.mkpath

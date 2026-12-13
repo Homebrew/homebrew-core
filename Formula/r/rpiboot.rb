@@ -14,7 +14,7 @@ class Rpiboot < Formula
   end
 
   bottle do
-    manifest_sha256 "a8fb729a39595ec5b003519df6f8597bc650a7384d3e24e436e12e6866e41d02"
+    manifest_sha256 "14d8aba936554cfa2507eef85291c750c632fc86a77fd0b18248bd9eaff6442d"
     sha256 arm64_golden_gate: "3a21198e53d74e8df2817a368ed5108c34e7da7affdc5534bb0c4f9f695eab2b"
     sha256 arm64_tahoe:       "b2d1bc799da34dd5244b9d9b806dc9e53ce9d15ad50c1d6218b016d9a387092c"
     sha256 arm64_sequoia:     "3130dd6a91d96a767cfbb4a3a509008c1898a38924a36a9a1cc16632aaa7b1ed"

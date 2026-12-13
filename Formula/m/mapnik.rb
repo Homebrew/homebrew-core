@@ -12,7 +12,7 @@ class Mapnik < Formula
   end
 
   bottle do
-    manifest_sha256 "21266a094ae7dc37618a54baba881ee5afef0a7dca0619b7b79e1f122496e628"
+    manifest_sha256 "3db6b32ceb2823a71334c9e0313f39fb9fb8e6aa4ba682508e1948f06a8a165c"
     sha256 cellar: :any, arm64_golden_gate: "55f7ae87eb48214cc12635c7d99a9ed9052b9b92dd54cb8ae5e3b71c6a8da379"
     sha256 cellar: :any, arm64_tahoe:       "fc436f9a8b4087c25f6821556c167cfea515c54b44d72fc8829a2f50243e58cd"
     sha256 cellar: :any, arm64_sequoia:     "eaf18f21f130e0a06839b1863648615571c405d59ad60ef1beb9182a850a83c4"

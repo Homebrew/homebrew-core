@@ -1,8 +1,8 @@
 class Open62541 < Formula
   desc "Open source implementation of OPC UA"
   homepage "https://open62541.org/"
-  url "https://github.com/open62541/open62541/archive/refs/tags/v1.5.10.tar.gz"
-  sha256 "b05e47734e2e39c0b00511ed6dc22e71f1b5bf7864b86280653a5128d171c0ed"
+  url "https://github.com/open62541/open62541/archive/refs/tags/v1.5.11.tar.gz"
+  sha256 "b7832a15e941e70f8e48475c2c6fbcaf8d82ff888822f7fce73177f3ad721f7d"
   license "MPL-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Open62541 < Formula
   end
 
   bottle do
-    manifest_sha256 "0fe70b111de839a1be8df2f05822b102b6bb8988a4b22349fa769b6ae4ceb9a0"
-    sha256 cellar: :any, arm64_golden_gate: "a7e488894024291fbeb7b237c20880de221fa16e83cf97e0f34d040033319506"
-    sha256 cellar: :any, arm64_tahoe:       "e4cb43a2125bcf5042b26595a3ab7f5ef6e271b3cd86d55b2a56cd3400c04e64"
-    sha256 cellar: :any, arm64_sequoia:     "48d7223a4739e083d61d23ca8435415ca4fcab2a0502c2af40c1405c478e5625"
-    sha256 cellar: :any, arm64_linux:       "a63d66b00b2e6fcd5c8f986359a2b4ad6ed01ee425c5f43dbb2eb029cdc151eb"
-    sha256 cellar: :any, x86_64_linux:      "e72117e6c3093a40797436a8a60581c2e85e40fdc2d2ffbb6bc619eb9ba62538"
+    manifest_sha256 "cab4061a9efe70c3d1840f9c2b74e1b4c10708e98efdd2cf3e08e07e1d22beca"
+    sha256 cellar: :any, arm64_golden_gate: "0a861e599627bb09a7954fcbe43b58a5856a694889777b3412c638a6b0682d5b"
+    sha256 cellar: :any, arm64_tahoe:       "567d5e0551640841cdf6398b06a5a22362052dbe2952eae945244c75d266be83"
+    sha256 cellar: :any, arm64_sequoia:     "e823a1a53975d4372961cd851285dee8c61b734f5674c767e993e94f195d773a"
+    sha256 cellar: :any, arm64_linux:       "be086557df3de9612a0dc23d3afe7285ea44b2710ddc15ca9bf1de38f8c24bcf"
+    sha256 cellar: :any, x86_64_linux:      "f882f38e67185bfbba37dacff894365c7ae1cefd79ffc20ee84e5755a0c51980"
   end
 
   depends_on "cmake" => :build

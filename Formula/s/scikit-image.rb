@@ -10,7 +10,7 @@ class ScikitImage < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "eda385d07e5c2b9c72a33ab7d8cc9cd077187fa761e2b13cbbc5b388aa9c1b4c"
+    manifest_sha256 "78b35500d4c5b6b0d1b778069653e655de2904407bbfb97c33cbc32ea4a7d2cb"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96d3e25bb4d214ca64001bc26309236a605b708444cdf8d59b04ded274d91403"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf69dbdc8ef6157756a37c2ba6746ca6ac2af13a6f067e606a62537418673c95"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e351e9fdedaec1f60926ee273c6dd492f2654d5ef21cbe2a7e496cc3d7baee1"
@@ -56,6 +56,8 @@ class ScikitImage < Formula
     url "https://files.pythonhosted.org/packages/31/b9/4253513a66f0a836ec3a5104266cf73f7812bfbbcda9d87d8c0e93b28293/tifffile-2025.12.12.tar.gz"
     sha256 "97e11fd6b1d8dc971896a098c841d9cd4e6eb958ac040dd6fb8b332c3f7288b6"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

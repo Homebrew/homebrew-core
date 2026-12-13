@@ -1,8 +1,8 @@
 class Ktlint < Formula
   desc "Anti-bikeshedding Kotlin linter with built-in formatter"
   homepage "https://ktlint.github.io/"
-  url "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-  sha256 "3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
+  url "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+  sha256 "e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
   license "MIT"
 
   livecheck do
@@ -11,8 +11,8 @@ class Ktlint < Formula
   end
 
   bottle do
-    manifest_sha256 "22ed4a2d46a8f11a7130351a792de6c2b6629d64d96d0372688666035f3af520"
-    sha256 cellar: :any_skip_relocation, all: "6ceb6042ff9dd6daab3eb7bb071ecca7c5227ab327a11e4a7e8bddcea27f029f"
+    manifest_sha256 "a48fad5327ed000328d951d9743d07132938d01b855471dbb2d3767a67e3cc39"
+    sha256 cellar: :any_skip_relocation, all: "a4635f8ed010323f5ac2c443d2b81a83136a6535685d00a63eaee5ea3b6140d1"
   end
 
   depends_on "openjdk"

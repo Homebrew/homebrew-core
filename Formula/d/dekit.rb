@@ -7,7 +7,7 @@ class Dekit < Formula
   head "https://github.com/pvolok/dekit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "07b53d235357ad2d3e248aebc4133476b7a38c13c63b570cc450bcca47de6e8b"
+    manifest_sha256 "36d468edd2638cc7e6faef9908da3bdccbf98eede9a3e963a794a06100c6ec4b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "277530471f609ed7acfd18da643a8e31a42cbd43435fba090e9ba05514c6be71"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "773273d1aec6f897a85fdaa178457f1a158b456815468dce33c7e581d01a745f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "22cd3f597d4be2ff292e6242a5f41476b2d6a280d441d9bc2427f116f061c7a5"

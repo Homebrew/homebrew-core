@@ -15,7 +15,7 @@ class NetSnmp < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "41cbd8c525e3a06d93c0ed0b0bcaf2da17343b026bd4ce31427b55ed9bc2d953"
+    manifest_sha256 "11ff9a0ce32fe2f88f43f049128aa8cf03015155bffdaf82662b1e6ad36a0874"
     sha256 arm64_golden_gate: "032c17b11585c711bd7a76174e77e5ab795792ae67be3f493d0e4ed4b8c7a774"
     sha256 arm64_tahoe:       "1121533b1d075028eeb7e0734b51493c690d58e460f6ae09a58e19d192459af0"
     sha256 arm64_sequoia:     "a26da42979d7ed30a33cca21c09b1b0482a273f496796b65a60b029cd923ff5b"

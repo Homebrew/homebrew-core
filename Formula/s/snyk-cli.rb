@@ -6,7 +6,7 @@ class SnykCli < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "71b45ebe6d631ec066ad45175cdfcec4b779d9007d7f7fafdbc46bc0fa80a1f9"
+    manifest_sha256 "3d6f2d971e4cc8ff125bccce9f71260ecbc3963c3c1619718d5593d97933da28"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b640c0b7c7abe6bdaf23f831fa76e193020d3104e8e1480e7ad4824b46f840a0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b640c0b7c7abe6bdaf23f831fa76e193020d3104e8e1480e7ad4824b46f840a0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b640c0b7c7abe6bdaf23f831fa76e193020d3104e8e1480e7ad4824b46f840a0"

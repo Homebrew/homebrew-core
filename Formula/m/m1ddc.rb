@@ -16,6 +16,8 @@ class M1ddc < Formula
   depends_on arch: :arm64
   depends_on macos: :monterey
 
+  deny_network_access!
+
   def install
     system "make"
     bin.install "m1ddc"

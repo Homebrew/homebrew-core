@@ -9,7 +9,7 @@ class Mpremote < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "fb692da71022a0dcd9bb0ff8dbc3b96e58c43728a026f4e3a574ff29bf4c61b5"
+    manifest_sha256 "057057b158b66eaf674ef6284be52cc5d1e6100dea5ea8073258e954ccfbf371"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "473071f1fc70e954d08258b295f52826843cbdafed173d79bc4c3d269d0a2491"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "473071f1fc70e954d08258b295f52826843cbdafed173d79bc4c3d269d0a2491"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "473071f1fc70e954d08258b295f52826843cbdafed173d79bc4c3d269d0a2491"
@@ -28,6 +28,8 @@ class Mpremote < Formula
     url "https://files.pythonhosted.org/packages/1e/7d/ae3f0a63f41e4d2f6cb66a5b57197850f919f59e558159a4dd3a818f5082/pyserial-3.5.tar.gz"
     sha256 "3c77e014170dfffbd816e6ffc205e9842efb10be9f58ec16d3e8675b4925cddb"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

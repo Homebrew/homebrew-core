@@ -6,7 +6,7 @@ class Biber < Formula
   license "Artistic-2.0"
 
   bottle do
-    manifest_sha256 "8609c8e90c30e8899c9b391487a76c49e709fd6e0a6537a722a9b6de581c2d5a"
+    manifest_sha256 "55850e13ed5832d2856a9d389f99b912834c1320aab0caeaee39dedfe475ac82"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d9a3cba9db29ad95cae461d4e8fe02b732e648ea7e01251eda1c3a9596abbcf"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75c133405e7e717fa4dee77575a1a3c4fe4ceccfef3997c158ad9da16d1de6a5"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78ccad946b1fb529635334c3c0471f7edd65ab4864d2b43ed6eec66ad65ba57b"

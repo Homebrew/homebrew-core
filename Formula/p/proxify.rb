@@ -18,7 +18,7 @@ class Proxify < Formula
   end
 
   bottle do
-    manifest_sha256 "2da286c4d10ae8dc282217e674f3e1111a1e6f1e0c8232acd41eb460963fd506"
+    manifest_sha256 "8c56704a167808f9eb94ded6be4d0073104f1dc55a61400994a85fe2d029f50e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be2ee187f746d136f5e3a9171a7fb6cc4a2772bb47f0786a9c83042613880a4e"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34dec2b71f029c5f2775a2ccbc203f6bc4ae07caaf22fcdb69233c69fe13d0bc"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04a2742661f9f87e11595a0c1f3cf0946609366143e84b99f46580c1d38248fa"

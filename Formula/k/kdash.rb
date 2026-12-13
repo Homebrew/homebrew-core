@@ -7,7 +7,7 @@ class Kdash < Formula
   head "https://github.com/kdash-rs/kdash.git", branch: "main"
 
   bottle do
-    manifest_sha256 "91a1fd7e8c5625ca0ea4e21d96827c82cfa5316f2f8a9e4191e72b6a50207c07"
+    manifest_sha256 "8147b5979c591262c47caf0e659ec59ba4cd0528785ab25baba387c6b82b5f90"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c23341efb041194a26eba041100b4b3596f019b1156be1d905bbac735a2fe70"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c1bc548851c885138af35dd447c7dedb523e4fa8e12d4738a7fddc9624c955e"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae9586f22e9ce5cafd15b2b94e85f65ae5030148704028b78bd3f1743aa76f8e"

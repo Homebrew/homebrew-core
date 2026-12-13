@@ -18,7 +18,7 @@ class Prestodb < Formula
   end
 
   bottle do
-    manifest_sha256 "a08708b322b81262c90f8bba218c48d28fc7b9e8281cc26ba50539d0c9c0501d"
+    manifest_sha256 "a3ddb154a9d2902062d9416aab9e7e10d24022a2788dacb44d78c20a28414124"
     sha256 cellar: :any_skip_relocation, all: "81257ae1aedb37811384c1d42cbfe1d2e6b78946e7b91222a5452bbd35b39c7c"
   end
 
@@ -111,17 +111,15 @@ class Prestodb < Formula
     cp libexec/"etc/config.properties", config
     inreplace config, "8080", port.to_s
     output_log = testpath/"output.log"
-    server = spawn(bin/"presto-server", "--verbose", "--data-dir", testpath, "--config", config, "run",
-                   [:out, :err] => output_log.to_s)
-    sleep 60
-    if OS.mac?
-      # Server doesn't properly start up in macOS sandbox so just check if initial startup logs show up
-      assert_match "com.facebook.presto.server.PrestoServer", output_log.read
-    else
-      assert_match '"active"', shell_output("#{bin}/presto --debug --server localhost:#{port} --execute '#{query}'")
+    with_test_process(bin/"presto-server", "--verbose", "--data-dir", testpath, "--config", config, "run",
+                      [:out, :err] => output_log.to_s) do
+      sleep 60
+      if OS.mac?
+        # Server doesn't properly start up in macOS sandbox so just check if initial startup logs show up
+        assert_match "com.facebook.presto.server.PrestoServer", output_log.read
+      else
+        assert_match '"active"', shell_output("#{bin}/presto --debug --server localhost:#{port} --execute '#{query}'")
+      end
     end
-  ensure
-    Process.kill("TERM", server)
-    Process.wait server
   end
 end

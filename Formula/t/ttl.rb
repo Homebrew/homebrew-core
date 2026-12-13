@@ -1,19 +1,19 @@
 class Ttl < Formula
   desc "Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment"
   homepage "https://github.com/lance0/ttl"
-  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.1.tar.gz"
-  sha256 "d40b3982332a72cf2101b24e97020bef276c91c4bdafad65f2d212e31df4a2d5"
+  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.2.tar.gz"
+  sha256 "8e14952e2e1de73a2fd58a717aed6549a952ae10aa270f4aee1e8d12a252d581"
   license "MIT"
 
   head "https://github.com/lance0/ttl.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d2b26305baa37667996cf95e348ac9f8d165b52009198413c318774574a4b211"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3036a5169168067ee36db97d7878c7a19c2c887847d521a2c83c92a162600494"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42cd354b1c24fc647f619c3ac392c2bbb5fe2fd41cfb3ebe6aa3c0ff014aa5be"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "895bcf27e1ed7c0119791ced9b8d2cb1acd5dcdf11970ea8fcb4e8a57d79f63c"
-    sha256 cellar: :any,                 arm64_linux:       "9446d51cf6bc38c7a068741e2b512db19b2717c904052a4eba245698caa1d7ef"
-    sha256 cellar: :any,                 x86_64_linux:      "aac91d876bae575bb37d5181a0ff4a7015b25e16d213a06c14cf4faa02cce7e5"
+    manifest_sha256 "4924a5b062905a2d211e61139fa092d0a051cd754ed6338cf60ab26a3ac2b130"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "080c959d7883454bf0032ffea2848274b2dafe3cfa39276b258ac995d564780b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "87a6a232fd546c3e43bf33379426542f050359a571c2a49faea8a9f533dd084b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcfe59908c6e9a8de1e20eb3a44f72fa4ff4beec7ee4f0d694d8bf6deed57deb"
+    sha256 cellar: :any,                 arm64_linux:       "c13507034b92fa6503d04a3916739e7f5ea490ee90927b63fa76aaf250ac32e6"
+    sha256 cellar: :any,                 x86_64_linux:      "d31fbc230a693a3f43ced0bd6dfe39e9f078c3aa83e39d6b864a8149f52c48f0"
   end
 
   depends_on "rust" => :build

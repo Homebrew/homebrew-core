@@ -6,7 +6,7 @@ class Templ < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "54ac6695d918ee66b586d12ce8a092b8ee6d10c128a8814ac964c2c336d0c5e9"
+    manifest_sha256 "db930d345da306e75753811d526a9139daa2ea9051eb73adc777aca8338d6f4e"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f477fade0e1ab89ea6cfb55707c00d142172bd32aadddad09d84e6ee21fc8582"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f477fade0e1ab89ea6cfb55707c00d142172bd32aadddad09d84e6ee21fc8582"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f477fade0e1ab89ea6cfb55707c00d142172bd32aadddad09d84e6ee21fc8582"

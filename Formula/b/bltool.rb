@@ -7,7 +7,7 @@ class Bltool < Formula
 
   bottle do
     rebuild 3
-    manifest_sha256 "853e9563ec25d7b592c497c5f4367e3dac02ae8c08aeb5c02c53e95744d3a094"
+    manifest_sha256 "ea35da172a5b842ee5be829ec228ff209fbc45e2172b8e41ec649d73e7191f53"
     sha256 cellar: :any_skip_relocation, all: "38e264bd60bf4b148e995892e1b4e9d24d5285123affa688ee364a1bcb16a6b2"
   end
 

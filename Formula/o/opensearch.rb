@@ -8,7 +8,7 @@ class Opensearch < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ed579ada51cd9db8955fd65846006b1308bc9ad18a568aba974199fdb398d650"
+    manifest_sha256 "f24ac1e31001dd225799a4b8275042fd5186dda8675b69d4c5bc828ae504a4f6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5e966d1dc0af2e08d7e5ffd25cf3786103f23e87fb22aedf4629364d30a2daa"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d65215427f7732e51a418f704de7cae35f2a4a62ecbca3b0e3689f81b125363"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2aec53381ea372fe440bd82537e894c59d852a1a644f283e9a97712db437a90a"

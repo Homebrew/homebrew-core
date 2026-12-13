@@ -6,7 +6,7 @@ class Oxvg < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "64b3da6457554fa0781e071ac08d382c2858b2eb85ded904b9b6549d3c7c6ca6"
+    manifest_sha256 "302bd1e024a68d4023d73b51a39bdca07e0ee11167bf8f8805970963e3b683fe"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33d9b9d1fdca9db0a98a11364a34a9097cedc37d73efb2db68d143ede1850a6f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4558c0911c6064e185015f55134fa71b747170bb6d87e5c51859bc05c5717b7c"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed425126fd2b021155b97455f5119d4e3ad45ec10d75aaa14a20cfe50cf92211"

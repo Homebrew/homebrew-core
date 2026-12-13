@@ -7,7 +7,7 @@ class Rubocop < Formula
   head "https://github.com/rubocop/rubocop.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d7bf7c725faa3e7b19e9f87143354bc41d9e53f4984718e95fbf91a6a85c2328"
+    manifest_sha256 "98ae5644bc36e16f27c4a1351758152763bd99ea34e8af0838a5fbb3987b6089"
     sha256 cellar: :any, arm64_golden_gate: "58192266dfd8e5fce07fdee54280ab9606d657486b567f186438f5b85a2659f4"
     sha256 cellar: :any, arm64_tahoe:       "57d88a6e3ffc9aa98b50d1851aefef73bc18941bf0256f0a9ee154d5e61541cf"
     sha256 cellar: :any, arm64_sequoia:     "5229406fe2b067484b0d556b7d699dc7271181de859199a0781ac6fbfc50b33e"

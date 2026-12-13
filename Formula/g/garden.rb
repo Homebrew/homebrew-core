@@ -7,7 +7,7 @@ class Garden < Formula
   head "https://github.com/garden-rs/garden.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f9dea8d2e3c0838e2171a97a0192f802d8c7f3944c90c1f1be98a99ad374dd52"
+    manifest_sha256 "76c6f1a486701f4c0a3fb343f3793e8ffcb0b58f055157156d6bfe1e4e46ff96"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "740639240bd5ef109e9dc8f74e4affbfb1acee01acd70ff9ca3f86865c00ce65"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50d97e80870c0e9a46bf633b8090bbf572670aacd824a03bdb28b89c9417a4c4"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01464f95040b194fe3e2d8a506eb5d051655d4156696d3c77f8f991ea7b9ffdd"

@@ -15,7 +15,7 @@ class Corsixth < Formula
   end
 
   bottle do
-    manifest_sha256 "5d5c3c70e5a6ac459686c9057684ec111584db871a951ffc1ef95e0277dd803e"
+    manifest_sha256 "54cd6d1eb9f42a2def9f2f81c1bc47004c96655e4c8208026b6ac9e4ca638604"
     sha256 arm64_golden_gate: "ffa8183fcbf6dde5cdfcfd5159450310493004f2f9ea53f9c40fe6906cba830b"
     sha256 arm64_tahoe:       "9e7e67bf20a753e7fe06a0adc875a1be446fd7c25e80eb12e3358d93db5c4a2d"
     sha256 arm64_sequoia:     "17e8b42e4ffb995f5bfaed76e63239df6621d9432d14e452d5bccd4288d38047"

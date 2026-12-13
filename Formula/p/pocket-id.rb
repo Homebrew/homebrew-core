@@ -1,18 +1,19 @@
 class PocketId < Formula
   desc "Open-source identity provider for secure user authentication"
   homepage "https://pocket-id.org"
-  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v2.19.3.tar.gz"
-  sha256 "ee2525db7061b355deb5f12eb6c15465faf7e7b5fffd7b9915919d40cd8af54c"
+  url "https://github.com/pocket-id/pocket-id/archive/refs/tags/v3.0.0.tar.gz"
+  sha256 "6f4e86c9920fa4955217a375a1e0d0f1ecbacca5c14f3a233ae4fa236d2ef9c8"
   license "BSD-2-Clause"
   head "https://github.com/pocket-id/pocket-id.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9b9e6976b01dc723db70c5dc9fca8977750314c81a45f5515d957d9fa4e9f849"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5db29c8746544f321bdc6585df7990d3b60e0849081520e8bc2e28b4c1a7e46d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "583c06c29a31e14b392d23ac187981714d70f65871d3769de8b23ce502125f65"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eafec707e4c3c59dca51c914bebd1689dd39491a003b6ea7b77862f09e7c5253"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "31797edb1c574bee13b7c2df24ad7f841b40381f731ef6c15decd2aecc33f539"
-    sha256 cellar: :any,                 x86_64_linux:      "2657b1afe6f5ef987ebb10201902d69747e897a49f8003f6be043c195959a211"
+    rebuild 1
+    manifest_sha256 "be9c2fd0c189315b56a328dc6f302540e8310b7327204f8cc66a8ba3b4109efd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9f502dd573d49b7a098c2bea1c89581f3fb366f04222613062237da6cffadac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "933ea3b8c89764734665199f4a5a69cd71bcb20a7865dabce1414c21a654c51a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de32bca09618006d654552d028f02967d5f9a6803c7e8cb0743d01d9a0a73350"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b103b4269b403700854cc8d89d3cb9590b2b393448ffaeafaf2ed88d15d732a"
+    sha256 cellar: :any,                 x86_64_linux:      "45f33ed04b51e8578baed0104e2ddbe5188a439c1f1997e9e39d9886abd7f5cb"
   end
 
   depends_on "go" => :build
@@ -28,7 +29,9 @@ class PocketId < Formula
 
   def install
     system "pnpm", "with", "current", "--dir", "frontend", "run", "build"
-    system "go", "build", "-C", "backend/cmd", *std_go_args(output: bin/"pocket-id")
+
+    ldflags = "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=#{version}"
+    system "go", "build", "-C", "backend/cmd", *std_go_args(ldflags:)
   end
 
   service do
@@ -40,12 +43,14 @@ class PocketId < Formula
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/pocket-id version")
+
     port = free_port
-    (testpath/"test.db").write ""
+    (testpath/"pocket-id.db").write ""
     (testpath/".env").write <<~ENV
       APP_URL=http://localhost:#{port}
       ENCRYPTION_KEY=test-key-for-ci-123456789012345678901234
-      DB_CONNECTION_STRING=#{testpath}/test.db
+      DB_CONNECTION_STRING=#{testpath}
       PORT=#{port}
     ENV
 

@@ -6,13 +6,15 @@ class Pwned < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "61caae8df6896d366ebde1c88512d79060248f381d56a652189cd96100362b29"
+    manifest_sha256 "d879f2aeec38d845c6cab2843d24937bd885a47d0e6d7ac322771cce501e9565"
     sha256 cellar: :any_skip_relocation, all: "9875f2c42b9825b0d0b31b792a2b3effd4de1e5e4c0d9ac7551a60482112073a"
   end
 
   depends_on "node"
 
   conflicts_with "bash-snippets", because: "both install `pwned` binaries"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

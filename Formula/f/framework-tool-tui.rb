@@ -1,14 +1,14 @@
 class FrameworkToolTui < Formula
   desc "TUI for controlling and monitoring Framework Computers hardware"
   homepage "https://github.com/grouzen/framework-tool-tui"
-  url "https://github.com/grouzen/framework-tool-tui/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "1b003d106c594e1ff46f0ee2a5642460c21a585f278be7a5499f7eee6b085800"
+  url "https://github.com/grouzen/framework-tool-tui/archive/refs/tags/v0.10.1.tar.gz"
+  sha256 "009698f132ea60ab834e853e30f68ddedcda74e800acd1516ff9be876e631c80"
   license "MIT"
   head "https://github.com/grouzen/framework-tool-tui.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2c58989d5449141d513d776047b88d28380c62aabc96e0c52e658e47b120dcbb"
-    sha256 cellar: :any, x86_64_linux: "96df4b16cfebefd604fc03b22892ed725763e1169bf1f0226777a32be043d39e"
+    manifest_sha256 "909531da96d1745f8e1850e82dde16e2c09052b4364574d16c4e5cd8941ccf88"
+    sha256 cellar: :any, x86_64_linux: "11f9db2c7f1cda599f3af5a7829d3bd7877c5c01c6b3439c57015ba871e661aa"
   end
 
   depends_on "pkgconf" => :build

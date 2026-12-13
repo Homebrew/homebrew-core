@@ -1,18 +1,18 @@
 class Dependabot < Formula
   desc "Tool for testing and debugging Dependabot update jobs"
   homepage "https://github.com/dependabot/cli"
-  url "https://github.com/dependabot/cli/archive/refs/tags/v1.98.0.tar.gz"
-  sha256 "ba9835fefc45fff9f43a569af2cffc195255b7e9037039d093606ac3c30531f2"
+  url "https://github.com/dependabot/cli/archive/refs/tags/v1.99.0.tar.gz"
+  sha256 "63e13e2d3dec5c50bbf962f844d524cd043602b6dfcf5acce9f6de87285dc267"
   license "MIT"
   head "https://github.com/dependabot/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bd8a73f03f91266fe4f7d4ac87a2e9a52d8df144bf4f7e6f7e6624f0f015932e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ba9b8937bacd22a0fc47e9126a38a4a8a70c8a83d9977e4e7cf1d24b9c4805c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ba9b8937bacd22a0fc47e9126a38a4a8a70c8a83d9977e4e7cf1d24b9c4805c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba9b8937bacd22a0fc47e9126a38a4a8a70c8a83d9977e4e7cf1d24b9c4805c5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0fb07774c302060d11a5e289b04c1898981d1158e1317bc09786e64630eb9a5"
-    sha256 cellar: :any,                 x86_64_linux:      "27e6da73e7c1cb0bcf09da0b9fcb573aa27bcd60c890c37ccd57d9f1a977a9be"
+    manifest_sha256 "c260456f87771b56580a98ec97bf4c00ed07fe5c5ccac3b2b83b872761c9d92b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7fc05be7e9918b9973a4db0594a185593c5580251ba4da19af844ad4ef1121f7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5225474ea017e90c723a1e31d916772222cd09239c30139d6e859231b8f44968"
+    sha256 cellar: :any,                 x86_64_linux:      "a649e462a697dff5fe98efa53b23ea93c39883a05884bb4ff25e799ac9ec906a"
   end
 
   depends_on "go" => :build

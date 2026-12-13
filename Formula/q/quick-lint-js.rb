@@ -8,7 +8,7 @@ class QuickLintJs < Formula
   head "https://github.com/quick-lint/quick-lint-js.git", branch: "master"
 
   bottle do
-    manifest_sha256 "99e44e7f92f39fdc0cb449c8ca02a05451ba04a6150ccc2de46b875c4e856fab"
+    manifest_sha256 "2bd5515bafc4e4455a4d732db7a88ae0f9ca964d7d2aabac235e333a82bbd8a1"
     sha256 cellar: :any, arm64_golden_gate: "97d6b64634177623f8506f79f4aa4c391ef100784113baa0da481f3dbfe0ade7"
     sha256 cellar: :any, arm64_tahoe:       "4681be601d9b3e5f517c245c892b5c60aca5def3ca324755949959cbcf2a2968"
     sha256 cellar: :any, arm64_sequoia:     "d763724a86b6315c6c64f0846b32d334ad1979eb242e5d70d41d89158a74cee6"

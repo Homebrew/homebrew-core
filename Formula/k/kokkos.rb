@@ -13,7 +13,7 @@ class Kokkos < Formula
   end
 
   bottle do
-    manifest_sha256 "a5ddbf0e4eed31827bb624a06c5643d3cf2a18e37972379fbe908c8253ea3f55"
+    manifest_sha256 "5046e0335139a6c23cc756ac6a36f846cf0306a63fb35cd289e031003ec52f06"
     sha256 cellar: :any, arm64_golden_gate: "4077a64565ebe2b1ecda45d2e54bd998341d29f9f3701ce029adac7798324ffb"
     sha256 cellar: :any, arm64_tahoe:       "8971ae5c621c8db1f830771ed3a0f623ac74519973ce2dc7bb79120d847b88e8"
     sha256 cellar: :any, arm64_sequoia:     "1810e5a10733e98eb54eb24b2cb178b30bee57a815acf78a9834c3320fdf86fd"

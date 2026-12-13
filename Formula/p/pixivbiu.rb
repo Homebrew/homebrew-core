@@ -1,8 +1,8 @@
 class Pixivbiu < Formula
   desc "Pixiv client. Easy to search, browse, and download artworks"
   homepage "https://github.com/txperl/PixivBiu"
-  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.1.7.tar.gz"
-  sha256 "eb4cda4dd438ef69d2b7e96a922a29e01c9c24999c2f49eb3359a9ce8e9d90cd"
+  url "https://github.com/txperl/PixivBiu/archive/refs/tags/v3.2.2.tar.gz"
+  sha256 "dc793b33ade7068f22bdbbaca6bf9d31aa5ea977f3309c69469fc69ca664e371"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Pixivbiu < Formula
   end
 
   bottle do
-    manifest_sha256 "89ea53bbeddb61eaa4ecbaaec027d5a463f8e3964a572d4fab6153eb45132cf0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebce7f411901dcfb146d90c02a74d396cd649a3f008c6a0700801eb62518ef6e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a201eb788ce445332735269627c1950a69dc7c28dea6adce25155d2ef2d86bf0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adb08806ce2016c6dccf3907d1cd75d58ede5d63767caaeea3439d79395fb1d9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4cce21c5c9b2502af29f7e1abe0619cc81a423c92233fa79c3e39d94fb8f3878"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b14a3b0881a4aebc5ac453a51288f53ebfcbbcda7916883adfa3346a9a2a0f23"
+    manifest_sha256 "54d0bba9abc8b0ec697f3f05b15628bf0c40f47b77025f5b52e78fa935ec0c58"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "93e7245e16ed90ca5f9c4713f59b8e683b63b08aa10b8f93ca3614b4a1e3a0be"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8254304c37a10097f95bd4f34322dd655fa5391f0be9434aeef342726d1da23"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "78460c2524e117cde2c13d79a47efa45f1f586713089150761d5382a752969ca"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "51f5e6ca6b5dbffaef305a5f19958d409b367d43f214c92d57059136c2e2591d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "aff277c451b47c86afa0b72a6e531a701b173716a9f29a02cde17d9d82b41acf"
   end
 
   depends_on "bun" => :build
@@ -44,10 +44,8 @@ class Pixivbiu < Formula
     ENV["PIXIVBIU_DATA_DIR"] = data_dir
     ENV["PIXIVBIU_SERVER_PORT"] = port.to_s
 
-    pid = spawn bin/"pixivbiu", "open=false"
-    assert_match '"status":"ok"', shell_output("curl -fsS --retry 10 --retry-connrefused --retry-delay 1 'http://127.0.0.1:#{port}/api/v1/health'")
-  ensure
-    Process.kill "SIGINT", pid
-    Process.wait pid
+    with_test_process(bin/"pixivbiu", "open=false", signal: "SIGINT") do
+      assert_match '"status":"ok"', shell_output("curl -fsS --retry 10 --retry-connrefused --retry-delay 1 'http://127.0.0.1:#{port}/api/v1/health'")
+    end
   end
 end

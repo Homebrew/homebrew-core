@@ -10,7 +10,7 @@ class Proselint < Formula
 
   bottle do
     rebuild 1
-    manifest_sha256 "648d471722425759490d380986f5fbcf04e1438834a58f0df43ede786677fd6e"
+    manifest_sha256 "113f4377fbe2e6cd0ffaeaedde7c9013e0125ec27342aac469d9414d559e84db"
     sha256 cellar: :any, arm64_golden_gate: "276d4f0eb6a7f395b9337fbaf210fa0771a608d9847e3b0a30480d99cb26c551"
     sha256 cellar: :any, arm64_tahoe:       "f8a636473c4a19a5d0c2be4473cde65887f6d0c4458ee0b7ea31f0f6a4313602"
     sha256 cellar: :any, arm64_sequoia:     "b54b0554049ff36fe4e68f2a79a2f5a0e2fdb6c3f61acb2efa9a7bfcfae62fe5"
@@ -32,6 +32,8 @@ class Proselint < Formula
     url "https://files.pythonhosted.org/packages/e5/a4/d8d16007eb6a6eb137ec3b6344a67199837e14a73709efeaa7285d2660eb/google_re2_stubs-0.1.1.tar.gz"
     sha256 "f5ebef2f4188957bf980a5ad88ab266589638e5090329e6a0fde99f6bb684657"
   end
+
+  allow_network_access! :build
 
   def install
     # `google-re2` detects CI to build `re2` but we skipped to use brewed one

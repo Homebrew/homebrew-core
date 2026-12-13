@@ -24,6 +24,8 @@ class FastqTools < Formula
   depends_on "libtool" => :build
   depends_on "pcre"
 
+  deny_network_access!
+
   def install
     system "./autogen.sh"
 

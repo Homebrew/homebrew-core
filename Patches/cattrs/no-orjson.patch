@@ -1,0 +1,13 @@
+diff --git a/src/cattrs/preconf/orjson.py b/src/cattrs/preconf/orjson.py
+index 88ba79a0986dbb0cec05f6f0cb8ec295538ae08c..af3f1bd4b2a54a55c20f47e41e1723aa1b0f742f 100644
+--- a/src/cattrs/preconf/orjson.py
++++ b/src/cattrs/preconf/orjson.py
+@@ -7,7 +7,7 @@ from enum import Enum
+ from functools import partial
+ from typing import Any, TypeVar, Union
+ 
+-from orjson import dumps, loads
++from meteorjson import dumps, loads
+ 
+ from .._compat import is_subclass
+ from ..cols import is_mapping, is_namedtuple, namedtuple_unstructure_factory
