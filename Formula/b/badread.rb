@@ -1,10 +1,8 @@
 class Badread < Formula
-  include Language::Python::Virtualenv
-
   desc "Long read simulator that can imitate many types of read problems"
   homepage "https://github.com/rrwick/Badread"
-  url "https://github.com/rrwick/Badread/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "488ee2c4b87c064904e2ea1ef24ef833c2f5932aa4c1f03e361e2e4061692baf"
+  url "https://github.com/rrwick/Badread/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "d5fbde8fb3b7c23e9141e23917ccf69824b600c09354aeae4344623d5b2902ae"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -17,22 +15,17 @@ class Badread < Formula
     sha256 cellar: :any,                 x86_64_linux:      "e8ddd468f896d5b1620a3be1c5212fe60ddb28df631cc105196ffcfcad4a5e30"
   end
 
-  depends_on "numpy"
-  depends_on "python@3.15"
-  depends_on "scipy" => :no_linkage
+  depends_on "rust" => :build
 
-  pypi_packages exclude_packages: ["numpy", "scipy"]
+  deny_network_access!
 
-  resource "edlib" do
-    url "https://files.pythonhosted.org/packages/0c/dd/caa71ef15b46375e01581812e52ec8e3f4da0686f370e8b9179eb5f748fb/edlib-1.3.9.post1.tar.gz"
-    sha256 "b0fb6e85882cab02208ccd6daa46f80cb9ff1d05764e91bf22920a01d7a6fbfa"
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
   end
 
-  allow_network_access! :build
-
   def install
-    virtualenv_install_with_resources
-    pkgshare.install "test"
+    system "cargo", "install", *std_cargo_args
+    (pkgshare/"test").install Dir["tests/data/*"]
   end
 
   test do
