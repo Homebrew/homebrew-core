@@ -1,8 +1,8 @@
 class Grails < Formula
   desc "Web application framework for the Groovy language"
   homepage "https://grails.apache.org/"
-  url "https://github.com/apache/grails-core/releases/download/v8.0.0/apache-grails-8.0.0-bin.zip"
-  sha256 "9e8b67c62fe83b8777a6a8142aa86f59d5621fe13cfee7308a320583d50b8d03"
+  url "https://github.com/apache/grails-core/releases/download/v8.0.1/apache-grails-8.0.1-bin.zip"
+  sha256 "5f0086afa1ef95b7754d5f0e36beb4a3c6612d1c898813d48ddc22d6d5da3658"
   license "Apache-2.0"
 
   livecheck do
