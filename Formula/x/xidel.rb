@@ -12,13 +12,13 @@ class Xidel < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d07eb86e1b4412b8a0212f650d45c7666ba514b3324515b07137f7e6c38d9923"
-    sha256 cellar: :any, arm64_golden_gate: "1d1553e622c0ec71255940058acf72941ac2d1eae5337daa46dad9e1ef961612"
-    sha256 cellar: :any, arm64_tahoe:       "1d1553e622c0ec71255940058acf72941ac2d1eae5337daa46dad9e1ef961612"
-    sha256 cellar: :any, arm64_sequoia:     "6ecc8a2b6d82ad2eb7d2752521cdc0d5bde48e2d30bb86a62ad71a8580d2ace5"
-    sha256 cellar: :any, arm64_linux:       "b3df31b4cdf8eca1eb55e1e5b95a7a42930a969d572783987e09f4cd67251531"
-    sha256 cellar: :any, x86_64_linux:      "fa6ba1d404080260b5695594f7f49c99ce8b35d21494da7bb5240d227c946335"
+    rebuild 2
+    manifest_sha256 "d6f645a2f1339b033b25191c0a2a5b7a0a6e6996ee78917ea7b8a52ef34ecb0c"
+    sha256 cellar: :any, arm64_golden_gate: "029f9419d1acc8764f8333a9b8b895516a5cec4ea60e946567a9e120fb12f818"
+    sha256 cellar: :any, arm64_tahoe:       "029f9419d1acc8764f8333a9b8b895516a5cec4ea60e946567a9e120fb12f818"
+    sha256 cellar: :any, arm64_sequoia:     "a7259ee840036877eaef62e7c671e3e5ee0b7c6573a4da8349ae992ceb9b4d5e"
+    sha256 cellar: :any, arm64_linux:       "f86f3f315d5369a816aece18caf547bc94575f2793c770ff97628c113126cc65"
+    sha256 cellar: :any, x86_64_linux:      "3ef112b61d3450d82ddb46b20ce9f760098e44d7dad09906e56162a887e55058"
   end
 
   head do
@@ -52,6 +52,9 @@ class Xidel < Formula
       r.stage buildpath/"import"/r.name
     end
 
+    # fpc 3.2.4 renamed `TStringHelper` to `TAnsiStringHelper`
+    # PR ref: https://github.com/benibela/internettools/pull/35
+    inreplace "components/pascal/data/bbutils.pas", "(TStringHelper)", "(TAnsiStringHelper)" if build.stable?
     cd "programs/internet/xidel" if build.stable?
     openssl_lib = sh_quote dep("openssl").opt_lib.to_s
     inreplace "build.sh", "$fpc ", "$fpc -k-rpath -k#{openssl_lib} "
