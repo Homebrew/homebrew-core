@@ -4,7 +4,7 @@ class Librime < Formula
   url "https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz"
   sha256 "5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "e4b3bde2953ec7fe8f04b2b72c434b9c914b134a644660e4ca4dccc11af7b308"
