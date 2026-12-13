@@ -1,8 +1,8 @@
 class F2 < Formula
   desc "Command-line batch renaming tool"
   homepage "https://f2.freshman.tech"
-  url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "79694be555070d1403ef6c935370baca4ec0dfa0ab1ce8c48a9922a72d3b3f18"
+  url "https://github.com/ayoisaiah/f2/archive/refs/tags/v2.3.1.tar.gz"
+  sha256 "72544c0377a5ed99dccc9e70e235b076815fe0796df8847076eac76b71a495e0"
   license "MIT"
   head "https://github.com/ayoisaiah/f2.git", branch: "master"
 
