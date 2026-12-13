@@ -1,10 +1,9 @@
 class S3fs < Formula
   desc "FUSE-based file system backed by Amazon S3"
   homepage "https://github.com/s3fs-fuse/s3fs-fuse/wiki"
-  url "https://github.com/s3fs-fuse/s3fs-fuse/archive/refs/tags/v1.97.tar.gz"
-  sha256 "28413457cbf923b9b81e546caffabb8edd5c18f263e698ad86f564fd4b5b344d"
+  url "https://github.com/s3fs-fuse/s3fs-fuse/archive/refs/tags/v1.98.tar.gz"
+  sha256 "47f8f71a3622346fbaa06e6f166cd8d4caa79c7d3b9d57a64876f0d07e2a7741"
   license "GPL-2.0-or-later"
-  revision 2
   head "https://github.com/s3fs-fuse/s3fs-fuse.git", branch: "master"
 
   bottle do
