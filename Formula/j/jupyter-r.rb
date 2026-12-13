@@ -146,6 +146,8 @@ class JupyterR < Formula
     sha256 "b1b73b87180d7b15095e6b33092ccf9dbd7ed3177791682711b8151ebbe9025f"
   end
 
+  allow_network_access! :test
+
   def install
     rscript = formula_opt_bin("r")/"Rscript"
     site_library = lib/"R/site-library"
