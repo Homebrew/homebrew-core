@@ -8,10 +8,10 @@ class MlxC < Formula
   compatibility_version 3
 
   bottle do
-    manifest_sha256 "4c09148350e5c6d2f99ea8d1f4bee3fc3fa047ddefad08eb7f8d20595982fdd6"
-    sha256 cellar: :any, arm64_golden_gate: "b6845ae057c1932a97703e3c012f815b2a99495c7b9bf6204becf991d3a08003"
-    sha256 cellar: :any, arm64_tahoe:       "ce70cd60c8a75a9ca5d4ff799cc82892b55c37708ad791006e98f8b2408fb50f"
-    sha256 cellar: :any, arm64_sequoia:     "f944c0b8c865460ba2060915a03e12daf6a23c0a6664182d19518a5396e2315e"
+    manifest_sha256 "43c5000f99494a85d7079ba6ab7dcc1d452e38979a6b6f337790eeda28f793e5"
+    sha256 cellar: :any, arm64_golden_gate: "2d7e3651c914821fd4c73b53c6000811cc6f4496715f9c123f91014d9ac35a01"
+    sha256 cellar: :any, arm64_tahoe:       "05a3c339b4c92bbba1bd660d5976dbcecb692b2af495d18726084323bb75b968"
+    sha256 cellar: :any, arm64_sequoia:     "a468268e92edc14b6994e71b5e6002e39d12260717570bffa5486ffebc4c1e32"
   end
 
   depends_on "cmake" => :build
