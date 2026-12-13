@@ -1,8 +1,8 @@
 class Oxker < Formula
   desc "Terminal User Interface (TUI) to view & control docker containers"
   homepage "https://github.com/mrjackwills/oxker"
-  url "https://github.com/mrjackwills/oxker/archive/refs/tags/v0.13.4.tar.gz"
-  sha256 "fbb3a24fbbc753054f5a60b2aba59539c9b9f34df4400b05e566c78cf30b0a92"
+  url "https://github.com/mrjackwills/oxker/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "d4da96238dd8769cfebb56537ceb51de70638637fc2efbe480cf3abe84480ace"
   license "MIT"
   head "https://github.com/mrjackwills/oxker.git", branch: "main"
 
