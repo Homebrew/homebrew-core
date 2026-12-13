@@ -3,18 +3,18 @@ class Fastmcp < Formula
 
   desc "Fast, Pythonic way to build MCP servers and clients"
   homepage "https://gofastmcp.com/getting-started/welcome"
-  url "https://files.pythonhosted.org/packages/b4/fa/32c875153a6e98b144efe7238ffbb0988e2b8936d317bd3ecd05e81ae4ca/fastmcp-4.2.8.tar.gz"
-  sha256 "57a1081526636d97e67a66559b5627ec99297b8564db679fff932e33ee043f41"
+  url "https://files.pythonhosted.org/packages/d9/79/c84a50b782f4a8ad680f5ae4a26fb0db7e846d111dde663b028b12d4f45e/fastmcp-4.2.9.tar.gz"
+  sha256 "9562b4c763a40ec08b9d38a05957062b5c33ec8616fb2935c3ba1650a4741774"
   license "Apache-2.0"
   head "https://github.com/jlowin/fastmcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6a95024a8f7013617c98cdc5da20cf09877a8918898eaaa30f9a32a6bc4bccb6"
-    sha256 cellar: :any, arm64_golden_gate: "c5e17b22ee69757255baed07c9ef968ca95009db71f077fdcb9e37c4e3ae545e"
-    sha256 cellar: :any, arm64_tahoe:       "306f4fe1cb9b3036c5f048e871604cfe8af326b254dc1f4b5ca6b89e55f03501"
-    sha256 cellar: :any, arm64_sequoia:     "dbc51ed30317a262ab49336abe66d8db8bf5a0fd241b7b72a1e64f210cb28f36"
-    sha256 cellar: :any, arm64_linux:       "e40e6b697c0bc2eddfa754aef7cf926bc16d01d260d3aec1cd8c406e9d04fff4"
-    sha256 cellar: :any, x86_64_linux:      "738992f834a23fe1d4afbd9ad10485b607c0f505688eb6bd960fc374b936d9a7"
+    manifest_sha256 "cfbf897f6e7b974f4d8bb72226d2d35d03db466a36772946cd85b827bc1388be"
+    sha256 cellar: :any, arm64_golden_gate: "47fab3c34bd7ea9d22b183dd5f1e7ffc4ed2f6ab89d0e26b0a4a3f48b80d3406"
+    sha256 cellar: :any, arm64_tahoe:       "183aa57046adeae5e2f26e0da00c70c85d45b08d98890d8a936a49e8cd5fd58e"
+    sha256 cellar: :any, arm64_sequoia:     "ce8b70fd1cc39492299bc94851b093affa16ffba884da39c69bfcf5e84b6c785"
+    sha256 cellar: :any, arm64_linux:       "14aa9224ac23bca755916d84be97053eb3ab214a89f1018f1865c44b1dc4d826"
+    sha256 cellar: :any, x86_64_linux:      "c40ec66ed2ff03f5128c07edc5362555aa411d577f6eb7e7d2ce8c43e7b11195"
   end
 
   depends_on "rust" => :build # for py_key_value_aio
@@ -65,8 +65,8 @@ class Fastmcp < Formula
   end
 
   resource "cyclopts" do
-    url "https://files.pythonhosted.org/packages/90/ea/16c926fdd5e81261b9703d536d6ac4b111fa62be074b9f0a9e89639be356/cyclopts-5.7.3.tar.gz"
-    sha256 "c0bdfca229446ebb3e1d1e14b2bb05fd804ed19f0cb897d62435e19ec5dfc0e7"
+    url "https://files.pythonhosted.org/packages/17/3b/ce1d602034bb4dfda5702988f5f0fc8a32c611772d2edbf4dfa9e393ea12/cyclopts-5.7.5.tar.gz"
+    sha256 "f036825c3edfab58290deb72c3f66fa55e150cb409c7589a4799ea2babf903d4"
   end
 
   resource "dnspython" do
@@ -90,8 +90,8 @@ class Fastmcp < Formula
   end
 
   resource "fastmcp-slim" do
-    url "https://files.pythonhosted.org/packages/69/18/63eadf695e6bbdfb3343b0ba92c081e9dc6386868d73fe90fdc441b21dba/fastmcp_slim-4.2.8.tar.gz"
-    sha256 "11aa95ba7be67d9b1e4d3b455e63098405bed897a632133a46aff51399e3b8e6"
+    url "https://files.pythonhosted.org/packages/67/30/4d07af1314109bbfc6c40f18875bd88ec274d69e13c64f7bc2c854779320/fastmcp_slim-4.2.9.tar.gz"
+    sha256 "4f2ba0a526170c602d748171ba364256e471c4a28ca7b6935cb7cd5802a5c6ba"
   end
 
   resource "griffelib" do
@@ -115,8 +115,8 @@ class Fastmcp < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jeepney" do
