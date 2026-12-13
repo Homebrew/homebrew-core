@@ -1,8 +1,8 @@
 class Yash < Formula
   desc "Yet another shell: a POSIX-compliant command-line shell"
   homepage "https://magicant.github.io/yash/"
-  url "https://github.com/magicant/yash/releases/download/2.61/yash-2.61.tar.xz"
-  sha256 "a214966f4ff8b293aa5521a4d3ef6e87d707579eee616aa2f8218edaa920d447"
+  url "https://github.com/magicant/yash/releases/download/2.62/yash-2.62.tar.xz"
+  sha256 "e420fadc622f4b3f49aaf1df76acde62e4e0a61d488f3b922124e6131d03bffb"
   license "GPL-2.0-or-later"
 
   bottle do
