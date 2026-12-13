@@ -29,34 +29,39 @@ class Genders < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9d4d80a5708b75bb42090098c791379194c9da4fc9cb41a1ff40193b69d0bea3"
   end
 
+  depends_on "python-setuptools" => :build
+  depends_on "python@3.15" => [:build, :test]
+
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "perl" => :build
-  uses_from_macos "python" => :build
-
-  on_linux do
-    depends_on "python-setuptools" => :build
-  end
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     file "Patches/libtool/configure-big_sur.diff"
+    type :unofficial
   end
 
-  def install
-    ENV["PYTHON"] = which("python3")
+  deny_network_access!
 
+  def install
+    ENV["PYTHON"] = python3
     ENV.append "CXXFLAGS", "-std=c++14"
 
-    args = []
+    args = %w[
+      --without-java-extensions
+      --without-python-extensions
+    ]
+    args << "--with-perl-vendor-arch" if OS.linux?
     # Help old config scripts identify arm64 linux
     args << "--build=aarch64-unknown-linux-gnu" if OS.linux? && Hardware::CPU.arm64?
 
-    system "./configure", "--with-java-extensions=no", *args, *std_configure_args
+    system "./configure", *args, *std_configure_args
     system "make", "install"
 
-    # Move man page out of top level mandir on Linux
-    man3.install (prefix/"man/man3").children unless OS.mac?
+    # Handle Python extension separately due to Homebrew's directory layout
+    mv "src/extensions/python/genderssetup.py", "src/extensions/python/setup.py"
+    system python3, "-m", "pip", "install", *std_pip_args, "./src/extensions/python"
   end
 
   test do
@@ -68,5 +73,10 @@ class Genders < Formula
       slc[1-15]            compute
     EOS
     assert_match "0 parse errors discovered", shell_output("#{bin}/nodeattr -f cluster -k 2>&1")
+
+    system python3, "-c", <<~PYTHON
+      from genders import Genders
+      assert ['slci', 'slcj'] == Genders('cluster').getnodes('management')
+    PYTHON
   end
 end
