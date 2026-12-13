@@ -34,6 +34,8 @@ class Glktermw < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     inreplace "gtoption.h", "/* #define LOCAL_NCURSESW */", "#define LOCAL_NCURSESW"
     inreplace "Makefile", "-lncursesw", "-lncurses"
