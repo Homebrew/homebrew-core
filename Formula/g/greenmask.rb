@@ -1,8 +1,8 @@
 class Greenmask < Formula
   desc "PostgreSQL dump and obfuscation tool"
   homepage "https://www.greenmask.io/"
-  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "a2fc5ac39a067581a984105c0576b521a4e864f9f1aff0bde3497242094332c6"
+  url "https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "dcfbee027094c058fcc9af114d5814e9f7e716888078a641d7731600d741ff9c"
   license "Apache-2.0"
   head "https://github.com/GreenmaskIO/greenmask.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Greenmask < Formula
   end
 
   bottle do
-    manifest_sha256 "6ba5e6a107bf626abc66e850569d8c575dc7a615ab3aae7f36583859a0f8eef4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fa299204ca980b0b7aa7c151047893ce9e7b5c94e04a4327bd863de725cc7c2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4fa299204ca980b0b7aa7c151047893ce9e7b5c94e04a4327bd863de725cc7c2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4fa299204ca980b0b7aa7c151047893ce9e7b5c94e04a4327bd863de725cc7c2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7410477fb78991be799c608720a562ede03c3a9a6fd2b9b9091c36fc4e9a8416"
-    sha256 cellar: :any,                 x86_64_linux:      "df6b682a8ac6c85b8ec357a2338b97a0719dae1dd677332608a86fe4aa66864d"
+    manifest_sha256 "9b4fe37fdd3ec3227795918bfc4bc160165bfd8149388115b98533f2bfedb734"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e510f6b874a717dfb01855616520db56c305d8d2537e34969a3cd0e56153264"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "756b46f6e7c2bef446182ba2f01c6deaed1b21f2c1a9ea77f5805fb0aa8c2680"
+    sha256 cellar: :any,                 x86_64_linux:      "6749e1c2cd2648bd15236843a3ee655a7a3110f08aa203b5c1b6a66a99648a9b"
   end
 
   depends_on "go" => :build
