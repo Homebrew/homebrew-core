@@ -1,8 +1,8 @@
 class Cln < Formula
   desc "Class Library for Numbers"
   homepage "https://www.ginac.de/CLN/"
-  url "https://www.ginac.de/CLN/cln-1.3.7.tar.bz2"
-  sha256 "7c7ed8474958337e4df5bb57ea5176ad0365004cbb98b621765bc4606a10d86b"
+  url "https://www.ginac.de/CLN/cln-1.3.8.tar.bz2"
+  sha256 "b57abf0193e637b651bc2372a304fd12414ebb6357afde6c3c4b38812e88e08f"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
