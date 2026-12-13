@@ -7,12 +7,12 @@ class Libsoup < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "4eef81067b535426af8a3e32cea276feaf086964fbce2ba8a5957be9c54c3d82"
-    sha256               arm64_golden_gate: "9972898e51d4ce692eeb5a7c782e784251bff824cbaf19572d214ed3c7099a83"
-    sha256               arm64_tahoe:       "9d8674786ce145b207a0c8b4205bd1d698efc4187f96369bb477fd1098748b75"
-    sha256               arm64_sequoia:     "9c89d18ef67af64d64f50233ca81116beca8c3dfd528c90f442c96da45e508cf"
-    sha256 cellar: :any, arm64_linux:       "52e8e0ce0fe7cb8b5b9392637fff233d0ba1a582472bcc4dfae0c81cf34312ba"
-    sha256 cellar: :any, x86_64_linux:      "e611c826cdd8b56e06a28aa8e79a5fe4a1c8a0b11fef9c28e68d29699085d740"
+    manifest_sha256 "654194ef785077871d3eace49dad3d201c5c7f4585fa6c71e9c5c2a3fe94d7bd"
+    sha256               arm64_golden_gate: "87b50879a63e0aa927da2ed6e7b3e27ae48101fc099e1038c0defdf0accc92b5"
+    sha256               arm64_tahoe:       "a86a905cb776ad1ab9dcd5d806cdeb16867221a6b4ba33f4c4692c4afe79d5fe"
+    sha256               arm64_sequoia:     "61ae75b78967914e4aaf73902088b0fdde886115d7361c06462fa7aa79852e6c"
+    sha256 cellar: :any, arm64_linux:       "2a481451770113a69e3918e2d0bfa450539f7a13dcd3897fa50473d1d3db7893"
+    sha256 cellar: :any, x86_64_linux:      "fd54adaa1110569bfa79076fce470b26e8ada4e1af9206d4f820071ce1e0100f"
   end
 
   depends_on "gobject-introspection" => :build
