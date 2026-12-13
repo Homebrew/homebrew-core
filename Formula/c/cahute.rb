@@ -1,8 +1,8 @@
 class Cahute < Formula
   desc "Library and set of utilities to interact with Casio calculators"
   homepage "https://cahute.org/"
-  url "https://ftp.cahute.org/releases/cahute-0.7.tar.gz"
-  sha256 "d74ec4d6ae52f707d9e9496a1205825bf0ce0cbf075825fe593cd8d050b95f52"
+  url "https://ftp.cahute.org/releases/cahute-0.8.tar.gz"
+  sha256 "df75fc1d487972bb52d65260ea3ffbb0c1c1c7938699989a9a57d444864194dc"
   license "CECILL-2.1"
   head "https://gitlab.com/cahute/cahute.git", branch: "develop"
 
@@ -12,12 +12,12 @@ class Cahute < Formula
   end
 
   bottle do
-    manifest_sha256 "553c7da9d70c93187cbb92a9ad787b87bc80dd49373de4c3cf005e5d7b7d54d9"
-    sha256 cellar: :any, arm64_golden_gate: "69250d93b8b6bcd0af3459606bd688a506d0989cabaa1e778eea8e2acec4adac"
-    sha256 cellar: :any, arm64_tahoe:       "f8d9457dde7b07ce4e9b4d67dbcf76457142c363b4854a0e27529e6f425f6dc5"
-    sha256 cellar: :any, arm64_sequoia:     "e4beb2ac14e89b0423602861d9c431df2076ac4d258fac9b6089aa7e332dffc3"
-    sha256 cellar: :any, arm64_linux:       "7a174aae8a8126d7734534c6ae59a4d78c862e59a7e0ae333182d8d653752f44"
-    sha256 cellar: :any, x86_64_linux:      "12e12307ac2366feb19440565026dda173fec1d106ae79f17247d140e2b17054"
+    manifest_sha256 "6c43b2b90c2de0db95c9a2037f94835e23cc9f746fab47fcf5c37e701e7d6175"
+    sha256 cellar: :any, arm64_golden_gate: "bdef480518945141ed480e3cbae283f60a09208c4b69bc21385672273a4f1f47"
+    sha256 cellar: :any, arm64_tahoe:       "18b0d22ae3b580826a6e86d433307c0177e96554e48ca7993933197881deec59"
+    sha256 cellar: :any, arm64_sequoia:     "cbab735dbec329721208c7436eb71c7a8eee38bfa0d98b535b1115e91d454b6e"
+    sha256 cellar: :any, arm64_linux:       "9ccfbd6845bbb7b90e69a65070b35c5aa2f09c608eb2a4fe4d7a1186f09ba0ae"
+    sha256 cellar: :any, x86_64_linux:      "87a3c84df95cf35178eef7289082a284fde6cc520e465cc0c2e3d5c43546d0ec"
   end
 
   depends_on "cmake" => :build
@@ -25,14 +25,6 @@ class Cahute < Formula
   depends_on "python@3.15" => :build
   depends_on "libusb"
   depends_on "sdl3"
-
-  # Fix compilation failure on Darwin
-  patch do
-    url "https://gitlab.com/cahute/cahute/-/commit/8ed72dba3bf432d4ddd1489859ddd3e08a8382b5.diff"
-    sha256 "003f38c18b629ae7d11d5eb4e3bd2c6325c26ff0a66f1af44e0a78cd5863229f"
-    type :unofficial
-    resolves "https://gitlab.com/cahute/cahute/-/merge_requests/200"
-  end
 
   deny_network_access!
 
@@ -108,7 +100,7 @@ class Cahute < Formula
       }
     C
 
-    pkg_config_cflags = shell_output("pkg-config --cflags --libs cahute-0.7 libusb-1.0").strip.split
+    pkg_config_cflags = shell_output("pkg-config --cflags --libs cahute-#{version.major_minor} libusb-1.0").strip.split
     system ENV.cc, "usb-detect.c", *pkg_config_cflags, "-o", "usb-detect"
     system "./usb-detect"
   end
