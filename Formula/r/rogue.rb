@@ -2,13 +2,14 @@ class Rogue < Formula
   desc "Dungeon crawling video game"
   # Historical homepage: https://web.archive.org/web/20160604020207/rogue.rogueforge.net/
   homepage "https://sourceforge.net/projects/roguelike/"
-  url "https://src.fedoraproject.org/repo/pkgs/rogue/rogue5.4.4-src.tar.gz/033288f46444b06814c81ea69d96e075/rogue5.4.4-src.tar.gz"
-  sha256 "7d37a61fc098bda0e6fac30799da347294067e8e079e4b40d6c781468e08e8a1"
+  url "https://src.fedoraproject.org/repo/pkgs/rogue/rogue5.4.5a-src.tar.gz/6c1470dab0bdc987d459ae1f0f59e622/rogue5.4.5a-src.tar.gz"
+  version "5.4.5a"
+  sha256 "6d38e38f95a291e7854162227e7d2de28b51dfbda761707a190c2d7f629cf4a6"
   license "BSD-3-Clause"
 
   livecheck do
     url "https://src.fedoraproject.org/repo/pkgs/rogue/"
-    regex(/href=.*?rogue-?v?(\d+(?:\.\d+)+)(?:-src)?\.t/i)
+    regex(/href=.*?rogue-?v?(\d+(?:\.\d+)+[a-z]?)(?:-src)?\.t/i)
   end
 
   no_autobump! because: :incompatible_version_format
