@@ -1,8 +1,8 @@
 class Kekkai < Formula
   desc "File integrity monitoring tool"
   homepage "https://github.com/catatsuy/kekkai"
-  url "https://github.com/catatsuy/kekkai/archive/refs/tags/v0.2.14.tar.gz"
-  sha256 "fe678021efecc7444cc62d524352a0a1c5ecab46e017098726b63f7665fa03ea"
+  url "https://github.com/catatsuy/kekkai/archive/refs/tags/v0.2.15.tar.gz"
+  sha256 "4abca54c09b897a9d5e12bbc4f3d70cff75e9f95ef0b6346730a57b0f569d204"
   license "MIT"
   head "https://github.com/catatsuy/kekkai.git", branch: "main"
 
