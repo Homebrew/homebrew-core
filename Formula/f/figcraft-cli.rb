@@ -11,6 +11,15 @@ class FigcraftCli < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "c527a3bbe8cf6a318ba7e670fe0d535f9db9bea907b103330401393cf19e6ec4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9419ed9052fa0c6aa44772bcd04a5b4b7566b5b66eb678ead8fbef80eff5d8d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfc8446b7a2108a479ad55915e90f23b28731b77a6044b1f1af6f5265750354c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fabe23f3fe863811937cdd69d6e42ebf780f99196aea846967bb4db57544d20"
+    sha256 cellar: :any,                 arm64_linux:       "bb11aea0c1742a9735e7cab4628f3d0d4e1683fda18bb5261e5b4342b6015ebc"
+    sha256 cellar: :any,                 x86_64_linux:      "153c63bb8103c74f788fc2a7450882f732500375b51b736ab97d7a8a3257218a"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
