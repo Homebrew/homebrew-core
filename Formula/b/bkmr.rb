@@ -1,8 +1,8 @@
 class Bkmr < Formula
   desc "Unified CLI Tool for Bookmark, Snippet, and Knowledge Management"
   homepage "https://github.com/sysid/bkmr"
-  url "https://github.com/sysid/bkmr/archive/refs/tags/v8.11.1.tar.gz"
-  sha256 "1432b6443ca96bb17befc847663b5916ff6e611b8530f09cec7e95a3eac7cb3f"
+  url "https://github.com/sysid/bkmr/archive/refs/tags/v8.11.3.tar.gz"
+  sha256 "b23a9f2b58b0be4a893554cab141b928907c7953d0ff39c6d7aaf541cf414bfe"
   license "BSD-3-Clause"
   head "https://github.com/sysid/bkmr.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Bkmr < Formula
   end
 
   bottle do
-    manifest_sha256 "6e1e198c3dddef37730195bf2d7165beebb9a15cc07a0f958fad73ba61b0b49d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce10b9d1bfa5ff1e050c4ba2777a4435c992e08b4f8363db7ce970ec0c6f839a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "deaf1fbde459b7a912996f239eae9d2a3bd45a996f5a5fbe2e19961076e61b15"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "313ae8125c4d953607efc8106906ba5b751b04118a981e44b5185dac32db71b7"
-    sha256 cellar: :any,                 arm64_linux:       "738fd7883dd3bbb06baa289166481e34970f6b5a2e21aa9801e875437b5dde5f"
-    sha256 cellar: :any,                 x86_64_linux:      "60ebf68c42248c8405bd8a2a9b1ff9c97c99f34cc6b040d20dc56eb74e52b8ff"
+    manifest_sha256 "d5048aaec6d9c5d179395fdee0387aa700c8dd466df76d3796e26ad683294d8c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f63211b361d0512b44b755b129c78a4b5af44c80bccb50631da30a2f40ab25f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22d0f8b5ab672cbfc94899ab717245ec0da63f39624bc8ceb25be2cbedb8be74"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a9b2bbd0577c5931ad488c3de5f6c95bb7a64e21478a66e970ca331f24a76ac"
+    sha256 cellar: :any,                 arm64_linux:       "284afa8924ae80e5dae0ce18536375e803d357b954b2e35c0aaeebd7a3194976"
+    sha256 cellar: :any,                 x86_64_linux:      "aac647775652ebb1e835b8bf2ecf7ee2536049a9f6d3944e22d9ff947a08109b"
   end
 
   depends_on "rust" => :build
