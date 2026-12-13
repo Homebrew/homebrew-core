@@ -93,6 +93,8 @@ class Jupytext < Formula
     sha256 "ed900c2b631aa3a112811139fa97b8d2c3bad5e989656bba4b7e52c7852c18c1"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
