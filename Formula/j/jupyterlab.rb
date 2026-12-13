@@ -511,6 +511,8 @@ class Jupyterlab < Formula
     sha256 "0fcb57545848be86992e128218fd96dd87a6769ffdb1a968dff79632b85604d0"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     ENV["JUPYTER_PATH"] = etc/"jupyter"
 
