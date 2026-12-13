@@ -13,6 +13,8 @@ class Flash < Formula
   deprecate! date: "2026-11-27", because: :repo_archived
   disable! date: "2027-11-27", because: :repo_archived
 
+  deny_network_access!
+
   def install
     bin.install "flash"
   end
