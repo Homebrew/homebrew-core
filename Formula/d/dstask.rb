@@ -1,8 +1,8 @@
 class Dstask < Formula
   desc "Git-powered personal task tracker"
   homepage "https://github.com/naggie/dstask"
-  url "https://github.com/naggie/dstask/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "b3128e88b4d55ff335e6ca61e04034c04fc7734952283bb66f74641b455c3c2a"
+  url "https://github.com/naggie/dstask/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "15ad4db9c5f1999e748d8a78b13b9a93078ffbca312bf6d3c8bb93c1bee5ce2d"
   license "MIT"
   head "https://github.com/naggie/dstask.git", branch: "master"
 
