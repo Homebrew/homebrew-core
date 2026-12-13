@@ -14,12 +14,12 @@ class F2 < Formula
   end
 
   bottle do
-    manifest_sha256 "46253d5cbe017e6144898440498ba5d951b8c1988072fe1325c440252fd192e7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44bd5acc78d8271c628ca6fde312c0b472ef1354810548cc8a18b0beef673454"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44bd5acc78d8271c628ca6fde312c0b472ef1354810548cc8a18b0beef673454"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44bd5acc78d8271c628ca6fde312c0b472ef1354810548cc8a18b0beef673454"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f15f95bdd58445d2ee19ed05261a1bdd4fde4cb91931e4eb9fbf0960a3bd6177"
-    sha256 cellar: :any,                 x86_64_linux:      "eef4e6312a707b5053f89545757faa6d8c1550b28a0b459a625e79d75a9da953"
+    manifest_sha256 "049a85ce6ae9a2598c18a29e49c59839a21942c59b49823d55820133f1e02114"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5bbaa61dc756c73bb82389655dd526e208a80952674d58a20d9349b183a9cc9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5bbaa61dc756c73bb82389655dd526e208a80952674d58a20d9349b183a9cc9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5bbaa61dc756c73bb82389655dd526e208a80952674d58a20d9349b183a9cc9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f68aa050e41801ef32f3b8d8afc20af00071753fcb11ae03b10a3ca69b621e65"
+    sha256 cellar: :any,                 x86_64_linux:      "333c640799a8d63e057c51002432fd39a37b47424547e0c52ff256f023475d15"
   end
 
   depends_on "go" => :build
