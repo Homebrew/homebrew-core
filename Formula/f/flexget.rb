@@ -419,6 +419,8 @@ class Flexget < Formula
     sha256 "70392c0fff39459d7f55d0211151401e79e76fcc6e2c22b61add62900359c7c1"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["BUNDLE_WEBUI"] = "true"
     ENV["IMPERSONATE_BUILD_DIR"] = formula_opt_lib("curl-impersonate")
