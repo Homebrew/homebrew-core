@@ -1,8 +1,8 @@
 class Rad < Formula
   desc "Modern CLI scripts made easy"
   homepage "https://amterp.dev/rad/"
-  url "https://github.com/amterp/rad/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "db6d974c777017724272f34e6b1221746bb850c0859443b9bb9337e1dbcafc1d"
+  url "https://github.com/amterp/rad/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "081fe30d03a430cfc885decb34cd16b272651849fe73d2b36105a381f661c0fd"
   license "Apache-2.0"
   head "https://github.com/amterp/rad.git", branch: "main"
 
