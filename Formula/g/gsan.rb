@@ -65,6 +65,8 @@ class Gsan < Formula
     resolves "https://github.com/franccesco/getaltname/pull/37"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # Turn on shell completions option
     inreplace "src/gsan/main.py", "add_completion=False", "add_completion=True"
