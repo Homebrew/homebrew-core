@@ -8,12 +8,12 @@ class Dolphie < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "8b399439b3630bb7f412489a80af9d7377f292fd6ffcafbc816f3a266f6efeff"
-    sha256 cellar: :any, arm64_golden_gate: "08774101c59788bbb76749f341ec6efb335c0c1913ce17e6cfb138dba322ac84"
-    sha256 cellar: :any, arm64_tahoe:       "a7d24ad9f199bb08aa584779a12ce338f6d93ccc5b6785641614003e2aa9974b"
-    sha256 cellar: :any, arm64_sequoia:     "a99f303952f1a886b3b877a412d79af493a41b76631c8e6a32e5299612be31e2"
-    sha256 cellar: :any, arm64_linux:       "e91f5b570a2519fb9a4f3211210f27602e3801894dc8b1a901a7701d9f087050"
-    sha256 cellar: :any, x86_64_linux:      "31d7b386c5fd601d430e9707e90dc404ffa7ed7add57f8d2fd73a7bb316d25cd"
+    manifest_sha256 "f35e9b8590614e5c554f35e76eb8aa195f3614bdc69f24fb8a889c842fe9a032"
+    sha256 cellar: :any, arm64_golden_gate: "74d01cd9cec969a56346bbec06b17050fcc71a2906762a7e76a214a72803dea1"
+    sha256 cellar: :any, arm64_tahoe:       "588be0e876ad8b7e1e78b5aa9ab69be68b2f02217b9cb02a00011e099e95c4d7"
+    sha256 cellar: :any, arm64_sequoia:     "d8a1a6858154eb722976b1ee5a14b910240645163a0156667f408037e71935a2"
+    sha256 cellar: :any, arm64_linux:       "18cf474f7f15385c93ba9d2e5d4f51ce48334c9d932967582922c9bd0db308c4"
+    sha256 cellar: :any, x86_64_linux:      "94550a1f53135dd0086f3a138f0647ee12542b699ecba6a9bda59b443edc353c"
   end
 
   depends_on "certifi" => :no_linkage
