@@ -52,6 +52,9 @@ class Xidel < Formula
       r.stage buildpath/"import"/r.name
     end
 
+    # fpc 3.2.4 renamed `TStringHelper` to `TAnsiStringHelper`
+    # PR ref: https://github.com/benibela/internettools/pull/35
+    inreplace "components/pascal/data/bbutils.pas", "(TStringHelper)", "(TAnsiStringHelper)" if build.stable?
     cd "programs/internet/xidel" if build.stable?
     openssl_lib = sh_quote dep("openssl").opt_lib.to_s
     inreplace "build.sh", "$fpc ", "$fpc -k-rpath -k#{openssl_lib} "
