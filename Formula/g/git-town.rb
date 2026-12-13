@@ -1,8 +1,8 @@
 class GitTown < Formula
   desc "High-level command-line interface for Git"
   homepage "https://www.git-town.com/"
-  url "https://github.com/git-town/git-town/archive/refs/tags/v24.2.0.tar.gz"
-  sha256 "592e067a54712b36c5eac50af2cf8aa6d4030359f5fad3b16fe5779e0eed1aeb"
+  url "https://github.com/git-town/git-town/archive/refs/tags/v24.3.0.tar.gz"
+  sha256 "6ceaceef7fa5fb6df515de486fe5c534e71f1e0cfb94d54de6214c0ef2905a12"
   license "MIT"
   head "https://github.com/git-town/git-town.git", branch: "main"
 
