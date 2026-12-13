@@ -11,6 +11,15 @@ class EffectcraftCli < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    manifest_sha256 "2c5915548d210326adb896f0a576cdd2b8447fbfe5470bc94bdba493b1bfbbeb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c601c16c5212ac202e3b6e160453de1a88d513fb7eacbc609541a6c2680a4325"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b44a102a4e07cc5154a9a492c3555f6648e340fb329e80de738d2f9dc9d7da8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbd268d24805dffc26129ead77919b49e843072de70f8d34b153660fe5a82426"
+    sha256 cellar: :any,                 arm64_linux:       "0ab625e7f1a8d3274b8e68e43a7eea051f2e16b5704b08267a8d07e998d518fe"
+    sha256 cellar: :any,                 x86_64_linux:      "074923c60cdc4406e14cdd3a1d445b3278f6b7f956ed92c23b386f2f07c72674"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
