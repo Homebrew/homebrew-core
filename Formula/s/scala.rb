@@ -20,6 +20,8 @@ class Scala < Formula
   depends_on "openjdk"
   depends_on "scala-cli"
 
+  deny_network_access!
+
   def install
     rm Dir["bin/*.bat"]
     rm Dir["libexec/*.bat"]
