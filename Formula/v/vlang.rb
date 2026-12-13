@@ -12,14 +12,12 @@ class Vlang < Formula
   end
 
   bottle do
-    manifest_sha256 "4189b67b1baa5beff08b42db4fc51cb92556d421524deccb26b39931c2437c51"
-    sha256               arm64_golden_gate: "a783c8e4f719333b3c7f802612d12bcbda11cf7a7fbbe8e4c8416f30b769704f"
-    sha256               arm64_tahoe:       "bfcca56799ff42156cbde905da0fb8ddfadd7613d0cd05e147cbb2201af13bc0"
-    sha256               arm64_sequoia:     "bce1478d41c56d1977683a5155e1a1575b2b329c9cc8cc6827420f426209d1fd"
-    sha256               arm64_sonoma:      "bce8019e452f8c4cbc92ba4ce84cad16be09ab17cef8379022086c648cadf973"
-    sha256 cellar: :any, sonoma:            "fd6ed7cdab28ef1ecd7236e96cee1c009b952254e4fbb5dfea961c40208ee883"
-    sha256 cellar: :any, arm64_linux:       "9d967dd4448c15167b9d3266c34a4d8a7777499e3c190bebf117a2eed9ba0689"
-    sha256 cellar: :any, x86_64_linux:      "74c220fb73ed5a2290eb7e600a742a35e1abdc77452f5c44f794f2afb3cee506"
+    manifest_sha256 "484d17615c10fadb74429a1e33a5744777a1be205f1d0e95cc8550037a88fb7f"
+    sha256 cellar: :any, arm64_golden_gate: "fe52cc5cc9664125cdc27f79b5cf11498ac216d69a79fccff398a317c208b12c"
+    sha256 cellar: :any, arm64_tahoe:       "4eec1cfb8e860a6c5cb994435c739ed861809adec3cc63073747abbff808ac56"
+    sha256 cellar: :any, arm64_sequoia:     "ab823ca250ab6d74a6ae66e33f4db93dfd35e51ce01623d06e2f7433b208011c"
+    sha256 cellar: :any, arm64_linux:       "f4cd68813e176b6868d78f6df6bd4fd998b87e98f6e4f22c678ecfb1f831e092"
+    sha256 cellar: :any, x86_64_linux:      "c7b38645e7aa26a9694a8b02d4a6fea4bc03636cebdfa17e25329dbd3bbceb3f"
   end
 
   depends_on "pkgconf" => :build
