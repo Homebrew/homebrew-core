@@ -1,20 +1,18 @@
 class Rad < Formula
   desc "Modern CLI scripts made easy"
   homepage "https://amterp.dev/rad/"
-  url "https://github.com/amterp/rad/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "db6d974c777017724272f34e6b1221746bb850c0859443b9bb9337e1dbcafc1d"
+  url "https://github.com/amterp/rad/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "081fe30d03a430cfc885decb34cd16b272651849fe73d2b36105a381f661c0fd"
   license "Apache-2.0"
   head "https://github.com/amterp/rad.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a299dc3916e6fd3eed7adf5aaea3b3316ce9d1bddd787354aa78ed8e94bec6de"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85e2ae6d41e7102363db880cef8181f748970091509c79698b70b23293723580"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eb296a183ab58ee5ec13af9d735651f12d6033615effe7b6d7800fa71b209dd0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e8419fba4cd5a145380279f6de6d7bc2f1e7f5d78ed7a1637d2eec44282dbf04"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "049030a4e8812d08e4b43cb20479f4bd172b3d6fc87596164afbbc2ec6f95638"
-    sha256 cellar: :any_skip_relocation, sonoma:            "c50c411c8674f5005d3fb82c244c882efe26bdc69dfd885bdab221dd0486923a"
-    sha256 cellar: :any,                 arm64_linux:       "b836b078e119ee2a8d6cdfcd3276c51ae72e10c6fe68f4ccb88951f7e1ee6dcf"
-    sha256 cellar: :any,                 x86_64_linux:      "dd35b5d45b4b11867fc5bc47bf11137359e98d75d08a29fb1b8434cee2baad67"
+    manifest_sha256 "27a68f6efa88b82f3b1060ed63b925ebcc494200d23f5ff37af78b4607687972"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27692e723b9c56f036a62e317afce6aa26ee576a4a8ebced7eab25d776f4a50e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bb94cf5764da99e635f0ed94a6a88636482d00cbcc7f3e3331dfde43947027ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26b0f1231595eee938bb612b1766b5940af6b77ce321863859b4fb5016b02dc7"
+    sha256 cellar: :any,                 arm64_linux:       "455e5ed932a3eeaff7e4300753e91d0279a06cded829f1f0eac694336e9ec121"
+    sha256 cellar: :any,                 x86_64_linux:      "aef0f99c65fba82f33aa9536bdf4fc17071d5b4467ccf64bfc6d05214abf5aa4"
   end
 
   depends_on "go" => :build
