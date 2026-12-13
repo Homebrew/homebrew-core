@@ -43,6 +43,8 @@ class TerraformLandscape < Formula
     sha256 "102e13adf065fc916eae60b9539a76101902a56e4283c847468eaea9c2c72719"
   end
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
     resources.each do |r|

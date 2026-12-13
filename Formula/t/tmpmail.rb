@@ -19,6 +19,8 @@ class Tmpmail < Formula
 
   uses_from_macos "jq", since: :sequoia
 
+  deny_network_access!
+
   def install
     bin.install "tmpmail"
     man1.install "tmpmail.1"

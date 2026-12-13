@@ -23,6 +23,8 @@ class Tkdiff < Formula
     depends_on "xorg-server" => :test
   end
 
+  deny_network_access!
+
   def install
     bin.install "tkdiff"
   end

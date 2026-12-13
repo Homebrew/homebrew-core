@@ -12,6 +12,8 @@ class TmuxXpanes < Formula
 
   depends_on "tmux"
 
+  deny_network_access!
+
   def install
     system "./install.sh", prefix
   end

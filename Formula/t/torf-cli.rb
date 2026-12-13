@@ -25,6 +25,8 @@ class TorfCli < Formula
     sha256 "5c17656b2ad379122f2ec97a057398d1ec6a6bfce6f0b6f8ec0799b142493c5a"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
   end
