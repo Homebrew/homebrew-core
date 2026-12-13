@@ -4,16 +4,16 @@ class Homeworlds < Formula
   url "https://github.com/Quuxplusone/Homeworlds/archive/refs/tags/v1.1.0.tar.gz"
   sha256 "3ffbad58943127850047ef144a572f6cc84fd1ec2d29dad1f118db75419bf600"
   license "BSD-2-Clause"
-  revision 5
+  revision 6
   version_scheme 1
 
   bottle do
-    manifest_sha256 "6043f9ddf72601e94d23a5ca9d9a3c1df28cad13dd5a2075c7bf862ff6ae881a"
-    sha256 cellar: :any, arm64_golden_gate: "8fbdd9b444486de209290281698aaeec9bf3e5220a9db5dd3d37e674b4dd5813"
-    sha256 cellar: :any, arm64_tahoe:       "8b43666c54c4fc0223b792a696da1a78c4d8c84d61599f4142adb4e5b77fc8ad"
-    sha256 cellar: :any, arm64_sequoia:     "6b2094ee410a53953e6d12cce501ee7adca86cb7e3cde2fb06aaff038f7707ea"
-    sha256 cellar: :any, arm64_linux:       "8f453b57e22aa6e74610a3fa64fa71cd91ddd52e1cd1f8117c9e6920752cd36e"
-    sha256 cellar: :any, x86_64_linux:      "d17bc723913564e57e6cab33ad5c57a5193c95e7836c8306902eb193b0cabba0"
+    manifest_sha256 "ba817bce87c9a4fcac15fdccf7c7605bcc456c4a8adc472026012e395f16d4c4"
+    sha256 cellar: :any, arm64_golden_gate: "b3b130d4651d1e3b2578777c9111db72fbde1904f1e81e55805b2b3e3b1ed9a9"
+    sha256 cellar: :any, arm64_tahoe:       "281b339f6bfd92676b7c7c343df37027ace2610e6754d7e2a7beacb20d7d45bd"
+    sha256 cellar: :any, arm64_sequoia:     "f2b3ea5652083517837b4b689bb9cfb4e4349237cd9a30ad615052e299e61a69"
+    sha256 cellar: :any, arm64_linux:       "69adff820ec070dd6ff2afaa379378978818215854d4cdbea6a356a92e668cc5"
+    sha256 cellar: :any, x86_64_linux:      "06e2b7138b1bebae025d949ce7b47eb5ac1915d4f28132bcd557b0265dc6d4db"
   end
 
   depends_on "wxwidgets"

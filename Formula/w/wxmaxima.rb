@@ -4,6 +4,7 @@ class Wxmaxima < Formula
   url "https://github.com/wxMaxima-developers/wxmaxima/archive/refs/tags/Version-26.12.0.tar.gz"
   sha256 "30e4465493ae6532cfa90e9ea6ff7869b5e6b141cfa99e09f45dade95c50833f"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://github.com/wxMaxima-developers/wxmaxima.git", branch: "main"
 
   livecheck do
@@ -12,12 +13,12 @@ class Wxmaxima < Formula
   end
 
   bottle do
-    manifest_sha256 "43f31fcb7ea7d6640e096294a18bf79c790048f42dcc17d68699570e27ea4ad6"
-    sha256 arm64_golden_gate: "0cd8d3eab1a02758375334b65849ac626264b22cc200f64cdafce1b5d45ef95d"
-    sha256 arm64_tahoe:       "5585a5a801544b50a9334f13cfb43c70f4711e73695d47ee9cdfd1b0cf089c89"
-    sha256 arm64_sequoia:     "30038517ffc35e58712fc33e3809e597f94adb68f7f90bb2990d2e86226b4989"
-    sha256 arm64_linux:       "bdc84eae53a695f086c2b61515cb8643c30085235bfddba774bb83fc7a0773a0"
-    sha256 x86_64_linux:      "603a3ddb51bc1a949fbc0169ac7b93406e20a657e1d5dfbaf0814e790612d54f"
+    manifest_sha256 "f276b5370d7ac5d8bba70777cde936bef0b799fbf50488a0fc8bf1b4d679b705"
+    sha256 arm64_golden_gate: "2b7fe0c553c04de7120dc8851439eb1e09e48316f12c5aa1ea290723b08359ee"
+    sha256 arm64_tahoe:       "dc199835e37a1aba359b6c4f5729f5457084c2f664bf63621c1bb6189eed0c1a"
+    sha256 arm64_sequoia:     "eaa4cdb3bce114b1fe7f5b878595d68deeacb6362ed0c556504d259ec38cdca2"
+    sha256 arm64_linux:       "ae6862fffcfcd5437f03de02b00a196b480f87df718b613ef29959892966c969"
+    sha256 x86_64_linux:      "810c5559d34352882b019d40e18e552e6990e460b7c1dbf9074e7d1996fad7ad"
   end
 
   depends_on "cmake" => :build

@@ -4,7 +4,7 @@ class ScummvmTools < Formula
   url "https://downloads.scummvm.org/frs/scummvm-tools/2.9.0/scummvm-tools-2.9.0.tar.xz"
   sha256 "1b4bbd7a7ccf4584bfc2c0142b7c1b4e5db97c39d8d214757c72d50e0905b71d"
   license "GPL-3.0-or-later"
-  revision 10
+  revision 11
   head "https://github.com/scummvm/scummvm-tools.git", branch: "master"
 
   livecheck do
@@ -13,12 +13,12 @@ class ScummvmTools < Formula
   end
 
   bottle do
-    manifest_sha256 "50c922ba47aa7a781d84c5f9cf9cb6d61b0a6d67caa51608ab712c9a598a577f"
-    sha256 cellar: :any, arm64_golden_gate: "1699f9a8cbae6e15eb968ddad4b5aaef03c628e874cb9319a02ffc00927000fd"
-    sha256 cellar: :any, arm64_tahoe:       "2ffbac47c4b6adf158cf29db99049282d27c0d0b0f0e0cdae0d4e77d8e23b78b"
-    sha256 cellar: :any, arm64_sequoia:     "35a0ed05dca00400f6f3d03c06446a784cb402ad7df1cf793432e88ddb00a7b6"
-    sha256 cellar: :any, arm64_linux:       "68561ff7e5f31c435c0de03b2162b40a33a89855ee62b2a9a572e35961f30d6e"
-    sha256 cellar: :any, x86_64_linux:      "ee4e7a1237dce8f62599d7638b7e096aa37a987280c24970b31083e6f0de48d5"
+    manifest_sha256 "66c9db2eb41d13af4e9627b5a20734740d182d687d3f613c4cb9c92279c3ff0a"
+    sha256 cellar: :any, arm64_golden_gate: "998b5331b64485e40b2f92ca9a6a156179572f2df13ee28679439e419e437e99"
+    sha256 cellar: :any, arm64_tahoe:       "8bdee5ce284a78f3a7191b19b3b50a8e2dda3f19f7325e71a0d1c910dd8a3771"
+    sha256 cellar: :any, arm64_sequoia:     "178495baaf61c9cefa64cb9ee4d96a6096b335558b5b61902b1e8abc8b657450"
+    sha256 cellar: :any, arm64_linux:       "e76f4ed4b0bc38513ad9a3b8f8b6bc5982773c08cdd11b46bb525f31f85d8a15"
+    sha256 cellar: :any, x86_64_linux:      "6cba0154e97d266a30b14af935a0841d38de82c124ba16216fb4eabb12386b43"
   end
 
   depends_on "boost"
