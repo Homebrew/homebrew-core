@@ -1,8 +1,8 @@
 class Slumber < Formula
   desc "Terminal-based HTTP/REST client"
   homepage "https://slumber.lucaspickering.me/"
-  url "https://github.com/LucasPickering/slumber/archive/refs/tags/v5.4.4.tar.gz"
-  sha256 "11341547a1c79711cf5fe270abe0a6c4c724c87a9fb34f702c01486adb77bdd9"
+  url "https://github.com/LucasPickering/slumber/archive/refs/tags/v5.4.5.tar.gz"
+  sha256 "9741d711a73a322a0a3ec95a419d4c2f5ff064d8321953574361f6cb617a85de"
   license "MIT"
   head "https://github.com/LucasPickering/slumber.git", branch: "master"
 
