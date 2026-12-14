@@ -65,7 +65,7 @@ class Pcb < Formula
 
   conflicts_with "gts", because: "both install a `gts.h` header"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     if OS.mac?
