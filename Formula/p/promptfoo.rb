@@ -1,17 +1,17 @@
 class Promptfoo < Formula
   desc "Test your LLM app locally"
   homepage "https://promptfoo.dev/"
-  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.127.0.tgz"
-  sha256 "369d1f9d06583e2763c8df8604a78110b5699c6f569859a995129bebdb45f7d9"
+  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.128.0.tgz"
+  sha256 "ea000ccdb429a93f0b8c38ab261c04534ce31a3c8870fa2aa4a89c69936498c4"
   license "MIT"
 
   bottle do
-    manifest_sha256 "f476c0371daaf02bff37d01e526b23463c2c65d1d6be4fb89963216a9dd555a7"
-    sha256 cellar: :any, arm64_golden_gate: "810f2d9c0f4f83d99070ea97ca36573cbddb85d27eef0ca231a86bae7c3e191f"
-    sha256 cellar: :any, arm64_tahoe:       "def8e716b8407332e199927be4a6d044ac6ec0cac9e6a21eba17ca6213eb1790"
-    sha256 cellar: :any, arm64_sequoia:     "8042e23f54f4992fc228b0cbf2d793014091ec5cdfb70cde06f8ecd633c63b12"
-    sha256 cellar: :any, arm64_linux:       "70b6d0cde5b3a876ecbf061f8c15b137993836ceaabeccf8f3f79d2cfdf42274"
-    sha256 cellar: :any, x86_64_linux:      "6fc093d6bdf98f9c2baca39ff69c1f681e94dff2afc6f5a90a88ef82c857dddb"
+    manifest_sha256 "4e386962ac3998f0cb29cbda0a1af51f5791b77f11b7c09275ce6cd5396d304f"
+    sha256 cellar: :any, arm64_golden_gate: "db7e8a6a5ab283d6f5466834cef87f38169725ec56642e6ca3a8ae8daf732a15"
+    sha256 cellar: :any, arm64_tahoe:       "9d34f84b04a65b4546715d4ef8df56354ed6fc1b483bb4c6e3fabc252547a9a9"
+    sha256 cellar: :any, arm64_sequoia:     "e291ea58923e7d12d0dcb12d0710884f9e0afd34a8a77da7d6cf9a0fc59d3070"
+    sha256 cellar: :any, arm64_linux:       "191e44e4cf1c51a56916a77fb7c17d7c86c57e8de9aacd0bc912902b2cb02819"
+    sha256 cellar: :any, x86_64_linux:      "3db94039bcbc583db43ec907fbfc7c922ae47983ab2d791ccf9b740394c5a3c2"
   end
 
   depends_on "cmake" => :build # for `libsql-js` > `libsql-ffi`
@@ -34,8 +34,6 @@ class Promptfoo < Formula
     # install and then symlink it using `brew link`.
     (libexec/"promptfoo").install buildpath.children
     cd libexec/"promptfoo" do
-      # openai 7.41+ declares a `google-auth-library <11` peer that conflicts with promptfoo's `^11`
-      inreplace "package.json", '"openai": "^7.20.0"', '"openai": "7.40.0"'
       system "npm", "install", "--omit=dev", "--omit=optional", *std_npm_args(prefix: false)
 
       resource("libsql-js").stage do
