@@ -1,8 +1,8 @@
 class IcpCli < Formula
   desc "Development tool for building and deploying canisters on ICP"
   homepage "https://dfinity.github.io/icp-cli/"
-  url "https://github.com/dfinity/icp-cli/archive/refs/tags/v1.10.0.tar.gz"
-  sha256 "52c0033a2d7a4bcea2bb974744a3cab4867ac6a1f02d2f9d10f5d454e05b65d1"
+  url "https://github.com/dfinity/icp-cli/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "699d9c7ad904e098ef47ce535849c513df785542ff9a85225f8a8fc7000b7fd7"
   license "Apache-2.0"
   head "https://github.com/dfinity/icp-cli.git", branch: "main"
 
