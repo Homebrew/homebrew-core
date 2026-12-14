@@ -38,7 +38,7 @@ class Orogene < Formula
     resolves "https://github.com/orogene/orogene/pull/315"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Ensure that the `openssl` crate picks up the intended library.
