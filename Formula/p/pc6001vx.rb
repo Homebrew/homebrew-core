@@ -33,6 +33,8 @@ class Pc6001vx < Formula
     depends_on "libx11"
   end
 
+  deny_network_access!
+
   def install
     # Upstream only guards the X11 probe against Android, but Qt exposes no
     # `QX11Application` on macOS, where the screensaver code is a no-op anyway
