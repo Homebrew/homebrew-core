@@ -44,7 +44,7 @@ class Yamcha < Formula
     apply "patches/1011_fix_gcc7_compilation.patch"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     if Hardware::CPU.arm?
