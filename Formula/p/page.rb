@@ -21,6 +21,13 @@ class Page < Formula
 
   conflicts_with "tcl-tk", because: "both install `page` binaries"
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "generate-lockfile" # need to update lock file for current release
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
 
