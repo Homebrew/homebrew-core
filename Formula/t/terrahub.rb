@@ -25,7 +25,7 @@ class Terrahub < Formula
 
   depends_on "node"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
