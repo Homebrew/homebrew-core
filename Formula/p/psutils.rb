@@ -9,8 +9,8 @@ class Psutils < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ac4be6381aef466fde076dd00c266fcb934add17544b060c68c8785498104bb7"
-    sha256 cellar: :any_skip_relocation, all: "4495a52c945c5889bf08b4dffa9e143daf03745f42121b567670fea2e71afd30"
+    manifest_sha256 "3c68e93b2c3af4678012b2cedf57a678e0078a8b842af31924bce48631674b1e"
+    sha256 cellar: :any_skip_relocation, all: "0ec40d30eeeba1e0e47666918b7e14a334e14ed26428b11c3fa897c21b3498a2"
   end
 
   depends_on "libpaper"
