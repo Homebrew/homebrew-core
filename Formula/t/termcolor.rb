@@ -13,14 +13,17 @@ class Termcolor < Formula
 
   depends_on "cmake" => :build
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
 
   test do
     (testpath/"test.cpp").write <<~CPP
+      #include <cstdint>
       #include <iostream>
       #include <termcolor/termcolor.hpp>
       int main(int /*argc*/, char** /*argv*/)
