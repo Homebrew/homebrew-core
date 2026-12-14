@@ -1,8 +1,8 @@
 class Promptfoo < Formula
   desc "Test your LLM app locally"
   homepage "https://promptfoo.dev/"
-  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.127.0.tgz"
-  sha256 "369d1f9d06583e2763c8df8604a78110b5699c6f569859a995129bebdb45f7d9"
+  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.128.0.tgz"
+  sha256 "ea000ccdb429a93f0b8c38ab261c04534ce31a3c8870fa2aa4a89c69936498c4"
   license "MIT"
 
   bottle do
@@ -34,8 +34,6 @@ class Promptfoo < Formula
     # install and then symlink it using `brew link`.
     (libexec/"promptfoo").install buildpath.children
     cd libexec/"promptfoo" do
-      # openai 7.41+ declares a `google-auth-library <11` peer that conflicts with promptfoo's `^11`
-      inreplace "package.json", '"openai": "^7.20.0"', '"openai": "7.40.0"'
       system "npm", "install", "--omit=dev", "--omit=optional", *std_npm_args(prefix: false)
 
       resource("libsql-js").stage do
