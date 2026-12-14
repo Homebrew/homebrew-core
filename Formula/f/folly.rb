@@ -1,8 +1,8 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
   homepage "https://github.com/meta/folly"
-  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "c34623572c60801282a6fd5ef46c5915e6680ed6ec3677fce356dcd71052126e"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87cf12bf04802351507e9da47633d14dc9bbca6c0bd293c7742d2d730543f6ee"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
