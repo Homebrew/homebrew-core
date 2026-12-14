@@ -3,18 +3,18 @@ class Watchman < Formula
 
   desc "Watch files and take action when they change"
   homepage "https://meta.github.io/watchman/"
-  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "db054110dfc52bad70f80dd4f34189d4492666be6a34316658f28002b94fa31d"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87862fcbfaa9d6861d9b9be59db95ed39425e35c3be718fdbee9864eda19c585"
   license "MIT"
   head "https://github.com/meta/watchman.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b483102370d5e481ec29649aeb19a7f316b5de499ce044361ed517e2d60d0766"
-    sha256 cellar: :any, arm64_golden_gate: "7f614106e56fe0e5d7f9ed18bbf9653a64230f7a7ab52db8b4e5900e7ac84689"
-    sha256 cellar: :any, arm64_tahoe:       "4957542b74100cbceb03ef2770635824b763a9933a88bdfc5129e9636b233b7d"
-    sha256 cellar: :any, arm64_sequoia:     "f4cf67ee94276b271797cb41d64c2648fd98b5cd2f43ca19d667470fe666191b"
-    sha256 cellar: :any, arm64_linux:       "8ef27640e7ce22a878c928e37a3954eab0fa3b33ab0cf66b670b08589e8c0be6"
-    sha256 cellar: :any, x86_64_linux:      "547cbc79e08b0cd1b11c93855da568bdf0e102aff7b3469ecb6f99aa6fc0cba2"
+    manifest_sha256 "f317b01f39426ae79cbbb4bdd40332740be3a08fc74b1fc87a63781693300c5a"
+    sha256 cellar: :any, arm64_golden_gate: "6422010e4455ceb1bfeb1bea11e7570ccc1049f965f90f5283699f595b5f23df"
+    sha256 cellar: :any, arm64_tahoe:       "13da1bc50dbcab4a9c0f661e20b3ad7e315b688f6143604d28533795af6ecae4"
+    sha256 cellar: :any, arm64_sequoia:     "0e98369bd9a40eeb1ad2e1f6969f1fcf639ad5f3b00f484226ac4b6042b01775"
+    sha256 cellar: :any, arm64_linux:       "70e164d5b8b478e1c20dac5c8bc768da75b75566d6cce1efef9063a72807b0c1"
+    sha256 cellar: :any, x86_64_linux:      "f9eedfcee85ccc4931a5ec0f96aa2587e646156207ab9594eba01e3a3c61328b"
   end
 
   depends_on "cmake" => :build

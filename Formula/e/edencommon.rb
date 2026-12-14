@@ -1,19 +1,19 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "df6296a5fd381e1a7d308195403d298c9416d2d323b06d67116616a28a494075"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "e33ab577d896a0b95823bfe3c3e399b0e1dcbb56690adba7605632ca473bf0eb"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d10b9e6804c88e0e49ccbf2fdb55cf206e3e6cecaba3ae3ba53c0ea7b0c02cb4"
-    sha256 cellar: :any, arm64_golden_gate: "7d089f0f97119ee7f1840ecbbf45d8910eea5d46093a3ee099f60473b38ffe9b"
-    sha256 cellar: :any, arm64_tahoe:       "72c83820ff4430cfcd59cbba326af2c06b2bc78ba362a1528138f35d85058981"
-    sha256 cellar: :any, arm64_sequoia:     "0ce85dc0bfeed5f9a9dd2f7a9dadb26fdedf4f010ce69e571a00baea53dfe394"
-    sha256 cellar: :any, arm64_linux:       "eb8f2babba7d137c663c2fadcd6bf9dae50ad4f851bd9339293eb3850a6018b4"
-    sha256 cellar: :any, x86_64_linux:      "79c160a9c70c7675d7bf89fb0b4a1b2721f7f15f879d6842ed1da678800bb022"
+    manifest_sha256 "cd676ceb3435723d2ebd32aeceede6f86f7b5a8e7a85b7a421bc3885f8f46a2b"
+    sha256 cellar: :any, arm64_golden_gate: "8696a6ab151b119179051fc3be34b78a95f2f8ee3833547be777fba29f688776"
+    sha256 cellar: :any, arm64_tahoe:       "920843eb1b6fd69c1dbe662f1aa419322b4c344097e8c788a25573186a901b3a"
+    sha256 cellar: :any, arm64_sequoia:     "4c17561ffc846046ec52f8097a04e2d9e0a1fe670764b68e40de48e8799953ff"
+    sha256 cellar: :any, arm64_linux:       "4c8c3b9b2ae38bb248e3ee1918d7273aae07ff4a3f524788401740ac2847994e"
+    sha256 cellar: :any, x86_64_linux:      "a0369de1606ea22cd3bb31962ebc0d776d199e637586b2b39f253157e84d0a94"
   end
 
   depends_on "cmake" => :build
