@@ -32,7 +32,7 @@ class LibassuanAT2 < Formula
 
   depends_on "libgpg-error"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "./configure", "--disable-silent-rules",
