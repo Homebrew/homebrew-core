@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.56.03.tar.gz"
-  sha256 "9579c155f1a7ae15327644625fd5351c0f45de6b7ad3f745c5d29798cbb27546"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.56.04.tar.gz"
+  sha256 "bcbbfb400400bc71e9c6aee63ba3894da46a344aed3e0a7267ea1a3a7b89af6d"
   license "Apache-2.0"
 
   livecheck do
@@ -161,8 +161,8 @@ class Gam < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/2e/42/3757a054edc6945e7934a1d8fff607eb8c105883f4ccdae5fc68e5dfab87/lxml-6.2.0.tar.gz"
-    sha256 "07f185a5757e24bef8ebfe1eeeae4ea903f0a168b647f2b9bd1c88193ca0c412"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "modern-httplib2" do
