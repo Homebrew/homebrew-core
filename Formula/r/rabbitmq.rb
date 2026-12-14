@@ -12,8 +12,8 @@ class Rabbitmq < Formula
   end
 
   bottle do
-    manifest_sha256 "6268acfc09ac1b8411bceb8781707dbac1476ea820af1fa5e991ccf9584725b9"
-    sha256 cellar: :any_skip_relocation, all: "08b4a8490b9223cf492ad11de28fb50e657e57af7d6fc482ac1b3e7fd3fc1136"
+    manifest_sha256 "c66be85f70f1bc415c0fb072d5f634a07b0313678f8aa49767a718eee4b0bd11"
+    sha256 cellar: :any_skip_relocation, all: "daccfdd443c3c065d19971f925ad6c69de733fdbdf5484d58d254af020712ab4"
   end
 
   depends_on "erlang"
