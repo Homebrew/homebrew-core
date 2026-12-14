@@ -1,8 +1,8 @@
 class Rabbitmq < Formula
   desc "Messaging and streaming broker"
   homepage "https://www.rabbitmq.com"
-  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.1/rabbitmq-server-generic-unix-4.4.1.tar.xz"
-  sha256 "667c652c1cb272c02f8a25b1ef32e981661f358b399a9d5c227982cc2101390f"
+  url "https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.4.2/rabbitmq-server-generic-unix-4.4.2.tar.xz"
+  sha256 "0760d7f6e6701efce0cd2dd54a74eb17676b82934247b46cf674137c98d99280"
   license "MPL-2.0"
 
   livecheck do
