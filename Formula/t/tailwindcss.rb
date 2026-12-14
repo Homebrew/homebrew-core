@@ -42,6 +42,8 @@ class Tailwindcss < Formula
     sha256 "a4744ab51d0e2bdbb84a0c7e3af7163f38e567efc2bb2c56a039e45c6643b7c4"
   end
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
 
