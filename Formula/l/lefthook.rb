@@ -1,8 +1,8 @@
 class Lefthook < Formula
   desc "Fast and powerful Git hooks manager for any type of projects"
   homepage "https://github.com/evilmartians/lefthook"
-  url "https://github.com/evilmartians/lefthook/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "bf5d73e74d0e6fdfe0590581f90c98eee5510960db1151221317fccbe8e8e267"
+  url "https://github.com/evilmartians/lefthook/archive/refs/tags/v2.3.3.tar.gz"
+  sha256 "e5dfe418bcacd852bdeb2f2b77a550650043c18f20232d4d192e3c7c3d982173"
   license "MIT"
   head "https://github.com/evilmartians/lefthook.git", branch: "master"
 
