@@ -1,8 +1,8 @@
 class Tfsort < Formula
   desc "CLI to sort Terraform variables and outputs"
   homepage "https://github.com/AlexNabokikh/tfsort"
-  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "12c906578e0d8ab7f59ca923378df7393062a885152b5628fe4690520c0befb1"
+  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "a87dbd3fd3cbd483dccb338b8bc3e3d4f152e650e872c23ac41f05039b1509ab"
   license "Apache-2.0"
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
