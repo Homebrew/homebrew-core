@@ -2,8 +2,8 @@ class Rungvx < Formula
   desc "Run unmodified Linux containers and ELF64 binaries in an unprivileged process"
   homepage "https://github.com/gfire-sigs/gvx"
   url "https://github.com/gfire-sigs/gvx.git",
-      tag:      "v0.38.10002026120701",
-      revision: "e0ff2f2f0c0b5ad43c537d65228f0b1b1321ba9e"
+      tag:      "v0.40.10002026120704",
+      revision: "59ddf1189493aaf49028cd673cf16521eed30330"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Rungvx < Formula
   end
 
   bottle do
-    manifest_sha256 "19385ef7ca54ea32d6eefde36a4f06d6dd491fbfaff82da1f44852a202a87b91"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1acf15eee5e5c13b7dd836c192455c5474f11229434dcf930d5e9a11fe99d899"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e2ac222e1627c21a243e7b582d4ddecf2a2b306ec4ae2c1e35b8e32a9305ff0e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "790175f655cceabb3ac04e5b3bf9adaf9cad2ab46156c3664373e96db57bea7c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea80ce3b1097386c86f0dc73add0fe7c4f275763ca9c0bd1d92a1a901534e08d"
-    sha256 cellar: :any,                 x86_64_linux:      "fa4fd45bd8344fa3e75bd56b298eb4c71e8f972ac30c9b15fc25564be71287b4"
+    manifest_sha256 "5c8dc948173faa24bf82970c09784e4b887f9e1e430cd4e1ba92d65a6f6fed33"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ce6617eb3d13e9ee3eea2c775d7547584ce6b69a20c1b4f3c78557918f96effc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48ca0fe72223f6a7f7bb563c1c3179c22bb3c60fa203541ccf38f358d3b3f8fe"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "940d418a61a47a8b8866e9d1a960fb94c0ed34acfc1cf6382809628cfe2c9526"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1756d057bcd09d66e62c11faa496036cafef70739388ef266e61be043307f6ed"
+    sha256 cellar: :any,                 x86_64_linux:      "8c9c4c8935797d3280623ed2d481abd18eda2dc00068ec56ed32ab5a75faf92b"
   end
 
   depends_on "go" => :build
