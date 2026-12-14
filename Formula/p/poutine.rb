@@ -1,8 +1,8 @@
 class Poutine < Formula
   desc "Security scanner that detects vulnerabilities in build pipelines"
   homepage "https://boostsecurityio.github.io/poutine/"
-  url "https://github.com/boostsecurityio/poutine/archive/refs/tags/v1.1.6.tar.gz"
-  sha256 "3ef79da4e8e64398e3acf8ba6f9adb88917ddbfa025f1352eecfd0b3903c7920"
+  url "https://github.com/boostsecurityio/poutine/archive/refs/tags/v1.1.7.tar.gz"
+  sha256 "6dbdac41694f43c6ab8663a6bd517e6d640b8714d3286b8bba2c87ca2a8c6422"
   license "Apache-2.0"
   head "https://github.com/boostsecurityio/poutine.git", branch: "main"
 
@@ -56,6 +56,7 @@ class Poutine < Formula
           - uses: actions/checkout@v3
             with:
               ref: ${{ github.event.pull_request.head.sha }}
+              allow-unsafe-pr-checkout: true
           - run: make test
     YAML
     system "git", "-C", testpath/"repo", "add", ".github/workflows/build.yml"
