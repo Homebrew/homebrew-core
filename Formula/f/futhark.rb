@@ -1,8 +1,8 @@
 class Futhark < Formula
   desc "Data-parallel functional programming language"
   homepage "https://futhark-lang.org/"
-  url "https://github.com/diku-dk/futhark/archive/refs/tags/v0.29.1.tar.gz"
-  sha256 "2aedf46914f8004f86655eb1c70ff5c9ebae116bb5d627a57133aa84f5b84cac"
+  url "https://github.com/diku-dk/futhark/archive/refs/tags/v0.30.1.tar.gz"
+  sha256 "ba508f6e703722cd8c6d1b92e17f37ac14cfb2d2597177c0bb300c2a12beb608"
   license "ISC"
   head "https://github.com/diku-dk/futhark.git", branch: "master"
 
