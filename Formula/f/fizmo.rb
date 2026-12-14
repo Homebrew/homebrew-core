@@ -33,6 +33,17 @@ class Fizmo < Formula
   uses_from_macos "libxml2"
   uses_from_macos "ncurses"
 
+  # Backport fix for string overflow. Needed for hardened binary on Linux.
+  # https://github.com/chrender/libfizmo/commit/1a3a3d9c7e655081c24c091f20832bcb3a4981ec
+  patch do
+    file "Patches/fizmo/1a3a3d9c7e655081c24c091f20832bcb3a4981ec.diff"
+    directory "libfizmo"
+    type :backport
+    resolves "https://github.com/chrender/fizmo/issues/27"
+  end
+
+  deny_network_access!
+
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
