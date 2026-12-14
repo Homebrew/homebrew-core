@@ -1,17 +1,17 @@
 class Symengine < Formula
   desc "Fast symbolic manipulation library written in C++"
   homepage "https://www.sympy.org/en/index.html"
-  url "https://github.com/symengine/symengine/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "83a76f0acae37d24854b402699c62cc68135df822cf9bdeef3482a39546ba618"
+  url "https://github.com/symengine/symengine/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "3e7e04c0f919cb25562409618d6f8da1c7e3e5f0758e4c84a29ff0551b0da893"
   license "MIT"
 
   bottle do
-    manifest_sha256 "29634608e39428c33b810ebb1aa84b25a583ee1205961eb8d2f25588d6fd964b"
-    sha256 cellar: :any, arm64_golden_gate: "259a719f8b850cf9c62338ea575e6d6465faf8093c5cf9290e0a9c48f3b2c78c"
-    sha256 cellar: :any, arm64_tahoe:       "43491d12138e0c4a45c500d4cdff71bf271d10d553112cbdf6351e795acea97f"
-    sha256 cellar: :any, arm64_sequoia:     "8f9ca27f820b5ce6115f8abd32a94e0bbb875346741f8e042d7dda77b3d7c5ca"
-    sha256 cellar: :any, arm64_linux:       "33385a81a2f12b2b8708e0f520d61f81cd1b2cfe7a1c8b66f9763b8648f7b15f"
-    sha256 cellar: :any, x86_64_linux:      "4cfa26dcf5a7e371d443240bf031802f0cd4e323bd516afae4cfe1444c93fb6f"
+    manifest_sha256 "fe3082523b0350c6fa74b9bb18639ad688757303adac3e606d46440d6b1becde"
+    sha256 cellar: :any, arm64_golden_gate: "6e0903facd6dc7fe1a99f6163531b50baf2528fd81336ea0c2ecfdcb8c4bf34e"
+    sha256 cellar: :any, arm64_tahoe:       "b29671b9eb008522fa03bbd8ccf63fd22e16e6c5528d2208b7f9d6a1b9382106"
+    sha256 cellar: :any, arm64_sequoia:     "6f13fcc7c60625724a50eb1874f5c3350aa7e6e2f0fc760877f5b69330add1d6"
+    sha256 cellar: :any, arm64_linux:       "eaa9903037e9da85d242ccb79822c4fa1679af9f1ce92e6e89b8f380bcdf2b8f"
+    sha256 cellar: :any, x86_64_linux:      "b0361aed75aa00f0ff6870f6a2f30a4f1e6c8a36967fffaff2c92f984dad07d6"
   end
 
   depends_on "cereal" => :build
