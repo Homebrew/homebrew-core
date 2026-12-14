@@ -352,9 +352,19 @@ class Texlive < Formula
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
   end
 
+  deny_network_access!
+
+  def fetch
+    resource("pygments").stage do
+      pip_args = std_pip_args(prefix: false, build_isolation: true) - %w[--ignore-installed --no-compile]
+      system python3, "-m", "pip", "wheel", "--wheel-dir=#{buildpath}/wheels", *pip_args, "."
+    end
+  end
+
   def install
+    pygments_version = resource("pygments").version
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install resource("pygments")
+    venv.pip_install buildpath/"wheels/pygments-#{pygments_version}-py3-none-any.whl"
 
     # Install Perl resources
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
