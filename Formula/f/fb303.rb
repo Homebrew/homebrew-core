@@ -1,8 +1,8 @@
 class Fb303 < Formula
   desc "Thrift functions for querying information from a service"
   homepage "https://github.com/meta/fb303"
-  url "https://github.com/meta/fb303/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "20760f2b314ffba3badda72045b826009a5cf5ebf2273da89e66d2c3aa4caa42"
+  url "https://github.com/meta/fb303/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "ff28bd98b8c7fcf7b7074a569418157eedde7bcbb3acb035dc423a585b8a528f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/fb303.git", branch: "main"
