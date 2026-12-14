@@ -1,18 +1,18 @@
 class Llmfit < Formula
   desc "Find what models run on your hardware"
   homepage "https://github.com/AlexsJones/llmfit"
-  url "https://static.crates.io/crates/llmfit/llmfit-1.1.23.crate"
-  sha256 "17717d1499901becb9113aa1128dd512dad870c4002dd72fc7b657b993709c67"
+  url "https://static.crates.io/crates/llmfit/llmfit-1.1.24.crate"
+  sha256 "877494d1b165090b1cfc19cfb4cc02008761fb7fe6d00297d550ea9d7439f62a"
   license "MIT"
   head "https://github.com/AlexsJones/llmfit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4760c4f5d897016e53ff35ea3938b1dc7a790d047662d6297bb4584c004b7f7a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b91f9e7c2db756d014f3ab8287649c0553900021e1daff695fb6f08df3b2aab"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "535b762a56a834d69fa9b96f60058b369a1bf493233ba8ace3053dc0d1ef70f4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aa6f33d53a70a94b1eda07705ded617892953ac05b7909af393badebce8476bc"
-    sha256 cellar: :any,                 arm64_linux:       "041d291ccc03d46f9ded4e084a05e11f0f2f3381b78b3a8f48e050e42c2f8082"
-    sha256 cellar: :any,                 x86_64_linux:      "908e427392c71f316f40e43d64fce77840ac264392ddc78ff28c425e7bd1c082"
+    manifest_sha256 "378f67bddb54c595e6273965f50242efed2b1694780a7e222bdf11f9edc6a63a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a366a9412040dcce63ce7aee6f6eaeb97db60e2f09588ba72e14f666eff750b0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d3c6bb0562db2cecea6e56fa3124de38b1d627c3c6af0f75d8881d7178d825d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d24c6fc54c7b43a441af4e371c37a651aec5ac84b648d66cb7698ce473758b9"
+    sha256 cellar: :any,                 arm64_linux:       "4e2ddd28a30085aa350587546c6b4cbf7525012f77a86a903bcf17969081a3b0"
+    sha256 cellar: :any,                 x86_64_linux:      "ad1dd623ab928c4b6fb7719506f450c192a2b7693d2a4adf54dcc23d4ceb6be8"
   end
 
   depends_on "rust" => :build
