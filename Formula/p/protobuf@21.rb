@@ -41,7 +41,7 @@ class ProtobufAT21 < Formula
     resolves "https://github.com/protocolbuffers/protobuf/pull/10403"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     cmake_args = %w[
