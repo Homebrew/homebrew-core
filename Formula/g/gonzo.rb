@@ -7,14 +7,12 @@ class Gonzo < Formula
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "db8a6a57d9ed253c4cd1d2069fc32928b55e330a1edc83589f73a69496c420ae"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28b5841cf9d00975af0c80f3a4309d1fc94f6fc703d99acf55a4c5621e00514e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2d6602046e138f09da26fa730ac9660480847da629d3fbd85bb6179f64b0deb8"
-    sha256 cellar: :any_skip_relocation, sonoma:            "c4c4aab8a07b939305efa47bc763368bf8a3d43f5df116e0da6fd06cfe2f2e7e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b55d2938983e60a000098a29abf11eb79454823ce68bd682e9cc0c301992f30a"
-    sha256 cellar: :any,                 x86_64_linux:      "3dcda4692cf03c51c582043450024d31e083a0e352270a6633dc46e9880a1c80"
+    manifest_sha256 "c65fd4b5ba14c4bad499e5394549de02cb43cf7fc6ddfc915a2112c9c53dd530"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "714d09f24880826a6c4a2972252667f4e3102605f3560bfe2e35206ef838cb8b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "714d09f24880826a6c4a2972252667f4e3102605f3560bfe2e35206ef838cb8b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "714d09f24880826a6c4a2972252667f4e3102605f3560bfe2e35206ef838cb8b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2eaa2a7e2763e2b241c4455994e21dcc4a87eeff3a20d164e1f5c23e25360454"
+    sha256 cellar: :any,                 x86_64_linux:      "acf15a796af0103c8d8d4beaae4beaaac2820f7d2ec30c19e03f670264ef44da"
   end
 
   depends_on "go" => :build
