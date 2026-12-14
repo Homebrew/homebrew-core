@@ -3,8 +3,8 @@ class Watchman < Formula
 
   desc "Watch files and take action when they change"
   homepage "https://meta.github.io/watchman/"
-  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "db054110dfc52bad70f80dd4f34189d4492666be6a34316658f28002b94fa31d"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87862fcbfaa9d6861d9b9be59db95ed39425e35c3be718fdbee9864eda19c585"
   license "MIT"
   head "https://github.com/meta/watchman.git", branch: "main"
 
