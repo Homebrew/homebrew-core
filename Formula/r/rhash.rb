@@ -1,10 +1,10 @@
 class Rhash < Formula
   desc "Utility for computing and verifying hash sums of files"
   homepage "https://sourceforge.net/projects/rhash/"
-  url "https://downloads.sourceforge.net/project/rhash/rhash/1.4.6/rhash-1.4.6-src.tar.gz"
-  sha256 "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a"
+  url "https://downloads.sourceforge.net/project/rhash/rhash/1.4.7/rhash-1.4.7-src.tar.gz"
+  sha256 "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6"
   license "0BSD"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/rhash/RHash.git", branch: "master"
 
   bottle do
