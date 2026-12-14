@@ -37,6 +37,8 @@ class Tarantool < Formula
     depends_on "libunwind"
   end
 
+  deny_network_access!
+
   def install
     icu4c_prefix = dep("icu4c").opt_prefix
     openssl_prefix = dep("openssl").opt_prefix
@@ -50,6 +52,7 @@ class Tarantool < Formula
       -DENABLE_BUNDLED_LIBCURL=OFF
       -DENABLE_BUNDLED_LIBUNWIND=OFF
       -DENABLE_BUNDLED_LIBYAML=OFF
+      -DENABLE_BUNDLED_MIMALLOC=OFF
       -DENABLE_BUNDLED_ZSTD=OFF
       -DLUAJIT_NO_UNWIND=ON
     ]
