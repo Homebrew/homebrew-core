@@ -93,6 +93,8 @@ class GhcAT912 < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.
     # gcc-11 and g++-11 on Ubuntu 22.04. Using such values effectively causes
