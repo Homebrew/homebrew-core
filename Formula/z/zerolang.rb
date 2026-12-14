@@ -1,8 +1,8 @@
 class Zerolang < Formula
   desc "Programming language for agents with explicit effects and predictable memory"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.3.4.tar.gz"
-  sha256 "222c6ca439103441c7c2169351b0aeb841c6f5eca985c07dc53f131173e5c2a7"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "17f60e9bb3c7f64f2ace66e4e461311be6b01428310c908e727984d86407f04a"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
