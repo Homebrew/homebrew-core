@@ -26,7 +26,7 @@ class MicroInetd < Formula
   deprecate! date: "2025-03-18", because: :unmaintained
   disable! date: "2026-03-18", because: :unmaintained
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     bin.mkpath
