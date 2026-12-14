@@ -15,13 +15,14 @@ class Pacparser < Formula
     sha256 cellar: :any, x86_64_linux:      "20fd90bba14b1437fb5748c51ea1517a7aacd5be9e221957137846ee398c24be"
   end
 
+  allow_network_access! :test
+
   def install
     # Disable parallel build due to upstream concurrency issue.
     # https://github.com/manugarg/pacparser/issues/27
     ENV.deparallelize
-    ENV["VERSION"] = version
-    Dir.chdir "src"
-    system "make", "install", "PREFIX=#{prefix}"
+    ENV["VERSION"] = version if build.stable?
+    system "make", "-C", "src", "install", "PREFIX=#{prefix}", "NO_INTERNET=1"
   end
 
   test do
