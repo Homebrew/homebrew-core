@@ -48,7 +48,7 @@ class IrcdIrc2 < Formula
   # Ref: https://gitlab.com/fedora/legal/fedora-license-data/-/issues/53
   patch :DATA
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Remove header with incompatible IBM license and add linker flags to use system library instead
