@@ -89,6 +89,8 @@ class PythonAT310 < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def lib_cellar
     on_macos do
       return frameworks/"Python.framework/Versions"/version.major_minor/"lib/python#{version.major_minor}"
