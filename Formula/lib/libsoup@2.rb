@@ -50,7 +50,7 @@ class LibsoupAT2 < Formula
     depends_on "zlib-ng-compat"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "meson", "setup", "build", *std_meson_args
