@@ -7,12 +7,12 @@ class JsonFortran < Formula
   head "https://github.com/jacobwilliams/json-fortran.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bb7b1e7ca926ba97f5e0509189fa1212ac09aab55935a81a3090ce70db0fc299"
-    sha256 cellar: :any, arm64_golden_gate: "2c0a2e857bc0cd67e536d0ee0f0575c9f34a127d961ec672513c61cfc86efe26"
-    sha256 cellar: :any, arm64_tahoe:       "aac7143cc7e9caef1f4cbcafd035abd0c717cbdbd72f184dacdac6c6393a4db0"
-    sha256 cellar: :any, arm64_sequoia:     "d938335be6ace13f146df5cae58a852ea79c32b6f1507ca6fca52376f28635ff"
-    sha256 cellar: :any, arm64_linux:       "6ed57088d23138454a66c89124eba49e0daa71366ede78c959b541ca075c2b74"
-    sha256 cellar: :any, x86_64_linux:      "f9811a347e70d9ffdde5272801664dd43c50e8d0cb15dd31eca11ab4976fa6eb"
+    manifest_sha256 "fb80504986ba3536c05d5734993f2b70fa068b3e219553f56b5c6ee57a5e8ccf"
+    sha256 cellar: :any, arm64_golden_gate: "13d3ac0f93ea3722547345b3f4c165a92be09e0a3afc963e1b7cf051b845583a"
+    sha256 cellar: :any, arm64_tahoe:       "e45fc0d2a957910401e15ff6f01f9fdce0ab774153698d5340e190a6b4418aac"
+    sha256 cellar: :any, arm64_sequoia:     "2692f1de301afd8c94799f91a3e6fab9a386b74496eab350712f2152489dc969"
+    sha256 cellar: :any, arm64_linux:       "05fafea041f076d229df759906856000f72b664b3f8bc8d95a048e4d8909f637"
+    sha256 cellar: :any, x86_64_linux:      "c86538f1b55540d01c3655f2a477d02ef18ed435a92d4f84c612fa7477fc8366"
   end
 
   depends_on "cmake" => :build
