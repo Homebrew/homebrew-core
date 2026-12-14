@@ -43,7 +43,7 @@ class LibspellingAT02 < Formula
     depends_on "harfbuzz"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "meson", "setup", "build", "-Ddocs=false", *std_meson_args
