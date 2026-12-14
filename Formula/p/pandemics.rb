@@ -16,8 +16,10 @@ class Pandemics < Formula
   depends_on "pandoc"
   depends_on "pandoc-crossref"
 
+  allow_network_access! [:build, :test]
+
   def install
-    ENV["PANDEMICS_DEPS"]="0"
+    ENV["PANDEMICS_DEPS"] = "0"
     # npm ignores config and ENV when in global mode so:
     # - install without running the package install script
     system "npm", "install", *std_npm_args
