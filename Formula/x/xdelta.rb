@@ -1,8 +1,8 @@
 class Xdelta < Formula
   desc "Binary diff, differential compression tools"
   homepage "https://github.com/jmacd/xdelta"
-  url "https://github.com/jmacd/xdelta/archive/refs/tags/v3.2.2.tar.gz"
-  sha256 "995319ccb7fe721a523fb3142376f5813093685b1cc302d07018ca97d2584af2"
+  url "https://github.com/jmacd/xdelta/archive/refs/tags/v3.3.0.tar.gz"
+  sha256 "9602d459a314df781aab4db67de4064047f77314ae6e5fadbdd3dc8605630280"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
