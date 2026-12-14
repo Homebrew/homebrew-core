@@ -33,6 +33,8 @@ class Shamrock < Formula
     prefix/Language::Python.site_packages(python)
   end
 
+  allow_network_access! :test
+
   def install
     rm_r(%w[
       external/fmt

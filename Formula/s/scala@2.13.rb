@@ -19,6 +19,8 @@ class ScalaAT213 < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
     rm Dir["bin/*.bat"]
     doc.install (buildpath/"doc").children

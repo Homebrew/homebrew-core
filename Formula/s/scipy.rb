@@ -33,6 +33,8 @@ class Scipy < Formula
 
   pypi_packages exclude_packages: "numpy"
 
+  allow_network_access! :build
+
   def install
     python3_interpreters.each do |python3|
       system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
