@@ -32,7 +32,7 @@ class Nuvie < Formula
   deprecate! date: "2026-01-23", because: "has moved to the ScummVM project", replacement_formula: "scummvm"
   disable! date: "2026-01-23", because: "has moved to the ScummVM project", replacement_formula: "scummvm"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Work around GCC 11 / Clang 17 failure due to higher default C++ standard.
