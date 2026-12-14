@@ -3,8 +3,8 @@ class YtDlp < Formula
 
   desc "Feature-rich command-line audio/video downloader"
   homepage "https://github.com/yt-dlp/yt-dlp"
-  url "https://files.pythonhosted.org/packages/14/5d/f6f733e90d147668e330c5570315b1bea85182ee8dd879aa6e93588459d5/yt_dlp-2026.12.6.tar.gz"
-  sha256 "3001cfa50c0f272c708a4c4b309fbfd0548334ae85b09d5488e338d878c62a75"
+  url "https://files.pythonhosted.org/packages/70/4b/123639aafe53ea7809ab37f48ffbaaa455335aa519f48d1bc255119a684b/yt_dlp-2026.12.12.tar.gz"
+  sha256 "972667be758bdcecc53a45bd8cadd16b90f36acc8d8e3678bda3edbb7fe44b0a"
   license "Unlicense"
   compatibility_version 1
 
@@ -45,13 +45,13 @@ class YtDlp < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "mutagen" do
