@@ -35,7 +35,7 @@ class PegMarkdown < Formula
     depends_on "gettext"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround for arm64 linux. Upstream isn't maintained
