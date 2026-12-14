@@ -2,18 +2,18 @@ class OpeniothubServer < Formula
   desc "Server for OpenIoTHub"
   homepage "https://github.com/OpenIoTHub/server-go"
   url "https://github.com/OpenIoTHub/server-go.git",
-      tag:      "v1.2.26",
-      revision: "0bd215fbb7df3c4eede33db1463323651fb096d1"
+      tag:      "v1.2.27",
+      revision: "231fab00c6bf9013a35fd15c5537ac961a1025e0"
   license "MIT"
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4ff8422b27b77d8fcf2b3ddc9dd3fd370d168c113cdf47e1421c920f9a91f83c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3b9868b8279e1a47c330612620d29e47fe30edb140df3d4afdfe405a117c26d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8377f62153f5de17a7721c9dcbebb54711bcc3e9517273c62e213a9365c21dc"
-    sha256 cellar: :any,                 x86_64_linux:      "d4f42c83557f2272c715ba0e19d97378d5c53efa882b551f116c7d5d77845573"
+    manifest_sha256 "984265693c7a162391cd54d000dea8f142c01a0da1cb118318a79b8497b097b1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e47441f3cb90460b70a34e90678fdd4192d02037db2604e16e90d84da6394881"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e47441f3cb90460b70a34e90678fdd4192d02037db2604e16e90d84da6394881"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e47441f3cb90460b70a34e90678fdd4192d02037db2604e16e90d84da6394881"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4589f1c0680f220f22ce49612c2ed474ebe0099b0b703ced40451249d93494f"
+    sha256 cellar: :any,                 x86_64_linux:      "0fa9045a11a961d62b093a86ee39b6d09bfe1e7e90575d0c8dc2dfa834272a48"
   end
 
   depends_on "go" => :build
