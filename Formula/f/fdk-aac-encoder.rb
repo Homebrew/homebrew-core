@@ -24,7 +24,7 @@ class FdkAacEncoder < Formula
   depends_on "pkgconf" => :build
   depends_on "fdk-aac"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"
