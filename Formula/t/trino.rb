@@ -69,6 +69,14 @@ class Trino < Formula
     end
   end
 
+  allow_network_access! :test
+
+  def fetch
+    resource("launcher").stage do
+      system "go", "mod", "download", "-C", "src/main/go"
+    end
+  end
+
   def install
     odie "trino-src resource needs to be updated" if version != resource("trino-src").version
     odie "trino-cli resource needs to be updated" if version != resource("trino-cli").version
