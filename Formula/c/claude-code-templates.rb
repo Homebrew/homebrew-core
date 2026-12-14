@@ -1,8 +1,8 @@
 class ClaudeCodeTemplates < Formula
   desc "CLI tool for configuring and monitoring Claude Code"
   homepage "https://www.aitmpl.com/agents"
-  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.33.1.tgz"
-  sha256 "7ffbfde312c78f7efeec5e4596d625b3bb1e52f20f355d95dffd6552036a3a41"
+  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.34.2.tgz"
+  sha256 "e56f26b0fd72dde2854087b3ea20b1173fd93fb52a47f0a8f0531bf2a0cb071f"
   license "MIT"
 
   bottle do
