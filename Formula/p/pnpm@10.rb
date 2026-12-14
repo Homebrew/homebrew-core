@@ -30,6 +30,8 @@ class PnpmAT10 < Formula
 
   depends_on "node" => [:build, :test]
 
+  deny_network_access!
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
