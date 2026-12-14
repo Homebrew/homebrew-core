@@ -29,7 +29,7 @@ class Autobench < Formula
 
   depends_on "httperf"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround for arm64 linux. Upstream isn't actively maintained
