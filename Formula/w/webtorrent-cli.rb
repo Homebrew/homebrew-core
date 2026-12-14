@@ -24,7 +24,7 @@ class WebtorrentCli < Formula
   # and unable to use newer node-datachannel https://github.com/ThaUnknown/webrtc-polyfill/issues/9
   depends_on "node@20"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Install locally as `npx only-allow pnpm` in `ip-set`'s preinstall script fails in global mode
