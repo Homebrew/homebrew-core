@@ -43,7 +43,7 @@ class HttpLoad < Formula
 
   depends_on "openssl@3"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     bin.mkpath
