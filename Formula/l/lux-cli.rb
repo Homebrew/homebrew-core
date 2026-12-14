@@ -1,8 +1,8 @@
 class LuxCli < Formula
   desc "Luxurious package manager for Lua and Luau"
   homepage "https://lux.lumen-labs.org"
-  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.7.tar.gz"
-  sha256 "e2e66886cf7bc6a2f657f4436d85d92f440b1930c34a771b93852df0cee2620b"
+  url "https://github.com/lumen-oss/lux/archive/refs/tags/v0.55.8.tar.gz"
+  sha256 "09be50b354127aba5d4562f9385ae2e77e8b031973c36a4519c25e72830100fb"
   license "LGPL-3.0-or-later"
   head "https://github.com/lumen-oss/lux.git", branch: "main"
 
