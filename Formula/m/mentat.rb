@@ -287,7 +287,7 @@ class Mentat < Formula
     sha256 "b86885dcf294e15204919950f666e06ffc6c7c114ca900b060d6e16293528294"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Fix removed importlib.abc classes
