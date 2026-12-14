@@ -32,6 +32,12 @@ class ProtocGenGrpcSwift < Formula
     depends_on macos: :sequoia
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", "--product", "protoc-gen-grpc-swift-2", *std_swift_args
     bin.install ".build/release/protoc-gen-grpc-swift-2"
