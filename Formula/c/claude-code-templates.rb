@@ -6,8 +6,8 @@ class ClaudeCodeTemplates < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8cca2bfc85807ef8400a5e07480b00d78d0333feb5d9659cf729dfaeed94f58e"
-    sha256 cellar: :any_skip_relocation, all: "0ff8dd55a0511906210e648c4031eb12d2e653aec300a8e8dd42b9a31d5a39f6"
+    manifest_sha256 "e9609b7eb742b82ddf213b6151a60126f2dd660567a1967fd6b53efffc1cb68d"
+    sha256 cellar: :any_skip_relocation, all: "a16d784314ae826d1c7384c2aff651ba16ebc733c67715fed1f7b5c1eede1061"
   end
 
   depends_on "node"
