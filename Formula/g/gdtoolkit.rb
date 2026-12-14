@@ -3,19 +3,18 @@ class Gdtoolkit < Formula
 
   desc "Independent set of GDScript tools - parser, linter, formatter, and more"
   homepage "https://github.com/Scony/godot-gdscript-toolkit"
-  url "https://files.pythonhosted.org/packages/de/39/041c1705dba6450c67e23be0c70d0fcff035e7d240b6695fc59efd8dafb6/gdtoolkit-4.5.0.tar.gz"
-  sha256 "1ab17fb5400d86e4ae66d9c94992f4e3a9b6c27d618d4094782e66101efb3e9a"
+  url "https://files.pythonhosted.org/packages/64/87/05f18623bbbb67c7d0db298adf1843c0adf1ba5e8bd955f83665d24e9278/gdtoolkit-4.8.0.tar.gz"
+  sha256 "357813d4802f12284451ed242ced779a5f11682f0310879e40149729d6812d61"
   license "MIT"
-  revision 2
   head "https://github.com/Scony/godot-gdscript-toolkit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a0d52b530edc8ee5132cc114771f0fdc784e892952280995034d6b47b1d19f86"
-    sha256 cellar: :any, arm64_golden_gate: "3a3701c39c9ed659965415b1de6cb5f6af0b0ef74e3f13123500ad93a782c163"
-    sha256 cellar: :any, arm64_tahoe:       "58bfb8a793290379afe32a957bf0cd0b22a799ca367a173c1bfec6d56994f609"
-    sha256 cellar: :any, arm64_sequoia:     "f5c6caaa69d03d6a2aff6d574dc27f23ae490fe7d07f986eae697e5a1ee61831"
-    sha256 cellar: :any, arm64_linux:       "f9493236e127af0ef8e6da5d2ca73122325841bb4b3651695744472685677ecd"
-    sha256 cellar: :any, x86_64_linux:      "29d649c5ad1c0ff236929cfd785ff9ea7f3f1ca32ba54156853c13eda0dbe39c"
+    manifest_sha256 "f300f3f7630cb22eabafca2c67dbcf898bc082b3e153fd06afee7dceec9da503"
+    sha256 cellar: :any, arm64_golden_gate: "43a32f8f063c46be2c1fbfa8d6e53e170c906d93e7c27ebfac2f2178d21dc1bf"
+    sha256 cellar: :any, arm64_tahoe:       "9db01af0efa190f0360728b5563fcddd858ba766f46dd622aa3edcade00f29c6"
+    sha256 cellar: :any, arm64_sequoia:     "b3ddce78667ef3cf681dcf59e17f5cb183ad3045a573029451fa3df0453678e2"
+    sha256 cellar: :any, arm64_linux:       "7f93cc0bc68633872828fae48d0281e1a67829c7425511f810899604a3d737dd"
+    sha256 cellar: :any, x86_64_linux:      "b1599b7bd56b69f7a0a88a3081d0bacc9a3f396848aa3d6ab0a99f970ddf540c"
   end
 
   depends_on "libyaml"
@@ -42,8 +41,8 @@ class Gdtoolkit < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "radon" do
@@ -52,13 +51,8 @@ class Gdtoolkit < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fc/f2/af1da9d3ceed77bfcdce40427d49ba0be94e4fe84245e3bfef68c10e75b6/regex-2026.9.29.tar.gz"
-    sha256 "8b5fcc4771732191b2b7d1dd68d8f0353f47f8d90b6150f6dce58bf1112442cb"
-  end
-
-  resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz"
-    sha256 "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   resource "six" do
