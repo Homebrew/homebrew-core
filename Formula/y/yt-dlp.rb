@@ -3,18 +3,18 @@ class YtDlp < Formula
 
   desc "Feature-rich command-line audio/video downloader"
   homepage "https://github.com/yt-dlp/yt-dlp"
-  url "https://files.pythonhosted.org/packages/14/5d/f6f733e90d147668e330c5570315b1bea85182ee8dd879aa6e93588459d5/yt_dlp-2026.12.6.tar.gz"
-  sha256 "3001cfa50c0f272c708a4c4b309fbfd0548334ae85b09d5488e338d878c62a75"
+  url "https://files.pythonhosted.org/packages/70/4b/123639aafe53ea7809ab37f48ffbaaa455335aa519f48d1bc255119a684b/yt_dlp-2026.12.12.tar.gz"
+  sha256 "972667be758bdcecc53a45bd8cadd16b90f36acc8d8e3678bda3edbb7fe44b0a"
   license "Unlicense"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "42e915623261aedf10097d5b8fe13f7a57be9545d38a0d9f52a1f6eb3a2f659a"
-    sha256 cellar: :any, arm64_golden_gate: "7eded12d706102028e0093d7a63137f66950ef5f88dd8cabc6bb0d9d0642b6ba"
-    sha256 cellar: :any, arm64_tahoe:       "1424f152e6e2600ef2875d6f2db466e00f61af0fe6357f6b3cdfa20080e5f54d"
-    sha256 cellar: :any, arm64_sequoia:     "cf5d41c0ff46be2fb59e2359d71123952b149a0d0a6f0b620904e7dc0a33942e"
-    sha256 cellar: :any, arm64_linux:       "f910663162f597a428108bb066ae61819c6a97c51fa9e890bb04359b75f528d4"
-    sha256 cellar: :any, x86_64_linux:      "2de60281f905df96740478d86f497a933faf9b2c07f5697a20b42e4d9a916ef6"
+    manifest_sha256 "48e728d13dc0e784070df1b582ca7f6290c49d6c4f746f8e70cb60540bf7869e"
+    sha256 cellar: :any, arm64_golden_gate: "047932671894839271027ac0c4d248e1b96103b1a971d9c9b3a5019898c7431d"
+    sha256 cellar: :any, arm64_tahoe:       "b5c8a45f23b0c75fd76ae02a66f002966214bb051a68e2c3ffaeeb32c80d4f20"
+    sha256 cellar: :any, arm64_sequoia:     "fb9e6831b02881ed5011341adab74198b78385613b4bcbabb91dd36a0bb62489"
+    sha256 cellar: :any, arm64_linux:       "29d9969c7ffa6f118754b9723746235a8eb210985a8a455c28cab66d68a73c4d"
+    sha256 cellar: :any, x86_64_linux:      "c2bd01c82f9a1e5f8e61608a0f1d4375df735fc5881e588db316eca3211b5913"
   end
 
   head do
@@ -45,13 +45,13 @@ class YtDlp < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "mutagen" do
