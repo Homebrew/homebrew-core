@@ -1,18 +1,18 @@
 class Spicedb < Formula
   desc "Open Source, Google Zanzibar-inspired database"
   homepage "https://authzed.com/docs/spicedb/getting-started/discovering-spicedb"
-  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.57.1.tar.gz"
-  sha256 "cee0740dfccb9b7e52ba45e51a0db31a1efcb400f8c6517023ce881da804ca3d"
+  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.57.2.tar.gz"
+  sha256 "2ef6f888c368a0d813477b16a6be3c60a6928ec19e981e703f32f517522e0262"
   license "Apache-2.0"
   head "https://github.com/authzed/spicedb.git", branch: "main"
 
   bottle do
-    manifest_sha256 "02332fcb82ce63146fee4990819e553e2028349857e7047f8452df222b557041"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f06f824b363a4fc038b9a56e59c84c632cf603ee53e94f7d422826c38fe087be"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e38e17c5e9ecccefe9bc213452144db38bd8ca218ef43695ed6ad4521b3a92ee"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d17c0841b9870112fc85cea0f4bd8552ab875ab19bdfff0a53909fbb4652a55d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d6e2b433228a7ae24a90a2ea4a844cda55b3b50c419fd0e136757bb1a172634f"
-    sha256 cellar: :any,                 x86_64_linux:      "59cbfbd25c3dd88d746acbba94cfa2d2041d17248bb678b8a5c58891b2b47d3d"
+    manifest_sha256 "7fda264cfae94228df35719994b4844ab971d8eae5ec44765f8b53f93328a0b7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b24a08f1beebd3995d29d6c00c3dd47738e2d9a303c3bdb5d07cbb994b7bce3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6103fe60435c68de3884a929746fd83b4cbb4c104b578a071eda1ccd86e00b3e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d87ab2d465b131e94f56299e7d0d4a6d80f72cf2accd3099153bac25f4b559a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2aff36836632a0e0537503d67ee901637cdef6bc0b5184dce642d7d0a0f5f24a"
+    sha256 cellar: :any,                 x86_64_linux:      "7274ff57506c1c0b5f0478cb1b6bec7f7fd64e3011f3bfc3941fa4c9e85b96c8"
   end
 
   depends_on "go" => :build
