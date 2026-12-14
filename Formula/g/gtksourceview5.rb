@@ -1,8 +1,8 @@
 class Gtksourceview5 < Formula
   desc "Text view with syntax, undo/redo, and text marks"
   homepage "https://projects.gnome.org/gtksourceview/"
-  url "https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-5.22.0.tar.xz"
-  sha256 "3ebce33c781e65590a450ecd3ffade480d8e3135b52ee996f1620d6c7dffbbff"
+  url "https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-5.22.1.tar.xz"
+  sha256 "b06b636c44e6bd6381ba7f9f737953492b1ef493ab2b18985426192001bcc2b3"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
