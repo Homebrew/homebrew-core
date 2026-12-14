@@ -43,8 +43,20 @@ class Pachi < Formula
     end
   end
 
+  resource "detlef54" do
+    url "https://github.com/pasky/pachi/releases/download/pachi_networks/detlef54.zip"
+    sha256 "a165a7a1b8ab4b023297c63b845eb603127ec18148bfb69fe540443575b339df"
+  end
+
+  resource "opening.dat" do
+    url "https://github.com/pasky/pachi/releases/download/pachi-10.00-satsugen/opening.dat.zip"
+    sha256 "b973410173b8b45528b1c8ecf3cb7f903c01ac8f549bccbb636a663d89063db6"
+  end
+
   # Fix glog LogSeverity cast, portable rpath.
   patch :DATA
+
+  deny_network_access!
 
   def install
     caffe_prefix = libexec/"caffe"
@@ -95,6 +107,12 @@ class Pachi < Formula
       (caffe_prefix/"include").install "include/caffe"
       (caffe_prefix/"include/caffe").install "build/include/caffe/proto"
     end
+
+    resource("detlef54").stage do
+      buildpath.install "detlef54.prototxt", "detlef54.trained"
+    end
+
+    resource("opening.dat").stage(buildpath)
 
     katago_model = "g170e-b20c256x2-s5303129600-d1228401921.bin.gz" # from resource of katago formula
 
