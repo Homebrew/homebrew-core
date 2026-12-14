@@ -20,11 +20,15 @@ class Pulumictl < Formula
 
   depends_on "go" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     ldflags = "-X github.com/pulumi/pulumictl/pkg/version.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/pulumictl"
-
-    generate_completions_from_executable(bin/"pulumictl", shell_parameter_format: :cobra)
   end
 
   test do
