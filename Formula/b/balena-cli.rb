@@ -13,12 +13,12 @@ class BalenaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "ffc4f784d6a4cf27121d74f0c6b4a0d78edd3a1186edc298e99aee5d0b3346f7"
-    sha256 cellar: :any, arm64_golden_gate: "5c84aa002181629f61c92bd229e0146f58084f8bf1571b517efe7e4afb5e9f12"
-    sha256 cellar: :any, arm64_tahoe:       "5c84aa002181629f61c92bd229e0146f58084f8bf1571b517efe7e4afb5e9f12"
-    sha256 cellar: :any, arm64_sequoia:     "5c84aa002181629f61c92bd229e0146f58084f8bf1571b517efe7e4afb5e9f12"
-    sha256 cellar: :any, arm64_linux:       "b7990d65eadf8af4e92c48fb29c50c41221d53a455d53031f937929358344cc3"
-    sha256 cellar: :any, x86_64_linux:      "0569a6e67923e729fef5edcd8ce7994541d646e0de84b672741f5b19f67cb8db"
+    manifest_sha256 "58545f57dff58fdb47205120d15df709d6e9c633bee43e1cb4159b633bcc8e0c"
+    sha256 cellar: :any, arm64_golden_gate: "392e9c49ea7a62076e17034be8ee8e7c305f14cee10b8fef69c5c3f18ec17947"
+    sha256 cellar: :any, arm64_tahoe:       "392e9c49ea7a62076e17034be8ee8e7c305f14cee10b8fef69c5c3f18ec17947"
+    sha256 cellar: :any, arm64_sequoia:     "392e9c49ea7a62076e17034be8ee8e7c305f14cee10b8fef69c5c3f18ec17947"
+    sha256 cellar: :any, arm64_linux:       "a0780e965159b0e2520d23fff0bdbddaed93a76b3f1aa143f139ba4b779f36f1"
+    sha256 cellar: :any, x86_64_linux:      "d6339bc563c2fc95a46ad96d7299193726465b69126d1ed16f088fb573a3b2c3"
   end
 
   depends_on "go" => :build
