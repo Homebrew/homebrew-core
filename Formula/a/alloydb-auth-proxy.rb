@@ -1,8 +1,8 @@
 class AlloydbAuthProxy < Formula
   desc "Utility for connecting securely to your AlloyDB instances"
   homepage "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy"
-  url "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "2efd44c227a0a725cc2f38de129c8a82bb4c88d5f61bdc1250650aab56e253ff"
+  url "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "8f5c99a79d1221ab84778193c74a977266fcbe3d8a78a01cbdbc928d645b93cc"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy.git", branch: "main"
 
