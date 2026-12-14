@@ -71,6 +71,8 @@ class PreCommit < Formula
     sha256 "7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     # Avoid Cellar path reference, which is only good for one version.
     inreplace "pre_commit/commands/install_uninstall.py",

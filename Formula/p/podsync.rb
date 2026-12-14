@@ -23,6 +23,12 @@ class Podsync < Formula
   depends_on "ffmpeg"
   depends_on "yt-dlp"
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "make", "build"
     bin.install "bin/podsync"
