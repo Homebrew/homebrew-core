@@ -1,19 +1,18 @@
 class LibpahoMqtt < Formula
   desc "Eclipse Paho C client library for MQTT"
   homepage "https://eclipse-paho.github.io/paho.mqtt.c/MQTTClient/html/"
-  url "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.16.tar.gz"
-  sha256 "8b960f51edc7e03507637d987882bc486d8f4be6e79431bf99e2763344fd14c5"
+  url "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.17.tar.gz"
+  sha256 "514d7a689ff22b2c026d404af10d49dfad27886a00c77b024eab2c0b7f89a65d"
   license "EPL-2.0"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "809c3bb3dd030ab481bf5ba5207760ac5b3282d721d558f2c2c63fd90ddcd282"
-    sha256 cellar: :any, arm64_golden_gate: "07546812ea899bd199fa038cfbf8c25135b66e222f9abe11435e4f9c3d82c629"
-    sha256 cellar: :any, arm64_tahoe:       "a6696485cf5500d5304600d65498656d5c6a4850f1389585fe2f616a636bbee9"
-    sha256 cellar: :any, arm64_sequoia:     "5a298cd63176a48ce31d8db4f7d37e9e56e1501c09a41135a85fa98528388c32"
-    sha256 cellar: :any, arm64_linux:       "73b47ca633318eb9c1a2e2901c05a7e6182929fbfb5df97f8b500d3869287dc7"
-    sha256 cellar: :any, x86_64_linux:      "23659c2201dacad6ecd74c5b12a4c5fdc7f59f0db4ba78b4d92a9e18cc0c5479"
+    manifest_sha256 "af18a58f25ac0a64aa817a41d6a74c6dc5dcab5fed73b97717e84f374c3744fe"
+    sha256 cellar: :any, arm64_golden_gate: "bce3ec37192e3600d60cbe8d70c051d939e7791b37c68eb363f140535c339f1d"
+    sha256 cellar: :any, arm64_tahoe:       "6ee582cd637d6b5756dd2227c476ace17980adf495a15f0d52b2c43b410faf2e"
+    sha256 cellar: :any, arm64_sequoia:     "5dbf09e4e6c85c86d0270b71e5b434f6afadeeac95cc9e1f5f5be72cf6cfeef6"
+    sha256 cellar: :any, arm64_linux:       "b3ad2a6bb1de674dcac0e90299867dddd52da74a43af80dda20ed5df4793cbac"
+    sha256 cellar: :any, x86_64_linux:      "84489d9e6cff6053f951592e11c743a90146bcb222c158f5a2acc596bfa0b68e"
   end
 
   depends_on "cmake" => :build
