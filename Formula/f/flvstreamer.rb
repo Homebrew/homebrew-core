@@ -28,7 +28,7 @@ class Flvstreamer < Formula
 
   conflicts_with "rtmpdump", because: "both install 'rtmpsrv', 'rtmpsuck' and 'streams' binary"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "make", "posix"

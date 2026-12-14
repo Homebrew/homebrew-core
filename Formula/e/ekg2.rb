@@ -70,7 +70,7 @@ class Ekg2 < Formula
   depends_on "openssl@3"
   depends_on "readline"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround for Xcode 15

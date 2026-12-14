@@ -31,7 +31,7 @@ class RedisAT62 < Formula
 
   depends_on "openssl@3"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "make", "install", "PREFIX=#{prefix}", "CC=#{ENV.cc}", "BUILD_TLS=yes"

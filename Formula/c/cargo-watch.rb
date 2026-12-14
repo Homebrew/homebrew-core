@@ -24,7 +24,7 @@ class CargoWatch < Formula
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "cargo", "install", *std_cargo_args

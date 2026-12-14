@@ -30,7 +30,7 @@ class AtomistCli < Formula
     depends_on "macos-term-size"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

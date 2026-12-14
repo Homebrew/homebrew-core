@@ -33,7 +33,7 @@ class Cortexso < Formula
 
   conflicts_with "cortex", because: "both install `cortex` binaries"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", "--sqlite=#{formula_opt_prefix("sqlite")}", *std_npm_args

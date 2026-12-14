@@ -29,7 +29,7 @@ class ZanataClient < Formula
     depends_on arch: :x86_64 # openjdk@8 is not supported on ARM
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     libexec.install Dir["*"]

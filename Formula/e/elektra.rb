@@ -28,7 +28,7 @@ class Elektra < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ENV["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"

@@ -27,7 +27,7 @@ class Tcpkali < Formula
   uses_from_macos "bison" => :build
   uses_from_macos "ncurses"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     args = []

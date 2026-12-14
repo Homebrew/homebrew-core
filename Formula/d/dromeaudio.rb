@@ -28,7 +28,7 @@ class Dromeaudio < Formula
 
   depends_on "cmake" => :build
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # install FindDromeAudio.cmake under share/cmake/Modules/

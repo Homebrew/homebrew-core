@@ -27,7 +27,7 @@ class Ndenv < Formula
 
   depends_on "node-build"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     inreplace "libexec/ndenv" do |s|

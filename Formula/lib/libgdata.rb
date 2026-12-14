@@ -44,7 +44,7 @@ class Libgdata < Formula
     depends_on "gettext"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ENV.prepend_path "PKG_CONFIG_PATH", dep("libsoup").opt_lib/"pkgconfig"

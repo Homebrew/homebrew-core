@@ -20,7 +20,7 @@ class NicovideoDl < Formula
 
   uses_from_macos "python"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Replace `cgi` usage removed in python 3.13

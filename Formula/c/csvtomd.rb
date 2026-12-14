@@ -22,7 +22,7 @@ class Csvtomd < Formula
   # ValueError: invalid mode: 'rU'
   patch :DATA
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

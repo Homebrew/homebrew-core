@@ -32,7 +32,7 @@ class Rye < Formula
 
   conflicts_with "ryelang", because: "both install `rye` binaries"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "cargo", "install", *std_cargo_args(path: "rye")

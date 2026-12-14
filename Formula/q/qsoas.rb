@@ -44,7 +44,7 @@ class Qsoas < Formula
     sha256 "183711c7a26d932b5342e64860d16953f1cc6518d07b2c30a02937fb362563f8"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     resource("mruby").stage do

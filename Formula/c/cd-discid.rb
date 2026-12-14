@@ -38,7 +38,7 @@ class CdDiscid < Formula
   deprecate! date: "2025-10-16", because: :unmaintained
   disable! date: "2026-10-16", because: :unmaintained
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "make", "CC=#{ENV.cc}"

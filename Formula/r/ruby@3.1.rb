@@ -59,7 +59,7 @@ class RubyAT31 < Formula
     HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     rm_r(%w[ext/openssl test/openssl])

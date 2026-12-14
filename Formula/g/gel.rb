@@ -21,7 +21,7 @@ class Gel < Formula
 
   uses_from_macos "ruby"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "rake", "man"

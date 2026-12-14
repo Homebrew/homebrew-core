@@ -66,7 +66,7 @@ class Nu < Formula
     resolves "https://github.com/programming-nu/nu/pull/103"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ENV["PREFIX"] = prefix

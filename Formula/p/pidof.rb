@@ -30,7 +30,7 @@ class Pidof < Formula
   # Hard dependency on sys/proc.h, which isn't available on Linux
   depends_on :macos
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Fix "error: call to undeclared function 'strcasestr'" and "error: call to undeclared function 'kill'"

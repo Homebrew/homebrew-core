@@ -27,7 +27,7 @@ class MbedtlsAT2 < Formula
   depends_on "cmake" => :build
   depends_on "python@3.12" => :build
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     inreplace "include/mbedtls/config.h" do |s|

@@ -21,7 +21,7 @@ class WxCli < Formula
 
   depends_on "rust" => :build
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "cargo", "install", *std_cargo_args

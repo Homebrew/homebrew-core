@@ -32,7 +32,7 @@ class Espeak < Formula
 
   conflicts_with "espeak-ng", because: "both install `espeak` binaries"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     share.install "espeak-data"

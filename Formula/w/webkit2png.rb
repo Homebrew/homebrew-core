@@ -17,7 +17,7 @@ class Webkit2png < Formula
   # Requires Quartz, as well as other potentially Mac-only libraries
   depends_on :macos
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     bin.install "webkit2png"

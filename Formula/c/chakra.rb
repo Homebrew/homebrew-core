@@ -59,7 +59,7 @@ class Chakra < Formula
     cause "requires Clang, see https://github.com/chakra-core/ChakraCore/issues/2038"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Use ld_classic to work around 'ld: Assertion failed: (0 && "lto symbol should not be in layout")'

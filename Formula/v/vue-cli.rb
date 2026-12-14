@@ -29,7 +29,7 @@ class VueCli < Formula
     depends_on "terminal-notifier"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

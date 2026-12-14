@@ -30,7 +30,7 @@ class FdkAac < Formula
   deprecate! date: "2026-09-13", because: "does not meet the license policy"
   disable! date: "2026-09-13", because: "does not meet the license policy"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "./autogen.sh" if build.head?

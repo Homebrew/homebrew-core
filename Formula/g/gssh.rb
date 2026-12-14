@@ -24,7 +24,7 @@ class Gssh < Formula
   depends_on "gradle@8" => :build
   depends_on "openjdk@21"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ENV["CIRCLE_TAG"] = version

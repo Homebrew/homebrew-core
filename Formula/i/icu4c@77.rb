@@ -23,7 +23,7 @@ class Icu4cAT77 < Formula
   # Disable date set 1 year after ICU 78.1 release
   disable! date: "2026-10-30", because: :versioned_formula
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     args = %w[

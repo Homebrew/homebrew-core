@@ -51,7 +51,7 @@ class ServiceWeaver < Formula
 
   conflicts_with "weaver", because: "both install a `weaver` binary"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)

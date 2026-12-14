@@ -16,7 +16,7 @@ class Promtail < Formula
     depends_on "systemd"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     cd "clients/cmd/promtail" do

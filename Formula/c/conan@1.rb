@@ -145,7 +145,7 @@ class ConanAT1 < Formula
     resolves "https://github.com/conan-io/conan/pull/18445"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     virtualenv_install_with_resources

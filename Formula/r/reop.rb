@@ -27,7 +27,7 @@ class Reop < Formula
 
   depends_on "libsodium"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Temporary Homebrew-specific work around for linker flag ordering problem in Ubuntu 16.04.

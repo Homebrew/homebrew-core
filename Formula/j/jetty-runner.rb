@@ -21,7 +21,7 @@ class JettyRunner < Formula
 
   depends_on "openjdk"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     libexec.install Dir["*"]
