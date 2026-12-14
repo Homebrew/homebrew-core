@@ -1,8 +1,8 @@
 class SeleniumServer < Formula
   desc "Browser automation for testing purposes"
   homepage "https://www.selenium.dev/"
-  url "https://github.com/SeleniumHQ/selenium/releases/download/selenium-4.54.0/selenium-server-4.54.0.jar"
-  sha256 "db1f7498474c00abb467116a832c0e08a99127896c0873dc414c0a0a30419c74"
+  url "https://github.com/SeleniumHQ/selenium/releases/download/selenium-4.55.0/selenium-server-4.55.0.jar"
+  sha256 "ec21238002c2e41d2bdd8f5d04f26b42de2cc7e9ad33b1a29db188155fc45d9a"
   license "Apache-2.0"
 
   livecheck do
