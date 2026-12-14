@@ -1,8 +1,8 @@
 class Redress < Formula
   desc "Tool for analyzing stripped Go binaries compiled with the Go compiler"
   homepage "https://github.com/goretk/redress"
-  url "https://github.com/goretk/redress/archive/refs/tags/v1.2.106.tar.gz"
-  sha256 "fd0acbbe6ee8b1d856857c0ca4fc62254f1168333841940c69f899a3a3a1318f"
+  url "https://github.com/goretk/redress/archive/refs/tags/v1.2.107.tar.gz"
+  sha256 "d3acb2b6232a11804984dc084a5125631aa5b0ff2bdfb41a1ebbb71ea90b4bd7"
   license "AGPL-3.0-only"
   head "https://github.com/goretk/redress.git", branch: "develop"
 
@@ -12,12 +12,12 @@ class Redress < Formula
   end
 
   bottle do
-    manifest_sha256 "1780fce498cd33919359dfcc6ea78ad924eb72b635595097cb945a2625a66142"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09b786c4faf1ad9424fc25481f209b398d62adf583879bfb492f7f1064f1c4a6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ade97a615e220960a08ceb88ea3f42209252738543536eace7fa5a00268ee57"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26bbd1ebf4bf141856306a97929c3fc3946fbe8658a71d9c395725fe1da1d0d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3cf9a881abc01c33316c972f1270a260f77bbdf637b50eb5f7f6a9171e556f67"
-    sha256 cellar: :any,                 x86_64_linux:      "e0bff87eb3b217226877d8957e8b544aac4d8361d2d0262e5fdc903e807fdb34"
+    manifest_sha256 "2d1ce40ccc774fe2ef8f8baf0b0d791f9fdf9337c7d8f045533f2904eb5574e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9630e9ab85c36a1ebe9d2d69d0796b839a704f76a7b6bdcc03c09d16fee750cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "636ca01e2ccdd1e25bea0ac02f4ea389709a47e475c963d4e0f9d7f08f0ab448"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b6f886aec80a3603ffd43d4d023d25302a6aae890f480128153990077910384a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd6febf4ec75ebf88d3a37df02954ddc7af04aff927742d3665d8f6081165c8f"
+    sha256 cellar: :any,                 x86_64_linux:      "0c04fb31caa94bd6ae3270dc145af418968d7708d74a7a81617d1cd16212b398"
   end
 
   depends_on "go" => :build
