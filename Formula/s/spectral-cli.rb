@@ -22,9 +22,20 @@ class SpectralCli < Formula
     sha256 "7e17c9b465437a5a12decd93be49e37ca7ecfc48ff6f10e830d8290e9865d3af"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
+
   def install
-    system "npm", "install", *std_npm_args(ignore_scripts: false)
+    system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Remove optional fsevents to make an all bottle.
+    # Previously we would run scripts (a security risk) which would fail to
+    # run `node-gyp rebuild` resulting in npm automatically removing fsevents.
+    rm_r libexec/"lib/node_modules/@stoplight/spectral-cli/node_modules/fsevents" if OS.mac?
   end
 
   test do
