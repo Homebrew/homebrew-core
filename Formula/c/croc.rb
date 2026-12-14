@@ -1,8 +1,8 @@
 class Croc < Formula
   desc "Securely send things from one computer to another"
   homepage "https://github.com/schollz/croc"
-  url "https://github.com/schollz/croc/archive/refs/tags/v11.7.2.tar.gz"
-  sha256 "c1da05749622cc3fdf9a16f793c2714fb23ce6faf8eef13607bb69b7770996d6"
+  url "https://github.com/schollz/croc/archive/refs/tags/v11.7.3.tar.gz"
+  sha256 "6c7d4e526bc85d6cccb767c98fe130889dfd43567ee74add4d742da3885e3571"
   license "MIT"
   head "https://github.com/schollz/croc.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Croc < Formula
   end
 
   bottle do
-    manifest_sha256 "a7206cfcac16bc2af03decec3ce4fab677229a632245c5d929008262e22ec5a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a08a76527773537f238b2c3a3e193004b944e54004dfead2a657747771a3d47"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1ff855bb8e6ff2519ba3faa78268c3e8835b45421f67cf2650ed16a16cf694d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0475c6ef44a40231a257162dcab4fd27c3343f4302271991e7d83db75ab3e4a4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3366b28f166ec4f18096496ba229dee7bd75c1a0be1857cc4b22a94e9eba2d7"
-    sha256 cellar: :any,                 x86_64_linux:      "91f7096b1dd114cb6195df66221a6f71e7886a18b9c3c1ec20bd3018b43bda38"
+    manifest_sha256 "cedd0578e8aea8ab85ed73db2269860c7e868653b2c223e3c663b8e9cda94542"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "021f665f2a7fab344b4e1ca27be526a6f72acadcb4e37a16b44cd0d3440814c2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "35bceba2510b4097b32cb485f7f1aeade9a4c8a07dbf8aba3491df42c805f177"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "be21d6a6c1c85ef018c3110a5b966a2e52d95e1956a75e1a71950125379b362d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2b7ed2e734d8600542a6d030dfefbd9935b46d6da66a0515303086d8352dbe67"
+    sha256 cellar: :any,                 x86_64_linux:      "9b25b3d56e22ad8b87fd24be5e1394ff93b952ef9625357094cf88ba063396ac"
   end
 
   depends_on "go" => :build
