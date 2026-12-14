@@ -1,8 +1,8 @@
 class Splitrail < Formula
   desc "Real-time token usage tracker and cost monitor for CLI coding agents"
   homepage "https://splitrail.dev/"
-  url "https://github.com/Piebald-AI/splitrail/archive/refs/tags/v3.13.1.tar.gz"
-  sha256 "53c1b7afa44f74490afbfd2b9493ad229889b710efeb7229d245d229f544c9fe"
+  url "https://github.com/Piebald-AI/splitrail/archive/refs/tags/v3.13.2.tar.gz"
+  sha256 "04cda840a10cbfdebcb1ddb8f3295afda7f7ae743cc0d2f36f8fd03deb08014a"
   license "MIT"
   head "https://github.com/Piebald-AI/splitrail.git", branch: "main"
 
