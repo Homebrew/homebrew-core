@@ -1,11 +1,21 @@
 class Mplayer < Formula
   desc "UNIX movie player"
   homepage "https://mplayerhq.hu/"
-  url "https://mplayerhq.hu/MPlayer/releases/MPlayer-1.5.tar.xz"
-  sha256 "650cd55bb3cb44c9b39ce36dac488428559799c5f18d16d98edb2b7256cbbf85"
   license all_of: ["GPL-2.0-only", "GPL-2.0-or-later"]
   revision 2
   compatibility_version 1
+
+  stable do
+    url "https://mplayerhq.hu/MPlayer/releases/MPlayer-1.5.tar.xz"
+    sha256 "650cd55bb3cb44c9b39ce36dac488428559799c5f18d16d98edb2b7256cbbf85"
+
+    # Fix bundled FFmpeg build with binutils >= 2.41.
+    patch do
+      url "https://github.com/FFmpeg/FFmpeg/commit/effadce6c756247ea8bae32dc13bb3e6f464f0eb.patch?full_index=1"
+      sha256 "9800c708313da78d537b61cfb750762bb8ad006ca9335b1724dbbca5669f5b24"
+      directory "ffmpeg"
+    end
+  end
 
   livecheck do
     url "https://mplayerhq.hu/MPlayer/releases/"
@@ -13,15 +23,13 @@ class Mplayer < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ed8ee74ff22b9192aef6ef2e1ba169536d3764fc23a3dd0801a72c8c1e04d539"
-    sha256 cellar: :any,                 arm64_golden_gate: "994155c53e155e7ca4eb5d848c6940f88c1de5e3307567681dd13c427b4fd560"
-    sha256 cellar: :any,                 arm64_tahoe:       "1d27bc5e20a020dfc9cbda188a2d8af4cb54203b3a29bf97205ec5ba5c15038c"
-    sha256 cellar: :any,                 arm64_sequoia:     "5acd5d7ebed8bc44b0aff0360bf20ec76cfb1a732349f8ece45bf84517db0b47"
-    sha256 cellar: :any,                 arm64_sonoma:      "c6dee8142133e094cff65c33b6b3aa7ca538e977dedd89e903d6a323460715d7"
-    sha256 cellar: :any,                 sonoma:            "5f089d84929885e170a96efba53a2f48adca16fcba31fccabf7efc9ed29f14f8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b4a9bf7aa318aebb060bf0ef17d93ed5f335d79f7e2a56f2d3181755216c9ff4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6fe472a2eaa853dea397a8cf67c22788a961d4edd3723f96bf3d439003ee1bc3"
+    rebuild 2
+    manifest_sha256 "5c6d318d16762a4500fce5a6a934097aab37d7b5ef04367578e9266a83371ff8"
+    sha256 cellar: :any, arm64_golden_gate: "13b7bcf0f9e85cc39d6a224303088f22a0c7ac449c7f3a8bf55175b842f6ec74"
+    sha256 cellar: :any, arm64_tahoe:       "c73ba8cde4738cc35ba9355e7930e5b79113b6894040b91e98d4359d9e1f33c0"
+    sha256 cellar: :any, arm64_sequoia:     "f714d96cf80bcc2d5ebe33933da98bbad1846105f221f9dd910d9f3ad0d5a0b6"
+    sha256 cellar: :any, arm64_linux:       "830c498fd98fbeb59c0983d70840ad1963f6a47375bb48636cbff5f2d3c3bd4c"
+    sha256 cellar: :any, x86_64_linux:      "a91f63a53fe6b883dfd002fddd588e0b01028268f5b08f6dcfed4a76001dcee3"
   end
 
   head do
