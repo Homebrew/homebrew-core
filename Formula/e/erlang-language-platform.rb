@@ -3,8 +3,8 @@ class ErlangLanguagePlatform < Formula
   homepage "https://whatsapp.github.io/erlang-language-platform/"
   # We require the submodules, so we fetch via git
   url "https://github.com/WhatsApp/erlang-language-platform.git",
-      tag:      "2026-11-30",
-      revision: "6399010a0a40c62962828bb5d2c683c09dafc985"
+      tag:      "2026-12-14",
+      revision: "69426e4913240e0a5d473d09ff4d40122816845a"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/WhatsApp/erlang-language-platform.git", branch: "main"
 
