@@ -9,12 +9,12 @@ class Gdtoolkit < Formula
   head "https://github.com/Scony/godot-gdscript-toolkit.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a0d52b530edc8ee5132cc114771f0fdc784e892952280995034d6b47b1d19f86"
-    sha256 cellar: :any, arm64_golden_gate: "3a3701c39c9ed659965415b1de6cb5f6af0b0ef74e3f13123500ad93a782c163"
-    sha256 cellar: :any, arm64_tahoe:       "58bfb8a793290379afe32a957bf0cd0b22a799ca367a173c1bfec6d56994f609"
-    sha256 cellar: :any, arm64_sequoia:     "f5c6caaa69d03d6a2aff6d574dc27f23ae490fe7d07f986eae697e5a1ee61831"
-    sha256 cellar: :any, arm64_linux:       "f9493236e127af0ef8e6da5d2ca73122325841bb4b3651695744472685677ecd"
-    sha256 cellar: :any, x86_64_linux:      "29d649c5ad1c0ff236929cfd785ff9ea7f3f1ca32ba54156853c13eda0dbe39c"
+    manifest_sha256 "f300f3f7630cb22eabafca2c67dbcf898bc082b3e153fd06afee7dceec9da503"
+    sha256 cellar: :any, arm64_golden_gate: "43a32f8f063c46be2c1fbfa8d6e53e170c906d93e7c27ebfac2f2178d21dc1bf"
+    sha256 cellar: :any, arm64_tahoe:       "9db01af0efa190f0360728b5563fcddd858ba766f46dd622aa3edcade00f29c6"
+    sha256 cellar: :any, arm64_sequoia:     "b3ddce78667ef3cf681dcf59e17f5cb183ad3045a573029451fa3df0453678e2"
+    sha256 cellar: :any, arm64_linux:       "7f93cc0bc68633872828fae48d0281e1a67829c7425511f810899604a3d737dd"
+    sha256 cellar: :any, x86_64_linux:      "b1599b7bd56b69f7a0a88a3081d0bacc9a3f396848aa3d6ab0a99f970ddf540c"
   end
 
   depends_on "libyaml"
