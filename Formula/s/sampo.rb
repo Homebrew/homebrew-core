@@ -42,7 +42,7 @@ class Sampo < Formula
     ENV["SAMPO_RELEASE_BRANCH"] = "main"
     system bin/"sampo", "release"
 
-    assert_match '"version": "0.2.0"', (testpath/"package.json").read
+    assert_match "0.2.0", JSON.parse((testpath/"package.json").read)["version"]
     assert_match "Add a feature", (testpath/"CHANGELOG.md").read
 
     assert_match version.to_s, shell_output("#{bin}/sampo --version")
