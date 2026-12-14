@@ -192,7 +192,7 @@ class Sgr < Formula
     resolves "https://github.com/splitgraph/sgr/pull/813"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Fix to allow newer `pglast`
