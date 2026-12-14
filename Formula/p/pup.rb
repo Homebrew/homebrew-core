@@ -1,8 +1,8 @@
 class Pup < Formula
   desc "CLI companion with 200+ commands across 33+ Datadog products"
   homepage "https://www.datadoghq.com"
-  url "https://github.com/DataDog/pup/releases/download/v3.2.2/pup_3.2.2_source.tar.gz"
-  sha256 "91e41e357184e12b6a490438e371c7defe74c100dda46b158100a6b042312a4b"
+  url "https://github.com/DataDog/pup/releases/download/v3.2.3/pup_3.2.3_source.tar.gz"
+  sha256 "1fc5ed2647e61fee5ba3469c2201a19c020630604b8d8165a2caec055c41f56c"
   license "Apache-2.0"
   head "https://github.com/DataDog/pup.git", branch: "main"
 
