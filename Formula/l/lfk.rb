@@ -6,12 +6,12 @@ class Lfk < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "dd01e04b3a67fbfee41fd1a04e7995bf5a66c6b5557f4ac8c43f24c2f1210b03"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ece5dfcc50b039b66458b9e09a9ea33bf6c2707ead3ac03531b81f03c84411ed"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ece5dfcc50b039b66458b9e09a9ea33bf6c2707ead3ac03531b81f03c84411ed"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ece5dfcc50b039b66458b9e09a9ea33bf6c2707ead3ac03531b81f03c84411ed"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e9cc6ba6436aa3e7d9b7c19377006cf3777799fbef52ecaae66ac37eec76cd0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6a710d358dae797ecf9c1f18494ada490b44ccfa30af93a6a1447138fb1c082a"
+    manifest_sha256 "2bae704637ff204097785745191ef386dcfb1097a071abc81892e134af29b14d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "084df5ff1f7b7632876a0f4484bbebb4bb23baedee6b93d7d2b41f1e38235cf4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "084df5ff1f7b7632876a0f4484bbebb4bb23baedee6b93d7d2b41f1e38235cf4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "084df5ff1f7b7632876a0f4484bbebb4bb23baedee6b93d7d2b41f1e38235cf4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6b7ff4005fccb4bb249473e106570d1f41b5ee21cb724a7313c1f222cc05eff"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "90b8edb711256f65c06f58cb9f5869cf222a2381c2fee58c20f1593e28d93e1d"
   end
 
   depends_on "go" => :build
