@@ -1,8 +1,8 @@
 class Kata < Formula
   desc "Local-first, federated issue tracker for humans and coding agents"
   homepage "https://katatracker.com"
-  url "https://github.com/kenn-io/kata/releases/download/v0.26.0/kata_0.26.0_source.tar.gz"
-  sha256 "abecb9d8ef1b0bac42c08614ab01d223aa65049c99b30f9172818ebb48ff22fc"
+  url "https://github.com/kenn-io/kata/releases/download/v0.27.0/kata_0.27.0_source.tar.gz"
+  sha256 "4024e3fe2fe420d6df81f4624e3b3043996e472cb8513fa8d629ff0ecabc30da"
   license "MIT"
 
   bottle do
