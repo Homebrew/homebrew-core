@@ -1,8 +1,8 @@
 class Mvfst < Formula
   desc "QUIC transport protocol implementation"
   homepage "https://github.com/meta/mvfst"
-  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.12.07.00.tar.gz"
-  sha256 "da0e6f6daf582f815c7df37b5bc4eb60fcd953e1b8f01a9f77d7e1b85dfb256d"
+  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "2c0ab3337500e5bdbf817ea290acaa6ab3d509db264fdc3713175f154589d92a"
   license "MIT"
   compatibility_version 1
   head "https://github.com/meta/mvfst.git", branch: "main"
