@@ -1,13 +1,13 @@
 class ClaudeCodeTemplates < Formula
   desc "CLI tool for configuring and monitoring Claude Code"
   homepage "https://www.aitmpl.com/agents"
-  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.33.1.tgz"
-  sha256 "7ffbfde312c78f7efeec5e4596d625b3bb1e52f20f355d95dffd6552036a3a41"
+  url "https://registry.npmjs.org/claude-code-templates/-/claude-code-templates-1.34.2.tgz"
+  sha256 "e56f26b0fd72dde2854087b3ea20b1173fd93fb52a47f0a8f0531bf2a0cb071f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "8cca2bfc85807ef8400a5e07480b00d78d0333feb5d9659cf729dfaeed94f58e"
-    sha256 cellar: :any_skip_relocation, all: "0ff8dd55a0511906210e648c4031eb12d2e653aec300a8e8dd42b9a31d5a39f6"
+    manifest_sha256 "e9609b7eb742b82ddf213b6151a60126f2dd660567a1967fd6b53efffc1cb68d"
+    sha256 cellar: :any_skip_relocation, all: "a16d784314ae826d1c7384c2aff651ba16ebc733c67715fed1f7b5c1eede1061"
   end
 
   depends_on "node"
