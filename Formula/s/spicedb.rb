@@ -1,8 +1,8 @@
 class Spicedb < Formula
   desc "Open Source, Google Zanzibar-inspired database"
   homepage "https://authzed.com/docs/spicedb/getting-started/discovering-spicedb"
-  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.57.2.tar.gz"
-  sha256 "2ef6f888c368a0d813477b16a6be3c60a6928ec19e981e703f32f517522e0262"
+  url "https://github.com/authzed/spicedb/archive/refs/tags/v1.58.0.tar.gz"
+  sha256 "587301c4d30b0c2892307b14b22a7465481864188e87f02a95d9728f4f4712a3"
   license "Apache-2.0"
   head "https://github.com/authzed/spicedb.git", branch: "main"
 
