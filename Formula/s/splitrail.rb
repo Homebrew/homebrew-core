@@ -1,18 +1,18 @@
 class Splitrail < Formula
   desc "Real-time token usage tracker and cost monitor for CLI coding agents"
   homepage "https://splitrail.dev/"
-  url "https://github.com/Piebald-AI/splitrail/archive/refs/tags/v3.13.1.tar.gz"
-  sha256 "53c1b7afa44f74490afbfd2b9493ad229889b710efeb7229d245d229f544c9fe"
+  url "https://github.com/Piebald-AI/splitrail/archive/refs/tags/v3.13.2.tar.gz"
+  sha256 "04cda840a10cbfdebcb1ddb8f3295afda7f7ae743cc0d2f36f8fd03deb08014a"
   license "MIT"
   head "https://github.com/Piebald-AI/splitrail.git", branch: "main"
 
   bottle do
-    manifest_sha256 "69f47e5641d22f72c4afbc8e087a96a3af9892a0d0a884cb68a2a3d34fd53f52"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "14b412ade9daf73124d9fe52d509f3f8e0fc78d891cbf9c9a0f7b46f9eacf583"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6f5e4f005b73e389a8bb5a295e85f69935f47ba452715d85e42b27e01280b39"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2c98c05613bf3f5a5a84d3e9ed742830eadbdba230b3a8eab3c038584417443"
-    sha256 cellar: :any,                 arm64_linux:       "8ac860801da76c08fb919bbbe143d5920d1aa11a8163d797e1612cb62d770c78"
-    sha256 cellar: :any,                 x86_64_linux:      "c4f9d65af950aab32fb2ae6ac373f0f9e2f74c5b4d2e6c32526ea7d4a9c55c0f"
+    manifest_sha256 "e269612ca071077ec255a3c1a58fb0ee83ae03db18a56f25411ac8ea44b708d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a3cabdd64eb2d7fc9f92058a9da0fba22ab17b18a75078c9f8e66cfaa63716cd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "79ad9d5c7995bfbac4a65ecf2382059a8b2e6f3be4bf04dfa633f38ab58e5cbc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21b9a48937e684e15a3ff1e149e06e5f4cec80296ee3d9f8de90b60795648cc8"
+    sha256 cellar: :any,                 arm64_linux:       "bd58c6d3d76a7d576b68b1b0a2e400ae2a23114fbd5cb4415b6df4461789cad4"
+    sha256 cellar: :any,                 x86_64_linux:      "0b25b62ef0dab2e3d3b0d095f8a936b79b5686ea2d4bd4a724f754458a3be379"
   end
 
   depends_on "rust" => :build
