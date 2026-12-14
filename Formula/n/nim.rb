@@ -1,8 +1,8 @@
 class Nim < Formula
   desc "Statically typed compiled systems programming language"
   homepage "https://nim-lang.org/"
-  url "https://nim-lang.org/download/nim-2.4.2.tar.xz"
-  sha256 "b28bf4da1fce46dba9d16685c981b3d5e98de8db1b60d66f279b0bd2af2d8211"
+  url "https://nim-lang.org/download/nim-2.4.4.tar.xz"
+  sha256 "cbca6a1e440c2b76bd79ba0de4930c7095431609f916c99835a96eb9d67418f0"
   license "MIT"
   compatibility_version 2
   head "https://github.com/nim-lang/Nim.git", branch: "devel"
@@ -13,12 +13,12 @@ class Nim < Formula
   end
 
   bottle do
-    manifest_sha256 "fa34f4e316aeb5f1d4f64022eadb4c39d5c4410974b2c864e8ae766f2ecba08f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f647299518dd3a172cab3cea67f8df1ce4cba03f23ea3b140c0a14771b30beca"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "14e031d28e045c0480509f8f9b9d51f17bee197fc3b57a057ca34b5a43974c7a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "31ff16855a4b7a29ad845e6a3798eaf133378d9fd2f1876182adc9110269ae06"
-    sha256 cellar: :any,                 arm64_linux:       "b0bf88fc433c9b5f2c283de86638c93da6e082dd1b97dbf02b75ec811435258c"
-    sha256 cellar: :any,                 x86_64_linux:      "59836c664fa440e916f365f538b43a61ea40f65d41be90aa6632de9ff4b039fb"
+    manifest_sha256 "5d2d3445d49876540e310b3de9be6cf40b0a345f245478fbbeb4b3d3e65ac296"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29c1ff877f4a6fbe5ede188cfdbf16151b71939d9645356d74c85321ff39b3d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b6f4ea776226dc0573716f36179bc89d5f0660d1918c282cb4a6d4ca156e5ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9b3851646ac3f51516bcd8f22f3d0be22e74a68382e00d605172c2c00a89ce8a"
+    sha256 cellar: :any,                 arm64_linux:       "e94c9dcb2a5feb159cc903d2d1e594a64a920e5bc96d9e21521b7b1970887957"
+    sha256 cellar: :any,                 x86_64_linux:      "faffe7b2d34efbbcbf1f640c77691782de8ff1c8807479fbd0991422a3708bed"
   end
 
   depends_on "help2man" => :build
