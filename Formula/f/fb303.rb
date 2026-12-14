@@ -8,12 +8,12 @@ class Fb303 < Formula
   head "https://github.com/meta/fb303.git", branch: "main"
 
   bottle do
-    manifest_sha256 "217074600df74be4aa38a7e4bdca56fd0ac06925a5825816ba4eda9471edb821"
-    sha256 cellar: :any, arm64_golden_gate: "a336071e46bbd7ecbcdf149a31877e52ef6ade759dc1a7930bac1e76ef94e3d8"
-    sha256 cellar: :any, arm64_tahoe:       "1e5d30d76f9e86da35ceac308d2c2f3c362c31de8c0ed634bf5bbb598fa78330"
-    sha256 cellar: :any, arm64_sequoia:     "e1f4fcc85e3d23b05156593ff303c5f68ac1d17f0652d151053beed18cef5a21"
-    sha256 cellar: :any, arm64_linux:       "78c046b84f706df732337d446efc2120e84ad555240f1af29b8615f151c092b2"
-    sha256 cellar: :any, x86_64_linux:      "68c9bcacc01d933598caa23969d6b0cbf397f7f49ca95a4ed60821dad9c7d086"
+    manifest_sha256 "ba6142bc7085d9fe26411894a12761596d2b422b5ca36aa45f82bbae5cadc7e6"
+    sha256 cellar: :any, arm64_golden_gate: "4a118f2b25e0152be4a98db42c428888b8b23e721845909f689e47074508e507"
+    sha256 cellar: :any, arm64_tahoe:       "8d9de07e6126dd614b12f701eb5c3e8ac4ed3831363761fedd1dbcca8b490347"
+    sha256 cellar: :any, arm64_sequoia:     "4c1a845fd058507895f9ef64a5c8355cfed35e8bac0596ce2edb83081f0f7c31"
+    sha256 cellar: :any, arm64_linux:       "194fc20f96450e7e63225d0f2c8b9e9859144ff8cc4ee7b2e175313e4957057b"
+    sha256 cellar: :any, x86_64_linux:      "d4a928a58b6d3c1a55f0029d98f4a5c011d583bc8edc342f390e6c77ce775fee"
   end
 
   depends_on "cmake" => [:build, :test]
