@@ -28,6 +28,9 @@ class ThorsAnvil < Formula
 
   conflicts_with "fast_float", because: "thors-anvil ships its own copy of fast_float"
 
+  # Build runs unittests that binds on a port
+  allow_network_access! :build
+
   def install
     ENV["COV"] = "gcov"
     # Workaround for failure when building with Xcode std::from_chars
