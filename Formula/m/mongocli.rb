@@ -1,8 +1,8 @@
 class Mongocli < Formula
   desc "MongoDB CLI enables you to manage your MongoDB in the Cloud"
   homepage "https://www.mongodb.com/docs/mongocli/current/"
-  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.12.tar.gz"
-  sha256 "fe118d98a2eae5336fb2c633498fd1aa060e62dfb3e7490483d3d410a0580811"
+  url "https://github.com/mongodb/mongodb-cli/archive/refs/tags/v2.0.13.tar.gz"
+  sha256 "ae7962540de408299dd45eaad743595e7a31f71203a4bc41a344c1b052cfada3"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-cli.git", branch: "main"
 
