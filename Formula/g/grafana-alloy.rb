@@ -1,8 +1,8 @@
 class GrafanaAlloy < Formula
   desc "OpenTelemetry Collector distribution with programmable pipelines"
   homepage "https://grafana.com/oss/alloy-opentelemetry-collector/"
-  url "https://github.com/grafana/alloy/archive/refs/tags/v1.22.1.tar.gz"
-  sha256 "efb371e4b6ffdaaab62daee3eb73c20680894e2a0a68eee70739389509a3261e"
+  url "https://github.com/grafana/alloy/archive/refs/tags/v1.23.0.tar.gz"
+  sha256 "773ce273ed27d8990e6f35e432859ab5d563b37cbc154fb3c532e3ed76bde3b1"
   license "Apache-2.0"
   head "https://github.com/grafana/alloy.git", branch: "main"
 
