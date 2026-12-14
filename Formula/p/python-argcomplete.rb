@@ -17,7 +17,7 @@ class PythonArgcomplete < Formula
 
   depends_on "python@3.14"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     venv = virtualenv_install_with_resources
