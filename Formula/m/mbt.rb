@@ -1,8 +1,8 @@
 class Mbt < Formula
   desc "Multi-Target Application (MTA) build tool for Cloud Applications"
   homepage "https://sap.github.io/cloud-mta-build-tool"
-  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.53.tar.gz"
-  sha256 "d4e24f95f17ae8826d398a429b015d4436d224840d99a7af7f061d9ed026aab4"
+  url "https://github.com/SAP/cloud-mta-build-tool/archive/refs/tags/v1.2.56.tar.gz"
+  sha256 "65cd03d7ea9e26b8b9d3d1cea614c3ee9113f5e7519a90326374ecdee281388a"
   license "Apache-2.0"
   head "https://github.com/SAP/cloud-mta-build-tool.git", branch: "master"
 
