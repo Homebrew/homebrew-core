@@ -28,7 +28,7 @@ class Nuxeo < Formula
   depends_on "openjdk"
   depends_on "poppler"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     libexec.install Dir["#{buildpath}/*"]
