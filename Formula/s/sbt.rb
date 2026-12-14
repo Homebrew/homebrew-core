@@ -1,8 +1,8 @@
 class Sbt < Formula
   desc "Build tool for Scala projects"
   homepage "https://www.scala-sbt.org/"
-  url "https://github.com/sbt/sbt/releases/download/v2.1.2/sbt-2.1.2.tgz"
-  sha256 "e6e647d04c8308507080993b0f41bed7e6a2964a3fc3482feeb52514930a8c64"
+  url "https://github.com/sbt/sbt/releases/download/v2.1.3/sbt-2.1.3.tgz"
+  sha256 "92ecf411faa20f338d2a51008abf02af699f1f3d179ff834493f256c9b079e55"
   license "Apache-2.0"
   compatibility_version 1
 
