@@ -21,7 +21,7 @@ class PariNflistdata < Formula
 
   depends_on "pari"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     Dir.glob("nflistdata/*/**/*").each do |path|
