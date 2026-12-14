@@ -1,8 +1,8 @@
 class Fastga < Formula
   desc "Pairwise whole genome aligner"
   homepage "https://github.com/thegenemyers/FASTGA"
-  url "https://github.com/thegenemyers/FASTGA/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "cedd760e3faf61b03a40db75fcd304b46d60a17d3a5e868e6422162a6a522b47"
+  url "https://github.com/thegenemyers/FASTGA/archive/refs/tags/v1.5.2.tar.gz"
+  sha256 "7e8374a79445165f63a3104040f7d87271c2742b4ebc0fbc35f9231dc306e2f6"
   license all_of: ["BSD-3-Clause", "MIT"]
   head "https://github.com/thegenemyers/FASTGA.git", branch: "main"
 
