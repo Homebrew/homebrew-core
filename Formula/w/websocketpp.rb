@@ -19,7 +19,7 @@ class Websocketpp < Formula
   depends_on "cmake" => :build
   depends_on "asio"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # cmake 4.0 support PR, https://github.com/zaphoyd/websocketpp/pull/1168
