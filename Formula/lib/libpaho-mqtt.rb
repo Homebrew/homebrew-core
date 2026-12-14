@@ -1,10 +1,9 @@
 class LibpahoMqtt < Formula
   desc "Eclipse Paho C client library for MQTT"
   homepage "https://eclipse-paho.github.io/paho.mqtt.c/MQTTClient/html/"
-  url "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.16.tar.gz"
-  sha256 "8b960f51edc7e03507637d987882bc486d8f4be6e79431bf99e2763344fd14c5"
+  url "https://github.com/eclipse-paho/paho.mqtt.c/archive/refs/tags/v1.3.17.tar.gz"
+  sha256 "514d7a689ff22b2c026d404af10d49dfad27886a00c77b024eab2c0b7f89a65d"
   license "EPL-2.0"
-  revision 1
   compatibility_version 1
 
   bottle do
