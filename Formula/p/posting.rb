@@ -7,6 +7,7 @@ class Posting < Formula
   revision 1
 
   stable do
+    # TODO: remove build network access in 3.0.0
     url "https://github.com/darrenburns/posting/archive/refs/tags/2.11.2.tar.gz"
     sha256 "64f79be3b3d04c8a9653497dc03b9c04436a7db54098f14bb4c2daa1f6626e1f"
 
@@ -236,6 +237,9 @@ class Posting < Formula
     url "https://files.pythonhosted.org/packages/ae/3b/4dc3f77ec9c5073467d95b9c9ded466cfba9a8b71a889096a01ac94b9b4e/xdg_base_dirs-6.0.3.tar.gz"
     sha256 "9e8274f6d2514b587d257bda21d7fcf758180343c4ad5a47be0b202548211ec2"
   end
+
+  # virtualenv_install_with_resources needs network access
+  allow_network_access! :build
 
   def install
     if build.head?
