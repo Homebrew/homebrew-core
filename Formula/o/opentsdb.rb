@@ -39,7 +39,7 @@ class Opentsdb < Formula
     depends_on arch: :x86_64 # openjdk@8 (needed to build) is not supported on ARM
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     with_env(JAVA_HOME: Language::Java.java_home("1.8")) do
