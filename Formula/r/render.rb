@@ -7,12 +7,12 @@ class Render < Formula
   head "https://github.com/render-oss/cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ca358e5fa37c6e65f39d253dd78357353fe9dcf07c570082f2383837c164d962"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc91b611c55c60bf253720b89af2fe7c8615bd0a7fa79e7a49d14cfbd4c8f057"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc91b611c55c60bf253720b89af2fe7c8615bd0a7fa79e7a49d14cfbd4c8f057"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc91b611c55c60bf253720b89af2fe7c8615bd0a7fa79e7a49d14cfbd4c8f057"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f0091e270daa59330fb05b96f901d69902d5f92c147a3dcca453643017d0f390"
-    sha256 cellar: :any,                 x86_64_linux:      "fbb9cbca9b9bab2acdd07cd6df665d408890876a8322e38a1d10cf3a35b4774f"
+    manifest_sha256 "5b6df07c03b00fd83535a9faac18f86ad04f17e286dd8b345e7c45825b948ba3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b4273f1539f67c01909b539385569107e069e3cb7627a70b0e66832559c0e3a3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4273f1539f67c01909b539385569107e069e3cb7627a70b0e66832559c0e3a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4273f1539f67c01909b539385569107e069e3cb7627a70b0e66832559c0e3a3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "311eabed5afd6b2768ac95a50406b4a52f0230cedc9db4f7e78865d94f6c9203"
+    sha256 cellar: :any,                 x86_64_linux:      "e771f48182fdebb5029f87bfd5aff13ba0fed62b8af6e98126aa1bce0a5d5ede"
   end
 
   depends_on "go" => :build
