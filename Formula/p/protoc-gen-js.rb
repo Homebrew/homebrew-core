@@ -21,6 +21,8 @@ class ProtocGenJs < Formula
   depends_on "abseil"
   depends_on "protobuf"
 
+  deny_network_access!
+
   # We manually build rather than use Bazel as Bazel will build its own copy of Abseil
   # and Protobuf that get statically linked into binary. Check for any upstream changes at
   # https://github.com/protocolbuffers/protobuf-javascript/blob/main/generator/BUILD.bazel
