@@ -24,7 +24,7 @@ class Freeling < Formula
   conflicts_with "hunspell", because: "both install 'analyze' binary"
   conflicts_with "crfsuite", because: "both install `crfsuite` binaries"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Unbundle `dynet` and its dependency `eigen`
