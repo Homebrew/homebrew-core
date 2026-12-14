@@ -29,7 +29,7 @@ class Vlmcsd < Formula
 
   uses_from_macos "llvm" => :build
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "make", "CC=clang"
