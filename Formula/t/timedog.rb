@@ -14,11 +14,14 @@ class Timedog < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     bin.install "timedog"
   end
 
   test do
-    assert_match "No machine directory found for host", shell_output("#{bin}/timedog 2>&1", 1)
+    # Ignoring error code which varies across macOS runner
+    assert_match "No machine directory found for host", pipe_output("#{bin}/timedog 2>&1")
   end
 end
