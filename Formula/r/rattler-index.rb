@@ -1,8 +1,8 @@
 class RattlerIndex < Formula
   desc "Index conda channels using rattler"
   homepage "https://github.com/conda/rattler"
-  url "https://github.com/conda/rattler/archive/refs/tags/rattler_index-v0.34.14.tar.gz"
-  sha256 "38b6483b3e633aa4699d6748ce3531ed5ac3b9abe3f9d2e3f9ffb050e3d15fbc"
+  url "https://github.com/conda/rattler/archive/refs/tags/rattler_index-v0.34.15.tar.gz"
+  sha256 "daf37945c4a5302091b163d3662b5beef3db52933e16ca936e4a86fedbd1f08e"
   license "BSD-3-Clause"
   head "https://github.com/conda/rattler.git", branch: "main"
 
