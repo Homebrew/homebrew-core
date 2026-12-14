@@ -33,7 +33,7 @@ class Inadyn < Formula
   depends_on "confuse"
   depends_on "openssl@4"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     mkdir_p buildpath/"inadyn/m4"
