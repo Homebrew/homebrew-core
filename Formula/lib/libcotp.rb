@@ -7,12 +7,12 @@ class Libcotp < Formula
   head "https://github.com/paolostivanin/libcotp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3043e2b0ab9508b4060965c82a496766b9d6744304c9cf5d470dab717582f715"
-    sha256 cellar: :any, arm64_golden_gate: "53cdd0596ed12de1be43ac322a8feba4c887b3f1761a3b15e7923ffd843c4537"
-    sha256 cellar: :any, arm64_tahoe:       "da97fd9a50b2fcb476b324dcf09fe93b6ba982aa86bd50267bb0e7d8ebd6604f"
-    sha256 cellar: :any, arm64_sequoia:     "50ef43dc367e65cf330ce335ee66ce02f77d49ca703b73b61c4eafb9bd2f6f5f"
-    sha256 cellar: :any, arm64_linux:       "1175480ca5b9cb555848e43b3d78f1385785f6ed0a60fd4f38f54531b28aa55e"
-    sha256 cellar: :any, x86_64_linux:      "c54b4bab0cf6face2c7001f50dfa48f48040d44ab392dcee6f136da571b049d6"
+    manifest_sha256 "bc0bddbf7eded887716de919c2bda01385e164990dfd2bf624968d5849c2e9bb"
+    sha256 cellar: :any, arm64_golden_gate: "28dc9b5390ac00148cfdffc55750dbd449cbcc78479b5f28ebfe334844a89d4c"
+    sha256 cellar: :any, arm64_tahoe:       "9d6e43e0ba19f2a2381fd23b6a14cd8a4e31213d8e2c6d851699706fea94a70b"
+    sha256 cellar: :any, arm64_sequoia:     "13fd4fb9055a41d7b5a3abeada1562166b6e6ffcf875069e0d6a289f8400c328"
+    sha256 cellar: :any, arm64_linux:       "1ceb3af2d06ef5226accabd35806fc685031152d69216bc20629dfcdfee1f606"
+    sha256 cellar: :any, x86_64_linux:      "280bace85fa38ba958888ff63e76e958b6ef9345244031413d1510ed504969bd"
   end
 
   depends_on "cmake" => :build
