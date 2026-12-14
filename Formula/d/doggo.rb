@@ -1,8 +1,8 @@
 class Doggo < Formula
   desc "Command-line DNS Client for Humans"
   homepage "https://doggo.mrkaran.dev/"
-  url "https://github.com/mr-karan/doggo/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "9c5d1d0d800f72e80d35f6731fa3a80435f5a1af08af900a6b77142600e19395"
+  url "https://github.com/mr-karan/doggo/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "b69036fa3d0d44e5097e60bb866710b6c0dbd3b8864c61915a8ce16d17aa2ba4"
   license "GPL-3.0-or-later"
   head "https://github.com/mr-karan/doggo.git", branch: "main"
 
