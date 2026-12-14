@@ -7,14 +7,12 @@ class Kaf < Formula
   head "https://github.com/birdayz/kaf.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0abb34fbd64ca17cd496c0ad428ba8267cb850d68c2cff45d32cc9655755f3e6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e053748ede25fbc0c71e942842f7e78829a6d0fc18113e96c1c756960e1fb9e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca55afe9d549bc18b12c10c6df7789996d411ce1ca0a5ed34ce7df422dc0d3f8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ca55afe9d549bc18b12c10c6df7789996d411ce1ca0a5ed34ce7df422dc0d3f8"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "ca55afe9d549bc18b12c10c6df7789996d411ce1ca0a5ed34ce7df422dc0d3f8"
-    sha256 cellar: :any_skip_relocation, sonoma:            "bd74e7cc23e0868a5cd22aa2531b47d990067477b85d630bccbdba70594e238a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7cc88b6d60e64066ca9558378b9337937d96f609d532b5aca5e822078b0805df"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3d8d96547b6a6125b3af63f366c78bcc8cba07c81760683547505dd5a0e61f73"
+    manifest_sha256 "561f1133c0738d031fc950fe1d6a048314c0d15268f55c8db144c050b044c8a6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98c8022938da8aba46d6377d6a4e9e21d05d89ad18b9ece1249008437e58fae0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd7d1898b70cebbefe9dbfd085dda15243ceb30dd57ee8554cbf6de116fc8811"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "be9217f82db492d78a332521f242151cd6fadc99c20f0a1134bad5bad6ea7cbb"
+    sha256 cellar: :any,                 arm64_linux:       "9ab7781a6a82db18c4158dc6af3c65ef320bc2b9955c9b3fcd4257a4dd50356c"
+    sha256 cellar: :any,                 x86_64_linux:      "14143e52db3428665974dcb6b235099c30c7de6fffc03627634b1313a3b63006"
   end
 
   depends_on "rust" => :build
