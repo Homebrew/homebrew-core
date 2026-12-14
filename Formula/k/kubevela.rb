@@ -2,8 +2,8 @@ class Kubevela < Formula
   desc "Application Platform based on Kubernetes and Open Application Model"
   homepage "https://kubevela.io"
   url "https://github.com/kubevela/kubevela.git",
-      tag:      "v1.11.2",
-      revision: "6b09de2813dd9909b39ae8b0820768e194bf4da2"
+      tag:      "v1.12.0",
+      revision: "f922d57910adbcdb26c9bdb4fc8faae0ea6ae5af"
   license "Apache-2.0"
   head "https://github.com/kubevela/kubevela.git", branch: "master"
 
