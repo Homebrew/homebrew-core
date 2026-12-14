@@ -19,6 +19,12 @@ class Tpix < Formula
 
   depends_on "nim" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "nimble", "install", "--depsOnly"
+  end
+
   def install
     system "nimble", "build", "-y", "-d:release", "--verbose"
 
