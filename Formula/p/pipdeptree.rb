@@ -3,17 +3,17 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/e9/21/d9107ebbf7ca6f540fa27921514716b2813c101bc922ec1cc18d90c442cd/pipdeptree-4.2.20.tar.gz"
-  sha256 "f554090e051220f2fadf2d6afa2c9f615e66131ae61ce082ee9453de22fcff06"
+  url "https://files.pythonhosted.org/packages/4b/ea/bc62848504a03bbf69d804ea9850d4bc39873842706d0fa30cff3e051eba/pipdeptree-4.2.21.tar.gz"
+  sha256 "fc8197b7455f29714b12d7d5a917bab1f4672ae9389f818665c9a3475f67c5d7"
   license "MIT"
 
   bottle do
-    manifest_sha256 "64e40a3d35b9b93030dde9d195181d1d4bdcd436ef9c9cd64c1ebf97f3d86a1d"
-    sha256 cellar: :any, arm64_golden_gate: "034b28979f769d8852751676475b7e6986ccf9a1c231e1c435283ae0e5c6cac4"
-    sha256 cellar: :any, arm64_tahoe:       "b74239a3d8d2c785effe0fdc612594dfec57d89d8e0f4ad59776374df2357ace"
-    sha256 cellar: :any, arm64_sequoia:     "f24e038e474316569c673635ab879160e4981a109adc8ece47d40c20316befb7"
-    sha256 cellar: :any, arm64_linux:       "c40b56ca8f13ab723ef7b18f9e7359f8053423988465ce99fee00a30e99f23d8"
-    sha256 cellar: :any, x86_64_linux:      "af297870ec0543863fc76cea6fbaaeeb4e44d1c966f7570d2066cdd62e8b9ea2"
+    manifest_sha256 "3953d9b03639196bec95022adfac186bc53095c3d8318729ab46d3ac4c37d931"
+    sha256 cellar: :any, arm64_golden_gate: "d031497c356c9894fb659f0fc33530702ab2c0605550b4555a3eb9b247c78342"
+    sha256 cellar: :any, arm64_tahoe:       "fff7fb58c2e22efb2c3ca487e8115fdd5be1f7113494640a7a4733ef9106bff6"
+    sha256 cellar: :any, arm64_sequoia:     "146c13b5c3b604295d30d0e2366c4e01ae06d3b82d26a1e80bf7d65da175ccab"
+    sha256 cellar: :any, arm64_linux:       "bfabcb6eb74136558381950d2183169564e3a1e9c7d7181ed0acbc9867493c37"
+    sha256 cellar: :any, x86_64_linux:      "28f1d45e36a2537ad771b19f8b8ee4f435630086cdc768a7d3a070a69d93ac19"
   end
 
   depends_on "meson" => :build
@@ -23,11 +23,6 @@ class Pipdeptree < Formula
 
   pypi_packages exclude_packages: "meson",
                 extra_packages:   ["meson-python", "python-sbom"]
-
-  resource "build" do
-    url "https://files.pythonhosted.org/packages/bd/67/4898a44ea4f3f8e213b0954ec0aa0a16971d62a6212d6ea3931e97115b99/build-1.6.1.tar.gz"
-    sha256 "51cc11666391ab6f092070437ac747002ff46f3e4113a3622177ee6b488bfc53"
-  end
 
   resource "installer" do
     url "https://files.pythonhosted.org/packages/56/d3/2fab33d15004d41ae8e7b5d3e310510f7f34a7e1dd032a3e60d8b38d8fba/installer-1.1.0.tar.gz"
@@ -40,33 +35,38 @@ class Pipdeptree < Formula
   end
 
   resource "nab" do
-    url "https://files.pythonhosted.org/packages/9a/af/8ca2139a24ff3d3d10fead0da4f08817deeb4242a9eff8b4fe87b830d73b/nab-0.0.32.tar.gz"
-    sha256 "85f1c6fce731ff60df8ff86db5df9433eefd673387db1414ec6a8d8679efda22"
+    url "https://files.pythonhosted.org/packages/bd/5f/abd979c8d56c4c488ccd4902c9e96bbc96ad604d313da24d503a77900cbc/nab-0.0.33.tar.gz"
+    sha256 "80d663c60b5bfcdafa04fb256b4429a16e472b286171b32d88e2d3e04e44aa56"
+  end
+
+  resource "nab-candidates" do
+    url "https://files.pythonhosted.org/packages/45/44/1b7cb8cea59763d505e236b260eb29d0effa780dd92e67514664a8b8bb03/nab_candidates-0.0.33.tar.gz"
+    sha256 "5c0c9fbdca2ced16c181dc143661dafeeb8c26c59f5f1928d7a0076cc085fc29"
   end
 
   resource "nab-index" do
-    url "https://files.pythonhosted.org/packages/ea/8c/1f4f2822c2233e85656993f00233a931a8b6891f77a3bd8cf1ff04af41fd/nab_index-0.0.32.tar.gz"
-    sha256 "a20f2fb84f21f933e36701f0df393f14372be1be9d86358a1c982b8ae2f6706d"
+    url "https://files.pythonhosted.org/packages/aa/82/ac0e698b81a55bb332b87f98a4f5dc12980cf54cf1dc583ecec9dd92b0e9/nab_index-0.0.33.tar.gz"
+    sha256 "009b548c897b310f311bd26e407d63b15c3a4fabb45e0fea184efd518fa5b694"
   end
 
   resource "nab-markersets" do
-    url "https://files.pythonhosted.org/packages/cd/01/3ce31549e839f4a69ed4cf61de234a87f6aa5b74f74955f6b0d6157adfdd/nab_markersets-0.0.32.tar.gz"
-    sha256 "fa4f096bba17eb9f7db37cadc0ded15a90b3029f96bab4c1e31927acc6e3d8f3"
+    url "https://files.pythonhosted.org/packages/2c/67/7ef591a9412ef58474cfec0b254cbcdb8504003828b130dcfbf74eaf58d0/nab_markersets-0.0.33.tar.gz"
+    sha256 "130648dccbc5dbafd7834d7260986db078689c24daeb2316e51156d8c08f2968"
   end
 
   resource "nab-project" do
-    url "https://files.pythonhosted.org/packages/88/f4/fbb4106f699e466be48af2d8dfe49fdc795ef8acc408c40d1ab86a47f272/nab_project-0.0.32.tar.gz"
-    sha256 "9f00e1b5da6d5e74c789c5e7e7d85a87d66f8376ade5ff730a491178af998a4b"
+    url "https://files.pythonhosted.org/packages/43/22/105ed6b257e3df9a6a082559820612de3f3f3b0b223a68cf002b546e5d7f/nab_project-0.0.33.tar.gz"
+    sha256 "9e6572a219d246323ff0b0643144f500e0dbd5f45d49f17d7a020348d85fe323"
   end
 
   resource "nab-provider" do
-    url "https://files.pythonhosted.org/packages/59/3f/a3e18802bf86ff0381fb3ba52651cf0599dc3d21d3645eff77e06f654f59/nab_provider-0.0.32.tar.gz"
-    sha256 "c232721133b7ed5d6a38479da7b4de7b127a26ef88ae1e7806bcc2c44eae3b37"
+    url "https://files.pythonhosted.org/packages/91/23/230f263edd41aa86ec082ca64e20f48444652f7c77e8eca090bffb4b4a62/nab_provider-0.0.33.tar.gz"
+    sha256 "48d1217f429ebb590a73909d85e8806eae399963f30269e2d34fa7c80af03b7a"
   end
 
   resource "nab-resolver" do
-    url "https://files.pythonhosted.org/packages/e2/a8/5d0f875c9de58fec5932c35251378de9b37bbca8c7f22e3a55f0d8188a8d/nab_resolver-0.0.32.tar.gz"
-    sha256 "9384c343a456ab4ff19762f1d7c012c99dbf9c37be9e56493f871cfe5b30910a"
+    url "https://files.pythonhosted.org/packages/13/dd/d81de0ec833339f6d8a08eddd007dbc055827b62df8004e76f742fe58be3/nab_resolver-0.0.33.tar.gz"
+    sha256 "8f5e23fed1cfbd6d7ebdefe10ae5a8ce5a58d31a6aa33336f80d66bf16313f1c"
   end
 
   resource "packageurl-python" do
@@ -102,11 +102,6 @@ class Pipdeptree < Formula
   resource "truststore" do
     url "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz"
     sha256 "30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"
-  end
-
-  resource "typing-extensions" do
-    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
-    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
   resource "urllib3" do
