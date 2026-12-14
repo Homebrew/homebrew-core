@@ -30,7 +30,7 @@ class Dumb < Formula
   depends_on "argtable"
   depends_on "sdl2-compat"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     args = std_cmake_args + %w[
