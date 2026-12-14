@@ -25,6 +25,8 @@ class Terramaid < Formula
   depends_on "go" => [:build, :test]
   depends_on "opentofu" => :test
 
+  allow_network_access! [:build, :test]
+
   def install
     ldflags = "-X github.com/RoseSecurity/terramaid/cmd.Version=#{version}"
     system "go", "build", *std_go_args(ldflags:)
