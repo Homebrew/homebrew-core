@@ -7,13 +7,12 @@ class PocketId < Formula
   head "https://github.com/pocket-id/pocket-id.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "be9c2fd0c189315b56a328dc6f302540e8310b7327204f8cc66a8ba3b4109efd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d9f502dd573d49b7a098c2bea1c89581f3fb366f04222613062237da6cffadac"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "933ea3b8c89764734665199f4a5a69cd71bcb20a7865dabce1414c21a654c51a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de32bca09618006d654552d028f02967d5f9a6803c7e8cb0743d01d9a0a73350"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9b103b4269b403700854cc8d89d3cb9590b2b393448ffaeafaf2ed88d15d732a"
-    sha256 cellar: :any,                 x86_64_linux:      "45f33ed04b51e8578baed0104e2ddbe5188a439c1f1997e9e39d9886abd7f5cb"
+    manifest_sha256 "69811bcdc60bde43678a4e4faee5256261f989e050ce0430c32536a11c336dce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b7314231da5b09fd10775359053b23e4c1d3c5488b6653bf0c9f39522abbdf29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef12e0612de161914b5b2b6f1e5c3a04e4606dda9aabc7b3a0790b0fb25b5cd2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "823b4bda4a70a121ea423e45861f50d06deda24e9b80d67af9b60903faf5a888"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a09e5434137b5e2b98ff59379853e35cd0aee3bb9777d3a6fcbea76c0e3607ef"
+    sha256 cellar: :any,                 x86_64_linux:      "af9db5a1f4d4ff23757be9d99a1c64fcbe4d02829536795203bfd74828829a83"
   end
 
   depends_on "go" => :build
