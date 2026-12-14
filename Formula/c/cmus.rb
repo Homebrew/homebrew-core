@@ -1,18 +1,18 @@
 class Cmus < Formula
   desc "Music player with an ncurses based interface"
   homepage "https://cmus.github.io/"
-  url "https://github.com/cmus/cmus/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "7be478c476f0a9915cdefbf6aade825a40cd202a8ca6b5149399025d3c7fc09b"
+  url "https://github.com/cmus/cmus/archive/refs/tags/v2.13.1.tar.gz"
+  sha256 "b328827cfbb683e645d236d58d633127a2ed3eb703377151b18ad8a66b1f6837"
   license "GPL-2.0-or-later"
   head "https://github.com/cmus/cmus.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a2ca8873e7ae183a384750ea3dc0cd5ca93cf19af60e01b6f460f066985a1026"
-    sha256 arm64_golden_gate: "5cdce6ee3cb238d69a4aba58fc2b82df0f7a095b106572cbf98c354cd36b8f08"
-    sha256 arm64_tahoe:       "af3d32f2a8e2cf4c3f6342d4a6fff0dd9afd59eb9f59f66ab275c75468401eec"
-    sha256 arm64_sequoia:     "461ef110ead5c0019313800b617d3845d0f62fb025e59e852665f1df43cc22c8"
-    sha256 arm64_linux:       "a9f2afd50e9a9eacd8327bf714d2ee2a0650af79c4343db732bb415ffb67f05e"
-    sha256 x86_64_linux:      "ee3a1d735bea68bc6d9dd2d5777bd3d67b17607c93ec33871b2b1d9778a6a9e7"
+    manifest_sha256 "dfe7fc9ae3ad41738175516f36ca7fc647f21e273840a7c63a7d05c6ee956eab"
+    sha256 arm64_golden_gate: "5ae5c906c646f2f879508b904c731e6ed194abcda9e36c04028e6791fc774d7d"
+    sha256 arm64_tahoe:       "abc235f2f4b297048cd83cc7ce4770a3b61282cdeefab0d225fb08ff5960282c"
+    sha256 arm64_sequoia:     "b991d252c9d9e610057449153c48be7a3cb7d940f9aac4b99cd0621f6d6cc90d"
+    sha256 arm64_linux:       "e6b2110932e2d9101d57ccebc4f82406009994252510aabf2aefe13221ea9221"
+    sha256 x86_64_linux:      "cdd8d11d3cd92751346310e452f2014784bae4e69a449532f24a047b91d9beab"
   end
 
   depends_on "pkgconf" => :build
