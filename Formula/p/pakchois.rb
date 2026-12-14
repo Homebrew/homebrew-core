@@ -1,14 +1,10 @@
 class Pakchois < Formula
   desc "PKCS #11 wrapper library"
-  homepage "https://www.manyfish.co.uk/pakchois/"
+  homepage "https://github.com/notroj/pakchois"
   url "https://www.manyfish.co.uk/pakchois/pakchois-0.4.tar.gz"
+  mirror "https://cdn.netbsd.org/pub/pkgsrc/distfiles/pakchois-0.4.tar.gz"
   sha256 "d73dc5f235fe98e4d1e8c904f40df1cf8af93204769b97dbb7ef7a4b5b958b9a"
   license "GPL-2.0-or-later"
-
-  livecheck do
-    url :homepage
-    regex(/href=.*?pakchois[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
 
   bottle do
     rebuild 3
@@ -27,6 +23,12 @@ class Pakchois < Formula
     sha256                               arm64_linux:       "f1d80aa63347835060c9d57d93c36226dc116d3c4b573e3db74128a86e4bfc1b"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "e9e96d8cef014042091db67065c8b02439cba4cfd381ca7651bc721ec120ad4a"
   end
+
+  # Homepage is dead, GitHub last activity was in 2011
+  deprecate! date: "2026-12-14", because: :unmaintained
+  disable! date: "2027-06-14", because: :unmaintained
+
+  deny_network_access!
 
   def install
     # Fix flat namespace usage
