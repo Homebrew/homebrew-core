@@ -1,8 +1,8 @@
 class Tt < Formula
   desc "Command-line utility to manage Tarantool applications"
   homepage "https://github.com/tarantool/tt"
-  url "https://github.com/tarantool/tt/releases/download/v2.16.0/tt-2.16.0-complete.tar.gz"
-  sha256 "3438d3c4d54ad960ca89b423a8aa18cd6db1248219f5b9d6d1113f4857e44f16"
+  url "https://github.com/tarantool/tt/releases/download/v3.0.0/tt-3.0.0-complete.tar.gz"
+  sha256 "a25384b76951b3bb235b0d3bdd61dc4b77b26e633fac02187189128f6b30a47f"
   license "BSD-2-Clause"
 
   # There can be a notable gap between when a version is tagged and a
@@ -35,14 +35,12 @@ class Tt < Formula
 
   def fetch
     system "go", "mod", "download"
-    system "go", "mod", "download", "-C", "cli/cartridge/third_party/cartridge-cli"
   end
 
   def install
-    ENV["TT_CLI_BUILD_SSL"] = "shared"
+    ENV["TT_CLI_BUILD_SSL"] = "openssl"
     system "mage", "build"
     bin.install "tt"
-    (etc/"tarantool").install "package/tt.yaml.default" => "tt.yaml"
 
     # Avoid bash completion being manually sourced due to
     # https://docs.brew.sh/Shell-Completion#bash
@@ -51,8 +49,7 @@ class Tt < Formula
   end
 
   test do
-    system bin/"tt", "init"
-    system bin/"tt", "create", "cartridge", "--name", "cartridge_app", "-f", "--non-interactive", "-d", testpath
-    assert_path_exists testpath/"cartridge_app/init.lua"
+    system bin/"tt", "create", "single_instance", "--name", "test_app", "-f", "--non-interactive", "-d", testpath
+    assert_path_exists testpath/"test_app/init.lua"
   end
 end
