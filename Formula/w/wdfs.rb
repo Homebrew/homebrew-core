@@ -23,7 +23,7 @@ class Wdfs < Formula
   depends_on :linux # on macOS, requires closed-source macFUSE
   depends_on "neon"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "./configure", *std_configure_args
