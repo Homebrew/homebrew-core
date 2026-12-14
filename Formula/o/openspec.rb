@@ -1,13 +1,13 @@
 class Openspec < Formula
   desc "Spec-driven development (SDD) for AI coding assistants"
   homepage "https://openspec.dev/"
-  url "https://registry.npmjs.org/@fission-ai/openspec/-/openspec-2.4.0.tgz"
-  sha256 "ba1d5954b949a585c8d76215f867effe23e16dff239a906c8282adedfd2a28e9"
+  url "https://registry.npmjs.org/@fission-ai/openspec/-/openspec-2.4.1.tgz"
+  sha256 "139fa6cdeeac3697c303fb40cf204a45e2f705216f317b38d4803ecc1b4035ce"
   license "MIT"
 
   bottle do
-    manifest_sha256 "0636ec0d31133b23c9e365b5294f348a4131ed1db68b6b4045f9bc83b58d4bd2"
-    sha256 cellar: :any_skip_relocation, all: "c40a5823df3a32b7316bc5c6cba896cd1141f6a3fd748fbde328cd7a9b1a3358"
+    manifest_sha256 "7f9c96a2d306c02490658c24ca84932b544376dde93f9848d9e14dbf91eb491c"
+    sha256 cellar: :any_skip_relocation, all: "c8ddcb2c1d3eb0aaa7a6b22f444908d4d1af31f4f0fecea5141088af5f8d6f4a"
   end
 
   depends_on "node"
