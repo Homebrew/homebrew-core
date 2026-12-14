@@ -51,7 +51,7 @@ class Gdl < Formula
     resolves "https://gitlab.gnome.org/GNOME/gdl/-/merge_requests/4"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "./configure", "--disable-silent-rules",
