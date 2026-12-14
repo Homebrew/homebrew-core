@@ -27,6 +27,8 @@ class TreeSitterAT025 < Formula
   deprecate! date: "2026-08-31", because: :deprecated_upstream
   disable! date: "2027-08-31", because: :deprecated_upstream
 
+  deny_network_access!
+
   def install
     system "make", "install", "AMALGAMATED=1", "PREFIX=#{prefix}"
   end
