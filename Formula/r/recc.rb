@@ -1,19 +1,18 @@
 class Recc < Formula
   desc "Remote Execution Caching Compiler"
   homepage "https://buildgrid.gitlab.io/recc"
-  url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.34/buildbox-1.4.34.tar.gz"
-  sha256 "a1d959fe2b6b28942f50b1306580038307e919db7061ec990b610f0fdc9fef77"
+  url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.36/buildbox-1.4.36.tar.gz"
+  sha256 "6894e56b33d25b000a43c688a7576cf5acbf563e0aea6b69c7eaba305ac8a0f6"
   license "Apache-2.0"
-  revision 2
   head "https://gitlab.com/BuildGrid/buildbox/buildbox.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4c1d3a6592300c201c7f3a95051a95812001d5576d1cce08d81cdc2faf86a3e9"
-    sha256 arm64_golden_gate: "72bf216d3ab0c0dc3c857137dc54ead7e7cd97be12506c9a8e54594b581f66b0"
-    sha256 arm64_tahoe:       "457dc45a91a8f74cc868c890fc8a7269eacb59a6ddf0ec1576c63af2ed6af096"
-    sha256 arm64_sequoia:     "62aeca7658ed338f27c8fe5d0173a6cc8aa091bdac94dc9ee3f58f0dada30fa7"
-    sha256 arm64_linux:       "f75cda20a2d82268884648e4634830d6defc1754ee50ee5584d7a757ea2028dc"
-    sha256 x86_64_linux:      "80ab1b57eb14d99290cb9e9d0b7a0e7da4a54cb5d0e46ec356796f0f35c66a82"
+    manifest_sha256 "8665107e126e92622086920b103de6f69b1f98a62e19beb1c3d5cdf865ab16d0"
+    sha256 arm64_golden_gate: "cb1e2f6200be60eb410be224c9f3ad031900d05f06421f27d5dc97363b055236"
+    sha256 arm64_tahoe:       "044bcd94ab25c62ce4b27daa27f6f663fb395d0ce7fa9baa69b648d6301aec5c"
+    sha256 arm64_sequoia:     "c22a9c5f1759d5610a5c9f316006f188161b1b1c51262f131e270c12d78fd0a7"
+    sha256 arm64_linux:       "1f9b2037d4a9b2425f78a7d9fff4c2561a3807bc80b05886d5dd8f8b667f4c95"
+    sha256 x86_64_linux:      "c3077b92e03c9250ac927d734b5592690a3a014c68141382e3c5e7ab4cd40e7b"
   end
 
   depends_on "cmake" => :build
