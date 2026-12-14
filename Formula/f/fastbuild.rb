@@ -35,6 +35,8 @@ class Fastbuild < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     resource("bootstrap-fastbuild").stage buildpath/"bootstrap"
     fbuild = buildpath/"bootstrap/fbuild"
@@ -42,7 +44,7 @@ class Fastbuild < Formula
     # Fastbuild doesn't support compiler detection, see
     # https://github.com/fastbuild/fastbuild/issues/511
     # and https://fastbuild.org/docs/functions/compiler.html
-    inreplace "External/SDK/GCC/GCC.bff", /(?<=#define )USING_GCC_9/, "USING_GCC_11" if OS.linux?
+    inreplace "External/SDK/GCC/GCC.bff", /(?<=#define )USING_GCC_9/, "USING_GCC_13" if OS.linux?
 
     os = OS.mac? ? "OSX" : "Linux"
     arch = Hardware::CPU.arm? ? "ARM" : "x64"
