@@ -19,6 +19,12 @@ class Trimmomatic < Formula
   depends_on "maven" => :build
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    system "mvn", "dependency:go-offline"
+  end
+
   def install
     system "mvn", "package", "-DskipTests"
     libexec.install "target/trimmomatic-#{version}.jar" => "trimmomatic.jar"

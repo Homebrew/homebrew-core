@@ -2,6 +2,7 @@ class Tmpwatch < Formula
   desc "Find and remove files not accessed in a specified time"
   homepage "https://pagure.io/tmpwatch"
   url "https://releases.pagure.org/tmpwatch/tmpwatch-2.11.tar.bz2"
+  mirror "https://src.fedoraproject.org/repo/pkgs/tmpwatch/tmpwatch-2.11.tar.bz2/9ea7e169296eb1196b80fe05bba1cbd0/tmpwatch-2.11.tar.bz2"
   sha256 "93168112b2515bc4c7117e8113b8d91e06b79550d2194d62a0c174fe6c2aa8d4"
   license "GPL-2.0-only"
   head "https://pagure.io/tmpwatch.git", branch: "master"
@@ -35,6 +36,8 @@ class Tmpwatch < Formula
   # `pagure.io` became read-only, release tarball is no longer available
   deprecate! date: "2026-11-24", because: :repo_archived
   disable! date: "2027-11-24", because: :repo_archived
+
+  deny_network_access!
 
   def install
     system "./configure", "--disable-dependency-tracking",
