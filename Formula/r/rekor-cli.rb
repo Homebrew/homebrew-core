@@ -1,8 +1,8 @@
 class RekorCli < Formula
   desc "CLI for interacting with Rekor"
   homepage "https://docs.sigstore.dev/logging/overview/"
-  url "https://github.com/sigstore/rekor/archive/refs/tags/v1.6.5.tar.gz"
-  sha256 "a2a3addc454ddc07c1a5d43d104377c2928b0c9b2415a5db7b4fa1b9fd16c7ad"
+  url "https://github.com/sigstore/rekor/archive/refs/tags/v1.6.6.tar.gz"
+  sha256 "6a4931034536de0a4e4a246e09fde55640e8fefec91e1faf64945ea6891c2794"
   license "Apache-2.0"
 
   livecheck do
