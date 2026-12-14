@@ -7,12 +7,12 @@ class Proxify < Formula
   head "https://github.com/projectdiscovery/proxify.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8c56704a167808f9eb94ded6be4d0073104f1dc55a61400994a85fe2d029f50e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be2ee187f746d136f5e3a9171a7fb6cc4a2772bb47f0786a9c83042613880a4e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "34dec2b71f029c5f2775a2ccbc203f6bc4ae07caaf22fcdb69233c69fe13d0bc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "04a2742661f9f87e11595a0c1f3cf0946609366143e84b99f46580c1d38248fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ba397f584a5de895a93f23d7d9b4b5dbd0bfb3247c64428cd2580ff6117df8eb"
-    sha256 cellar: :any,                 x86_64_linux:      "75cc238ff5ef3662a1042d38eb9097d3f5c0fa96c50129dd2ef1d6d5bd2a1a44"
+    manifest_sha256 "d48f4af605ffaa4c23488d09b811b5c26ef38b8b9ab7e217982165ade67a1ab1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6b32868fba7013c36b10e9065c54d221abf2e2b9df40e6de9a7f2bc1fafa2a5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "11011ec092bb9e90bc5890993a28e058e4bdac43e005305d5fb61b0cdbe3b522"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "211557e5983695d9992401c16beb05202f56bd59bdc486f1bc97fd152666dd72"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a63dfcfa5fcf9a8061c1b2d62ec04b7112b9aa57a601e77b70266e6accc60756"
+    sha256 cellar: :any,                 x86_64_linux:      "fa771b68c39187e969ba3219a384b7357c62aa6deb2fcdff5bce7e53b1985eea"
   end
 
   depends_on "go" => :build
