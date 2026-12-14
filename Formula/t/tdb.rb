@@ -35,6 +35,8 @@ class Tdb < Formula
     resolves "https://gitlab.com/samba-team/samba/-/merge_requests/4729"
   end
 
+  deny_network_access!
+
   def install
     args = %W[
       --bundled-libraries=NONE

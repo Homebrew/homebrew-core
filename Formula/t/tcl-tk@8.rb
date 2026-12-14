@@ -72,6 +72,8 @@ class TclTkAT8 < Formula
     sha256 "da646199222efdc4d8c99593863c8d287442ea5a8687f95460d6e9e72431c9c7"
   end
 
+  deny_network_access!
+
   def install
     odie "tk resource needs to be updated" if version != resource("tk").version
 

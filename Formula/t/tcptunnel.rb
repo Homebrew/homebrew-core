@@ -22,6 +22,8 @@ class Tcptunnel < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b82ce2df1293960dc7d0e4b5b9d809198073121331d7287edacbd5cffe17d94c"
   end
 
+  deny_network_access!
+
   def install
     bin.mkpath
     # installs directly into the prefix so should use bin

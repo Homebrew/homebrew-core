@@ -40,6 +40,12 @@ class Taskopen < Formula
   depends_on "nim" => :build
   depends_on "task"
 
+  deny_network_access!
+
+  def fetch
+    system "nimble", "install", "--depsOnly"
+  end
+
   def install
     # Workaround for https://codeberg.org/jschlatow/taskopen/issues/180
     inreplace "taskopen.nimble", '"2.0.0alpha"', "\"#{stable.version}\""
