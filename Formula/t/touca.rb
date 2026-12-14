@@ -52,7 +52,7 @@ class Touca < Formula
     sha256 "40c2dc0c681e47eb8f90e7e27bf6ff7df2e677421fd46756da1161c39ca70d32"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Allow latest `certifi`: https://github.com/trytouca/trytouca/pull/663
