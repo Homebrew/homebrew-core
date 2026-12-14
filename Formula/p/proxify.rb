@@ -1,21 +1,10 @@
 class Proxify < Formula
   desc "Portable proxy for capturing, manipulating, and replaying HTTP/HTTPS traffic"
   homepage "https://projectdiscovery.io"
+  url "https://github.com/projectdiscovery/proxify/archive/refs/tags/v0.0.18.tar.gz"
+  sha256 "15528cf7fbec7617d4314e732ac6d9ef541446babe141e845b36b4c29fd1a23c"
   license "MIT"
   head "https://github.com/projectdiscovery/proxify.git", branch: "main"
-
-  stable do
-    url "https://github.com/projectdiscovery/proxify/archive/refs/tags/v0.0.17.tar.gz"
-    sha256 "e0c5bc3c8b0666ccbfd34cadbab972ddfe3737f01f1bcde9fddb265c96262a76"
-
-    # Report the version of the release being packaged.
-    patch do
-      url "https://github.com/projectdiscovery/proxify/commit/af4d51b66733f93dae11c775c2ede39763bc4fe6.patch?full_index=1"
-      sha256 "3135398ce9478934784965c62f2ba66f235343ecad30d50399d8841a303ea82c"
-      type :unofficial
-      resolves "https://github.com/projectdiscovery/proxify/pull/791"
-    end
-  end
 
   bottle do
     manifest_sha256 "8c56704a167808f9eb94ded6be4d0073104f1dc55a61400994a85fe2d029f50e"
@@ -35,7 +24,8 @@ class Proxify < Formula
   end
 
   def install
-    system "go", "build", *std_go_args, "./cmd/proxify"
+    ldflags = "-X github.com/projectdiscovery/proxify/internal/runner.version=v#{version}"
+    system "go", "build", *std_go_args(ldflags:), "./cmd/proxify"
   end
 
   test do
