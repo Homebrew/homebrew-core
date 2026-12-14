@@ -11,8 +11,8 @@ class SeleniumServer < Formula
   end
 
   bottle do
-    manifest_sha256 "eb04887513f7c0c8889d56b79e84f70c13ea5e1cc76338832854e54faf1c8b7e"
-    sha256 cellar: :any_skip_relocation, all: "603734f7ae5fe341826475b2de846966cf8ed54a732e0125b65cf79f6a986fdc"
+    manifest_sha256 "d7098785e692408c2bee16c0a64fdbf93fc2fbaf24ace8060efb9699c6c42ef4"
+    sha256 cellar: :any_skip_relocation, all: "41e940cc06db880d52895bb35f737c7fca61f3b803b27aba403bb25b5d492700"
   end
 
   depends_on "openjdk"
