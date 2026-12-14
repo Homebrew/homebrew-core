@@ -7,9 +7,9 @@ class Baguette < Formula
   head "https://github.com/tddworks/baguette.git", branch: "main"
 
   bottle do
-    manifest_sha256 "549b6b9538e596c59c62579f7d935628acbb6c502be3fcec14169c04c94236c9"
-    sha256 cellar: :any, arm64_golden_gate: "f99598dfb10fabe1c70601859d51564dec517b00220e0456bbcacba621833f12"
-    sha256 cellar: :any, arm64_tahoe:       "26f25258d58ff1fb9ff3ac2f42513b0cec9f91b48e6f5977189df381003b110d"
+    manifest_sha256 "c52d2783264b5b15b6da6f75984b9bf5d038041351d5c82f26ef39558a4a24ae"
+    sha256 cellar: :any, arm64_golden_gate: "6bbca13c53c288c6012cc33d169ef2f5f7020fbaf2ed959d9cdcd8b174cb9a96"
+    sha256 cellar: :any, arm64_tahoe:       "e506dc6db7b8e14601c886a4bbb33ff0a1ebed225a6d67939906ad087fdafecb"
   end
 
   depends_on xcode: ["26.0", :build]
