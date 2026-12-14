@@ -35,6 +35,8 @@ class ProtocGenGrpcWeb < Formula
     resolves "https://github.com/grpc/grpc-web/issues/1522"
   end
 
+  allow_network_access! :test
+
   def install
     # Workarounds to build with latest `protobuf` which needs Abseil link flags and C++17
     ENV.append "LDFLAGS", Utils.safe_popen_read("pkgconf", "--libs", "protobuf").chomp

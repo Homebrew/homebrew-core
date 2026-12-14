@@ -31,6 +31,8 @@ class PyqtBuilder < Formula
     sha256 "f9e3e765b662b1a93a57440efd3f99a4001bf1bfe282fc0e24566d8d6122de3c"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources
 
