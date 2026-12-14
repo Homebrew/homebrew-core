@@ -15,12 +15,13 @@ class Tarantool < Formula
   end
 
   bottle do
-    manifest_sha256 "0b05546a087b3a3c6a51a3a7bdf2b32033c6bf148e61921767e66fb8686f7e48"
-    sha256 cellar: :any, arm64_golden_gate: "f618eddaf4623349b7862c51b33f90596a36adc7d70125ab9c5809c6d3e33e2a"
-    sha256 cellar: :any, arm64_tahoe:       "69e51ceadecce0a6c62f2164701f5f3855269dfa967e884203a4779e6cfaf767"
-    sha256 cellar: :any, arm64_sequoia:     "bf46e1dadea709cf177cad6885bad6633d0142561f4e2d00e7b4483e1c10454c"
-    sha256 cellar: :any, arm64_linux:       "257a0e1c81c7972763696a68828891947e492ddcdc2e81e3c5326660200fa70f"
-    sha256 cellar: :any, x86_64_linux:      "d2baaf2211c18dbae48a65ad23c7a3c3e0567388b56496e2681e07a9db9e8494"
+    rebuild 1
+    manifest_sha256 "cfa55a24028fd2c5604d4d44be11e144e60b80dcf2d44ff525166b7f0ce39fd5"
+    sha256 cellar: :any, arm64_golden_gate: "7143c4768e56c2684c4b411e95275f1219c9a36591eabb90b463f36423ddcb30"
+    sha256 cellar: :any, arm64_tahoe:       "8f421865e0b33270bb256237588ad2e613534d1dbe68c3c36aaf37db52264707"
+    sha256 cellar: :any, arm64_sequoia:     "fff57df07b6e55a996dff5a1f326241811f1f8ffd84ac654cc02c51c67d14c9d"
+    sha256 cellar: :any, arm64_linux:       "31fbb64a25d6fdfc7cb910d64dcb9815760511e4d10204f1c1b17db3cbfcf7c6"
+    sha256 cellar: :any, x86_64_linux:      "1fa0f9ddb73432aff8ea63b08767b0bcddc772b3e30368be70804b2a52b46f19"
   end
 
   depends_on "cmake" => :build
@@ -37,6 +38,8 @@ class Tarantool < Formula
     depends_on "libunwind"
   end
 
+  deny_network_access!
+
   def install
     icu4c_prefix = dep("icu4c").opt_prefix
     openssl_prefix = dep("openssl").opt_prefix
@@ -50,6 +53,7 @@ class Tarantool < Formula
       -DENABLE_BUNDLED_LIBCURL=OFF
       -DENABLE_BUNDLED_LIBUNWIND=OFF
       -DENABLE_BUNDLED_LIBYAML=OFF
+      -DENABLE_BUNDLED_MIMALLOC=OFF
       -DENABLE_BUNDLED_ZSTD=OFF
       -DLUAJIT_NO_UNWIND=ON
     ]
