@@ -8,12 +8,12 @@ class Folly < Formula
   head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    manifest_sha256 "484a89dc4b7db5bfab74fbb32679978a827a349a083445b8f75f79c0fe89dabf"
-    sha256 cellar: :any, arm64_golden_gate: "39ff58fe3d2d11bbf0c921525aafde6cccaf31bebb635cfdbe7bf9fa992599a4"
-    sha256 cellar: :any, arm64_tahoe:       "da85171a444ab443d77eacf6feda28fd76029070f50f2744668154318341ca74"
-    sha256 cellar: :any, arm64_sequoia:     "a9ce7d711875a2eb22c262c71b6c2d6d1a2fee5dc8455c214640f6ad101e6911"
-    sha256 cellar: :any, arm64_linux:       "dece36c45e596a5daf06fe0dca4f6c434ec13f0f111d6ff7d596c2b85d634057"
-    sha256 cellar: :any, x86_64_linux:      "c9998961bd178162dbd18113ab50eb95913e5ae9234cb7938890f96fe61d159a"
+    manifest_sha256 "d96c1092935c29c4272bc2e3e1e955cc659a0fe17af5e19c40b0dae327d1901e"
+    sha256 cellar: :any, arm64_golden_gate: "a3622e022390c3b0f9b47e7be0b4e1b42e026c7e805e756defe1c769f4716de0"
+    sha256 cellar: :any, arm64_tahoe:       "b2c697512229611a46162ef149547c7750a6b6a89f672c12717e56fe1b07a54f"
+    sha256 cellar: :any, arm64_sequoia:     "ce40ebc3132c748f2062f323e0af3c28662e44c6b623fc68156ea6fb493ff906"
+    sha256 cellar: :any, arm64_linux:       "69df0b961f4479ba7155267e28340b38c746e22126c9bce45f17c2d6951de7dd"
+    sha256 cellar: :any, x86_64_linux:      "6867250a7fb2335be361fb2ad0e92742e725472d713dde5137e6608e5813539c"
   end
 
   depends_on "cmake" => :build
