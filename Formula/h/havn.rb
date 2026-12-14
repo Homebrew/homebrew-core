@@ -1,17 +1,17 @@
 class Havn < Formula
   desc "Fast configurable port scanner with reasonable defaults"
   homepage "https://github.com/mrjackwills/havn"
-  url "https://github.com/mrjackwills/havn/archive/refs/tags/v0.3.11.tar.gz"
-  sha256 "52c0926c7287d628ac59337458fb47a7ed16165edb736ad97a72d39d7856a08e"
+  url "https://github.com/mrjackwills/havn/archive/refs/tags/v0.3.12.tar.gz"
+  sha256 "58c354ad8d766296f310ea7df93ea22f73bdd59d7d1b2ff12ecaf44b6244c3c3"
   license "MIT"
 
   bottle do
-    manifest_sha256 "0de74eeefcbae5e3c8a610be700e72cd92a7729491ac247724d123d2d1315dbc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b84fbe76a75832594d201b2cbb0217784c0318b6d08e5a217cbbd0b61242560d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60a944a53c6e556d2bac2d4d0b51e6fe39ebc4778a880298e22f8ee55ee83559"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cca5b75cca61346a9195bc044578d8075fcd013c03ee1c404f498ca802c3c934"
-    sha256 cellar: :any,                 arm64_linux:       "a532674e1575991fe7a34ff8a13d910152a2baf2a8026c3eee31886483f133af"
-    sha256 cellar: :any,                 x86_64_linux:      "84a42f1179ab2babbcf7cf6187b2dbd20b19ba5a4252a83eb1a26e66649fc7e8"
+    manifest_sha256 "1e24c089c3b0b1805acc55cafe5f1a02c06ab520b53e699698d996c01e9171fd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9490d051ba470b721e8d2eedeb97769f2aa378e6d23873e96eb1819b2056b975"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "022ba6ce92d1977e20c4fb3c1920a8c406bb62a04803e236070de6324ddd6414"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "190bcdf37e2264595691a01352340e5726931ac8d4af73df11d45865a9fae609"
+    sha256 cellar: :any,                 arm64_linux:       "fb59a87c31ec036695317e5a0eb0e67f08e2cb1ef805f898567ac4922f0b2689"
+    sha256 cellar: :any,                 x86_64_linux:      "18021050dd4f343975e1d88d7c4bc6c2dcb8eba7ae04168d45611de1e1581a6c"
   end
 
   depends_on "rust" => :build
