@@ -2,8 +2,8 @@ class OpeniothubServer < Formula
   desc "Server for OpenIoTHub"
   homepage "https://github.com/OpenIoTHub/server-go"
   url "https://github.com/OpenIoTHub/server-go.git",
-      tag:      "v1.2.26",
-      revision: "0bd215fbb7df3c4eede33db1463323651fb096d1"
+      tag:      "v1.2.27",
+      revision: "231fab00c6bf9013a35fd15c5537ac961a1025e0"
   license "MIT"
   head "https://github.com/OpenIoTHub/server-go.git", branch: "master"
 
