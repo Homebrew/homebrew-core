@@ -21,6 +21,9 @@ class ProtocGenGrpcJava < Formula
   depends_on "abseil"
   depends_on "protobuf"
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! :build
+
   def install
     # Workaround for newer Protobuf to link to Abseil libraries
     # Ref: https://github.com/grpc/grpc-java/issues/11475
