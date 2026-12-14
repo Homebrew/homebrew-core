@@ -132,6 +132,8 @@ class Sigstore < Formula
     end
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end
