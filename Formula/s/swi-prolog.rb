@@ -1,8 +1,8 @@
 class SwiProlog < Formula
   desc "ISO/Edinburgh-style Prolog interpreter"
   homepage "https://www.swi-prolog.org/"
-  url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.2.tar.gz"
-  sha256 "3b5cb671c550fafedf6df32e5d93239084ca7d528e12b3fd9e1f6c1b23e25907"
+  url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.3.tar.gz"
+  sha256 "de04ad52e80d89a3eae1ad205ec0af7561d9058bad1148bc0e17929add1a2707"
   license "BSD-2-Clause"
   head "https://github.com/SWI-Prolog/swipl-devel.git", branch: "master"
 
@@ -12,12 +12,12 @@ class SwiProlog < Formula
   end
 
   bottle do
-    manifest_sha256 "7efdfa5efcf0f845ad675e5509915f2e06ca0b37b0d2d25ec8c9e215e18db133"
-    sha256 arm64_golden_gate: "6820a9e15c908536f1c72338626c028772bbaaac956ccd77732fa2422be5c166"
-    sha256 arm64_tahoe:       "599fc09cab1fb0a0fd757fcff42558d4bc6ae7b5dc6d316940ad179a2759a16a"
-    sha256 arm64_sequoia:     "6739ea8eafed9ded4e50073b9e3ff4fe047c398666e8be4699ac82221c5b126b"
-    sha256 arm64_linux:       "87997c857e842e9c77c1811a9662fc53a31dfca8058916138df22e98e13361f4"
-    sha256 x86_64_linux:      "1ef56b845b20743b806baee7dd0146ca6dbf54ad3cbfe2da1e7a174808927b02"
+    manifest_sha256 "9b203aded0a3c353980dda38252728e4a550ada932efa9eb5c04022931f8514f"
+    sha256 arm64_golden_gate: "30fc8446823c38dbd0da355de53a9464a51429e9af93f822216fc7dc416919ff"
+    sha256 arm64_tahoe:       "7543ca33f2d8e1a5e039834c31b436c5a25b569973f703a2d7e7f87d74c63168"
+    sha256 arm64_sequoia:     "779b5cead3bfd0dfbefad6297a81ad9e38fdd129cabba76d0684adbdfeba62a6"
+    sha256 arm64_linux:       "07e8c15ef3944ee82d0dd57196b72ac54c0f3bf4303e0f9f309ccaafadb2e00a"
+    sha256 x86_64_linux:      "30ac801ab72888cb0a4bcbb8a14b4ea5581d06895aeee9004ac1c7d4f60c5cca"
   end
 
   depends_on "cmake" => :build
