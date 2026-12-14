@@ -102,7 +102,7 @@ class GhcAT94 < Formula
     resolves "https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10520"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ENV["CC"] = ENV.cc
