@@ -49,10 +49,12 @@ class Traildb < Formula
     end
   end
 
+  deny_network_access!
+
   def install
-    ENV["PREFIX"] = prefix
     resource("waf").stage { buildpath.install Dir["*"].first => "waf" }
-    system "python3", "./waf", "configure", "install"
+    system "python3", "./waf", "configure", "--prefix=#{prefix}", "--libdir=#{lib}"
+    system "python3", "./waf", "install"
   end
 
   test do
