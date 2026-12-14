@@ -19,10 +19,15 @@ class Parca < Formula
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
-  def install
-    system "pnpm", "with", "current", "--dir", "ui", "install", "--frozen-lockfile"
-    system "pnpm", "with", "current", "--dir", "ui", "run", "build"
+  deny_network_access!
 
+  def fetch
+    system "pnpm", "with", "current", "--dir", "ui", "install", "--frozen-lockfile"
+    system "go", "mod", "download"
+  end
+
+  def install
+    system "pnpm", "with", "current", "--dir", "ui", "run", "build"
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/parca"
   end
 
