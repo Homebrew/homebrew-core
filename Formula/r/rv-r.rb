@@ -1,8 +1,8 @@
 class RvR < Formula
   desc "Declarative R package manager"
   homepage "https://a2-ai.github.io/rv-docs/"
-  url "https://github.com/A2-ai/rv/archive/refs/tags/v0.23.3.tar.gz"
-  sha256 "2237ca6b54ff40dcc9cf4ce5ad000d197f34df7631fa5d143e0f734866f3d230"
+  url "https://github.com/A2-ai/rv/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "668b4afb88319f8bb3799a6de5cd5208726caacedef603f223d12e44d905ebf7"
   license "MIT"
 
   bottle do
