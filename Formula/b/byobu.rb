@@ -1,8 +1,8 @@
 class Byobu < Formula
   desc "Text-based window manager and terminal multiplexer"
   homepage "https://byobu.org"
-  url "https://github.com/dustinkirkland/byobu/archive/refs/tags/7.24.tar.gz"
-  sha256 "84151a9034070cb43de07642eeb37c2f60f8952c3b83526a9e1af1ec86dd4d39"
+  url "https://github.com/dustinkirkland/byobu/archive/refs/tags/7.25.tar.gz"
+  sha256 "f85aa1c0ce395cc46ee27f4d966b1136fd9d0c770024751e7673dcb0e04a6a70"
   license "GPL-3.0-only"
 
   livecheck do
