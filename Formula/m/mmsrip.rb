@@ -30,7 +30,7 @@ class Mmsrip < Formula
   deprecate! date: "2025-03-17", because: :unmaintained
   disable! date: "2026-03-17", because: :unmaintained
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     system "./configure", "--disable-debug", "--disable-dependency-tracking",
