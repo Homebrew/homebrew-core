@@ -9,12 +9,12 @@ class YtDlp < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "42e915623261aedf10097d5b8fe13f7a57be9545d38a0d9f52a1f6eb3a2f659a"
-    sha256 cellar: :any, arm64_golden_gate: "7eded12d706102028e0093d7a63137f66950ef5f88dd8cabc6bb0d9d0642b6ba"
-    sha256 cellar: :any, arm64_tahoe:       "1424f152e6e2600ef2875d6f2db466e00f61af0fe6357f6b3cdfa20080e5f54d"
-    sha256 cellar: :any, arm64_sequoia:     "cf5d41c0ff46be2fb59e2359d71123952b149a0d0a6f0b620904e7dc0a33942e"
-    sha256 cellar: :any, arm64_linux:       "f910663162f597a428108bb066ae61819c6a97c51fa9e890bb04359b75f528d4"
-    sha256 cellar: :any, x86_64_linux:      "2de60281f905df96740478d86f497a933faf9b2c07f5697a20b42e4d9a916ef6"
+    manifest_sha256 "48e728d13dc0e784070df1b582ca7f6290c49d6c4f746f8e70cb60540bf7869e"
+    sha256 cellar: :any, arm64_golden_gate: "047932671894839271027ac0c4d248e1b96103b1a971d9c9b3a5019898c7431d"
+    sha256 cellar: :any, arm64_tahoe:       "b5c8a45f23b0c75fd76ae02a66f002966214bb051a68e2c3ffaeeb32c80d4f20"
+    sha256 cellar: :any, arm64_sequoia:     "fb9e6831b02881ed5011341adab74198b78385613b4bcbabb91dd36a0bb62489"
+    sha256 cellar: :any, arm64_linux:       "29d9969c7ffa6f118754b9723746235a8eb210985a8a455c28cab66d68a73c4d"
+    sha256 cellar: :any, x86_64_linux:      "c2bd01c82f9a1e5f8e61608a0f1d4375df735fc5881e588db316eca3211b5913"
   end
 
   head do
