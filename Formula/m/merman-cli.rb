@@ -23,7 +23,7 @@ class MermanCli < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/merman-cli")
+    system "cargo", "install", *std_cargo_args(path: "crates/merman-cli", features: %w[math network-icons])
 
     generate_completions_from_executable(bin/"merman-cli", "completion", shells: [:bash, :zsh, :fish, :pwsh])
     man1.install Dir["crates/merman-cli/assets/man/*.1"]
