@@ -28,12 +28,13 @@ class Confd < Formula
   deny_network_access!
 
   def install
-    ENV["GOPATH"] = buildpath
-    ENV["GO111MODULE"] = "auto"
-    (buildpath/"src/github.com/kelseyhightower/confd").install buildpath.children
-    cd "src/github.com/kelseyhightower/confd" do
-      system "go", "install", "github.com/kelseyhightower/confd"
-      bin.install buildpath/"bin/confd"
+    if build.head?
+      system "go", "build", *std_go_args
+    else
+      ENV["GOPATH"] = buildpath
+      ENV["GO111MODULE"] = "auto"
+      (buildpath/"src/github.com/kelseyhightower/confd").install buildpath.children
+      system "go", "build", "-C", "src/github.com/kelseyhightower/confd", *std_go_args
     end
   end
 
