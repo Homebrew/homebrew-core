@@ -6,12 +6,12 @@ class ContentfulCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "af821d65cd8d8835749a86ff43f0bd590ae223bab12cd5e750962a10e84a304f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9596a45eb9a4d429e6a304459d30daa4a9fe8cc0f7c8fa1a58208515d745cae1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9596a45eb9a4d429e6a304459d30daa4a9fe8cc0f7c8fa1a58208515d745cae1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9596a45eb9a4d429e6a304459d30daa4a9fe8cc0f7c8fa1a58208515d745cae1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9596a45eb9a4d429e6a304459d30daa4a9fe8cc0f7c8fa1a58208515d745cae1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6dabd122a7980ebfd3290ec6ff10d32875d9b974307bc1c8f3c5bab5ff1b09f3"
+    manifest_sha256 "6daee497ab849b3a371fb930c571cfb122df679ab37d0c125015e14825eed4a8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3337da20422dc0d0cb74b214f2052be98620f12beccc52a023faeb32262f096a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3337da20422dc0d0cb74b214f2052be98620f12beccc52a023faeb32262f096a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3337da20422dc0d0cb74b214f2052be98620f12beccc52a023faeb32262f096a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3337da20422dc0d0cb74b214f2052be98620f12beccc52a023faeb32262f096a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e5fcbb1deee672f54772f750e98f57995499b98ddea9b34ea6f6c9ab7f5aec1d"
   end
 
   depends_on "node"
