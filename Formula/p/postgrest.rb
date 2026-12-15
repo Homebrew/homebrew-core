@@ -31,16 +31,15 @@ class Postgrest < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build with GHC >= 9.10
-    args = ["--allow-newer=base,fuzzyset:text"]
-    # Workaround for https://github.com/fimad/prometheus-haskell/issues/82
-    args << "--constraint=data-sketches<0.4"
-    # Workaround for newer crypton not working with memory
-    args << "--constraint=crypton<1.1"
+  deny_network_access!
 
+  def fetch
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--ignore-project", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
