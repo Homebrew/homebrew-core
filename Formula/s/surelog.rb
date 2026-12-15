@@ -7,12 +7,12 @@ class Surelog < Formula
   head "https://github.com/chipsalliance/Surelog.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fc01ab4cc078ac46196e6e68cad3a87ea33b28af849ecc914f579951f9f45f1b"
-    sha256 cellar: :any, arm64_golden_gate: "57cf1fbbe395448aab1ab3207b29b37dd44686f4d363d435f8223155ba7945fa"
-    sha256 cellar: :any, arm64_tahoe:       "5f1ad55348209ab8901d4782b49b73996753c419b2f08181e4a7aad57a5004d8"
-    sha256 cellar: :any, arm64_sequoia:     "f4ecbed49c92ed12483cfe5b062fd762e42275698b6267b439ff64d66ea32a05"
-    sha256 cellar: :any, arm64_linux:       "92023019de324777f17e78e9b9f0f7b74670f7b56572791e8ff8aa64d8c08c4f"
-    sha256 cellar: :any, x86_64_linux:      "9cff363f93bedeeb335341c1f0c53d0088a39e764eb957e8a04add1aaa1ccb74"
+    manifest_sha256 "10ce8bd6078e89880decc6f51418b4bc110ae20f715ec8f57fa9f59cf5dc9bc2"
+    sha256 cellar: :any, arm64_golden_gate: "dfa22fe43c9e747d4eb07384145e5b497deccf7489ff0303fa685c154f44fbaa"
+    sha256 cellar: :any, arm64_tahoe:       "f3f86db38a446d64ac1b72cd5af91d4fccc16dbc4e983de22cdad05521fed324"
+    sha256 cellar: :any, arm64_sequoia:     "140f01307b205e0c86478241a9f40331fd9383b3944be8a6d758eca37156b593"
+    sha256 cellar: :any, arm64_linux:       "62cb7496abe36f949949803631ed5b96f44d9c36fae945e6211e78124ae08830"
+    sha256 cellar: :any, x86_64_linux:      "da741fe2aa8dbfb80e31dfc61ff3eb50c93983fdc8601938f79d4a74ca4c1969"
   end
 
   depends_on "antlr" => :build
