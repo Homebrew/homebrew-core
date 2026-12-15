@@ -32,6 +32,8 @@ class RocqMicromegaPlugin < Formula
     sha256 "59af9cf06bdc1d2682de3eb95bd179e48659d4dc76bd60e15feb5fbe07d42400"
   end
 
+  allow_network_access! :build
+
   def install
     ENV["OPAMROOT"] = buildpath/".opam"
     ENV["OPAMYES"] = "1"

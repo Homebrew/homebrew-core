@@ -46,6 +46,8 @@ class Rocq < Formula
   uses_from_macos "m4" => :build
   uses_from_macos "unzip" => :build
 
+  deny_network_access!
+
   def install
     # Work around for https://github.com/Homebrew/homebrew-test-bot/issues/805
     if ENV["HOMEBREW_GITHUB_ACTIONS"] && !(Formula["ocaml-findlib"].etc/"findlib.conf").exist?
