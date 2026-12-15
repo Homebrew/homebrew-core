@@ -1,9 +1,9 @@
 class Proj < Formula
   desc "Cartographic Projections Library"
   homepage "https://proj.org/"
-  url "https://github.com/OSGeo/PROJ/releases/download/9.9.0/proj-9.9.0.tar.gz"
-  mirror "https://download.osgeo.org/proj/proj-9.9.0.tar.gz"
-  sha256 "791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3"
+  url "https://github.com/OSGeo/PROJ/releases/download/9.9.1/proj-9.9.1.tar.gz"
+  mirror "https://download.osgeo.org/proj/proj-9.9.1.tar.gz"
+  sha256 "26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6"
   license "MIT"
   compatibility_version 1
   head "https://github.com/OSGeo/proj.git", branch: "master"
@@ -36,9 +36,9 @@ class Proj < Formula
 
   # The datum grid files are required to support datum shifting
   resource "proj-data" do
-    url "https://github.com/OSGeo/PROJ-data/releases/download/1.24.0/proj-data-1.24.zip"
-    mirror "https://download.osgeo.org/proj/proj-data-1.24.zip"
-    sha256 "08617c38078c56ba0df67c760bdf7253141ba5c6749898afe7e779ab14a08271"
+    url "https://github.com/OSGeo/PROJ-data/releases/download/1.26.0/proj-data-1.26.zip"
+    mirror "https://download.osgeo.org/proj/proj-data-1.26.zip"
+    sha256 "e7f4bdd9bb5a0eece9fff9cb1459192304df515054ac18a6ffae1072c1eb8533"
 
     livecheck do
       url "https://download.osgeo.org/proj/"
