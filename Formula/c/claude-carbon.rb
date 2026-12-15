@@ -1,8 +1,8 @@
 class ClaudeCarbon < Formula
   desc "Estimate the carbon footprint of Claude Code sessions"
   homepage "https://github.com/gwittebolle/claude-carbon"
-  url "https://github.com/gwittebolle/claude-carbon/archive/refs/tags/v1.25.0.tar.gz"
-  sha256 "437280efb0bc2c6aa4917957366f1d886beff7f5286add3d98b540c9b8b16264"
+  url "https://github.com/gwittebolle/claude-carbon/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "3d68e3a3ab9303fe4ffd186204736e4d98467629518a307cbe847a8631f6064f"
   license "MIT"
   head "https://github.com/gwittebolle/claude-carbon.git", branch: "main"
 
