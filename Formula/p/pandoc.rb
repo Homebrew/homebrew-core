@@ -30,8 +30,10 @@ class Pandoc < Formula
   deny_network_access!
 
   def fetch
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    system "cabal", "v2-configure", "--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"
+    # Disable bundled zlib
+    inreplace "cabal.project", "flags: +bundled-c-zlib", "flags: -bundled-c-zlib"
+
+    system "cabal", "v2-configure", "--constraint=pandoc +http"
     system "cabal", "v2-update"
     system "cabal", "v2-install", "--only-download", *std_cabal_v2_args, "pandoc-cli"
   end
