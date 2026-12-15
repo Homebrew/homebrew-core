@@ -3,17 +3,17 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/4b/ea/bc62848504a03bbf69d804ea9850d4bc39873842706d0fa30cff3e051eba/pipdeptree-4.2.21.tar.gz"
-  sha256 "fc8197b7455f29714b12d7d5a917bab1f4672ae9389f818665c9a3475f67c5d7"
+  url "https://files.pythonhosted.org/packages/f3/95/26886c4d7b7ef4501be01381680c3c1120ed744d536ac2c86008ac814e05/pipdeptree-4.2.22.tar.gz"
+  sha256 "c0488e4956ad5a1acf6bb9e3f8152046521a9b7717e7c40f02c71c4ea7e0ef99"
   license "MIT"
 
   bottle do
-    manifest_sha256 "3953d9b03639196bec95022adfac186bc53095c3d8318729ab46d3ac4c37d931"
-    sha256 cellar: :any, arm64_golden_gate: "d031497c356c9894fb659f0fc33530702ab2c0605550b4555a3eb9b247c78342"
-    sha256 cellar: :any, arm64_tahoe:       "fff7fb58c2e22efb2c3ca487e8115fdd5be1f7113494640a7a4733ef9106bff6"
-    sha256 cellar: :any, arm64_sequoia:     "146c13b5c3b604295d30d0e2366c4e01ae06d3b82d26a1e80bf7d65da175ccab"
-    sha256 cellar: :any, arm64_linux:       "bfabcb6eb74136558381950d2183169564e3a1e9c7d7181ed0acbc9867493c37"
-    sha256 cellar: :any, x86_64_linux:      "28f1d45e36a2537ad771b19f8b8ee4f435630086cdc768a7d3a070a69d93ac19"
+    manifest_sha256 "b65002a2bd58257eba00199f902e197ce3591a3a4577b7d95f8673ec05cb0b04"
+    sha256 cellar: :any, arm64_golden_gate: "00d73ab5d452634c92656380b421d2e701a77e29c48496226de268924116a5ba"
+    sha256 cellar: :any, arm64_tahoe:       "f6d6bd9201188f47245481cc6b22a24b6842044590a189471eae06d18cc4784b"
+    sha256 cellar: :any, arm64_sequoia:     "2cc8f2263555e2b6f03710559a5a7e106460eb8eec3771dad97b93b1e0724f04"
+    sha256 cellar: :any, arm64_linux:       "10724725d5cf50557ed133e533557036959728bd8d158c18881c119347d161c1"
+    sha256 cellar: :any, x86_64_linux:      "e46603bb79bc7aee305120bf1759c4690ba3409fa9e7376f6bb25f05c1f2cb00"
   end
 
   depends_on "meson" => :build
@@ -35,38 +35,38 @@ class Pipdeptree < Formula
   end
 
   resource "nab" do
-    url "https://files.pythonhosted.org/packages/bd/5f/abd979c8d56c4c488ccd4902c9e96bbc96ad604d313da24d503a77900cbc/nab-0.0.33.tar.gz"
-    sha256 "80d663c60b5bfcdafa04fb256b4429a16e472b286171b32d88e2d3e04e44aa56"
+    url "https://files.pythonhosted.org/packages/06/7f/5470aace812e9bc746801a73bf55e7ec6c626f054e4b816972bb8a47111d/nab-0.0.34.tar.gz"
+    sha256 "c46dd39cd85d687dfe7460f44d00957000a1831e70b638272e5fbbd6ae03193f"
   end
 
   resource "nab-candidates" do
-    url "https://files.pythonhosted.org/packages/45/44/1b7cb8cea59763d505e236b260eb29d0effa780dd92e67514664a8b8bb03/nab_candidates-0.0.33.tar.gz"
-    sha256 "5c0c9fbdca2ced16c181dc143661dafeeb8c26c59f5f1928d7a0076cc085fc29"
+    url "https://files.pythonhosted.org/packages/c7/5d/e2c37324373e6bcf6b79dbc0ccf2485c1130d610b5e778a07749302682f5/nab_candidates-0.0.34.tar.gz"
+    sha256 "afc3834979e187b3f1737afd61b2c94c955b4ce71cfdd86fbc0c4a3bb131d1cc"
   end
 
   resource "nab-index" do
-    url "https://files.pythonhosted.org/packages/aa/82/ac0e698b81a55bb332b87f98a4f5dc12980cf54cf1dc583ecec9dd92b0e9/nab_index-0.0.33.tar.gz"
-    sha256 "009b548c897b310f311bd26e407d63b15c3a4fabb45e0fea184efd518fa5b694"
+    url "https://files.pythonhosted.org/packages/66/36/c3fbf1a626ff44f271a5430cee0e4ba3a291213557e5acfbd093632c2e55/nab_index-0.0.34.tar.gz"
+    sha256 "89b6e470b2b91045f4dc996ab9ba4d57137ce40d012a915952bf335f2ebdac38"
   end
 
   resource "nab-markersets" do
-    url "https://files.pythonhosted.org/packages/2c/67/7ef591a9412ef58474cfec0b254cbcdb8504003828b130dcfbf74eaf58d0/nab_markersets-0.0.33.tar.gz"
-    sha256 "130648dccbc5dbafd7834d7260986db078689c24daeb2316e51156d8c08f2968"
+    url "https://files.pythonhosted.org/packages/ce/d8/dcf79b44cc1ef232d1d075bb4efdd8792e660420e2cb433e4bc2f3cf205c/nab_markersets-0.0.34.tar.gz"
+    sha256 "1eca361c2c360fdf657cf4231358e4b4288dfbb8b0a957c1bd7bfd239581bf86"
   end
 
   resource "nab-project" do
-    url "https://files.pythonhosted.org/packages/43/22/105ed6b257e3df9a6a082559820612de3f3f3b0b223a68cf002b546e5d7f/nab_project-0.0.33.tar.gz"
-    sha256 "9e6572a219d246323ff0b0643144f500e0dbd5f45d49f17d7a020348d85fe323"
+    url "https://files.pythonhosted.org/packages/ff/6b/9e1c8fe1095073c910863f2225a7a6056f2ad68e4126e7854fb86f83a907/nab_project-0.0.34.tar.gz"
+    sha256 "5fb3189bb66131968ffb1761e97932b2d17892d6297fd7f2523bf9f123447306"
   end
 
   resource "nab-provider" do
-    url "https://files.pythonhosted.org/packages/91/23/230f263edd41aa86ec082ca64e20f48444652f7c77e8eca090bffb4b4a62/nab_provider-0.0.33.tar.gz"
-    sha256 "48d1217f429ebb590a73909d85e8806eae399963f30269e2d34fa7c80af03b7a"
+    url "https://files.pythonhosted.org/packages/c7/41/9b488bb0153212c4333b9d35958ae439f767c7af13cea43ed3aa622f8da9/nab_provider-0.0.34.tar.gz"
+    sha256 "95351e7e97e262857155344a9a23c12dd50358071bfea8a6d3e85607181f2295"
   end
 
   resource "nab-resolver" do
-    url "https://files.pythonhosted.org/packages/13/dd/d81de0ec833339f6d8a08eddd007dbc055827b62df8004e76f742fe58be3/nab_resolver-0.0.33.tar.gz"
-    sha256 "8f5e23fed1cfbd6d7ebdefe10ae5a8ce5a58d31a6aa33336f80d66bf16313f1c"
+    url "https://files.pythonhosted.org/packages/c2/da/198fc961e1fb5f5f089825e0246cdd003820eddb4e8f04047e15600c01cb/nab_resolver-0.0.34.tar.gz"
+    sha256 "37426997dc957a5f290a4380b503be1f2447924475d05671afa813f02a508d26"
   end
 
   resource "packageurl-python" do
