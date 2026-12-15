@@ -32,6 +32,8 @@ class Lld < Formula
   link_overwrite "bin/lld", "bin/ld64.lld", "bin/ld.lld", "bin/lld-link", "bin/wasm-ld"
   link_overwrite "include/lld/*", "lib/cmake/lld/*"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", "lld", "-B", "build",
                     "-DBUILD_SHARED_LIBS=ON",
