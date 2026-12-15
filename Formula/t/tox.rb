@@ -8,12 +8,12 @@ class Tox < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "c03951524938ca97f188584cf9af55816bdae4eb92e924b56c7c46228cc1d98f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "17a11a428d9758855a79dc821f78ba650bf87bca3213c613ad874a79f02933af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17a11a428d9758855a79dc821f78ba650bf87bca3213c613ad874a79f02933af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17a11a428d9758855a79dc821f78ba650bf87bca3213c613ad874a79f02933af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "03adff7b35286cc37d2641ee126197d51bd15082d614c8f39ac74319e7ec37c5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "03adff7b35286cc37d2641ee126197d51bd15082d614c8f39ac74319e7ec37c5"
+    manifest_sha256 "d892a5f5b088c929f97275cab40da6ac85b1950be450e1aac7dfb1a0f9f1cbbf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d990722d80a54b9009efce066f9fb800ccf018ac216557265085e83adec23792"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d990722d80a54b9009efce066f9fb800ccf018ac216557265085e83adec23792"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d990722d80a54b9009efce066f9fb800ccf018ac216557265085e83adec23792"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5cff1cc91f6ff746b25bef00105bbe863cde12a247282fbeabee34fec01e1a2c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5cff1cc91f6ff746b25bef00105bbe863cde12a247282fbeabee34fec01e1a2c"
   end
 
   depends_on "python@3.15"
