@@ -1,8 +1,8 @@
 class Levelrail < Formula
   desc "Command-line client for the Levelrail self-hosted deployment platform"
   homepage "https://levelrail.com"
-  url "https://github.com/glincker/levelrail/archive/refs/tags/v1.7.4.tar.gz"
-  sha256 "65c1b5f2b1544b120800c5a18b68520f13e367c0bc0807cdef3f677a805b327c"
+  url "https://github.com/glincker/levelrail/archive/refs/tags/v1.7.5.tar.gz"
+  sha256 "b9a923f78d8db027eef091b070cc9339f12dd1ba7dd0c175e9c5a76fbcdf7350"
   license "Apache-2.0"
   head "https://github.com/glincker/levelrail.git", branch: "main"
 
