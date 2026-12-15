@@ -14,12 +14,12 @@ class Depot < Formula
   end
 
   bottle do
-    manifest_sha256 "32905c124277c3e8f75b94c7105d819a374b881f750bd4c9ed198c46862b3601"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "92393f9a7b3fd74eedcb1276a49f78047f8e2f964da68638d5f294b30d4e3da7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92393f9a7b3fd74eedcb1276a49f78047f8e2f964da68638d5f294b30d4e3da7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "92393f9a7b3fd74eedcb1276a49f78047f8e2f964da68638d5f294b30d4e3da7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f7937f0f9957b000524c4a10b6babe3af8801250f1f57c5f71d962c5a0a5715"
-    sha256 cellar: :any,                 x86_64_linux:      "d1f668663bfe8d74b83f8ac2e13254ac7dbb67b40ade915c2f157d4dea4c6804"
+    manifest_sha256 "25f8a3b92ec33f2363953068d1cd91c9ec0108ca7b759c9df5a4527e052a3988"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b39b0071c993df4991e0061250563a3bb835cc10e0d3cdf4cf9a649ddb26ebf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b39b0071c993df4991e0061250563a3bb835cc10e0d3cdf4cf9a649ddb26ebf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b39b0071c993df4991e0061250563a3bb835cc10e0d3cdf4cf9a649ddb26ebf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2d7f7011c7bab9353482691f610f959d109ef40a1529415a133f0a13726023a8"
+    sha256 cellar: :any,                 x86_64_linux:      "396d1822bd3a68a5b2d3c9d5c0daaebd9628af1f39d4029dfd267d302501ebfb"
   end
 
   depends_on "go" => :build
