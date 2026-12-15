@@ -1,8 +1,8 @@
 class Testkube < Formula
   desc "Kubernetes-native framework for test definition and execution"
   homepage "https://testkube.io"
-  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.16.0.tar.gz"
-  sha256 "8aab9f504fc50efca9014f9bede743a4321a7715a271709b1777fa2bf6fe5271"
+  url "https://github.com/kubeshop/testkube/archive/refs/tags/2.17.0.tar.gz"
+  sha256 "286c09339665dbc5ce968e5bd7ed03a3811a24636e48a3cf6ed380f159353cf2"
   license "MIT"
   head "https://github.com/kubeshop/testkube.git", branch: "main"
 
