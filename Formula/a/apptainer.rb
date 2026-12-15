@@ -7,9 +7,9 @@ class Apptainer < Formula
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7d8f7a6f3e2a46ba6b1d9be57f23b6121281125e3b7dc1154e6113dd739337c1"
-    sha256 cellar: :any, arm64_linux:  "11ae2daa63daadd73641693f4894c2097b7fddb1e05cf7168cde0e72e244d6c6"
-    sha256 cellar: :any, x86_64_linux: "b1842b89f169bb39a4da81869e3f6ac3ead1e89030b8ca7f5d433080a407925c"
+    manifest_sha256 "32d4e61710f7976473aed8aa73e4477fab29d5798172e094c400cb0fbd906b44"
+    sha256 cellar: :any, arm64_linux:  "805e897451b1e4bf2359fbcba174880e6f30d25c5ae9be49da3da5f9ee1af0cc"
+    sha256 cellar: :any, x86_64_linux: "e81199e2c7f4f6ede72d45e2b98d2ec2d7d2944ef741a1f68e8c7d85bf7fbf5e"
   end
 
   # No relocation, the localstatedir to find configs etc is compiled into the program
