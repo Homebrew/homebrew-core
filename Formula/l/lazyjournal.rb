@@ -7,12 +7,12 @@ class Lazyjournal < Formula
   head "https://github.com/Lifailon/lazyjournal.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f14dd1d159f10642cc4e96742743253ddc4460a76825a65bf1a0d79e44764d7c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4bb54c0beee541f690794b07dd489b2831e839af7295313d1f3698610857a64"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "67be20ca0f7a4ea99569ba88e83e878553376274a9f949f3f88cc6e3a3d0dced"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7caf42c614d97ca3119fbc9c03f11440c921af174e5c1b0482497bb5c5918a33"
+    manifest_sha256 "1b28d96bf1300166033e495df67933fcbdceb4d25659b07cc1357527a44c5d0f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f780c35fbccc98d8d33f3a3677b458088108e765602c3a9643c711050a171f7d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c1b5a1a1c2284bda014bc6e1374f17f5745293a9c5fcc81621ec1506081a050a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7178f9f5dc245341dd2635bf78019d06d08d866f0ac7ba90f6c7275f211b4fde"
   end
 
   depends_on "go" => :build
