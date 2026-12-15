@@ -32,7 +32,22 @@ class Libunicode < Formula
     cause "Requires C++20 std::format, https://gcc.gnu.org/gcc-13/changes.html#libstdcxx"
   end
 
+  resource "ucd" do
+    url "https://www.unicode.org/Public/17.0.0/ucd/UCD.zip"
+    sha256 "2066d1909b2ea93916ce092da1c0ee4808ea3ef8407c94b4f14f5b7eb263d28e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/contour-terminal/libunicode/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
+      regex(/LIBUNICODE_UCD_VERSION "v?(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
+  deny_network_access!
+
   def install
+    ucd = resource("ucd")
+    ucd.stage("_ucd/ucd-#{ucd.version}")
+
     args = %W[
       -DLIBUNICODE_EXAMPLES=OFF
       -DLIBUNICODE_TESTING=OFF
