@@ -2,8 +2,8 @@ class Rungvx < Formula
   desc "Run unmodified Linux containers and ELF64 binaries in an unprivileged process"
   homepage "https://github.com/gfire-sigs/gvx"
   url "https://github.com/gfire-sigs/gvx.git",
-      tag:      "v0.40.10002026120704",
-      revision: "59ddf1189493aaf49028cd673cf16521eed30330"
+      tag:      "v0.41.10012026120704",
+      revision: "391a90bd6990f61388d39a7698927f3f1516ba9b"
   license "Apache-2.0"
 
   livecheck do
