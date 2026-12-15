@@ -1,17 +1,17 @@
 class AgentBrowser < Formula
   desc "Browser automation CLI for AI agents"
   homepage "https://agent-browser.dev/"
-  url "https://github.com/vercel-labs/agent-browser/archive/refs/tags/v0.45.0.tar.gz"
-  sha256 "5e2a2e2edd9ae87a9f92da34ecee02ef4299ee1c0a8cbebae1b7d63c561d6ba9"
+  url "https://github.com/vercel-labs/agent-browser/archive/refs/tags/v0.45.1.tar.gz"
+  sha256 "3933d62c5cd4795e50100ece43b8bfd996e97a1f5e00911b2ba2ff7bb6ae872f"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f07edc84134a4724e37432f9538b2ecda0b0b32b1f6d5a70ceff87a1fb9d8e6b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "336922aefde48d8b127cc1de10d60eacaa8a5f04c48cee67b1fe613ad436a3bb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dfba18e3b4555450485bb049226d44c9e0627545abbe2c80b4f3ca913b40d6ae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1ca8943d54966b079f601af0befb957a024dd6f8a277d4b20d6a1c3ed07f78c1"
-    sha256 cellar: :any,                 arm64_linux:       "8994c5fc6996054461c8d763fbeaa3a7d2d10f7ce8f43cce728de1669a4bc139"
-    sha256 cellar: :any,                 x86_64_linux:      "50a8aa0a3053bd3e57697065713fa44899b0c055391e5c3b2e6529e9c48c8fa1"
+    manifest_sha256 "0a8b140d2d4031e249e36c02b67ba746c43adb6c897ffbd2d376249a6c8dbc4d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c30389b6a3f5d1ace743ea237f613ea370482460b7ec4805c68a22a4b7071349"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "152c0497ca59e08001f504bfd9b745fabc859219a5f5b1f888f34fd702691fac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64be01c1d4b60387ad659e1b98715dc79d8010393b0ab41b912f2b92ecaa4792"
+    sha256 cellar: :any,                 arm64_linux:       "5a35e0fef3dbb6d4a284a8d2f111b8796c45b550f2e048d2d3482f0fc838c081"
+    sha256 cellar: :any,                 x86_64_linux:      "7b14e321fb64dc9b817e4add5a40dbcd51fe694aa4e93bcce3dceb89021e1d3c"
   end
 
   depends_on "pnpm@11" => :build
