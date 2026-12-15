@@ -1,8 +1,8 @@
 class Nak < Formula
   desc "CLI for doing all things nostr"
   homepage "https://github.com/fiatjaf/nak"
-  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.22.3.tar.gz"
-  sha256 "6bc8d39d4411dfc481b4c894932b76f55eeb152073adb4e55fe375c5ca049e5a"
+  url "https://github.com/fiatjaf/nak/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "39310e021e47e9a4dda755be3d28c265583733feef63c8f39ea0266f30ca2f5e"
   license "Unlicense"
   head "https://github.com/fiatjaf/nak.git", branch: "master"
 
