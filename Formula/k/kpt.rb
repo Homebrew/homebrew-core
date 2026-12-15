@@ -1,8 +1,8 @@
 class Kpt < Formula
   desc "Toolchain for composing, customizing, and deploying Kubernetes packages"
   homepage "https://kpt.dev"
-  url "https://github.com/kptdev/kpt/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "3c4c075d805c99a4fac0196c31ab770d9446852a5f328b6ced23514af46818d0"
+  url "https://github.com/kptdev/kpt/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "6e56d06b4c6eef96e3d22b1d3169936014517115c0400497d0602c7cec599760"
   license "Apache-2.0"
   head "https://github.com/kptdev/kpt.git", branch: "main"
 
@@ -39,12 +39,14 @@ class Kpt < Formula
   deny_network_access!
 
   def fetch
-    system "go", "mod", "download"
+    system "go", "mod", "download", "-C", "cli"
   end
 
   def install
-    ldflags = "-X github.com/kptdev/kpt/run.version=#{version}"
-    system "go", "build", *std_go_args(ldflags:)
+    ldflags = "-X main.version=#{version}"
+    cd "cli" do
+      system "go", "build", *std_go_args(ldflags:)
+    end
     generate_completions_from_executable(bin/"kpt", shell_parameter_format: :cobra)
   end
 
