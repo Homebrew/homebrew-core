@@ -283,8 +283,8 @@ jobs:
                 swift|\
                 texlive|\
                 v8|\
-                vtk\
-                workerd|\
+                vtk|\
+                workerd\
                 )(@[0-9.]+)?.rb"
               keep_if_no_match: true
               allow_any_match: true
