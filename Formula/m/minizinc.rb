@@ -1,10 +1,9 @@
 class Minizinc < Formula
   desc "Medium-level constraint modeling language"
   homepage "https://www.minizinc.org/"
-  url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.11.0.tar.gz"
-  sha256 "9c88aa270864d78c4f39437533796f5bf60bf71bec78f02685742b2c44aeba26"
+  url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.11.1.tar.gz"
+  sha256 "c28f63d3e1329e0eff8c2863678f0447d7668049efbbcc2d6764e0be9e41edf9"
   license "MPL-2.0"
-  revision 3
   head "https://github.com/MiniZinc/libminizinc.git", branch: "develop"
 
   bottle do
