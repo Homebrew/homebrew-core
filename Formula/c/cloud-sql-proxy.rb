@@ -1,8 +1,8 @@
 class CloudSqlProxy < Formula
   desc "Utility for connecting securely to your Cloud SQL instances"
   homepage "https://github.com/GoogleCloudPlatform/cloud-sql-proxy"
-  url "https://github.com/GoogleCloudPlatform/cloud-sql-proxy/archive/refs/tags/v2.28.2.tar.gz"
-  sha256 "d524434b5e8f820681d263f865779fcff29e80754fd22de7e20cffb6d182acab"
+  url "https://github.com/GoogleCloudPlatform/cloud-sql-proxy/archive/refs/tags/v2.28.3.tar.gz"
+  sha256 "badb2859a320b0da4d700f623260d4685744c4ce6992f8fd6e7ab67933293aba"
   license "Apache-2.0"
   head "https://github.com/GoogleCloudPlatform/cloud-sql-proxy.git", branch: "main"
 
