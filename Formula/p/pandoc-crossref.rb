@@ -30,17 +30,14 @@ class PandocCrossref < Formula
 
   deny_network_access!
 
-  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-  def args = ["--allow-newer=base,containers,template-haskell"]
-
   def fetch
     rm("cabal.project.freeze")
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
