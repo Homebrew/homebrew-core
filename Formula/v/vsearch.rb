@@ -1,8 +1,8 @@
 class Vsearch < Formula
   desc "Versatile open-source tool for microbiome analysis"
   homepage "https://github.com/torognes/vsearch"
-  url "https://github.com/torognes/vsearch/archive/refs/tags/v2.32.0.tar.gz"
-  sha256 "aa6fecd099ba4970b2685e41e3a97e04f1317d12cb315870e3acdc1cd6b7fe5d"
+  url "https://github.com/torognes/vsearch/archive/refs/tags/v2.33.0.tar.gz"
+  sha256 "1addcc708eb9b2af3f841af20675541bc5ed0f7a3ed3512688bbf8769690a3cf"
   license any_of: ["BSD-2-Clause", "GPL-3.0-or-later"]
 
   bottle do
@@ -14,18 +14,10 @@ class Vsearch < Formula
     sha256 cellar: :any,                 x86_64_linux:      "af2ad999a464f9d85e7e5df26ab10d2e131028b82ed588169f88b8139e0dc03e"
   end
 
-  depends_on "autoconf" => :build
-  depends_on "automake" => :build
-
   deny_network_access!
 
   def install
-    system "./autogen.sh"
-    system "./configure", "--disable-dependency-tracking",
-                          "--disable-silent-rules",
-                          "--prefix=#{prefix}"
-    system "make"
-    system "make", "install"
+    system "make", "install", "PREFIX=#{prefix}"
   end
 
   test do
