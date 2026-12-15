@@ -35,8 +35,10 @@ class Norm < Formula
     resolves "https://github.com/USNavalResearchLaboratory/norm/pull/27"
   end
 
+  deny_network_access!
+
   def install
-    system "python3", "./waf", "configure", "--prefix=#{prefix}"
+    system "python3", "./waf", "configure", "--prefix=#{prefix}", "--libdir=#{lib}"
     system "python3", "./waf", "install"
 
     include.install "include/normApi.h"
