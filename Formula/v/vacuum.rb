@@ -1,8 +1,8 @@
 class Vacuum < Formula
   desc "World's fastest OpenAPI & Swagger linter"
   homepage "https://quobix.com/vacuum/"
-  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.43.1.tar.gz"
-  sha256 "89d954c880b319efeb39dc7f3fc610f150668e06b8ca56a38127aedfa4e800ce"
+  url "https://github.com/daveshanley/vacuum/archive/refs/tags/v0.43.2.tar.gz"
+  sha256 "4100032de6da1660d27fc1168128dfd84fb0a1f3be3574b4b9b2811d5dfbda36"
   license "MIT"
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
