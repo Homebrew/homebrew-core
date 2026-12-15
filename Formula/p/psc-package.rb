@@ -18,6 +18,11 @@ class PscPackage < Formula
     sha256 cellar: :any, x86_64_linux:      "9338eb156b117da211f19a7f2d82a1ccc318e55cc67e1b459ba66e9f9edd93ff"
   end
 
+  # Last release on 2020-02-08 and needs workarounds/patches to build.
+  # Analytics on deprecation date: "install: 0 (30 days), 0 (90 days), 74 (365 days)"
+  deprecate! date: "2026-12-17", because: :unmaintained
+  disable! date: "2027-06-17", because: :unmaintained
+
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "gmp"
@@ -40,15 +45,19 @@ class PscPackage < Formula
   # Another patch to fix build. See https://github.com/purescript/psc-package/pull/169.
   patch :DATA
 
-  def install
-    # Workaround to build with GHC 9.10 until upstream allows `turtle >= 1.6`
-    args = ["--allow-newer=base,turtle:text"]
+  allow_network_access! :test
 
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args << "--allow-newer=containers,template-haskell"
+  def fetch
+    # Workaround to build with GHC 9.14
+    system "cabal", "v2-configure", "--allow-newer=base,turtle:text,containers,template-haskell",
+                                    "--constraint=aeson>=1.4.4.0"
 
     system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
