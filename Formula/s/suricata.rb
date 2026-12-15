@@ -13,12 +13,12 @@ class Suricata < Formula
   end
 
   bottle do
-    manifest_sha256 "81c1241f14fc074d708f979803c2f9b8c76a3ee78ef61782d4758c8592f79038"
-    sha256 arm64_golden_gate: "97ba78e4aa1c5fa011f1a8483307b87b45bb1459a1355957f12092ecffaddd44"
-    sha256 arm64_tahoe:       "229c7815a5c5dc52e6f95bbe71a68695f3ff61a9dd312f3976c4b323430aaca5"
-    sha256 arm64_sequoia:     "c38ac7d8545866d4e0776162bba4dfed9ff272da72802ba86808c8d6e4e5f37b"
-    sha256 arm64_linux:       "0c443a96c2d510a817c640c7609a901f20fdb13a155a8312f483041e041576dd"
-    sha256 x86_64_linux:      "80f3d3b4cf0b5c16362f148b5cf8f20ab5b8218b00ba1775761e22801d827adf"
+    manifest_sha256 "f911e0f07ec42b95a1dcdc1829d4bbbbcba339879d79e26225d49a20ade27619"
+    sha256 arm64_golden_gate: "db7907ae76d23b47099c68b208203c2ecf8608ffbed41a71726898b0f3c11bb9"
+    sha256 arm64_tahoe:       "6468c19b1aec422ee9684cdbbc138d640b482b518d5e7d17135dca566c4e983c"
+    sha256 arm64_sequoia:     "4569a2dec8e8d0ae11c323390f3f94ef6f0fb42d6f842e841d3af114026ff26c"
+    sha256 arm64_linux:       "5d7cabff42d7ed8548fd67dd3641c7e5ba4e9c095670afe7b38196d2025357ca"
+    sha256 x86_64_linux:      "3dd5405eafa33e5c5865c8919b58fab5a1b6a8a14138a2e166f3d2c183d7d6a8"
   end
 
   depends_on "pkgconf" => :build
