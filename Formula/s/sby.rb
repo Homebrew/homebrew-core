@@ -18,9 +18,19 @@ class Sby < Formula
   depends_on "python@3.15"
   depends_on "yosys"
 
+  pypi_packages package_name:   "",
+                extra_packages: "click"
+
+  resource "click" do
+    url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+    sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+  end
+
+  allow_network_access! :build
+
   def install
     venv = virtualenv_create(libexec, python3)
-    venv.pip_install "click"
+    venv.pip_install resources
 
     system "make", "install", "PREFIX=#{prefix}"
     rewrite_shebang python_shebang_rewrite_info(venv.root/"bin/python"), bin/"sby"

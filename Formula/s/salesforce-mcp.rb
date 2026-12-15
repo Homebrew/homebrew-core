@@ -12,6 +12,8 @@ class SalesforceMcp < Formula
 
   depends_on "node"
 
+  allow_network_access! :build
+
   def install
     # @salesforce/mcp → mcp-provider-dx-core → @salesforce/agents
     #   ⮑ nock  (required: ^13.5.6)
