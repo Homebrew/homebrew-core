@@ -33,6 +33,8 @@ class Resty < Formula
     sha256 "12271b5cee49943bbdde430eef58f1fe64ba6561980b22c69585e08fc977dc6d"
   end
 
+  deny_network_access!
+
   def install
     pkgshare.install "resty"
 
