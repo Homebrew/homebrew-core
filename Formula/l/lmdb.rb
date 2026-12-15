@@ -2,6 +2,7 @@ class Lmdb < Formula
   desc "Lightning memory-mapped database: key-value data store"
   homepage "https://www.symas.com/lmdb.php"
   url "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.4/openldap-LMDB_1.0.4.tar.bz2"
+  mirror "https://ftp2.osuosl.org/pub/blfs/conglomeration/LMDB/openldap-LMDB_1.0.4.tar.bz2"
   sha256 "844c2417d258d4a525fa8072631e597366d819427d4f4a3ba949cba0b908fc3e"
   license "OLDAP-2.8"
   version_scheme 1
@@ -23,6 +24,8 @@ class Lmdb < Formula
   end
 
   depends_on "pkgconf" => :test
+
+  deny_network_access!
 
   def install
     cd "libraries/liblmdb" do

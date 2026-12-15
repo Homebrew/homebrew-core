@@ -40,6 +40,8 @@ class Lpeg < Formula
 
   def luajit = Formula["luajit"]
 
+  deny_network_access!
+
   def install
     dllflags = %w[-shared -fPIC]
     dllflags << "-Wl,-undefined,dynamic_lookup" if OS.mac?

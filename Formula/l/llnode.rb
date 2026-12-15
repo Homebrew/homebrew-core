@@ -26,10 +26,13 @@ class Llnode < Formula
     root/"llnode"/shared_library("llnode")
   end
 
+  deny_network_access!
+
   def install
     ENV.append_path "PATH", formula_opt_libexec("node")/"lib/node_modules/npm/node_modules/node-gyp/bin"
     inreplace "Makefile", "node-gyp", "node-gyp.js"
 
+    ENV["npm_config_nodedir"] = formula_opt_prefix("node")
     ENV["LLNODE_LLDB_INCLUDE_DIR"] = formula_opt_include("lldb")
     system "make", "plugin"
     bin.install "llnode.js" => "llnode"
