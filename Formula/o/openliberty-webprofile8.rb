@@ -17,6 +17,8 @@ class OpenlibertyWebprofile8 < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     rm_r(Dir["bin/**/*.bat"])
 
