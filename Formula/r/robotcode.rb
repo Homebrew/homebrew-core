@@ -8,12 +8,12 @@ class Robotcode < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c2902e52c8e7dcf3a8b96cd64d276f0c189136b2971211710ff5304ce76dd021"
-    sha256 cellar: :any, arm64_golden_gate: "33b61e981d171a07a984e549b5a44403d52f7fffe9a73ce47575572e3ef7a2e1"
-    sha256 cellar: :any, arm64_tahoe:       "66cbe35468c73dbd6ac996b4a5869b1cf1ded43630e11ec34075d47c88e77ceb"
-    sha256 cellar: :any, arm64_sequoia:     "f3949cc0ecf675b9be9da4c8139b03397df8cdc96e07fcf7f873e00726fc1007"
-    sha256 cellar: :any, arm64_linux:       "65ef3c3d19f94bb9bfc02aca1bddf753d9f58c801c517a8df565b0849052294e"
-    sha256 cellar: :any, x86_64_linux:      "34cdfb02ccf6e03c70fd15dfd635a672d541d2075e05a467e5ca2933a5cbc84c"
+    manifest_sha256 "fc44de9e78bc58e0341161c9fa9763e6fd1a0bfcf29624d54a225aa8d0260cd5"
+    sha256 cellar: :any, arm64_golden_gate: "864d89c61703684d9eb00429718db30c2452fdebafcb32d39b795d8b2c4ea956"
+    sha256 cellar: :any, arm64_tahoe:       "e3ed4bc23b39e3a07b3d045982eb310fdac29c2284597ed4085d21b32fb13796"
+    sha256 cellar: :any, arm64_sequoia:     "21893b4e377295606e8d378efa26d948eb72586301920836b3a91d0ba0d69b3b"
+    sha256 cellar: :any, arm64_linux:       "7fdbd0d28939196fb0df3152f293ddf6892d3fa4e95281bc699c5c5e0d2280b0"
+    sha256 cellar: :any, x86_64_linux:      "33f942e1e621b563ff4d2f6321f0eee054b765a15091aaba548f5cb1e1a32ea6"
   end
 
   depends_on "libyaml"
