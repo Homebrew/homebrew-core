@@ -1,18 +1,18 @@
 class Kahip < Formula
   desc "Karlsruhe High Quality Partitioning"
   homepage "https://algo2.iti.kit.edu/documents/kahip/index.html"
-  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.32.tar.gz"
-  sha256 "94926d2de179ddbb403754dc44da16196c28691a80ecf253401202d0ff5740be"
+  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.33.tar.gz"
+  sha256 "c8879c15719022d5963ffa2fdc32d13ef1cffd31a3c8a1b0cefc1010a80732e4"
   license "MIT"
   head "https://github.com/KaHIP/KaHIP.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ee2cb0203de3a5de4f981b51878ed5dcd1b5f6e468107c01123ea5a845554d3e"
-    sha256 cellar: :any, arm64_golden_gate: "bde589f9834aebe6765fd05deceeb947c719fa411271772b4838d5721772b8f8"
-    sha256 cellar: :any, arm64_tahoe:       "bf0d327f09311bea6d651b7f3d616d89fe80fcc8e3c733493b2f7402953a607a"
-    sha256 cellar: :any, arm64_sequoia:     "47c650b35a2f5725269a91e691df3f088c88ba2a097eac78730308df258f5526"
-    sha256 cellar: :any, arm64_linux:       "0a57ba6945169356d6740e6b71f42e2f05c4aa6c600ac7d89b4b8a68064f3f33"
-    sha256 cellar: :any, x86_64_linux:      "99149a3d685f2c5b67ec39969ccf0ada386f886ad024635ca25fdf0029abf3ea"
+    manifest_sha256 "d856adea622196458e14e8986beb044ce20e47e07549894be2b0e44d647a401d"
+    sha256 cellar: :any, arm64_golden_gate: "ad4c59215aee1cc86e58020877558fc58a6ff90c603dbe4c45e7876d19f79323"
+    sha256 cellar: :any, arm64_tahoe:       "07a2ed0d6f1d90f51172c9b9db84345347edc03854a72bc3198b134aaba002a4"
+    sha256 cellar: :any, arm64_sequoia:     "e70b173c9d2ae9a3d3eb660f95a4b20b7e05366a3fc20a12719203a809032629"
+    sha256 cellar: :any, arm64_linux:       "3ebb424c848ac0cd936e84dcb9d59b5a42133af54c3435d4e88e35e1b70cb9d8"
+    sha256 cellar: :any, x86_64_linux:      "35944b45ed6a9b74d2d7c15e0b8b74c2d0d58fca2e09f41ff16a5a6ccb124ab0"
   end
 
   depends_on "cmake" => :build
