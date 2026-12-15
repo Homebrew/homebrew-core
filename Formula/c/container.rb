@@ -1,10 +1,9 @@
 class Container < Formula
   desc "Create and run Linux containers using lightweight virtual machines"
   homepage "https://apple.github.io/container/documentation/"
-  url "https://github.com/apple/container/archive/refs/tags/1.7.1.tar.gz"
-  sha256 "ef497b524624048ee45d57b0f7fdd675d6d420fcb30ab4a039779d752d9dea66"
+  url "https://github.com/apple/container/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "888c93c085adc9da5284508b7fac9a9b94b12db95d3def8e2bedcc609a339644"
   license "Apache-2.0"
-  revision 3
   compatibility_version 1
   head "https://github.com/apple/container.git", branch: "main"
 
