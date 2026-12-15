@@ -6,13 +6,12 @@ class Echtvar < Formula
   license "MIT"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "ca19d57104c654918a88374b07c2f29ee78d8045e4efa1828f7df22315405883"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "54fc2342877ecfd3d574aaa7b0cff67d24ded69196d3a1c848b6469e41e5c326"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fe2aea1deeab2ceaa2fbcc917d73b5d655244193a96ccc4d1461ae884eb7c93"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "498c3506736f3e62511db5b0bb5cc3c9122de0b93cb4327741bab82e2695e57a"
-    sha256 cellar: :any,                 arm64_linux:       "826d7f12acf0cc484b033d88412e7264e8d888775496cb7abfd8bf1266ca5675"
-    sha256 cellar: :any,                 x86_64_linux:      "470f5a5b37d81b6ce1bef2748d3fdb57eb63c65fcceca0f4ffcd55982232b478"
+    manifest_sha256 "5387aad8543590515b2deea423319257fb06ae8b43f5813e8fc117c736e218d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e3fba441c8ec59180325a223bcba6e810da6b3aa9947ad77e46e6811008ef4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd989313ce034a15c4a94dfcc15ac4b983863f4a2b9ad2f1f06a7a76e2257379"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a4b90546d3541aadb3ace0711b0bedc0949ce99ad3500c0fb0c50497caef68f"
+    sha256 cellar: :any,                 arm64_linux:       "a5f97dcbe2a08c00a36cc2c7aa3c64b994d9c9ba6bf48993b950392dceb72c02"
+    sha256 cellar: :any,                 x86_64_linux:      "10808a680e9083393764f672e641c4f9fae200ade66e0ad176fba30690c010cf"
   end
 
   depends_on "openssl@4" => :build
