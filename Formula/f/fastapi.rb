@@ -3,17 +3,17 @@ class Fastapi < Formula
 
   desc "CLI for FastAPI framework"
   homepage "https://fastapi.tiangolo.com/"
-  url "https://files.pythonhosted.org/packages/55/bd/f8baf322449c82a5482d7a14255fead0ce1f8466e7c609f905270c8a3f2c/fastapi-0.168.0.tar.gz"
-  sha256 "7f7f382445916c61eea70106ba4929099f661c17caf63f4e1d05e8013ec4e78d"
+  url "https://files.pythonhosted.org/packages/de/dd/09a609d780b34e6d4350036f00422574139c3f242bba8436affae96d3f87/fastapi-0.168.1.tar.gz"
+  sha256 "d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28"
   license "MIT"
 
   bottle do
-    manifest_sha256 "0679f5b77c7f4ef23216c31cd390fb8714019ca9bbd984655fb1f37cd0198774"
-    sha256 cellar: :any, arm64_golden_gate: "51f560d35dfd040442d799a00ad520602127baf4fe487bf66b32b8fe5c1e47be"
-    sha256 cellar: :any, arm64_tahoe:       "cce270d4470cd9444a9ede502907edac0d36fe6cb1ba46097386c890edbf47cc"
-    sha256 cellar: :any, arm64_sequoia:     "f3eeb808ac8e9a38154bcc047945b8340fd4aeb2fcd75da9fc378bb736cf6323"
-    sha256 cellar: :any, arm64_linux:       "54e4ac338648b74ef93a56ca9a45f5afa064170d40af29d12e3ef348344b63eb"
-    sha256 cellar: :any, x86_64_linux:      "f2318821afa8179c7d4612a3b889e543e131f54396baab5e08fdcb5444a4740a"
+    manifest_sha256 "5931779399b41151464d07f13634393e625ca1bbd771d17b38f27b3824818316"
+    sha256 cellar: :any, arm64_golden_gate: "404dd05f4f1562e856da79edde42445c7c4bcbaac739ab44f62bd1a87dc3573d"
+    sha256 cellar: :any, arm64_tahoe:       "1b7e9e9813923b94109e7be0c81f8283120ec19d388fc983c61e55aa8f301e6e"
+    sha256 cellar: :any, arm64_sequoia:     "ed7a2d6cda7c3565a2d6585b88678a1d585e0673f179514c68a762e7fea987a9"
+    sha256 cellar: :any, arm64_linux:       "f995af6234ecc3648014f6756994a29095d612e6cdeb5409ac82dff465825f47"
+    sha256 cellar: :any, x86_64_linux:      "6890eb61c844c8f8650bf892fabfa971c26440f4229079c2f02444c3887e4489"
   end
 
   depends_on "rust" => :build # for annotated-doc
@@ -266,8 +266,8 @@ class Fastapi < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
-    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
+    url "https://files.pythonhosted.org/packages/5d/3c/8c3871968aa2fd6ecbc8c446ac285bff7f370ffa2c7d0d83c92ef822e6d7/uvicorn-0.57.0.tar.gz"
+    sha256 "f5e31b22f98a13f276241bfc971f639e6fc97b7e34019d9056f99e9eeac3f276"
   end
 
   resource "uvloop" do
