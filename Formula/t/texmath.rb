@@ -1,8 +1,8 @@
 class Texmath < Formula
   desc "Haskell library for converting LaTeX math to MathML"
   homepage "https://johnmacfarlane.net/texmath.html"
-  url "https://hackage.haskell.org/package/texmath-0.13.3.5/texmath-0.13.3.5.tar.gz"
-  sha256 "6858245031f5d0247beff4020a71d24f5c732cc1be3062db00e8b185f677a212"
+  url "https://hackage.haskell.org/package/texmath-0.13.4/texmath-0.13.4.tar.gz"
+  sha256 "d25f4095fc12d587249315d03919bf55459be61e2b4b51382d6f406355df13f4"
   license "GPL-2.0-or-later"
   head "https://github.com/jgm/texmath.git", branch: "master"
 
