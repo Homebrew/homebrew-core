@@ -1,8 +1,8 @@
 class Openlore < Formula
   desc "Persistent architectural memory and structural cognition for AI coding agents"
   homepage "https://github.com/clay-good/OpenLore"
-  url "https://registry.npmjs.org/openlore/-/openlore-3.10.0.tgz"
-  sha256 "bd5c9d323dfc7011f083a7e946fe5249a4fa0bb5533008123ed6209f7c394ca5"
+  url "https://registry.npmjs.org/openlore/-/openlore-3.10.1.tgz"
+  sha256 "f8324d0341cf92299609a4b50a7d1a84a0efca3a45d6ce610cd3a29466706f28"
   license "MIT"
 
   bottle do
