@@ -3,8 +3,8 @@ class GraphTool < Formula
 
   desc "Efficient network analysis for Python 3"
   homepage "https://graph-tool.skewed.de/"
-  url "https://downloads.skewed.de/graph-tool/graph-tool-4.5.tar.bz2"
-  sha256 "63c4089eadce53200e2abeee162e7d63a80a391bd40d6fa37727d6c4250cd4eb"
+  url "https://downloads.skewed.de/graph-tool/graph-tool-4.6.tar.bz2"
+  sha256 "5b618a09ac9b23f527c7f59d93a624fc2727a45f34510928b60781037265937e"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -13,12 +13,12 @@ class GraphTool < Formula
   end
 
   bottle do
-    manifest_sha256 "1279b981145a0c054534a0586f2c4ffd398534f453a1a3ccefa6106bbf99ad51"
-    sha256 arm64_golden_gate: "b14bf911d6cb472aeb5d95302f54a85a566c7a69df38c5fb361fdf4bccba062c"
-    sha256 arm64_tahoe:       "d14201c59e88e1efb8102ced340f3db93c0643eb9186f780a99c35c09b66c1d4"
-    sha256 arm64_sequoia:     "72b00b4956865548c7a34c24132ad6a9c85edb1408486092703ddd5ddea10a57"
-    sha256 arm64_linux:       "e9904e4e273669faf28537ea4bc2f260045829312abd704bfc798eead544737d"
-    sha256 x86_64_linux:      "129c06c184569325476d574b1fded971a13b53c5ca6c42cdce3d27a889e9506e"
+    manifest_sha256 "686807b6e5e87f22ca077f693cb7eb6498212c2855dd5414d39dda73ecbd7ef7"
+    sha256 arm64_golden_gate: "f0d2bcd82c8ac040d08ce76552a5f0680e3cf1eed073af981fa477f93a0d1fc9"
+    sha256 arm64_tahoe:       "f1c9132ffdf63f7111e4270b03426fa862ddd32d1d7a4e37066e3d7a0624b9ef"
+    sha256 arm64_sequoia:     "f02acad23314d2bfb07338cb298e732bd9057a60dc19f34fb6c0a65949a59e50"
+    sha256 arm64_linux:       "f9fbf4f8db3e0302ca0d888f38de6e7c2ed8b8ab60bf279e80d8ac4087a73af1"
+    sha256 x86_64_linux:      "00677c82fdcbc7c7a4e1103399d557ce2659db6c9ce77bfa95ea41fa3694624b"
   end
 
   depends_on "cgal" => :build
