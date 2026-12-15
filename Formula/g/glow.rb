@@ -27,6 +27,7 @@ class Glow < Formula
     system "go", "build", *std_go_args(ldflags: "-X main.Version=#{version}")
 
     generate_completions_from_executable(bin/"glow", shell_parameter_format: :cobra)
+    (man1/"glow.1").write Utils.safe_popen_read(bin/"glow", "man")
   end
 
   test do
