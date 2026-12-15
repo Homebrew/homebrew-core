@@ -1,8 +1,8 @@
 class Badread < Formula
   desc "Long read simulator that can imitate many types of read problems"
   homepage "https://github.com/rrwick/Badread"
-  url "https://github.com/rrwick/Badread/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "d5fbde8fb3b7c23e9141e23917ccf69824b600c09354aeae4344623d5b2902ae"
+  url "https://github.com/rrwick/Badread/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "1efbab73ef5da64beeff0bca2f61853f9406c8fe1e6abb0bcf4276c09081e352"
   license "GPL-3.0-or-later"
 
   bottle do
