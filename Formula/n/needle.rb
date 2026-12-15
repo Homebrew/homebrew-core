@@ -29,6 +29,12 @@ class Needle < Formula
 
   uses_from_macos "swift" => :build, since: :sonoma # swift 5.10+
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "--package-path", "Generator", "resolve", "--disable-sandbox"
+  end
+
   def install
     # Avoid building a universal binary.
     swift_build_flags = (buildpath/"Makefile").read[/^SWIFT_BUILD_FLAGS=(.*)$/, 1].split
