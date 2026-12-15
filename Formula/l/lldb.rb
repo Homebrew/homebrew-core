@@ -45,6 +45,8 @@ class Lldb < Formula
     cause "linking fails with undefined references"
   end
 
+  deny_network_access!
+
   def install
     # Features are set ON/OFF to avoid auto-detection impacting reproducibility.
     # See https://lldb.llvm.org/resources/build.html#optional-dependencies
