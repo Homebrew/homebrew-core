@@ -12,14 +12,12 @@ class Packmol < Formula
   end
 
   bottle do
-    manifest_sha256 "e37477e26711576966410fbad35f53f1499bd5865139ead7aed8aae1c1757442"
-    sha256 cellar: :any,                 arm64_golden_gate: "1686b459b9034af366475928519f3596406cfdac7bd30c22242d508a3c11268c"
-    sha256 cellar: :any,                 arm64_tahoe:       "c02671b749efd890c2608698f114ec810a24ee91009ba69b53bb3ce6bb36ba9d"
-    sha256 cellar: :any,                 arm64_sequoia:     "d291198ee651cf540a1cd53850f712b270ada0d3ff4f8d2d11d28c82aac5cc7d"
-    sha256 cellar: :any,                 arm64_sonoma:      "3c9546629911f4bd7314ccb598d91fe8e31350e439c278913f48a5e3e9a1fe01"
-    sha256 cellar: :any,                 sonoma:            "081ef94789008bd380bd0b2257ff28f01135a4b89298da5ef0f2c1c65438f434"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ab0ab010ac32a4dd77f31fb3967f05c819e808e05575979cb5f2c65fb0a4f1c7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7cedd3c08ab2a8215cb18f527ef1c36c0466df83f58e85ee0d6ca34a9ca76b5f"
+    manifest_sha256 "39efd291e6dc1289745494681b989d5c698c6d28b8776facbac613cf8d82c5b8"
+    sha256 cellar: :any, arm64_golden_gate: "31254e3c5b3058476852fce9baed19ba4088368f20a9f864c7510fcbf195b3cb"
+    sha256 cellar: :any, arm64_tahoe:       "12b8120903c37435076b696abfdd7e8f3ddd28aac1c402d942ea88cec93736b0"
+    sha256 cellar: :any, arm64_sequoia:     "dbe0ebd73ae83913390a6c8c4fc7df245d909dab5826ecca4e1b0f6043177f47"
+    sha256               arm64_linux:       "f485338262ac4c19d95186cc0bd273d36c78ec9a6c25803a723b7ed29dc3dddc"
+    sha256               x86_64_linux:      "5e7cb93b4bb434981cdaaa3858048fbe7a63c6696211e6140c140beef82b6362"
   end
 
   depends_on "julia"
