@@ -7,12 +7,12 @@ class Dagu < Formula
   head "https://github.com/dagucloud/dagu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2f9656eaa976aef178e11109bf125abc1a921dbe8850efa0762ae5edd6c71b02"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "74fbb6dc7e624fec541b6d040f0bbe5b19a908f7a9da595fdb4da0bbc6019be0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4388440993c149ae83ce715b6aa9141de96b8e3c907d4780c2257765db61f8c5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "788fef056d961fe37bf25408ccf37e4f2aa2c5239f7cfaae24361a8482430c93"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "44574bc03ac4156098cf4a39dc0ec5c81aae1bd7e1d359e154d4b7269c873a97"
-    sha256 cellar: :any,                 x86_64_linux:      "58077da8f3c3eb749182af86eea65a0d623aa7063f8084c7940a5e6191f88579"
+    manifest_sha256 "f7aa37c841524deb7e45cb497a55ca084c7f996846b984fe50167ea046c7040b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "883e44f6316ef92f6d30fc6e2cc8f33ffecac81e0f77b8a414498be5aba9f3e9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ebd1125e0d6bbe1d55b3518948594d605a8a55f5585a96905e622a5060755a09"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c8f03b6709de9e840a8350af830a4a6f8f36ace08fa0defc884fa51fac88285"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7f9b925321b7f0820b85865603db5a7faf9e85e2de6eb2ceeca92d8bea0ccd48"
+    sha256 cellar: :any,                 x86_64_linux:      "a516dcf4b1bace560767a250acb36e8faa8a8f1dd875e9f717d7c594bcb7d4f2"
   end
 
   depends_on "go" => :build
