@@ -36,16 +36,16 @@ class Purescript < Formula
 
   deny_network_access!
 
-  # Minimal set of dependencies that need to be unbound to build with newer GHC
-  def args = ["--allow-newer=base,template-haskell"]
-
   def fetch
+    # Minimal set of dependencies that need to be unbound to build with newer GHC
+    system "cabal", "v2-configure", "--allow-newer=base,template-haskell"
+
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
