@@ -1,8 +1,8 @@
 class Gitwatch < Formula
   desc "Watch a file or folder and automatically commit changes to a git repo easily"
   homepage "https://github.com/gitwatch/gitwatch"
-  url "https://github.com/gitwatch/gitwatch/archive/refs/tags/v0.6.tar.gz"
-  sha256 "0c49fb357377479710578d82b51a71a9d306bab00adf9c6ab9dae18ee7541489"
+  url "https://github.com/gitwatch/gitwatch/archive/refs/tags/v0.7.tar.gz"
+  sha256 "4f9a8e15e3fc108ff9249e3f367e4d655c22221edc609f076d6e3790e26ec997"
   license "GPL-3.0-or-later"
   head "https://github.com/gitwatch/gitwatch.git", branch: "master"
 
