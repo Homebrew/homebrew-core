@@ -1,10 +1,20 @@
 class Indicators < Formula
   desc "Activity indicators for modern C++"
   homepage "https://github.com/p-ranav/indicators"
-  url "https://github.com/p-ranav/indicators/archive/refs/tags/v2.3.tar.gz"
-  sha256 "70da7a693ff7a6a283850ab6d62acf628eea17d386488af8918576d0760aef7b"
   license "MIT"
   head "https://github.com/p-ranav/indicators.git", branch: "master"
+
+  stable do
+    url "https://github.com/p-ranav/indicators/archive/refs/tags/v2.3.tar.gz"
+    sha256 "70da7a693ff7a6a283850ab6d62acf628eea17d386488af8918576d0760aef7b"
+
+    patch do
+      url "https://github.com/p-ranav/indicators/commit/525ce444f41e2002756241bde345d53a68986347.patch?full_index=1"
+      sha256 "a9e5ccb73f031b6ae1b28e6f3e1831477d34d752857819081ed35f22c29f2069"
+      type :backport
+      resolves "https://github.com/p-ranav/indicators/pull/124"
+    end
+  end
 
   bottle do
     rebuild 1
@@ -13,6 +23,8 @@ class Indicators < Formula
   end
 
   depends_on "cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
