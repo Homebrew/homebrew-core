@@ -3,8 +3,8 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/a9/40/818fb45383725b254a0f2f401931e073f21d64d85c0ae761e13f252aaf37/apm_cli-0.40.2.tar.gz"
-  sha256 "5560f7a4e632584f3f47e755ccec6eab4beb6417f8e1abe3490b86661276df35"
+  url "https://files.pythonhosted.org/packages/d5/75/37fb7c48ac0c6e1606d4165c44d967b4923828e50f2ea50d1ee246e2d6cc/apm_cli-0.40.3.tar.gz"
+  sha256 "c9ce130fe0a7c0628f425779de182759ab4a4dd9448fafe7b4b8005bab37003d"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
