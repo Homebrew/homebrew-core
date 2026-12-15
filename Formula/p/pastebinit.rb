@@ -18,6 +18,8 @@ class Pastebinit < Formula
 
   uses_from_macos "python"
 
+  allow_network_access! :test
+
   def install
     inreplace "pastebinit", "confdirs = []", "confdirs = ['#{pkgetc}/pastebin.d']"
     rewrite_shebang detected_python_shebang(use_python_from_path: true), "pastebinit"
@@ -34,7 +36,7 @@ class Pastebinit < Formula
   end
 
   test do
-    url = pipe_output("#{bin}/pastebinit -a test -b paste.ubuntu.com", "Hello, world!").chomp
-    assert_match "://paste.ubuntu.com/", url
+    url = pipe_output("#{bin}/pastebinit -a test -b paste.debian.net", "Hello, world!").chomp
+    assert_match "://paste.debian.net/", url
   end
 end
