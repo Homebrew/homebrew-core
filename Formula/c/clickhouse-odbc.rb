@@ -2,8 +2,8 @@ class ClickhouseOdbc < Formula
   desc "Official ODBC driver implementation for accessing ClickHouse as a data source"
   homepage "https://clickhouse.com"
   # Git modules are all for bundled libraries so can use tarball without them
-  url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.6.0.20261116.tar.gz"
-  sha256 "b4119638c6e0052050d60a3c97040b007e6037d1ebd56e7c85d61ef0a4701555"
+  url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "ab6a5a2e3b8db71510bd683cee6ab91a1f799e37b906afca09de1c7867832b53"
   license "Apache-2.0"
   head "https://github.com/ClickHouse/clickhouse-odbc.git", branch: "master"
 
@@ -22,7 +22,6 @@ class ClickhouseOdbc < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "icu4c@79"
   depends_on "poco"
   depends_on "unixodbc"
   depends_on "zstd"
@@ -36,11 +35,6 @@ class ClickhouseOdbc < Formula
     inreplace "CMakeLists.txt" do |s|
       s.gsub! "add_subdirectory(contrib/poco)", ""
       s.gsub! "add_subdirectory (contrib EXCLUDE_FROM_ALL)", <<~CMAKE
-        find_package(ICU REQUIRED COMPONENTS i18n uc data)
-        add_library(_icu INTERFACE)
-        target_link_libraries(_icu INTERFACE ICU::i18n ICU::uc ICU::data)
-        add_library(ch_contrib::icu ALIAS _icu)
-
         find_package(ODBC REQUIRED)
         add_library(ch_contrib::unixodbc ALIAS ODBC::Driver)
 
@@ -51,12 +45,16 @@ class ClickhouseOdbc < Formula
         add_library(ch_contrib::zstd ALIAS zstd::libzstd_shared)
 
         find_package(Poco REQUIRED Foundation)
+
+        add_subdirectory(contrib/clickhouse-lexer)
       CMAKE
     end
 
     args = %w[
       -DODBC_PROVIDER=UnixODBC
     ]
+    # Upstream pins 13.3, but floating-point std::to_chars needs 13.4 with older SDKs
+    args << "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{MacOS.version}.0" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
