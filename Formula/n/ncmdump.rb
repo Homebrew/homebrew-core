@@ -1,23 +1,23 @@
 class Ncmdump < Formula
   desc "Convert Netease Cloud Music ncm files to mp3/flac files"
   homepage "https://github.com/taurusxin/ncmdump"
-  url "https://github.com/taurusxin/ncmdump/archive/refs/tags/1.5.1.tar.gz"
-  sha256 "35062836d5210718b12fd311535f4673f5db4de18bd8e987890d89fc0e0a7e6c"
+  url "https://github.com/taurusxin/ncmdump/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "300eafe4a420ed0fb8ac4a4a9416ee3d595459b106871834230b919202a834a6"
   license "MIT"
   head "https://github.com/taurusxin/ncmdump.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3ff5c07f5fe77c5a33b1c279a845abcadff3ff92f9e2e43bcd0234a94cae137b"
-    sha256 cellar: :any,                 arm64_golden_gate: "7380b22cc1bec1ca965400f1d15f524595de12d828d31069fab7f990ef474fb0"
-    sha256 cellar: :any,                 arm64_tahoe:       "99795c0e507a0a64b449c2688217ce0de2831260055765dbe37f56669c1ff9c7"
-    sha256 cellar: :any,                 arm64_sequoia:     "e29cbd06aef33319b016e7b1013c6e1d72432cd1de0382994bb486be26c0268a"
-    sha256 cellar: :any,                 arm64_sonoma:      "9a6f52ab49f6d4ff627357f662192b2fca298ce66a9e51381ef87af6412fcc16"
-    sha256 cellar: :any,                 sonoma:            "ea72a6147d57e098312ea81119a4dd08b12464241db780a2ebaa0e7876c20189"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f95e343c040760559382f6cb2b8f7bf9199cb14be12b0e72fda4538dd605c2dd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6c4e754f69b305837012bc328cef7db9834483cf849a2a12c3d6a8f1e122636b"
+    manifest_sha256 "5a52c2fb3109c37e12ef125b1d3f710da1309f114651e18856e72df1419442a7"
+    sha256 cellar: :any, arm64_golden_gate: "3e653b08331dd0e61fb1609e394de344f32121590c8003d1d7696abfab4fbb89"
+    sha256 cellar: :any, arm64_tahoe:       "ee683b90fefb2f274288c2d0f023bc3753c658d9e36132b6582f06db5aa3bfcd"
+    sha256 cellar: :any, arm64_sequoia:     "bb47c6691143d7991d91b4ef18527804b69560cba7e5b686561615ad5f10b91f"
+    sha256 cellar: :any, arm64_linux:       "8aef15cbf97207c4a4ff924b01c31d5bf481d739f2aeeff4aa127206140178b2"
+    sha256 cellar: :any, x86_64_linux:      "332ff8fd085a5224f01d6babdb13ddef741e90a3c2832c7a96832775160174ec"
   end
 
   depends_on "cmake" => :build
+  depends_on "cxxopts" => :build
+  depends_on "nlohmann-json" => :build
   depends_on "taglib"
 
   resource "homebrew-test", :test do
