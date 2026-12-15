@@ -12,12 +12,12 @@ class AwsVault < Formula
   end
 
   bottle do
-    manifest_sha256 "c80fe776f65dbd1f4cdba5ed3ab194d5f41b966b95d6ab8610c3ec475dd99204"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b557e5a6688ba4df3f79890c84c03850087c250b652f1d48ae7a0103e754ad5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fcd2efff368f8930340cee3b9fced6d73349ff9c39130aea1352105da1926e06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33ef2a0b54413516f3668d8b3e15b001fdd14f41e0001ece9e699b32a415bc47"
-    sha256 cellar: :any,                 arm64_linux:       "58a090319f7dd95b6a1cc17797867416218bb6c798aafd9512b02deccba04561"
-    sha256 cellar: :any,                 x86_64_linux:      "f073b8095a850008c05077a67c64b14f552cc589a9029b9c479b29e174ce4fc0"
+    manifest_sha256 "664213ca098221615a20c0d4c7fdf3bdd7500f1e3034f4fd4bb9d9e9efb11fab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca65e65cc9e3fda3226c1af47097490d0148aecb1d679ce2fce2f704826a5054"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "841536110f800daff8f5d31aa1260ae63bc3fc8def4d52f98bec0c37dd85697e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac6088179c33bcc952054f1a2ce6f0e8fe3c8ca681320366e6709bd2ea56230e"
+    sha256 cellar: :any,                 arm64_linux:       "65596c1289f31b851bd148017e875c9cf8b4e1051f9d4f0f5e4dd05d3bd3a4f5"
+    sha256 cellar: :any,                 x86_64_linux:      "c92ce188a312cdef0835fe04a90cfa228c121baac24284183439f5de57784374"
   end
 
   depends_on "go" => :build
