@@ -3,18 +3,18 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/a9/40/818fb45383725b254a0f2f401931e073f21d64d85c0ae761e13f252aaf37/apm_cli-0.40.2.tar.gz"
-  sha256 "5560f7a4e632584f3f47e755ccec6eab4beb6417f8e1abe3490b86661276df35"
+  url "https://files.pythonhosted.org/packages/d5/75/37fb7c48ac0c6e1606d4165c44d967b4923828e50f2ea50d1ee246e2d6cc/apm_cli-0.40.3.tar.gz"
+  sha256 "c9ce130fe0a7c0628f425779de182759ab4a4dd9448fafe7b4b8005bab37003d"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "45161df11d716cc309483e12439b708d2e92d6c9f86d1d0e1e53de3dbddfc10a"
-    sha256 cellar: :any, arm64_golden_gate: "bb190b4a298769981632f8f75b6fad9bf77a180ba64a48f0dd3bdb6298b921fa"
-    sha256 cellar: :any, arm64_tahoe:       "12c3e9e7722addd4a359e95704bbfd074d1d2e7952fdd998a3702406ae46c508"
-    sha256 cellar: :any, arm64_sequoia:     "932e86a5bd8193666127145565c3dbf68b13d558547a2c3e6f982c804d029923"
-    sha256 cellar: :any, arm64_linux:       "c88b37b6df05365c71205c2c9919460ff52d63b7d19d5b314ae0c3ff3de73eaa"
-    sha256 cellar: :any, x86_64_linux:      "5afd82cae51d57030ebbca52e80345eede0087f154b654dea6a9430fec2bfb4b"
+    manifest_sha256 "b64b75b09b67facab620917727874175a55012355fcffa4846695090f1984468"
+    sha256 cellar: :any, arm64_golden_gate: "1fb5c3ad730e87f7a54b020bbda99205ebcdea176f69e78010fec8e17b5c5a2d"
+    sha256 cellar: :any, arm64_tahoe:       "5d990cdd0569e62c90b1f72cf6007f1e49e24b3385770b5e29381557b3c1a25f"
+    sha256 cellar: :any, arm64_sequoia:     "55ba5f3221d7aeb5d14e47fcd619c170c41eb21f6637a3f38273e4434c86874a"
+    sha256 cellar: :any, arm64_linux:       "7493d78091a82eb6177ccbd57c07f9428dc7047e926ad0efb384aba808c5b61a"
+    sha256 cellar: :any, x86_64_linux:      "0e3dd412c40cfb093dcce09e74b59793e28738311fdf56dc8f919f06c9c816ca"
   end
 
   depends_on "rust" => :build # for jiter
