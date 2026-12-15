@@ -10,8 +10,8 @@ class Sby < Formula
   head "https://github.com/YosysHQ/sby.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3be44ac7d1f1498e0aa8f18a818044bd943adadcdccc7a13a6959305956ceae2"
-    sha256 cellar: :any_skip_relocation, all: "21b9100ccb58f8d777e2a30507452cbfe99cc19c32aeab4d79ae56d87c5f87c7"
+    manifest_sha256 "93ff9fc9faf57dbbf78abfdf6792389a877cb2b536bd81d67473e3c9be7e0579"
+    sha256 cellar: :any_skip_relocation, all: "78ff13f0886f8dbdd96895995c376a3c7fe32bb93ddefe759bca0fdd47bdb1fb"
   end
 
   depends_on "yices2" => :test
