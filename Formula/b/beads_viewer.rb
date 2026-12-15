@@ -6,12 +6,12 @@ class BeadsViewer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "911915c6e5b5d811ea0433aae44955565cbe8417703dfa879e35e383233365af"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a512b7189966ff77331c8032028f99bca9b1801b6856147b3db208cbc1aa72b8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a512b7189966ff77331c8032028f99bca9b1801b6856147b3db208cbc1aa72b8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a512b7189966ff77331c8032028f99bca9b1801b6856147b3db208cbc1aa72b8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ee779ac87c50a28d1cc72fa3238cd09394ce384d7e8d969d49ea55aa09f0bdf6"
-    sha256 cellar: :any,                 x86_64_linux:      "0188293ff0d316d661a4698233ae0319a960ab5b4c054db9f34d74fc7495c179"
+    manifest_sha256 "3f3235a280af3aaae166f882f39a9e0a38367ab4206d38cd50e608fd409f9e7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ea9a3643eb6a865dc21c9d237ba687d1a7049318c989090b0c92ed0066e9a3a7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1f08a6b90aff5b17b3ba69cb2966a1ee741e10602c429e6685e06901f8b5c756"
+    sha256 cellar: :any,                 x86_64_linux:      "60331895507396cabe366a51f160ecfd7161af0077c22c68b0b3075e239aa79c"
   end
 
   depends_on "go" => :build
