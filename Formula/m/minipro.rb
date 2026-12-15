@@ -28,9 +28,17 @@ class Minipro < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
-    system "make", "CC=#{ENV.cc}", "PREFIX=#{prefix}"
-    system "make", "PREFIX=#{prefix}", "MANDIR=#{share}", "install"
+    args = %W[
+      CC=#{ENV.cc}
+      PREFIX=#{prefix}
+    ]
+    args << "UDEV_DIR=#{lib}/udev" if OS.linux?
+
+    system "make", *args
+    system "make", *args, "install"
   end
 
   test do
