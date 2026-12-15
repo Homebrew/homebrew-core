@@ -1,8 +1,8 @@
 class Coder < Formula
   desc "Tool for provisioning self-hosted development environments with Terraform"
   homepage "https://coder.com"
-  url "https://github.com/coder/coder/archive/refs/tags/v2.39.6.tar.gz"
-  sha256 "efb0e3fee509bf3cb719c5f1d4530462bafee834315f19cc6b85205e7f5ceeaf"
+  url "https://github.com/coder/coder/archive/refs/tags/v2.39.7.tar.gz"
+  sha256 "102911881c5fbbc2cef101e6f00feb37df4daf69e97d6bc0491922a24ae5e120"
   license "AGPL-3.0-only"
   head "https://github.com/coder/coder.git", branch: "main"
 
