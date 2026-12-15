@@ -1,8 +1,8 @@
 class Conserver < Formula
   desc "Allows multiple users to watch a serial console at the same time"
   homepage "https://www.conserver.com/"
-  url "https://github.com/bstansell/conserver/releases/download/v8.4.0/conserver-8.4.0.tar.gz"
-  sha256 "7ca0ecb8d290ef019495071d4567da7f7a8193e634e9feb1127e6b4afd6da70d"
+  url "https://github.com/bstansell/conserver/releases/download/v8.4.1/conserver-8.4.1.tar.gz"
+  sha256 "e0f1542f880359475bc39ff9b68977860607e305f7b80d17adaa12ee232ed2dd"
   license "BSD-3-Clause"
 
   livecheck do
