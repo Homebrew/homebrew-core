@@ -1,17 +1,17 @@
 class BazelDiff < Formula
   desc "Performs Bazel Target Diffing between two revisions in Git"
   homepage "https://github.com/Tinder/bazel-diff/"
-  url "https://github.com/Tinder/bazel-diff/archive/refs/tags/v83.0.0.tar.gz"
-  sha256 "73295a78c6fc85b8a4aa9644132355cb7ac5fb43eb46759d2de53c1a78e8cac6"
+  url "https://github.com/Tinder/bazel-diff/archive/refs/tags/v84.0.0.tar.gz"
+  sha256 "26249aa6afd728f4025efaeb5bcf6b4233da630d325194ed9ca3be6fea049948"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "08671687da7208a650107f235a8c9e7394a4c90d017d26d402079d95a193ed44"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff23566e83f615278c4d36718289790dbd79ed91b8f9ba64e6060378862c081a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2c7dc9a3c21041e927d48c2c5b2b29d6ece4c42d2120fc1ac9039e0681b87a7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9d4bef92aa441db8cf440331b2c6ae486fa6e6fd21efd4139376dad8dda885f"
-    sha256 cellar: :any,                 arm64_linux:       "dd7d5f97891b3a25e4ef30590def314fe54aff99a6aea0215e61f6784ec593be"
-    sha256 cellar: :any,                 x86_64_linux:      "829f663e389f803c005e633fef70fa3bd8d3540a5e74e2fb13869f06336f98a5"
+    manifest_sha256 "d5d4c8232a567060a27a97a62689d0cc794819a7708659ae2d5b541091a087bd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21f60a80fad848aa5aaf0f02f5b0656e8481439212c646f9598b99b2eff95d07"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "192b8f052779f64b9022fe7d6679de933b563759cf4a6bd7d36923dfdfbf13fc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "411c57650b7f5d9a8e582d343213c70439360b478790a3d43a9fe4ff0a30cad0"
+    sha256 cellar: :any,                 arm64_linux:       "91f3d79d4cd3d6c978f8c4a20dce2d7b2a7f87763068a0c660300f5c0ab606a7"
+    sha256 cellar: :any,                 x86_64_linux:      "8578c8bd5d9af46ddea903ba075a5d34f6e4dcdb481c4b5bd521d5fdba0645a7"
   end
 
   depends_on "protobuf" => :build
