@@ -1,8 +1,8 @@
 class StaticWebServer < Formula
   desc "High-performance and asynchronous web server for static files-serving"
   homepage "https://static-web-server.net"
-  url "https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.3.tar.gz"
-  sha256 "15b5dafb56e8d5ae01c6bd679d47e037637dad3cd70f0470c0d42282f782c79d"
+  url "https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.4.tar.gz"
+  sha256 "69b3532a808a6c06b0c0c83a17f0b810cc6a74c1da8d1ab3c3012399ccc424c6"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/static-web-server/static-web-server.git", branch: "master"
 
