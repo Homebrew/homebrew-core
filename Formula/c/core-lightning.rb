@@ -3,20 +3,10 @@ class CoreLightning < Formula
 
   desc "Lightning Network implementation focusing on spec compliance and performance"
   homepage "https://github.com/ElementsProject/lightning"
+  url "https://github.com/ElementsProject/lightning/releases/download/v26.12/clightning-v26.12.zip"
+  sha256 "80e242cd263de80957c1f4f74c21075db15aa2ea3dc64042fa6cb682f02064ac"
   license "MIT"
   head "https://github.com/ElementsProject/lightning.git", branch: "master"
-
-  stable do
-    url "https://github.com/ElementsProject/lightning/releases/download/v26.06.10/clightning-v26.06.10.zip"
-    sha256 "4914561e6d108dacca0183d7e6b3b1c224c580597ddcbb397299ef5b0fcc3230"
-
-    patch do
-      url "https://github.com/ElementsProject/lightning/commit/d384750883216e7e19e01779d06bc36295380296.patch?full_index=1"
-      sha256 "4f5c972865a57de11a420e319584710f821e68c908d861e40ed5b741b0bffa6e"
-      type :backport
-      resolves "https://github.com/ElementsProject/lightning/pull/9072"
-    end
-  end
 
   # Upstream releases may have an embargo period between when the release is
   # published and the source zip is provided, so we have to check multiple
@@ -66,6 +56,7 @@ class CoreLightning < Formula
 
   on_macos do
     depends_on "gnu-sed" => :build
+    depends_on "make" => :build # grouped targets (`&:`) need GNU Make 4.3+
   end
 
   on_linux do
@@ -97,7 +88,10 @@ class CoreLightning < Formula
     venv.pip_install resources
     ENV.prepend_path "PATH", venv.root/"bin"
     ENV["PYTHON"] = python3
-    ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
+    if OS.mac?
+      ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin"
+      ENV.prepend_path "PATH", formula_opt_libexec("make")/"gnubin"
+    end
 
     # Avoid `uv run` syncing the workspace, whose test deps lack wheels for our Python
     system "./configure", "--prefix=#{prefix}", "PYTEST="
