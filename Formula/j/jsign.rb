@@ -1,8 +1,8 @@
 class Jsign < Formula
   desc "Tool for signing Windows executable files, installers and scripts"
   homepage "https://ebourg.github.io/jsign/"
-  url "https://github.com/ebourg/jsign/archive/refs/tags/7.6.tar.gz"
-  sha256 "18ee1bbfc8a45b8991467055ea71ba8266c4229ddba9cfb4f3372d7a26a1c625"
+  url "https://github.com/ebourg/jsign/archive/refs/tags/7.7.tar.gz"
+  sha256 "dcab1bde37d95490a3fa46bdc5f237c072edf15c5b10550fbd7077a22830ed3a"
   license "Apache-2.0"
   head "https://github.com/ebourg/jsign.git", branch: "master"
 
