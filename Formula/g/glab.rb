@@ -11,12 +11,13 @@ class Glab < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "aa7486b83c4a2615351fdc8b124ae8fc55506c92895d9095e3127db0c4747d8f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f776c8292ec52a290bf879dfc9f55d85e45785c44f74bd23221bece1bc5dda29"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f776c8292ec52a290bf879dfc9f55d85e45785c44f74bd23221bece1bc5dda29"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f776c8292ec52a290bf879dfc9f55d85e45785c44f74bd23221bece1bc5dda29"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f4117cde6c30d5e581ab65e9ad386f5beaf5cda70fd9a0b7c5088d34ef5a0f0b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4e192cfa2b8a3ebc82419956ce073bf3d7c08319761b3c8595656e78b346a2f7"
+    rebuild 1
+    manifest_sha256 "54961076b06e9810f6d6e539575c626da68bc48193dd85b1298b4071828e5dbb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd6587688ca2a1099f04731675c34eab6347b65163afbbc50f6e5d5ff842187e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd6587688ca2a1099f04731675c34eab6347b65163afbbc50f6e5d5ff842187e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd6587688ca2a1099f04731675c34eab6347b65163afbbc50f6e5d5ff842187e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "05269b9cac1b9bc65ef1fae64b10fc42d746f324d49fbf0c50c1d895723dbf6b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a152164c1d55ff53f4fe970955b1be88fa54b61115b578941d6a1259ed41cb8b"
   end
 
   depends_on "go" => :build
@@ -33,6 +34,9 @@ class Glab < Formula
     system "make"
     bin.install "bin/glab"
     generate_completions_from_executable(bin/"glab", "completion", "--shell")
+
+    system "make", "manpage"
+    man1.install buildpath.glob("share/man/man1/*.1")
   end
 
   test do
