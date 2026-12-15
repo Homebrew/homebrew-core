@@ -6,12 +6,13 @@ class Sq < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "de324ae1735401040ec4df403c143e3090eb94d01166ce1b4d6d8cc10f05d2aa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6a55daa348d10e81e6ab3d1e2f982a1e0712ca138e75d91dc2abc951385c5181"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6b52d8579df5c44158fe2cfa8e1182c1939ed94b19c8c486bd1461827c206966"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4272386ecd8943b1dc8d272985c9cd1d4ea17f791bd643bf6c17505ef523937"
-    sha256 cellar: :any,                 arm64_linux:       "d79f71b6db937ec1f0ce9bbc308fdaa251a4b8e8cfc2f758d20403a6e5797a9e"
-    sha256 cellar: :any,                 x86_64_linux:      "12c7118785a2101739be7648da7bda3f0bb631c349fc886bcc3f68a3cb5cbbff"
+    rebuild 1
+    manifest_sha256 "ccc591afd979ed0e43d62cf6bee31c48920054c90325d4864d708c660c0c6265"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0ee31dac9c485b0c1f0cb7d79db9cb5ce1c968d9e8249f647fce980074ad6cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4da7cf7db33e33c312e0ce5a09ad1a6ebb75d0fb6dcce10fa80113734b6326e2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd1d17fd4b19aa340566bb9043df1c21a5a80f6a9f9e42ee2b4baf9a50a54038"
+    sha256 cellar: :any,                 arm64_linux:       "039d5ef133db364ca97b6e38831404ff2eb8458e1159aa6fc188963a04ce2836"
+    sha256 cellar: :any,                 x86_64_linux:      "4026fecd108528f12fc47718a115f9d99cf04d0f3769e80b493c02dbbcd0a3ea"
   end
 
   depends_on "go" => :build
@@ -36,7 +37,7 @@ class Sq < Formula
       -X #{pkg}.Timestamp=#{time.iso8601}
     ]
     tags = %w[
-      netgo sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
+      sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
       sqlite_json sqlite_math_functions
     ]
     system "go", "build", *std_go_args(ldflags:, tags:)
