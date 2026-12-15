@@ -17,6 +17,12 @@ class DrawThingsCli < Formula
 
   uses_from_macos "swift" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     system "swift", "build", "--product", "draw-things-cli", *std_swift_args
     bin.install ".build/release/draw-things-cli"

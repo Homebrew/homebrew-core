@@ -18,6 +18,8 @@ class Dcd < Formula
 
   depends_on "ldc" => :build
 
+  allow_network_access! :test
+
   def install
     system "make", "ldc"
     bin.install "bin/dcd-client", "bin/dcd-server"

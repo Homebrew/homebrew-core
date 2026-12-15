@@ -27,6 +27,8 @@ class Detach < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "38838383187537acd5cd6c52ea5d375055201ad74494107a5150ac684374028d"
   end
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
     bin.install "detach"

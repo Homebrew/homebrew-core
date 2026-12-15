@@ -38,13 +38,18 @@ class DartSass < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["PUB_ENVIRONMENT"] = "homebrew:sass"
     ENV["DART_SUPPRESS_ANALYTICS"] = "true"
 
     (buildpath/"build/language").install resource("language")
 
     system "dart", "pub", "get"
+  end
+
+  def install
     with_env(UPDATE_SASS_PROTOCOL: "false") do
       system "dart", "run", "grinder", "protobuf"
     end

@@ -138,6 +138,8 @@ class Dolphie < Formula
     sha256 "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "zstandard"
 
