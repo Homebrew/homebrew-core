@@ -2,8 +2,8 @@ class Teku < Formula
   desc "Java Implementation of the Ethereum 2.0 Beacon Chain"
   homepage "https://docs.teku.consensys.net/"
   url "https://github.com/ConsenSys/teku.git",
-      tag:      "26.11.1",
-      revision: "f5d11d6c2c8e8f80f97c2165e52c5ef03a1bb8d5"
+      tag:      "26.12.0",
+      revision: "8b55f25bfb50983ba949e70881c0f7eaae4d3ddc"
   license "Apache-2.0"
   head "https://github.com/ConsenSys/teku.git", branch: "master"
 
