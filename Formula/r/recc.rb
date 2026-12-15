@@ -1,8 +1,8 @@
 class Recc < Formula
   desc "Remote Execution Caching Compiler"
   homepage "https://buildgrid.gitlab.io/recc"
-  url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.36/buildbox-1.4.36.tar.gz"
-  sha256 "6894e56b33d25b000a43c688a7576cf5acbf563e0aea6b69c7eaba305ac8a0f6"
+  url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.37/buildbox-1.4.37.tar.gz"
+  sha256 "aafd569070c50da24b8d64a04c63116e383a391a892d518d54e799985914ab6d"
   license "Apache-2.0"
   head "https://gitlab.com/BuildGrid/buildbox/buildbox.git", branch: "master"
 
