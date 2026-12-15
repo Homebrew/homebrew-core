@@ -12,12 +12,12 @@ class Dartaotruntime < Formula
   end
 
   bottle do
-    manifest_sha256 "5195441d3cea7086c347e738a2444987ac7e8de426cb5de3cf153d2ca2c75641"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c5d39900e9d8d1edb50083bf65016f49fbb9472b398ba46b366a381b217d5e0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43d7c345e0ab734cfad4a6d957f2bc136bb5733d3517e345a0c4f8db69a989b7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10681cf997c8bfd619855b92ff58bfc8768ab745a5d6dbda5c21305ca9631028"
-    sha256 cellar: :any,                 arm64_linux:       "66fc62b947ca71a2481be007c519adcba570214e601b5c8dd64a12adc9f11de7"
-    sha256 cellar: :any,                 x86_64_linux:      "c791dd2ee6c4d8b51a5dc7cc63d632df5a72be53e74a9747aafc6408956510bc"
+    manifest_sha256 "867ef4add8761b1d3eb0e99fedd0142b0607b8b5564c99b2da482f6e658417a3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e44ea35bfcd7c321de9542e4bb5d07166e858a17d4e1360df180991c0b0d8e3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72b1f4ddbd74e1960baf0aec2b560e781d457b4d6ad00f6892b40f84f64a329b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ab70353309368fe0ccfc83a3f720eb80123d25b523e97abe24b4ef73d222018"
+    sha256 cellar: :any,                 arm64_linux:       "6b259b402bf51a37eb76bca8652003e8b601c1c1abdd35f04e82dd6277b71af0"
+    sha256 cellar: :any,                 x86_64_linux:      "17723b9cb8939efca4b038b8f458a42f1c4747210ac10a6f001849e8af545004"
   end
 
   depends_on "ninja" => :build
