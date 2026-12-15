@@ -12,12 +12,12 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    manifest_sha256 "f1a8c0caddb40a80d91b20b17e25ffd8869cf1ab93b44faaeeec8a6abf4ac1d3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0cb24c0962bf25c3ceaef4a303ee139d8581a66ddcf190a7eb064fe4a31225a2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0cb24c0962bf25c3ceaef4a303ee139d8581a66ddcf190a7eb064fe4a31225a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0cb24c0962bf25c3ceaef4a303ee139d8581a66ddcf190a7eb064fe4a31225a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d4deaf357d1ae5eef462302d028ef29ec1053d60d356dd01273c3b775ea5abc"
-    sha256 cellar: :any,                 x86_64_linux:      "0da45364a1dd00697351cd63f200c51f1b873cc94d0ff7e233b32b2bf15da8ae"
+    manifest_sha256 "bb450bf755c40c1b90e7b46f1d2e7cd8e24340e523ae758810b3feef16236fa3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "719bf11605bba850fb90796c102eaa894a1b20ce4068b32601c04489543569ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "719bf11605bba850fb90796c102eaa894a1b20ce4068b32601c04489543569ff"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "719bf11605bba850fb90796c102eaa894a1b20ce4068b32601c04489543569ff"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0130415bc34811ff320901901f01de2c22fd70b96a7ee46ff1bec66d31217f38"
+    sha256 cellar: :any,                 x86_64_linux:      "54e1865867c56c0081b5ebb722358a7d57fc805cc3d6535da1da7f6279026c21"
   end
 
   depends_on "go" => :build
