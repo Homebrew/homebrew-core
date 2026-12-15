@@ -1,8 +1,8 @@
 class Youtubeuploader < Formula
   desc "Scripted uploads to Youtube"
   homepage "https://github.com/porjo/youtubeuploader"
-  url "https://github.com/porjo/youtubeuploader/archive/refs/tags/v1.25.5.tar.gz"
-  sha256 "b6475f3c7553b83ac1e61d4e9ab2a4c7bec502a15675a504d87323d2cf1c3884"
+  url "https://github.com/porjo/youtubeuploader/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "4cad1c09eb00321efc6b4e58642485d86948462f740eec0a0376a18008df920e"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/porjo/youtubeuploader.git", branch: "master"
