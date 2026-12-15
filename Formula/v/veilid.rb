@@ -1,8 +1,8 @@
 class Veilid < Formula
   desc "Peer-to-peer network for easily sharing various kinds of data"
   homepage "https://veilid.com/"
-  url "https://gitlab.com/veilid/veilid/-/archive/v0.5.8/veilid-v0.5.8.tar.bz2"
-  sha256 "37fd3b67a79f677b4392089de3fb6b1c42146d1612859fa1de5d402cfdf9858b"
+  url "https://gitlab.com/veilid/veilid/-/archive/v0.6.0/veilid-v0.6.0.tar.bz2"
+  sha256 "66c5d837ab29b27041090489e504e7826e954af475ace01a203b9f7099c2145c"
   license "MPL-2.0"
   head "https://gitlab.com/veilid/veilid.git", branch: "main"
 
