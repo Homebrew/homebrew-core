@@ -6,13 +6,11 @@ class Fastbuild < Formula
   license "Zlib"
 
   bottle do
-    manifest_sha256 "d946a97d33c3fc0b97f447631160ea5432ba473d06e7fc635c982ddfde6adb57"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e6392f24858b38998a52ad924f655dbb8fb736161d6985bbcfc41ff8bee69ec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b53e07d404e86d3bc520ad354735640bb580eaf7a60432f51c7fc8b20191b6f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d2505f55b7703a8894a18b923bc8f01357a9835d688c9750fa6d1f788bba103"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "f3b8da658317fbf90877abe1fdc62b808def4169ee5a6145471f38162b9118d7"
-    sha256 cellar: :any_skip_relocation, sonoma:            "26c53185596e48f39d1cc05c712fd45664635f77df6b0cd7d2928e3d70c4a658"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "366aead21d61aab757949f06ff4ebeed4e25611542b483390600f52ac630a750"
+    manifest_sha256 "01013a6a80ab8fe7cd8387abe26b88c13141e78bea2968bd1245985796a79476"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acc5a7ffb83c17fdfdeb25ba246a266640d1f6ffbb0739272b9189b01fef781a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "acc5a7ffb83c17fdfdeb25ba246a266640d1f6ffbb0739272b9189b01fef781a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "36e8da6e89c9d14cb5ece45a5f8931f4079ce8bcf6c4c6c1f45cd20c71193e5e"
+    sha256 cellar: :any,                 x86_64_linux:      "dfbe5fa64abcb1c47ca23e99f41a63c520fc372f96d3491b74e48cb150ee53a1"
   end
 
   on_linux do
