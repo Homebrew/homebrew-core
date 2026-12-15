@@ -3,8 +3,8 @@ class Suricata < Formula
 
   desc "Network IDS, IPS, and security monitoring engine"
   homepage "https://suricata.io"
-  url "https://www.openinfosecfoundation.org/download/suricata-8.0.8.tar.gz"
-  sha256 "bb56bbaeb4da81b4c90e61148f93b789ea924412207388bc9cba0a7ac6a24a8f"
+  url "https://www.openinfosecfoundation.org/download/suricata-8.0.9.tar.gz"
+  sha256 "fcf4f12278cce0670633b91c9dd87b73d1939cdc86a08572e0f7632d56dcf518"
   license "GPL-2.0-only"
 
   livecheck do
@@ -13,12 +13,12 @@ class Suricata < Formula
   end
 
   bottle do
-    manifest_sha256 "81c1241f14fc074d708f979803c2f9b8c76a3ee78ef61782d4758c8592f79038"
-    sha256 arm64_golden_gate: "97ba78e4aa1c5fa011f1a8483307b87b45bb1459a1355957f12092ecffaddd44"
-    sha256 arm64_tahoe:       "229c7815a5c5dc52e6f95bbe71a68695f3ff61a9dd312f3976c4b323430aaca5"
-    sha256 arm64_sequoia:     "c38ac7d8545866d4e0776162bba4dfed9ff272da72802ba86808c8d6e4e5f37b"
-    sha256 arm64_linux:       "0c443a96c2d510a817c640c7609a901f20fdb13a155a8312f483041e041576dd"
-    sha256 x86_64_linux:      "80f3d3b4cf0b5c16362f148b5cf8f20ab5b8218b00ba1775761e22801d827adf"
+    manifest_sha256 "f911e0f07ec42b95a1dcdc1829d4bbbbcba339879d79e26225d49a20ade27619"
+    sha256 arm64_golden_gate: "db7907ae76d23b47099c68b208203c2ecf8608ffbed41a71726898b0f3c11bb9"
+    sha256 arm64_tahoe:       "6468c19b1aec422ee9684cdbbc138d640b482b518d5e7d17135dca566c4e983c"
+    sha256 arm64_sequoia:     "4569a2dec8e8d0ae11c323390f3f94ef6f0fb42d6f842e841d3af114026ff26c"
+    sha256 arm64_linux:       "5d7cabff42d7ed8548fd67dd3641c7e5ba4e9c095670afe7b38196d2025357ca"
+    sha256 x86_64_linux:      "3dd5405eafa33e5c5865c8919b58fab5a1b6a8a14138a2e166f3d2c183d7d6a8"
   end
 
   depends_on "pkgconf" => :build
@@ -41,8 +41,8 @@ class Suricata < Formula
                 extra_packages: "pyyaml"
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   allow_network_access! :build
