@@ -1,8 +1,8 @@
 class Kargo < Formula
   desc "Multi-Stage GitOps Continuous Promotion"
   homepage "https://kargo.io/"
-  url "https://github.com/akuity/kargo/archive/refs/tags/v1.12.8.tar.gz"
-  sha256 "5fa08f2678f980206f89a443e0f11ba633066581eefbd499c8a557533eb76590"
+  url "https://github.com/akuity/kargo/archive/refs/tags/v1.12.9.tar.gz"
+  sha256 "43a5484ef2e10dbe29bc092c80caf52bfed8381d4ae7c20683f4491c87fd0a0e"
   license "Apache-2.0"
   head "https://github.com/akuity/kargo.git", branch: "main"
 
