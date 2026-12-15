@@ -1,18 +1,18 @@
 class Gonzo < Formula
   desc "Log analysis TUI"
   homepage "https://gonzo.controltheory.com/"
-  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "4041a67fe476b9b022a29b2b6383c6ce2c695b2f6b21f6e3d37a0832b460231e"
+  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "1a8f2a1e756ac94fc0083399a292f549da42efa68be51661354af0ce742fa120"
   license "MIT"
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c65fd4b5ba14c4bad499e5394549de02cb43cf7fc6ddfc915a2112c9c53dd530"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "714d09f24880826a6c4a2972252667f4e3102605f3560bfe2e35206ef838cb8b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "714d09f24880826a6c4a2972252667f4e3102605f3560bfe2e35206ef838cb8b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "714d09f24880826a6c4a2972252667f4e3102605f3560bfe2e35206ef838cb8b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2eaa2a7e2763e2b241c4455994e21dcc4a87eeff3a20d164e1f5c23e25360454"
-    sha256 cellar: :any,                 x86_64_linux:      "acf15a796af0103c8d8d4beaae4beaaac2820f7d2ec30c19e03f670264ef44da"
+    manifest_sha256 "3fb231edbe4600190eaae2c105b69f8f46161ba674e175085e5c6f38822a0a6f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0c113992910d42d512a1bb87c7f54f8d6f8c294d38b26ab0fe1391f718652f7b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c113992910d42d512a1bb87c7f54f8d6f8c294d38b26ab0fe1391f718652f7b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c113992910d42d512a1bb87c7f54f8d6f8c294d38b26ab0fe1391f718652f7b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d04897c702bb34a2921944695289246db0f5feb84e5e304d602e999e34aead84"
+    sha256 cellar: :any,                 x86_64_linux:      "10eb3011646c98acc6c70c03170d5afd455777a326888d069922b81359cb8c7f"
   end
 
   depends_on "go" => :build
