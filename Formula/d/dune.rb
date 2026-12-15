@@ -18,6 +18,8 @@ class Dune < Formula
 
   depends_on "ocaml" => [:build, :test]
 
+  deny_network_access!
+
   def install
     system "make", "release"
     system "make", "PREFIX=#{prefix}", "install"
