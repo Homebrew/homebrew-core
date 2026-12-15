@@ -20,10 +20,32 @@ class Jr < Formula
 
   depends_on "go" => :build
 
-  def install
-    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+  resource "gogen-avro" do
+    url "https://github.com/actgardner/gogen-avro/archive/refs/tags/v10.2.1.tar.gz"
+    sha256 "bbe76c0b50e8c330b3a8bd28c49b3c222b9bbed34a4815df19d5a8855b2513ca"
 
-    ENV.deparallelize { system "make", "all" }
+    livecheck do
+      url :url
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    ENV["GOPATH"] = buildpath/"go"
+    resource("gogen-avro").stage("gogen-avro")
+    system "go", "mod", "download", "-C", "gogen-avro/v10"
+    system "go", "mod", "download"
+  end
+
+  def install
+    # Build runs $GOPATH/bin/gogen-avro so use an isolated GOPATH rather than shared cache
+    ENV["GOPATH"] = buildpath/"go"
+    gogen_avro = buildpath/"go/bin/gogen-avro"
+    system "go", "build", "-C", "gogen-avro/v10", *std_go_args(output: gogen_avro), "./cmd/gogen-avro"
+
+    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
+    ENV.deparallelize { system "make", "all_offline" }
     libexec.install Dir["build/*"]
     pkgetc.install "config/jrconfig.json"
     pkgetc.install "templates"
