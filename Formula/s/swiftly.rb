@@ -33,6 +33,12 @@ class Swiftly < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
   def install
     args = %w[--product swiftly]
     if OS.linux?
