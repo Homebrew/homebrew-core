@@ -252,6 +252,8 @@ class Snakemake < Formula
     sha256 "86a47e6d722cec9419a7ac88be57d0d6c4ce28f02860393b71a66f2c674069f6"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources
     rm_r(venv.site_packages/"pulp/solverdir/cbc")
