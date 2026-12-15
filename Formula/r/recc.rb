@@ -36,6 +36,8 @@ class Recc < Formula
     depends_on "util-linux"
   end
 
+  deny_network_access!
+
   def install
     buildbox_cmake_args = %W[
       -DCASD=ON
