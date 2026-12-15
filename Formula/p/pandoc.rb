@@ -8,12 +8,13 @@ class Pandoc < Formula
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5d7deac9670c547b2a83ffdf2a3e1b072bec57abb845b813c03718bc7eba198a"
-    sha256 cellar: :any, arm64_golden_gate: "db3c668261bdc18566b44f2dcb89a172a0b1e5485b5c72fcf343d2f7d7c2ac8e"
-    sha256 cellar: :any, arm64_tahoe:       "6fc0e13edce13abfa4dce87b16793d9fe2e859396c4f59c0f4010cfbc0cec77c"
-    sha256 cellar: :any, arm64_sequoia:     "f08452641481cdb0a29e8c5b2029395b32756185153f691094bc857e8f1cbc35"
-    sha256 cellar: :any, arm64_linux:       "c3af17977edaecc7c4ae84a008a6bdd3ff21639ecf7b37127be0408f4dd41545"
-    sha256 cellar: :any, x86_64_linux:      "20cf5c008062fb2d3e6fbe9c751d668f04ee3d86d9baefd80b9846f835076d0c"
+    rebuild 1
+    manifest_sha256 "d11c80c8347948c330e665b3c58c65e0f7ed9c87ef155059d081bbd74f413ade"
+    sha256 cellar: :any, arm64_golden_gate: "dd525712bb5fe0f15e52333429d3867332e44a42c3267208ca616f56600d44ba"
+    sha256 cellar: :any, arm64_tahoe:       "c5195af2764e9e8d22536274d2f5cbe2b644628f3c0797357db155afb015bda2"
+    sha256 cellar: :any, arm64_sequoia:     "df8d1aa5821db72c7fcbfd4ba831df7a79d910d9d8d16616648c60a113842630"
+    sha256 cellar: :any, arm64_linux:       "f8919ff37c911816719f560617262e73e65ef9679341f2032e736ea28c799c4f"
+    sha256 cellar: :any, x86_64_linux:      "ec0627a2cfc07c35848ce77d1d1e69ae5f28081f3d91d712947fa8bd5b761d68"
   end
 
   depends_on "cabal-install" => :build
@@ -30,8 +31,10 @@ class Pandoc < Formula
   deny_network_access!
 
   def fetch
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    system "cabal", "v2-configure", "--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"
+    # Disable bundled zlib
+    inreplace "cabal.project", "flags: +bundled-c-zlib", "flags: -bundled-c-zlib"
+
+    system "cabal", "v2-configure", "--constraint=pandoc +http"
     system "cabal", "v2-update"
     system "cabal", "v2-install", "--only-download", *std_cabal_v2_args, "pandoc-cli"
   end
