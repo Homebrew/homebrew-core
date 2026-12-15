@@ -28,13 +28,14 @@ class Tsduck < Formula
   depends_on "dos2unix" => :build
   depends_on "openjdk" => :build
   depends_on "qpdf" => :build
+  depends_on "curl"
   depends_on "librist"
   depends_on "libvatek"
   depends_on "openssl@4"
   depends_on "srt"
+  depends_on "zlib-ng-compat"
 
   uses_from_macos "python" => :build
-  uses_from_macos "curl"
   uses_from_macos "libedit"
   uses_from_macos "pcsc-lite"
 
@@ -42,10 +43,6 @@ class Tsduck < Formula
     depends_on "gnu-sed" => :build
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1599
     depends_on "make" => :build # needs make 4+
-  end
-
-  on_linux do
-    depends_on "zlib-ng-compat"
   end
 
   # Needs clang 16
