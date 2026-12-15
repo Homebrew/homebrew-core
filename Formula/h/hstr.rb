@@ -1,7 +1,8 @@
 class Hstr < Formula
   desc "Bash and zsh history suggest box"
   homepage "https://github.com/dvorka-oss/hstr"
-  url "https://github.com/dvorka/hstr/releases/download/v.3.3/hstr-3.3.0-tarball.tgz"
+  url "https://github.com/dvorka/hstr/releases/download/v3.3/hstr-3.3.0-tarball.tgz"
+  version "3.3.0"
   sha256 "2e030cb0575d57d7d4010602b9bbaa1e7362c11ad349b109f823fad30c69dd10"
   license "Apache-2.0"
 
