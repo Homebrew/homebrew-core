@@ -1,8 +1,8 @@
 class Hl < Formula
   desc "Fast and powerful log viewer and processor"
   homepage "https://github.com/pamburus/hl"
-  url "https://github.com/pamburus/hl/archive/refs/tags/v0.36.7.tar.gz"
-  sha256 "5c31470cfcb8975223c9d406b2dcce36105414a6eb563686f84fe99141305e1a"
+  url "https://github.com/pamburus/hl/archive/refs/tags/v0.36.8.tar.gz"
+  sha256 "059cb6493c6542772e027182325e8f4c3e52af2d0d8dc50f5c91f1c217c28f3d"
   license "MIT"
   head "https://github.com/pamburus/hl.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Hl < Formula
   end
 
   bottle do
-    manifest_sha256 "d4c4c02cb5b759a86c9309f0898295683de875d939f028983bf3f42a120aebaf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c41ac52dc53a7c71ebac2ae49dd667d08bf0775bb4310c4e27c3d8b7df3058b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73f6ad712f5c5ed21de253da847f95e20164ced03ed06880c01ca5d473049e00"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3b0b42765e3e2a0a96dad5cb61f676be61f3c66b1e31016ddc977b581b5d9f7"
-    sha256 cellar: :any,                 arm64_linux:       "c00c9ea0a15caa2878119a42da089e93c658aec401914d2e743bb55460982a94"
-    sha256 cellar: :any,                 x86_64_linux:      "989cfae5122a351f856ad5a3f14cffcdea65d2edea781a010f759ee7a84a7c65"
+    manifest_sha256 "b4c9ee110873eede71ded97646d28687a646f2565158bc374c888fb376460d9f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18dba7a54a40c62ad40dfaf497d4fe30d6cbcb84170d805867c09eedead54cd4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "521deeff2f87e08b16f3481dde06ae6fee78ff2f4047afe2d05e21e351c59294"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d0da6267a24654b35d4d3f60155a064ddbccc65531a12190295ec857db840a1"
+    sha256 cellar: :any,                 arm64_linux:       "5bcf6c43e96d7eb1afb02f352a62b37ed34133770b6daec869ed284067812f5c"
+    sha256 cellar: :any,                 x86_64_linux:      "0ce0dca7f94c21913b8336dc131f7d3113bbc1496a8ad1cbb99a61eb07183f8d"
   end
 
   depends_on "rust" => :build
