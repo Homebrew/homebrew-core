@@ -1,23 +1,19 @@
 class Rhash < Formula
   desc "Utility for computing and verifying hash sums of files"
   homepage "https://sourceforge.net/projects/rhash/"
-  url "https://downloads.sourceforge.net/project/rhash/rhash/1.4.6/rhash-1.4.6-src.tar.gz"
-  sha256 "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a"
+  url "https://downloads.sourceforge.net/project/rhash/rhash/1.4.7/rhash-1.4.7-src.tar.gz"
+  sha256 "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6"
   license "0BSD"
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/rhash/RHash.git", branch: "master"
 
   bottle do
-    manifest_sha256 "7c5c587b1ff33816b1a0f40c7d6cf28c671daae72bcf9336465280509abe1447"
-    sha256 arm64_golden_gate: "fa6b71c1fa102d51cfb31371cdc558edc45d76f30aed3396c11e1db88ddabb5f"
-    sha256 arm64_tahoe:       "8381d2e7c93d8e50d3c1f6e70af34ee844a3bd07c6cf7a5882ed07cf073f5600"
-    sha256 arm64_sequoia:     "7cfeaa013d6bc5fc89cad3d34349ebfbc38f65da844f6eda92e55f91d42144ec"
-    sha256 arm64_sonoma:      "10388639684b13fe90f7ac889e1023a7823e01087d04d4725068aca25207387e"
-    sha256 arm64_ventura:     "757848383261b7e991ba04ecd5a3310bc263c8d259ee6ee98a8c82822b1f8ae3"
-    sha256 sonoma:            "d0ebe3819cd610352c788258e8b6e9d1e04941a598cc9e4e141b24e25caf6eab"
-    sha256 ventura:           "39760c4816095b7abc836fb065c2e5d7ae0e540d6dff9720e675c476a212851e"
-    sha256 arm64_linux:       "de58dca8a85542060574b3263b18556bc90adcacfb41710083ebd342a33ff5ba"
-    sha256 x86_64_linux:      "924accaa51ffbf427905f37750a5aae05bb8fd7b22190653560b90d8e3388108"
+    manifest_sha256 "4e2af60f4f451c709946cbb43a9498c6ca266e0a7256bfdcfffcd515d215036d"
+    sha256 arm64_golden_gate: "b12f85b487249ba467ef6520b778bf5939b32dc54f0b6d917c2522b6c103c070"
+    sha256 arm64_tahoe:       "7961ea4d8ddf563e2cef3b7a8640b2220c0fed5ed0a6274117c46deb84cac18e"
+    sha256 arm64_sequoia:     "78ed819ec948c6227195d12579496014e25f3b56a8acf4ad10ecb219eeaa24ee"
+    sha256 arm64_linux:       "58d370e6dc64f962bf915ee0e6899dd7eac245bc98df547e0ae1395f94953a59"
+    sha256 x86_64_linux:      "5eb229a58bb906e0380556e9024096ea47b353f55f7437f2ea06106ddd148c2c"
   end
 
   deny_network_access!
