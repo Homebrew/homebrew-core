@@ -42,8 +42,11 @@ class MysqlClientAT80 < Formula
     depends_on "libtirpc" => :build
   end
 
+  deny_network_access!
+
   def install
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DFORCE_INSOURCE_BUILD=1
       -DCOMPILATION_COMMENT=Homebrew
@@ -52,6 +55,7 @@ class MysqlClientAT80 < Formula
       -DINSTALL_INFODIR=share/info
       -DINSTALL_MANDIR=share/man
       -DINSTALL_MYSQLSHAREDIR=share/mysql
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
       -DWITH_BOOST=boost
       -DWITH_EDITLINE=system
       -DWITH_FIDO=system
