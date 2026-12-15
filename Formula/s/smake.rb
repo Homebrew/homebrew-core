@@ -18,6 +18,8 @@ class Smake < Formula
     sha256 cellar: :any,                 x86_64_linux:      "7c7617f79ce36f8b4f05f475f712289b388da7b875f17c746ee9cae289a8d537"
   end
 
+  deny_network_access!
+
   def install
     cd "psmake" do
       system "./MAKE-all"
