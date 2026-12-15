@@ -1,8 +1,8 @@
 class Yosys < Formula
   desc "Framework for Verilog RTL synthesis"
   homepage "https://yosyshq.net/yosys/"
-  url "https://github.com/YosysHQ/yosys/releases/download/v0.71/yosys.tar.gz"
-  sha256 "2ec7c2ee63bb9b4065d6d5fff2786a1455e834f90ede8eb1d47791153ebef2a5"
+  url "https://github.com/YosysHQ/yosys/releases/download/v0.72/yosys.tar.gz"
+  sha256 "cd12688be4b32e19eb81f0c25d13e2b9a45bac29476da4f568f97cd2e68b8c9c"
   license "ISC"
   compatibility_version 1
   head "https://github.com/YosysHQ/yosys.git", branch: "main"
