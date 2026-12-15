@@ -1,8 +1,8 @@
 class Collectd < Formula
   desc "Statistics collection and monitoring daemon"
   homepage "https://collectd.org/"
-  url "https://github.com/collectd/collectd/releases/download/collectd-6.2.0/collectd-6.2.0.tar.bz2"
-  sha256 "83d91c935abe816d7f0d4947c2c8afa62e54d141ca0cba5eb5d8d3db8a38c5ac"
+  url "https://github.com/collectd/collectd/releases/download/collectd-6.3.0/collectd-6.3.0.tar.bz2"
+  sha256 "6a6d8c92e9b4d1f0b68ebaf4924c06fe4fdb487b1f7ecce2ec10d3a13ced4f2a"
   license "MIT"
   compatibility_version 1
 
