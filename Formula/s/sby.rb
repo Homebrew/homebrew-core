@@ -4,14 +4,14 @@ class Sby < Formula
 
   desc "Front-end for Yosys-based formal verification flows"
   homepage "https://symbiyosys.readthedocs.io/en/latest/"
-  url "https://github.com/YosysHQ/sby/archive/refs/tags/v0.71.tar.gz"
-  sha256 "8652b5566206cfecd6fccc7daa7e94feeaaae38d8458b39b4345337c7a4a04aa"
+  url "https://github.com/YosysHQ/sby/archive/refs/tags/v0.72.tar.gz"
+  sha256 "9bbff5a89dc4bc1ae132e3c2d158c8dc0890589fbf947fa5afd3fd15175d01ae"
   license "ISC"
   head "https://github.com/YosysHQ/sby.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3be44ac7d1f1498e0aa8f18a818044bd943adadcdccc7a13a6959305956ceae2"
-    sha256 cellar: :any_skip_relocation, all: "21b9100ccb58f8d777e2a30507452cbfe99cc19c32aeab4d79ae56d87c5f87c7"
+    manifest_sha256 "93ff9fc9faf57dbbf78abfdf6792389a877cb2b536bd81d67473e3c9be7e0579"
+    sha256 cellar: :any_skip_relocation, all: "78ff13f0886f8dbdd96895995c376a3c7fe32bb93ddefe759bca0fdd47bdb1fb"
   end
 
   depends_on "yices2" => :test
