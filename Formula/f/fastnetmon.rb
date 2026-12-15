@@ -1,18 +1,17 @@
 class Fastnetmon < Formula
   desc "DDoS detection tool with sFlow, Netflow, IPFIX and port mirror support"
   homepage "https://github.com/pavel-odintsov/fastnetmon/"
-  url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.9.tar.gz"
-  sha256 "5ecc10791af04fc1fd720a9a113060668426aa798d5b6c3921364213a31a5e9b"
+  url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.10.tar.gz"
+  sha256 "3497d711b5263183b112c5f99e0badab0d57ae5cef229e2c50fbb631f2abf167"
   license "GPL-2.0-only"
-  revision 19
 
   bottle do
-    manifest_sha256 "b8d24e559d440e166a5defcb6dd78cfe4f4fd6287384bfccbafec3ce0890b3c9"
-    sha256 cellar: :any, arm64_golden_gate: "a8d17fac7f760bc6abba80bd2b8243e6a60fcec3f4c95fbf518a465ec5c418ad"
-    sha256 cellar: :any, arm64_tahoe:       "4daa683a17c3b52d3967982a0ef6f92e39b246a519f935623f101b40cee27c6e"
-    sha256 cellar: :any, arm64_sequoia:     "a7f012fa0ac4b18f019179d1311f4c30b1089c50ba3c4a45fa47e4232f0d632b"
-    sha256               arm64_linux:       "0c7cb1fa69cc3444bfe0d4b2cdd2bc721b342f2c23a05f298d776f292ab7b60d"
-    sha256               x86_64_linux:      "d382eba5999e634fab0294f70ed6c944f1c58031337077b8d73f8bbd15fff032"
+    manifest_sha256 "228dd352935ce270f77a5c519d69eee47d797a1de6d1724afeae5d277ee69800"
+    sha256 cellar: :any, arm64_golden_gate: "857f6cc28321d04f4ea97b079b507455186005695808eecdaa020ae6eeb28a2d"
+    sha256 cellar: :any, arm64_tahoe:       "92f7195fffd740e0d1d8e84f87b82f82a18c44ca779d287f0b9012d4cb25208b"
+    sha256 cellar: :any, arm64_sequoia:     "5245d9b58be228da3cd4c18131d7d3cbc6c0790f2e98b5798017143c426b6323"
+    sha256               arm64_linux:       "fcf8229f6acb7cd844edb01f1a0e4db507b738cd7f5465b7b54081c9b6e7bf83"
+    sha256               x86_64_linux:      "bd0af3bb118521ee65fc86fd673514212e715176c2fa7b285c0b592b6a793c4b"
   end
 
   depends_on "cmake" => :build
