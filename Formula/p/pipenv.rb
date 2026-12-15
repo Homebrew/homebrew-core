@@ -9,12 +9,12 @@ class Pipenv < Formula
   head "https://github.com/pypa/pipenv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d9003c5e29eb95bee30e90c3a3a836ec9a95946f8b42814fa7d83e158d923ade"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bfe114b4e7fa357f5f16d625956568f181bd721ab30327a50ce9c9831609095"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a11fa7564bb6d0e94fccfd3f4b29931e39c0944defdae7847288ca98df7183f1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a11fa7564bb6d0e94fccfd3f4b29931e39c0944defdae7847288ca98df7183f1"
+    manifest_sha256 "31d555d176cdd6283fb2d29636a12e08c7223250b5add60a10547f487b76bc40"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9c4ca3b6733207771cff940b543ba8908b213091f45a579539db1054f25118cc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9c4ca3b6733207771cff940b543ba8908b213091f45a579539db1054f25118cc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c4ca3b6733207771cff940b543ba8908b213091f45a579539db1054f25118cc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d331f82f0b400b135018e683e80b286de3eff85bb65c531cbef99008373056e0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d331f82f0b400b135018e683e80b286de3eff85bb65c531cbef99008373056e0"
   end
 
   depends_on "certifi" => :no_linkage
