@@ -1,20 +1,18 @@
 class Poutine < Formula
   desc "Security scanner that detects vulnerabilities in build pipelines"
   homepage "https://boostsecurityio.github.io/poutine/"
-  url "https://github.com/boostsecurityio/poutine/archive/refs/tags/v1.1.6.tar.gz"
-  sha256 "3ef79da4e8e64398e3acf8ba6f9adb88917ddbfa025f1352eecfd0b3903c7920"
+  url "https://github.com/boostsecurityio/poutine/archive/refs/tags/v1.1.7.tar.gz"
+  sha256 "6dbdac41694f43c6ab8663a6bd517e6d640b8714d3286b8bba2c87ca2a8c6422"
   license "Apache-2.0"
   head "https://github.com/boostsecurityio/poutine.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e56a6a35b35625f8c46590ed04f230fa96327ec8f8917daef5d2278a5f64b536"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3f0b11c41e5bf79b4896db145fb89da8728806a638580e3eb6da1f68066c579a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db72a5ae20e78380b764f78254d9d123495c27e84d96422850dbb1ecbba6a201"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db72a5ae20e78380b764f78254d9d123495c27e84d96422850dbb1ecbba6a201"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "db72a5ae20e78380b764f78254d9d123495c27e84d96422850dbb1ecbba6a201"
-    sha256 cellar: :any_skip_relocation, sonoma:            "da4b821e142c04c0b4beb8d44bb21370663a692ecc8fa11f28dfc3c9f06d1030"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "79872fbde4e7da5ce9c2776f45a0e343859d71042818a6c7c672fd8798677430"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "773da1601ff91ff8187ea8eab5f0bcb23e40d13371e51d6149c531605a4fc647"
+    manifest_sha256 "d9360c063db1e05523c326ae0a2f809053e999664b3930ec85054a0c288cdbe4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a5a769c6888ae3d4ed0c67cc894db65bad9f22e7e509539740f5f0e51fb0d161"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5a769c6888ae3d4ed0c67cc894db65bad9f22e7e509539740f5f0e51fb0d161"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a5a769c6888ae3d4ed0c67cc894db65bad9f22e7e509539740f5f0e51fb0d161"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b5bb3ce716180a8c3e26de1733fed26e90114f6067bc29d3e126d2ca7b107320"
+    sha256 cellar: :any,                 x86_64_linux:      "8c7be618bff2b15c608bacdea510e30ff3e25ea6cbd5fd9b29ad823b3dda5a63"
   end
 
   depends_on "go" => :build
@@ -56,6 +54,7 @@ class Poutine < Formula
           - uses: actions/checkout@v3
             with:
               ref: ${{ github.event.pull_request.head.sha }}
+              allow-unsafe-pr-checkout: true
           - run: make test
     YAML
     system "git", "-C", testpath/"repo", "add", ".github/workflows/build.yml"
