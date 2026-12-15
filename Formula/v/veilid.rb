@@ -1,18 +1,18 @@
 class Veilid < Formula
   desc "Peer-to-peer network for easily sharing various kinds of data"
   homepage "https://veilid.com/"
-  url "https://gitlab.com/veilid/veilid/-/archive/v0.5.8/veilid-v0.5.8.tar.bz2"
-  sha256 "37fd3b67a79f677b4392089de3fb6b1c42146d1612859fa1de5d402cfdf9858b"
+  url "https://gitlab.com/veilid/veilid/-/archive/v0.6.0/veilid-v0.6.0.tar.bz2"
+  sha256 "66c5d837ab29b27041090489e504e7826e954af475ace01a203b9f7099c2145c"
   license "MPL-2.0"
   head "https://gitlab.com/veilid/veilid.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a70eab90271c04a54666536bca52d6504f9699c7624d7af81ab58449b4edfada"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "113e3bbca2ae73f6fba902bb5c53f7393cd892f41ffa08730608bbd7f39134b5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67a24bfe2b1c6c702a96e698db236858b9e49228307318bb898970838d21ef30"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9224978a03f6657b1a5e02e75f10131a6393b4236ad0cb519254bb2c281ee829"
-    sha256 cellar: :any,                 arm64_linux:       "3dd7fa70d95013fc77a072bea73fa7133e46fac31f44ec62a709bba158b92f17"
-    sha256 cellar: :any,                 x86_64_linux:      "122c72eca6e75e9282fbd819eec8781eaa3a7eceb868e75538d2c238a473bf6a"
+    manifest_sha256 "97b3ce3bed3d801c03d3708e3e8092fcb6fc17cd2c0bdda348f79d45228aa5ca"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c046b51659598f60254100f3c321a880057e08196fbfced037d28fba9222344c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1879d6106c744e662d3179ee54846153d4ca6fd1c2f305e1aa18b99f5cef803d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d93265876c6ab810b25ed87f9bd04af97ba7e6a01f727aa34b43912752407efa"
+    sha256 cellar: :any,                 arm64_linux:       "d5947533179c0b652f129394051d92c01088662ac703ebee141337c3c85eb156"
+    sha256 cellar: :any,                 x86_64_linux:      "f941d0e9417c0f483a71ee61574d47625c67eea56193f7503ed3dddbc3707fa1"
   end
 
   depends_on "cmake" => :build
