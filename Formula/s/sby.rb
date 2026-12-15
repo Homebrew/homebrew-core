@@ -4,8 +4,8 @@ class Sby < Formula
 
   desc "Front-end for Yosys-based formal verification flows"
   homepage "https://symbiyosys.readthedocs.io/en/latest/"
-  url "https://github.com/YosysHQ/sby/archive/refs/tags/v0.71.tar.gz"
-  sha256 "8652b5566206cfecd6fccc7daa7e94feeaaae38d8458b39b4345337c7a4a04aa"
+  url "https://github.com/YosysHQ/sby/archive/refs/tags/v0.72.tar.gz"
+  sha256 "9bbff5a89dc4bc1ae132e3c2d158c8dc0890589fbf947fa5afd3fd15175d01ae"
   license "ISC"
   head "https://github.com/YosysHQ/sby.git", branch: "main"
 
