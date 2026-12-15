@@ -19,6 +19,8 @@ class LinuxHeadersAT68 < Formula
 
   depends_on :linux
 
+  deny_network_access!
+
   def install
     system "make", "headers"
 
