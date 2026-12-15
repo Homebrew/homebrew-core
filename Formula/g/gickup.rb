@@ -7,12 +7,12 @@ class Gickup < Formula
   head "https://github.com/cooperspencer/gickup.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7c19a2bb3c6a6d85b346ef9642e5196fbbe2360ad053ca796409de5daa4831f0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26533b07a5f0731f1a9542fc9ea6489862702fb78d494c57d79718f215075f5f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a26b5ebbc8e5fd22d8df790621d088e441459e97bf4a0c2559e9fad4369158f2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4f225e258233adcd7ad10a9a1d3843a5e4aa1d7770303e2e43aef2cc345669b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b69368a81a54a72a51d999220e5270d529f7b7d2b2932c67956aef23cac2948"
-    sha256 cellar: :any,                 x86_64_linux:      "23eec013ca1b789639483466ba17217a2912ce776ef8a024d50f651a9c974b01"
+    manifest_sha256 "664ca9b728f2b7f58468664d4bfb2502867323e6a73be3a94a56a5a725a65019"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fdf66acae966774066013ef5667b33b0e5be8d16727f8012b2eb4a06cfce808"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f700e79335e3cb08d4bb0f1f3ad8b1cc2c82b9fd823154df96a322f9e756071e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f9a063d98180531497c4ec9ab70b72db9ddecc05468acba96ef84876ab5cbf6e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d26564ab85a64ab2bfa6047e11fc817dbb201bcabdbe7a843de4e24933cb8243"
+    sha256 cellar: :any,                 x86_64_linux:      "3874588421b42237d6ab478292b5d791083a957acaec7b014a04afa6da8c1781"
   end
 
   depends_on "go" => :build
