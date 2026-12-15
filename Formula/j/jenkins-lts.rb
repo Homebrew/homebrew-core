@@ -17,6 +17,8 @@ class JenkinsLts < Formula
 
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
   def install
     system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war"
     libexec.install "jenkins.war", "WEB-INF/lib/cli-#{version}.jar"
