@@ -34,10 +34,19 @@ class Phoneinfoga < Formula
     resolves "https://github.com/sundowndev/phoneinfoga/pull/1512"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     cd "web/client" do
       ENV["npm_config_build_from_source"] = "true"
       system "yarn", "install", "--immutable"
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
+    cd "web/client" do
+      ENV["npm_config_build_from_source"] = "true"
       system "yarn", "build"
     end
 
