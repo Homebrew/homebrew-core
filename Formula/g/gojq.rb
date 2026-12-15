@@ -2,8 +2,8 @@ class Gojq < Formula
   desc "Pure Go implementation of jq"
   homepage "https://github.com/itchyny/gojq"
   url "https://github.com/itchyny/gojq.git",
-      tag:      "v0.12.20",
-      revision: "e7c14eca0339b4a122f9b293a114e267f8699f49"
+      tag:      "v0.12.21",
+      revision: "d12562d5df5ce08fad7b6389861dd3fd9d50d5db"
   license "MIT"
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
