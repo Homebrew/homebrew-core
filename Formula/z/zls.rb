@@ -1,8 +1,8 @@
 class Zls < Formula
   desc "Language Server for Zig"
   homepage "https://zigtools.org/zls/"
-  url "https://github.com/zigtools/zls/archive/refs/tags/0.17.0.tar.gz"
-  sha256 "f77940720768daf67c01802ea3cf3029dfd8a74afd7b68b39676c4f814dd992e"
+  url "https://github.com/zigtools/zls/archive/refs/tags/0.17.1.tar.gz"
+  sha256 "59dc5e8846b12dfd4da7e768ea29192dad621f30057dd4074e1b1746aedf6066"
   license "MIT"
   head "https://github.com/zigtools/zls.git", branch: "master"
 
