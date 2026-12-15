@@ -4,7 +4,7 @@ class Gource < Formula
   url "https://github.com/acaudwell/Gource/releases/download/gource-0.56/gource-0.56.tar.gz"
   sha256 "332d89b9a979b17417fbce0edd72b19914f1409fd126a13d11787d0e15dc0d79"
   license "GPL-3.0-or-later"
-  revision 1
+  revision 2
 
   bottle do
     manifest_sha256 "94f32c014ab8d5d11db6c6cd5e418a81189b99154b7a5591eebf455e7508acc0"

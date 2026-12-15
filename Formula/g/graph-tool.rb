@@ -6,6 +6,7 @@ class GraphTool < Formula
   url "https://downloads.skewed.de/graph-tool/graph-tool-4.5.tar.bz2"
   sha256 "63c4089eadce53200e2abeee162e7d63a80a391bd40d6fa37727d6c4250cd4eb"
   license "LGPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url "https://downloads.skewed.de/graph-tool/"

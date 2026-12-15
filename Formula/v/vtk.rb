@@ -4,7 +4,7 @@ class Vtk < Formula
   url "https://www.vtk.org/files/release/9.7/VTK-9.7.2.tar.gz"
   sha256 "fecef55df5caec6298ce190024060a90ce3bb515033c0f18968b9ab5c12bf796"
   license "BSD-3-Clause"
-  revision 2
+  revision 3
   compatibility_version 5
   head "https://gitlab.kitware.com/vtk/vtk.git", branch: "master"
 

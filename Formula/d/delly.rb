@@ -4,6 +4,7 @@ class Delly < Formula
   url "https://github.com/dellytools/delly/archive/refs/tags/v2.8.2.tar.gz"
   sha256 "9c870926df96772cca1f784aa3e92adfb2b0f510734f1c05fb197045077150e1"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/dellytools/delly.git", branch: "main"
 
   bottle do

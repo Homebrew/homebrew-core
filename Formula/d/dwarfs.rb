@@ -4,6 +4,7 @@ class Dwarfs < Formula
   url "https://github.com/mhx/dwarfs/releases/download/v0.15.10/dwarfs-0.15.10.tar.xz"
   sha256 "036109bc210b5afa593a005f798918aacdd412a3d9dbf703bed2e70477454027"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url :stable

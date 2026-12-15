@@ -4,6 +4,7 @@ class Eigenpy < Formula
   url "https://github.com/stack-of-tasks/eigenpy/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "4cdd66deb0002506ad38502b11db0f49510170e36d29f06b3252c8a731b4dc4e"
   license "BSD-2-Clause"
+  revision 1
   compatibility_version 1
   head "https://github.com/stack-of-tasks/eigenpy.git", branch: "devel"
 
@@ -40,7 +41,8 @@ class Eigenpy < Formula
   def install
     resource("jrl-cmakemodules").stage buildpath/"jrl-cmakemodules"
 
-    ENV.prepend_path "PYTHONPATH", formula_opt_prefix("numpy")/Language::Python.site_packages(python3)
+    site_packages = Language::Python.site_packages(python3)
+    ENV.prepend_path "PYTHONPATH", formula_opt_prefix("numpy")/site_packages
     ENV.prepend_path "Eigen3_DIR", Formula["eigen"].opt_share/"eigen3/cmake"
 
     args = %W[
@@ -48,9 +50,16 @@ class Eigenpy < Formula
       -DBUILD_UNIT_TESTS=OFF
       -DJRL_CMAKEMODULES_SOURCE_DIR=#{buildpath}/jrl-cmakemodules
     ]
-    # Avoid linkage to boost container and graph modules
-    # Issue ref: https://github.com/boostorg/boost/issues/985
-    args += %w[MODULE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
+    if OS.mac?
+      # RPATH for Python module to hide `brew linkage` missing RPATH error
+      pywrap_rpath = rpath(source: prefix/site_packages/"eigenpy")
+      # Avoid linkage to boost container and graph modules
+      # Issue ref: https://github.com/boostorg/boost/issues/985
+      args += [
+        "-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-dead_strip_dylibs -Wl,-rpath,#{pywrap_rpath}",
+        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-dead_strip_dylibs",
+      ]
+    end
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

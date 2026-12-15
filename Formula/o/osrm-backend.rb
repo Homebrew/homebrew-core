@@ -4,6 +4,7 @@ class OsrmBackend < Formula
   url "https://github.com/Project-OSRM/osrm-backend/archive/refs/tags/v26.11.0.tar.gz"
   sha256 "d08387e3cb2faad4acdcfaca6ebdacc7faab16e73662c2a6a9558b7450908372"
   license "BSD-2-Clause"
+  revision 1
   head "https://github.com/Project-OSRM/osrm-backend.git", branch: "master"
 
   livecheck do
@@ -74,25 +75,31 @@ class OsrmBackend < Formula
 
   def install
     resource("gauche").stage do
-      system "cmake", "-S", "cpp", "-B", "build", *std_cmake_args(install_prefix: libexec/"gauche"),
-                      "-DBUILD_SHARED_LIBS=OFF", "-DGAUCHE_BUILD_EXAMPLES=OFF"
+      system "cmake", "-S", "cpp", "-B", "build",
+                      "-DBUILD_SHARED_LIBS=OFF",
+                      "-DGAUCHE_BUILD_EXAMPLES=OFF",
+                      *std_cmake_args(install_prefix: buildpath/"gauche")
       system "cmake", "--build", "build"
       system "cmake", "--install", "build"
-      (libexec/"gauche").install "LICENSE"
     end
 
     lua = Formula["lua"]
     luaversion = lua.version.major_minor
-
     lua_library = lua.opt_lib/shared_library("liblua", luaversion.to_s)
-    system "cmake", "-S", ".", "-B", "build",
-                    "-DENABLE_CCACHE:BOOL=OFF",
-                    "-DLUA_INCLUDE_DIR=#{lua.opt_include}/lua#{luaversion}",
-                    "-DLUA_LIBRARY=#{lua_library}",
-                    "-DENABLE_GOLD_LINKER=OFF",
-                    "-Dgauche_DIR=#{libexec}/gauche/lib/cmake/gauche",
-                    "-DCMAKE_CXX_FLAGS=-I#{libexec}/gauche/include",
-                    *std_cmake_args
+
+    args = %W[
+      -DBUILD_SHARED_LIBS=ON
+      -DCMAKE_INSTALL_RPATH=#{rpath}
+      -DENABLE_CCACHE=OFF
+      -DLUA_INCLUDE_DIR=#{lua.opt_include}/lua#{luaversion}
+      -DLUA_LIBRARY=#{lua_library}
+      -Dgauche_DIR=#{buildpath}/gauche/lib/cmake/gauche
+      -DCMAKE_CXX_FLAGS=-I#{buildpath}/gauche/include
+    ]
+    # Reduce overlinking to xz and zstd
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
+
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 

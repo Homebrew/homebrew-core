@@ -4,7 +4,7 @@ class Prjtrellis < Formula
   url "https://github.com/YosysHQ/prjtrellis/archive/refs/tags/1.4.tar.gz"
   sha256 "46fe9d98676953e0cccf1d6332755d217a0861e420f1a12dabfda74d81ccc147"
   license all_of: ["ISC", "MIT"]
-  revision 10
+  revision 11
 
   bottle do
     manifest_sha256 "eca5bd17565169472a61dad134dd3e3bc2677233f85dc4953f3385d3a765a459"

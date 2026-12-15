@@ -4,6 +4,7 @@ class Pdns < Formula
   url "https://downloads.powerdns.com/releases/pdns-5.1.8.tar.bz2"
   sha256 "c3c779c8c46fa2957e59508ba324eebcb04bed6b3b617f67421171d3a2cf4ff5"
   license "GPL-2.0-or-later"
+  revision 1
 
   # The first-party download page (https://www.powerdns.com/downloads) isn't
   # always updated for newer versions, so for now we have to check the
