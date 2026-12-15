@@ -18,11 +18,17 @@ class SwaggerCodegen < Formula
   depends_on "maven" => :build
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    system "mvn", "dependency:go-offline", "-pl", "modules/swagger-codegen-cli", "-am"
+  end
+
   def install
     # Need to set JAVA_HOME manually since maven overrides 1.8 with 1.7+
     ENV["JAVA_HOME"] = Language::Java.java_home
 
-    system "mvn", "clean", "package"
+    system "mvn", "clean", "package", "-pl", "modules/swagger-codegen-cli", "-am"
     libexec.install "modules/swagger-codegen-cli/target/swagger-codegen-cli.jar"
     bin.write_jar_script libexec/"swagger-codegen-cli.jar", "swagger-codegen"
   end

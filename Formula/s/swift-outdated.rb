@@ -20,10 +20,21 @@ class SwiftOutdated < Formula
   uses_from_macos "swift" => :build, since: :tahoe # swift 6.2+
   uses_from_macos "curl"
 
-  def install
+  deny_network_access!
+
+  def fetch
     inreplace "Sources/SwiftOutdated/SwiftOutdated.swift", "dev", version.to_s
 
-    system "swift", "build", *std_swift_args
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
+  def install
+    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
+    if OS.linux?
+      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/swift-outdated"
     generate_completions_from_executable(bin/"swift-outdated", "--generate-completion-script")
   end
