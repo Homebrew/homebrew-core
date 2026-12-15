@@ -3,17 +3,17 @@ class Specify < Formula
 
   desc "Toolkit to help you get started with Spec-Driven Development"
   homepage "https://github.github.com/spec-kit/"
-  url "https://github.com/github/spec-kit/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "7ce4911042fb994990bd128475947be7847a8d777ae533dfe327ba3556ce4daf"
+  url "https://github.com/github/spec-kit/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "22f722c01b17bca19f01d5e4a5e64e9b715e1a996904abe33a5b6e3dd53c7312"
   license "MIT"
 
   bottle do
-    manifest_sha256 "735591e9fc36841ea8accc9c0e0d4f7af557800ba4669eaadc81025260ed9fbe"
-    sha256 cellar: :any, arm64_golden_gate: "8cece74e566e0150c189818ccc884f59372a3d1c58980e9b8516f301649d2315"
-    sha256 cellar: :any, arm64_tahoe:       "5c250842d2575006fd432db23fd9a689f34da7baeed3944fb49b19d0e21a0beb"
-    sha256 cellar: :any, arm64_sequoia:     "d50b291eadbf2d70f0209953c150e6523b397432ac774c189615432dc7afdba2"
-    sha256 cellar: :any, arm64_linux:       "e0d4e6239643958eb3f5e9bfebb816cebf0e2391081ba0e747cb2fb8a217f272"
-    sha256 cellar: :any, x86_64_linux:      "50ca9f9b14fe62bd872c0a22e40afdfe2c6ad9b5a99eef8f678dcfbb44042559"
+    manifest_sha256 "588435108742204ba538a2be0acf815dfaca022f8656103dcd85bf8db50fb95a"
+    sha256 cellar: :any, arm64_golden_gate: "39014fce7e7787a736e293dd8cfff2224d8a455038479d96f2d09450434d7a23"
+    sha256 cellar: :any, arm64_tahoe:       "e308113fc2d1b75f5205ea26bbb8cd2884d292b8e421d7fbbd2105a5ba0aabd1"
+    sha256 cellar: :any, arm64_sequoia:     "90df86150f17699453ff9c9d18d5be4b90700763daf4cf9e3f8365f5349d2664"
+    sha256 cellar: :any, arm64_linux:       "c5163b095ae024cd672550763a2689185c1f9dfca8227afa26cafba905176a44"
+    sha256 cellar: :any, x86_64_linux:      "f745564838c0df2d51b1fbaa8e424d7c4ee86c9153a41d4596bd58c0f7cacda2"
   end
 
   depends_on "certifi" => :no_linkage
@@ -61,8 +61,8 @@ class Specify < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "json5" do
@@ -161,8 +161,8 @@ class Specify < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/12/c0/eb8c9eec5c0e29ce2a1c4d4654ddfb06c77b52b4db63ab40226198456be6/sse_starlette-3.7.1.tar.gz"
-    sha256 "9a8256e3e80a0fdc8d1dec14f2bb0b3f304c99f23a6d4d26c61ff50145761597"
+    url "https://files.pythonhosted.org/packages/fc/fe/dc5725f402fa77c758f00846eac8b4f6c0f407dcc44b2df60c8d51601a7c/sse_starlette-3.8.0.tar.gz"
+    sha256 "cc5261ce8a4bb397131ea72b41cdc23b570c5aee279b66e08ee5e2a324094b65"
   end
 
   resource "starlette" do
@@ -181,8 +181,8 @@ class Specify < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
-    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
+    url "https://files.pythonhosted.org/packages/5d/3c/8c3871968aa2fd6ecbc8c446ac285bff7f370ffa2c7d0d83c92ef822e6d7/uvicorn-0.57.0.tar.gz"
+    sha256 "f5e31b22f98a13f276241bfc971f639e6fc97b7e34019d9056f99e9eeac3f276"
   end
 
   allow_network_access! :build
