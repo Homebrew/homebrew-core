@@ -1,8 +1,8 @@
 class Apptainer < Formula
   desc "Application container and unprivileged sandbox platform for Linux"
   homepage "https://apptainer.org/"
-  url "https://github.com/apptainer/apptainer/releases/download/v1.6.0/apptainer-1.6.0.tar.gz"
-  sha256 "1d3d1206179fbb2b84b9c0a473a51ffd6fd7826fcfaa76a11a97ef2a209fee98"
+  url "https://github.com/apptainer/apptainer/releases/download/v1.6.1/apptainer-1.6.1.tar.gz"
+  sha256 "93f6ac63d59ab68ec618b857c38be8faf7e12d857c1129c40e01661fa39ba8b9"
   license "BSD-3-Clause"
   head "https://github.com/apptainer/apptainer.git", branch: "main"
 
