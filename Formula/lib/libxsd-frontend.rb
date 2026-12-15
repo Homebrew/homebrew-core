@@ -43,6 +43,12 @@ class LibxsdFrontend < Formula
   depends_on "libcutl"
   depends_on "xerces-c"
 
+  on_sequoia do
+    depends_on xcode: ["16.4", :build, :test] # workaround for std::char_traits (149025504)
+  end
+
+  deny_network_access!
+
   def install
     system "b", "configure", "config.cc.loptions=-L#{HOMEBREW_PREFIX}/lib", "config.install.root=#{prefix}"
     system "b", "install", "--jobs=#{ENV.make_jobs}", "-V"
