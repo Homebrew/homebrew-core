@@ -1,19 +1,17 @@
 class Jose < Formula
   desc "C-language implementation of Javascript Object Signing and Encryption"
   homepage "https://github.com/latchset/jose"
-  url "https://github.com/latchset/jose/releases/download/v15/jose-15.tar.xz"
-  sha256 "1d055c445392aa48d709ecd6e56220384ae2b480496e270818bddf1f219c8659"
+  url "https://github.com/latchset/jose/releases/download/v16/jose-16.tar.xz"
+  sha256 "fb05fb52c2d5fb06fba75bac95d75a7da90b28099fe3193fddbd2f9e0f63820c"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "af73a024e677d85019d5bf26451fcb209a9f24732129ecc944b58eca2689b6b8"
-    sha256 cellar: :any, arm64_golden_gate: "9899700488045583fb638a82d6f2eb518cb2f005aa67847f0cd620d9819c0508"
-    sha256 cellar: :any, arm64_tahoe:       "ebeacbca6fbc189e7b40371c0e6645a1a01403df4be6c4f12f073e79381332dd"
-    sha256 cellar: :any, arm64_sequoia:     "0fccea7942cf37c3ada334a0edaaec4344182cba2cde93c741688d8d260e479f"
-    sha256 cellar: :any, arm64_sonoma:      "2f2a2ba153eaa7a4a0a27be387117bc111f385baf2618c9febcb775a7909fecf"
-    sha256 cellar: :any, sonoma:            "38f781c8547b8e2a03c958b9365ba886b697832036afa8aa921c0061dc94aa69"
-    sha256               arm64_linux:       "c58b5053903cf8aa825273689558d7d028be30cad22c18f7075ee554f0e07839"
-    sha256               x86_64_linux:      "bad3165cfa1980a89b0dcaa066bb8f68ef172462b337853665d70dbdba20d716"
+    manifest_sha256 "0c83dfb92c3f1bdd1ec1aa2a8a294f270a68d0df1485553802d3c250fe03a2ac"
+    sha256 cellar: :any, arm64_golden_gate: "41a696b35ad309b15e31ffc94bd5de29a240d4eb9a7f7d8b1e2c3becf2dc7477"
+    sha256 cellar: :any, arm64_tahoe:       "b812472e51567402ee87bff4e3b5fc2bc608f26d81330adef7ef02346cb6c1b2"
+    sha256 cellar: :any, arm64_sequoia:     "399e1a53ede1e589edd0b6b0e895aee84b8bbea5aae3c0e9f8603df2433d11ea"
+    sha256 cellar: :any, arm64_linux:       "476004aef80efbe7c6e4f61265852955b99b50bf5b0ccc362f91d1fee7d2d421"
+    sha256 cellar: :any, x86_64_linux:      "314d4e4fc01d4a5feea1e477c6106d51bc85a17388828e314e3ff68be21a97b3"
   end
 
   depends_on "meson" => :build
