@@ -2,8 +2,8 @@ class Glab < Formula
   desc "Open-source GitLab command-line tool"
   homepage "https://gitlab.com/gitlab-org/cli"
   url "https://gitlab.com/gitlab-org/cli.git",
-    tag:      "v1.139.0",
-    revision: "98e158fceb0268f14ba088c85194a0d1db9c856e"
+    tag:      "v1.140.0",
+    revision: "4f7fcdcd05f877a586ed541e6e19a3395c7d5c1c"
   license "MIT"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/cli.git", branch: "main"
