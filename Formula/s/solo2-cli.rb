@@ -37,12 +37,18 @@ class Solo2Cli < Formula
     resolves "https://github.com/solokeys/solo2-cli/pull/122"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", "--all-features", *std_cargo_args
 
-    bash_completion.install "target/release/solo2.bash" => "solo2"
-    fish_completion.install "target/release/solo2.fish"
-    zsh_completion.install "target/release/_solo2"
+    bash_completion.install "target/release/build/solo2.bash" => "solo2"
+    fish_completion.install "target/release/build/solo2.fish"
+    zsh_completion.install "target/release/build/_solo2"
   end
 
   test do

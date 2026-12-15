@@ -20,6 +20,8 @@ class St < Formula
 
   conflicts_with "schemathesis", because: "both install `st` binaries"
 
+  deny_network_access!
+
   def install
     ENV.prepend_create_path "PERL5LIB", lib/"perl5/"
 
@@ -39,7 +41,7 @@ class St < Formula
   end
 
   test do
-    (testpath/"test.txt").write((1..100).join("\n"))
+    (testpath/"test.txt").write((1..100).to_a.join("\n"))
     assert_equal "5050", pipe_output("#{bin}/st --sum test.txt").chomp
   end
 end

@@ -23,6 +23,8 @@ class Ssocr < Formula
   depends_on "pkgconf" => :build
   depends_on "imlib2"
 
+  deny_network_access!
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end

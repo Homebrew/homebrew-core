@@ -38,7 +38,9 @@ class Sourcedocs < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if DevelopmentTools.clang_build_version >= 1600
       res = resource("SourceKitten")
       (buildpath/"SourceKitten").install res
@@ -51,8 +53,16 @@ class Sourcedocs < Formula
 
       system "swift", "package", "--disable-sandbox", "edit", "SourceKitten", "--path", buildpath/"SourceKitten"
     end
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
-    system "swift", "build", *std_swift_args
+  def install
+    # FIXME: need to update brew as Swift 6.4.0+ doesn't use ld shim anymore
+    if OS.linux?
+      args = ENV["HOMEBREW_LIBRARY_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-L#{it}"] } +
+             ENV["HOMEBREW_RPATH_PATHS"].to_s.split(":").flat_map { ["-Xlinker", "-rpath", "-Xlinker", it] }
+    end
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/sourcedocs"
     generate_completions_from_executable(bin/"sourcedocs", "--generate-completion-script")
   end

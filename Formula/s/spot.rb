@@ -22,6 +22,8 @@ class Spot < Formula
   # Use Homebrew Python for C headers
   depends_on "python@3.15" => :build
 
+  deny_network_access!
+
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
