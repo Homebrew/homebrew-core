@@ -1,18 +1,18 @@
 class JsonFortran < Formula
   desc "Fortran 2008 JSON API"
   homepage "https://jacobwilliams.github.io/json-fortran/"
-  url "https://github.com/jacobwilliams/json-fortran/archive/refs/tags/10.1.0.tar.gz"
-  sha256 "fbbb8f598c45075f2871ea635ff7da26d5e94b17e43d1762850bdb181724d40c"
+  url "https://github.com/jacobwilliams/json-fortran/archive/refs/tags/10.2.0.tar.gz"
+  sha256 "5e42aaf9b96c5c58fde9bc7f522a1f172a4402a1735096af9582d6e37b817d90"
   license "BSD-3-Clause"
   head "https://github.com/jacobwilliams/json-fortran.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fb80504986ba3536c05d5734993f2b70fa068b3e219553f56b5c6ee57a5e8ccf"
-    sha256 cellar: :any, arm64_golden_gate: "13d3ac0f93ea3722547345b3f4c165a92be09e0a3afc963e1b7cf051b845583a"
-    sha256 cellar: :any, arm64_tahoe:       "e45fc0d2a957910401e15ff6f01f9fdce0ab774153698d5340e190a6b4418aac"
-    sha256 cellar: :any, arm64_sequoia:     "2692f1de301afd8c94799f91a3e6fab9a386b74496eab350712f2152489dc969"
-    sha256 cellar: :any, arm64_linux:       "05fafea041f076d229df759906856000f72b664b3f8bc8d95a048e4d8909f637"
-    sha256 cellar: :any, x86_64_linux:      "c86538f1b55540d01c3655f2a477d02ef18ed435a92d4f84c612fa7477fc8366"
+    manifest_sha256 "284a8ecf7cefa80760b120047c9220b0f1bab440e1960727154c69b66b0a030f"
+    sha256 cellar: :any, arm64_golden_gate: "0899c5ef869273fbfeed556f2f57ccdcd1bfcc9f55f16bfb4122f40c8c69cb89"
+    sha256 cellar: :any, arm64_tahoe:       "10f734c84b9e96a80e4aa4563718d15dc749be064511af51b5287fbacb013391"
+    sha256 cellar: :any, arm64_sequoia:     "a7cc1277cdf3ba39f7f79d6cc8ebff0f18105dc7746ebb2f07f8c9cbd95dac49"
+    sha256 cellar: :any, arm64_linux:       "ac6619a73eec699cceede35156832664551a8bd49a4edccb773563146c4d865c"
+    sha256 cellar: :any, x86_64_linux:      "8ca1baede41821d3235889bdf473a1f30e5ff08b9f523d60ed905a39e2bc86f8"
   end
 
   depends_on "cmake" => :build
