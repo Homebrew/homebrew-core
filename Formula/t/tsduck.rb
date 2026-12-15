@@ -1,10 +1,9 @@
 class Tsduck < Formula
   desc "MPEG Transport Stream Toolkit"
   homepage "https://tsduck.io/"
-  url "https://github.com/tsduck/tsduck/archive/refs/tags/v3.45-4798.tar.gz"
-  sha256 "a35845430fff1385cf1cda9645bbfd0ec887ed440137fc6c26863c624c24eb63"
+  url "https://github.com/tsduck/tsduck/archive/refs/tags/v3.46-5001.tar.gz"
+  sha256 "17be97da3e64d7777bdb25927930eedb502865163d70bc2cbe83074f01a7ffcf"
   license "BSD-2-Clause"
-  revision 1
   head "https://github.com/tsduck/tsduck.git", branch: "master"
 
   # There can be a notable gap between when a version is tagged and a
@@ -17,12 +16,12 @@ class Tsduck < Formula
   end
 
   bottle do
-    manifest_sha256 "3ba94699407de26d21d002abae06b9e7e096aaa48838db69907fe463c651d7c5"
-    sha256 cellar: :any, arm64_golden_gate: "00e75b5b3b3b6a5d9a38764c543f6cada103841dbbf9b88c080f22103e754762"
-    sha256 cellar: :any, arm64_tahoe:       "951ddc68d24c793772712c6847893e0c52f9683efd52625acf47ce7da2a1da30"
-    sha256 cellar: :any, arm64_sequoia:     "35aea7a0a6fa99a069412ec76871eb6a704c870526e580c615d5a698974a20a6"
-    sha256 cellar: :any, arm64_linux:       "a24d0c99bf094e01725ac2d3099eee3d18fba1ca30de27723de8ca0937d022ac"
-    sha256 cellar: :any, x86_64_linux:      "65f41991a89fdc867ceed4a3aad9f157478f49cad8f9d5f1ba41d5d4b9d16b34"
+    manifest_sha256 "4777e37f78df1caed2b1e631bf167f71a96034f6de2f212780e2128f4e98cd58"
+    sha256 cellar: :any, arm64_golden_gate: "cf0b8da2ee74f6a49fdb897df0ef3450721fa9aa0a183a0c7db5e49298fcfa5f"
+    sha256 cellar: :any, arm64_tahoe:       "ec170983665d3a859b580876a097ccb16cbe75a67eb07c2c3463b35130857d73"
+    sha256 cellar: :any, arm64_sequoia:     "57c717e68f1f3106fd96fd9eafff95d2cf4a8d5fc63b66e91f10f9ccea84fc81"
+    sha256 cellar: :any, arm64_linux:       "cf278e06045b0aac6bf71d175a790e1ff54d8cc3749439ac892af8fb6694bbca"
+    sha256 cellar: :any, x86_64_linux:      "be98d61acfb81f2f2924d0a59721c3c05093611374553dc722c4bf1eb2035550"
   end
 
   depends_on "asciidoctor" => :build
