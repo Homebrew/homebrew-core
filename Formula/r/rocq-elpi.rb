@@ -41,6 +41,8 @@ class RocqElpi < Formula
     sha256 "59af9cf06bdc1d2682de3eb95bd179e48659d4dc76bd60e15feb5fbe07d42400"
   end
 
+  allow_network_access! :build
+
   def install
     # Use libexec as root to avoid risk of moving non-relocatable binaries
     with_env(OPAMROOT: libexec, OPAMYES: "1", OPAMNODEPEXTS: "1", OPAMNOSELFUPGRADE: "1") do
