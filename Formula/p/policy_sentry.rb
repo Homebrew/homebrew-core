@@ -3,19 +3,18 @@ class PolicySentry < Formula
 
   desc "Generate locked-down AWS IAM Policies"
   homepage "https://policy-sentry.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/87/fb/1d8cd9672d757481f6ffbdb18ca92d628d8d2b08cbf1829a1c4d700bc1ab/policy_sentry-0.15.2.tar.gz"
-  sha256 "6e16f059dde400c856815be9368052102993499e66754207f9a9a1cdcf996dd2"
+  url "https://files.pythonhosted.org/packages/a5/61/3dcc975c34a93a06be159465046acebed866fe85697604ce7f3483d96161/policy_sentry-0.17.0.tar.gz"
+  sha256 "e2396bf05a0cf1d979dea4df61cc91918d12337034a85102f0f754dbac0da2b4"
   license "MIT"
-  revision 5
   head "https://github.com/salesforce/policy_sentry.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f284d45f6fa315104d2986de311e4048e511f8eec159182e0dfadb78863bd23c"
-    sha256 cellar: :any, arm64_golden_gate: "76acad12031039fb7aebd061051f35376629888210ccf0f7ca36463754e8c338"
-    sha256 cellar: :any, arm64_tahoe:       "52120ffdbd7b296218b2f782709cf12e3a17d9cefb012bdc77e48428b2acd5da"
-    sha256 cellar: :any, arm64_sequoia:     "683e41c95c7f723f99bbb3d62a1d77dbf3413d2fd7431bb528eddf6c31b3edb1"
-    sha256 cellar: :any, arm64_linux:       "70b253b88426a2eda5eed77897b3a201e3317d785de9575b2b111ec5c942aa4c"
-    sha256 cellar: :any, x86_64_linux:      "55dd9ae0fb51e971d37f1609d59489c0035687a28b7013a4db5b1a0323aee43b"
+    manifest_sha256 "9c2366d608a9b6439ee7035f5b9fb9e2eab01fad8b3e4b265854f01c8a984cdb"
+    sha256 cellar: :any, arm64_golden_gate: "f716e4513bb951fa0537e0f663219618f4f8f9b07da6ba57b2001ddf9807a2b6"
+    sha256 cellar: :any, arm64_tahoe:       "9a3e78914ab133babac8c7e4d985d3aa6c03faa0a30b3050bc2151ed843c757f"
+    sha256 cellar: :any, arm64_sequoia:     "6644cb80aa5d4c62c75b738c1b784d9ad850cc18e5ba3b122059a4de8c854ca2"
+    sha256 cellar: :any, arm64_linux:       "2d67c2d75e3ce2f3a170fa3380f5449ed95bfb8a315567b60a202afc84bc8a6e"
+    sha256 cellar: :any, x86_64_linux:      "a8e06a5b8e7c99a2322e668aed04f4ad37cbc031d84da72dbb157967a66112b0"
   end
 
   depends_on "rust" => :build # for meteorjson
@@ -23,8 +22,7 @@ class PolicySentry < Formula
   depends_on "libyaml"
   depends_on "python@3.15"
 
-  pypi_packages exclude_packages: %w[certifi orjson],
-                extra_packages:   "meteorjson"
+  pypi_packages exclude_packages: "certifi"
 
   resource "beautifulsoup4" do
     url "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz"
@@ -42,8 +40,8 @@ class PolicySentry < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "meteorjson" do
@@ -67,8 +65,8 @@ class PolicySentry < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
-    sha256 "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
+    url "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
+    sha256 "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
   end
 
   resource "typing-extensions" do
@@ -79,16 +77,6 @@ class PolicySentry < Formula
   resource "urllib3" do
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
     sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
-  end
-
-  # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
-  # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-  # TODO: This is only a stopgap measure. Check if upstream has mitigated this.
-  patch do
-    file "Patches/policy_sentry/no-orjson.patch"
-    type :unofficial
-    resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
-             "CVE-2026-120505", "CVE-2026-120506"
   end
 
   allow_network_access! :build
