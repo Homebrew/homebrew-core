@@ -4,7 +4,7 @@ class Rtabmap < Formula
   url "https://github.com/introlab/rtabmap/archive/refs/tags/0.24.2.tar.gz"
   sha256 "96cca356c37d50609d7e1bc6379ce0ff3f66ecbd153583669bd0ba23b91ba969"
   license "BSD-3-Clause"
-  revision 3
+  revision 4
   head "https://github.com/introlab/rtabmap.git", branch: "master"
 
   # Upstream doesn't create releases for all tagged versions, so we use the
@@ -15,12 +15,12 @@ class Rtabmap < Formula
   end
 
   bottle do
-    manifest_sha256 "a8e9e626d104d3c53bca11d210c71c571206bffa4f9309ecfb5646fc9800848b"
-    sha256 cellar: :any, arm64_golden_gate: "f486086a6f23edf9ac42208188239f4925a0c6a87e7b9128e00e5848e8c68f05"
-    sha256 cellar: :any, arm64_tahoe:       "f72b37ca70e587e51b3bb2f28a1c0022218234d50cf4c19bec958a2ec532db84"
-    sha256 cellar: :any, arm64_sequoia:     "24344b277457ffdf801ede110ef196bba7d003f0feb264fac68c8b51e5b7dcb6"
-    sha256 cellar: :any, arm64_linux:       "84934033df7e5ce16de83473d03ef1056cdfd534428a5a64ecacc9d1728647d7"
-    sha256 cellar: :any, x86_64_linux:      "a4b6460fe81712b2b0990668e2b856b138a0d11ef4ad7195d91f06486964078f"
+    manifest_sha256 "a7c89ec45737b2abaee65bf82a0e97cc9ecb9fed2c986763773a6feb061cdd1c"
+    sha256 cellar: :any, arm64_golden_gate: "9b88cc17602a00005bdc7aa28c28418716c51523fd14752e28b239d8bd8ac587"
+    sha256 cellar: :any, arm64_tahoe:       "e0ed0db2d654fd5b192e4d451140bd11690429d785ceda198d9a19ef7e40db68"
+    sha256 cellar: :any, arm64_sequoia:     "511e84833004fb73813c1b4c98f45a8e90e7436fb34313fc2b5348f2eacb9f1b"
+    sha256 cellar: :any, arm64_linux:       "2a2c2adb75ccdb8a2e6cf00112be3128ea5b0f1a199559df2f8ae2ad245090e9"
+    sha256 cellar: :any, x86_64_linux:      "9c5fbd9082220e099d693ac3739a8a8d8f96dad2f7d86e20fa3e7466ff3bee0d"
   end
 
   depends_on "cmake" => [:build, :test]
