@@ -1,8 +1,8 @@
 class Oxfmt < Formula
   desc "High-performance formatting tool for JavaScript and TypeScript"
   homepage "https://oxc.rs/"
-  url "https://registry.npmjs.org/oxfmt/-/oxfmt-0.82.0.tgz"
-  sha256 "234d4dc46ae015087d69b84e66ade0a0559ad1810b2198b569968b22a0bc6f5d"
+  url "https://registry.npmjs.org/oxfmt/-/oxfmt-0.83.0.tgz"
+  sha256 "382e44aa0bda4a43bad05cde8cc70fa0a1277059571327437ccaa40624bea533"
   license "MIT"
 
   bottle do
