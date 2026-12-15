@@ -10,12 +10,12 @@ class Repo < Formula
   version_scheme 1
 
   bottle do
-    manifest_sha256 "c180b8dfa72c557c73db281e99110f798787e59b5d3aadee93541b13f6e6b938"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f7bc41ee0fb39a970d59309859847a3d9a45b826fb678bb5884e1083df0e906"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f7bc41ee0fb39a970d59309859847a3d9a45b826fb678bb5884e1083df0e906"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f7bc41ee0fb39a970d59309859847a3d9a45b826fb678bb5884e1083df0e906"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "73698f0c246d724491ca99f15d4d4e52ecae81d67567bb01d355732108220e00"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "73698f0c246d724491ca99f15d4d4e52ecae81d67567bb01d355732108220e00"
+    manifest_sha256 "b00567a2d51fab79eb0b86aff01411529fbb29de49b400c674dfd66fe1f17712"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf6c8ac1a0c1ede500f8c9929a1b5478dd33bd9c47794aad1393303fcd6e9143"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf6c8ac1a0c1ede500f8c9929a1b5478dd33bd9c47794aad1393303fcd6e9143"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf6c8ac1a0c1ede500f8c9929a1b5478dd33bd9c47794aad1393303fcd6e9143"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "88929fd49eadbc5aa567fab794ce45183e84a517c487d7f5e9b2bf0a845b81c1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88929fd49eadbc5aa567fab794ce45183e84a517c487d7f5e9b2bf0a845b81c1"
   end
 
   uses_from_macos "python"
