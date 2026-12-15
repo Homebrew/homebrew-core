@@ -33,18 +33,23 @@ class Dhall < Formula
     depends_on "zlib-ng-compat"
   end
 
-  deny_network_access!
+  # Backport for GHC 9.14
+  patch :p2 do
+    url "https://github.com/dhall-lang/dhall-haskell/commit/f741afffafc3131cc5a8dd896749c35ed49bfd0a.patch?full_index=1"
+    sha256 "34415d12a3579a3faa4414f10226eb7e347667ac24c90144c32878908c3d00ba"
+    type :backport
+    resolves "https://github.com/dhall-lang/dhall-haskell/pull/2704"
+  end
 
-  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-  def args = ["--allow-newer=base,containers,template-haskell"]
+  deny_network_access!
 
   def fetch
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
   end
 
   def install
-    system "cabal", "v2-install", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", *std_cabal_v2_args
     man1.install "man/dhall.1"
   end
 
