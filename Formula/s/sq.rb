@@ -36,7 +36,7 @@ class Sq < Formula
       -X #{pkg}.Timestamp=#{time.iso8601}
     ]
     tags = %w[
-      netgo sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
+      sqlite_vtable sqlite_stat4 sqlite_fts5 sqlite_introspect
       sqlite_json sqlite_math_functions
     ]
     system "go", "build", *std_go_args(ldflags:, tags:)
