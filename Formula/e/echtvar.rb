@@ -1,18 +1,17 @@
 class Echtvar < Formula
   desc "Rapid variant annotation and filtering"
   homepage "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkac931/6775383"
-  url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "e4d04d16d9c8e02aa9c216d7c7173e4d35ed3a9f848d05e5908d60e74b5c128b"
+  url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.5.tar.gz"
+  sha256 "c952bc30c48bf54918abaa86f977aa74c1a15f4fe017e603ea095ffb7bd4dea4"
   license "MIT"
 
   bottle do
-    rebuild 3
-    manifest_sha256 "ca19d57104c654918a88374b07c2f29ee78d8045e4efa1828f7df22315405883"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "54fc2342877ecfd3d574aaa7b0cff67d24ded69196d3a1c848b6469e41e5c326"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fe2aea1deeab2ceaa2fbcc917d73b5d655244193a96ccc4d1461ae884eb7c93"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "498c3506736f3e62511db5b0bb5cc3c9122de0b93cb4327741bab82e2695e57a"
-    sha256 cellar: :any,                 arm64_linux:       "826d7f12acf0cc484b033d88412e7264e8d888775496cb7abfd8bf1266ca5675"
-    sha256 cellar: :any,                 x86_64_linux:      "470f5a5b37d81b6ce1bef2748d3fdb57eb63c65fcceca0f4ffcd55982232b478"
+    manifest_sha256 "5387aad8543590515b2deea423319257fb06ae8b43f5813e8fc117c736e218d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e3fba441c8ec59180325a223bcba6e810da6b3aa9947ad77e46e6811008ef4d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd989313ce034a15c4a94dfcc15ac4b983863f4a2b9ad2f1f06a7a76e2257379"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a4b90546d3541aadb3ace0711b0bedc0949ce99ad3500c0fb0c50497caef68f"
+    sha256 cellar: :any,                 arm64_linux:       "a5f97dcbe2a08c00a36cc2c7aa3c64b994d9c9ba6bf48993b950392dceb72c02"
+    sha256 cellar: :any,                 x86_64_linux:      "10808a680e9083393764f672e641c4f9fae200ade66e0ad176fba30690c010cf"
   end
 
   depends_on "openssl@4" => :build
@@ -34,14 +33,6 @@ class Echtvar < Formula
   resource "hts-sys" do
     url "https://static.crates.io/crates/hts-sys/hts-sys-2.2.1.crate"
     sha256 "fc7e68eb880b02c80cfb41e8dc7904062a3ea7e27b7c4556e88d648dd2f038da"
-  end
-
-  # Fix build with hts-sys 2.2.1 bindings (no lockfile upstream)
-  patch do
-    url "https://github.com/brentp/echtvar/commit/5d3b3600d0f3a9243b19ed5617076b46276c62fb.patch?full_index=1"
-    sha256 "4ef184305ca098f3b8466b1c08e27354c346aa01653312af99cff657a7c2459b"
-    type :unofficial
-    resolves "https://github.com/brentp/echtvar/pull/59"
   end
 
   deny_network_access!
