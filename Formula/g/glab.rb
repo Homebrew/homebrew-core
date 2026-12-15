@@ -33,6 +33,9 @@ class Glab < Formula
     system "make"
     bin.install "bin/glab"
     generate_completions_from_executable(bin/"glab", "completion", "--shell")
+
+    system "make", "manpage"
+    man1.install buildpath.glob("share/man/man1/*.1")
   end
 
   test do
