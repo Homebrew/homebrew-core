@@ -12,12 +12,13 @@ class Postgrest < Formula
   end
 
   bottle do
-    manifest_sha256 "3c21944009d537a6fcdced3229910c26647b0a132a583dff27c1c51754aa509e"
-    sha256 cellar: :any, arm64_golden_gate: "c90dcd168cd59e47b425dbb48c2ca350b92df3c685b59fb75a6aa9656ec6680c"
-    sha256 cellar: :any, arm64_tahoe:       "fdce1cacf48980047677510b63066d25343dc290f9b258a682c2461a1c20f652"
-    sha256 cellar: :any, arm64_sequoia:     "78b40d52b15ee140d7e104c2babd65ff48e62906d46b667a1688ea973d97e034"
-    sha256 cellar: :any, arm64_linux:       "4a1bbb062ebbba3eb949744236c9e85c3b09eee7da4e2f0e8d94886c1cef4dc3"
-    sha256 cellar: :any, x86_64_linux:      "23eef7a09d490622af19215db936bb43e0055671c018f55b5095d4c6b2406975"
+    rebuild 1
+    manifest_sha256 "5837a879fc96248ec1a59b52307014b12c93340f55bdeff34a33311221c017e5"
+    sha256 cellar: :any, arm64_golden_gate: "714e37c6a37c3ec9c8d95789b8d4f58a40511e8e285411116d344107759e06e7"
+    sha256 cellar: :any, arm64_tahoe:       "3ccf118fd4ebbf70b8df6248faf8e86e9ec0ee5e291f2502fb4f3f8c6c992eba"
+    sha256 cellar: :any, arm64_sequoia:     "0565364c410fc16f4f454230a7c892ba0fb169fbd2219b4650b435382d097d2e"
+    sha256 cellar: :any, arm64_linux:       "b11eb0843f505a6105040976201df795fb9b45c921a2be87215040a83eb0c2df"
+    sha256 cellar: :any, x86_64_linux:      "0e17c2e06acb43ef31fe8a38409b590f4bfb0a5f94790af1ea73209eec21094f"
   end
 
   depends_on "cabal-install" => :build
@@ -31,16 +32,15 @@ class Postgrest < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build with GHC >= 9.10
-    args = ["--allow-newer=base,fuzzyset:text"]
-    # Workaround for https://github.com/fimad/prometheus-haskell/issues/82
-    args << "--constraint=data-sketches<0.4"
-    # Workaround for newer crypton not working with memory
-    args << "--constraint=crypton<1.1"
+  deny_network_access!
 
+  def fetch
     system "cabal", "v2-update"
-    system "cabal", "v2-install", "--ignore-project", *args, *std_cabal_v2_args
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args
+  end
+
+  def install
+    system "cabal", "v2-install", *std_cabal_v2_args
   end
 
   test do
