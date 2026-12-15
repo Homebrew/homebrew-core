@@ -1,8 +1,8 @@
 class GoSizeAnalyzer < Formula
   desc "Analyzing the dependencies in compiled Golang binaries"
   homepage "https://gsa.zxilly.dev/"
-  url "https://github.com/Zxilly/go-size-analyzer/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "c33d0ff8c5c5fd37cb30d8d6a963fe07a20f13cfe4bf2cf3832af93f421eee11"
+  url "https://github.com/Zxilly/go-size-analyzer/archive/refs/tags/v1.15.0.tar.gz"
+  sha256 "6a1f942df8d6f320cd0ed39467a5a2b1975e18eb55b882ce55f0edeb28b88fa1"
   license "AGPL-3.0-only"
   head "https://github.com/Zxilly/go-size-analyzer.git", branch: "master"
 
@@ -12,13 +12,12 @@ class GoSizeAnalyzer < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b542e7a688dfe8518efce2eb3f44f4a2e4c436a865bcc600faac21f641927400"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f28e1c237d7c97ca26ba22d5b45f630315409c6c6d02de8e3d2c7d57196b2f92"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ac03dff6f4e89ca85c90950aac44c447ce3268b2fa2a388fa616b0694db25e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d00339dfcd33e7511acab23cf2012518641c1d2641a78a414c8f51fb5b4aed7d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b5322dccd71c4b79df238ee7ecbdcd3ed93af51c1d9a13a3f3213a948bf76bd1"
-    sha256 cellar: :any,                 x86_64_linux:      "82500d52509d998e904d9d8307c9681d63c64d51a23722e4e9158a31f764e42d"
+    manifest_sha256 "2262a59690f2e861d7947eb26aa15089f5a1aeacc08c3e580097476ecfcc30a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2cbf145bea30bc89480de6e97cfbd450c8e72044cdb5f783f69795a9c125995"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4630aa7d193522d54911675d5794505640a57a71b8bc221bb68402566f483540"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c845a41072537a2c7d7578f54474b3912ca85e2a16c74f384a89f950562256a4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "80d57a255382241e55ef6a7406a27d9e7720653bfdb82ef290a87f61cad15986"
+    sha256 cellar: :any,                 x86_64_linux:      "e0128d2ea9d760b75835a35c0a8dfdd205e9f3e4ed12ba9e3df3d5566a2946dd"
   end
 
   depends_on "go" => [:build, :test]
