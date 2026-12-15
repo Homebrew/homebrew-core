@@ -4,8 +4,8 @@ class Repo < Formula
   desc "Repository tool for Android development"
   homepage "https://source.android.com/source/developing.html"
   url "https://gerrit.googlesource.com/git-repo.git",
-      tag:      "v2.74.1",
-      revision: "83eb32ef8758d5f89bdc7237b7513e40cadd1409"
+      tag:      "v2.75",
+      revision: "16f1a021f00cb62b8cc8b46e60b4a62060a37dac"
   license "Apache-2.0"
   version_scheme 1
 
