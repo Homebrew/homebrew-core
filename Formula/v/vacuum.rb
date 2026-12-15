@@ -7,12 +7,12 @@ class Vacuum < Formula
   head "https://github.com/daveshanley/vacuum.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2b1fbd965acf9731d05b18b2ff4a3c95947e1cd64c5ed6081339b899cd4fe28b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "50078a91f75318120c9bccf82720287aad9fc47cf1be91ff93f468c572a5ffb7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1239e4f7d2e220d7c6ba7ec87f3a05d5c9ede21604043e7d3072147579f3bf4d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f5338c20a6b14e4af84697b021b3061b67c994a2064cd9d20c653501d7a27bb1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7f7bf23664b4b96ac2ef1e545e96ca4942f8debff7adbb0eace3a2f703c6963d"
-    sha256 cellar: :any,                 x86_64_linux:      "11ace721755106c93b1fac2226677e8fc87dca71570b4e3e16e29f72f208003b"
+    manifest_sha256 "7121e29e90074e61079c99a36cad7ae88e450feba49c3b5493ba8a154ba3b9fc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2c6124371e56943b0f3ddc01da6bfc7c19c8d049c1750e4f946d83c2aecf1a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ef857167613c8c507fc6120dd38b1b86bf1ff1e20654b1f9ca3c25b2ac4740f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5d89a6815e90a1e72524d36857e792fb9a07267de3cadb71bf7763dc5027da5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9e34c5517882e95e01ea4eafc0ad270a49cad5af53205f9b48ba9c1b20894054"
+    sha256 cellar: :any,                 x86_64_linux:      "e0bee22c9851d5bb516bb6087e25b5c6713cae0b305ac808ffc7c5adc281bedd"
   end
 
   depends_on "go" => :build
