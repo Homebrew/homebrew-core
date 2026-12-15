@@ -1,8 +1,8 @@
 class Pomerium < Formula
   desc "Identity and context-aware access proxy"
   homepage "https://www.pomerium.com"
-  url "https://github.com/pomerium/pomerium/archive/refs/tags/v0.34.3.tar.gz"
-  sha256 "7b4e5638e7af90a5dd16c6814c324671fea98ba46775d9e4eca70f13856d2e5a"
+  url "https://github.com/pomerium/pomerium/archive/refs/tags/v0.34.4.tar.gz"
+  sha256 "e80670992cce6a31403aeaa94a3cbf39258e2a56763e10ed12ebd14c0c5f67d4"
   license "Apache-2.0"
   head "https://github.com/pomerium/pomerium.git", branch: "main"
 
