@@ -28,6 +28,8 @@ class Mtm < Formula
 
   depends_on "ncurses" # 1.2.1 requires newer than ncurses 6.1
 
+  deny_network_access!
+
   def install
     bin.mkpath
     man1.mkpath
@@ -35,7 +37,7 @@ class Mtm < Formula
     makefile = build.head? ? "Makefile.darwin" : "Makefile"
 
     system "make", "-f", makefile, "install", "DESTDIR=#{prefix}", "MANDIR=#{man1}"
-    system "make", "-f", makefile, "install-terminfo"
+    system "make", "-f", makefile, "install-terminfo" if OS.mac?
   end
 
   test do
