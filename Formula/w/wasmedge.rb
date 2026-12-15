@@ -1,8 +1,8 @@
 class Wasmedge < Formula
   desc "Lightweight, high-performance, and extensible WebAssembly runtime"
   homepage "https://WasmEdge.org/"
-  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.1/WasmEdge-0.18.1-src.tar.gz"
-  sha256 "589031c828628fbae8576e9d6ef497ac9888bca964dacacaa79ad9c82f9538bc"
+  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.2/WasmEdge-0.18.2-src.tar.gz"
+  sha256 "952fa2b46225c44e5f41791f8b1341b93fe363c866e71a4ea0f7dfe052a73d8c"
   license "Apache-2.0"
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
