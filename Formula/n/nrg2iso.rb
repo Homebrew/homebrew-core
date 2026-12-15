@@ -31,6 +31,8 @@ class Nrg2iso < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "740b102a8a4df8a8523a8b7812e3eed07f9ce6e0e1c8557867360fe4c1a18136"
   end
 
+  deny_network_access!
+
   def install
     # fix version output issue
     inreplace "nrg2iso.c", "VERSION \"0.4\"", "VERSION \"#{version}\""

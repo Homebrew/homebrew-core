@@ -31,6 +31,8 @@ class Ncnn < Formula
     depends_on "vulkan-tools" => :test
   end
 
+  deny_network_access!
+
   def install
     # fix `libabsl_log_internal_check_op.so.2301.0.0: error adding symbols: DSO missing from command line` error
     # https://stackoverflow.com/a/55086637
