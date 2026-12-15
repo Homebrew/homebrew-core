@@ -24,9 +24,12 @@ class Liblouis < Formula
 
   depends_on "help2man" => :build
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
 
   uses_from_macos "m4"
+
+  deny_network_access!
 
   def install
     system "./autogen.sh" if build.head?
@@ -34,7 +37,7 @@ class Liblouis < Formula
     system "make"
     system "make", "check"
     system "make", "install"
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./python"
+    system python3, "-m", "pip", "install", *std_pip_args, "./python"
     (prefix/"tools").install bin/"lou_maketable", bin/"lou_maketable.d"
   end
 

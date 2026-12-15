@@ -20,6 +20,8 @@ class Libhdhomerun < Formula
     sha256 cellar: :any, x86_64_linux:      "691f514dd43a06847d33aa4e1776ab0a566758650cea4a440413f79ba3b133fa"
   end
 
+  allow_network_access! :test
+
   def install
     suffix = if OS.mac?
       Hardware::CPU.arm? ? "_arm64" : "_x64"

@@ -43,6 +43,8 @@ class Libftdi < Formula
     file "Patches/libftdi/1.5.patch"
   end
 
+  deny_network_access!
+
   def install
     examples_rpath = rpath(source: pkgshare/"examples/bin")
     system "cmake", "-S", ".", "-B", "build",

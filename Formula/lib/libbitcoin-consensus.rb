@@ -36,6 +36,8 @@ class LibbitcoinConsensus < Formula
     sha256 "61583939f1f25b92e6401e5b819e399da02562de663873df3056993b40148701"
   end
 
+  deny_network_access!
+
   def install
     ENV.cxx11
     resource("secp256k1").stage do
