@@ -1,8 +1,8 @@
 class Roadrunner < Formula
   desc "High-performance PHP application server, load-balancer and process manager"
   homepage "https://docs.roadrunner.dev/docs"
-  url "https://github.com/roadrunner-server/roadrunner/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "c504689355c37ce78668989394ad9892d27c5f6b83a7b72fbf21b6911dca0211"
+  url "https://github.com/roadrunner-server/roadrunner/archive/refs/tags/v3.5.0.tar.gz"
+  sha256 "8b5b7a602032bf33660cb180011d9781ce302dfce783eb94f2432752b3f05a02"
   license "MIT"
   version_scheme 1
   head "https://github.com/roadrunner-server/roadrunner.git", branch: "master"
@@ -13,12 +13,12 @@ class Roadrunner < Formula
   end
 
   bottle do
-    manifest_sha256 "0f383ed793d1042f5b9b54b128c0f252dcb47d1fabbfdc30da98a2bf228ff2b4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f469513307288cf97979dce9953669982a9741870af6d1e948cbb4d70fab8445"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0b7b86b61bd6bd0b1aae6dddfae3eb0aad808bf94ed9bbec2ad973b259214918"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "773c655f908d9a1f37377d8ee46229dfcbc9052f34bc1e5e336da96ba36a03d4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "264403db00e47de43e192d6709e879fd36d4ba7c011ce7faf885d2a5e57650f4"
-    sha256 cellar: :any,                 x86_64_linux:      "5ff2659e74d1b76a9eb31a3317444f687ef8cf19bda47f918520f64cf19dbe5d"
+    manifest_sha256 "7c10bbd7251e2d2e6b80325f5ce223951b36b90c64ca55fe8564f01f0a399710"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5e4a37f58740f9772ed994d8b89b847cc4ff6886dca2e035b27588bb068cd4b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8129bd490f3b4dec5dd1414217de405656b1e1cf64f7a033e526803e7e697f9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fa8d4d9168d95df17fca98145be27d452e9d01e1c964c9be383942498e66cbb7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "44a6948492fd058dabadbdbb0998624b9985f9262d72f1f86f4f5fab7ce3bc38"
+    sha256 cellar: :any,                 x86_64_linux:      "b16f68731e459b990f52c3ddae1e636c8735567bdcbf940e0d48e07aed272b83"
   end
 
   depends_on "go" => :build
