@@ -1,8 +1,8 @@
 class Gickup < Formula
   desc "Backup all your repositories with Ease"
   homepage "https://cooperspencer.github.io/gickup-documentation/"
-  url "https://github.com/cooperspencer/gickup/archive/refs/tags/v0.10.47.tar.gz"
-  sha256 "ad7ef9de7c55e6f3822326120cb7a823a69bb966489c105bfc4e2ece673a412c"
+  url "https://github.com/cooperspencer/gickup/archive/refs/tags/v0.10.48.tar.gz"
+  sha256 "234348171f531ea750c6e40d6c86734cec32f7bdc7612905e1aa8a3de8ce928a"
   license "Apache-2.0"
   head "https://github.com/cooperspencer/gickup.git", branch: "main"
 
