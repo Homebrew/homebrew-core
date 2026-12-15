@@ -1,9 +1,9 @@
 class DockerMachine < Formula
   desc "Create Docker hosts locally and on cloud providers"
   homepage "https://docs.gitlab.com/runner/executors/docker_machine.html"
-  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.71/docker-machine-v0.16.2-gitlab.71.tar.bz2"
-  version "0.16.2-gitlab.71"
-  sha256 "b5c58c6585bf8a74bc9dab8e13260c7e53353bf771f7be52127b1ec432a29ba3"
+  url "https://gitlab.com/gitlab-org/ci-cd/docker-machine/-/archive/v0.16.2-gitlab.72/docker-machine-v0.16.2-gitlab.72.tar.bz2"
+  version "0.16.2-gitlab.72"
+  sha256 "4b7c66e6f4933481b6e58e8277402aa5d24826a8c786065e403c1a44907962ed"
   license "Apache-2.0"
   compatibility_version 1
   head "https://gitlab.com/gitlab-org/ci-cd/docker-machine.git", branch: "main"
