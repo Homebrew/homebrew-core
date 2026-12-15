@@ -1,8 +1,8 @@
 class Kahip < Formula
   desc "Karlsruhe High Quality Partitioning"
   homepage "https://algo2.iti.kit.edu/documents/kahip/index.html"
-  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.32.tar.gz"
-  sha256 "94926d2de179ddbb403754dc44da16196c28691a80ecf253401202d0ff5740be"
+  url "https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.33.tar.gz"
+  sha256 "c8879c15719022d5963ffa2fdc32d13ef1cffd31a3c8a1b0cefc1010a80732e4"
   license "MIT"
   head "https://github.com/KaHIP/KaHIP.git", branch: "master"
 
