@@ -1,8 +1,8 @@
 class Libyang < Formula
   desc "YANG data modeling language library"
   homepage "https://github.com/CESNET/libyang"
-  url "https://github.com/CESNET/libyang/archive/refs/tags/v6.4.13.tar.gz"
-  sha256 "bf78a437225027ce9e20d2c449b7853204d7fd450bb00fb01e83339145561a86"
+  url "https://github.com/CESNET/libyang/archive/refs/tags/v6.5.2.tar.gz"
+  sha256 "b86c52a0ec5cd33769e0519cf90c21effc304ea9eb70263dba8e75c4b7ccd7ec"
   license "BSD-3-Clause"
 
   bottle do
