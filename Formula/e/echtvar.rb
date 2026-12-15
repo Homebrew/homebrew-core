@@ -1,8 +1,8 @@
 class Echtvar < Formula
   desc "Rapid variant annotation and filtering"
   homepage "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkac931/6775383"
-  url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.5.tar.gz"
-  sha256 "c952bc30c48bf54918abaa86f977aa74c1a15f4fe017e603ea095ffb7bd4dea4"
+  url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.6.tar.gz"
+  sha256 "44ad4bf495ac785eec9165ff331ed5b9f8c84984f24dde293c96394175aeb9a6"
   license "MIT"
 
   bottle do
