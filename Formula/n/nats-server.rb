@@ -1,8 +1,8 @@
 class NatsServer < Formula
   desc "Lightweight cloud messaging system"
   homepage "https://nats.io"
-  url "https://github.com/nats-io/nats-server/archive/refs/tags/v2.15.3.tar.gz"
-  sha256 "034a2a7535d67ae6f28962976a530dad1bd912dd2d9af05a3990f3b7e674008e"
+  url "https://github.com/nats-io/nats-server/archive/refs/tags/v2.15.4.tar.gz"
+  sha256 "c713341c8a3a9a5c00bb4f652bc0495bc752bd15336585ee51f1df781c949b96"
   license "Apache-2.0"
   head "https://github.com/nats-io/nats-server.git", branch: "main"
 
