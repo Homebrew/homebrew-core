@@ -1,19 +1,18 @@
 class Minizinc < Formula
   desc "Medium-level constraint modeling language"
   homepage "https://www.minizinc.org/"
-  url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.11.0.tar.gz"
-  sha256 "9c88aa270864d78c4f39437533796f5bf60bf71bec78f02685742b2c44aeba26"
+  url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.11.1.tar.gz"
+  sha256 "c28f63d3e1329e0eff8c2863678f0447d7668049efbbcc2d6764e0be9e41edf9"
   license "MPL-2.0"
-  revision 3
   head "https://github.com/MiniZinc/libminizinc.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "bc82c90842605054c9307a7084b3185cf3f1372c1cf46b4b626da06b21e49048"
-    sha256 arm64_golden_gate: "ffd4520e8fce43a0fd1dcf9afc8f311c41fd0f03408fddb02cf726a81053a492"
-    sha256 arm64_tahoe:       "5233a0cfbea52dcdced8a83bf9124be7f25b28f614c30e20da093eb7f85b1cc0"
-    sha256 arm64_sequoia:     "48fe7bd351dad053985028ee189acfe9095abbfdcb3689f871873d9f8d3940de"
-    sha256 arm64_linux:       "21b25a9d93f0c35298afb87f469cbc5cd525e93d1039d0700a478cfdf76f3703"
-    sha256 x86_64_linux:      "4d5a887cfb44c9caacde47b37e9802c91548d2e10aba40616557289bde3daea9"
+    manifest_sha256 "a0f9328cb11b340aa5bcbbc342546ea649aa230601fd9196813a466925ea9674"
+    sha256 arm64_golden_gate: "1c741f036230fae577cbdcbb60514b47708a956694373db2b6f8414caa7a881d"
+    sha256 arm64_tahoe:       "3992c635c5e57e0abed035d3c14b75032459ec33ec8c5820e9df75eba9b0d0cb"
+    sha256 arm64_sequoia:     "b4eaba5db6bbf5b1b0ccd5beaccedfbb5358c1fde34c5e1fdb2b6ddd20c1e090"
+    sha256 arm64_linux:       "b87e26fe2fef562b096229ecfb87e81c6a5a8aa4881ff86864a89c8704441b8c"
+    sha256 x86_64_linux:      "d3b674e902e8de49759c3a001fa7ece858037b5db4a052fa7b5ace91d1bf9693"
   end
 
   depends_on "cmake" => :build
