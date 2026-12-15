@@ -34,7 +34,9 @@ class Swiftplantuml < Formula
     end
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if DevelopmentTools.clang_build_version >= 1600
       res = resource("SourceKitten")
       (buildpath/"SourceKitten").install res
@@ -47,7 +49,10 @@ class Swiftplantuml < Formula
 
       system "swift", "package", "--disable-sandbox", "edit", "SourceKitten", "--path", buildpath/"SourceKitten"
     end
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
 
+  def install
     system "make", "install-man-files", "prefix=#{prefix}"
     system "swift", "build", *std_swift_args
     bin.install ".build/release/swiftplantuml"
