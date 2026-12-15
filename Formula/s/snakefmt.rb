@@ -60,6 +60,8 @@ class Snakefmt < Formula
     sha256 "a4b8d7f7deed0e20d06307662152a870334233fbcbe34c7886cc8ec99e98964d"
   end
 
+  allow_network_access! :build
+
   def install
     virtualenv_install_with_resources
 
