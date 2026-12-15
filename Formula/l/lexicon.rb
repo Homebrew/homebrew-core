@@ -9,12 +9,12 @@ class Lexicon < Formula
   head "https://github.com/dns-lexicon/dns-lexicon.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d333d43bcb0fcf15f133d842beb3a2d376c4d59a256ec873b4f22569d03a7442"
-    sha256 cellar: :any, arm64_golden_gate: "32fedcc3d6c3a48b8af863c3dfdb468ada8234cb8bf74046f92edb1cb1fde10b"
-    sha256 cellar: :any, arm64_tahoe:       "91d0c16492e734a77ff0127c6c72f96fa9587a3229bfe62f973517d01693531d"
-    sha256 cellar: :any, arm64_sequoia:     "10d99bd8417a386712c9ce8d2064dbbd9111a6ab1000659c903e350957f9afc6"
-    sha256 cellar: :any, arm64_linux:       "f1449a15229cebf6be7671bba73d1365bd56e9b221ca69334ccdf44c76a12c9c"
-    sha256 cellar: :any, x86_64_linux:      "bdb746961eb84dcc7932846270bc796db15e32bb67f2021ef8ae1d122f969b53"
+    manifest_sha256 "4cfb8cf940834fd7835b5169605a3efaf2ec40c88ae5908c4b970b4db9a59d87"
+    sha256 cellar: :any, arm64_golden_gate: "5a7c2936795fbac91722c309773eb1b7b82953e914dbdb7b9112fc1de099b1ee"
+    sha256 cellar: :any, arm64_tahoe:       "40768482228c64d9d21590ce8b5c1c055e742d51042e15ffe8734ec2ba705859"
+    sha256 cellar: :any, arm64_sequoia:     "9974196919996be18b4c2e08c9086f087c12817e8bd328de998a9d43ba6cf120"
+    sha256 cellar: :any, arm64_linux:       "e99980d6e64b0ec87b5a270ecbbef178329c6f108d79134c832ed444c4d85e50"
+    sha256 cellar: :any, x86_64_linux:      "4b3c5a88a9be28c0a12b04dfaccfc51181ff79e94571299cf6fad047e15a81db"
   end
 
   depends_on "rust" => :build
