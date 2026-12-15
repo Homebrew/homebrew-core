@@ -1,8 +1,8 @@
 class Gonzo < Formula
   desc "Log analysis TUI"
   homepage "https://gonzo.controltheory.com/"
-  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "4041a67fe476b9b022a29b2b6383c6ce2c695b2f6b21f6e3d37a0832b460231e"
+  url "https://github.com/control-theory/gonzo/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "1a8f2a1e756ac94fc0083399a292f549da42efa68be51661354af0ce742fa120"
   license "MIT"
   head "https://github.com/control-theory/gonzo.git", branch: "main"
 
