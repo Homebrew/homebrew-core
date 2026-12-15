@@ -16,6 +16,8 @@ class SnykCli < Formula
 
   depends_on "node"
 
+  allow_network_access! [:build, :test]
+
   def install
     # Highly dependents on npm scripts to install wrapper bin files
     system "npm", "install", *std_npm_args(ignore_scripts: false)
