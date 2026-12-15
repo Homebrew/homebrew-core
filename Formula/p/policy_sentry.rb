@@ -9,12 +9,12 @@ class PolicySentry < Formula
   head "https://github.com/salesforce/policy_sentry.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f284d45f6fa315104d2986de311e4048e511f8eec159182e0dfadb78863bd23c"
-    sha256 cellar: :any, arm64_golden_gate: "76acad12031039fb7aebd061051f35376629888210ccf0f7ca36463754e8c338"
-    sha256 cellar: :any, arm64_tahoe:       "52120ffdbd7b296218b2f782709cf12e3a17d9cefb012bdc77e48428b2acd5da"
-    sha256 cellar: :any, arm64_sequoia:     "683e41c95c7f723f99bbb3d62a1d77dbf3413d2fd7431bb528eddf6c31b3edb1"
-    sha256 cellar: :any, arm64_linux:       "70b253b88426a2eda5eed77897b3a201e3317d785de9575b2b111ec5c942aa4c"
-    sha256 cellar: :any, x86_64_linux:      "55dd9ae0fb51e971d37f1609d59489c0035687a28b7013a4db5b1a0323aee43b"
+    manifest_sha256 "9c2366d608a9b6439ee7035f5b9fb9e2eab01fad8b3e4b265854f01c8a984cdb"
+    sha256 cellar: :any, arm64_golden_gate: "f716e4513bb951fa0537e0f663219618f4f8f9b07da6ba57b2001ddf9807a2b6"
+    sha256 cellar: :any, arm64_tahoe:       "9a3e78914ab133babac8c7e4d985d3aa6c03faa0a30b3050bc2151ed843c757f"
+    sha256 cellar: :any, arm64_sequoia:     "6644cb80aa5d4c62c75b738c1b784d9ad850cc18e5ba3b122059a4de8c854ca2"
+    sha256 cellar: :any, arm64_linux:       "2d67c2d75e3ce2f3a170fa3380f5449ed95bfb8a315567b60a202afc84bc8a6e"
+    sha256 cellar: :any, x86_64_linux:      "a8e06a5b8e7c99a2322e668aed04f4ad37cbc031d84da72dbb157967a66112b0"
   end
 
   depends_on "rust" => :build # for meteorjson
