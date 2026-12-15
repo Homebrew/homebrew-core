@@ -34,9 +34,13 @@ class Libepoxy < Formula
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build
 
+  uses_from_macos "python" => :build
+
   on_linux do
     depends_on "freeglut"
   end
+
+  deny_network_access!
 
   def install
     system "meson", "setup", "build", *std_meson_args
