@@ -1,8 +1,8 @@
 class Jose < Formula
   desc "C-language implementation of Javascript Object Signing and Encryption"
   homepage "https://github.com/latchset/jose"
-  url "https://github.com/latchset/jose/releases/download/v15/jose-15.tar.xz"
-  sha256 "1d055c445392aa48d709ecd6e56220384ae2b480496e270818bddf1f219c8659"
+  url "https://github.com/latchset/jose/releases/download/v16/jose-16.tar.xz"
+  sha256 "fb05fb52c2d5fb06fba75bac95d75a7da90b28099fe3193fddbd2f9e0f63820c"
   license "Apache-2.0"
 
   bottle do
