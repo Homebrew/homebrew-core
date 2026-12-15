@@ -1,8 +1,8 @@
 class Freetds < Formula
   desc "Libraries to talk to Microsoft SQL Server and Sybase databases"
   homepage "https://www.freetds.org/"
-  url "https://www.freetds.org/files/stable/freetds-1.6.4.tar.bz2"
-  sha256 "653b660f9412963413172a10bd2c4189f1917aa4cbeafae9d30cb23cc4fa8465"
+  url "https://www.freetds.org/files/stable/freetds-1.6.5.tar.bz2"
+  sha256 "503b357ccc3fd7ed1531c0b658f92d248e54906098eeab6f3f231adab1c232d5"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
@@ -12,12 +12,12 @@ class Freetds < Formula
   end
 
   bottle do
-    manifest_sha256 "15a31da4f9b192b3e3432df9a5a2b34367c1061f29194ff7564f44caaab26696"
-    sha256 arm64_golden_gate: "ac14565a5c06bb2a301f4a886edf11dee139262a48293a872f352a88beea85d5"
-    sha256 arm64_tahoe:       "25ddd418c57f9252cebbb1492f02f36ece4183793b62a90e43a88fddd19e1759"
-    sha256 arm64_sequoia:     "24469c6fe4dab118c12d0cfc9ab4573747178251ff9e7e3f835ab2fcd057db5b"
-    sha256 arm64_linux:       "9e68006d61f6ddb622055ff7d45c04b5504598ab46c9c864cead6b26867a4b58"
-    sha256 x86_64_linux:      "ea5a2eead8cdbb96442f23d12635fa5f2a1bb999e7bfa7fbcc35426df557a9b2"
+    manifest_sha256 "b655d3c8a0efcdbdeca2c0f354560047ea907a51d938f5fc0e5dbdb71210558f"
+    sha256 arm64_golden_gate: "593cacdcc9cabe0b1281998b14dda8503c1a231592ddc8cbd48d6723b22d155e"
+    sha256 arm64_tahoe:       "8e4a7ee36270d4938ea4522b9678b4fac8b7df81a79eeae59aff4c972d3943fb"
+    sha256 arm64_sequoia:     "6f07ba6fc5efd7bc34603a09566052d9803f4f6a9c6f14d82e27929e47092316"
+    sha256 arm64_linux:       "3c60b30277a0961bb99bbb2b5e942c0c38c044bca4908c43f4b409648989d277"
+    sha256 x86_64_linux:      "cdfb28c0079bde1b467902e2a3b885d2cb2b4e00a50237dacce30fed9aaabd08"
   end
 
   head do
