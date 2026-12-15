@@ -1,8 +1,8 @@
 class Kool < Formula
   desc "Web apps development with containers made easy"
   homepage "https://kool.dev"
-  url "https://github.com/kool-dev/kool/archive/refs/tags/3.10.0.tar.gz"
-  sha256 "d4c17008a6738f330b5c1c6573f73a83e8eeb931aac3351d58ce7de0b13d1c3e"
+  url "https://github.com/kool-dev/kool/archive/refs/tags/3.11.0.tar.gz"
+  sha256 "778c516bba4aa33ffe45182b6340915e87ae7d018a618d0f05c2ead2d9629dc8"
   license "MIT"
   head "https://github.com/kool-dev/kool.git", branch: "main"
 
