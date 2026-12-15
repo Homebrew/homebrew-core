@@ -26,6 +26,9 @@ class Libpkl < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home
 
