@@ -2,8 +2,8 @@ class Flyctl < Formula
   desc "Command-line tools for fly.io services"
   homepage "https://fly.io"
   url "https://github.com/superfly/flyctl.git",
-      tag:      "v0.5.34",
-      revision: "87e961b05bc2c6e9d66cb4c4299de9932cc209b0"
+      tag:      "v0.5.35",
+      revision: "89f04d53ae5dc86130731ff323a8264e8e6f2681"
   license "Apache-2.0"
   head "https://github.com/superfly/flyctl.git", branch: "master"
 
@@ -18,12 +18,12 @@ class Flyctl < Formula
   end
 
   bottle do
-    manifest_sha256 "1babee44e5266f4fa9d608ed4e3b6a2ee1d2813b0aa450cfccac45a415ddb4a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52b74b60b891d982bccab4d46662290affce1a9de1c6f6c257f4736cc9cd38a8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52b74b60b891d982bccab4d46662290affce1a9de1c6f6c257f4736cc9cd38a8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52b74b60b891d982bccab4d46662290affce1a9de1c6f6c257f4736cc9cd38a8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3c45ebbd31008e0ae3aa19d788cfef934c59110ef57b82d7c884c9f0c6ea0296"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "90a3fc3d5327c78fff86cf5381380b99ba4d33d03605153381cb1d76b85be030"
+    manifest_sha256 "7734b24bd725186d27df4942eea89c335a7b155857b99ad3e2ed40f10f6bc2eb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41eb92a96da076a322ce6dccf2877e19acd752e843058177f9bb357ab3990fa0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41eb92a96da076a322ce6dccf2877e19acd752e843058177f9bb357ab3990fa0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "41eb92a96da076a322ce6dccf2877e19acd752e843058177f9bb357ab3990fa0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0317eea561172494f105579f84e445ae59efca04680a69be0331cabca224e2ee"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8c1944f1e0d3fec2b59f74803c4772a695ca06c72b1c69eac92d9e58742d66cb"
   end
 
   depends_on "go" => :build
