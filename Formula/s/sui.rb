@@ -1,8 +1,8 @@
 class Sui < Formula
   desc "Next-generation smart contract platform powered by the Move programming language"
   homepage "https://sui.io"
-  url "https://github.com/MystenLabs/sui/archive/refs/tags/testnet-v1.86.0.tar.gz"
-  sha256 "ab7c1fc7774d2993d87e1369e1ca4c50e9cc33b946032d5248ad86d5555fe44b"
+  url "https://github.com/MystenLabs/sui/archive/refs/tags/testnet-v1.86.1.tar.gz"
+  sha256 "6f4d4ae250679a22d57378ba2364169c1ed49a8f79fda73804bcc32a08dcf7d4"
   license "Apache-2.0"
 
   livecheck do
