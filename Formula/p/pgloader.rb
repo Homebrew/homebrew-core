@@ -64,7 +64,9 @@ class Pgloader < Formula
     pour_bottle? only_if: :default_prefix
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     if build.stable?
       bundlename = "pgloader-bundle"
       # Improve reproducibility by avoiding master branch and git clones usage
@@ -76,7 +78,16 @@ class Pgloader < Formula
       # Creating bundle to use fixed date for reproducibly fetching dependencies. Increasing date to get
       # https://github.com/melisgl/named-readtables/commit/6eea56674442b884a4fee6ede4c8aad63541aa5b
       system "make", "build/#{bundlename}.tgz", "BUNDLENAME=#{bundlename}", "BUNDLEDIST=2026-01-01"
+    else
+      cd "clojure" do
+        system "clojure", "-P", "-T:build", "uber"
+      end
+    end
+  end
 
+  def install
+    if build.stable?
+      bundlename = "pgloader-bundle"
       bin.mkpath
       system "tar", "-xf", "build/#{bundlename}.tgz"
       system "make", "-C", bundlename, "PGLOADER=#{bin}/pgloader"
