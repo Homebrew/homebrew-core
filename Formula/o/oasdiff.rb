@@ -1,8 +1,8 @@
 class Oasdiff < Formula
   desc "OpenAPI Diff and Breaking Changes"
   homepage "https://www.oasdiff.com/"
-  url "https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.44.0.tar.gz"
-  sha256 "f626a997e86c74a0065b813b7e7caea7b406ce71145b004660feecfb11eec1ce"
+  url "https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.45.0.tar.gz"
+  sha256 "0b236d10273e1ebb8fb430fb69ec81aa540c6f3b3bac174a4b00d67cd26ed03e"
   license "Apache-2.0"
   head "https://github.com/oasdiff/oasdiff.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Oasdiff < Formula
   end
 
   bottle do
-    manifest_sha256 "512209cae11f0177196b3692462e9958aecbf53cec3f59fd88a4cb2bdb9d7a1d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de9c26c603e30652c42e5d4f6c200859405fcd37463eab72983fff1f84fa8b04"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de9c26c603e30652c42e5d4f6c200859405fcd37463eab72983fff1f84fa8b04"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de9c26c603e30652c42e5d4f6c200859405fcd37463eab72983fff1f84fa8b04"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "79666997d076548ae6c151a4f52f816550075307fe6b8c6dc36838c06c5f625e"
-    sha256 cellar: :any,                 x86_64_linux:      "746bf05975b27716da42c72eda609399ae6e206ddb4673f2f2723e067677e330"
+    manifest_sha256 "9abd869811277566b2d1c6a6974e0a59488e9809b62623e993810e15bda947df"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e1066b0393dc6fe4ab77bd577afecfff6114642f3e890facc7a12588e851a89"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e1066b0393dc6fe4ab77bd577afecfff6114642f3e890facc7a12588e851a89"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e1066b0393dc6fe4ab77bd577afecfff6114642f3e890facc7a12588e851a89"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b7f24077dadbd7818f031c92a839ff2b611dc8b0ffa944ec410d6077eb84d311"
+    sha256 cellar: :any,                 x86_64_linux:      "c6cc7680c8246f8db49f1a824b482358b33bc1aa071068e27d49d7fe68c64630"
   end
 
   depends_on "go" => :build
