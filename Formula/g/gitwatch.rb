@@ -7,8 +7,8 @@ class Gitwatch < Formula
   head "https://github.com/gitwatch/gitwatch.git", branch: "master"
 
   bottle do
-    manifest_sha256 "560399dfdd69d01f5c9846f1938c15a0797d2aace66e9bb17462c5623726dfdc"
-    sha256 cellar: :any_skip_relocation, all: "b1cc4cb70d2d7d3aa194622c2383f66f52ab560be6d7ed981384714f1b415b5f"
+    manifest_sha256 "7e90042850df428d386e41eb07b70455a48b6a6707e8c9ac52a548356ea5a78a"
+    sha256 cellar: :any_skip_relocation, all: "988189a644a613efbb69e2e7ab61906601c2d96a7e0d969c3378910ba7e671a9"
   end
 
   depends_on "coreutils"
