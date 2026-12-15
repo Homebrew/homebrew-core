@@ -29,6 +29,7 @@ class Notmuch < Formula
   depends_on "gnupg" => :build
   depends_on "libgpg-error" => :build
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "sphinx-doc" => :build
 
   depends_on "cffi"
@@ -46,6 +47,8 @@ class Notmuch < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     ENV.append "CXXFLAGS", "-std=c++17"
@@ -70,7 +73,7 @@ class Notmuch < Formula
     (prefix/"vim/doc").install "vim/notmuch.txt"
     (prefix/"vim").install "vim/syntax"
 
-    system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "./bindings/python-cffi"
+    system python3, "-m", "pip", "install", *std_pip_args, "./bindings/python-cffi"
   end
 
   test do
