@@ -1,8 +1,8 @@
 class Pixtuoid < Formula
   desc "Terminal pixel-art office for AI coding agents"
   homepage "https://github.com/IvanWng97/pixtuoid"
-  url "https://github.com/IvanWng97/pixtuoid/archive/refs/tags/v0.23.0.tar.gz"
-  sha256 "3fa152fb9e2517d4ff9c9fcb90c078d95eab9ffd40fe31d6af69cc17fbe97ab9"
+  url "https://github.com/IvanWng97/pixtuoid/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "8b761c22c4639e53e0df3c439bc8c0d8e42e0bd1b78154df3eede7348bb67d6b"
   license "MIT"
   head "https://github.com/IvanWng97/pixtuoid.git", branch: "main"
 
