@@ -8,12 +8,12 @@ class Pipdeptree < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3953d9b03639196bec95022adfac186bc53095c3d8318729ab46d3ac4c37d931"
-    sha256 cellar: :any, arm64_golden_gate: "d031497c356c9894fb659f0fc33530702ab2c0605550b4555a3eb9b247c78342"
-    sha256 cellar: :any, arm64_tahoe:       "fff7fb58c2e22efb2c3ca487e8115fdd5be1f7113494640a7a4733ef9106bff6"
-    sha256 cellar: :any, arm64_sequoia:     "146c13b5c3b604295d30d0e2366c4e01ae06d3b82d26a1e80bf7d65da175ccab"
-    sha256 cellar: :any, arm64_linux:       "bfabcb6eb74136558381950d2183169564e3a1e9c7d7181ed0acbc9867493c37"
-    sha256 cellar: :any, x86_64_linux:      "28f1d45e36a2537ad771b19f8b8ee4f435630086cdc768a7d3a070a69d93ac19"
+    manifest_sha256 "b65002a2bd58257eba00199f902e197ce3591a3a4577b7d95f8673ec05cb0b04"
+    sha256 cellar: :any, arm64_golden_gate: "00d73ab5d452634c92656380b421d2e701a77e29c48496226de268924116a5ba"
+    sha256 cellar: :any, arm64_tahoe:       "f6d6bd9201188f47245481cc6b22a24b6842044590a189471eae06d18cc4784b"
+    sha256 cellar: :any, arm64_sequoia:     "2cc8f2263555e2b6f03710559a5a7e106460eb8eec3771dad97b93b1e0724f04"
+    sha256 cellar: :any, arm64_linux:       "10724725d5cf50557ed133e533557036959728bd8d158c18881c119347d161c1"
+    sha256 cellar: :any, x86_64_linux:      "e46603bb79bc7aee305120bf1759c4690ba3409fa9e7376f6bb25f05c1f2cb00"
   end
 
   depends_on "meson" => :build
