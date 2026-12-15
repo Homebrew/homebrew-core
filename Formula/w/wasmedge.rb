@@ -1,18 +1,18 @@
 class Wasmedge < Formula
   desc "Lightweight, high-performance, and extensible WebAssembly runtime"
   homepage "https://WasmEdge.org/"
-  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.1/WasmEdge-0.18.1-src.tar.gz"
-  sha256 "589031c828628fbae8576e9d6ef497ac9888bca964dacacaa79ad9c82f9538bc"
+  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.2/WasmEdge-0.18.2-src.tar.gz"
+  sha256 "952fa2b46225c44e5f41791f8b1341b93fe363c866e71a4ea0f7dfe052a73d8c"
   license "Apache-2.0"
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0e19e76e1b3e3fab2294dd7ddff8ad0b4d9e2f2ed90ebc571b9b9e31ee76dc10"
-    sha256 cellar: :any, arm64_golden_gate: "4dcf520433551e0c49e882da26ff2d8f0c0197862e28f01e3c7613d65b0eb4a7"
-    sha256 cellar: :any, arm64_tahoe:       "6ed658695e864cf2ca874c2e08f3130c7193c2f38a921595060f404d5b142962"
-    sha256 cellar: :any, arm64_sequoia:     "7760b67945473079962c1e35d305360e4797d3fd5dd2ccfe8cc4a7c12adce26e"
-    sha256 cellar: :any, arm64_linux:       "ab078226432d57bfbbc116ed79534dace8daef2bbc412a4c45cb8dc9bd83236b"
-    sha256 cellar: :any, x86_64_linux:      "ac67af200dda09762b4e099a568409581e57246e2e615c75d327618e97b7f158"
+    manifest_sha256 "8ce703a5ae2f7447cd8db63fead625f523927310c7c0515ac010994539215c70"
+    sha256 cellar: :any, arm64_golden_gate: "9aa52d0328de9c912369650d24e0b1c8993b8a9aa8ca8b71cfe6ed0dbabd49c4"
+    sha256 cellar: :any, arm64_tahoe:       "1c748664b57377bb01edcfd9e5afc2b037c36f751567316b08521fec22ae3f21"
+    sha256 cellar: :any, arm64_sequoia:     "23211d25b15bb378aaf2845f887606c6393e69c3a7eaf94042d812c2a65e70bb"
+    sha256 cellar: :any, arm64_linux:       "9704a8d5893d1a078a694156a8e05bd41645759cf1b30de7fb82d4ad1abf39e2"
+    sha256 cellar: :any, x86_64_linux:      "12b39c519142187f8c86a9a720fc669b3576f13f59c7615d64dac9fdb74a4aa6"
   end
 
   depends_on "cmake" => :build
