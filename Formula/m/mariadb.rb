@@ -4,6 +4,7 @@ class Mariadb < Formula
   url "https://archive.mariadb.org/mariadb-13.1.2/source/mariadb-13.1.2.tar.gz"
   sha256 "097bf3b7692ebbe8106a854af4ada1f4ecb0759c93ebd946b536fe9ef78eaa7a"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://downloads.mariadb.org/rest-api/mariadb/all-releases/?olderReleases=false"
@@ -75,8 +76,12 @@ class Mariadb < Formula
     # be overridden by calling --basedir= when calling.
     inreplace "scripts/mysql_install_db.sh" do |s|
       s.change_make_var! "basedir", "\"#{prefix}\""
-      s.change_make_var! "ldata", "\"#{var}/mysql\""
+      s.change_make_var! "ldata", "\"#{var}/mariadb\""
     end
+
+    # Avoid overwriting the live config, our own default is installed below
+    inreplace "support-files/CMakeLists.txt", "rpm/my.cnf DESTINATION ${INSTALL_SYSCONFDIR}",
+                                              "rpm/my.cnf DESTINATION ${INSTALL_DOCDIR}"
 
     # Use brew groonga
     rm_r "storage/mroonga/vendor/groonga"
@@ -85,7 +90,7 @@ class Mariadb < Formula
 
     # -DINSTALL_* are relative to prefix
     args = %W[
-      -DMYSQL_DATADIR=#{var}/mysql
+      -DMYSQL_DATADIR=#{var}/mariadb
       -DINSTALL_INCLUDEDIR=include/mysql
       -DINSTALL_MANDIR=share/man
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -99,6 +104,7 @@ class Mariadb < Formula
       -DDEFAULT_CHARSET=utf8mb4
       -DDEFAULT_COLLATION=utf8mb4_general_ci
       -DINSTALL_SYSCONFDIR=#{etc}
+      -DDEFAULT_SYSCONFDIR=#{etc}/mariadb
       -DCOMPILATION_COMMENT=#{tap.user}
     ]
 
@@ -112,11 +118,8 @@ class Mariadb < Formula
     system "cmake", "--build", "_build"
     system "cmake", "--install", "_build"
 
-    # Fix my.cnf to point to #{etc} instead of /etc
-    (etc/"my.cnf.d").mkpath
-    inreplace "#{etc}/my.cnf", "!includedir /etc/my.cnf.d",
-                               "!includedir #{etc}/my.cnf.d"
-    touch etc/"my.cnf.d/.homebrew_dont_prune_me"
+    (etc/"mariadb/my.cnf.d").mkpath
+    touch etc/"mariadb/my.cnf.d/.homebrew_dont_prune_me"
 
     # Save space
     rm_r(prefix/"mariadb-test")
@@ -150,18 +153,38 @@ class Mariadb < Formula
 
     # Install my.cnf that binds to 127.0.0.1 by default
     (buildpath/"my.cnf").write <<~EOS
-      # Default Homebrew MySQL server config
+      # Default Homebrew MariaDB server config
       [mysqld]
       # Only allow connections from localhost
       bind-address = 127.0.0.1
+
+      # Include *.cnf from the config directory
+      !includedir #{etc}/mariadb/my.cnf.d
     EOS
-    etc.install "my.cnf"
+    (etc/"mariadb").install "my.cnf"
   end
 
   post_install_steps do
-    # Make sure the var/mysql directory exists
-    # Don't initialize database, it clashes when testing other MySQL-like implementations.
-    init_data_dir "mysql", using: :mariadb, base: :var
+    # Stop using the shared data directory and config once they belong to MySQL.
+    if_path_exists "mysql/mysql.ibd", base: :var do
+      remove "mariadb", base: :var, symlink_target_contains: "var/mysql"
+      remove ["mariadb/my.cnf.d/all-interfaces.cnf", "mariadb/my.cnf.d/shared.cnf"], base: :etc
+    end
+    # Keep using the databases and config of installs that shared them with MySQL.
+    # Only a data directory that MariaDB has used contains both of these files.
+    unless_path_exists "mariadb", base: :var do
+      if_path_exists "mysql/aria_log_control", base: :var do
+        if_path_exists "mysql/mysql/user.frm", base: :var do
+          symlink "mysql", "mariadb", source_base: :var, target_base: :var
+          # They accepted remote connections unless the shared config, read after this one, says otherwise.
+          write_file "mariadb/my.cnf.d/all-interfaces.cnf", "[mysqld]\nbind-address = *\n", base: :etc
+          if_path_exists "my.cnf", base: :etc do
+            symlink "my.cnf", "mariadb/my.cnf.d/shared.cnf", source_base: :etc, target_base: :etc, overwrite: true
+          end
+        end
+      end
+    end
+    init_data_dir "mariadb", using: :mariadb, base: :var
   end
 
   def caveats
@@ -174,7 +197,7 @@ class Mariadb < Formula
   end
 
   service do
-    run [opt_bin/"mariadbd-safe", "--datadir=#{var}/mysql"]
+    run [opt_bin/"mariadbd-safe", "--datadir=#{var}/mariadb"]
     keep_alive true
     working_dir var
   end
