@@ -2,13 +2,12 @@ class Grpc < Formula
   desc "Next generation open source RPC library and framework"
   homepage "https://grpc.io/"
   license "Apache-2.0"
-  revision 1
   compatibility_version 8
   head "https://github.com/grpc/grpc.git", branch: "master"
 
   stable do
-    url "https://github.com/grpc/grpc/archive/refs/tags/v1.86.0.tar.gz"
-    sha256 "03d350c8823a82a01612032a564a98d98bf20755d66dbc23107a853c5517cf32"
+    url "https://github.com/grpc/grpc/archive/refs/tags/v1.86.1.tar.gz"
+    sha256 "b53ea98ecd8f5faeb0243aa51e9890ebe2e3350c7c1fbb32b5704cea08d95f29"
 
     resource "grpc-proto" do
       url "https://github.com/grpc/grpc-proto/archive/dd549fc4ed04b60b0fdd3866b82ef0a7c87c6e4f.tar.gz"
@@ -36,12 +35,12 @@ class Grpc < Formula
   end
 
   bottle do
-    manifest_sha256 "db55743450ada345e3fdd8b7d137d500a21117fcc64b6256cd59c32e846bea40"
-    sha256 cellar: :any, arm64_golden_gate: "6f0614e00011761b5a3da13e64fe0e1a595bc4e304e205f9ec65f27598df29d8"
-    sha256 cellar: :any, arm64_tahoe:       "84c7051ebf4d8e06550f39bc0ebbfdcc806d9e1c7d4687b4ef063e1b71ff216e"
-    sha256 cellar: :any, arm64_sequoia:     "4429f5af548ca103986c480822418f60c67659b8228bda5ddc85ac58b820a2e6"
-    sha256               arm64_linux:       "7eb5005748db6b47004957a9747d368b8c6da45a69b809721efaff9bbdee7af7"
-    sha256               x86_64_linux:      "b20c1e04486d923c8263f39cf9744f23a1b4bf3cb722f49211e093c9a9e0d134"
+    manifest_sha256 "b3d976dba3da15decab7bcbac9cc6a3708731884e4074c5165306ff92118ed19"
+    sha256 cellar: :any, arm64_golden_gate: "ffca07d69a07e6d71864145527fa21a909bf7bccf74900302ede0e958f741bac"
+    sha256 cellar: :any, arm64_tahoe:       "27a76b93cacf604cf0fe3af7d1050463f0e2947dc7c78653da29e65266567188"
+    sha256 cellar: :any, arm64_sequoia:     "75ecef8191fedbfac4bca89f7b5850556e445649b899aa71d258af251a80dcf5"
+    sha256               arm64_linux:       "8be1e1350a3f79a52165680d98c3aae7e39ccbdedd46921225c6c34671632877"
+    sha256               x86_64_linux:      "2c5afdfd66c9776423a60e84729bcc3f3b8a1b43aee91b86f92a54fdaded721b"
   end
 
   depends_on "cmake" => :build
