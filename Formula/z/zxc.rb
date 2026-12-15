@@ -1,8 +1,8 @@
 class Zxc < Formula
   desc "High-performance asymmetric lossless compression library"
   homepage "https://github.com/hellobertrand/zxc"
-  url "https://github.com/hellobertrand/zxc/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "8d2e7dde310624a67c14247c21b0188bffc0a8041e012888d9dd7adac45e66aa"
+  url "https://github.com/hellobertrand/zxc/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "d3a711094930c06baa2a459b4f64dc0afaf88b459d31bdbfc5fd4b102a945d85"
   license "BSD-3-Clause"
   head "https://github.com/hellobertrand/zxc.git", branch: "main"
 
