@@ -1,8 +1,8 @@
 class MercuryCli < Formula
   desc "CLI interface for Mercury banking"
   homepage "https://github.com/MercuryTechnologies/mercury-cli"
-  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.15.2.tar.gz"
-  sha256 "5d078906e18c9eb57252396636a8689d7ecd16bd10bf541d8aa4972ad695f10e"
+  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.17.0.tar.gz"
+  sha256 "f8e5c9df4eff99b92549871d90e23df74a7d6824785c65f51d78ef4ab2de2136"
   license "Apache-2.0"
 
   bottle do
