@@ -4,6 +4,7 @@ class RocqMicromegaPlugin < Formula
   url "https://github.com/rocq-community/micromega-plugin/archive/refs/tags/v1.1.2.tar.gz"
   sha256 "329fa0bf74a353deca8c0443b4a143f9072430e2c72e6f2c9136631f1ebe537f"
   license "LGPL-2.1-only"
+  revision 1
   compatibility_version 2
 
   livecheck do
