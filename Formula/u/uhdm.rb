@@ -10,12 +10,12 @@ class Uhdm < Formula
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    manifest_sha256 "43a317069bf32b70e28f114bbfd985464865a1290e12412dae08f3bf3d40c9b2"
-    sha256 cellar: :any, arm64_golden_gate: "f8f7f9f80e08c1f0cca71aa756783a719b6b0ec3119431ed4c1a7526d89f3005"
-    sha256 cellar: :any, arm64_tahoe:       "67a5070e9ea3ec6cfce3d79befa4ea9c629b3193ba13f66b12068c92cbdb569e"
-    sha256 cellar: :any, arm64_sequoia:     "d0d3505efb418a7b8ff5ae2e86518cde185c1b2e6e53adac84d15dac62f5cb4a"
-    sha256 cellar: :any, arm64_linux:       "3ce5a895d0c87b4b4c01521f3c92fb2e639ef4d9999cff358bcf28b9e656de5c"
-    sha256 cellar: :any, x86_64_linux:      "92ba5fbf1c93903735f99d32c82074dedb01978a1a0065a944118f50b873eeaa"
+    manifest_sha256 "f1fe92d852e95a5bfee3c929349ff5cfc973e35e03392ef9d73def75bc6b274d"
+    sha256 cellar: :any, arm64_golden_gate: "e7447c4a400ba19cd969d7a224d55e66114ac0830f40c29fabeb6f8a966d6ec6"
+    sha256 cellar: :any, arm64_tahoe:       "d5dc25bc5ff3677a5c79665198f99d589115afe46a849004556c34229e69750a"
+    sha256 cellar: :any, arm64_sequoia:     "ee5b1371051be4f5ed0fe10098bc98aed0a5ae579a038ede751dc0aa816c1469"
+    sha256 cellar: :any, arm64_linux:       "a72f3eed1dd8a77450bf1a6ae1bc8a08e9703f957ef849912a2fd6d088ba2b99"
+    sha256 cellar: :any, x86_64_linux:      "37370d898ac3f0da5a6fb29bd76f6670aac68a92b6851e70217e344606bc3a36"
   end
 
   depends_on "cmake" => :build
