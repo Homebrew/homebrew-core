@@ -13,12 +13,12 @@ class Keploy < Formula
   end
 
   bottle do
-    manifest_sha256 "0a03c3df6bc2a987eddb7e33dfd3ffa72d5e40a89f16a9f3fc1706a7e0fc6d76"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d79d6cd673737f29044c0505b2782bb317464096fbc0bd0af7ff56d95b3a5b18"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d79d6cd673737f29044c0505b2782bb317464096fbc0bd0af7ff56d95b3a5b18"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d79d6cd673737f29044c0505b2782bb317464096fbc0bd0af7ff56d95b3a5b18"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "68bd7bdb2dc1cf8c4efbaff6d510f58cd2f769ec3c0e7ed90fcfc91e61dea348"
-    sha256 cellar: :any,                 x86_64_linux:      "9b3c7a2f91fcf94a15d510f40fe3823caa26b441fe82657d9d24875f2d6d42ca"
+    manifest_sha256 "b39fae67eddd18ae4b4b64c332c05e72c352f81bc25effdfa44a336ac8daf362"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac3babdab02e0f6a401a077fd1b9602d4d01ee6b708f9d01d62b52d293f31c4e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac3babdab02e0f6a401a077fd1b9602d4d01ee6b708f9d01d62b52d293f31c4e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac3babdab02e0f6a401a077fd1b9602d4d01ee6b708f9d01d62b52d293f31c4e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "65aaf9bd4de7f10b41b3ade31efa6e61adede78a0b30a2e6feb91bb917d367b3"
+    sha256 cellar: :any,                 x86_64_linux:      "80e0457c6a4ad08b406d61e5c81fcc04f4272ceca05425d5d12099295f99567f"
   end
 
   depends_on "go" => :build
