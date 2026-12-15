@@ -25,6 +25,8 @@ class Libjwt < Formula
   depends_on "jansson"
   depends_on "openssl@4"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
