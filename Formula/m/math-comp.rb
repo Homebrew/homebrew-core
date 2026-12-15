@@ -23,6 +23,8 @@ class MathComp < Formula
   depends_on "rocq-elpi"
   depends_on "rocq-micromega-plugin"
 
+  deny_network_access!
+
   def install
     ENV["OCAMLFIND_CONF"] = formula_opt_libexec("rocq-elpi")/"lib/findlib.conf"
     ENV.prepend_path "OCAMLPATH", formula_opt_lib("rocq-micromega-plugin")/"ocaml"
