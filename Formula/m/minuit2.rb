@@ -1,8 +1,8 @@
 class Minuit2 < Formula
   desc "Physics analysis tool for function minimization"
   homepage "https://root.cern.ch/doc/master/Minuit2Page.html"
-  url "https://root.cern.ch/download/root_v6.42.00.source.tar.gz"
-  sha256 "9649ad16d5773bd05199eb5e3cca1580847a30c959e3e68c3717b471c154c4b2"
+  url "https://root.cern.ch/download/root_v6.42.02.source.tar.gz"
+  sha256 "84d504194a60e1261ef268a28ade03b87ba25492695b781f91a3a2f5ef1522bd"
   license "LGPL-2.1-or-later"
   head "https://github.com/root-project/root.git", branch: "master"
 
