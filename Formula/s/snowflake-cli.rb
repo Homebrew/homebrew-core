@@ -322,6 +322,8 @@ class SnowflakeCli < Formula
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
 
+  allow_network_access! :build
+
   def install
     without = %w[snowflake-snowpark-python]
     without += %w[jeepney secretstorage] unless OS.linux?
