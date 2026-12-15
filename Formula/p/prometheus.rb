@@ -22,34 +22,43 @@ class Prometheus < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "55170e1a837ef8d5ee082e1f49f161e56ee8365fd465e2d5b6cab8f56005d7ac"
   end
 
-  depends_on "gnu-tar" => :build
   depends_on "go" => :build
   depends_on "node" => :build
   depends_on "pnpm" => :build
 
+  resource "promu" do
+    url "https://github.com/prometheus/promu/archive/refs/tags/v0.20.0.tar.gz"
+    sha256 "2d2cfa1dbd56234580883c6bfc38b512a8795d67d3c5f2a15bf55c459dd9f21e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/prometheus/prometheus/refs/tags/v#{LATEST_VERSION}/Makefile.common"
+      regex(/PROMU_VERSION[ \t]*[?+:!]?=[ \t]*v?(\d+(?:\.\d+)+)/i)
+    end
+  end
+
   deny_network_access!
 
   def fetch
-    ENV.prepend_path "PATH", formula_opt_libexec("node")/"bin"
+    ENV["pnpm_config_pm_on_fail"] = "ignore"
+    ENV["CI"] ||= "1" # make sure non-CI builds use --frozen-lockfile
 
+    resource("promu").stage do
+      system "go", "mod", "download"
+    end
     system "go", "mod", "download"
-    # the npm-download half of `make assets`
     system "make", "ui-install"
-    # `make build` bootstraps promu at build time via a network download;
-    # install the pinned version into GOPATH/bin here instead
-    promu_version = File.read("Makefile.common")[/^PROMU_VERSION \?= (\S+)/, 1]
-    system "go", "install", "github.com/prometheus/promu@v#{promu_version}"
   end
 
   def install
+    resource("promu").stage do
+      system "go", "build", *std_go_args(output: buildpath/"promu")
+    end
+
     ENV.deparallelize
-    ENV.prepend_path "PATH", formula_opt_libexec("gnu-tar")/"gnubin"
-    ENV.prepend_path "PATH", formula_opt_libexec("node")/"bin"
-    mkdir_p buildpath/"src/github.com/prometheus"
-    ln_sf buildpath, buildpath/"src/github.com/prometheus/prometheus"
+    ENV["pnpm_config_pm_on_fail"] = "ignore"
 
     system "make", "ui-build"
-    system "make", "build"
+    system "make", "build", "PROMU=#{buildpath}/promu"
     bin.install %w[promtool prometheus]
 
     (bin/"prometheus_brew_services").write <<~BASH
