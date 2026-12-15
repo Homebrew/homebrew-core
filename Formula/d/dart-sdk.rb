@@ -2,8 +2,8 @@ class DartSdk < Formula
   desc "Dart Language SDK, including the VM, dart2js, core libraries, and more"
   homepage "https://dart.dev"
   url "https://github.com/dart-lang/sdk.git",
-      tag:      "3.14.3",
-      revision: "a1c36d80a694895d4174b7229251261d7d524d2d"
+      tag:      "3.14.4",
+      revision: "d3a238dfe09ec01d7a421364e6bca21e8d677ad3"
   license "BSD-3-Clause"
   compatibility_version 4
 
@@ -13,12 +13,12 @@ class DartSdk < Formula
   end
 
   bottle do
-    manifest_sha256 "056abd02531760f9339a0ec710f3502e4b9bbfa9268ffe374621c604cbed685b"
-    sha256 cellar: :any, arm64_golden_gate: "9ed59d67d50ed94aa811eb0c1d55b3d112cc9da620a858c44109bb4a81d7e6f3"
-    sha256 cellar: :any, arm64_tahoe:       "b0a00900d5082d80336bd18b12dbe26149dc21d3ef3ed19b374246153fb1d39d"
-    sha256 cellar: :any, arm64_sequoia:     "bb5cad671def284ac3b346db77496324cb8014fd8acf444b4b2e92447c71dd1d"
-    sha256 cellar: :any, arm64_linux:       "6bf20cfe5e489e030c8a0c735ec33920cf2eeaca6e8ef96fd5b25d335b63b254"
-    sha256 cellar: :any, x86_64_linux:      "6b50fa6eb5b957f11dfb46df2372bcf27ca4d91bf182cf3fafad3be5a5ea1ac4"
+    manifest_sha256 "476097b81fd037faa819ffca17158495cd91be04f0b31f963925ccbcf0bdef10"
+    sha256 cellar: :any, arm64_golden_gate: "beeba9504a4aa2db2d1827e864dfe9a7b4f692d4c9383fd4323f2703ebbd66ff"
+    sha256 cellar: :any, arm64_tahoe:       "bd3165cfec40d794f907539a93c1b9ddd8840253a40ce21e963634ede467027b"
+    sha256 cellar: :any, arm64_sequoia:     "68c78a88fb2b72dfb864919d7b57fa3ee4dc9513893c6607edd8b331f8fb0a1a"
+    sha256 cellar: :any, arm64_linux:       "fb95ec7a53b98532a11785b371249e44dcc8d209c1b019d615c639942809b3c0"
+    sha256 cellar: :any, x86_64_linux:      "84255afd8184e2e01fd6dcf2413e2006088af31437c04e09e5d1e1c20e398202"
   end
 
   depends_on "ninja" => :build
@@ -35,8 +35,8 @@ class DartSdk < Formula
   # always pull the latest commit from https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main
   resource "depot-tools" do
     url "https://chromium.googlesource.com/chromium/tools/depot_tools.git",
-        revision: "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
-    version "ef300f0110c296bf8fe1ca5875f8880c8a69bad1"
+        revision: "85d0a225084de9575bd1ae560bd94f313c6dc4db"
+    version "85d0a225084de9575bd1ae560bd94f313c6dc4db"
 
     livecheck do
       url "https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/refs/heads/main?format=JSON"
