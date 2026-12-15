@@ -1,10 +1,9 @@
 class Tsduck < Formula
   desc "MPEG Transport Stream Toolkit"
   homepage "https://tsduck.io/"
-  url "https://github.com/tsduck/tsduck/archive/refs/tags/v3.45-4798.tar.gz"
-  sha256 "a35845430fff1385cf1cda9645bbfd0ec887ed440137fc6c26863c624c24eb63"
+  url "https://github.com/tsduck/tsduck/archive/refs/tags/v3.46-5001.tar.gz"
+  sha256 "17be97da3e64d7777bdb25927930eedb502865163d70bc2cbe83074f01a7ffcf"
   license "BSD-2-Clause"
-  revision 1
   head "https://github.com/tsduck/tsduck.git", branch: "master"
 
   # There can be a notable gap between when a version is tagged and a
