@@ -7,12 +7,12 @@ class Llmfit < Formula
   head "https://github.com/AlexsJones/llmfit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "378f67bddb54c595e6273965f50242efed2b1694780a7e222bdf11f9edc6a63a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a366a9412040dcce63ce7aee6f6eaeb97db60e2f09588ba72e14f666eff750b0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d3c6bb0562db2cecea6e56fa3124de38b1d627c3c6af0f75d8881d7178d825d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d24c6fc54c7b43a441af4e371c37a651aec5ac84b648d66cb7698ce473758b9"
-    sha256 cellar: :any,                 arm64_linux:       "4e2ddd28a30085aa350587546c6b4cbf7525012f77a86a903bcf17969081a3b0"
-    sha256 cellar: :any,                 x86_64_linux:      "ad1dd623ab928c4b6fb7719506f450c192a2b7693d2a4adf54dcc23d4ceb6be8"
+    manifest_sha256 "e4fbac37e09b911fbba27a3a27c22e60bc99518cf2d40123e3e86dcaf4bc4df4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b3a5c773eeeb155c6a0ad1877a081c0b9c171b12122a553f2eb91d36fb422d3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c594d5a2666f3f5ba69732dc8865bba55d2e5e877774850d231c508e0c5b8a4e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "db8100356fece07f3b4269df3ff7d822c11250f3ab62f7b7eec2e4cb4d82f71f"
+    sha256 cellar: :any,                 arm64_linux:       "18890024cc9735d9b038d1d9d3818926dced6107237812ea438493fadb0b89bc"
+    sha256 cellar: :any,                 x86_64_linux:      "8eb4908878400113178851cb872a998813ae01a117b1af814cbafdc2da779616"
   end
 
   depends_on "rust" => :build
