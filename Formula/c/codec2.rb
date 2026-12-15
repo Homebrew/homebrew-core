@@ -2,8 +2,8 @@ class Codec2 < Formula
   desc "Open source speech codec"
   homepage "https://github.com/drowe67/codec2"
   # Linked from https://freedv.org/
-  url "https://github.com/drowe67/codec2/archive/refs/tags/1.2.0.tar.gz"
-  sha256 "cbccae52b2c2ecc5d2757e407da567eb681241ff8dadce39d779a7219dbcf449"
+  url "https://github.com/drowe67/codec2/archive/refs/tags/1.3.0.tar.gz"
+  sha256 "dce41072b0ae047c2037bdbeb5237e9ca7a7ac2738723a20f8f872f052123ff5"
   license "LGPL-2.1-only"
 
   livecheck do
@@ -31,15 +31,6 @@ class Codec2 < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
-
-  # Fix include dirs in codec2.pc so `#include <codec2/version.h>` in codec2.h resolves
-  # when the prefix is not on the default include path (e.g. /opt/homebrew)
-  patch do
-    url "https://github.com/drowe67/codec2/commit/8241e30b7ca8784cfac6450b5c84c5b8722c53d5.patch?full_index=1"
-    sha256 "e80197819d2168ab88aa455f406d24274bd2e79a42488dce44a754ecdcd79665"
-    type :backport
-    resolves "https://github.com/drowe67/codec2/pull/49"
-  end
 
   deny_network_access!
 
