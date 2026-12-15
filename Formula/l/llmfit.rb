@@ -1,8 +1,8 @@
 class Llmfit < Formula
   desc "Find what models run on your hardware"
   homepage "https://github.com/AlexsJones/llmfit"
-  url "https://static.crates.io/crates/llmfit/llmfit-1.1.24.crate"
-  sha256 "877494d1b165090b1cfc19cfb4cc02008761fb7fe6d00297d550ea9d7439f62a"
+  url "https://static.crates.io/crates/llmfit/llmfit-1.1.25.crate"
+  sha256 "041395cf73615f8c4df2546e508604cb2da109e70f0c828dc7292fe47a582a7b"
   license "MIT"
   head "https://github.com/AlexsJones/llmfit.git", branch: "main"
 
