@@ -41,6 +41,8 @@ class Flang < Formula
     cause "needs 2x or more memory to build: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=119705"
   end
 
+  deny_network_access!
+
   def install
     llvm = Formula["llvm"]
     resource_dir = Pathname(Utils.safe_popen_read(llvm.opt_bin/"clang", "-print-resource-dir").chomp)
