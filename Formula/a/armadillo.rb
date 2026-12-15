@@ -1,8 +1,8 @@
 class Armadillo < Formula
   desc "C++ linear algebra library"
   homepage "https://arma.sourceforge.net/"
-  url "https://downloads.sourceforge.net/project/arma/armadillo-15.8.0.tar.xz"
-  sha256 "84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880"
+  url "https://downloads.sourceforge.net/project/arma/armadillo-15.8.1.tar.xz"
+  sha256 "16f3248cb9c6479ee99e0e7e8e50a1b2f9597b1a0a7190861a7552b8516263a2"
   license "Apache-2.0"
   compatibility_version 1
 
