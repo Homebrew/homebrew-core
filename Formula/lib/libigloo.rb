@@ -4,6 +4,7 @@ class Libigloo < Formula
   url "https://downloads.xiph.org/releases/igloo/libigloo-0.9.5.tar.gz"
   sha256 "ea22e9119f7a2188810f99100c5155c6762d4595ae213b9ac29e69b4f0b87289"
   license "LGPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url "https://icecast.org/download/"
