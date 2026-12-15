@@ -10,6 +10,9 @@ class SalesforceMcp < Formula
     sha256 cellar: :any_skip_relocation, all: "2c4efba20a8ae240b9387c3f9f0c25cdf0fdd3a7702b9f46aeadab882671070d"
   end
 
+  deprecate! date: "2026-12-15", because: :repo_archived
+  disable! date: "2027-12-15", because: :repo_archived
+
   depends_on "node"
 
   allow_network_access! :build
