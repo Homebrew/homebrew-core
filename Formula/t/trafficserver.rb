@@ -1,9 +1,9 @@
 class Trafficserver < Formula
   desc "HTTP/1.1 and HTTP/2 compliant caching proxy server"
   homepage "https://trafficserver.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=trafficserver/trafficserver-10.2.1.tar.bz2"
-  mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.1.tar.bz2"
-  sha256 "352957dc55cab2dd9accfa6b02f1c827109a6b6bb34607381743dbfb8de3b87f"
+  url "https://www.apache.org/dyn/closer.lua?path=trafficserver/trafficserver-10.2.2.tar.bz2"
+  mirror "https://archive.apache.org/dist/trafficserver/trafficserver-10.2.2.tar.bz2"
+  sha256 "f4be2b5cd49d50414d520e64b4aa6695a1d5be3ab9f1c115d1bc88c78afabe9d"
   license "Apache-2.0"
   head "https://github.com/apache/trafficserver.git", branch: "master"
 
