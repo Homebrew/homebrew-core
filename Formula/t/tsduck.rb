@@ -16,25 +16,27 @@ class Tsduck < Formula
   end
 
   bottle do
-    manifest_sha256 "4777e37f78df1caed2b1e631bf167f71a96034f6de2f212780e2128f4e98cd58"
-    sha256 cellar: :any, arm64_golden_gate: "cf0b8da2ee74f6a49fdb897df0ef3450721fa9aa0a183a0c7db5e49298fcfa5f"
-    sha256 cellar: :any, arm64_tahoe:       "ec170983665d3a859b580876a097ccb16cbe75a67eb07c2c3463b35130857d73"
-    sha256 cellar: :any, arm64_sequoia:     "57c717e68f1f3106fd96fd9eafff95d2cf4a8d5fc63b66e91f10f9ccea84fc81"
-    sha256 cellar: :any, arm64_linux:       "cf278e06045b0aac6bf71d175a790e1ff54d8cc3749439ac892af8fb6694bbca"
-    sha256 cellar: :any, x86_64_linux:      "be98d61acfb81f2f2924d0a59721c3c05093611374553dc722c4bf1eb2035550"
+    rebuild 1
+    manifest_sha256 "067aa81d7bfa265313fd303d77faf36a71f06657935d663be13accea757755d2"
+    sha256 cellar: :any, arm64_golden_gate: "6e827b0205e7b212136d10bca83a58b2817042799132820b9d309deb3290c781"
+    sha256 cellar: :any, arm64_tahoe:       "b4337910a518908f8f2eb91427cb5e1b9880f355ae744ccaa80de78e9735fda1"
+    sha256 cellar: :any, arm64_sequoia:     "8f19fd6167bb496f402aa0cd7df4e683f155b80e52785ec473eb377b9665b7bf"
+    sha256 cellar: :any, arm64_linux:       "f1a727b93ffa3a1c4164f9cd1254afe7f8231702a67022197318554d445b991c"
+    sha256 cellar: :any, x86_64_linux:      "46e5646aca85d514f3ff60cb782aff7f8777682aa2fd661d2cd595d637bd9e62"
   end
 
   depends_on "asciidoctor" => :build
   depends_on "dos2unix" => :build
   depends_on "openjdk" => :build
   depends_on "qpdf" => :build
+  depends_on "curl"
   depends_on "librist"
   depends_on "libvatek"
   depends_on "openssl@4"
   depends_on "srt"
+  depends_on "zlib-ng-compat"
 
   uses_from_macos "python" => :build
-  uses_from_macos "curl"
   uses_from_macos "libedit"
   uses_from_macos "pcsc-lite"
 
@@ -42,10 +44,6 @@ class Tsduck < Formula
     depends_on "gnu-sed" => :build
     depends_on "llvm" => :build if DevelopmentTools.clang_build_version <= 1599
     depends_on "make" => :build # needs make 4+
-  end
-
-  on_linux do
-    depends_on "zlib-ng-compat"
   end
 
   # Needs clang 16
