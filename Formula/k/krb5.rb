@@ -1,9 +1,9 @@
 class Krb5 < Formula
   desc "Network authentication protocol"
   homepage "https://web.mit.edu/kerberos/"
-  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.3.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/krb5-1.22.3.tar.gz"
-  sha256 "fe90af8441ad9fa9b064b8e53077cefb782a96f8a68276b031dc54af1789ff0b"
+  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.4.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/krb5-1.22.4.tar.gz"
+  sha256 "f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d"
   # From Fedora: https://src.fedoraproject.org/rpms/krb5/blob/rawhide/f/krb5.spec
   license all_of: [
     "BSD-2-Clause",
@@ -33,12 +33,12 @@ class Krb5 < Formula
   end
 
   bottle do
-    manifest_sha256 "ce4ade40ec55c760633f8ef9fdc035cbb5861b4260d857e63bbb7f615bb6430a"
-    sha256 arm64_golden_gate: "9ee71115230780fcf77473cbe412f3abea1b7ec672b0d9c34c70b59d39902dbc"
-    sha256 arm64_tahoe:       "4827d11086d9f6d699be5403572eb6e9fbef3699c2f8c7001947eb78f2d6b384"
-    sha256 arm64_sequoia:     "465873b2f5bb5751fc01e086648cb54fc30a4b975e3bc00e393e00e763931015"
-    sha256 arm64_linux:       "aa9e5353cb1afed5c356c3741005707f7658ba5062f8cdbe3f094cce09af5a08"
-    sha256 x86_64_linux:      "6bea50f9570bb1e8e9fb3d9e8a2eab31c5ee01edb700b347e63679e0659ee61b"
+    manifest_sha256 "ec769b4eed58502865fbcaca6c6363da94b88e025ace9c94272a1df180371bd3"
+    sha256 arm64_golden_gate: "1cf1044ff64af758d10481e8b8493f4644ed617873c0aff8713f4d46b2784d25"
+    sha256 arm64_tahoe:       "a9eaa8f6695ca427547fe21f2e5e9d538d99c79b62474b0e5b37c5616d2c6a53"
+    sha256 arm64_sequoia:     "cfed38fb8d3610cf15bfd96f9a7a6de64f899af16c97ab49a34e2f0d82bb8116"
+    sha256 arm64_linux:       "8ce5df58627369f02f03f46e52d6bb624622ceec1f70150f28cbb6087d51cfc0"
+    sha256 x86_64_linux:      "59fd585fd9f41e6488adc827d99478ba831bb9e19cfa74a99a5f6af999309fca"
   end
 
   keg_only :provided_by_macos
@@ -55,10 +55,6 @@ class Krb5 < Formula
 
   def install
     cd "src" do
-      # libgssrpc calls secure_getenv, which falls back to k5_secure_getenv
-      # from libkrb5support where libc lacks it (e.g. macOS).
-      inreplace "lib/rpc/Makefile.in", "-lk5crypto $(COM_ERR_LIB)", "-lk5crypto $(SUPPORT_LIB) $(COM_ERR_LIB)"
-
       # OpenSSL 4.1 returns const pointers from X509_get_ext() and X509_get_subject_name().
       inreplace "plugins/tls/k5tls/openssl.c" do |s|
         s.sub! "    X509_EXTENSION *san_ext;", "    const X509_EXTENSION *san_ext;"
