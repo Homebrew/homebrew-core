@@ -1,8 +1,8 @@
 class StripeMock < Formula
   desc "Mock HTTP server that responds like the real Stripe API"
   homepage "https://github.com/stripe/stripe-mock"
-  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.207.0.tar.gz"
-  sha256 "18e91e2028a1978798a6ebe9c49d70361f5647550127d5b5e86820c8c8bc695d"
+  url "https://github.com/stripe/stripe-mock/archive/refs/tags/v0.208.0.tar.gz"
+  sha256 "6b05d12072d8c375131fe63ebb877310535d16380a23ca46f23fd870677f7f9b"
   license "MIT"
 
   bottle do
