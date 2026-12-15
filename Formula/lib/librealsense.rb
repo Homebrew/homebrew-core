@@ -4,7 +4,8 @@ class Librealsense < Formula
   url "https://github.com/realsenseai/librealsense/archive/refs/tags/v2.59.2.tar.gz"
   sha256 "a41a1533795c582ea12ba652ac6fe7cb97eed08fe9c91ba4fefed5bc044bc88c"
   license "Apache-2.0"
-  compatibility_version 1
+  revision 1
+  compatibility_version 2
   head "https://github.com/realsenseai/librealsense.git", branch: "master"
 
   livecheck do
@@ -22,9 +23,11 @@ class Librealsense < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "nlohmann-json" => :build
   depends_on "pkgconf" => :build
   depends_on "glfw"
   depends_on "libusb"
+  depends_on "lz4"
 
   on_linux do
     depends_on "mesa"
@@ -32,15 +35,33 @@ class Librealsense < Formula
     depends_on "systemd"
   end
 
+  resource "fastcdr" do
+    url "https://github.com/eProsima/Fast-CDR/archive/refs/tags/v1.0.25.tar.gz"
+    sha256 "57c39a86aa852a7fd5c496bc6e18ffe097b8402fac070e2c3ecb601d804cc15d"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/realsenseai/librealsense/refs/tags/v#{LATEST_VERSION}/CMake/external_fastcdr.cmake"
+      regex(/--branch v?(\d+(?:\.\d+)+)/i)
+    end
+  end
+
+  deny_network_access!
+
   def install
+    (buildpath/"build/third-party/fastcdr").install resource("fastcdr")
+
+    # Disable rosbag2 which requires bundled copies of libdeflate, sqlite and yaml-cpp
     args = %W[
-      -DENABLE_CCACHE=OFF
+      -DBUILD_ROSBAG2=OFF
       -DBUILD_WITH_OPENMP=OFF
       -DCMAKE_CXX_STANDARD=17
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DCHECK_FOR_UPDATES=OFF
       -DENABLE_AI_ASSISTANT=OFF
+      -DENABLE_CCACHE=OFF
       -DENABLE_STATS=OFF
+      -DUSE_EXTERNAL_LZ4=ON
+      -DUSE_EXTERNAL_NLOHMANN_JSON=ON
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
