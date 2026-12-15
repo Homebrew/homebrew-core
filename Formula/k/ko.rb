@@ -1,20 +1,18 @@
 class Ko < Formula
   desc "Build and deploy Go applications on Kubernetes"
   homepage "https://ko.build"
-  url "https://github.com/ko-build/ko/archive/refs/tags/v0.19.1.tar.gz"
-  sha256 "7accc1f4ad074285086573b084387bef5871872ef16e3f292d5818a99e4feeae"
+  url "https://github.com/ko-build/ko/archive/refs/tags/v0.19.2.tar.gz"
+  sha256 "fd032016f8f121f39908302e9bb5bb5e2458c894ea8eb0aa9fc1a440c3ca4eb0"
   license "Apache-2.0"
   head "https://github.com/ko-build/ko.git", branch: "main"
 
   bottle do
-    manifest_sha256 "97fecdc4aff37fce6a50dfe4569cde82b98de7d881b8bda179f1c1b3845edc1e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "652f027b20eadffedadc5ec2cdacacaa80d27edf095f9fc250457d66046c0533"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dbde500ed751d4ff2c9e31c0253631653b527187d1dc6814a3d6f78d8eb38f90"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dbde500ed751d4ff2c9e31c0253631653b527187d1dc6814a3d6f78d8eb38f90"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "dbde500ed751d4ff2c9e31c0253631653b527187d1dc6814a3d6f78d8eb38f90"
-    sha256 cellar: :any_skip_relocation, sonoma:            "daed15d71cb650df58ab5d6aa8e3ee6a48499ac31560f3d3121bc3bea71d175d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3410988c67cb735edf75c617eb58a84970af090b22f9a0c305db2094fcb271a5"
-    sha256 cellar: :any,                 x86_64_linux:      "bde47c117e53e1b8fe0a955f83e07b77023f6b454366a64addc7f0a47cbff0a9"
+    manifest_sha256 "09838e64f1bd61394ad0f19d05985f0bfe38df0ae559a8e320836b791e735af2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ffad409129e124d55095772806ad88854da785f34b5089c8819196fbb620449"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ffad409129e124d55095772806ad88854da785f34b5089c8819196fbb620449"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ffad409129e124d55095772806ad88854da785f34b5089c8819196fbb620449"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "73e99055dc4940a6c82ad2dcfc344d336db94d2c3a13b575ebe612542400e7ef"
+    sha256 cellar: :any,                 x86_64_linux:      "a9ce80bc1da80d57462b4ab09cbce6b68c5c0bd542212ef69bf6c3dda77d4365"
   end
 
   depends_on "go" => :build
