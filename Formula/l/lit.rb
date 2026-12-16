@@ -1,8 +1,8 @@
 class Lit < Formula
   desc "Portable tool for LLVM- and Clang-style test suites"
   homepage "https://llvm.org"
-  url "https://files.pythonhosted.org/packages/7a/5c/b4615f7a73e941b991ed36be2173548ad1b5df16f64efa40bc7b6c046010/lit-23.1.7.tar.gz"
-  sha256 "05a631e3b5adb1a382847316d5b8ace013913cb07d7d9df6fc216e3ad126ea36"
+  url "https://files.pythonhosted.org/packages/ee/fa/454e3ed2547f23201c0fdac892d9a65f4599e13ecf8bea2807732f7540ee/lit-23.1.8.tar.gz"
+  sha256 "4cb9d28d25faf126725220b32fb2a80a308e9c75851f230ad13640caf4026304"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
