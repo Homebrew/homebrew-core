@@ -9,12 +9,12 @@ class Mcpm < Formula
   revision 7
 
   bottle do
-    manifest_sha256 "f7e840837e2e308e7d9ea88d431aedc0347384ab10424ec05acc6dac5b88c685"
-    sha256 cellar: :any, arm64_golden_gate: "b64fed8184ebc5e6b74b837e479fd26e624efb10a71367ff545007fd4908d592"
-    sha256 cellar: :any, arm64_tahoe:       "1a612100ad2ec24487774ad62d926af8cd3d3c2ce47b35c68ad7e37bfe723df1"
-    sha256 cellar: :any, arm64_sequoia:     "780c3045f8d9306e4aeb1eb19f7402b241c418546832288b9e6c4be138d020e3"
-    sha256 cellar: :any, arm64_linux:       "e01b77f50d4fad9c948da67c46f759f6d1a58f4301ed8254e9a72e086c22c989"
-    sha256 cellar: :any, x86_64_linux:      "9475ba7eb505d07a3513e79e86333e8598d0eabe73849f388d3b435db63cf127"
+    manifest_sha256 "e379d4543b021381a774bd96cd21af6880af73a32083e89b2e7622e1237e2d57"
+    sha256 cellar: :any, arm64_golden_gate: "6463b8ed293eb2c78968c952bbc18d52a4ec00c5708f853c94b528851f9bc474"
+    sha256 cellar: :any, arm64_tahoe:       "00625db918c02be8d2be3296f427fb508e6c0fe439e045d0b241b93b95740ce5"
+    sha256 cellar: :any, arm64_sequoia:     "e99889d90bef5a99c6fd34a0b261540948b573672f8ab0eca2673da65408e76c"
+    sha256 cellar: :any, arm64_linux:       "f14335807100e20167c1a824288bae1a2d1c218dafa67ec4a9f58aec84f2e972"
+    sha256 cellar: :any, x86_64_linux:      "39bacb5c80f0f93e991f9e5fdd4d52b6d2e69e0cc1ac2ba23082a575868f4e6b"
   end
 
   depends_on "cmake" => :build # for duckdb
