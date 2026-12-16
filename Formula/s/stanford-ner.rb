@@ -1,7 +1,8 @@
 class StanfordNer < Formula
   desc "Stanford NLP Group's implementation of a Named Entity Recognizer"
-  homepage "https://nlp.stanford.edu/software/CRF-NER.shtml"
+  homepage "https://stanfordnlp.github.io/CoreNLP/tools_crf_ner.html"
   url "https://nlp.stanford.edu/software/stanford-ner-4.2.0.zip"
+  mirror "https://distfiles.macports.org/stanford-ner/stanford-ner-4.2.0.zip"
   sha256 "06dd9f827106359bad90049c6952137502bc59ed40b9c88b448831b32cf55b2a"
   license "GPL-2.0-or-later"
 
@@ -21,6 +22,8 @@ class StanfordNer < Formula
   disable! date: "2027-11-22", because: :repo_removed, replacement_formula: "stanford-corenlp"
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]
