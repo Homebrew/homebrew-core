@@ -1,8 +1,8 @@
 class ScmManager < Formula
   desc "Manage Git, Mercurial, and Subversion repos over HTTP"
   homepage "https://www.scm-manager.org"
-  url "https://packages.scm-manager.org/repository/releases/sonia/scm/packaging/unix/3.12.5/unix-3.12.5.tar.gz"
-  sha256 "ae30bfcd743523c44e96d7398a4d9600519b2edf79cbde5361e852d203a41892"
+  url "https://packages.scm-manager.org/repository/releases/sonia/scm/packaging/unix/3.12.6/unix-3.12.6.tar.gz"
+  sha256 "7a57db86af23c6b38c0e50ee7cdf26d3d7d89cabf4a3c6115b0efd23c9ef5364"
   license all_of: ["Apache-2.0", "MIT"]
 
   livecheck do
@@ -11,8 +11,8 @@ class ScmManager < Formula
   end
 
   bottle do
-    manifest_sha256 "a1e4ea16ba4cc9cf94d4e3d4899760d280f0ebcdd528d938d97ab4612902374f"
-    sha256 cellar: :any_skip_relocation, all: "c470bef8630045c345effd741d8a565b721cbea706881da785ba62ce7b53635b"
+    manifest_sha256 "9c75382c9b6d473f937faef7bebfcd1922062711f75e3f343c04bab882c48d42"
+    sha256 cellar: :any_skip_relocation, all: "174620610429cdb888eec8506ca2faea81ebf160e4db6e4bcfb01ea6d097259d"
   end
 
   depends_on "jsvc"
