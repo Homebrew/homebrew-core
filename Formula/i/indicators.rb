@@ -17,9 +17,9 @@ class Indicators < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "207f64c9b223c49f49d21515cfa5c34d5e00f258c8e4e4f04210ca6abfa056b4"
-    sha256 cellar: :any_skip_relocation, all: "2322751e34abbf99f523edd2f22119089ce3ce2935ffc919e6ba6c2e2b6f72bc"
+    rebuild 2
+    manifest_sha256 "ccf32b3f070fc39f8fa746cda6e275c60127ebfac51889eaddc9aea0116d1610"
+    sha256 cellar: :any_skip_relocation, all: "c13c307278c092bb3b98d84a4c22591c31b8ddcd121b6abc244833661eed1302"
   end
 
   depends_on "cmake" => :build
