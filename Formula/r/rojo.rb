@@ -3,18 +3,18 @@ class Rojo < Formula
   homepage "https://rojo.space/"
   # pull from git tag to get submodules
   url "https://github.com/rojo-rbx/rojo.git",
-      tag:      "v7.7.1",
-      revision: "26b6cc6d83ef068d356aac689110ad89f3b05d65"
+      tag:      "v7.8.0",
+      revision: "588c7b82bd2c05a8935a787cc6050e5bfa1b434a"
   license "MPL-2.0"
   head "https://github.com/rojo-rbx/rojo.git", branch: "master"
 
   bottle do
-    manifest_sha256 "066a4573bf092a36de87e82e34f6df2c51155cb02aceb83d82e616c843ed5ede"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "335bf302d850ace9fca1dc84480124a422c2f7e893af892c796424ea4eb19099"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c28a338cb94280fa09eab56ba5e0aebb04c37e25f1fe9b7057f6a193f34b12d4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "32aa84cbdda37483593b3467a219728851956a9b55740ac0c2368d3de83d3872"
-    sha256 cellar: :any,                 arm64_linux:       "457e913a7ee6a13cfbe28f48a9e718ba50c5c3ecb67039ba5214c6cdcc7fe132"
-    sha256 cellar: :any,                 x86_64_linux:      "360c4db44167b1593191ab5129cba713fb2a5c12ba3cc5b963d49dfe848255d0"
+    manifest_sha256 "f2db4756b232704219815d39b35b1e4e4ca83631afd4d66676a121f5cb3c67ab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6228a79ecd48ebd7b76f6d7d5834e238f46c534711a5e1df17bd8f063a94bd4f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "541fde0047294d97726141bd2daa8448d677fc4490a9c7f5dd4b8633209afaa5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9e3adc51ee15abf6f3a94641c59d0973d97f363322da4cc183f1a2f8cc554e33"
+    sha256 cellar: :any,                 arm64_linux:       "fa05350e29f005b271dc99cec03ace4ae7af0dfcae1bcab8427db37b7a860df0"
+    sha256 cellar: :any,                 x86_64_linux:      "cb83dc84e5c30d36c1079fa8702c20f440cee5cf5e583d5aa44c65a137cda07a"
   end
 
   depends_on "pkgconf" => :build
