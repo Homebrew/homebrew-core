@@ -1,8 +1,8 @@
 class Elvis < Formula
   desc "Erlang Style Reviewer"
   homepage "https://github.com/inaka/elvis"
-  url "https://github.com/inaka/elvis/archive/refs/tags/6.0.0.tar.gz"
-  sha256 "ea0d3438062d94b686b375e98995584ed7b6b8863582f77b1966971299e400f4"
+  url "https://github.com/inaka/elvis/archive/refs/tags/6.0.1.tar.gz"
+  sha256 "f5df9d5dd9aac9830e7c3dd4a5f0fc3cbc519c139980b8b8dd4736433e98ffa1"
   license "Apache-2.0"
   head "https://github.com/inaka/elvis.git", branch: "master"
 
@@ -12,14 +12,12 @@ class Elvis < Formula
   end
 
   bottle do
-    manifest_sha256 "552e11d55d3523705d1f338a3de82154e780a29dd648b95733bc632888365106"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3873ba93be197fff38c4bbe6b2b19d3415e2f461981d80799594465b18e960ba"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7944f413096aaee873497e06a63b29efcc90d2a6a58d6a4e38cb26cb48bfa52f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "983206b5588ed463a0d0fcc6b30a65697fb61639ce1d920cf0a8cdaa0eee1a3b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "1c6b3a722fb62be43761a0eb24495fc76eb66f9b33a8bd875b8212b8b35b7abe"
-    sha256 cellar: :any_skip_relocation, sonoma:            "dde60b82cd915810d314b7534662b5641a2000e8078bb4b8f67c7ae851bebad5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6a71c3ad39225794ffe021b07aa06d50d2c0430d574fac02626cb6cedbf41a2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5311e07f8ea291a5210df67517e484beffc53b7a487a149a255c031d745fbc73"
+    manifest_sha256 "a959f5c1146a3e33c11857950c5189e01c4d957bfe8dfaf9f03dcd7ef0251a28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b9d53ec317b16e7562497d9fb21005bc5ce7e8e0c40e86b277fafaeff2d3fc3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f59b046b0749bb3821c26f500c2bcc5c7d09a2c437a109d24c3b1c75aa729c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "54dc47e7c8fc03c3f1008dd9d8d3a012f97830dff3cbe0ff14331e56db7bcdc8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c63de3451b3f3d84c35727d42b441647068fabc875ca8acdaf3c10d9112d4d9d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "eb72399dcf57f8731535501cfcd63413b652ff553612698be56364ec5e05ee55"
   end
 
   depends_on "rebar3" => :build
