@@ -1,8 +1,8 @@
 class Oras < Formula
   desc "OCI Registry As Storage"
   homepage "https://oras.land"
-  url "https://github.com/oras-project/oras/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "453bda1279b166eb6c2bd84b5995b952403c388ad8eb2f77a9f269011f69788b"
+  url "https://github.com/oras-project/oras/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "b5549183dbcbffd7f61df90e6aec852aaf0f4b7fc8e3af9e863be808998f6230"
   license "Apache-2.0"
   head "https://github.com/oras-project/oras.git", branch: "main"
 
