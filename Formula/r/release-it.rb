@@ -11,8 +11,8 @@ class ReleaseIt < Formula
   end
 
   bottle do
-    manifest_sha256 "c8fda4de7992a6e69e604bf50d03eab76b6c0b21288726c09ecf12b69a790dd3"
-    sha256 cellar: :any_skip_relocation, all: "e2cf0412c6bd1325fe7a32f8ccdc82c92080dd34d52ce0e4fa26a3770d42b991"
+    manifest_sha256 "53898ddce2c778e09c7c93fc76cc9f61030fe31500ac65f7edfe71746bd66f17"
+    sha256 cellar: :any_skip_relocation, all: "7751b9f663cdcff83d4c8b82bb0b55a43b2609d105ca5c9dc65bbad52c66f3ee"
   end
 
   depends_on "node"
