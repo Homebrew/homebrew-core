@@ -11,8 +11,8 @@ class Bind < Formula
   compatibility_version 1
 
   stable do
-    url "https://downloads.isc.org/isc/bind9/9.20.31/bind-9.20.31.tar.xz"
-    sha256 "9bfecd503ec79209d321053689c794da9f8dba993a24e9cd6bd7aa87cdf4122f"
+    url "https://downloads.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz"
+    sha256 "309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c"
 
     depends_on "readline" # TODO: Remove in 9.22
   end
