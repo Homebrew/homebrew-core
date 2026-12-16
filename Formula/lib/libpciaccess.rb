@@ -1,15 +1,15 @@
 class Libpciaccess < Formula
   desc "Generic PCI access library"
   homepage "https://www.x.org/"
-  url "https://www.x.org/pub/individual/lib/libpciaccess-0.19.tar.xz"
-  sha256 "3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43"
+  url "https://www.x.org/pub/individual/lib/libpciaccess-0.19.1.tar.xz"
+  sha256 "4fe577ca49bc019a6a7d2250ce17c1b9be50d8e3035959dd51f8c2cf900ebe49"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "aee8b082fd05ec969c15321f203bf58894a8a10162abd2633a7a28de1bcce547"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "1700b1d65d3a49ac94b93387a02771c27f6b799fdf1dced68a9440bb7731d995"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "0cce5ea337da65fd2e78188adbfaf895ed72fbef1efe0e3a62680777980ef592"
+    manifest_sha256 "e7e958bbbc0198b5d618dec0635aa38ddc2e96a6bd0b482a129c18d70b37e74c"
+    sha256 cellar: :any, arm64_linux:  "5198770553812ed2c37fbcadf98ff877aa826a828c04c39ec9eb4c3d5988ddcb"
+    sha256 cellar: :any, x86_64_linux: "f0b85f122ae314a9a67e2c7f4b5ef9233c1792729ef34737bd046c4d617422b7"
   end
 
   depends_on "meson" => :build
