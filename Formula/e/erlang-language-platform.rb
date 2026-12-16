@@ -19,7 +19,6 @@ class ErlangLanguagePlatform < Formula
 
   depends_on "rust" => :build
   depends_on "sbt" => :build
-  depends_on "scala" => :build
   depends_on "erlang"
   depends_on "openjdk"
   depends_on "rebar3"
@@ -41,12 +40,8 @@ class ErlangLanguagePlatform < Formula
     # Build ELP, using the generated artifacts
     ENV["ELP_EQWALIZER_PATH"] = buildpath/"eqwalizer.jar"
     ENV["EQWALIZER_DIR"] = "eqwalizer/eqwalizer_support"
-    # The manifest is a workspace manifest, there's nothing "installable"
-    build_args = ["build", "--release"]
-    system "cargo", *build_args, *std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
-    bin.install "target/release/elp"
+    system "cargo", "install", *std_cargo_args(path: "crates/elp")
     generate_completions_from_executable(bin/"elp", "generate-completions")
-    bin.env_script_all_files libexec, PATH: "#{formula_opt_bin("erlang")}:${PATH}"
   end
 
   test do
