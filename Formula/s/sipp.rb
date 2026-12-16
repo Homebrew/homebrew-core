@@ -2,8 +2,8 @@ class Sipp < Formula
   desc "Traffic generator for the SIP protocol"
   homepage "https://sipp.sourceforge.net/"
   url "https://github.com/SIPp/sipp.git",
-      tag:      "v3.8.0",
-      revision: "c44a9fe5a5896665b2c6a19bfd6190e10a9144e2"
+      tag:      "v3.8.1",
+      revision: "edf1cc7b1d66d16ea0d680e86ecd94acc97be82f"
   license "GPL-2.0-or-later"
 
   bottle do
