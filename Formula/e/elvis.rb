@@ -1,8 +1,8 @@
 class Elvis < Formula
   desc "Erlang Style Reviewer"
   homepage "https://github.com/inaka/elvis"
-  url "https://github.com/inaka/elvis/archive/refs/tags/6.0.0.tar.gz"
-  sha256 "ea0d3438062d94b686b375e98995584ed7b6b8863582f77b1966971299e400f4"
+  url "https://github.com/inaka/elvis/archive/refs/tags/6.0.1.tar.gz"
+  sha256 "f5df9d5dd9aac9830e7c3dd4a5f0fc3cbc519c139980b8b8dd4736433e98ffa1"
   license "Apache-2.0"
   head "https://github.com/inaka/elvis.git", branch: "master"
 
