@@ -1,18 +1,18 @@
 class Betterleaks < Formula
   desc "Secrets scanner built for configurability and speed"
   homepage "https://betterleaks.com"
-  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v2.0.2.tar.gz"
-  sha256 "104b7075027668f2f4da4d512fd359852f5469b210c50610185303e4c29db742"
+  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ed864ac46d9a660fdc2e5d1c71887aff337cf69fce283bd60ad8321ce46963e5"
   license "MIT"
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    manifest_sha256 "86d3a7def8474bc926fd10c5bdfa7539af003b9b62392bf3230d1752e5f15ef2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60e54567707e92da6a1d56ace3ae3cb0a90d1f743c3a2286151a8a5ec8828515"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60e54567707e92da6a1d56ace3ae3cb0a90d1f743c3a2286151a8a5ec8828515"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60e54567707e92da6a1d56ace3ae3cb0a90d1f743c3a2286151a8a5ec8828515"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0a8c639920926480d26313ec2fd80d79e45cd19753a05f1c8b6b8d22f08b4da2"
-    sha256 cellar: :any,                 x86_64_linux:      "4c811deaef5960ab860fac35749071b04c1d729e3b14b6218e8aaf64b9114daa"
+    manifest_sha256 "f5ce12749acdd9546384160d80db9bf85f8eaec20dd44b376353eb3648727d29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f956f7fd1744200d05b29fbce86d41ba9fc99f85d64ac6f712ea1add08724695"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f956f7fd1744200d05b29fbce86d41ba9fc99f85d64ac6f712ea1add08724695"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f956f7fd1744200d05b29fbce86d41ba9fc99f85d64ac6f712ea1add08724695"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0b87c0b506cfb7b399e27630d9703d04a9016f2ffd64e9d0ad51b516919a14b8"
+    sha256 cellar: :any,                 x86_64_linux:      "b4271449399971f4f11d8a84858f7aeaff0d278a16ccab7ea0bca2045adf4f79"
   end
 
   depends_on "go" => :build
