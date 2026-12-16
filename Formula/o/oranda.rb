@@ -29,13 +29,21 @@ class Oranda < Formula
   depends_on "rust" => :build
   depends_on "oniguruma"
 
+  deny_network_access!
+
+  def fetch
+    cd "oranda-css" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     ENV["RUSTONIG_SYSTEM_LIBONIG"] = "1"
 
     # TODO: Switch back to `ENV["ORANDA_USE_TAILWIND_BINARY"] = "1"`
     # Issue ref: https://github.com/axodotdev/oranda/issues/719
     cd "oranda-css" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 
