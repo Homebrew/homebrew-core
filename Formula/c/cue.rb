@@ -2,8 +2,8 @@ class Cue < Formula
   desc "Validate and define text-based and dynamic configuration"
   homepage "https://cuelang.org/"
   url "https://github.com/cue-lang/cue.git",
-      tag:      "v0.18.0",
-      revision: "81b90d2963ed1d60b99306e45507fe6d73f37bb5"
+      tag:      "v0.18.1",
+      revision: "b2415e82bb03a0c2aa857bd7fe414ed975027673"
   license "Apache-2.0"
   head "https://github.com/cue-lang/cue.git", branch: "master"
 
