@@ -1,8 +1,8 @@
 class Bbrew < Formula
   desc "TUI for managing Homebrew, Flatpak, and Mac App Store packages"
   homepage "https://bold-brew.com"
-  url "https://github.com/Valkyrie00/bold-brew/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "2e22f351e9726128746a3f2f8591e9d1a2f525cbe1aca6b0af6a20f6f909faec"
+  url "https://github.com/Valkyrie00/bold-brew/archive/refs/tags/v2.3.3.tar.gz"
+  sha256 "beb48a379568dc4fad21a0f069ca4b1470fa37322bde5d517a7b3065ec7f285e"
   license "MIT"
   head "https://github.com/Valkyrie00/bold-brew.git", branch: "main"
 
