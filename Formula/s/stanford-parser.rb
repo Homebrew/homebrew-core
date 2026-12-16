@@ -1,7 +1,8 @@
 class StanfordParser < Formula
   desc "Statistical NLP parser"
-  homepage "https://nlp.stanford.edu/software/lex-parser.shtml"
+  homepage "https://stanfordnlp.github.io/CoreNLP/tools_lex_parser.html"
   url "https://nlp.stanford.edu/software/stanford-parser-4.2.0.zip"
+  mirror "https://distfiles.macports.org/stanford-parser/stanford-parser-4.2.0.zip"
   sha256 "8c2110c78f7f82b66bcf91089a18e415669eda4346bbd9a6e3bc2bde63e5fed1"
   license "GPL-2.0-or-later"
 
@@ -16,7 +17,13 @@ class StanfordParser < Formula
     sha256 cellar: :any_skip_relocation, all: "699a16febb7fd2e483deaa44dee2fafbbe29d00343efe37d31d01d3b0fa14fe1"
   end
 
+  # Homepage and download are gone
+  deprecate! date: "2026-12-16", because: :repo_removed, replacement_formula: "stanford-corenlp"
+  disable! date: "2027-12-16", because: :repo_removed, replacement_formula: "stanford-corenlp"
+
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     libexec.install Dir["*"]
