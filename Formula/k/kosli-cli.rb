@@ -12,12 +12,12 @@ class KosliCli < Formula
   end
 
   bottle do
-    manifest_sha256 "a22b19751b82acf4dcac59dd3d9552fffc18f59c8481e95ee8248fa782546bc2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "daacb03536a2608ad7e2958a00585002581a9299710b53c54a437098e9c94da9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b88fbf0d1524dff264194bf732d281ffbfafe7cf078400d9cdbcded1e51e283"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "70e90e3cb2c47f9d4367ed6cc50c2d9a826900c7497a45cb42275fd721527390"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f5bb5fde3053417ebbd47b75d84aeb6a05d9cab609d16c7d903cab47ae29896e"
-    sha256 cellar: :any,                 x86_64_linux:      "24e9954b6c24b2cdc74294e43bdf7548b9d8190127411410dda27908daf647a5"
+    manifest_sha256 "a7b6a2c4aec80c3b999fa5ca5d2ecb07c5fd57e9c74b0cffb95076cbf1bf5a10"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29baa105cc5d0d97b86c21e39493db926682c646b8fe8224bfa2be5d226ab569"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "94eaa7c4d12efa67804060a48dd17f4857e7aaf4b0bc39e9cb101de318e44dcd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d546c87dd516a8fb7a3c1b32298b079f754457e922102033b1b9460fbfc3820"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d5073de4904f4e16f008c6720aee80a6167c0e3e1e4f2d56112a62e07a1ad9d"
+    sha256 cellar: :any,                 x86_64_linux:      "6700f314c63a7e74e9dce41fbc1d92274e1ebfa27bc36a45ba22a272fcd128fa"
   end
 
   depends_on "go" => :build
