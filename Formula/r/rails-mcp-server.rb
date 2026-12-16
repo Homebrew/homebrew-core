@@ -15,6 +15,9 @@ class RailsMcpServer < Formula
     sha256 cellar: :any, x86_64_linux:      "70134a42a55332f8477fa4e1f302df59351019a34303c300b18c9aaebe6c21e5"
   end
 
+  deprecate! date: "2026-12-16", because: :repo_archived
+  disable! date: "2026-12-16", because: :repo_archived
+
   depends_on "openssl@4"
   depends_on "ruby"
 
