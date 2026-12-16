@@ -1,8 +1,8 @@
 class Skm < Formula
   desc "Simple and powerful SSH keys manager"
   homepage "https://timothyye.github.io/skm"
-  url "https://github.com/TimothyYe/skm/archive/refs/tags/v0.9.4.tar.gz"
-  sha256 "07aab769c796f662b1f578be579085af9cd96ab494f293ecbbb8e0fd8155158a"
+  url "https://github.com/TimothyYe/skm/archive/refs/tags/v0.9.5.tar.gz"
+  sha256 "400d5ca7a0e4beb827aadc30f06ca5cda14ddc48bba1da9d92e87a1bf46c222f"
   license "MIT"
   head "https://github.com/TimothyYe/skm.git", branch: "master"
 
