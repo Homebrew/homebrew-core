@@ -1,10 +1,10 @@
 class Pixtuoid < Formula
   desc "Terminal pixel-art office for AI coding agents"
-  homepage "https://github.com/IvanWng97/pixtuoid"
-  url "https://github.com/IvanWng97/pixtuoid/archive/refs/tags/v0.24.0.tar.gz"
+  homepage "https://github.com/pixtuoid/pixtuoid"
+  url "https://github.com/pixtuoid/pixtuoid/archive/refs/tags/v0.24.0.tar.gz"
   sha256 "8b761c22c4639e53e0df3c439bc8c0d8e42e0bd1b78154df3eede7348bb67d6b"
   license "MIT"
-  head "https://github.com/IvanWng97/pixtuoid.git", branch: "main"
+  head "https://github.com/pixtuoid/pixtuoid.git", branch: "main"
 
   bottle do
     manifest_sha256 "d81053847f36597454262dafa2ff39e61916d692abbfe1c57b8b735310dabfcc"
@@ -29,9 +29,6 @@ class Pixtuoid < Formula
   end
 
   def install
-    # Drop upstream's x86_64 Linux lld linker pin
-    rm ".cargo/config.toml"
-
     system "cargo", "install", *std_cargo_args(path: "crates/pixtuoid")
     system "cargo", "install", *std_cargo_args(path: "crates/pixtuoid-hook")
 
