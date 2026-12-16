@@ -1,8 +1,8 @@
 class Ppsspp < Formula
   desc "PlayStation Portable emulator"
   homepage "https://ppsspp.org/"
-  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0/ppsspp-2.0.tar.xz"
-  sha256 "c0950f209c62284e7c2429d8668a42ab0c3d2a65c9402440a76475499d40d2da"
+  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/ppsspp-2.0.1.tar.xz"
+  sha256 "a06ddc7820e0a411bfd55eef87a2a9d5508a1d01aec70b4825e361fc87b0e196"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   head "https://github.com/hrydgard/ppsspp.git", branch: "master"
 
@@ -46,6 +46,9 @@ class Ppsspp < Formula
   def install
     # Avoid bundled libpng on macOS
     inreplace "CMakeLists.txt", "set(USE_SYSTEM_LIBPNG OFF)", "set(USE_SYSTEM_LIBPNG ON)"
+
+    # Xcode 26 `actool` crashes on macOS 15 when compiling the macOS 26 Icon Composer app icon
+    inreplace "CMakeLists.txt", "CMAKE_MATCH_1 GREATER_EQUAL 26", "FALSE" if OS.mac? && MacOS.version < :tahoe
 
     # Remove prebuilt SDL. We add an empty directory so build doesn't fail
     rm_r "SDL/macOS"
