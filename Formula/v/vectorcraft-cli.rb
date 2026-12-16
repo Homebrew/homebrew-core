@@ -1,8 +1,8 @@
 class VectorcraftCli < Formula
   desc "Headless VectorCraft CLI and MCP server to convert, inspect and script artwork"
   homepage "https://getartcraft.com/apps/vectorcraft"
-  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.25.3.tar.gz"
-  sha256 "deadcf72ba3dff6a95de5d9b84e5198df0ad9e678b304b0608a8db9cb386d066"
+  url "https://github.com/storytold/vectorcraft/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "85d0ed27caa2f364970e78bbda93cde1b755ba275276a298b97d3375bc2b8818"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/vectorcraft.git", branch: "main"
 
