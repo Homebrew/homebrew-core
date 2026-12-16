@@ -9,12 +9,12 @@ class Etcd < Formula
   head "https://github.com/etcd-io/etcd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "353b71aaa404c75d971cdec7fc02d929e2e29a94800e3d4e56dfcacf9ee36979"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43cd01060f5b37b28b72b5c2268b3de00ae15af16834215388be880c1428c2f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43cd01060f5b37b28b72b5c2268b3de00ae15af16834215388be880c1428c2f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43cd01060f5b37b28b72b5c2268b3de00ae15af16834215388be880c1428c2f5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b86822a248e03aa1e480b5329a5c5ab01b95416f4595c9b778fcdd75f8541faa"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "723ef7c76dfc17980b79492176666ebe3c68d5e9a23464f152b6a191e7903ccb"
+    manifest_sha256 "4910014c8c58a03687da209af404cf66e99b63ca431fc47bb26a552e454eaa9c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae3f2fc3fe6dbd1a8c50921059c7868a767fc87b7dff850e9147faeebb447b7c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ae3f2fc3fe6dbd1a8c50921059c7868a767fc87b7dff850e9147faeebb447b7c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ae3f2fc3fe6dbd1a8c50921059c7868a767fc87b7dff850e9147faeebb447b7c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "160f6d7905827512a1b3f9c9e28fc1f97a6d258c04d7cc1b09e7af4787a6bcf4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0c805af56afbb8060fbb4c420b6b35c6d9be204e4f7e187fdcafa8b6909a1dff"
   end
 
   depends_on "go" => :build
