@@ -1,8 +1,8 @@
 class AwsSdkCpp < Formula
   desc "AWS SDK for C++"
   homepage "https://github.com/aws/aws-sdk-cpp"
-  url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.950.tar.gz"
-  sha256 "bc6fbc954202f466ad757f600b6b721070f52cfb4745d33b42f227394cfe7e2f"
+  url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.951.tar.gz"
+  sha256 "f7955899fe56badbbbabcdf38020bdbbb09ae066314d6bcfcfaf9c48f2bae99c"
   license "Apache-2.0"
   compatibility_version 3
   head "https://github.com/aws/aws-sdk-cpp.git", branch: "main"
