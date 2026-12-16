@@ -6,12 +6,12 @@ class Wxpython < Formula
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
 
   bottle do
-    manifest_sha256 "4605fc0f839d537c874c2bc272bc2d92b69f8afbcc94c179515f8a65ff893244"
-    sha256 cellar: :any, arm64_golden_gate: "b83131b5102f9f4ccb4c3341a184fc3341654ef6db7dba05fad4e805bb3b225b"
-    sha256 cellar: :any, arm64_tahoe:       "8c97d721f93a3a342417de7f0175fb4bf781eb927e7e29991e9579c1907221f6"
-    sha256 cellar: :any, arm64_sequoia:     "9c5456f126de0f51e146cc66d85384d1ff0a9503bad289629d43b0fc5559f25d"
-    sha256               arm64_linux:       "bbf2ffe38c7c37739998bee57e33a6413d510401820b5d80928bb11c1824f89a"
-    sha256               x86_64_linux:      "4b78e0eecd86486f258111ef780f0a586665c343701151cf82e623c8cc568786"
+    manifest_sha256 "e4552ae796eac0a07a849e5164e3ea22a7fc2b0b091cc5b0918690e334b16ffd"
+    sha256 cellar: :any, arm64_golden_gate: "a453f53b06fa495bb9f67b7da1f2cf02ea564f0c3bff8560956f02d4723e7d12"
+    sha256 cellar: :any, arm64_tahoe:       "cd7a0e85be69cc8017e8c9fe198c836e17932e1463ccac8eaabf0404402d901b"
+    sha256 cellar: :any, arm64_sequoia:     "d3863878461beddde0ca835f53028022895e28ee7a7d6934d40d8d5c9f9be53a"
+    sha256               arm64_linux:       "fa4a22c1b9ce831b76a6031c01c6b8c0dcf262c13741a068f721c94bb83e0014"
+    sha256               x86_64_linux:      "6a4bf848112a7af5b9eaa4a3cfae95c29f1068541d90d6d3576e14d20c165934"
   end
 
   depends_on "cython" => :build
