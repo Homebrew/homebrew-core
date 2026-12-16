@@ -1,8 +1,8 @@
 class ReleaseIt < Formula
   desc "Generic CLI tool to automate versioning and package publishing related tasks"
   homepage "https://github.com/release-it/release-it"
-  url "https://registry.npmjs.org/release-it/-/release-it-21.2.0.tgz"
-  sha256 "26f1b6e2d1e2743148f4d90077951800a0d06fb2bf92107c348ab37a46b82da5"
+  url "https://registry.npmjs.org/release-it/-/release-it-21.3.0.tgz"
+  sha256 "9f7cb1edbd20fe6a52c311cc40a76ecce8f900a990084613784de3a0374ed226"
   license "MIT"
 
   livecheck do
