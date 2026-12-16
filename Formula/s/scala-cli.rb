@@ -2,8 +2,8 @@ class ScalaCli < Formula
   desc "Scala language runner and build tool"
   homepage "https://scala-cli.virtuslab.org/"
   url "https://github.com/VirtusLab/scala-cli.git",
-      tag:      "v1.19.0",
-      revision: "3540735716df1be4e3db6c0f721c5c6b075e8a38"
+      tag:      "v1.20.0",
+      revision: "192090b3c3924f19c550778d769bf25b7c484203"
   license "Apache-2.0"
   compatibility_version 1
 
