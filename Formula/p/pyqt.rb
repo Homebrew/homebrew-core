@@ -16,6 +16,7 @@ class Pyqt < Formula
   end
 
   depends_on "pyqt-builder" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15"
   depends_on "qt3d"
   depends_on "qtbase"
@@ -82,6 +83,8 @@ class Pyqt < Formula
     sha256 "7e8b228d2f35806b50135b8fdc7572f3deea09263d2fe878d2fcae8c47c30f72"
   end
 
+  deny_network_access!
+
   def webengine_supported?
     on_sonoma :or_newer do
       return true
@@ -106,7 +109,7 @@ class Pyqt < Formula
     system sip_install, *args
 
     resource("pyqt6-sip").stage do
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
     end
 
     resources.each do |r|
