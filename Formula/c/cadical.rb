@@ -1,8 +1,8 @@
 class Cadical < Formula
   desc "Clean and efficient state-of-the-art SAT solver"
   homepage "https://fmv.jku.at/cadical/"
-  url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.0.tar.gz"
-  sha256 "187fb83106e8d7964f1d409ebf056f3853105c2a8ec32427472eff734c9ccb01"
+  url "https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.1.tar.gz"
+  sha256 "dad0837f6b49d6ede0f4f50fa91df4dee3b7a217ba069a23f16304916f99cdee"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Cadical < Formula
   end
 
   bottle do
-    manifest_sha256 "71ae16a7ef79c2d67588bcb272cf1bfd4d2f58e15e80988830b1f20ee4896db8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11ab537c42b14f88b9a35d21d4f95c2bdc43e7187c5c2f9ec73bc6d1137853ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83ff0c0e8421b9c8b1027db74d6fd4ee335b0104dd56682a70a9d9ae8b5b5f7c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "822156060651b5974bb7d833b07b2ca32a4c875d2a5dfb7a9452f072747aa6ca"
-    sha256 cellar: :any,                 arm64_linux:       "ba938baf40cad18e0a3806fcf9a36f34331767422916939de56806d47dc36da6"
-    sha256 cellar: :any,                 x86_64_linux:      "84bf1ab4364a96ab913aa54b85443f82481b8ba949adaac51725ab798d70fcf4"
+    manifest_sha256 "47509a749c98b230358354051bd40ca2bdc3f9bf04b3f9882933862070cfd237"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b8ce997044d2fbfbc39f163d6282589b13074582f859b88592f9f38d73fd327a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b84e6ba290a70f89bb813cf4ec8925591cbb4776e24808ad83741876e35d2c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43c7f4f70acf65cbfee355dcb0bbf09357e3d22cd649f6e5234673f9d14fd525"
+    sha256 cellar: :any,                 arm64_linux:       "670158c0facaa161ad73b3e18a7b09d1b3ec4b92e40ac9dcd8e78e7498689598"
+    sha256 cellar: :any,                 x86_64_linux:      "49e147743b7f11440b27fd8e99723f074f92b56c8d4897a1801453f565357cb6"
   end
 
   deny_network_access!
