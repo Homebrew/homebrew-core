@@ -1,10 +1,9 @@
 class Wxpython < Formula
   desc "Python bindings for wxWidgets"
   homepage "https://www.wxpython.org/"
-  url "https://files.pythonhosted.org/packages/0b/a7/da0cde189c0764e33ddb9f326005596956855de90d889a8025d517396ab6/wxpython-4.3.2.tar.gz"
-  sha256 "5531baa9344488a15081a6b2eaeb67af047d12a814cf657c082360ccc37204fb"
+  url "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz"
+  sha256 "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
   license "LGPL-2.0-or-later" => { with: "WxWindows-exception-3.1" }
-  revision 1
 
   bottle do
     manifest_sha256 "4605fc0f839d537c874c2bc272bc2d92b69f8afbcc94c179515f8a65ff893244"
@@ -45,7 +44,7 @@ class Wxpython < Formula
     ENV.append_path "PYTHONPATH", formula_opt_libexec("cython")/Language::Python.site_packages(python3)
     ENV.cxx11
     ENV["DOXYGEN"] = formula_opt_bin("doxygen")/"doxygen"
-    system python3, "-u", "build.py", "dox", "touch", "etg", "sip", "build_py",
+    system python3, "-u", "build_wxpy.py", "dox", "touch", "etg", "sip", "build_py",
                    "--release",
                    "--use_syswx",
                    "--prefix=#{prefix}",
