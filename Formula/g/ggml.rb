@@ -8,12 +8,12 @@ class Ggml < Formula
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
   bottle do
-    manifest_sha256 "37c2c2164efebb7a1ea37e1993dc620adc190006df82fb9c5cefa02dc8469a0a"
-    sha256 arm64_golden_gate: "afe6cc8b04668a1c6c7759032d24dcdc8f5785f59a38e7a234b43084aef922e9"
-    sha256 arm64_tahoe:       "06c5e7ca52e3f5e56e61a43bf7c50c7991ff63a01964d968cd06094fe2dc3cac"
-    sha256 arm64_sequoia:     "8273dadb1c28d0033cd5ea418c51782a018ca4c792be3c04f142619239f1678b"
-    sha256 arm64_linux:       "23d0ee28edda5e8d92e7a12de35909437a9d3975097c319574e3f5370193d8b4"
-    sha256 x86_64_linux:      "af6ec776b22ebdeced913e725e4d841779f4c99973ee1d3bd0deab54f4def5cf"
+    manifest_sha256 "623d403e141585b421cf3d2588b9a5748beca8df590758ed1d3362ef29d62ab8"
+    sha256 arm64_golden_gate: "3b36fee859c43b3fff1d1dcf03d9c5a660dd9eff72ebb076c09dfb8e5ebd6705"
+    sha256 arm64_tahoe:       "16923b3ecd09919b48e6f3a86007c4fbdc314a98c1b02055f436e990db326992"
+    sha256 arm64_sequoia:     "5b2fe178a2385a46ee3f83fe1f09dcd387d36067b3f457f724b4e35b758791aa"
+    sha256 arm64_linux:       "4db677a7b9ac1b1e4f24ee0cb92b5a377632e6edec4e4a497bf459ed2303c734"
+    sha256 x86_64_linux:      "ee4a365263bda1bbe5c418d81c47413a1dd17363a23fe38e3038969a42b6dde5"
   end
 
   depends_on "cmake" => [:build, :test]
