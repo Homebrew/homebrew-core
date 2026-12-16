@@ -1,8 +1,8 @@
 class Gitversion < Formula
   desc "Easy semantic versioning for projects using Git"
   homepage "https://gitversion.net/docs/"
-  url "https://github.com/GitTools/GitVersion/archive/refs/tags/7.0.1.tar.gz"
-  sha256 "a6b01ce3850e132760da786be07b8603eb1a1492ba0476dd243117cd5e472731"
+  url "https://github.com/GitTools/GitVersion/archive/refs/tags/7.0.2.tar.gz"
+  sha256 "785e03956232fa7b87ed7d9fc6b93b3a03919b75c91d8108db0c3ef3a1afad1b"
   license "MIT"
 
   no_autobump! because: :bumped_by_upstream
