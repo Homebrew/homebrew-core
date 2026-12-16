@@ -1,8 +1,8 @@
 class GitPkgsProxy < Formula
   desc "Lightweight caching proxy for package registries"
   homepage "https://github.com/git-pkgs/proxy"
-  url "https://github.com/git-pkgs/proxy/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "fb8e1a20f251e307eb02e1bf6010d5ec525aacb27abfabc557d53eb90a6711ec"
+  url "https://github.com/git-pkgs/proxy/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "2eb45257964be24b3670897c1beea4005e38d6434590e55f8312c9a0c2cfaea3"
   license "GPL-3.0-or-later"
   head "https://github.com/git-pkgs/proxy.git", branch: "main"
 
