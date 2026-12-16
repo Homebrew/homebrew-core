@@ -12,12 +12,12 @@ class AliyunCli < Formula
   end
 
   bottle do
-    manifest_sha256 "e50df73843868f92d223a405d10353b10e42122229ce962caa2c09f8664c1331"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf471a79c4e28a64791f1bb99b7a44ae9574d7bad49692bad6104e76105eb675"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf471a79c4e28a64791f1bb99b7a44ae9574d7bad49692bad6104e76105eb675"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf471a79c4e28a64791f1bb99b7a44ae9574d7bad49692bad6104e76105eb675"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c7413b9ab40d845461c2a9083916aaf2dbb8a21240d972836562250fc7b6919d"
-    sha256 cellar: :any,                 x86_64_linux:      "fd7677b2c3c73a689596d961d740d465c5010dff9cb807c92aed4318c2837b4f"
+    manifest_sha256 "ed8ecd5014a50b8a118cdec5a52d6ab2fe597cfaaac490b4f2074d311b79a729"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "746a9e6d361433eab6b3d0d8d83d39884f2f709fc9c1513d651531038ec0dc32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "746a9e6d361433eab6b3d0d8d83d39884f2f709fc9c1513d651531038ec0dc32"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "746a9e6d361433eab6b3d0d8d83d39884f2f709fc9c1513d651531038ec0dc32"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "92beb544f33368284a4fb19bb47e09710fe55627d6a8fd0e82f2653ed08d34e2"
+    sha256 cellar: :any,                 x86_64_linux:      "92957d5e1ca20c6993724f9afed7c287fe5a101550b764199b3bb2ea5a0375c6"
   end
 
   depends_on "go" => :build
