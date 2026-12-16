@@ -2,8 +2,8 @@ class Etcd < Formula
   desc "Key value store for shared configuration and service discovery"
   homepage "https://etcd.io"
   url "https://github.com/etcd-io/etcd.git",
-      tag:      "v3.7.4",
-      revision: "2e8a5c99e4982c8d4c521be15364ea4c5c68a489"
+      tag:      "v3.7.5",
+      revision: "fa584c3d18508839a18415675572391aeacd0646"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/etcd-io/etcd.git", branch: "main"
