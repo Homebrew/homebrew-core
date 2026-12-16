@@ -11,12 +11,13 @@ class Powerlevel10k < Formula
   head "https://github.com/romkatv/powerlevel10k.git", branch: "master"
 
   bottle do
-    manifest_sha256 "01c601dc62c61d63b707b20ffbbb773db4406ee18eadae4de7ab40b63df03bcb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cdfa907888474e9ecdeb2ac2d07ff0f5f078da4e2eedc9740578f67bb96b27e7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cdfa907888474e9ecdeb2ac2d07ff0f5f078da4e2eedc9740578f67bb96b27e7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cdfa907888474e9ecdeb2ac2d07ff0f5f078da4e2eedc9740578f67bb96b27e7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c932c025b22888e5892aeb53391e2d64a6628d770aabf706d2bd77c310cf0420"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1232f98c8e6314264b00042e24969ea584c508ed563da5c94a5eefd5b29965bb"
+    rebuild 1
+    manifest_sha256 "a51f182f12fb0fa743e8efe03ff8960e671d81ad91762e72881455de5518d3a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82b555a08d6a2826dc7c1bfdbe7ee3ef26ee061dd0fa40469c44007a8ad0c42f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eda4e6a9be418f6269df985c6a9d1a172a64ccefba792e36544ad804717314d0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6d073eb66fbc1480a7efef64a9b5ed39eece17883888a8f1c053342803c925a6"
+    sha256 cellar: :any,                 arm64_linux:       "3ad93d48a4e637568e0affac742df7b98ef0df65de66b3d9fc79deec8e157fa2"
+    sha256 cellar: :any,                 x86_64_linux:      "84e27d5dd6ffc5408f28fa0118d43f4af02460d86b7f1740cf8c81a41530575b"
   end
 
   depends_on "cmake" => :build
