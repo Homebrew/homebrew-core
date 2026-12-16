@@ -12,12 +12,12 @@ class Mmctl < Formula
   end
 
   bottle do
-    manifest_sha256 "2042916c0c8771eac6445bc6968f74219b9e3c476218e5367c6cffc8b1588ba6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2eb4f2b4bd3af14c27c8bee1527e73f6f951c45d6900be3ad9b50ffb0d1198f1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6f72a90674fcb5cfaa1376c15ab52c7887af0b5bc987b320c2fb6af7caabbca0"
-    sha256 cellar: :any,                 x86_64_linux:      "0ac1947b0f59e086198cc7b379c613a151564ae335b78ca13bfd2bf04496b323"
+    manifest_sha256 "f6c70bf61dca0a7b783807a020fc302b2f51daf66397e463a85da0b683bcda8c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "028843faf23b59ef894f108fc4a7a4b5b6f852d54e9595fd5848628d8f0c2d17"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "028843faf23b59ef894f108fc4a7a4b5b6f852d54e9595fd5848628d8f0c2d17"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "028843faf23b59ef894f108fc4a7a4b5b6f852d54e9595fd5848628d8f0c2d17"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "37bcea488970433dbcb4f91d5311a0152f0f414c05f3f35a3538ff4a25d12e6c"
+    sha256 cellar: :any,                 x86_64_linux:      "3241df00feb71c94d5d01e5ad2c998812f800924a61c02b009e42ce59455e740"
   end
 
   depends_on "go" => :build
