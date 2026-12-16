@@ -1,8 +1,8 @@
 class FigcraftCli < Formula
   desc "Headless FigCraft design tool to inspect, export and script files, with MCP"
   homepage "https://getartcraft.com/apps/figcraft"
-  url "https://github.com/storytold/figcraft/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "2bb36bcc17080dc6a7bf6f1a252cdbcdb8a992960bd022157566f10d62d35585"
+  url "https://github.com/storytold/figcraft/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "1a83289567de6ec860426f3020d9d572a42180b6744894024b0dc6466a112527"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/figcraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class FigcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "c527a3bbe8cf6a318ba7e670fe0d535f9db9bea907b103330401393cf19e6ec4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9419ed9052fa0c6aa44772bcd04a5b4b7566b5b66eb678ead8fbef80eff5d8d5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfc8446b7a2108a479ad55915e90f23b28731b77a6044b1f1af6f5265750354c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fabe23f3fe863811937cdd69d6e42ebf780f99196aea846967bb4db57544d20"
-    sha256 cellar: :any,                 arm64_linux:       "bb11aea0c1742a9735e7cab4628f3d0d4e1683fda18bb5261e5b4342b6015ebc"
-    sha256 cellar: :any,                 x86_64_linux:      "153c63bb8103c74f788fc2a7450882f732500375b51b736ab97d7a8a3257218a"
+    manifest_sha256 "dff787a784fdafc7a7884dd6e36a3fa7258eecbcb18ce06a412feed286855775"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49b61c1a8b0b68112d12eda4ce356b2db099e9c6f075a9fdbe743d514feeea65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a66257688e6c4ca6ff08f0d9a57288a31f22c5cbc4ed2092ca54fbb174953458"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3960202d6499d5f447a0f6837ce18c4d9bffcd8c17de7e3b65b58398495b37a"
+    sha256 cellar: :any,                 arm64_linux:       "87664398b6a451eba291678acaf4fb405c8036eb7f9f0e12504518de0edc4a16"
+    sha256 cellar: :any,                 x86_64_linux:      "d6a9916b29fc60570d604247e5a4fca45b529419b98227721826c076b7ba23c6"
   end
 
   depends_on "rust" => :build
