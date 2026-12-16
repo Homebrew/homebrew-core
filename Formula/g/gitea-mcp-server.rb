@@ -7,12 +7,12 @@ class GiteaMcpServer < Formula
   head "https://gitea.com/gitea/gitea-mcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "047aaff7f5d6872e6cd4c50e00c29686e50e8b01d1815c73b1d5eca16ae80f1f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a48c51c993e8588effcf9eb7f3bf32633173c6a7d53026751fa1aa9f8d201e9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a48c51c993e8588effcf9eb7f3bf32633173c6a7d53026751fa1aa9f8d201e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8a48c51c993e8588effcf9eb7f3bf32633173c6a7d53026751fa1aa9f8d201e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "346c92ae014275047b4d3eb16919ba61acde34cec9c4bd9f390de7907e5227d0"
-    sha256 cellar: :any,                 x86_64_linux:      "067f5132687aebb97f73ab147bf864a1f2ff029bb91478fee039e05d1c56e74a"
+    manifest_sha256 "8f335709bc06f7d5518eaffa916f2dd58facbc9aab3c47f599b37b38bb987567"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "afb94f82403c4207fd5e5393683271177421894f17bf969c02b12078c168afa8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "afb94f82403c4207fd5e5393683271177421894f17bf969c02b12078c168afa8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "afb94f82403c4207fd5e5393683271177421894f17bf969c02b12078c168afa8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0fd45be50186a1cc4a4ef4e3802263e8a89fc7a1f1c414c436c9e90e89b65cf1"
+    sha256 cellar: :any,                 x86_64_linux:      "3bd7af52c94e4b14585661db271418468653fab247f34cfadc4b54ab2d12c029"
   end
 
   depends_on "go" => :build
