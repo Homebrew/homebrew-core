@@ -1,8 +1,8 @@
 class Citus < Formula
   desc "PostgreSQL-based distributed RDBMS"
   homepage "https://www.citusdata.com"
-  url "https://github.com/citusdata/citus/archive/refs/tags/v14.4.1.tar.gz"
-  sha256 "8ba4e9301cb90914ca9c9f1ef7fb6f8dfd0bb5cdd373eb9ce7f86d5d22625742"
+  url "https://github.com/citusdata/citus/archive/refs/tags/v15.0.0.tar.gz"
+  sha256 "2a639a4250e37d13373e353aa94ec134e797a9604673272234da1984ec8cb8f0"
   license "AGPL-3.0-only"
   head "https://github.com/citusdata/citus.git", branch: "main"
 
