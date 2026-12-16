@@ -38,6 +38,8 @@ class Libkiwix < Formula
     sha256 "acd66359feb4318b421f9574cfc5a511133a77d916d0b13c7caa3783c0bfe167"
   end
 
+  deny_network_access!
+
   def install
     resource("mustache").stage do
       (buildpath/"mustache").install "mustache.hpp"
@@ -45,7 +47,7 @@ class Libkiwix < Formula
 
     ENV.append_to_cflags "-I#{buildpath}/mustache"
 
-    system "meson", "setup", "build", *std_meson_args
+    system "meson", "setup", "build", "-Dwerror=false", *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
     system "meson", "install", "-C", "build"
   end
