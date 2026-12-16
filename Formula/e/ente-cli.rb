@@ -1,8 +1,8 @@
 class EnteCli < Formula
   desc "Utility for exporting data from Ente and decrypt the export from Ente Auth"
   homepage "https://ente.com/help/cli/"
-  url "https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.8.tar.gz"
-  sha256 "994a0db20aa2f124e32e05644c8868b543c559031d14b653447fdb2c37597f95"
+  url "https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.9.tar.gz"
+  sha256 "1df18f126dffe133044830a4f3549e0b7ba822f5a3b573b258c08a1355427abe"
   license "AGPL-3.0-only"
   head "https://github.com/ente/ente.git", branch: "main"
 
@@ -12,12 +12,12 @@ class EnteCli < Formula
   end
 
   bottle do
-    manifest_sha256 "a87cd40fea4412a306190f148d9cb2f9bce7af1fd5e950f5ba2136544ceb8b9f"
-    sha256 cellar: :any, arm64_golden_gate: "3eade1dd0f98ee0b710182239d7eeca090e245ce0e93f37f4e2a7592da85196b"
-    sha256 cellar: :any, arm64_tahoe:       "39c36ad7acea0d92b9b73f39b0322100ec237f1a00eea2178c9804be224fd267"
-    sha256 cellar: :any, arm64_sequoia:     "40c96fb0dd03942ba0b7498289f4c9dbadbf8eaf5ebab87e85d041a7c66724c6"
-    sha256 cellar: :any, arm64_linux:       "d03de90dec9279b19697eda80367d16e7eba8c30dba905b74928c151de36e314"
-    sha256 cellar: :any, x86_64_linux:      "50ae2a79985496f3a7f729d275761128523591427b2c39c92f94c99c88f67403"
+    manifest_sha256 "dd6b427e8e68a24b8b1805eb5ee8137d1c0f2881b7d2c39f3ced32188e4d3bf1"
+    sha256 cellar: :any, arm64_golden_gate: "e9245cd0253496397b29a099a91a127b32d8d5abd504cc071112a1926d50137a"
+    sha256 cellar: :any, arm64_tahoe:       "f460cd06cfa6d93262447ebabb63c97e972474e4a9fde4adc46b86386e826cd7"
+    sha256 cellar: :any, arm64_sequoia:     "7c8e30296509c7429b88f1e0305a8a444a83334237f6c70ce06f990c13cc7fa7"
+    sha256 cellar: :any, arm64_linux:       "76795e3d469918a87a636b398aee2f84326b2cf46cd460f57751ae0ec85f38a3"
+    sha256 cellar: :any, x86_64_linux:      "2d3b1614ae9f8120d19e4bf70e52ea75d4e91920afa4e988495de84ff89eb2cf"
   end
 
   depends_on "pkgconf" => :build
