@@ -1,13 +1,13 @@
 class Lit < Formula
   desc "Portable tool for LLVM- and Clang-style test suites"
   homepage "https://llvm.org"
-  url "https://files.pythonhosted.org/packages/7a/5c/b4615f7a73e941b991ed36be2173548ad1b5df16f64efa40bc7b6c046010/lit-23.1.7.tar.gz"
-  sha256 "05a631e3b5adb1a382847316d5b8ace013913cb07d7d9df6fc216e3ad126ea36"
+  url "https://files.pythonhosted.org/packages/ee/fa/454e3ed2547f23201c0fdac892d9a65f4599e13ecf8bea2807732f7540ee/lit-23.1.8.tar.gz"
+  sha256 "4cb9d28d25faf126725220b32fb2a80a308e9c75851f230ad13640caf4026304"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
-    manifest_sha256 "e58ff887bee66b5ae715ef0ca5a4a29dc64e4510fd50c9a635df54000540e345"
-    sha256 cellar: :any_skip_relocation, all: "dccb6b6283ce83afa2ea2ff25ef0b6dccf1449e5b1a41235ebfab15fc9a4d5fb"
+    manifest_sha256 "12ed83cf5ecc49713e9c2f47ca8d4d6f363cead9dca425cb174c2811f5618f8c"
+    sha256 cellar: :any_skip_relocation, all: "b292da60bfde1f8c1b1fa4f95b9f094dd0c023d372b368389129bfdb3872ca9c"
   end
 
   depends_on "python-setuptools" => :build
