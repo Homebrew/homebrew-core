@@ -1,8 +1,8 @@
 class AliyunCli < Formula
   desc "Universal Command-Line Interface for Alibaba Cloud"
   homepage "https://github.com/aliyun/aliyun-cli"
-  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.6.5.tar.gz"
-  sha256 "9219a4c19fe5eb9ed1fecf23429fd5191abf3a91811d33866078357f46e39037"
+  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.6.6.tar.gz"
+  sha256 "c1371f8abc4ac96b68052f2483fe44afc3def56ae3324f8821c8c0d981e4e501"
   license "Apache-2.0"
   head "https://github.com/aliyun/aliyun-cli.git", branch: "master"
 
@@ -23,9 +23,9 @@ class AliyunCli < Formula
   depends_on "go" => :build
 
   resource "aliyun-openapi-meta" do
-    url "https://github.com/aliyun/aliyun-openapi-meta/archive/52faa391fab76557d26b96d2b9c8e8b01434b6e2.tar.gz"
-    version "52faa391fab76557d26b96d2b9c8e8b01434b6e2"
-    sha256 "8cb0acf4f342cf5c1838095699b8744c648eb90382dbc95339b4b1739189e68b"
+    url "https://github.com/aliyun/aliyun-openapi-meta/archive/8bf66d26550db93f246074b900baeab4a8fa83de.tar.gz"
+    version "8bf66d26550db93f246074b900baeab4a8fa83de"
+    sha256 "bb1dc2b0257eabce32f25e55033d7ec59d2c6ca15fe8df15d63a84435a46ad02"
 
     livecheck do
       url "https://api.github.com/repos/aliyun/aliyun-cli/contents/aliyun-openapi-meta?ref=v#{LATEST_VERSION}"
