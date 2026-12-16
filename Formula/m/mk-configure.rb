@@ -12,12 +12,13 @@ class MkConfigure < Formula
   end
 
   bottle do
-    manifest_sha256 "64ec3907fd8f8ffcafbb61bec945b86ce5c4dec33f34acb96729565fbdbdaba1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ccb10984762f775d30bfad9339f1923cca187136f2995405b43560b1b6d4a900"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7fba1636b38bcab13a6ee3dfcd83da99ed0014590213212c145471bd2a6f88b9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e3d19239825c9d7a257cb30b9f676b511393edb44a00e992be8f85d668cd9c7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb04b35f3c38771a85f84db5eaf13b75a5b340a472d09ebbe0250f20d158c49b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "71f07607193d9718bb7186298ddd29b43df95060529a38efb5883b3d9b1a8f6f"
+    rebuild 1
+    manifest_sha256 "90085415939254ec3f67d7f900f37fb5f87e50416a7635e2b79da7ab15689e1d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40f0dd111b5c6402095d614808922a64130ba1b4219f7edce8e4f1353d6c30fb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd756869a57b142ae336d19089210627d5fa0afb7dc0a84952d5c09ed1ea5b37"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b3584303307114f47b198c72bbc32d1e7d202510ae40c255d6ca721799297eb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f02070cb72384788e40781c84f7a8ac1877b1a6e5532d6b56464ecdad2235cd4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5ec77c3b428c8f77c58ab79a12afa526c35e977d486d2aada94529a9c213d88f"
   end
 
   depends_on "bmake"
