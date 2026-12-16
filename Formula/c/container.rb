@@ -1,17 +1,16 @@
 class Container < Formula
   desc "Create and run Linux containers using lightweight virtual machines"
   homepage "https://apple.github.io/container/documentation/"
-  url "https://github.com/apple/container/archive/refs/tags/1.7.1.tar.gz"
-  sha256 "ef497b524624048ee45d57b0f7fdd675d6d420fcb30ab4a039779d752d9dea66"
+  url "https://github.com/apple/container/archive/refs/tags/1.8.0.tar.gz"
+  sha256 "888c93c085adc9da5284508b7fac9a9b94b12db95d3def8e2bedcc609a339644"
   license "Apache-2.0"
-  revision 3
   compatibility_version 1
   head "https://github.com/apple/container.git", branch: "main"
 
   bottle do
-    manifest_sha256 "696e1ba38d2b7c86071adf12a532b1d1edace4f7448162582b79a49204496ec3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5564a34d63b414dc2e19ca4f4b660239347d79bb0b0c6fe7532759b2eae36450"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc0db1c67876d943388d430251b0de909ef762ba90674e73bd3a7608eb950ed3"
+    manifest_sha256 "e3740959479c9cfec6232aa85eb5b21a708f438fa4ac4bda537d1dcaf494289b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cddad208475cdca2f303c9a5a9e562358327efcdba8a557b513ac5ee0ddd8a6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8afb97868cdec0fceae536b81ef3a48d9968ca199dddc0604d1ce6c6e1e62a58"
   end
 
   depends_on xcode: ["26.0", :build]
