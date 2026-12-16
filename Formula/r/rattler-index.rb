@@ -12,12 +12,12 @@ class RattlerIndex < Formula
   end
 
   bottle do
-    manifest_sha256 "e6743d31f4e86d40fb03a4c8eab94c2b0249f0b185cbbbc7a5d2e5f54edad60c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd1d892d662d9ce7c509f665b8cd41dba9d81e84f7d829a91181454ab923abe4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "301b549af94849b731c1eb63de2d8b6366c65b8c14455ee64b5ef53c0b50c7b5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfdc839630eadbf4ab508c868601046409e16008950133e57dd5055d1fbc6829"
-    sha256 cellar: :any,                 arm64_linux:       "e42efb9e38c206eb32a12b5119c18a1d02593625d68de7743df344b2e46d580b"
-    sha256 cellar: :any,                 x86_64_linux:      "6de752f6c221ec62b00af71f9c491d625a5193ce1d6c60340ef975811b8e8587"
+    manifest_sha256 "a36d0c47daa9ff484ed36651c6884be1ff304a2eab85ce4a01a4bdb31fa6d209"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a7eeed96bda0e697f19fa18a192a6c620430d140a7f20b748da5494c60f8d26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9338e59331cf8c5634e535a3168cc344544e36167003d908b76e0b93332a9f0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02d3c92905db94cdc7897cb66b44d6fd685b3fa1a3745c2b3abc7ecd50a57bf2"
+    sha256 cellar: :any,                 arm64_linux:       "9e91e1b46dd049f065daa60ba3e8ca135bb1a062b52d6911e9483f16f07f46e0"
+    sha256 cellar: :any,                 x86_64_linux:      "27a65ff1ae9bd6520cf0cb6be6a7542c77d8ed48636ca4cd1092286e83de556a"
   end
 
   depends_on "pkgconf" => :build
