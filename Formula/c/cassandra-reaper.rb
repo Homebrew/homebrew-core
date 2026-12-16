@@ -1,8 +1,8 @@
 class CassandraReaper < Formula
   desc "Management interface for Cassandra"
   homepage "https://cassandra-reaper.io/"
-  url "https://github.com/thelastpickle/cassandra-reaper/releases/download/5.2.0/cassandra-reaper-5.2.0-release.tar.gz"
-  sha256 "c3d705bb28e03794480ef4e5b0324541019b734193e335fcd2aa69e99fcac9c7"
+  url "https://github.com/thelastpickle/cassandra-reaper/releases/download/5.2.1/cassandra-reaper-5.2.1-release.tar.gz"
+  sha256 "c9111214aa89dca3882d15ca2fc36b096d867541466fc15581664bcbd970854c"
   license "Apache-2.0"
 
   livecheck do
