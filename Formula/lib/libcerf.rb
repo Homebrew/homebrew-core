@@ -1,8 +1,8 @@
 class Libcerf < Formula
   desc "Numeric library for complex error functions"
   homepage "https://jugit.fz-juelich.de/mlz/lib/cerf"
-  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.9/cerf-v3.9.tar.bz2"
-  sha256 "a227f03379c8d811ef80c7e9b4c8fdac6bed696602cb38dff026c29cb012dbf7"
+  url "https://jugit.fz-juelich.de/mlz/lib/cerf/-/archive/v3.10/cerf-v3.10.tar.bz2"
+  sha256 "f9e0576c3daaa88c546595ce01a402b2df4e372264a7032001321e71c3e9ae69"
   license "MIT"
   version_scheme 1
   compatibility_version 1
