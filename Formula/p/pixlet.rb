@@ -19,11 +19,19 @@ class Pixlet < Formula
   depends_on "node" => :build
   depends_on "webp"
 
+  deny_network_access!
+
+  def fetch
+    cd "frontend" do
+      system "npm", "install", *std_npm_args(prefix: false)
+    end
+    system "go", "mod", "download"
+  end
+
   def install
     ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
 
     cd "frontend" do
-      system "npm", "install", *std_npm_args(prefix: false)
       system "npm", "run", "build"
     end
 
