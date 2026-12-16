@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/f4/4f/bcce4ede7476b2567d6d78dec8e5974b302a07a556c6f89d43c39f00b422/flexget-3.22.21.tar.gz"
-  sha256 "ebd911d989b8a74395ec6c567ad53330b0e66f07a6d85e20f9c13d1bd7e0dadd"
+  url "https://files.pythonhosted.org/packages/be/4f/560d8e94ac02b4c657701aede630c2d7fa87ce20384dc5c6538b78cbe549/flexget-3.22.22.tar.gz"
+  sha256 "0c50dd75e0892ade348463889fae986e17498ca55ed2ce86ea1688be3cae3ba5"
   license "MIT"
 
   bottle do
-    manifest_sha256 "2d65a40bb762822d60aa5643c2c328d7796ccbfe0aa6ef928e063ede3f6c7b2b"
-    sha256 cellar: :any, arm64_golden_gate: "005fca149bb931260dcafe43d049207c98bf64ff9aab794700e8d084c1de064b"
-    sha256 cellar: :any, arm64_tahoe:       "1c43ae4ddf80f8cc913ddde13823e938baf710ceb048d79ef82cd9e4ad229ab1"
-    sha256 cellar: :any, arm64_sequoia:     "6177d205e5a7789b1fd3c08f2d74104ce9e0f800fdd46ee82ccd7761add25ca0"
-    sha256 cellar: :any, arm64_linux:       "b8138f93991e2bbd9c451b96e06e40b4262721160be40ffeace10c44d2ce607d"
-    sha256 cellar: :any, x86_64_linux:      "c185ea1591c93d244ffc1e2c35d004712924c56188f5cc5d55d49e4d6522e2c0"
+    manifest_sha256 "c8a40db6a1e425a903588bbf3c17eff2638103e2d61804d6aba637419a6a5d37"
+    sha256 cellar: :any, arm64_golden_gate: "ae986dc8438ab2e7056a80ed2102a281f2dbb107e61736bad880797dc301117c"
+    sha256 cellar: :any, arm64_tahoe:       "d963b073bfe60ff4cbf71f22fcf9ea774e4c62ad6a2ed39afb75131c77a91c6c"
+    sha256 cellar: :any, arm64_sequoia:     "77c20b8128b787ce168e450facd676b00fb6a43ba0c839a86d6879f9eff98c7c"
+    sha256 cellar: :any, arm64_linux:       "006350f61a6ff0929258817952b064211f413389898faf841622b3e671674772"
+    sha256 cellar: :any, x86_64_linux:      "82d4a751b1ca28bfa2669d0656341084a2a64461fc5d8cc65e3d54a7eaccb97f"
   end
 
   depends_on "rust" => :build
@@ -300,8 +300,8 @@ class Flexget < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "rebulk" do
