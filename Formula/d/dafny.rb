@@ -34,7 +34,11 @@ class Dafny < Formula
   depends_on "dotnet@8"
   depends_on "z3"
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
+
   def install
+    ENV["XDG_RUNTIME_DIR"] = buildpath
     # Use our `gradle` to build rather than wrapper which uses its own copy
     rm("Source/DafnyRuntime/DafnyRuntimeJava/gradlew")
     inreplace "Source/DafnyRuntime/DafnyRuntime.csproj", 'Command="./gradlew ', 'Command="gradle '
