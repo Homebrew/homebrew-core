@@ -1,8 +1,8 @@
 class Vtcode < Formula
   desc "CLI Semantic Coding Agent"
   homepage "https://vinhnx.github.io"
-  url "https://static.crates.io/crates/vtcode/vtcode-0.190.0.crate"
-  sha256 "6584b785f0bdfa909ef5600fb9882153a00c792d01caeefb3dc38536a29162f0"
+  url "https://static.crates.io/crates/vtcode/vtcode-0.191.1.crate"
+  sha256 "bda51d6918e90df6ec76b00cf84b17452c930bf1e6524ed83c35795d9c9713bf"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/vinhnx/vtcode.git", branch: "main"
 
