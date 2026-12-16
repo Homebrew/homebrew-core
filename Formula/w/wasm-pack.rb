@@ -8,12 +8,12 @@ class WasmPack < Formula
   head "https://github.com/wasm-bindgen/wasm-pack.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ecc0d6d9e36fa7a05fd46f2f383428bd70956f7b5f76fb96c50f9716231b7462"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0afec3efc61040915e16f669ea2d0ae9780eb503212dea1a4800a9ebe50ec65"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5065e2dd622f289ac44e52174dd11cece94eb7e57f1f6ce627c94a7402575e78"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "03fc65f8f5ef0270850133d3ca545a49e211b9e30fcc9419eb134ac85a3bac52"
-    sha256 cellar: :any,                 arm64_linux:       "24638b7bc4315a3a2e8236e555dcf2493c9044622125afaafa932d21a63e26dd"
-    sha256 cellar: :any,                 x86_64_linux:      "3d046831096b640c15e9be8d8ffaf20f6499fd5f7d54211f9c752ae1a1c6c992"
+    manifest_sha256 "3d5e43f89e98f83fcedf3c26daae9702c085e8f1f98a006f995a2959551cde27"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9185cf004f9e77e9a0feb07c8aba7cbd215c65c2c0c5b1a120bb0671d3ce3a94"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b659482b90a5933cc417aa3a0b474494ff2c533c2f20d70cfc50ef72681f3dae"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97cb5d3ec430aaf20cfaa08f02e7fd0ffd1614aaae2a0955699eef7c67319b0e"
+    sha256 cellar: :any,                 arm64_linux:       "124ccfc82cab52d61966d3f0b1d7dbeb84d5849585674eb4edb212824ce84fb3"
+    sha256 cellar: :any,                 x86_64_linux:      "387475e6035f4ffa7cdcf6eb37131a744e5d87947a9b5d22a54ea9c523e599d8"
   end
 
   depends_on "cmake" => :build
