@@ -1,18 +1,18 @@
 class Sesh < Formula
   desc "Smart session manager for the terminal"
   homepage "https://github.com/joshmedeski/sesh"
-  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.37.0.tar.gz"
-  sha256 "367b08aafabd4aee469f10c2d5bec7691736380ec5d665400c8f8fb05d721f54"
+  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.38.0.tar.gz"
+  sha256 "9305e6c3cb0cbd007be148c9edfb8f289bd9d0dce2ba33747df83a73c2d137f6"
   license "MIT"
   head "https://github.com/joshmedeski/sesh.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2c49b2ae1a93ff4feda0609241b2bf2f8fd7b13476f7c1215449f8fb4c63b9ea"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9ffea9a962ba1b0f6a1e4729d0a707fbb9509e846c8f2df83e4d7568fd319e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2277e377b651d10da6114c4d231ab146bc721e2408f27e210589396a4d90dd67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba2ea231f7b3c8a60d76f1ae1d246cc5a1891056b10dd8d0df9026039d2343bc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cb3d136e8a03cf6d7fd304fd90caba3f2c41691109cdb839a9f2ddc300119003"
-    sha256 cellar: :any,                 x86_64_linux:      "37990097b8c5e5d7e733a2c159b652c5b6a32d1657d5f81e2c458ba1f1a55ff5"
+    manifest_sha256 "ba0cef802113235c4a79e34daeb61f019ae4630dc39124583a17a7551fdda72b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d07ac3ac57f5a4d59f7e92a45516601426e07884dbe922c5b992add2ee5303a2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ccf84473d16533aa440f2c356d92fa6a15c1cd7a6a1172bbb3778dffbb32168a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "df443900bfe65738de9fc05a0549c2cb46cbf09ca5f51fbeb28660e198c68a46"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7a39f6b4b54df7beacf6ecf39498569aa18b6d73b743bab23690f89c24de2500"
+    sha256 cellar: :any,                 x86_64_linux:      "49ac720702c971fa1532747d2447126340920523d8c34e7e966f078313c8f238"
   end
 
   depends_on "go" => :build
