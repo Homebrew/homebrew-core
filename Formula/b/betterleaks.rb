@@ -1,8 +1,8 @@
 class Betterleaks < Formula
   desc "Secrets scanner built for configurability and speed"
   homepage "https://betterleaks.com"
-  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v2.0.2.tar.gz"
-  sha256 "104b7075027668f2f4da4d512fd359852f5469b210c50610185303e4c29db742"
+  url "https://github.com/betterleaks/betterleaks/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ed864ac46d9a660fdc2e5d1c71887aff337cf69fce283bd60ad8321ce46963e5"
   license "MIT"
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
