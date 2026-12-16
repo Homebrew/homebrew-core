@@ -2,8 +2,8 @@ class Tailscale < Formula
   desc "Easiest, most secure way to use WireGuard and 2FA"
   homepage "https://tailscale.com"
   url "https://github.com/tailscale/tailscale.git",
-      tag:      "v1.106.6",
-      revision: "bd219a1824803eebe7d61aa7454d94c684f2d22d"
+      tag:      "v1.106.7",
+      revision: "d2641f8fb86254fe12d145ff57e6846603ef0257"
   license "BSD-3-Clause"
 
   livecheck do
