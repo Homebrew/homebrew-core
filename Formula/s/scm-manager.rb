@@ -11,8 +11,8 @@ class ScmManager < Formula
   end
 
   bottle do
-    manifest_sha256 "a1e4ea16ba4cc9cf94d4e3d4899760d280f0ebcdd528d938d97ab4612902374f"
-    sha256 cellar: :any_skip_relocation, all: "c470bef8630045c345effd741d8a565b721cbea706881da785ba62ce7b53635b"
+    manifest_sha256 "9c75382c9b6d473f937faef7bebfcd1922062711f75e3f343c04bab882c48d42"
+    sha256 cellar: :any_skip_relocation, all: "174620610429cdb888eec8506ca2faea81ebf160e4db6e4bcfb01ea6d097259d"
   end
 
   depends_on "jsvc"
