@@ -16,8 +16,13 @@ class Spectra < Formula
   depends_on "cmake" => :build
   depends_on "eigen"
 
+  deny_network_access!
+
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    # Workaround to downloading Eigen via CPM
+    inreplace "CMakeLists.txt", /Eigen3\n\s*VERSION [\d.]+$/, "Eigen3"
+
+    system "cmake", "-S", ".", "-B", "build", "-DCPM_LOCAL_PACKAGES_ONLY=ON", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 

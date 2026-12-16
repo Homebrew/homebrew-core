@@ -46,11 +46,12 @@ class SimpleTiles < Formula
     resolves "https://github.com/propublica/simple-tiles/pull/24"
   end
 
+  deny_network_access!
+
   def install
-    python3 = "python3"
     buildpath.install resource("waf")
-    system python3, "./waf", "configure", "--prefix=#{prefix}"
-    system python3, "./waf", "install"
+    system "python3", "./waf", "configure", "--prefix=#{prefix}", "--libdir=#{lib}"
+    system "python3", "./waf", "install"
   end
 
   test do
