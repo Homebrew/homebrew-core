@@ -2,8 +2,8 @@ class ScalaCli < Formula
   desc "Scala language runner and build tool"
   homepage "https://scala-cli.virtuslab.org/"
   url "https://github.com/VirtusLab/scala-cli.git",
-      tag:      "v1.19.0",
-      revision: "3540735716df1be4e3db6c0f721c5c6b075e8a38"
+      tag:      "v1.20.0",
+      revision: "192090b3c3924f19c550778d769bf25b7c484203"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class ScalaCli < Formula
   end
 
   bottle do
-    manifest_sha256 "b4cdcf5e2a4628d5854e9cc6b00d06f11cbc07fac7dfefff505004dbf3ef9fe2"
-    sha256               arm64_golden_gate: "46b3a4f6aa560615579b6ae7b2b65c39b834e3ab47ccdc2bd67eabed0cc9a67c"
-    sha256               arm64_tahoe:       "72f6130bbfa4938b50a1c900d2153d4f726ec25e717df832024a55a4ed2b4198"
-    sha256               arm64_sequoia:     "45edffa1b57cbb607c5372008416cdff2d925f4fd498832b1666eb5124510f82"
-    sha256 cellar: :any, arm64_linux:       "314f37f8c8be58c4e50875c21a30129c41c1f2eaf7829489c81f865eec4abf19"
-    sha256 cellar: :any, x86_64_linux:      "2a494902c635cc149494b6367b6d334f5b407223cbf3be938e317b83638d7f91"
+    manifest_sha256 "ae7f28bc6f9e93fb5dd46e2c062fffa71ec753bf9cd016af3d92390a2f765b53"
+    sha256               arm64_golden_gate: "534cd1a84794175050364a180c1db22ec06697bbe437e7b98540631cac6fdd33"
+    sha256               arm64_tahoe:       "4589ace887e2c19d4c8139e70c63fe65f3a31001e05b3125af1d703378453794"
+    sha256               arm64_sequoia:     "595b512d65d3532d8872c5c1380674408959928eacce79d44bae692aae887efb"
+    sha256 cellar: :any, arm64_linux:       "cd881a1f90c41fffcf5c252fa6c8b58af55bebd0932dfd8876d768df912130c8"
+    sha256 cellar: :any, x86_64_linux:      "654b474c77e4c7ccac694ae5d0777f3303690cd843f5e225cbc7332e649e334b"
   end
 
   depends_on "openjdk@17" => [:build, :test]
