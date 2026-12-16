@@ -8,9 +8,9 @@ class Container < Formula
   head "https://github.com/apple/container.git", branch: "main"
 
   bottle do
-    manifest_sha256 "696e1ba38d2b7c86071adf12a532b1d1edace4f7448162582b79a49204496ec3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5564a34d63b414dc2e19ca4f4b660239347d79bb0b0c6fe7532759b2eae36450"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cc0db1c67876d943388d430251b0de909ef762ba90674e73bd3a7608eb950ed3"
+    manifest_sha256 "e3740959479c9cfec6232aa85eb5b21a708f438fa4ac4bda537d1dcaf494289b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cddad208475cdca2f303c9a5a9e562358327efcdba8a557b513ac5ee0ddd8a6f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8afb97868cdec0fceae536b81ef3a48d9968ca199dddc0604d1ce6c6e1e62a58"
   end
 
   depends_on xcode: ["26.0", :build]
