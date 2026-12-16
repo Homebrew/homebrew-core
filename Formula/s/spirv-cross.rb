@@ -1,8 +1,8 @@
 class SpirvCross < Formula
   desc "Performing reflection and disassembling SPIR-V"
   homepage "https://github.com/KhronosGroup/SPIRV-Cross"
-  url "https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "f708982e88b763ef5b0394ed468fc2c3628f68cdab89f2e7a946cd628c04e721"
+  url "https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "b18cbcbc564ba21853e2d77956de949157cf70cf50928a7f97a5287e70494093"
   license all_of: [
     "Apache-2.0",
     "MIT",
