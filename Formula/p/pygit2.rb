@@ -16,6 +16,7 @@ class Pygit2 < Formula
     sha256 cellar: :any, x86_64_linux:      "0c6ebe0ec00046a4aa73f6dcf83434596a63ba278e833cdeb1758da0a8fba807"
   end
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.14" => [:build, :test]
   depends_on "python@3.15" => [:build, :test]
   depends_on "cffi"
@@ -23,9 +24,11 @@ class Pygit2 < Formula
 
   pypi_packages exclude_packages: %w[cffi pycparser]
 
+  deny_network_access!
+
   def install
     python3_interpreters.each do |python3|
-      system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."
+      system python3, "-m", "pip", "install", *std_pip_args, "."
     end
   end
 
