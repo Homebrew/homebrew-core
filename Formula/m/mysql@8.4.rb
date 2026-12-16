@@ -157,7 +157,7 @@ class MysqlAT84 < Formula
       A "/etc/my.cnf" or "/etc/mysql/my.cnf" from another install may interfere
       with a Homebrew-built server starting up correctly.
 
-      We've installed your MySQL database without a root password. To secure it run:
+      New MySQL databases are created without a root password. To secure yours, run:
           mysql_secure_installation
 
       MySQL is configured to only allow connections from localhost by default
