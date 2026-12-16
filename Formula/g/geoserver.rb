@@ -1,8 +1,8 @@
 class Geoserver < Formula
   desc "Java server to share and edit geospatial data"
   homepage "https://geoserver.org/"
-  url "https://downloads.sourceforge.net/project/geoserver/GeoServer/3.0.2/geoserver-3.0.2-bin.zip"
-  sha256 "66520d9debefb7689b96c8b9b133430f0ebdb28e74ce58b2355d877b8e9a01bc"
+  url "https://downloads.sourceforge.net/project/geoserver/GeoServer/3.0.3/geoserver-3.0.3-bin.zip"
+  sha256 "9a12cf66c564b55d6834c94946351ced8ace42ca5b1505afbeec296e1ff1d476"
   license "GPL-2.0-or-later"
 
   # GeoServer releases contain a large number of files for each version, so the
