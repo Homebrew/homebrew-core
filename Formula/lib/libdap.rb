@@ -42,6 +42,8 @@ class Libdap < Formula
     depends_on "util-linux"
   end
 
+  deny_network_access!
+
   def install
     # Work around illegal instruction in test_simple_3_error_1 on arm linux
     check_args = ["CXX=#{ENV.cxx} -fno-stack-protector"] if OS.linux? && Hardware::CPU.arm?
@@ -49,6 +51,7 @@ class Libdap < Formula
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
     system "./configure", "--with-included-regex", *std_configure_args
     system "make"
+    (buildpath/"tests/getdapTest").truncate(0) # skip getdapTest which needs network access
     system "make", "check", *check_args
     system "make", "install"
   end
