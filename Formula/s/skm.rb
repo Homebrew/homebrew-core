@@ -1,20 +1,18 @@
 class Skm < Formula
   desc "Simple and powerful SSH keys manager"
   homepage "https://timothyye.github.io/skm"
-  url "https://github.com/TimothyYe/skm/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "6afce1a7d42167285fe074187708ff7538b866ac051c671a82f97b746d9f5204"
+  url "https://github.com/TimothyYe/skm/archive/refs/tags/v0.9.4.tar.gz"
+  sha256 "07aab769c796f662b1f578be579085af9cd96ab494f293ecbbb8e0fd8155158a"
   license "MIT"
   head "https://github.com/TimothyYe/skm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0ce799bd0246e0bf247d1131cf1d646edbe26d57d699431c167a17262e75b981"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "11df57a020890d7ccf24417cc4c17d8bddacbd6b53ca498681486ee8062580ef"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ed415bd3d35429d897fa14d0a1aec89c66c03e7705c87550160403acc33c7c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ed415bd3d35429d897fa14d0a1aec89c66c03e7705c87550160403acc33c7c6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "6ed415bd3d35429d897fa14d0a1aec89c66c03e7705c87550160403acc33c7c6"
-    sha256 cellar: :any_skip_relocation, sonoma:            "476ebbe10e2315191ecee0084d39217ece4018f043a13707c5efd511f8381da5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "67f9dfebeb08cb10427d1729bf8b16941eafcf8ddeeff4ce4d884e82766a4cac"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "bf4f321b5568eecb58d94f5b2daa5b5867234778fab0724c71f75e5c806a2e06"
+    manifest_sha256 "dc3440fdebb0d6ca1fa416b71944d9bbc4ac38775873d75076a8fb33927df028"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad07c51d8c411f23604b6c3249daad9c5d34d2319b8706ae8088155f77993cf6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad07c51d8c411f23604b6c3249daad9c5d34d2319b8706ae8088155f77993cf6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad07c51d8c411f23604b6c3249daad9c5d34d2319b8706ae8088155f77993cf6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a76ba6ed8bd47d26411e1d155451856488cff63bca5fb12fc3bcb5e499e78ff"
+    sha256 cellar: :any,                 x86_64_linux:      "8fc9fc9fdd229b3c020f9b5fcc9f86914163885c4c454bba6e17079607369a58"
   end
 
   depends_on "go" => :build
