@@ -1,8 +1,8 @@
 class Octl < Formula
   desc "Modern CLI for Outscale"
   homepage "https://github.com/outscale/octl"
-  url "https://github.com/outscale/octl/archive/refs/tags/v0.0.37.tar.gz"
-  sha256 "c39fcf1ac4fa825f5c05d56a3252f3aea221d25d62c8461a33cf59d30e2601b3"
+  url "https://github.com/outscale/octl/archive/refs/tags/v0.0.38.tar.gz"
+  sha256 "2ccf43e635300a2b408a8b5add62b1e2ddc057541821a9e9cf862453739d489e"
   license "BSD-3-Clause"
   head "https://github.com/outscale/octl.git", branch: "main"
 
