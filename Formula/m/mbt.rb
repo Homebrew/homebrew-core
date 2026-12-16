@@ -7,12 +7,12 @@ class Mbt < Formula
   head "https://github.com/SAP/cloud-mta-build-tool.git", branch: "master"
 
   bottle do
-    manifest_sha256 "69d1a00212ce13c8f1771cf5bd0944e7b119b11571a73559863df40bf6c14b87"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e001b09a14c13d94a576efa7d4f3f2d362897b28e5437e362bbc74baa18981e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e001b09a14c13d94a576efa7d4f3f2d362897b28e5437e362bbc74baa18981e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e001b09a14c13d94a576efa7d4f3f2d362897b28e5437e362bbc74baa18981e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3e4a90c74bae39681806988fed8753e735221ece22f3ab9b13490b8800ba0d04"
-    sha256 cellar: :any,                 x86_64_linux:      "b2283c6cace868f19d393c45c03cb69827f3e69b8ef1cd42cbe2a065c2c78a37"
+    manifest_sha256 "edede467ac5e62032a5da690dbf0cea387ce51754cea565d2d18c903eea20b44"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d4af5b081846d1c39e6785bcf05f858a7d0581246d4c7511efd5a9fd090bba87"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d4af5b081846d1c39e6785bcf05f858a7d0581246d4c7511efd5a9fd090bba87"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d4af5b081846d1c39e6785bcf05f858a7d0581246d4c7511efd5a9fd090bba87"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6b8d6b4dba47a274ce7b7343ae5e957726712fc35a9425f902a65094f021503"
+    sha256 cellar: :any,                 x86_64_linux:      "7744323f6a913ef10174aeb85782bbc4f0295a84d4cd27b2fff48a5dfba81756"
   end
 
   depends_on "go" => :build
