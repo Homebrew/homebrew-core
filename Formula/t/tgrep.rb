@@ -1,8 +1,8 @@
 class Tgrep < Formula
   desc "Trigram-indexed grep for fast regex search in large codebases"
   homepage "https://github.com/microsoft/tgrep"
-  url "https://github.com/microsoft/tgrep/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "2eb49f98740a4172a9288100769e429b799745686c1a367a3d20c784fd9d39f2"
+  url "https://github.com/microsoft/tgrep/archive/refs/tags/v1.3.2.tar.gz"
+  sha256 "48a47b2bd4fb70d64322dad7ab5bc69a3ba18b415af9b62ac4fec92fcd2c33bb"
   license "MIT"
   head "https://github.com/microsoft/tgrep.git", branch: "main"
 
