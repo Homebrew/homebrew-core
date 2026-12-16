@@ -23,6 +23,9 @@ class MimoCode < Formula
     depends_on "icu4c@79"
   end
 
+  # Build needs to fetch https://models.dev/api.json
+  allow_network_access! :build
+
   def install
     ENV["MIMOCODE_VERSION"] = version.to_s
     ENV["MIMOCODE_CHANNEL"] = "latest"
