@@ -22,6 +22,7 @@ class PythonTkAT313 < Formula
   deprecate! date: "2029-11-01", because: :deprecated_upstream
   disable! date: "2030-11-01", because: :deprecated_upstream
 
+  depends_on "python-setuptools" => :build
   depends_on "python@3.13"
   depends_on "tcl-tk"
 
@@ -30,6 +31,8 @@ class PythonTkAT313 < Formula
     file "Patches/python-tk/tcl9.diff"
     type :backport
   end
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3
@@ -57,8 +60,7 @@ class PythonTkAT313 < Formula
       libraries = ["tcl#{tcltk_version}", "tcl#{tcltk_version.major}tk#{tcltk_version}"]
       library-dirs = ["#{formula_opt_lib("tcl-tk")}"]
     TOML
-    system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
-                                            "--target=#{libexec}", "./Modules"
+    system python3, "-m", "pip", "install", *std_pip_args(prefix: false), "--target=#{libexec}", "./Modules"
     rm_r libexec.glob("*.dist-info")
   end
 
