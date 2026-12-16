@@ -1,8 +1,8 @@
 class Step < Formula
   desc "Crypto and x509 Swiss-Army-Knife"
   homepage "https://smallstep.com"
-  url "https://github.com/smallstep/cli/releases/download/v0.31.0/step_0.31.0.tar.gz"
-  sha256 "28b8f239e4813566c68e92a7c00547dec0f3706da0c434e22a8048d012cb9246"
+  url "https://github.com/smallstep/cli/releases/download/v0.31.1/step_0.31.1.tar.gz"
+  sha256 "2219c279cda769071983e8b4456c1177bb8081c4f979652f234c8ed3b45ad58e"
   license "Apache-2.0"
 
   bottle do
