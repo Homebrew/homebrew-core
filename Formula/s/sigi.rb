@@ -24,6 +24,9 @@ class Sigi < Formula
 
   depends_on "rust" => :build
 
+  # TODO: Deny build network after checksum mismatch issue is resolved
+  allow_network_access! :build
+
   def install
     system "cargo", "install", *std_cargo_args
     man1.install "sigi.1"
