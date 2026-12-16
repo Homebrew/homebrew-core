@@ -5,6 +5,7 @@ class RocqElpi < Formula
   url "https://github.com/LPCIC/coq-elpi/releases/download/v3.7.0/rocq-elpi-3.7.0.tar.gz"
   sha256 "56c8279b16fdc01d972aab28bbe672a3c93067d497cde98884d8305ea65a6a5a"
   license "LGPL-2.1-or-later"
+  revision 1
   compatibility_version 6
 
   livecheck do
@@ -13,12 +14,12 @@ class RocqElpi < Formula
   end
 
   bottle do
-    manifest_sha256 "c494ed596982847c800c818824aa7805ad9ad3fa087854fdd2320b4624d679ce"
-    sha256 arm64_golden_gate: "ffd404ffd4a781379d0d69c5bebdca461aec61e3320601cd38082f9dae751f57"
-    sha256 arm64_tahoe:       "83dea0546e214eb04530f1a86dc9d056764b74b60048649dcde3a9f6b2073012"
-    sha256 arm64_sequoia:     "51f2af5496c857f970e43e0c362908e9c9f5f95b42d6d5c94c38b5eaa2f4ed2e"
-    sha256 arm64_linux:       "2ec3c86ba90744e08b05480899a502e16224e9830a382b494d0dde908e24a279"
-    sha256 x86_64_linux:      "bbb7bdb498bfbbf10661a698bd6c19af65750538043d5092b43ac68ae19d210d"
+    manifest_sha256 "5dee37a4eaf813e83a5fc80a737ffbd1ebc0c743e4ddef47b772582b87ca9018"
+    sha256 arm64_golden_gate: "580d19227cf176efc2143f80f15bfa175035dd6c997e9e64be49a446bf47d315"
+    sha256 arm64_tahoe:       "709ee29a29f6a7d666987700b7e4db42dce4f73e446e00f89228b42f90567de4"
+    sha256 arm64_sequoia:     "7b914c9efb0db094deaba2bd7baeb72491f0ddbff5e89becc971497c8ae28525"
+    sha256 arm64_linux:       "02e1744d6b4d3c2b9fb96730900383dc2d4af4f0cf2e850a14f6562bbb8033fc"
+    sha256 x86_64_linux:      "0d44a526713f42e95ca36e8c4334b79d7ceab6701cdb50d4323e84d7a8e9dfcc"
   end
 
   depends_on "dune" => :build

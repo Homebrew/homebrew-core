@@ -4,6 +4,7 @@ class HierarchyBuilder < Formula
   url "https://github.com/math-comp/hierarchy-builder/releases/download/v1.10.4/hierarchy-builder-1.10.4.tar.gz"
   sha256 "3c2aef7e13c548190c4a36d2e155dcaa3bd82acb9fe8c99ca98210d76484bc3d"
   license "MIT"
+  revision 1
   compatibility_version 3
 
   livecheck do
@@ -12,12 +13,12 @@ class HierarchyBuilder < Formula
   end
 
   bottle do
-    manifest_sha256 "0374052fa9495ce59626105f6db4eb790a8f8de8568534857260462e07d3b45d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69efdcc22c875f7f9234c7a79491c705018e83b6f3cf28e79af93ca119a768a3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4464bba3c6020b06f2eb340a2fa7cfc73c019f253dd5a1ecd1dbdf7e0502050c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "801af809d37c3ea190060f2375e07353808ba0beb14a73bd0c3bd40ada48bee4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f03497050d7aa6a2ca009c3605db5d5b7b369415a71acac44dc795f63e1f8790"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2111086f60aafe5a6cd6ed648f25874c3d9b51f69f603f1290eabf98bc78c3ff"
+    manifest_sha256 "c50788da1f446dfadc60f630b52c887d63294b2ccbe4ffc1a0dc25cb34f003b2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8a854b43fd26af2de540fe0a83b0ffe1b180042663580bb4d8e43da414a46a64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a7268bb17e488e61fb1c66ecf6f57d0f818b9fba5b59246dba74170bd2922615"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f0ee61b33631c9a53297c6594db8656a01ac8509f15c5e362970c8e3f9d0fd9c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "733caf65c462fc6065c0d4f2d915a8b60b60adec1345acc4f45045313ed8ec72"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1f2ea24ff57068cf1db6832af60fb0df43e84d0d28eecf3c715ce79987f082b7"
   end
 
   depends_on "rocq"
