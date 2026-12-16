@@ -1,9 +1,9 @@
 class Gsasl < Formula
   desc "SASL library command-line interface"
   homepage "https://www.gnu.org/software/gsasl/"
-  url "https://ftpmirror.gnu.org/gsasl/gsasl-2.2.4.tar.gz"
-  mirror "https://ftp.gnu.org/gnu/gsasl/gsasl-2.2.4.tar.gz"
-  sha256 "d32be15efd3a04cb19b232f721bdca02cc6ad7ab415df7d79fb2dd2c0da3e0be"
+  url "https://ftpmirror.gnu.org/gsasl/gsasl-2.2.5.tar.gz"
+  mirror "https://ftp.gnu.org/gnu/gsasl/gsasl-2.2.5.tar.gz"
+  sha256 "df945124890583b92d7d3b9703f2cfa9a7ee6c48118352a4009b5165f6216dbe"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
