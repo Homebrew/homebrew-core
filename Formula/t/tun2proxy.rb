@@ -1,8 +1,8 @@
 class Tun2proxy < Formula
   desc "Tunnel (TUN) interface for SOCKS and HTTP proxies"
   homepage "https://github.com/tun2proxy/tun2proxy"
-  url "https://static.crates.io/crates/tun2proxy/tun2proxy-0.8.8.crate"
-  sha256 "545a7a3a54d7e96bdb8733ca7b44dbeefe1446b3d7e47bd90c6e6cd104bc38ca"
+  url "https://static.crates.io/crates/tun2proxy/tun2proxy-0.8.9.crate"
+  sha256 "992f34e4bd3b683a388350df7e50c776128cc82181483b9b6e78d143ffd683e1"
   license "MIT"
   head "https://github.com/tun2proxy/tun2proxy.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Tun2proxy < Formula
   end
 
   bottle do
-    manifest_sha256 "5a9a0c143787fa52bb1375e0a7a1fc7ba60f9f9e68c2cbbb96141fa5e537e25c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2aff082bdcf2a36d6d8fad54780110acd6e2df8b3f8bd13f65099a08599ef0a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d1b716993e16cf4a49162e889942a96e5e8699a0dec383af6d1dafb2c4670151"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71e2ca17288cbfd7314f3667756d6422a0815003e15449eff017e73bda554fe7"
-    sha256 cellar: :any,                 arm64_linux:       "1de60f4704fe34d859393898aaa84b1f430e840174c8fbb200425a7035b358a4"
-    sha256 cellar: :any,                 x86_64_linux:      "3d2f0f939aed5b7f8456e84d8b011d319f5efcd24679d82175923a31731f12b4"
+    manifest_sha256 "0a34e51d3ef65b1018fae711058c29f4eb9248252ae7768bd78af83b4a9fee69"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1209006d71f01485ab799ae84443b1b897abc93a4525c81a3cb5dc00c0a60e8a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8d6f6fd1e96a383f5dbedb2d72cde64d11ea71385336aa7150d376ac9737f7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a818445e568f269a11243b1e9df0b3a12aad16581a35831772988908e53e2ec"
+    sha256 cellar: :any,                 arm64_linux:       "b6d086676c8af0e0e617161ddd6e05ea5855cdde2269fac61f2ef480f5b95446"
+    sha256 cellar: :any,                 x86_64_linux:      "35a99f5c32d8fbc952365c4e4ea187e82f310f7a97d0d243388805f556c08a68"
   end
 
   depends_on "rust" => :build
