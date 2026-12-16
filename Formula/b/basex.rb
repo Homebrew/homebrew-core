@@ -1,9 +1,9 @@
 class Basex < Formula
   desc "Light-weight XML database and XPath/XQuery processor"
   homepage "https://basex.org"
-  url "https://files.basex.org/releases/13.1/BaseX131.zip"
-  version "13.1"
-  sha256 "0f99e7aacb978e444525d49d3778ac55b22429bfe11c3a2b17daa825760b688e"
+  url "https://files.basex.org/releases/13.2/BaseX132.zip"
+  version "13.2"
+  sha256 "ad9fd45654583b5f9081171a340308189292e07133e1ad209fc7832784441fe2"
   license "BSD-3-Clause"
 
   livecheck do
