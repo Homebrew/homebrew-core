@@ -1,8 +1,8 @@
 class Mmctl < Formula
   desc "Remote CLI tool for Mattermost server"
   homepage "https://mattermost.com"
-  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.1.1.tar.gz"
-  sha256 "d253ffe5379de13d64974360aa66c0dd302e71541985b7499a7352aff5a06638"
+  url "https://github.com/mattermost/mattermost/archive/refs/tags/v12.2.0.tar.gz"
+  sha256 "f18287cef734414eea3fb22b5720b9edce670e46cc05e84277bdca65a67a7756"
   license all_of: ["AGPL-3.0-only", "Apache-2.0"]
   head "https://github.com/mattermost/mattermost.git", branch: "master"
 
