@@ -15,8 +15,8 @@ class Geoserver < Formula
   end
 
   bottle do
-    manifest_sha256 "d0f8ab2ea4e1c28c266d00bf405fe7a68faeedefbecd6fe692adf189d0d24011"
-    sha256 cellar: :any_skip_relocation, all: "d0ea8e40f4ad22af736a075e856318a30b1656db0634ac878a1620028dccfe2d"
+    manifest_sha256 "c6b4c03ea41d9e0ef41091fc534a9e0013f2ee355dedac7d193c591a2f3bd9e5"
+    sha256 cellar: :any_skip_relocation, all: "59d1cbec1327b36e2998d03ab11726462dbdf231677a0ea8331f168813e33af5"
   end
 
   deny_network_access!
