@@ -8,8 +8,8 @@ class Visidata < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "55dc56f62d3a1f7915d3b1a9e5605b91e259ab3e1977ac6d63a432a5de672844"
-    sha256 cellar: :any_skip_relocation, all: "1b214353a03642fa1a91a7315500e026fa5d7084edbd8f185a54ae094c9699c0"
+    manifest_sha256 "5315fa7434cb7653008e808c7c20c3d7ec9955d7005fb00e72687556319acbbf"
+    sha256 cellar: :any_skip_relocation, all: "599957f683cc2be4313ffb392b3f673fa25e85e4903fcb7894afd2e43e8faeee"
   end
 
   depends_on "python@3.15"
