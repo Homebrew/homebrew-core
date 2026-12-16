@@ -6,12 +6,18 @@ class Vsearch < Formula
   license any_of: ["BSD-2-Clause", "GPL-3.0-or-later"]
 
   bottle do
-    manifest_sha256 "2a188f7a339d215310f3227db000f158faf6842a81d5b5bd4aac3cef7c983189"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c8f2a347f9822d44454079288f080be04bc49c439c63114e6d344500e3aa0d66"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "62f0c8d14d1e19deed61871aad9bad3bd188839b0f6e4fb9e32a112c76c1d2bb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56bca80ae10df2a6a793b01910d10c68229636fa0d3f071befcf2e1ded2a7856"
-    sha256 cellar: :any,                 arm64_linux:       "10f39d67651c8af28df0286304a83c85bf07010bca18b6c64e69b148c7ba68a7"
-    sha256 cellar: :any,                 x86_64_linux:      "6e860f97c7e84a6ee9f00e70814ef0b7567e5703a2bfaca6252fac4bed685113"
+    rebuild 1
+    manifest_sha256 "362ccbb273e7a841c812906be609f0b2d873fb9e5f9d1f7b5e715a7accaca661"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19bc39c56f33c73f3cbbf16019c982ad0f558e646285409a897ab43e0ef986e4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eef0461819fb96453fd7b77282db24368b63cd20992063652bd4d14b72666f30"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f4cc7bb494d881bac7c62c253a3def38d566d13cf0194db8d64acf92a072881b"
+    sha256 cellar: :any,                 arm64_linux:       "c9d4f32bb469884810765407375eebe0e6c6d0e9b98ffebb83799d27ff997d3a"
+    sha256 cellar: :any,                 x86_64_linux:      "cbc92861fe7e2af77c72af71dda9aa92348cadf55b670a528615728fb175b483"
+  end
+
+  uses_from_macos "bzip2"
+  on_linux do
+    depends_on "zlib-ng-compat"
   end
 
   deny_network_access!
@@ -27,5 +33,13 @@ class Vsearch < Formula
     FASTA
     system bin/"vsearch", "--rereplicate", "test.fasta", "--output", "output.txt"
     assert_path_exists testpath/"output.txt"
+
+    system "gzip", "-k", "test.fasta"
+    system bin/"vsearch", "--fastx_uniques", "test.fasta.gz", "--fastaout", "uniques.fasta"
+    assert_match "AGCTTTTCATTCTGACTGCAACGG", (testpath/"uniques.fasta").read
+
+    system "bzip2", "-k", "test.fasta"
+    system bin/"vsearch", "--fastx_uniques", "test.fasta.bz2", "--fastaout", "uniques_bz2.fasta"
+    assert_match "AGCTTTTCATTCTGACTGCAACGG", (testpath/"uniques_bz2.fasta").read
   end
 end
