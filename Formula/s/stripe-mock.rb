@@ -6,12 +6,12 @@ class StripeMock < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "67b2b8958f3bf5998cfa07a43103fbf24e762ccaf56c6b189e07943d75755324"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a341f875f42f72951d1452926f1b4a9249ca60b7482c1c94269e705b6f6f4aa0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a341f875f42f72951d1452926f1b4a9249ca60b7482c1c94269e705b6f6f4aa0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a341f875f42f72951d1452926f1b4a9249ca60b7482c1c94269e705b6f6f4aa0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "271f4dbdb3ea71da7ed880e038784d932b9965e9dec72beb8abbc856af330c88"
-    sha256 cellar: :any,                 x86_64_linux:      "eb47023f8400ef4c03a6ac393a0a3033d17af4b937e97ef32999183aa6ffa72f"
+    manifest_sha256 "04605cd5ba267907a754ded8c3f9b65dc8ab588aeef0f55279af03e9d8d8df29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0d1773a78974ab0c365a1da715716fd2f4261f898fb6e0f6cdd59a95c0723d78"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0d1773a78974ab0c365a1da715716fd2f4261f898fb6e0f6cdd59a95c0723d78"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0d1773a78974ab0c365a1da715716fd2f4261f898fb6e0f6cdd59a95c0723d78"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "031e49383daccc8a4fad7bb3a01573b4e9170e4f3f0506d5c3583cee7fce6d0f"
+    sha256 cellar: :any,                 x86_64_linux:      "85b50384ec36bd5d9d05ffe049c3c0bd1f77e1570096a03367c69547d891a034"
   end
 
   depends_on "go" => :build
