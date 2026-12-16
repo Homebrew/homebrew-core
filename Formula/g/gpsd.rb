@@ -27,6 +27,8 @@ class Gpsd < Formula
 
   uses_from_macos "ncurses"
 
+  deny_network_access!
+
   def install
     if OS.linux?
       ncurses = Formula["ncurses"]
