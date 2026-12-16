@@ -6,12 +6,12 @@ class Acryl < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "4d167d78b8c107d988de3b89830193308b2c3e4c406ceafbd6a699fcde5ebb47"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4e12baa0882f11aa9c47e9f81e351a7fc61431abd5765115fd0cb7ce6d41dad"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4e12baa0882f11aa9c47e9f81e351a7fc61431abd5765115fd0cb7ce6d41dad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c4e12baa0882f11aa9c47e9f81e351a7fc61431abd5765115fd0cb7ce6d41dad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "740b5bc6772721ccda5057c88e03aefac37007118abe6f860224eb2ee2092393"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "740b5bc6772721ccda5057c88e03aefac37007118abe6f860224eb2ee2092393"
+    manifest_sha256 "561775342a43162087ca1ff7ccd30f61bd0eef6daa428f7818b33aa8d5ff4928"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a4438a2fe6bde4f55b57d39215b0d2015b25c4a7dd2babb2b97ef72f12d9f76"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a4438a2fe6bde4f55b57d39215b0d2015b25c4a7dd2babb2b97ef72f12d9f76"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a4438a2fe6bde4f55b57d39215b0d2015b25c4a7dd2babb2b97ef72f12d9f76"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "403181c685bf82b5da1b03fdb31ba001b6d594de1f01ebdffca020ca82a0b5e4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "403181c685bf82b5da1b03fdb31ba001b6d594de1f01ebdffca020ca82a0b5e4"
   end
 
   depends_on "node"
