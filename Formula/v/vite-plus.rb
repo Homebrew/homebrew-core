@@ -1,18 +1,18 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "badbb6809618cba01ae311a4cb89591e35d15dfe6fee01efbfff8cc3d1dec04d"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "734fbc837d1e0bf8438546ed516e8dd6479a223cb48664a989a21703b5709fb8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
   bottle do
-    manifest_sha256 "237fcfcb4e516bf77b5ea771f42a4be7beaf2a5dc310601e8adca830ac38318c"
-    sha256 cellar: :any, arm64_golden_gate: "091ef5814dfefbac9de99ff0a96a50cc83c7f8ea1604619c889fb320371de51a"
-    sha256 cellar: :any, arm64_tahoe:       "123eff351bb0fb8822036aa7a2aae7d819ec0857444ed53fc29912225d9be383"
-    sha256 cellar: :any, arm64_sequoia:     "79ae8fb1b6556f05ecc263c21a4996a528fa15caa4330ab2fc5d60744df8c4ad"
-    sha256               arm64_linux:       "6e29d8b4a1824676ffd543d033f49c9391e018eff4446518da30cd8c758723f4"
-    sha256               x86_64_linux:      "314df4c0ce0e210cd40fde7e7a078448e605b78e7e7cdbad2c1178f454cdb432"
+    manifest_sha256 "24ef6a4172988a1bb6b3d7fdaae2d33cef690a0af52279afd9fb7f76d0357563"
+    sha256 cellar: :any, arm64_golden_gate: "095f167b594ecba72b2a5257b48a5ac7cd8f7b34dd38c9bb96a7bb996f182bc0"
+    sha256 cellar: :any, arm64_tahoe:       "f2988db052e691ddff694c62cffe9221edd8744bdcc58a0344932a3031e26828"
+    sha256 cellar: :any, arm64_sequoia:     "196488dc47705501c3695ef247ad27b50bed1dec4f84f41280eade8245044170"
+    sha256 cellar: :any, arm64_linux:       "2a5e39751d276b6747accd7bcea1473295d614b4fac1b8851170743df87443db"
+    sha256 cellar: :any, x86_64_linux:      "80b05981fd49aec2f70637bd90b5fe6b28dceb5a7078383c977da14290eb3dd5"
   end
 
   depends_on "cmake" => :build
@@ -25,8 +25,8 @@ class VitePlus < Formula
 
   resource "rolldown" do
     url "https://github.com/rolldown/rolldown.git",
-        revision: "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
-    version "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
+        revision: "8f03933d7466b036ff7894d4a1aab8052a5677dd"
+    version "8f03933d7466b036ff7894d4a1aab8052a5677dd"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -38,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
-    version "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
+        revision: "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
+    version "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -51,8 +51,8 @@ class VitePlus < Formula
 
   resource "oxc-node" do
     url "https://github.com/oxc-project/oxc-node.git",
-        revision: "16c0f340aebd927b72d941b693e51dd6f5264f17"
-    version "16c0f340aebd927b72d941b693e51dd6f5264f17"
+        revision: "41c81c3d543446724507d60415b98d5bc137e8db"
+    version "41c81c3d543446724507d60415b98d5bc137e8db"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -91,8 +91,10 @@ class VitePlus < Formula
     system "just", "build"
     system "cargo", "install", *std_cargo_args(path: "crates/vp_global_cli")
 
+    # pnpm 12.23+ rejects the lockfile's `workspace:` override links in legacy deploy
+    # (ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED), so resolve the deployed dependencies afresh
     system "pnpm", "--filter=vite-plus", "deploy", "--prod", "--legacy", "--no-optional",
-           prefix/"node_modules/vite-plus"
+           "--config.lockfile=false", prefix/"node_modules/vite-plus"
     node_modules = prefix/"node_modules/vite-plus/node_modules"
     # Remove incompatible pre-built `bare-*` binaries. Recurse as `deploy --legacy` writes
     # both the legacy `<name>@<version>` and the current `@/<name>/<version>/<hash>` layouts
