@@ -1,20 +1,18 @@
 class Sslh < Formula
   desc "Forward connections based on first data packet sent by client"
   homepage "https://www.rutschle.net/tech/sslh.shtml"
-  url "https://www.rutschle.net/tech/sslh/sslh-v2.3.1.tar.gz"
-  sha256 "51a5516ec5cb01823633b4d8cacdeee4efa0c56ef620d1c996d4f52ca51a601b"
+  url "https://www.rutschle.net/tech/sslh/sslh-v2.3.2.tar.gz"
+  sha256 "827a558843ee532c028c7bd1ea3f85a711d3472004a8f9a1b6258c9f20e12900"
   license all_of: ["GPL-2.0-or-later", "BSD-2-Clause"]
   head "https://github.com/yrutschle/sslh.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3a82dde861210fd1a8804ecddd46a2aaec55438fda0484edc33fe8bfb727fcad"
-    sha256 cellar: :any,                 arm64_golden_gate: "88bcc6a79dcfb96bf102b20c7fc9ccc60b73a31ce7b4f167478e419fc9149735"
-    sha256 cellar: :any,                 arm64_tahoe:       "5aa0861161f4e13c703825e23a3c885010d68a0f494c1af257929654dc3af9b6"
-    sha256 cellar: :any,                 arm64_sequoia:     "3752f8347e8768b3a6f6866b2c810367c4f6616ac7f2768e6697b7b8fcb0fffd"
-    sha256 cellar: :any,                 arm64_sonoma:      "516c630dcc63639159d464b219c1a197558dcfd51fb76f470d0dd9d50e1a5c5d"
-    sha256 cellar: :any,                 sonoma:            "6fa68b12118c439cda8382787c169945c638a70881aa1b4efccb277a9043748d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0c6921906b1a5168ffb2ebb6bf2ee85bc391510420566cda8646cd778ef2782a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c98c1400165331ac59969b19840ab324097188e3f79d9f0ee904463ea0724aad"
+    manifest_sha256 "601bf5ed6482528dbee99aada3a8aa35f1c5bb9f81076e6f2e8b748730b4714b"
+    sha256 cellar: :any, arm64_golden_gate: "227c38ec71ea623de0bd66f4c8fd0678aa707843e7a2a6141afab234093ec99e"
+    sha256 cellar: :any, arm64_tahoe:       "4b1de8277466477b448c08660db2a05a82ca98a43d401d3677f9c40d9fba7099"
+    sha256 cellar: :any, arm64_sequoia:     "ee7edf5e69f505308f5d49fa33235bd6e01114e7df1959ad70bdaa40be866aa0"
+    sha256 cellar: :any, arm64_linux:       "4e388eb434d4ff1642cb57af627433cf9e6365d9c4990f503c2fb49021945071"
+    sha256 cellar: :any, x86_64_linux:      "cc6de5c14a353aaaceda9cc147a31145c2f2d58f76f095bfa53bb6c6ee6b1884"
   end
 
   depends_on "libconfig"
