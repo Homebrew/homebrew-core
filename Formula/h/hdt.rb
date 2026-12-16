@@ -27,6 +27,14 @@ class Hdt < Formula
     depends_on "zlib-ng-compat"
   end
 
+  patch do
+    url "https://github.com/rdfhdt/hdt-cpp/commit/eb613b68557d27c056bdc5e78318df6c7bd27f55.patch?full_index=1"
+    sha256 "9e4941ca77e3ae66f1f07f39283175b4e4ec2aca8bbceed0936284e32ac6db40"
+    type :backport
+  end
+
+  deny_network_access!
+
   def install
     system "./autogen.sh"
     system "./configure", "--disable-silent-rules", *std_configure_args
