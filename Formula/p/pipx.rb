@@ -3,20 +3,21 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/ce/6a/1dd0190e545033434b23204b066186150873a1a3bc0383f264dcd1c6a232/pipx-1.21.4.tar.gz"
-  sha256 "7df50894d4f9cc5a0a7b0739fc9c4d9e23f22cb2443df880599a045f8f984391"
+  url "https://files.pythonhosted.org/packages/c6/59/4e8430e6ffe6f36fbf75a40c08970d1d9c0dad97ffe9a41e5d866c3a9aba/pipx-1.21.5.tar.gz"
+  sha256 "3f838158771e72b221f69b072e847572656556f1a198a6388651e4dafa55a32e"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "17ae2688f2593ba75b4574d86bd62257cb766a3b316caf6e839b520b7cacb581"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3a653ed9907d4858c59a4398be6e857ef392df3c0a7128b205a7239862c99146"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a653ed9907d4858c59a4398be6e857ef392df3c0a7128b205a7239862c99146"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3a653ed9907d4858c59a4398be6e857ef392df3c0a7128b205a7239862c99146"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cc22946b82ce8942d9880cc379bcdc1ee7b845af2b33b87d64e7ebea9cec3fd8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cc22946b82ce8942d9880cc379bcdc1ee7b845af2b33b87d64e7ebea9cec3fd8"
+    manifest_sha256 "612f176f04ed976673a6943b7d3451e71f97d723a77f4bd4e782bddf814dccdf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5bc41cbcfa25d196dd96124b54ac091c35e6d6305d0972671fe2f350a8a897f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5bc41cbcfa25d196dd96124b54ac091c35e6d6305d0972671fe2f350a8a897f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5bc41cbcfa25d196dd96124b54ac091c35e6d6305d0972671fe2f350a8a897f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "98b2956bf5b14783c7068f1f1a0cb22576d9e5698ac1a730df31d6616293067d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "98b2956bf5b14783c7068f1f1a0cb22576d9e5698ac1a730df31d6616293067d"
   end
 
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "python@3.15"
 
   resource "argcomplete" do
@@ -30,8 +31,8 @@ class Pipx < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/12/dd/24042b44033a30ca2a7f5cf64ae40fd33b3469508dcc60844805a6c40467/filelock-4.6.0.tar.gz"
-    sha256 "2551a23c23cc31420d022ffcbba97c6fc6999a1abb40a2ddeda38a72b91028c5"
+    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
   end
 
   resource "packaging" do
@@ -40,8 +41,8 @@ class Pipx < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/f3/8e/b120869a9fe1c7c171c924d51c0694b81d545c0eff4167d28729454956c7/platformdirs-4.15.0.tar.gz"
-    sha256 "9eec30ef2018b9ce6c5644a64c9d87b3dbc2329dd759747bc61e5683238971c4"
+    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
+    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
   end
 
   resource "userpath" do
