@@ -1,8 +1,8 @@
 class Nono < Formula
   desc "Capability-based sandbox shell for AI agents with OS-enforced isolation"
   homepage "https://nono.sh"
-  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.83.0.tar.gz"
-  sha256 "d9b86a4d0228b0a9810480ee09fe5344a623c6698eb48439102d21bf903f8551"
+  url "https://github.com/nolabs-ai/nono/archive/refs/tags/v0.84.0.tar.gz"
+  sha256 "a5fa86cc635105adec472b42f1921b9d9300af80a955c8ef5edd164193d7d24f"
   license "Apache-2.0"
 
   livecheck do
