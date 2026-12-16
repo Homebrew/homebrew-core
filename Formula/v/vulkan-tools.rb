@@ -1,8 +1,8 @@
 class VulkanTools < Formula
   desc "Vulkan utilities and tools"
   homepage "https://github.com/KhronosGroup/Vulkan-Tools"
-  url "https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "6cbeb83294434e636a0c78760f1a6dfe3e50c1bab0cffa154603ce73e70508f1"
+  url "https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "1fd217d1a7adc4dd224840bd4c606bd8d8423771ce98f7d6288baba2419fccc7"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/Vulkan-Tools.git", branch: "main"
@@ -41,19 +41,17 @@ class VulkanTools < Formula
     depends_on "wayland-protocols"
   end
 
+  # Restore portability enumeration in vulkaninfo, which the loader still needs for MoltenVK
+  patch do
+    url "https://github.com/KhronosGroup/Vulkan-Tools/commit/bb88c84b1bd11dc17ade8d228e69db09b679fc23.patch?full_index=1"
+    sha256 "2fd2db3e239bb8cd4e9ab39a478da507971fef07e013fc9bb384b3e00aed7cfa"
+    type :unofficial
+    resolves "https://github.com/KhronosGroup/Vulkan-Tools/pull/1303"
+  end
+
   deny_network_access!
 
   def install
-    if OS.mac?
-      # account for using already-built MoltenVK instead of the source repo
-      inreplace "cube/CMakeLists.txt",
-                "${MOLTENVK_DIR}/MoltenVK/icd/MoltenVK_icd.json",
-                "${MOLTENVK_DIR}/etc/vulkan/icd.d/MoltenVK_icd.json"
-      inreplace buildpath.glob("*/macOS/*/CMakeLists.txt"),
-                "${MOLTENVK_DIR}/Package/Release/MoltenVK/dynamic/dylib/macOS/libMoltenVK.dylib",
-                "${MOLTENVK_DIR}/lib/libMoltenVK.dylib"
-    end
-
     args = [
       "-DBUILD_ICD=ON",
       "-DBUILD_CUBE=ON",
@@ -65,7 +63,8 @@ class VulkanTools < Formula
       "-DCMAKE_INSTALL_RPATH=#{rpath(target: formula_opt_lib("vulkan-loader"))}",
     ]
     args += if OS.mac?
-      ["-DMOLTENVK_REPO_ROOT=#{formula_opt_prefix("molten-vk")}"]
+      # use the loader's ICD discovery instead of bundling MoltenVK and KosmicKrisp
+      ["-DAPPLE_USE_SYSTEM_ICD=ON"]
     else
       [
         "-DBUILD_WSI_DIRECTFB_SUPPORT=OFF",
@@ -83,12 +82,9 @@ class VulkanTools < Formula
 
     return unless OS.mac?
 
-    targets = [
-      formula_opt_lib("molten-vk")/shared_library("libMoltenVK"),
-      formula_opt_lib("vulkan-loader")/shared_library("libvulkan", Formula["vulkan-loader"].version.to_s),
-    ]
+    loader = formula_opt_lib("vulkan-loader")/shared_library("libvulkan", Formula["vulkan-loader"].version.to_s)
     prefix.glob("cube/*.app/Contents/Frameworks").each do |framework_dir|
-      ln_sf targets, framework_dir, verbose: true
+      ln_sf loader, framework_dir, verbose: true
     end
 
     (bin/"vkcube").write_env_script "/usr/bin/open", "-a #{prefix}/cube/vkcube.app", {}
