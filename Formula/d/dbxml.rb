@@ -35,8 +35,12 @@ class Dbxml < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     ENV.cxx11
+    # Work around "buffer overflow detected" with Ubuntu gcc default of -D_FORTIFY_SOURCE=3
+    ENV.append_to_cflags "-D_FORTIFY_SOURCE=2" if OS.linux?
 
     inreplace "dbxml/configure" do |s|
       s.gsub! %r{=`ls ("\$with_berkeleydb"/lib)/libdb-\*\.la \| sed -e 's/\.\*db-\\\(\.\*\\\)\.la/},
