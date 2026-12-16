@@ -7,12 +7,12 @@ class NovaFairwinds < Formula
   head "https://github.com/FairwindsOps/nova.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ed90b0b83b6628d06401f812058451172729ba3e85318028afe7216d870f5ef1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "888633ae2dc92b66dc38d5d2596b855976d3d8ec73b0bb47f94c86e39b6ecb80"
-    sha256 cellar: :any,                 x86_64_linux:      "72711e71dfd9cef6f16450d6ef7b2cee99db35fd742c32f00198ba97f69cfa08"
+    manifest_sha256 "3c26bcc63117039f062d4998ae0ae34bbbf3995bbd714c523176a53ec95096ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8168a34ef3c13a9377b886e38a71494d09b6f039d42cfd32eebea2300c5a294b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8168a34ef3c13a9377b886e38a71494d09b6f039d42cfd32eebea2300c5a294b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8168a34ef3c13a9377b886e38a71494d09b6f039d42cfd32eebea2300c5a294b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8c70dd4b1d1685a511194c7d1dce6ef04bea4f75df12ae4903da47ce1e2abb4"
+    sha256 cellar: :any,                 x86_64_linux:      "bfe891acdb3260cd5f488b026a2402f3c1e317199a18734411d03f3bb2c18213"
   end
 
   depends_on "go" => :build
