@@ -3,17 +3,17 @@ class RapidMlx < Formula
 
   desc "Fast local AI engine for Apple Silicon with an OpenAI-compatible API"
   homepage "https://github.com/raullenchai/Rapid-MLX"
-  url "https://files.pythonhosted.org/packages/c0/3d/ef53bc3c52d7bc3ba74f873321c0db99585aa86ee3c8f69526afee4e6351/rapid_mlx-1.1.8.tar.gz"
-  sha256 "5e28417ec140c677610e359cf687ef8f0b994add08f92cfbf8585bf75be714ef"
+  url "https://files.pythonhosted.org/packages/cb/f7/9f1cc5ebaa45592ad4e8f05ba3f1539ff83699f92e51a53629db61fe56b5/rapid_mlx-1.1.9.tar.gz"
+  sha256 "bdf0a6bce39df3e6055db1eb4a2ce88bdc9e672c7e91acb67c8f89422b59e68a"
   license "Apache-2.0"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "618b95789142ed6ee9b0a71a6c9c0bfb48e72cd2d26ae05dfe9a571a6f90ab44"
-    sha256 cellar: :any, arm64_golden_gate: "881cf64f8017b4c91482080db6b62b1351fb3083e7302463e8cfa22f4d207294"
-    sha256 cellar: :any, arm64_tahoe:       "3a81cf715303c303d6b583d8caafdd93a714f071f5e9f325fa09feca674db92a"
-    sha256 cellar: :any, arm64_sequoia:     "dbdabc5f8fbebcbca2d9770ce1e7f1fab0c7d5e3e6063c65fd1704c969063815"
+    manifest_sha256 "916df3429669c1ac882631f7798e2c181343796d3b1a4e98da3cb64d41a54fbe"
+    sha256 cellar: :any, arm64_golden_gate: "bdde8b8926f4cd0a3aab1a0c42140cd234c6ec2157493ea7d72b051de8a3d685"
+    sha256 cellar: :any, arm64_tahoe:       "d7b6ccdf7b2da265df23964c327a49b5b046e52e3fbc82187b7bb9272bcbcdf6"
+    sha256 cellar: :any, arm64_sequoia:     "b8facbc3a98d4e6ac7d6daec2f50b2498d3014e627e813b6152b73b0d4a45dfd"
   end
 
   depends_on "cmake" => :build
@@ -225,8 +225,8 @@ class RapidMlx < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/79/75/9f68682c4c9841c696d4903b2d90938713208bf1b63b8fcfb6bd5ac0d82c/openai-3.67.0.tar.gz"
-    sha256 "ba94628a464f6c96ef8726f26f02efccc8064d90eb1d7c146c8a0b22cabd5ff4"
+    url "https://files.pythonhosted.org/packages/fb/af/c45ce404495eeafa106e624a36a2b5cc5cbf546c03199120aae7ae342c5a/openai-3.69.1.tar.gz"
+    sha256 "9ce03e0e959ea49749fc39a83320a37d1aac6ea944bdce38f09390eaa4355c2d"
   end
 
   resource "openai-harmony" do
@@ -245,8 +245,8 @@ class RapidMlx < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
-    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
+    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
   end
 
   resource "prompt-toolkit" do
@@ -305,8 +305,8 @@ class RapidMlx < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "referencing" do
@@ -355,8 +355,8 @@ class RapidMlx < Formula
   end
 
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/12/c0/eb8c9eec5c0e29ce2a1c4d4654ddfb06c77b52b4db63ab40226198456be6/sse_starlette-3.7.1.tar.gz"
-    sha256 "9a8256e3e80a0fdc8d1dec14f2bb0b3f304c99f23a6d4d26c61ff50145761597"
+    url "https://files.pythonhosted.org/packages/f8/fd/f86552131e9dcdae6160cbfa3b24c44e758f5e91552faa64f50d3b9a1a9f/sse_starlette-4.0.0.tar.gz"
+    sha256 "1be746685b4b7d124fbcc0f6f6702c9925643aee3d6d2b6ef424c4fb42e89564"
   end
 
   resource "starlette" do
@@ -410,8 +410,8 @@ class RapidMlx < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uvicorn" do
