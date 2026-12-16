@@ -2,6 +2,7 @@ class SquirrelLang < Formula
   desc "High level, imperative, object-oriented programming language"
   homepage "http://www.squirrel-lang.org"
   license "MIT"
+  revision 1
   head "https://github.com/albertodemichelis/squirrel.git", branch: "master"
 
   stable do
@@ -51,13 +52,12 @@ class SquirrelLang < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    rebuild 1
-    manifest_sha256 "70eb509a64f84754f2ed6b706c4749e1e4959c8d1ce0b690d5283f4de4f0fff2"
-    sha256 cellar: :any, arm64_golden_gate: "47e1144af68e30977da0afa164d581f91c06ab3964c033edef50fd2404fa1ab9"
-    sha256 cellar: :any, arm64_tahoe:       "83f1ec9650afdb32f4292b2f0c44df8f7b2fe59e9821b1641b8ccf984a5100b7"
-    sha256 cellar: :any, arm64_sequoia:     "842a7798de115e58111a092df87a84c1a9cbb1d1e88a3626703c7be02b86a4e2"
-    sha256 cellar: :any, arm64_linux:       "d64e6d1b78a61f2e3ef47d3f10198ecb87c9645d7a2062f3637b849edda807ca"
-    sha256 cellar: :any, x86_64_linux:      "58e0181c39867384eb71f6fcdf4ae12886c5ed36c12995c1829d10cbce77b5eb"
+    manifest_sha256 "adeb0cccb631e4115a832c224022d33382da0ab3adc583471ee9923145afaa70"
+    sha256 cellar: :any, arm64_golden_gate: "ab0e960bce4b062c823f45f23c3a5f4d0c58be2207b1f8c850a73d2f8aabf040"
+    sha256 cellar: :any, arm64_tahoe:       "789be6aa005a4ccdcb420b2922b9d80e8928ab41fa73be80d5714185bd69cfb7"
+    sha256 cellar: :any, arm64_sequoia:     "81038ce933afbd0b6d69b380e25e3fa7d2df5738adccf2cfbe20ccffb7962ec8"
+    sha256 cellar: :any, arm64_linux:       "ec9df2afa65828d205bbd98ce307b080ef7d11cb42a86e1837ebdce199753684"
+    sha256 cellar: :any, x86_64_linux:      "bdc259279cd67b53dc0827818f36bd0f209acd938fd99d4dfd1bee5933082931"
   end
 
   depends_on "cmake" => :build
