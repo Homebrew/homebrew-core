@@ -1,18 +1,18 @@
 class Cgreen < Formula
   desc "Modern, readable & portable unit testing & mocking for C and C++"
   homepage "https://github.com/cgreen-devs/cgreen"
-  url "https://github.com/cgreen-devs/cgreen/archive/refs/tags/1.7.1.tar.gz"
-  sha256 "220ea05a6f6a1084f7e3e2ae469c9815f59986a9bc5a88c22c9fc3a5fc0c5343"
+  url "https://github.com/cgreen-devs/cgreen/archive/refs/tags/1.7.2.tar.gz"
+  sha256 "7b4eb2fecc2fa891c0f329e5765891ce0027e0c0beaf50ceb7d481aa35298460"
   license "ISC"
   head "https://github.com/cgreen-devs/cgreen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9bd87abf09e7e4aea3058dfbee2022ff2d5814db568da55e4de62b9219d2b4c4"
-    sha256 cellar: :any, arm64_golden_gate: "0ea6f0ca2b77a2ffc033959c7512744b40227afa3d5e2d6ad5080d79bcdfb299"
-    sha256 cellar: :any, arm64_tahoe:       "a0b75e181a1daad2e3507a9cae9a957d802e5abd9dd3b27bb83f2b2e415f1993"
-    sha256 cellar: :any, arm64_sequoia:     "6ffac7b57acf58e95f56cbb48c38b78d538e5d18226ad6f9dc501ad2cfeb7a4b"
-    sha256 cellar: :any, arm64_linux:       "d154ae1a2f0821f4a6afa5f5158ce28ad1e07ac839055265247873beb366e25a"
-    sha256 cellar: :any, x86_64_linux:      "136e71457cceb8f5b0b8f6bd72447797a54e0c576ac387ccb96a19c13c7ec594"
+    manifest_sha256 "9d248ea2e5a812738b184a5a32f587c4c36a0bebade83b4776d681e6c6041628"
+    sha256 cellar: :any, arm64_golden_gate: "cba9829ced9845b46c308b60da4b0af8c118477b7c749572c4db6e6b0bc7764a"
+    sha256 cellar: :any, arm64_tahoe:       "4868ee9eda6a51315699fe1a0341c02809da0034d03dd4e66448d337d303a46b"
+    sha256 cellar: :any, arm64_sequoia:     "056ccb171266cfb0b64475b3089b55116fdf0513652130b74a0d7ebdadfebf71"
+    sha256 cellar: :any, arm64_linux:       "124444caf83690bd070c86715c67578f5cc8b95a9197a2922431051bfc6526ca"
+    sha256 cellar: :any, x86_64_linux:      "15a8a685f2fbdd7eb005c5972c0deeba4e95224f94ef663d9d7e95dd24a71d85"
   end
 
   depends_on "cmake" => :build
