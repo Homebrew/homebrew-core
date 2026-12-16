@@ -1,8 +1,8 @@
 class Youtubeuploader < Formula
   desc "Scripted uploads to Youtube"
   homepage "https://github.com/porjo/youtubeuploader"
-  url "https://github.com/porjo/youtubeuploader/archive/refs/tags/v1.25.5.tar.gz"
-  sha256 "b6475f3c7553b83ac1e61d4e9ab2a4c7bec502a15675a504d87323d2cf1c3884"
+  url "https://github.com/porjo/youtubeuploader/archive/refs/tags/v1.26.0.tar.gz"
+  sha256 "4cad1c09eb00321efc6b4e58642485d86948462f740eec0a0376a18008df920e"
   license "Apache-2.0"
   version_scheme 1
   head "https://github.com/porjo/youtubeuploader.git", branch: "master"
@@ -17,16 +17,12 @@ class Youtubeuploader < Formula
   end
 
   bottle do
-    manifest_sha256 "eabcaf15c62b7e4d3f6330346e6d2fe72e5b6b99ba451762458a87b49bd118e3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae9ed85150e4f9df4b0f132ca91d9f2a7ac116a800cecfd8f3942bfd61a32704"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3748a5d2beaafce8110971addbdb5d62a6a59867d283a88bd6672e6a5fff6622"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a21f5ff5cd30df2a734ce17d67634b114fdf9261465f27531d1b31bd402c870e"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a21f5ff5cd30df2a734ce17d67634b114fdf9261465f27531d1b31bd402c870e"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "a21f5ff5cd30df2a734ce17d67634b114fdf9261465f27531d1b31bd402c870e"
-    sha256 cellar: :any_skip_relocation, sonoma:            "94dcbcc952e28af9f60fc95201c0be744a9552f1e8ca408445801a3d8d9c7c99"
-    sha256 cellar: :any_skip_relocation, ventura:           "94dcbcc952e28af9f60fc95201c0be744a9552f1e8ca408445801a3d8d9c7c99"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b1fafe8f133cec0e3edb03685b3f7ca8bee3544941075d46dfb333745ea8044"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "612d71e27119ecb79aaa4460ec721cb19b08c925e2e045730f0b6468c86e3265"
+    manifest_sha256 "b3c750f623267f3c7fa97fcf9b571e56b56c3cf244e10260a60e62bf5d315a7f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44c745bb4658a5898cd304810e1fe3879520233874368994fa93a545770470a1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44c745bb4658a5898cd304810e1fe3879520233874368994fa93a545770470a1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44c745bb4658a5898cd304810e1fe3879520233874368994fa93a545770470a1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "75c1f56edaafcf7a6155db135a8e3ebe184a2b18e44123d16aa5836810ee6d9c"
+    sha256 cellar: :any,                 x86_64_linux:      "df2b3ca60994635123002c6408a7fe20d71b0e2a1daaabdcc12cc01fe071561b"
   end
 
   depends_on "go" => :build
