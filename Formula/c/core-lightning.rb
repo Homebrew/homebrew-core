@@ -3,8 +3,8 @@ class CoreLightning < Formula
 
   desc "Lightning Network implementation focusing on spec compliance and performance"
   homepage "https://github.com/ElementsProject/lightning"
-  url "https://github.com/ElementsProject/lightning/releases/download/v26.12/clightning-v26.12.zip"
-  sha256 "80e242cd263de80957c1f4f74c21075db15aa2ea3dc64042fa6cb682f02064ac"
+  url "https://github.com/ElementsProject/lightning/releases/download/v26.12.1/clightning-v26.12.1.zip"
+  sha256 "3e6e5b140a00dcdfe8f9665501d5bb1104d1e3b8d702837b5ee899ee4f786830"
   license "MIT"
   head "https://github.com/ElementsProject/lightning.git", branch: "master"
 
@@ -29,12 +29,12 @@ class CoreLightning < Formula
   end
 
   bottle do
-    manifest_sha256 "6b1e733f34fec4e6d59d6b145a93f63c0481ed14a1cc5689bf7b17f586e3728c"
-    sha256 arm64_golden_gate: "8e4b8ebc2e8480417c21e79988b9662cc2bcf5d3b4477c91c7422b35b186f926"
-    sha256 arm64_tahoe:       "a2e4dcaec2583b19b9a4e7343edec97592cc9756974ee4abd00d51efab1d643c"
-    sha256 arm64_sequoia:     "d7888b03af5ce263cf51fe0f0140a4b46b0587360cbd8d9a4f66e4cd8d0ff6ec"
-    sha256 arm64_linux:       "c576d54ee4ee62bfdf94f0d8607af6fb0f59beeb9cf4adde152d976ef6e29009"
-    sha256 x86_64_linux:      "dd9ab40b50e8cd12da2288d27af4f42fd8a50118c22456c25b9190f56316abf2"
+    manifest_sha256 "67c2efb82e78dd012a3f8bfa9d1836472f28837890dbe0f91715fcb053b6b194"
+    sha256 arm64_golden_gate: "31148ec07b8610f7cb818c03faed1639e54f76755bf7b98509d7d31abde12b5b"
+    sha256 arm64_tahoe:       "7bb64acb253237c533433dc52502ede918321c29a07a5bfa25ae656d4e0dfae4"
+    sha256 arm64_sequoia:     "c0ae420c97b553ab69110880441f5584944e69f8bf2193a081df4268d0e324b4"
+    sha256 arm64_linux:       "a12aed8aad5250abce055e060524d1e9f745b8e7807dc4a842cf96c0043df426"
+    sha256 x86_64_linux:      "83c18243274953dfc31f43842e5fbd2303e4b3c6d63f229a322458a130a3429e"
   end
 
   depends_on "autoconf" => :build
