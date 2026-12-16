@@ -1,15 +1,15 @@
 class Asccli < Formula
   desc "App Store Connect CLI to manage apps, versions, and screenshots"
   homepage "https://github.com/tddworks/asc-cli"
-  url "https://github.com/tddworks/asc-cli/archive/refs/tags/v0.19.2.tar.gz"
-  sha256 "1ffd1585a02c9557e2779c28538801e6412d88c29e461e09489321c15076b82b"
+  url "https://github.com/tddworks/asc-cli/archive/refs/tags/v0.19.3.tar.gz"
+  sha256 "d1e756fbbf012ef37de817effbb958f5e7f9d0c8e020aa0ccc057e939e1c8465"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6dfaf0f88cb9b938d7a2d8365f2f8db12b9135e47e34a0c1e737b765f5fedd8d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e7e86e8aa5c3a0b9e7adef3218c995274fe3713498fa7711227ff48fc59d55b5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4c877bc7204f15b522d95422e083c322cc93c1f2904069e87f41deec41aa0f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac200fddfbd606aa448fd104033202cbb46283a100eb1658a261dc0afa38ef43"
+    manifest_sha256 "f480574497a932bfa04c42cf35f8fa06ee8753b19ddc00ea0d3d88af598f3c24"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b32b1a2926e88e12ac0469077a8d8f768fb604aed0f2ba033127a457379995d9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "971ea871526abc74716a743f3d5fabb57033716f9054c41f79c9377eb12b467b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b42d4ebc56c531261d984f478e8ffd8dfae56080b52deb32f3356565d5ee219"
   end
 
   depends_on xcode: ["26.0", :build]
