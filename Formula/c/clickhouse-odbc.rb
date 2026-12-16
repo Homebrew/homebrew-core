@@ -2,8 +2,8 @@ class ClickhouseOdbc < Formula
   desc "Official ODBC driver implementation for accessing ClickHouse as a data source"
   homepage "https://clickhouse.com"
   # Git modules are all for bundled libraries so can use tarball without them
-  url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.6.0.20261116.tar.gz"
-  sha256 "b4119638c6e0052050d60a3c97040b007e6037d1ebd56e7c85d61ef0a4701555"
+  url "https://github.com/ClickHouse/clickhouse-odbc/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "ab6a5a2e3b8db71510bd683cee6ab91a1f799e37b906afca09de1c7867832b53"
   license "Apache-2.0"
   head "https://github.com/ClickHouse/clickhouse-odbc.git", branch: "master"
 
@@ -13,16 +13,15 @@ class ClickhouseOdbc < Formula
   end
 
   bottle do
-    manifest_sha256 "3ecd0aa7f9741c0a92448e6f17aa6b772b308e768c9ccecb823ea8dc57e36cdb"
-    sha256 cellar: :any, arm64_golden_gate: "1fb4284e8e56cfd9b0c2810281f0f9af8c7b9f08fe356228f487d967d75b8f8a"
-    sha256 cellar: :any, arm64_tahoe:       "6b76fdd8a44660a89394a3ea04f840879f75ee4f7f3becab5d34eae4ed054b45"
-    sha256 cellar: :any, arm64_sequoia:     "af34ac0da824f72463be07896775a14de67adcdb9c093d39d91f6b6a2319115c"
-    sha256 cellar: :any, arm64_linux:       "3e3f0cab92b8b7bbdd42d751b76f6054c9f63669b442ff27a01d82d30f7914b5"
-    sha256 cellar: :any, x86_64_linux:      "f8c758a3c93c097ae8de58ad986c9b8ea0bdb50b20d3b92c84343550440a7dc6"
+    manifest_sha256 "ddeba304d61abc36b49d5d3b1f1580745f9b433f5716e74ba920777f6d430a0b"
+    sha256 cellar: :any, arm64_golden_gate: "a11fc89dcf960770e2d70bc21f47606db1a2821a0ba868dd6ec7616b250a7498"
+    sha256 cellar: :any, arm64_tahoe:       "2f3f74258e481f1b0d7a24076a0202459a12cf508a0935b03031007385dc88b0"
+    sha256 cellar: :any, arm64_sequoia:     "36600187c3f6caca139d5357a39338d1e95897633b5eb155d324ff6fef7d303d"
+    sha256 cellar: :any, arm64_linux:       "206ddbd2bbbca773b15c39cf55df85c0fcb249b387e83daf42b7761d2cebff53"
+    sha256 cellar: :any, x86_64_linux:      "56122fac41cf0d18b61fb711f9f6d90b02f7c3e6c5275cd714c660f33a4b5911"
   end
 
   depends_on "cmake" => :build
-  depends_on "icu4c@79"
   depends_on "poco"
   depends_on "unixodbc"
   depends_on "zstd"
@@ -36,11 +35,6 @@ class ClickhouseOdbc < Formula
     inreplace "CMakeLists.txt" do |s|
       s.gsub! "add_subdirectory(contrib/poco)", ""
       s.gsub! "add_subdirectory (contrib EXCLUDE_FROM_ALL)", <<~CMAKE
-        find_package(ICU REQUIRED COMPONENTS i18n uc data)
-        add_library(_icu INTERFACE)
-        target_link_libraries(_icu INTERFACE ICU::i18n ICU::uc ICU::data)
-        add_library(ch_contrib::icu ALIAS _icu)
-
         find_package(ODBC REQUIRED)
         add_library(ch_contrib::unixodbc ALIAS ODBC::Driver)
 
@@ -51,12 +45,16 @@ class ClickhouseOdbc < Formula
         add_library(ch_contrib::zstd ALIAS zstd::libzstd_shared)
 
         find_package(Poco REQUIRED Foundation)
+
+        add_subdirectory(contrib/clickhouse-lexer)
       CMAKE
     end
 
     args = %w[
       -DODBC_PROVIDER=UnixODBC
     ]
+    # Upstream pins 13.3, but floating-point std::to_chars needs 13.4 with older SDKs
+    args << "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{MacOS.version}.0" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
