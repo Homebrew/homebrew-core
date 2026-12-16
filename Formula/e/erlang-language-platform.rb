@@ -9,17 +9,17 @@ class ErlangLanguagePlatform < Formula
   head "https://github.com/WhatsApp/erlang-language-platform.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b568a9e29bd60129c6ecd15a613805167f207cb864a31164a20082549a6d2dbc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c379fd907a998e72ecd52bbcfeff73b5de05967f680374ef3328c4fe996b23c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "84c3099d71d67e99f9ce888b1a46118afec0a23555225d80428d485ac52f64b9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd15af713d203eec8d9e359e21c95b534670aed13576d28fd0f0bffd2af6d03e"
-    sha256 cellar: :any,                 arm64_linux:       "9238701e9cd49878f615b115cac19a2c2f5e526f2d62d04be392af9ae22ace61"
-    sha256 cellar: :any,                 x86_64_linux:      "3e818dba8ecc18b90f6da740fb9bce2b3c9ca0bf4e0961d14716a8cee61fcc71"
+    rebuild 1
+    manifest_sha256 "a39e35086ae91d35085b236b280f6e76c664a4a12e849e82a300611b30d87d8a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a03308f9c0e53b17474ee3ab7f40c6488f7645430b64cb6e4b27da579c2a32"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f0c4422cbb1e9faf76e983b64590fa0e0155f0697928e965a67982532b447e4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1c8808670db65ad1ae8b877f79ad74d7abf8fb27c323b67d182524d540535f1"
+    sha256 cellar: :any,                 arm64_linux:       "29e862998ce1a962554268ef032c2d0fd9fd0bab6203a5cd986b1513ac6746ec"
+    sha256 cellar: :any,                 x86_64_linux:      "c99d639e1166b04848a1d6075be52264c9b2cbef59cd6ac82fbf999576f87bee"
   end
 
   depends_on "rust" => :build
   depends_on "sbt" => :build
-  depends_on "scala" => :build
   depends_on "erlang"
   depends_on "openjdk"
   depends_on "rebar3"
@@ -41,12 +41,8 @@ class ErlangLanguagePlatform < Formula
     # Build ELP, using the generated artifacts
     ENV["ELP_EQWALIZER_PATH"] = buildpath/"eqwalizer.jar"
     ENV["EQWALIZER_DIR"] = "eqwalizer/eqwalizer_support"
-    # The manifest is a workspace manifest, there's nothing "installable"
-    build_args = ["build", "--release"]
-    system "cargo", *build_args, *std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
-    bin.install "target/release/elp"
+    system "cargo", "install", *std_cargo_args(path: "crates/elp")
     generate_completions_from_executable(bin/"elp", "generate-completions")
-    bin.env_script_all_files libexec, PATH: "#{formula_opt_bin("erlang")}:${PATH}"
   end
 
   test do
