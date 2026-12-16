@@ -6,12 +6,12 @@ class QwenCode < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "623fdaf7a936da96c98299a8954a6fce2564f43664fdf9a4971ccdb3cc8dbc43"
-    sha256               arm64_golden_gate: "0793228d194a45132e1ba2c27e3a2151eb20323f8ca352ae94de286e4da0035a"
-    sha256               arm64_tahoe:       "0793228d194a45132e1ba2c27e3a2151eb20323f8ca352ae94de286e4da0035a"
-    sha256               arm64_sequoia:     "0793228d194a45132e1ba2c27e3a2151eb20323f8ca352ae94de286e4da0035a"
-    sha256 cellar: :any, arm64_linux:       "4887fa572891da3ce60537f3719aebb7743fad10814fb73f903dbb3ca27da4e2"
-    sha256 cellar: :any, x86_64_linux:      "f6686274761b33eaa09b5dbc9f9d80a9088bd93c1397791784bf075b496da230"
+    manifest_sha256 "7ae734b56695f17919d67ded04fca38320d7d86f6abb5e87542996cefbd257e5"
+    sha256               arm64_golden_gate: "be11560e75d49f68492fe706c990c51360a96d552fd467ad3d5df506351e5b69"
+    sha256               arm64_tahoe:       "be11560e75d49f68492fe706c990c51360a96d552fd467ad3d5df506351e5b69"
+    sha256               arm64_sequoia:     "be11560e75d49f68492fe706c990c51360a96d552fd467ad3d5df506351e5b69"
+    sha256 cellar: :any, arm64_linux:       "f649a97795d9a86be1c2b93a7187701f359b540d1a712be1fac15b392796687a"
+    sha256 cellar: :any, x86_64_linux:      "3f841b3368f1e88c3af46bb46c623026512f39d8277d87f60a0b091cef59e2fc"
   end
 
   depends_on "node"
