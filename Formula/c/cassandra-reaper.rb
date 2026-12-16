@@ -11,8 +11,8 @@ class CassandraReaper < Formula
   end
 
   bottle do
-    manifest_sha256 "766efbef9184e1b4056fcbc4ba8d324133b128af9b389440b130ce6af57162cd"
-    sha256 cellar: :any_skip_relocation, all: "8e22711eb77bc06027391e02801b3ade6c401cba38f72776e635f8d00f24c106"
+    manifest_sha256 "eb3bcf29bfb0c33567eecf5209ba3662caccccb52ebe3f6f1dd9f714f4428929"
+    sha256 cellar: :any_skip_relocation, all: "c4882b834194b6195f92223a21baec64f36df22efe9cb5a145edd6f6460aea4d"
   end
 
   depends_on "openjdk"
