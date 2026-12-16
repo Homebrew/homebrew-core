@@ -6,6 +6,15 @@ class Cgreen < Formula
   license "ISC"
   head "https://github.com/cgreen-devs/cgreen.git", branch: "master"
 
+  bottle do
+    manifest_sha256 "9bd87abf09e7e4aea3058dfbee2022ff2d5814db568da55e4de62b9219d2b4c4"
+    sha256 cellar: :any, arm64_golden_gate: "0ea6f0ca2b77a2ffc033959c7512744b40227afa3d5e2d6ad5080d79bcdfb299"
+    sha256 cellar: :any, arm64_tahoe:       "a0b75e181a1daad2e3507a9cae9a957d802e5abd9dd3b27bb83f2b2e415f1993"
+    sha256 cellar: :any, arm64_sequoia:     "6ffac7b57acf58e95f56cbb48c38b78d538e5d18226ad6f9dc501ad2cfeb7a4b"
+    sha256 cellar: :any, arm64_linux:       "d154ae1a2f0821f4a6afa5f5158ce28ad1e07ac839055265247873beb366e25a"
+    sha256 cellar: :any, x86_64_linux:      "136e71457cceb8f5b0b8f6bd72447797a54e0c576ac387ccb96a19c13c7ec594"
+  end
+
   depends_on "cmake" => :build
 
   uses_from_macos "libxml2"
