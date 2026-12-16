@@ -1,8 +1,8 @@
 class Vhs < Formula
   desc "Your CLI home video recorder"
   homepage "https://github.com/charmbracelet/vhs"
-  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "96b1bc01eace8c6264172378be1dc3990fee555e013c5f7a1505018bc17dede5"
+  url "https://github.com/charmbracelet/vhs/archive/refs/tags/v2.0.1.tar.gz"
+  sha256 "f7a3a1289b9b1c0d9484a35381397eedee0b0b32ed0ca1cf38f5419f5251af41"
   license "MIT"
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
