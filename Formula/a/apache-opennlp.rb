@@ -7,8 +7,8 @@ class ApacheOpennlp < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "ba5df3c5f887a3134c1aa9b18cb472a5106d2663f0c64e1d516f4d77a8c8967c"
-    sha256 cellar: :any_skip_relocation, all: "3ba7f5d2480a4243cbb6b6ef8264409190692249aa0837739bf799143af2b352"
+    manifest_sha256 "7843ed4e62729e35d5b3b241e3a072143f8c5d4bdb457f4852a759ac7efe8cb6"
+    sha256 cellar: :any_skip_relocation, all: "669e2bb70d35638922311b90c2d94a250014202b5d0bd37f27738a9225a3a6dc"
   end
 
   depends_on "openjdk"
