@@ -7,12 +7,12 @@ class Vhs < Formula
   head "https://github.com/charmbracelet/vhs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5387b6a429d0ae6b0779a2c41e91a4218ac23deef8b272c566e954b3ee84b0e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44931c00291fb70d4b3318180c13abbe265a4a72bc0a31de52c3ce061e571329"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cd0ac332142761a9b59a9dac9edc5ef58e94ec7dab63b13aaa34ea56b201a887"
-    sha256 cellar: :any,                 x86_64_linux:      "78760a3b1b09c830ad4ae6149522ad4a7f5166d5c6989e747bd29e7a03b680bc"
+    manifest_sha256 "7cdf72734bc3f91102b1c2242abd3f61659fee4691494b04fc6b7c1e2ca303aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5862e71c588f669926c9c420ae03fe67eaf6c465e8fc3397ef498db38beb11b8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5862e71c588f669926c9c420ae03fe67eaf6c465e8fc3397ef498db38beb11b8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5862e71c588f669926c9c420ae03fe67eaf6c465e8fc3397ef498db38beb11b8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c126e05c4e16d8dc7be928bb196560014e0ee62c3109bf587289ae8b72622808"
+    sha256 cellar: :any,                 x86_64_linux:      "ef9132d2d0500eafc66a760b7fede7d2da8d676cbfdbc10a806677771d9ae181"
   end
 
   depends_on "go" => :build
