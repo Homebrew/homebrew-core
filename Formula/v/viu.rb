@@ -1,8 +1,8 @@
 class Viu < Formula
   desc "Simple terminal image viewer written in Rust"
   homepage "https://github.com/atanunq/viu"
-  url "https://github.com/atanunq/viu/archive/refs/tags/v1.6.1.tar.gz"
-  sha256 "639c1fe14aee5e34b635de041ac77177e2959cf26072d8ef69c444b15c8273bd"
+  url "https://github.com/atanunq/viu/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "a03981b0a6ff8cff88e45d59086380e7cbfd88c5c323d14788a9ae159f1fe552"
   license "MIT"
   head "https://github.com/atanunq/viu.git", branch: "master"
 
@@ -30,8 +30,8 @@ class Viu < Formula
   end
 
   test do
-    expected_output = "\e_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA\e\\\e[c\e[0m\e[38;5;202m▀\e[0m"
-    output = shell_output("#{bin}/viu #{test_fixtures("test.jpg")}").chomp
+    expected_output = "\e[0m\e[38;5;202m▀\e[0m"
+    output = shell_output("#{bin}/viu --blocks #{test_fixtures("test.jpg")}").chomp
     assert_equal expected_output, output
   end
 end
