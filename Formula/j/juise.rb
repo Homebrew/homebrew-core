@@ -5,6 +5,11 @@ class Juise < Formula
   sha256 "54d641789bf9a531bc262876914e76888382522ad193eace132d16203546d51e"
   license "BSD-3-Clause"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "ebad7f1bc480289a255e7b9731d7ca0791ca625ad39b56f61079a32dd81cdc74"
     sha256 arm64_golden_gate: "f935742873828389d650d6a8e671f3713dafed539661135b293e2fa6c8e0446e"
