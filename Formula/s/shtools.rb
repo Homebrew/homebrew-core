@@ -25,6 +25,8 @@ class Shtools < Formula
     depends_on "libtool" => :build
   end
 
+  deny_network_access!
+
   def install
     system "make", "fortran"
     system "make", "fortran-mp"
