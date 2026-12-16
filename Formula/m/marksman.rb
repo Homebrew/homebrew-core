@@ -28,6 +28,12 @@ class Marksman < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "dotnet", "restore", "Marksman/Marksman.fsproj", "--use-current-runtime"
+  end
+
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "true"
 

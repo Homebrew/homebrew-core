@@ -19,6 +19,8 @@ class Microsocks < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "da9b7567d172d896cbf1b8040de3801a26c25608259428a3d7b1a12b0bae6a4e"
   end
 
+  allow_network_access! :test
+
   def install
     system "make", "install", "prefix=#{prefix}"
   end
@@ -26,8 +28,7 @@ class Microsocks < Formula
   test do
     port = free_port
     with_test_process(bin/"microsocks", "-p", port.to_s) do
-      sleep 2
-      output = shell_output("curl --socks5 0.0.0.0:#{port} https://brew.sh")
+      output = shell_output("curl  --retry 5 --retry-connrefused --socks5 0.0.0.0:#{port} https://brew.sh")
       assert_match "The Package Manager for Everywhere", output
     end
   end
