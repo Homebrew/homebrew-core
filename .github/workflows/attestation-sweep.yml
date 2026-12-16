@@ -57,7 +57,25 @@ jobs:
 
       # Anonymous, as an install is: nothing here is given a token.
       - name: Verify the attestation of every bottle
-        run: brew verify --tap=homebrew/core --json >"${RUNNER_TEMP}/attestation-sweep.json"
+        run: |
+          report="${RUNNER_TEMP}/attestation-sweep.json"
+          tap="$(brew --repository homebrew/core)"
+          # Every bottle is compared with the JSON API, which lags the tap, so
+          # the sweep runs on the revision that the API was generated from.
+          for _ in 1 2 3
+          do
+            rm -rf "$(brew --cache)/api"
+            # Every formula in the API has the same tap_git_head.
+            revision="$(env -u HOMEBREW_NO_INSTALL_FROM_API brew info --json=v2 --formula homebrew/core/jq |
+              jq -er '.formulae[0].tap_git_head | select(test("^[0-9a-f]{40}$"))')"
+            git -C "${tap}" fetch origin "${revision}"
+            git -C "${tap}" checkout --detach "${revision}"
+            status=0
+            brew verify --tap=homebrew/core --json >"${report}" || status=$?
+            # It stops before it reports if the API was regenerated meanwhile.
+            if [[ -s "${report}" ]]; then break; fi
+          done
+          exit "${status}"
 
       - name: Report coverage, failures and retrieval latency
         if: always()
@@ -66,6 +84,7 @@ jobs:
             "\(.verified) of \(.bottles) bottles have a valid attestation.",
             "\(.unattested | length) have none and are for systems Homebrew no longer builds bottles for.",
             "\(.failures | length) failed.",
+            "\(.disabled_formulae | length) formulae are disabled and were not checked.",
             "Fetched \(.manifests_fetched) manifests in \(.fetch_seconds) seconds.",
             "",
             (.failures | to_entries[] | "- `\(.key)`: \(.value | split("\n")[0])")
