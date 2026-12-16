@@ -7,12 +7,12 @@ class Railway < Formula
   head "https://github.com/railwayapp/cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "72793197c3fa212eef9d43e392c0b96e493e192b6736dee4ca467eeee16438f9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7776b3402978262b19ac35ccc92232d1629d0efd6bfdbb2bbdafd6b5a9682f44"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a5c569c50c550bdca81be479a373a21ce4a20f0eea124c72bae72913b803a15"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fb20f87053010fa58115304dabc934dc41634b8d3e70480a48326017ab74e1f5"
-    sha256 cellar: :any,                 arm64_linux:       "8d9265fa6d70ab20420b07735a2448990213e1b870f27a2d164724d744473ef2"
-    sha256 cellar: :any,                 x86_64_linux:      "933248ce27b78feaa20705e24fc4e574e735a75b516183771dee0b0c9ce4b8c6"
+    manifest_sha256 "0bdfdf77b394887b55c30d1e62b1002d9d2540c9f2888370f7b57444ecd31c06"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "69efac475d66b9df158fe607765cf36c729cdc5a6e73e2283c91933a89f79495"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fad7387824dc9905a92182c94bbcc311fa3f767abe1c85888124ea00cd68cfdd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb4e567efc619014da8415ffbaff17e560a27ce8a0be1dad53ef80b15fd2eabd"
+    sha256 cellar: :any,                 arm64_linux:       "12820cf84dc627a78c849c5d1826d1005577411aa2e41152c698defc923b5eae"
+    sha256 cellar: :any,                 x86_64_linux:      "1653f8c12d57122473cf6d0ba709ba5187dad3971f2fe2c5763fe5a274222df2"
   end
 
   depends_on "rust" => :build
