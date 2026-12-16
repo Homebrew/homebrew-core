@@ -13,12 +13,12 @@ class ClickhouseOdbc < Formula
   end
 
   bottle do
-    manifest_sha256 "3ecd0aa7f9741c0a92448e6f17aa6b772b308e768c9ccecb823ea8dc57e36cdb"
-    sha256 cellar: :any, arm64_golden_gate: "1fb4284e8e56cfd9b0c2810281f0f9af8c7b9f08fe356228f487d967d75b8f8a"
-    sha256 cellar: :any, arm64_tahoe:       "6b76fdd8a44660a89394a3ea04f840879f75ee4f7f3becab5d34eae4ed054b45"
-    sha256 cellar: :any, arm64_sequoia:     "af34ac0da824f72463be07896775a14de67adcdb9c093d39d91f6b6a2319115c"
-    sha256 cellar: :any, arm64_linux:       "3e3f0cab92b8b7bbdd42d751b76f6054c9f63669b442ff27a01d82d30f7914b5"
-    sha256 cellar: :any, x86_64_linux:      "f8c758a3c93c097ae8de58ad986c9b8ea0bdb50b20d3b92c84343550440a7dc6"
+    manifest_sha256 "ddeba304d61abc36b49d5d3b1f1580745f9b433f5716e74ba920777f6d430a0b"
+    sha256 cellar: :any, arm64_golden_gate: "a11fc89dcf960770e2d70bc21f47606db1a2821a0ba868dd6ec7616b250a7498"
+    sha256 cellar: :any, arm64_tahoe:       "2f3f74258e481f1b0d7a24076a0202459a12cf508a0935b03031007385dc88b0"
+    sha256 cellar: :any, arm64_sequoia:     "36600187c3f6caca139d5357a39338d1e95897633b5eb155d324ff6fef7d303d"
+    sha256 cellar: :any, arm64_linux:       "206ddbd2bbbca773b15c39cf55df85c0fcb249b387e83daf42b7761d2cebff53"
+    sha256 cellar: :any, x86_64_linux:      "56122fac41cf0d18b61fb711f9f6d90b02f7c3e6c5275cd714c660f33a4b5911"
   end
 
   depends_on "cmake" => :build
