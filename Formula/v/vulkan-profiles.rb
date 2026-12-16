@@ -3,8 +3,8 @@ class VulkanProfiles < Formula
 
   desc "Tools for Vulkan profiles"
   homepage "https://github.com/KhronosGroup/Vulkan-Profiles"
-  url "https://github.com/KhronosGroup/Vulkan-Profiles/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "8210b69c993c5f49e62d6e72d50e904fe0eb68a6e778761fd47279fc594b3704"
+  url "https://github.com/KhronosGroup/Vulkan-Profiles/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "dc57ca48d589e3a5ad953e32aff8107e41203b042f6c70693e85ce7591f3f21f"
   license "Apache-2.0"
   head "https://github.com/KhronosGroup/Vulkan-Profiles.git", branch: "main"
 
@@ -137,9 +137,7 @@ class VulkanProfiles < Formula
   deny_network_access!
 
   def install
-    # TODO: Remove stamp staging when upstream supports an existing Python environment.
-    # https://github.com/KhronosGroup/Vulkan-Profiles/issues/1008
-    venv = virtualenv_create(buildpath/"build/python-venv", python3)
+    venv = virtualenv_create(buildpath/"venv", python3)
     site_packages = Language::Python.site_packages(python3)
     pth_contents = "import site; site.addsitedir('#{formula_opt_libexec("pyinstaller")}/#{site_packages}')\n"
     (venv.site_packages/"homebrew-pyinstaller.pth").write pth_contents
@@ -148,7 +146,6 @@ class VulkanProfiles < Formula
     venv.pip_install build_backends.map { |r| resource(r) }, build_isolation: false
     venv.pip_install resources.reject { |r| build_backends.include?(r.name) || r.name == "khronos-schemas" },
                      build_isolation: false
-    (venv.root/"venv.stamp").write ""
     resource("khronos-schemas").stage do
       (buildpath/"schema").install Dir["vulkan/profiles-*.json"]
     end
@@ -162,7 +159,8 @@ class VulkanProfiles < Formula
 
     system "cmake", "-S", ".", "-B", "build",
                     "-DCMAKE_INSTALL_RPATH=#{rpath(target: formula_opt_lib("vulkan-loader"))}",
-                    "-DPython3_EXECUTABLE=#{which("python3")}",
+                    "-DPython3_EXECUTABLE=#{venv.root}/bin/python",
+                    "-DSKIP_PYTHON_AUTO_INSTALL=ON",
                     "-DVALIJSON_INSTALL_DIR=#{Formula["valijson"].prefix}",
                     "-DVULKAN_HEADERS_INSTALL_DIR=#{Formula["vulkan-headers"].prefix}",
                     "-DVULKAN_LOADER_INSTALL_DIR=#{Formula["vulkan-loader"].prefix}",
