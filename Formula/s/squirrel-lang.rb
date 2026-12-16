@@ -2,6 +2,7 @@ class SquirrelLang < Formula
   desc "High level, imperative, object-oriented programming language"
   homepage "http://www.squirrel-lang.org"
   license "MIT"
+  revision 1
   head "https://github.com/albertodemichelis/squirrel.git", branch: "master"
 
   stable do
