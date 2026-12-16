@@ -3,8 +3,8 @@ class CoreLightning < Formula
 
   desc "Lightning Network implementation focusing on spec compliance and performance"
   homepage "https://github.com/ElementsProject/lightning"
-  url "https://github.com/ElementsProject/lightning/releases/download/v26.12/clightning-v26.12.zip"
-  sha256 "80e242cd263de80957c1f4f74c21075db15aa2ea3dc64042fa6cb682f02064ac"
+  url "https://github.com/ElementsProject/lightning/releases/download/v26.12.1/clightning-v26.12.1.zip"
+  sha256 "3e6e5b140a00dcdfe8f9665501d5bb1104d1e3b8d702837b5ee899ee4f786830"
   license "MIT"
   head "https://github.com/ElementsProject/lightning.git", branch: "master"
 
