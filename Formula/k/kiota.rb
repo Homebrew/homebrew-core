@@ -1,8 +1,8 @@
 class Kiota < Formula
   desc "OpenAPI based HTTP Client code generator"
   homepage "https://aka.ms/kiota/docs"
-  url "https://github.com/microsoft/kiota/archive/refs/tags/v1.39.0.tar.gz"
-  sha256 "0008e9ffda62e2b962114c800867b0fb7f082706906956862a3fb48e4464bf2d"
+  url "https://github.com/microsoft/kiota/archive/refs/tags/v1.40.0.tar.gz"
+  sha256 "f66c645d71beb41ce356c89ada280a575919cdfa98003188498bb30b8c92d02f"
   license "MIT"
   head "https://github.com/microsoft/kiota.git", branch: "main"
 
