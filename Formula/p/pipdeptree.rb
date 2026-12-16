@@ -3,8 +3,8 @@ class Pipdeptree < Formula
 
   desc "CLI to display dependency tree of the installed Python packages"
   homepage "https://github.com/tox-dev/pipdeptree"
-  url "https://files.pythonhosted.org/packages/f3/95/26886c4d7b7ef4501be01381680c3c1120ed744d536ac2c86008ac814e05/pipdeptree-4.2.22.tar.gz"
-  sha256 "c0488e4956ad5a1acf6bb9e3f8152046521a9b7717e7c40f02c71c4ea7e0ef99"
+  url "https://files.pythonhosted.org/packages/ac/47/fd52e6782e328ab577d434cfe240e5619f0dc38e33d388432c88aeaf844d/pipdeptree-4.2.23.tar.gz"
+  sha256 "a201a27c3f9e763b68a5b7f6875747c95183fdca4d0d14fc4cdf61067993270c"
   license "MIT"
 
   bottle do
@@ -22,7 +22,7 @@ class Pipdeptree < Formula
   depends_on "python@3.15"
 
   pypi_packages exclude_packages: "meson",
-                extra_packages:   ["meson-python", "python-sbom"]
+                extra_packages:   ["meson-python", "python-sbom", "python-sbom-backend"]
 
   resource "installer" do
     url "https://files.pythonhosted.org/packages/56/d3/2fab33d15004d41ae8e7b5d3e310510f7f34a7e1dd032a3e60d8b38d8fba/installer-1.1.0.tar.gz"
@@ -90,8 +90,13 @@ class Pipdeptree < Formula
   end
 
   resource "python-sbom" do
-    url "https://files.pythonhosted.org/packages/eb/2a/c65b33d002f4cb910afbe3a9cae6fb12cdf348fe62fe48c2b746401b079f/python_sbom-0.5.0.tar.gz"
-    sha256 "fc7b2c46fa40f52e587ac59cada775e83dcac231fafa90b7a71c3554527ddfb6"
+    url "https://files.pythonhosted.org/packages/d0/c2/50ded9494732353e12beb1a7ad8d6118f489fb4dc2d2c54d1fcad6ca6a30/python_sbom-0.6.0.tar.gz"
+    sha256 "421c17401046b3eeafb5b46cdac1ff3b5d56664ea63fb2b0155977fe11c54898"
+  end
+
+  resource "python-sbom-backend" do
+    url "https://files.pythonhosted.org/packages/26/6c/794735b6d6026328600ac697b27d9a49ac7b7682f01d1169e5b562d3e863/python_sbom_backend-0.1.1.tar.gz"
+    sha256 "d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49"
   end
 
   resource "tomli" do
