@@ -1,8 +1,8 @@
 class Sf < Formula
   desc "Command-line toolkit for Salesforce development"
   homepage "https://developer.salesforce.com/tools/salesforcecli", browsed: "2026-09-05"
-  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.161.16.tgz"
-  sha256 "a4d558bf816c5612627196e8cb11c565dc0f4ad612d8217da104d58396f822ad"
+  url "https://registry.npmjs.org/@salesforce/cli/-/cli-2.162.7.tgz"
+  sha256 "c617228feb484611793d9322a7593bd3a255c76f159a37df4371323fdf39f4c4"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,12 +13,12 @@ class Sf < Formula
   end
 
   bottle do
-    manifest_sha256 "a852f948753949bf8c82f7a0d69c4218ed53a8b630442ce4e47742b647619ce5"
-    sha256 cellar: :any, arm64_golden_gate: "a7f7cbefd054244a96579e813ca7307ada2e9fe188255cab980d5e94edededc4"
-    sha256 cellar: :any, arm64_tahoe:       "a7f7cbefd054244a96579e813ca7307ada2e9fe188255cab980d5e94edededc4"
-    sha256 cellar: :any, arm64_sequoia:     "a7f7cbefd054244a96579e813ca7307ada2e9fe188255cab980d5e94edededc4"
-    sha256 cellar: :any, arm64_linux:       "864696a6ae01032ddd60d174c22ce460a00ba6f3cb586f24da69714d53634bdd"
-    sha256 cellar: :any, x86_64_linux:      "11925042706d988166d2c3c4f16d9277de54e82a32e955b0552757558acd3c88"
+    manifest_sha256 "630d79240a281b1e5ec198d874c1f96e28188bf4195bbafeb31952c45fc0abd9"
+    sha256 cellar: :any, arm64_golden_gate: "c781204ebf5ac9684e1f93658714b531cbfc53938d8613210edfc2b805296b35"
+    sha256 cellar: :any, arm64_tahoe:       "c781204ebf5ac9684e1f93658714b531cbfc53938d8613210edfc2b805296b35"
+    sha256 cellar: :any, arm64_sequoia:     "c781204ebf5ac9684e1f93658714b531cbfc53938d8613210edfc2b805296b35"
+    sha256 cellar: :any, arm64_linux:       "32aec43e8d9e1e74393980cee29c1631a96991111f11973a910fdacc817560ac"
+    sha256 cellar: :any, x86_64_linux:      "b1ef3f247a292c3c73138d18a48d2ce49fd69582274fcfda7d9af8403854e9a2"
   end
 
   depends_on "node"
