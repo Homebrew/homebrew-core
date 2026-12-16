@@ -1,8 +1,8 @@
 class Exiftags < Formula
   desc "Utility to read EXIF tags from a digital camera JPEG file"
   homepage "https://johnst.org/sw/exiftags/"
-  url "https://johnst.org/sw/exiftags/exiftags-1.01.tar.gz"
-  sha256 "d95744de5f609f1562045f1c2aae610e8f694a4c9042897a51a22f0f0d7591a4"
+  url "https://johnst.org/sw/exiftags/exiftags-1.02.tar.gz"
+  sha256 "4c6c7d7fc059686013cc555b251dd5ae2733c37efa16a601b0ea26ce177e1b7a"
   license "BSD-4-Clause"
 
   livecheck do
