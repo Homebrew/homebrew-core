@@ -44,6 +44,8 @@ class MysqlClientAT84 < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
     args = %W[
