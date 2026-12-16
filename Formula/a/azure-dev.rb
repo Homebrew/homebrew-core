@@ -1,8 +1,8 @@
 class AzureDev < Formula
   desc "Developer CLI that provides commands for working with Azure resources"
   homepage "https://aka.ms/azd"
-  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.40.2.tar.gz"
-  sha256 "44a83d2bd004941e6e82aa1ce02b275cebc4d190b958e6e65220383f2e5435fb"
+  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.41.0.tar.gz"
+  sha256 "0d7dc570a65122425be514e92422611c0e6dba81da088ce48f6b5009f665ab76"
   license "MIT"
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
