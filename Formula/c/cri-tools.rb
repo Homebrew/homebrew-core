@@ -7,13 +7,12 @@ class CriTools < Formula
   head "https://github.com/kubernetes-sigs/cri-tools.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e12cf30d1636b3fe3a73f3091f223cadf3309c189cf285c87c10197df31cf945"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "847fb78804de38d4a692d41942f7c2c8900e26d9e6829ce022c5ee3df64d1946"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0fcc2024f6276a66caba51963dc3111c7af42084e0e6b230935c9c9a9e56fcfa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0fcc2024f6276a66caba51963dc3111c7af42084e0e6b230935c9c9a9e56fcfa"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "0fcc2024f6276a66caba51963dc3111c7af42084e0e6b230935c9c9a9e56fcfa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d645760e6cb04d2a85ace8ed56564bac2ac3f91cd275bae4bd58debbc60df421"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2db3cef644b5b43f6435cd0d5d591992995708ae0050b114a257a0c68671676d"
+    manifest_sha256 "d1c86d6313740012184139d5537d359195c30f7921a591106bbe8ad603c52f29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "767367cf44a6313392b4f411ed8d9169992f5376422c64fd6651c956b06ab4e5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "767367cf44a6313392b4f411ed8d9169992f5376422c64fd6651c956b06ab4e5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "767367cf44a6313392b4f411ed8d9169992f5376422c64fd6651c956b06ab4e5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1023f1f39f59f37595148138ad560014976455e754f437120016ff8d2fba54d1"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4c9bb01d315e3f1f176bd20ffb6bbc31995613d2cf51450062744a7948cd2c15"
   end
 
   depends_on "go" => :build
