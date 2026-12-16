@@ -1,8 +1,8 @@
 class Cdxgen < Formula
   desc "Creates CycloneDX Software Bill-of-Materials (SBOM) for projects"
   homepage "https://github.com/cdxgen/cdxgen"
-  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.9.0.tgz"
-  sha256 "4b35859ecefebb71db08883817c59f5e94209d8682605fcfc2318821c579f718"
+  url "https://registry.npmjs.org/@cdxgen/cdxgen/-/cdxgen-13.10.0.tgz"
+  sha256 "a3ea8f3b620749184817ada045d38d20cd38dc0dfe9256a1fb7ea0f4244f982b"
   license "Apache-2.0"
 
   bottle do
@@ -21,8 +21,12 @@ class Cdxgen < Formula
   depends_on "trivy"
 
   resource "dosai" do
-    url "https://github.com/owasp-dep-scan/dosai/archive/refs/tags/v5.0.0.tar.gz"
-    sha256 "e2c431ef8ca2e6bbac8a2c1325a856e7ec8a38c3f0155817ed409589d68bdaa8"
+    url "https://github.com/owasp-dep-scan/dosai/archive/refs/tags/v5.1.0.tar.gz"
+    sha256 "d698ad403ff0fff0efce36b2cf2599a28ac7ea9a818863ad1f57499e631b2ced"
+
+    livecheck do
+      url :url
+    end
   end
 
   # For `npm` and `dotnet`
