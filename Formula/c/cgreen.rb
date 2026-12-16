@@ -1,8 +1,8 @@
 class Cgreen < Formula
   desc "Modern, readable & portable unit testing & mocking for C and C++"
   homepage "https://github.com/cgreen-devs/cgreen"
-  url "https://github.com/cgreen-devs/cgreen/archive/refs/tags/1.7.1.tar.gz"
-  sha256 "220ea05a6f6a1084f7e3e2ae469c9815f59986a9bc5a88c22c9fc3a5fc0c5343"
+  url "https://github.com/cgreen-devs/cgreen/archive/refs/tags/1.7.2.tar.gz"
+  sha256 "7b4eb2fecc2fa891c0f329e5765891ce0027e0c0beaf50ceb7d481aa35298460"
   license "ISC"
   head "https://github.com/cgreen-devs/cgreen.git", branch: "master"
 
