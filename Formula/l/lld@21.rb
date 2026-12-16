@@ -33,6 +33,8 @@ class LldAT21 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     rpaths = [rpath]
     rpaths << dep("llvm").opt_lib.to_s if OS.linux?
