@@ -1,9 +1,9 @@
 class ApacheOpennlp < Formula
   desc "Machine learning toolkit for processing natural language text"
   homepage "https://opennlp.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=opennlp/opennlp-3.0.0/apache-opennlp-3.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/opennlp/opennlp-3.0.0/apache-opennlp-3.0.0-bin.tar.gz"
-  sha256 "bfd1ea2f4aeec30feba81608ab33437693da45be7d261fb35c20e06a9e0b2efc"
+  url "https://www.apache.org/dyn/closer.lua?path=opennlp/opennlp-3.0.1/apache-opennlp-3.0.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/opennlp/opennlp-3.0.1/apache-opennlp-3.0.1-bin.tar.gz"
+  sha256 "f2d2dc0f88a447ae006bc8b2225af8cd83a3619602dccc619d99cc2c9f3a2e8c"
   license "Apache-2.0"
 
   bottle do
