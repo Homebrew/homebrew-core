@@ -7,12 +7,12 @@ class Betterleaks < Formula
   head "https://github.com/betterleaks/betterleaks.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a9050404ad3d8b5ba7a637c05d1f84a4fe224622b09f8482fe27f09c0a130afa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21842e67bb9d2a79309d834a1b8fd4f6962ea0666023589ab61d2c7c8e823349"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21842e67bb9d2a79309d834a1b8fd4f6962ea0666023589ab61d2c7c8e823349"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21842e67bb9d2a79309d834a1b8fd4f6962ea0666023589ab61d2c7c8e823349"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1a57c1f43d30b42394c08931e1d639b25dc7974e3cac442be12d2b5f6d48dfcf"
-    sha256 cellar: :any,                 x86_64_linux:      "95c7b6fa8b843a5c3caf167083227dc3017ca73a165b096690f58a572d3d4ef6"
+    manifest_sha256 "86d3a7def8474bc926fd10c5bdfa7539af003b9b62392bf3230d1752e5f15ef2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "60e54567707e92da6a1d56ace3ae3cb0a90d1f743c3a2286151a8a5ec8828515"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "60e54567707e92da6a1d56ace3ae3cb0a90d1f743c3a2286151a8a5ec8828515"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "60e54567707e92da6a1d56ace3ae3cb0a90d1f743c3a2286151a8a5ec8828515"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0a8c639920926480d26313ec2fd80d79e45cd19753a05f1c8b6b8d22f08b4da2"
+    sha256 cellar: :any,                 x86_64_linux:      "4c811deaef5960ab860fac35749071b04c1d729e3b14b6218e8aaf64b9114daa"
   end
 
   depends_on "go" => :build
