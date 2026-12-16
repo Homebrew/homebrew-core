@@ -23,6 +23,12 @@ class Ipget < Formula
   # TODO: unpin go@1.26 when ipget supports go 1.27
   depends_on "go@1.26" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
     system "go", "build", *std_go_args
   end
