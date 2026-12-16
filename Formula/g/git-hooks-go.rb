@@ -27,6 +27,9 @@ class GitHooksGo < Formula
 
   depends_on "go" => :build
 
+  # TODO: Deny build network if checksum mismatch issue is resolved
+  allow_network_access! :build
+
   def install
     system "go", "build", *std_go_args(output: bin/"git-hooks")
   end
