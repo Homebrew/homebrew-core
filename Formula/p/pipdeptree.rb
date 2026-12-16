@@ -114,6 +114,8 @@ class Pipdeptree < Formula
     sha256 "3c5957c115447b54299d3a23128764b59c4558fc98c4b878ff2dbc5db8a62021"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_create(libexec, python3)
     venv.pip_install resources.reject { |r| r.name == "meson-python" }
