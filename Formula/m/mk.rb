@@ -10,12 +10,12 @@ class Mk < Formula
   head "https://github.com/pycontribs/mk.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cb24557ad9b3421f9d28cafd97eda533efc2a96317c5e11a44fb9799c0307449"
-    sha256 cellar: :any, arm64_golden_gate: "0de03d25d2796dae03d021ad834fcbe2dde3176fdb2e5697521be9c27cce6643"
-    sha256 cellar: :any, arm64_tahoe:       "502b3d42113eb05786faa9ba457126350dfd4a7a7100a99177c445a07f01f13f"
-    sha256 cellar: :any, arm64_sequoia:     "d48f5d65d8a27e724abbf038d426c6e344d3572c7b46c1d7419ba3a6a3039bc0"
-    sha256 cellar: :any, arm64_linux:       "52f6be82f5bec8d7853d52e945b2486c156b4780df0766ffff611db196a8b465"
-    sha256 cellar: :any, x86_64_linux:      "ac9421ea7ad914e1d81ab80a7858905dd287e66894efe1e8a1c4df4b50a55a3b"
+    manifest_sha256 "b098373564d7f7cd648179620f3b111ca85fccaeeb3c87ebb43af6dd4548677e"
+    sha256 cellar: :any, arm64_golden_gate: "8bce512c3ed8b50949ca0d10d05f3de436992f55656df4375b3f032034b0256c"
+    sha256 cellar: :any, arm64_tahoe:       "4a15b816872f54d4280c08b19e1c5d5fa4cfc5a4ea6938438c72da645a540d36"
+    sha256 cellar: :any, arm64_sequoia:     "51b97dbbccd6d768060da4b9dba4259a14a56e380095fd60ff29d5ac70933ed1"
+    sha256 cellar: :any, arm64_linux:       "47f6ac868e77d0db00a9d18b027eb647a113c9dfe065db6a9b611525baa3f586"
+    sha256 cellar: :any, x86_64_linux:      "7ec7b785c80c46c207a9e75bbb3e37c623fb1ebe6d620519c41d386240ee8f1a"
   end
 
   depends_on "rust" => :build
