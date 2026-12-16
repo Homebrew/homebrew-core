@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.4",
-      revision: "f1f5c455cad34a306c94bf844cc68f5feb1ee861"
+      tag:      "v1.38.0",
+      revision: "bc998a1c03da86cbfa27d4904077a94ac827033f"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
@@ -22,10 +22,7 @@ class KubernetesCli < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd7edd3d525e90a550df3fa54c5a6234c68e5bea8fc124b0c2878c1749c15460"
   end
 
-  # TODO: unpin go@1.26 when Go 1.27's ML-DSA ClientHello no longer gets reset by TLS middleboxes
-  # Upstream also builds v1.37 with Go 1.26
-  # ref: https://github.com/golang/go/issues/81199
-  depends_on "go@1.26" => :build
+  depends_on "go" => :build
 
   on_macos do
     depends_on "bash" => :build
