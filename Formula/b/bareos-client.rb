@@ -1,9 +1,8 @@
 class BareosClient < Formula
   desc "Client for Bareos (Backup Archiving REcovery Open Sourced)"
   homepage "https://www.bareos.com/"
-  # TODO: Switch to openssl@4 in 26.0.0 - https://github.com/bareos/bareos/milestone/16
-  url "https://github.com/bareos/bareos/archive/refs/tags/Release/25.1.3.tar.gz"
-  sha256 "6f95a7a1347d1dc3b33102cf6e6abf86b93398ada58164c72aea2b2559b2adc0"
+  url "https://github.com/bareos/bareos/archive/refs/tags/Release/26.0.0.tar.gz"
+  sha256 "7783ce93a114685028cb1a9aa1a1d0cdd8d7d65add4516d5d3df35a2902736b7"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -23,12 +22,12 @@ class BareosClient < Formula
   depends_on "cli11" => :build
   depends_on "cmake" => :build
   depends_on "cpp-gsl" => :build
-  depends_on "fmt" => :build
   depends_on "tl-expected" => :build
   depends_on "utf8cpp" => :build
+  depends_on "fmt"
   depends_on "jansson"
   depends_on "lzo"
-  depends_on "openssl@3"
+  depends_on "openssl@4"
   depends_on "readline"
   depends_on "xxhash"
 
@@ -57,6 +56,7 @@ class BareosClient < Formula
 
     # Work around hardcoded paths forced static linkage on macOS
     inreplace "core/cmake/BareosFindAllLibraries.cmake", "set(OPENSSL_USE_STATIC_LIBS 1)", ""
+    inreplace "core/CMakeLists.txt", "/opt/openssl@3)", "/opt/openssl@4)"
 
     inreplace "core/src/filed/CMakeLists.txt",
               "bareos-fd PROPERTIES INSTALL_RPATH \"@loader_path/../${libdir}\"",
