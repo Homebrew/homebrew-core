@@ -29,12 +29,12 @@ class CoreLightning < Formula
   end
 
   bottle do
-    manifest_sha256 "66b894ebb7aeab60395e34b35de5e74eb82cc75cc5542fb64820c3cc2f391a46"
-    sha256 arm64_golden_gate: "d8a15513f0a04638918fca293bf6080f7c130a86803155b2f4e5d7f33e219e11"
-    sha256 arm64_tahoe:       "094f13975c8d7e0885bb4322b046f4e9bacbd34fe92c7b70183144d2cd3e16d2"
-    sha256 arm64_sequoia:     "b33c331289541f19780acee7ed3a24f126ecbb3cf98bb0f6ce355d9abe9adda2"
-    sha256 arm64_linux:       "1dcddd11ec8a7a7618450e4c9e236db840f8393b8bdead017833f7e4bc4596a9"
-    sha256 x86_64_linux:      "4a2f8973aa9a54164460edab4c965bae12f2c03a9ef9d14ba9da84ab2651f27e"
+    manifest_sha256 "6b1e733f34fec4e6d59d6b145a93f63c0481ed14a1cc5689bf7b17f586e3728c"
+    sha256 arm64_golden_gate: "8e4b8ebc2e8480417c21e79988b9662cc2bcf5d3b4477c91c7422b35b186f926"
+    sha256 arm64_tahoe:       "a2e4dcaec2583b19b9a4e7343edec97592cc9756974ee4abd00d51efab1d643c"
+    sha256 arm64_sequoia:     "d7888b03af5ce263cf51fe0f0140a4b46b0587360cbd8d9a4f66e4cd8d0ff6ec"
+    sha256 arm64_linux:       "c576d54ee4ee62bfdf94f0d8607af6fb0f59beeb9cf4adde152d976ef6e29009"
+    sha256 x86_64_linux:      "dd9ab40b50e8cd12da2288d27af4f42fd8a50118c22456c25b9190f56316abf2"
   end
 
   depends_on "autoconf" => :build
