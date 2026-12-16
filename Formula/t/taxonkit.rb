@@ -6,6 +6,15 @@ class Taxonkit < Formula
   license "MIT"
   head "https://github.com/shenwei356/taxonkit.git", branch: "master"
 
+  bottle do
+    manifest_sha256 "ba1f99b6890fbc08037f0e0b9b6889ff0b81508811c126575c4b69b44a142115"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8e252a784779cd999bc5bcbc2ca96c78512159531a41d5ce952958d0939eafb2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e252a784779cd999bc5bcbc2ca96c78512159531a41d5ce952958d0939eafb2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8e252a784779cd999bc5bcbc2ca96c78512159531a41d5ce952958d0939eafb2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f002347211d12db3d5b69bfc17b86494012b52c83cabbb572deba2fb9250109"
+    sha256 cellar: :any,                 x86_64_linux:      "7cb7cc4321cb96e79e9090ee14558d02acd970118abd64620b0a22de50907e30"
+  end
+
   depends_on "go" => :build
 
   deny_network_access!
