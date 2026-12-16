@@ -64,6 +64,7 @@ class QtAT5 < Formula
   on_linux do
     depends_on "at-spi2-core" => :build
     depends_on "libxext" => :build
+    depends_on "openssl@3" => :build
     depends_on "alsa-lib"
     depends_on "dbus" => :no_linkage
     depends_on "double-conversion"
@@ -159,6 +160,8 @@ class QtAT5 < Formula
     resolves "https://github.com/mapbox/mapbox-gl-native/pull/16669"
   end
 
+  deny_network_access!
+
   def install
     # Remove QtWebEngine. It has a copy of Chromium with unfixed vulnerabilities,
     # requires dozens of patches to build and is becoming more unmaintainable.
@@ -213,6 +216,9 @@ class QtAT5 < Formula
         -system-doubleconversion
         -system-harfbuzz
       ]
+
+      openssl = dep("openssl")
+      args << "OPENSSL_PREFIX=#{openssl.opt_prefix}"
     end
 
     # Work around Clang failure in bundled Boost and V8:
