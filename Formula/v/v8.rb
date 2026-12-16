@@ -3,8 +3,8 @@ class V8 < Formula
   homepage "https://v8.dev/docs"
   # Track V8 version from Chrome stable: https://chromiumdash.appspot.com/releases?platform=Mac
   # Check `brew livecheck --resources v8` for any resource updates
-  url "https://github.com/v8/v8/archive/refs/tags/16.0.141.13.tar.gz"
-  sha256 "d8ff721bdb1cdcbadc06f9e728c722273dd5839eebae3dedd9861f6c4d52fafc"
+  url "https://github.com/v8/v8/archive/refs/tags/16.0.141.27.tar.gz"
+  sha256 "5404d96937279ca3b933aa025822e0a6c637ad93f90f6be4fc83ba689dd50c4b"
   license "BSD-3-Clause"
 
   livecheck do
@@ -24,12 +24,12 @@ class V8 < Formula
   end
 
   bottle do
-    manifest_sha256 "dcc9919aee33b1bf6af81c9561bf8780125f4a4e1fb00c323332ccafec2125e6"
-    sha256 cellar: :any, arm64_golden_gate: "ff0ff6d8dbf159baeac27a216d2a4cb88e2648586e44cdcbf37ce5373d7ae88f"
-    sha256 cellar: :any, arm64_tahoe:       "cc7da0f09ecdf71e607d204b3417168ddffd73e5e0de04bf2a884a6a6ac974c2"
-    sha256 cellar: :any, arm64_sequoia:     "ec221ddea5894749d25faa29a4812111d600d2508537c27dabb63841bcfb42d4"
-    sha256 cellar: :any, arm64_linux:       "98acc27be60d94ec174d1352e8f36ce2c0286f8827558099c262f5adfcb30617"
-    sha256 cellar: :any, x86_64_linux:      "df5e7af36028cc0ffb97fcb892e48cc317bb755c320f7fa9e2f0929a924ec22a"
+    manifest_sha256 "41d804c49fd6e4c5329d19691c5e44781b73f1ef17d85e8b90e29d091f3e7fc0"
+    sha256 cellar: :any, arm64_golden_gate: "8c8e23bec3a53fe7a5b7b9c17ae5bba1ceb0512a140b7a460c787efb20dc313d"
+    sha256 cellar: :any, arm64_tahoe:       "724a047976eeb4ebb4dad0c5fea9293b11df1297b21c3165f00c3c4715267958"
+    sha256 cellar: :any, arm64_sequoia:     "caf6c08eb0c8353b72b6e2e7947331d385815e039090048f5f0180d310d24379"
+    sha256 cellar: :any, arm64_linux:       "92a3b21545d470621d904618f322da4fe419ee92f99880ee4bebcfd386a87cd6"
+    sha256 cellar: :any, x86_64_linux:      "56c980a27f1395f509cc47194536a4e9cc6222e8f2e089d1580a923c64888edf"
   end
 
   depends_on "llvm" => :build
