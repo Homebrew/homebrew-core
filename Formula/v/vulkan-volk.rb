@@ -1,8 +1,8 @@
 class VulkanVolk < Formula
   desc "Meta loader for Vulkan API"
   homepage "https://github.com/zeux/volk"
-  url "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "1547d8d74395d4048fb3f4a6313da56db626e89b55db238d0d7e8944c8a645f3"
+  url "https://github.com/zeux/volk/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "95a1baa6c87a59da748f16a8aa96e44e6b2a5ae37d5e4969d6a00f39a0024292"
   license "MIT"
   head "https://github.com/zeux/volk.git", branch: "master"
 
