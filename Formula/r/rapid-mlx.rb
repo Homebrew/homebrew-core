@@ -10,10 +10,10 @@ class RapidMlx < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "618b95789142ed6ee9b0a71a6c9c0bfb48e72cd2d26ae05dfe9a571a6f90ab44"
-    sha256 cellar: :any, arm64_golden_gate: "881cf64f8017b4c91482080db6b62b1351fb3083e7302463e8cfa22f4d207294"
-    sha256 cellar: :any, arm64_tahoe:       "3a81cf715303c303d6b583d8caafdd93a714f071f5e9f325fa09feca674db92a"
-    sha256 cellar: :any, arm64_sequoia:     "dbdabc5f8fbebcbca2d9770ce1e7f1fab0c7d5e3e6063c65fd1704c969063815"
+    manifest_sha256 "916df3429669c1ac882631f7798e2c181343796d3b1a4e98da3cb64d41a54fbe"
+    sha256 cellar: :any, arm64_golden_gate: "bdde8b8926f4cd0a3aab1a0c42140cd234c6ec2157493ea7d72b051de8a3d685"
+    sha256 cellar: :any, arm64_tahoe:       "d7b6ccdf7b2da265df23964c327a49b5b046e52e3fbc82187b7bb9272bcbcdf6"
+    sha256 cellar: :any, arm64_sequoia:     "b8facbc3a98d4e6ac7d6daec2f50b2498d3014e627e813b6152b73b0d4a45dfd"
   end
 
   depends_on "cmake" => :build
