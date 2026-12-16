@@ -24,6 +24,7 @@ class Pinocchio < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "pkgconf" => :build
+  depends_on "pybind11" => :build
 
   depends_on "boost"
   depends_on "boost-python3"
@@ -41,6 +42,8 @@ class Pinocchio < Formula
   # Allow building with Boost 1.92.0. Can be dropped once upstream replaces Boost.Python with nanobind
   # Ref: https://github.com/stack-of-tasks/pinocchio/pull/2873
   patch :DATA
+
+  deny_network_access!
 
   def install
     if build.head?

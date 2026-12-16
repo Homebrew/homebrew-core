@@ -43,6 +43,8 @@ class Pike < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     ENV.append "CFLAGS", "-m64" if !OS.linux? || Hardware::CPU.intel?
     ENV.deparallelize

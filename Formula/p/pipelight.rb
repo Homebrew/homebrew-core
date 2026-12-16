@@ -2,10 +2,20 @@ class Pipelight < Formula
   desc "Self-hosted, lightweight CI/CD pipelines for small projects via CLI"
   # Original domain `pipelight.dev` is expired
   homepage "https://github.com/crocuda/pipelight"
-  url "https://github.com/crocuda/pipelight/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "8d3862757e5e91c19c9a8528a6e98a2f86c824a4529d52c320ebc7eee0135d43"
   license "GPL-2.0-only"
   head "https://github.com/crocuda/pipelight.git", branch: "master"
+
+  stable do
+    url "https://github.com/crocuda/pipelight/archive/refs/tags/v0.10.0.tar.gz"
+    sha256 "8d3862757e5e91c19c9a8528a6e98a2f86c824a4529d52c320ebc7eee0135d43"
+
+    patch do
+      url "https://github.com/crocuda/pipelight/commit/6cd06a5c966726b4ea2d6748c2b5674325fb79ee.patch?full_index=1"
+      sha256 "84a0dc2e36b03b5022aa41b36014e2f721ce3477d57872fe204963055579560e"
+      type :backport
+      resolves "https://github.com/crocuda/pipelight/pull/33"
+    end
+  end
 
   bottle do
     manifest_sha256 "3525250121075b2133dccb75cb76c73e910274bf2542431ae8a1e3549de79846"
@@ -22,10 +32,13 @@ class Pipelight < Formula
 
   depends_on "rust" => :build
 
-  def install
-    # upstream pr ref, https://github.com/crocuda/pipelight/pull/33
-    system "cargo", "update", "-p", "libc"
+  deny_network_access!
 
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
     inreplace "cli/Cargo.toml", "version = \"0.0.0\"", "version = \"#{version}\"" if build.stable?
 
     system "cargo", "install", *std_cargo_args(path: "pipelight")
