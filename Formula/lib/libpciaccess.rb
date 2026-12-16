@@ -7,9 +7,9 @@ class Libpciaccess < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "aee8b082fd05ec969c15321f203bf58894a8a10162abd2633a7a28de1bcce547"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "1700b1d65d3a49ac94b93387a02771c27f6b799fdf1dced68a9440bb7731d995"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "0cce5ea337da65fd2e78188adbfaf895ed72fbef1efe0e3a62680777980ef592"
+    manifest_sha256 "e7e958bbbc0198b5d618dec0635aa38ddc2e96a6bd0b482a129c18d70b37e74c"
+    sha256 cellar: :any, arm64_linux:  "5198770553812ed2c37fbcadf98ff877aa826a828c04c39ec9eb4c3d5988ddcb"
+    sha256 cellar: :any, x86_64_linux: "f0b85f122ae314a9a67e2c7f4b5ef9233c1792729ef34737bd046c4d617422b7"
   end
 
   depends_on "meson" => :build
