@@ -6,12 +6,12 @@ class Inshellisense < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "c9ad9626083710901404f27c428531f130360be2d52bcb84cb770075de1c5dc7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e84fe14e59e102f20761de649144aef5a3c577312d283e9f9664dc0e4bd5799e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e84fe14e59e102f20761de649144aef5a3c577312d283e9f9664dc0e4bd5799e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e84fe14e59e102f20761de649144aef5a3c577312d283e9f9664dc0e4bd5799e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "49b8f948e8d803ede6cfee4de1b540bf2671ce05b9cbcd11153b3292509922c4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "05775543adcf014300b3b539c1255e6ee3a21699b4aa46ef2b16c16f6cf22742"
+    manifest_sha256 "b124ae6d89a7ce3cd4a03454ee6328f93242846d3821825955d05382e6f67653"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7769e9677988b751f31a8d1376b5b6c639a0c75c25920f7c9c8b71f99c18b178"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7769e9677988b751f31a8d1376b5b6c639a0c75c25920f7c9c8b71f99c18b178"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7769e9677988b751f31a8d1376b5b6c639a0c75c25920f7c9c8b71f99c18b178"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4b60d8eef4eceb13198af3374a3b54bbe143da3fa3f5cc62631f8cea97e28907"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e153b778937e8975df59eb6935c515d3f04832da70d13e8d42b302132f04fecb"
   end
 
   depends_on "node"
