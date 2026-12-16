@@ -47,6 +47,8 @@ class OrTools < Formula
     resolves "https://github.com/google/or-tools/pull/5180"
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DUSE_HIGHS=ON
