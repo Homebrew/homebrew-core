@@ -1,14 +1,14 @@
 class Fuseki < Formula
   desc "SPARQL server"
   homepage "https://jena.apache.org/documentation/fuseki2/"
-  url "https://www.apache.org/dyn/closer.lua?path=jena/binaries/apache-jena-fuseki-6.3.0.tar.gz"
-  mirror "https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-6.3.0.tar.gz"
-  sha256 "0348bd6482c56e989c303a12066d519db124cf8bf916c48b5700058265b63173"
+  url "https://www.apache.org/dyn/closer.lua?path=jena/binaries/apache-jena-fuseki-6.4.0.tar.gz"
+  mirror "https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-6.4.0.tar.gz"
+  sha256 "7841831a77a968f2862b2684cf85c8982309f559040d858ef094b95b334347b5"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "4be3d841460e86508d062e1229ba28670da512a84174f102b9a785b94aad4a92"
-    sha256 cellar: :any_skip_relocation, all: "8032de1601b285a520beef7bce56c1e862bf18c49416a2d8de04b7320404cff7"
+    manifest_sha256 "61a1588ed43447278ad61a3e59523ba90e0356f0027280a130b383a9e16b5f7a"
+    sha256 cellar: :any_skip_relocation, all: "b0253e2bed287785185ce0366cd6aa4ce04561825867f1e9d5a6c7f09b41df7f"
   end
 
   depends_on "openjdk"
