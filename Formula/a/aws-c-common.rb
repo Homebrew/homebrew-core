@@ -1,8 +1,8 @@
 class AwsCCommon < Formula
   desc "Core c99 package for AWS SDK for C"
   homepage "https://github.com/awslabs/aws-c-common"
-  url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.7.tar.gz"
-  sha256 "ba77547aba0da9b4ed3d652cccab79cfd40fa7a6fa031f63f02e927b55567269"
+  url "https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.8.tar.gz"
+  sha256 "b7942da05040ff10d14eabda68af03dfa75f20b483a88a58a06a8c0267fbcecb"
   license "Apache-2.0"
   compatibility_version 2
 
