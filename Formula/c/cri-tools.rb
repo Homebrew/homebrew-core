@@ -1,8 +1,8 @@
 class CriTools < Formula
   desc "CLI and validation tools for Kubelet Container Runtime Interface (CRI)"
   homepage "https://github.com/kubernetes-sigs/cri-tools"
-  url "https://github.com/kubernetes-sigs/cri-tools/archive/refs/tags/v1.37.0.tar.gz"
-  sha256 "ef81c240412a5b77b164ae6570857b7a0f347770031a697764ba5167389842d8"
+  url "https://github.com/kubernetes-sigs/cri-tools/archive/refs/tags/v1.38.0.tar.gz"
+  sha256 "5ade7257a6fdb2f6b46fa2af3fc087059eb37f07dd62facebc7a8d62ac10e96a"
   license "Apache-2.0"
   head "https://github.com/kubernetes-sigs/cri-tools.git", branch: "master"
 
