@@ -1,8 +1,8 @@
 class HelmDocs < Formula
   desc "Tool for automatically generating markdown documentation for helm charts"
   homepage "https://github.com/norwoodj/helm-docs"
-  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.15.1.tar.gz"
-  sha256 "6d4c8ded5f0f51cbbbf0bc087731940204e1a0fae775730c35da33aca691f83c"
+  url "https://github.com/norwoodj/helm-docs/archive/refs/tags/v1.16.0.tar.gz"
+  sha256 "51f3b5a046bfc7843d4e93cd341a7cb492ef45092ff98d87c55203920a0bb380"
   license "GPL-3.0-or-later"
   head "https://github.com/norwoodj/helm-docs.git", branch: "master"
 
@@ -16,12 +16,12 @@ class HelmDocs < Formula
   end
 
   bottle do
-    manifest_sha256 "bedd637a97a99d22be0e92658a4b6fcd7e9eee8e9f2180b0aa3c68042245be1a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9ebefb117abbd7b5fa44212934f19afcfd39f778a46324be76e6e5f534bc6ad"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9ebefb117abbd7b5fa44212934f19afcfd39f778a46324be76e6e5f534bc6ad"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9ebefb117abbd7b5fa44212934f19afcfd39f778a46324be76e6e5f534bc6ad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a23245abdc299d5e2a877dd46ae656f00aca2b0fe2703ef41cda9c6553eb2c1"
-    sha256 cellar: :any,                 x86_64_linux:      "1b96664ad8ab34187c9ab1dcb92a8d35be14bec855219faa4479e5965b6bf1ef"
+    manifest_sha256 "9170a77f73700e7afe6f6814d02f3956d864799a128369706241007d51b1339a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71d492988f216b00cf6656ec5589ca8f5bf6631814550f4665a1abff445b2bb4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71d492988f216b00cf6656ec5589ca8f5bf6631814550f4665a1abff445b2bb4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71d492988f216b00cf6656ec5589ca8f5bf6631814550f4665a1abff445b2bb4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6aa9254b4f67827c719d35a00857845d3f85b0f0ef6ae71c4695795d5b6a1b4a"
+    sha256 cellar: :any,                 x86_64_linux:      "83147d8911d9a1d3b073717743a664a495610a8b64535fd3d0a731ab875ccb55"
   end
 
   depends_on "go" => :build
