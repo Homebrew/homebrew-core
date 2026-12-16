@@ -24,6 +24,9 @@ class Glasskube < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  # TODO: Deny build network if checksum mismatch issue is resolved
+  allow_network_access! :build
+
   def install
     ldflags = %W[
       -X github.com/glasskube/glasskube/internal/config.Version=#{version}
