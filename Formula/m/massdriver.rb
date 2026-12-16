@@ -1,8 +1,8 @@
 class Massdriver < Formula
   desc "Manage applications and infrastructure on Massdriver Cloud"
   homepage "https://www.massdriver.cloud/"
-  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.7.3.tar.gz"
-  sha256 "6702e7ddd4b5c706184b4eadce84f6d331fbdaeb88971b18c9b7d248a0a97b3e"
+  url "https://github.com/massdriver-cloud/mass/archive/refs/tags/2.8.0.tar.gz"
+  sha256 "6117f50e35f123e16b8b22ab175df117408bae9f5046ded9ed4a8f6b839892dc"
   license "Apache-2.0"
   head "https://github.com/massdriver-cloud/mass.git", branch: "main"
 
