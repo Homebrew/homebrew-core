@@ -10,8 +10,8 @@ class WasiLibc < Formula
   head "https://github.com/WebAssembly/wasi-libc.git", branch: "main"
 
   stable do
-    url "https://github.com/WebAssembly/wasi-libc/archive/refs/tags/wasi-sdk-34.tar.gz"
-    sha256 "21bc47f96cf0eb535e532697dce4cdfdbc91f59223bdc00d8495d191888c5fe8"
+    url "https://github.com/WebAssembly/wasi-libc/archive/refs/tags/wasi-sdk-35.tar.gz"
+    sha256 "358520a0c584a4a0312d63fea5d7d3a004b7f9b36bc99a51c94522b40a9480ba"
 
     resource "WASI" do
       # Check the commit hash of `tools/wasi-headers/WASI` from the commit of the tag above.
@@ -80,7 +80,8 @@ class WasiLibc < Formula
 
   # The following build is based on upstream wasi-sdk build:
   # https://github.com/WebAssembly/wasi-sdk/blob/wasi-sdk-34/cmake/wasi-sdk-sysroot.cmake#L167-L254
-  # NOTE: we currently disable experimental coop threads, LTO build and dual EH/no-EH build.
+  # NOTE: we currently disable LTO build and dual EH/no-EH build.
+  # Cooperative threads are enabled by default on `wasm32-wasip3` since wasi-libc 35.
   def install
     resource("WASI").stage buildpath/"tools/wasi-headers/WASI" if build.stable?
     resource("builtins").stage buildpath/"wasi-resource-dir/lib"
@@ -169,7 +170,11 @@ class WasiLibc < Formula
 
     wasi_sdk_targets.each do |target|
       wasm_args = %W[--target=#{target} --sysroot=#{wasi_sysroot}]
-      wasmtime_flags = "-W threads=y -W shared-memory=y" if target.end_with?("-threads")
+      wasmtime_flags = if target.end_with?("-threads")
+        "-W threads=y -W shared-memory=y"
+      elsif target.end_with?("-wasip3")
+        "-W component-model-threading=y"
+      end
       system clang, *wasm_args, "test.c", "-o", "test-#{target}", "-resource-dir=#{testpath}"
       assert_equal "the answer is 42", shell_output("wasmtime run #{wasmtime_flags} #{testpath}/test-#{target}")
     end
