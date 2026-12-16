@@ -1,18 +1,18 @@
 class RalphOrchestrator < Formula
   desc "Multi-agent orchestration framework for autonomous AI task completion"
   homepage "https://github.com/mikeyobrien/ralph-orchestrator"
-  url "https://github.com/mikeyobrien/ralph-orchestrator/archive/refs/tags/v2.12.0.tar.gz"
-  sha256 "347eae359b3f9ba8cb177aa2b14a8c40f1781224b13b123c7b01d09493d32003"
+  url "https://github.com/mikeyobrien/ralph-orchestrator/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "3604dbf36466c4be86dacefe87cf476281192670787b1ea22fc309f11a64ee60"
   license "MIT"
   head "https://github.com/mikeyobrien/ralph-orchestrator.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3b3be4062ba993bade5dcc8e4b18759e9e2e0de1ab04d80fa192426bb3bd9a02"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e013558228c364931972e6ddebef6f65c0427081082ec7dde95dd17f3124e0e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e05566f71807db7c66eb6e252651383699183e806af7af703b5a1729bef5e258"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd88cf67388c4cbf00ba1d9d6ec08c1b680b843a502155bcc3de123aa7f8dfc3"
-    sha256 cellar: :any,                 arm64_linux:       "2d0ecbabf6392341b7aed7ef15ce424d201180ad0070b8437f41b26814cd81b1"
-    sha256 cellar: :any,                 x86_64_linux:      "9f75e135a8ea7432f921e1dd5572b874916f0dbc66977c61b4d8392f26290042"
+    manifest_sha256 "085208133cd9d28739cbb1cbf9a2a920ed4a8d5c212bd1aec1c85582e972a436"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df61b571f97f9b37403f7f9836fd53d9b907627359081c153b63d6ad667dafc8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42a9d3df63bac09635746071921a240cf62853f61f33430cab0c45a7cbe206f4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a4a4d146eb4d47755a0acbe97a013ae9a6ae968cb4d914dcee6f8b1ceb62ecd3"
+    sha256 cellar: :any,                 arm64_linux:       "3e0dcbcadef4be33b6b34ca12a42067d664b9d44a952ee8e063300e995682a98"
+    sha256 cellar: :any,                 x86_64_linux:      "8cf623cbf69d5745ccbb412d08951cb8038121395e01b60f4f800dcbe1513453"
   end
 
   depends_on "rust" => :build
