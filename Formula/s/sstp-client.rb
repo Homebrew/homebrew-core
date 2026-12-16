@@ -1,8 +1,8 @@
 class SstpClient < Formula
   desc "SSTP (Microsoft's Remote Access Solution for PPP over SSL) client"
   homepage "https://gitlab.com/sstp-project/sstp-client"
-  url "https://gitlab.com/sstp-project/sstp-client/-/releases/1.0.21/downloads/dist-gzip/sstp-client-1.0.21.tar.gz"
-  sha256 "2011b1f1b5c65476280caff6876175678c17a7ae79fa3b92e4197570ab0b35b1"
+  url "https://gitlab.com/sstp-project/sstp-client/-/releases/1.0.22/downloads/dist-gzip/sstp-client-1.0.22.tar.gz"
+  sha256 "12c44094fd72170b1be43b5e14cc98669880f12e29a02607459c2bbcc10490de"
   license "GPL-2.0-or-later"
   version_scheme 1
   head "https://gitlab.com/sstp-project/sstp-client.git", branch: "master"
