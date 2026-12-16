@@ -16,22 +16,13 @@ class Scalariform < Formula
     sha256 cellar: :any_skip_relocation, all: "57e890f720dfb6cb481d8ea3898b8d4706a33bfe02a6f71a8db118b7cb918e16"
   end
 
-  head do
-    url "https://github.com/scala-ide/scalariform.git", branch: "master"
-    depends_on "sbt" => :build
-  end
-
   depends_on "openjdk"
 
+  deny_network_access!
+
   def install
-    if build.head?
-      system "sbt", "project cli", "assembly"
-      libexec.install Dir["cli/target/scala-*/cli-assembly-*.jar"]
-      bin.write_jar_script Dir[libexec/"cli-assembly-*.jar"][0], "scalariform"
-    else
-      libexec.install "scalariform.jar"
-      bin.write_jar_script libexec/"scalariform.jar", "scalariform"
-    end
+    libexec.install "scalariform.jar"
+    bin.write_jar_script libexec/"scalariform.jar", "scalariform"
   end
 
   test do
