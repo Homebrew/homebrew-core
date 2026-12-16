@@ -17,9 +17,17 @@ class Gitbucket < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
+  def fetch
+    return unless build.head?
+
+    # https://github.com/sbt/sbt/wiki/User-Stories:--Offline-mode-and-Dependency-Locking
+    system "sbt", "executable"
+  end
+
   def install
     if build.head?
-      system "sbt", "executable"
       libexec.install "target/executable/gitbucket.war"
     else
       libexec.install "gitbucket.war"
