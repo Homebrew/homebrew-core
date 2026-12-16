@@ -9,12 +9,12 @@ class Fastmcp < Formula
   head "https://github.com/jlowin/fastmcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cfbf897f6e7b974f4d8bb72226d2d35d03db466a36772946cd85b827bc1388be"
-    sha256 cellar: :any, arm64_golden_gate: "47fab3c34bd7ea9d22b183dd5f1e7ffc4ed2f6ab89d0e26b0a4a3f48b80d3406"
-    sha256 cellar: :any, arm64_tahoe:       "183aa57046adeae5e2f26e0da00c70c85d45b08d98890d8a936a49e8cd5fd58e"
-    sha256 cellar: :any, arm64_sequoia:     "ce8b70fd1cc39492299bc94851b093affa16ffba884da39c69bfcf5e84b6c785"
-    sha256 cellar: :any, arm64_linux:       "14aa9224ac23bca755916d84be97053eb3ab214a89f1018f1865c44b1dc4d826"
-    sha256 cellar: :any, x86_64_linux:      "c40ec66ed2ff03f5128c07edc5362555aa411d577f6eb7e7d2ce8c43e7b11195"
+    manifest_sha256 "5b83247ec566eb0312efdb5c764bde194c6abe89f33e6e537762cc999595563b"
+    sha256 cellar: :any, arm64_golden_gate: "e860927c3e26cf0e827f247d1b74b8c36ec8d649326b63c8417af732b8378fc9"
+    sha256 cellar: :any, arm64_tahoe:       "8a56e19e9535d914d826b461d8fcb3e81c152b8f5787a97d4ed7a30bcb5a7c48"
+    sha256 cellar: :any, arm64_sequoia:     "0ae059fbc56b0f8dda21d345dbc245e797b794e791397ea9449db59fc7b441ac"
+    sha256 cellar: :any, arm64_linux:       "629f6bf703fe68a4c262f5c052ceb1e5b20e71c1a4952e21b170424333000bbf"
+    sha256 cellar: :any, x86_64_linux:      "3ed533f806aba44228b0d086f123c2825559c171885b2bbc2324f55c976f8fe9"
   end
 
   depends_on "rust" => :build # for py_key_value_aio
