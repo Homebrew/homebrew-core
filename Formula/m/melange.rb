@@ -1,8 +1,8 @@
 class Melange < Formula
   desc "Build APKs from source code"
   homepage "https://github.com/chainguard-dev/melange"
-  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.3.tar.gz"
-  sha256 "d6a4a4ebe25fabe58ace817fd8040672ceb85ca057c262014a50b190e6a2120f"
+  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.4.tar.gz"
+  sha256 "590109fb8a1011e090fb1ad8845ea84da4a8b27683543457b9c709fb796f52bb"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/melange.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Melange < Formula
   end
 
   bottle do
-    manifest_sha256 "0dce379f145c4b0fc7be7e48cb358395b08f40c2cf2597eb7ec923d05aa0f689"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "376600c23361584af450a895620c09ea1e174457c7f6c4bdd5903663dd9f1b81"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73f6ae1d079beeeba3693d6a760dde49b71e510c1f782e250a3660d424704620"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "352882447509ebb8f6347c54e8b2a297514058ad7406ed91c36d5f17ce406bd4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "11c4086f60e1812e04a99f62e590ea4eeebabd45b530eadec7638cc31fd2391c"
-    sha256 cellar: :any,                 x86_64_linux:      "489e07014f1824daa4bfe0fc76267d0b6acf36d3f95e76b07015c49f7dbaa837"
+    manifest_sha256 "7186137975df65689e2e9f90338ca5b348c0b2f3255f017254b99733dd5db35b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6c20814d5f2661b7f6eba2ff0a7be55eda56189b0bfa76990c0ba7ee0e8507d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6cadb52b6c186fd11e7017b2b0f013f7d82f2e1360629ac77a1f62a82207a422"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d88b89ffeb0d0bfe70b0d2c5056671ed1e26b1a0fdf7316708637123adb9f5f0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9127def07eeb7def69c3acadf383e347b13bf4ec4356e4d4cb60726a602491a2"
+    sha256 cellar: :any,                 x86_64_linux:      "34c3e296f0d24f1fde67e0f4ecd399565c33dd2bab3fa340d5043172bed0872c"
   end
 
   depends_on "go" => :build
