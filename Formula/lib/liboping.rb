@@ -1,14 +1,9 @@
 class Liboping < Formula
   desc "C library to generate ICMP echo requests"
-  homepage "https://noping.cc/"
-  url "https://noping.cc/files/liboping-1.10.0.tar.bz2"
+  homepage "https://github.com/octo/liboping"
+  url "https://github.com/octo/liboping/releases/download/liboping-1.10.0/liboping-1.10.0.tar.bz2"
   sha256 "eb38aa93f93e8ab282d97e2582fbaea88b3f889a08cbc9dbf20059c3779d5cd8"
   license "LGPL-2.1-or-later"
-
-  livecheck do
-    url :homepage
-    regex(/href=.*?liboping[._-]v?(\d+(?:\.\d+)+)\.t/i)
-  end
 
   bottle do
     manifest_sha256 "d2d1f04d72326d5c310560ee0df5f3520d6dfcc841824d05c3189b1cf7cbac8b"
@@ -33,7 +28,10 @@ class Liboping < Formula
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     file "Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
+    type :unofficial
   end
+
+  deny_network_access!
 
   def install
     system "./configure", "--mandir=#{man}", *std_configure_args
@@ -42,7 +40,7 @@ class Liboping < Formula
     # move `Net::Oping.3` manpage to man3 dir
 
     if OS.linux?
-      mv prefix/"man/man3/Net::Oping.3", man3
+      mv prefix/"man/man3/Net::Oping.3pm", man3
       rm_r prefix/"man"
     else
       mv prefix/"local/share/man/man3/Net::Oping.3pm", man3
