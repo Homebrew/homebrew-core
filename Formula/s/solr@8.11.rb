@@ -27,7 +27,7 @@ class SolrAT811 < Formula
 
   depends_on "openjdk"
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     pkgshare.install "bin/solr.in.sh"

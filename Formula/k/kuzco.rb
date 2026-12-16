@@ -25,7 +25,7 @@ class Kuzco < Formula
   depends_on "go" => :build
   depends_on "opentofu" => :test
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ldflags = "-s -w -X github.com/RoseSecurity/kuzco/cmd.Version=#{version}"

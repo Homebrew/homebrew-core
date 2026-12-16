@@ -95,7 +95,7 @@ class PythonAT39 < Formula
     bin/"python#{version.major_minor}"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     # Unset these so that installing pip and setuptools puts them where we want

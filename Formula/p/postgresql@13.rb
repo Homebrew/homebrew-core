@@ -42,7 +42,7 @@ class PostgresqlAT13 < Formula
     depends_on "zlib-ng-compat"
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ENV.runtime_cpu_detection

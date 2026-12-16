@@ -27,7 +27,7 @@ class GrafanaAgent < Formula
     depends_on "systemd" => :build
   end
 
-  allow_network_access!
+  allow_network_access! [:build, :test]
 
   def install
     ldflags = %W[
