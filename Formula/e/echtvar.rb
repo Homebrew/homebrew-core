@@ -1,17 +1,17 @@
 class Echtvar < Formula
   desc "Rapid variant annotation and filtering"
   homepage "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkac931/6775383"
-  url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.5.tar.gz"
-  sha256 "c952bc30c48bf54918abaa86f977aa74c1a15f4fe017e603ea095ffb7bd4dea4"
+  url "https://github.com/brentp/echtvar/archive/refs/tags/v0.2.6.tar.gz"
+  sha256 "44ad4bf495ac785eec9165ff331ed5b9f8c84984f24dde293c96394175aeb9a6"
   license "MIT"
 
   bottle do
-    manifest_sha256 "5387aad8543590515b2deea423319257fb06ae8b43f5813e8fc117c736e218d5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e3fba441c8ec59180325a223bcba6e810da6b3aa9947ad77e46e6811008ef4d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd989313ce034a15c4a94dfcc15ac4b983863f4a2b9ad2f1f06a7a76e2257379"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2a4b90546d3541aadb3ace0711b0bedc0949ce99ad3500c0fb0c50497caef68f"
-    sha256 cellar: :any,                 arm64_linux:       "a5f97dcbe2a08c00a36cc2c7aa3c64b994d9c9ba6bf48993b950392dceb72c02"
-    sha256 cellar: :any,                 x86_64_linux:      "10808a680e9083393764f672e641c4f9fae200ade66e0ad176fba30690c010cf"
+    manifest_sha256 "db5f0d75f955494bccdcb7a3dffc04ed3b892f87b5e672c96cefeebe61b74d32"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "09c26ea1187982c5b01ed05db05e534e3503edd41db54105e2a3c52520d4fe97"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6c2ab958ac5ab959ddbfdd3561aa5635e4d621b684b42da3325795e90cb78f2a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ee9da5f373f0420500941512d49953fc6e561fd11d3f89464e1e6ee590cb20a"
+    sha256 cellar: :any,                 arm64_linux:       "60a831c909205cc4639d9410cc4fa45b0c3c242a5b557fa50e1033e1ee38f49c"
+    sha256 cellar: :any,                 x86_64_linux:      "18bfcd93c0ce82e09a9dbde0d9b04a23be6d7e84332fac89d4d4bf174730d19d"
   end
 
   depends_on "openssl@4" => :build
