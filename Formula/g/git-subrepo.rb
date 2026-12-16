@@ -26,6 +26,9 @@ class GitSubrepo < Formula
     depends_on "gnu-sed" => :build
   end
 
+  # TODO: Deny build network if checksum mismatch issue is resolved
+  allow_network_access! :build
+
   def install
     ENV.prepend_path "PATH", formula_opt_libexec("gnu-sed")/"gnubin" if OS.mac?
 
