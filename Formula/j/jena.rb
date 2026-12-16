@@ -1,14 +1,14 @@
 class Jena < Formula
   desc "Framework for building semantic web and linked data apps"
   homepage "https://jena.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=jena/binaries/apache-jena-6.3.0.tar.gz"
-  mirror "https://archive.apache.org/dist/jena/binaries/apache-jena-6.3.0.tar.gz"
-  sha256 "43039ed44b55ecee8010722cb910297b42d5fd321c80642ed47732fe716cae0f"
+  url "https://www.apache.org/dyn/closer.lua?path=jena/binaries/apache-jena-6.4.0.tar.gz"
+  mirror "https://archive.apache.org/dist/jena/binaries/apache-jena-6.4.0.tar.gz"
+  sha256 "940c007486a5ce085ab197f5b7268c7e55a4d091d7ff106502a5ea05dd5b6f92"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3f2f9a0bf99200ec7dd0d5663f44410260728770d278c57119e673d02a2797db"
-    sha256 cellar: :any_skip_relocation, all: "305322951133981180b8537af34ab18114060b21b873f08fab7616c42a2a984f"
+    manifest_sha256 "7f81222b69d283091a76208919bba75b92a1c7bd4e109de8153029b47d836855"
+    sha256 cellar: :any_skip_relocation, all: "53e75f2a27d3fd4f53c2157bd9965e1499f98e3f6064f25bbdbfd54cad764d18"
   end
 
   depends_on "openjdk"
