@@ -1,8 +1,8 @@
 class Sslh < Formula
   desc "Forward connections based on first data packet sent by client"
   homepage "https://www.rutschle.net/tech/sslh.shtml"
-  url "https://www.rutschle.net/tech/sslh/sslh-v2.3.1.tar.gz"
-  sha256 "51a5516ec5cb01823633b4d8cacdeee4efa0c56ef620d1c996d4f52ca51a601b"
+  url "https://www.rutschle.net/tech/sslh/sslh-v2.3.2.tar.gz"
+  sha256 "827a558843ee532c028c7bd1ea3f85a711d3472004a8f9a1b6258c9f20e12900"
   license all_of: ["GPL-2.0-or-later", "BSD-2-Clause"]
   head "https://github.com/yrutschle/sslh.git", branch: "master"
 
