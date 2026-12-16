@@ -1,8 +1,8 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "badbb6809618cba01ae311a4cb89591e35d15dfe6fee01efbfff8cc3d1dec04d"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "734fbc837d1e0bf8438546ed516e8dd6479a223cb48664a989a21703b5709fb8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
@@ -25,8 +25,8 @@ class VitePlus < Formula
 
   resource "rolldown" do
     url "https://github.com/rolldown/rolldown.git",
-        revision: "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
-    version "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab"
+        revision: "8f03933d7466b036ff7894d4a1aab8052a5677dd"
+    version "8f03933d7466b036ff7894d4a1aab8052a5677dd"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -38,8 +38,8 @@ class VitePlus < Formula
 
   resource "vite" do
     url "https://github.com/vitejs/vite.git",
-        revision: "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
-    version "b39e6e63dcbfc3cf4be871acf3554efbd6d0e268"
+        revision: "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
+    version "c88b7c42d606c79af71a43bb9275f72fdd1145ab"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -51,8 +51,8 @@ class VitePlus < Formula
 
   resource "oxc-node" do
     url "https://github.com/oxc-project/oxc-node.git",
-        revision: "16c0f340aebd927b72d941b693e51dd6f5264f17"
-    version "16c0f340aebd927b72d941b693e51dd6f5264f17"
+        revision: "41c81c3d543446724507d60415b98d5bc137e8db"
+    version "41c81c3d543446724507d60415b98d5bc137e8db"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
@@ -91,8 +91,10 @@ class VitePlus < Formula
     system "just", "build"
     system "cargo", "install", *std_cargo_args(path: "crates/vp_global_cli")
 
+    # pnpm 12.23+ rejects the lockfile's `workspace:` override links in legacy deploy
+    # (ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED), so resolve the deployed dependencies afresh
     system "pnpm", "--filter=vite-plus", "deploy", "--prod", "--legacy", "--no-optional",
-           prefix/"node_modules/vite-plus"
+           "--config.lockfile=false", prefix/"node_modules/vite-plus"
     node_modules = prefix/"node_modules/vite-plus/node_modules"
     # Remove incompatible pre-built `bare-*` binaries. Recurse as `deploy --legacy` writes
     # both the legacy `<name>@<version>` and the current `@/<name>/<version>/<hash>` layouts
