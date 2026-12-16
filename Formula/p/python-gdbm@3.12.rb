@@ -22,8 +22,11 @@ class PythonGdbmAT312 < Formula
   deprecate! date: "2028-11-01", because: :deprecated_upstream
   disable! date: "2029-11-01", because: :deprecated_upstream
 
+  depends_on "python-setuptools" => :build
   depends_on "gdbm"
   depends_on "python@3.12"
+
+  deny_network_access!
 
   def install
     xy = Language::Python.major_minor_version python3
@@ -60,8 +63,7 @@ class PythonGdbmAT312 < Formula
       extra-compile-args = ["-DUSE_GDBM_COMPAT", "-DHAVE_GDBM_DASH_NDBM_H"]
     TOML
 
-    system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
-                                            "--target=#{libexec}", "./Modules"
+    system python3, "-m", "pip", "install", *std_pip_args(prefix: false), "--target=#{libexec}", "./Modules"
     rm_r libexec.glob("*.dist-info")
   end
 
