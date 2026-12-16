@@ -1,8 +1,8 @@
 class Nanoarrow < Formula
   desc "Helpers for Arrow C Data & Arrow C Stream interfaces"
   homepage "https://arrow.apache.org/nanoarrow"
-  url "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.9.0/apache-arrow-nanoarrow-0.9.0.tar.gz"
-  sha256 "801200a0e95e869d5c4bdeb5b535dba58551482bb782b7dc8bd599c8b6e8cacf"
+  url "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz"
+  sha256 "3320e2d5f03408d84626e386fd3265a6f318e897c25a2ebae2c7aebf2f80a2c8"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -18,14 +18,6 @@ class Nanoarrow < Formula
 
   depends_on "cmake" => :build
   depends_on "flatcc"
-
-  # Allow linking against a shared flatccrt
-  patch do
-    url "https://github.com/apache/arrow-nanoarrow/commit/4c8bedd1db791914068cb19e17a98c5e6ef70582.patch?full_index=1"
-    sha256 "e77804be9bd97b638e4aa22f490c2bcb1646d8b6d5fa11b4e1a33ab82aca598f"
-    type :unofficial
-    resolves "https://github.com/apache/arrow-nanoarrow/pull/949"
-  end
 
   deny_network_access!
 
