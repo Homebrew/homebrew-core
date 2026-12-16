@@ -1,8 +1,8 @@
 class Exiftags < Formula
   desc "Utility to read EXIF tags from a digital camera JPEG file"
   homepage "https://johnst.org/sw/exiftags/"
-  url "https://johnst.org/sw/exiftags/exiftags-1.01.tar.gz"
-  sha256 "d95744de5f609f1562045f1c2aae610e8f694a4c9042897a51a22f0f0d7591a4"
+  url "https://johnst.org/sw/exiftags/exiftags-1.02.tar.gz"
+  sha256 "4c6c7d7fc059686013cc555b251dd5ae2733c37efa16a601b0ea26ce177e1b7a"
   license "BSD-4-Clause"
 
   livecheck do
@@ -11,20 +11,12 @@ class Exiftags < Formula
   end
 
   bottle do
-    manifest_sha256 "5cacb46a7bf526c1b3b0fb11daeac500ef810143966de2e6c543d3c1d4ea9a6f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5fd396b31dad923db868fb826de302a17597c97f5f4b2c78dbf43508b9e5491"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b4c31682830f7f18a47fcaa2c2c61d28e1e36cca0ab480d41ffffde7731f7b06"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43f7d6a7bd08e653cfde12d0f3cdcdb371b27bb4912a8f2bcda42120da960cb7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "499981c69ffb64e8bdc63a1b43a07884fa62a11034112483f00eca053836a031"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "5c0fa5c7f7ec7c138c3601aa24c6539210b2e8aa06694c2caa7edb936dbad92d"
-    sha256 cellar: :any_skip_relocation, arm64_monterey:    "066860c554be69f80330da1152b1d4ef3c6ff177dbb73a20367dbd5598ff0029"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur:     "2229163e3493c0fae8cf83479f5c5258b926437b353038cd738d7f7d50fc20f9"
-    sha256 cellar: :any_skip_relocation, sonoma:            "ab4c192e4d932cac9aba2b50781e4c8a44678398e4e99b507dd458fafd472b95"
-    sha256 cellar: :any_skip_relocation, ventura:           "dbc075e01b52cabb93e00ab84498cbcb0e32e1597259f28630fed2524f8be6eb"
-    sha256 cellar: :any_skip_relocation, monterey:          "d6dddffe9628d46253e6ec7af11a16cb60c2983c475210f718f1f69d030c99e2"
-    sha256 cellar: :any_skip_relocation, big_sur:           "e6f10871b2577320dd9c219faa1e1b31fac8a311cde68810d233aaafa79a5a08"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "548670490adcadbf70e7efc3e1fa7193a908abc34e75593bd0bcb52294120f44"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9bb2331fd48ad529d9fe2c1cda8f11370d2982afbcebe6403ed18333d6a86416"
+    manifest_sha256 "ff6dbeea7a68a7b936c2e460ee855468242a07d4b364afb1b6ea6183cfcb6bdf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f01afee08915e30637d1b1db1d4d4f4c010dc80a2189bcbf3a748bbaea1fb681"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f876a3af4b9fedf7626909c04469d731e3f39c0d59fb4ac1c984ab6ac0793ac3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef521a4a8fb6e1704c9f69d14aa7dff8b85c3187ec4beabd883135df9cdef72b"
+    sha256 cellar: :any,                 arm64_linux:       "0839a5118c9cfe42ff47bc4584980cb5496866a943ec28b46b48aaf6109fdecc"
+    sha256 cellar: :any,                 x86_64_linux:      "efb2e735887ec1611888f914f78fdcd1daed9792196e4eeaa0ad57a8acc2d01b"
   end
 
   deny_network_access!
