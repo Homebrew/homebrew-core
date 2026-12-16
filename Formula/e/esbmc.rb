@@ -1,10 +1,9 @@
 class Esbmc < Formula
   desc "Efficient SMT-based context-bounded model checker for C, C++, and Python"
   homepage "https://esbmc.github.io/"
-  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.8.tar.gz"
-  sha256 "c1b2b89f5c5701a551cfe41a953dec00ba35cc5e1f916f4049cfeab79a2ba7d1"
+  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.9.tar.gz"
+  sha256 "d650b53300a9f9beca4f88def3b2d62180045958607f51b237bd14fa18c50cc7"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
   livecheck do
@@ -49,6 +48,9 @@ class Esbmc < Formula
   deny_network_access!
 
   def install
+    # Boolector's CMake downloads CPM.cmake even when Boolector is disabled
+    inreplace "src/solvers/boolector/CMakeLists.txt", "include(CPM)\n", ""
+
     llvm_lib = dep("llvm").opt_lib
     args = %W[
       -DLLVM_DIR=#{llvm_lib}/cmake/llvm
