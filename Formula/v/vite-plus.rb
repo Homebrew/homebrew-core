@@ -7,12 +7,12 @@ class VitePlus < Formula
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
   bottle do
-    manifest_sha256 "237fcfcb4e516bf77b5ea771f42a4be7beaf2a5dc310601e8adca830ac38318c"
-    sha256 cellar: :any, arm64_golden_gate: "091ef5814dfefbac9de99ff0a96a50cc83c7f8ea1604619c889fb320371de51a"
-    sha256 cellar: :any, arm64_tahoe:       "123eff351bb0fb8822036aa7a2aae7d819ec0857444ed53fc29912225d9be383"
-    sha256 cellar: :any, arm64_sequoia:     "79ae8fb1b6556f05ecc263c21a4996a528fa15caa4330ab2fc5d60744df8c4ad"
-    sha256               arm64_linux:       "6e29d8b4a1824676ffd543d033f49c9391e018eff4446518da30cd8c758723f4"
-    sha256               x86_64_linux:      "314df4c0ce0e210cd40fde7e7a078448e605b78e7e7cdbad2c1178f454cdb432"
+    manifest_sha256 "24ef6a4172988a1bb6b3d7fdaae2d33cef690a0af52279afd9fb7f76d0357563"
+    sha256 cellar: :any, arm64_golden_gate: "095f167b594ecba72b2a5257b48a5ac7cd8f7b34dd38c9bb96a7bb996f182bc0"
+    sha256 cellar: :any, arm64_tahoe:       "f2988db052e691ddff694c62cffe9221edd8744bdcc58a0344932a3031e26828"
+    sha256 cellar: :any, arm64_sequoia:     "196488dc47705501c3695ef247ad27b50bed1dec4f84f41280eade8245044170"
+    sha256 cellar: :any, arm64_linux:       "2a5e39751d276b6747accd7bcea1473295d614b4fac1b8851170743df87443db"
+    sha256 cellar: :any, x86_64_linux:      "80b05981fd49aec2f70637bd90b5fe6b28dceb5a7078383c977da14290eb3dd5"
   end
 
   depends_on "cmake" => :build
