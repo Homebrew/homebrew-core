@@ -1,8 +1,8 @@
 class Syft < Formula
   desc "CLI for generating a Software Bill of Materials from container images"
   homepage "https://github.com/anchore/syft"
-  url "https://github.com/anchore/syft/archive/refs/tags/v1.57.2.tar.gz"
-  sha256 "1cf84a0b5481cc9b6bfa158e2cf1f51a69f4b3d2da1bb79be25511891f2dc473"
+  url "https://github.com/anchore/syft/archive/refs/tags/v1.58.0.tar.gz"
+  sha256 "6c1029eee0ec6cc1f038b0114ede1d849a379b2127e41fd459577e643f1986b0"
   license "Apache-2.0"
   head "https://github.com/anchore/syft.git", branch: "main"
 
