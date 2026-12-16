@@ -17,13 +17,23 @@ class Flix < Formula
   end
 
   depends_on "mill" => :build
-  depends_on "scala" => :build
+  depends_on "openjdk@25" => :build # doesn't support building with JDK 27+
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    # Avoid downloading Zulu, see https://github.com/com-lihaoyi/mill/issues/6521
+    (buildpath/".mill-jvm-version").write "system"
+
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
+    system "mill", "--no-daemon", "__.prepareOffline"
+  end
+
   def install
-    ENV["JAVA_HOME"] = Language::Java.java_home
-    system "mill", "--no-daemon", "flix.compile"
-    system "mill", "--no-daemon", "flix.assembly"
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
+    system "mill", "--no-daemon", "--offline", "flix.compile"
+    system "mill", "--no-daemon", "--offline", "flix.assembly"
     libexec.install "out/flix/assembly.dest/out.jar" => "flix.jar"
     bin.write_jar_script libexec/"flix.jar", "flix"
   end
