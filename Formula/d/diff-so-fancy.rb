@@ -11,6 +11,8 @@ class DiffSoFancy < Formula
     sha256 cellar: :any_skip_relocation, all: "7d41a32350b7b648fe09bdb7ec135d3426d84fd2be2f7aff60090591eb0e6e1a"
   end
 
+  deny_network_access!
+
   def install
     libexec.install "diff-so-fancy", "lib"
     bin.install_symlink libexec/"diff-so-fancy"
