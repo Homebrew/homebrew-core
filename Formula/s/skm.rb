@@ -7,12 +7,13 @@ class Skm < Formula
   head "https://github.com/TimothyYe/skm.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d9766a9cd8c04798a6e9c65e761933b59b0d2e54109e4310891396061c0c23f7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1eb6c9333e3bb98c14e35ef6dff326e0aa0671df60a6d57f758b868ac69a52d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1eb6c9333e3bb98c14e35ef6dff326e0aa0671df60a6d57f758b868ac69a52d7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1eb6c9333e3bb98c14e35ef6dff326e0aa0671df60a6d57f758b868ac69a52d7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1730e5f10aa87c7478537c04271a3da7754bc98d09a852341f814dd1442076fa"
-    sha256 cellar: :any,                 x86_64_linux:      "67f3ddf0ebd010e7808a97b1be10e423e007f370c9dd6c85b7a05f465e1f5068"
+    rebuild 1
+    manifest_sha256 "5150c21bc98d2f03c3ed88474d8c30e736977ce7240c2c0b1552d15c36b4ae35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1dbfeec9bf9ca95588f465da396e00a36aed0e678d6e5b0972f5fc616dfd2039"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1dbfeec9bf9ca95588f465da396e00a36aed0e678d6e5b0972f5fc616dfd2039"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1dbfeec9bf9ca95588f465da396e00a36aed0e678d6e5b0972f5fc616dfd2039"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c24d4b196eeae481c72a6a06e55ce7b27aed64e38a44ae55fa309d7197c1431"
+    sha256 cellar: :any,                 x86_64_linux:      "5da3a7ec7430d631d645a0b890e8ab976966283b8d2acc4e0e723e743240e12c"
   end
 
   depends_on "go" => :build
