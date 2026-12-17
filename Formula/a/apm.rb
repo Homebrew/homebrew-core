@@ -3,8 +3,8 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/c4/cd/026d1a95e44821a2afdecca2e3f5a13f64b47b985ce5f05322fc9f9bf5c4/apm_cli-0.41.0.tar.gz"
-  sha256 "3b824b76ae3452adcc04eceaa4861d419911d550679fe3145c2a2d6f7655e63f"
+  url "https://files.pythonhosted.org/packages/77/73/b84a6b23daf65d6f45ba2028b3e0ab0c3b848409758bef053632b8ba49e4/apm_cli-0.42.0.tar.gz"
+  sha256 "e59715bc0e99c141784ab87032b8fd9ccfa78deee4e5e99aa72bd9275d011627"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
@@ -156,8 +156,8 @@ class Apm < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
-    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "openai" do
