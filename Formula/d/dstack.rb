@@ -9,12 +9,12 @@ class Dstack < Formula
   head "https://github.com/dstackai/dstack.git", branch: "master"
 
   bottle do
-    manifest_sha256 "9e7f31af2dd55f5b8d1d7f3a8389332a4d27b34e6dc9e10b9063e3e8429cc497"
-    sha256 cellar: :any, arm64_golden_gate: "e17917323c35d696a33506a8fb13023a10bc4ae3d5c646b3f0bc6df3ee6e94ca"
-    sha256 cellar: :any, arm64_tahoe:       "5900040a6d4c9c3e89866ceccf95db6f9e27f1ef8e80ac184931e687dc689fc9"
-    sha256 cellar: :any, arm64_sequoia:     "eb0c804b2d6497aaae6fe9ce83f12cbcf1d08abc7a0d19ac0aa9b8d90da1fdca"
-    sha256 cellar: :any, arm64_linux:       "3ef4fb7bf609a0f9e29ec0e7f4c136f9cbd7f4d8f904bba8c49802f53bd3ebce"
-    sha256 cellar: :any, x86_64_linux:      "ae2f776c04e1da791367002e8fca5407c6f37b58d24670781f32fbe8ff163136"
+    manifest_sha256 "0af3ca0ba051043cb6251aee0edfea5df7a2be76b962f13b989bc46fdbbb16ca"
+    sha256 cellar: :any, arm64_golden_gate: "4a0c48355ec5e24803a6b9273143955ab4c400f2013506028bddd9c4e74b344e"
+    sha256 cellar: :any, arm64_tahoe:       "38ae559a2673a431c1c01ebd5603f93d23892251b4854e76121a296c60f881b6"
+    sha256 cellar: :any, arm64_sequoia:     "bdb25a2664ab28be4c5fd4d619a7218c90c13959faf3845bc13fc2cd66080527"
+    sha256 cellar: :any, arm64_linux:       "8eb72e7e5a789e6355e4ea0806f6941528412ea4ee6f244d59d6351732f3c8a5"
+    sha256 cellar: :any, x86_64_linux:      "ea2434daa435cccbfc66fc87f05e42574ef179825f5a8eb3a5b15f76b2a4ebd0"
   end
 
   # `pkgconf` and `rust` are for bcrypt
