@@ -1,8 +1,8 @@
 class Zot < Formula
   desc "Lightweight coding agent harness written in Go"
   homepage "https://www.zot.sh/"
-  url "https://github.com/patriceckhart/zot/archive/refs/tags/v0.5.10.tar.gz"
-  sha256 "004418e81dd4a08f29963eb61c5868adebf8c2a2c7bcdcb3ae6698cc0a8e0c57"
+  url "https://github.com/patriceckhart/zot/archive/refs/tags/v0.5.11.tar.gz"
+  sha256 "0629f1c8a57a3bae210435fc73657d6f17e7ee33db94fd48680f5ec67a20f05b"
   license "MIT"
   head "https://github.com/patriceckhart/zot.git", branch: "main"
 
