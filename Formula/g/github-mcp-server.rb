@@ -1,8 +1,8 @@
 class GithubMcpServer < Formula
   desc "GitHub Model Context Protocol server for AI tools"
   homepage "https://github.com/github/github-mcp-server"
-  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "a2b31bd783c497f41913705945b5f0e253748e5ff27b464731eae19d1c657489"
+  url "https://github.com/github/github-mcp-server/archive/refs/tags/v2.4.1.tar.gz"
+  sha256 "858b7b9dc779e27142691997d455ab252a278cd8e59b24b9c53870144a86117a"
   license "MIT"
   head "https://github.com/github/github-mcp-server.git", branch: "main"
 
