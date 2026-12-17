@@ -1,8 +1,8 @@
 class Devcontainer < Formula
   desc "Reference implementation for the Development Containers specification"
   homepage "https://containers.dev"
-  url "https://registry.npmjs.org/@devcontainers/cli/-/cli-0.92.0.tgz"
-  sha256 "377d0455fd852e5b0055a27ea7e0067c9ca3dac726e0e36506cd5a69d54998fb"
+  url "https://registry.npmjs.org/@devcontainers/cli/-/cli-0.93.0.tgz"
+  sha256 "96000b6035ba7052213827f7ee0cefa30fb29531f7485384dfe7b1da3d5556d9"
   license "MIT"
 
   bottle do
