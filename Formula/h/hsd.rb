@@ -27,9 +27,11 @@ class Hsd < Formula
     depends_on "gmp"
   end
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args(ignore_scripts: false)
-    bin.install_symlink Dir[libexec/"bin/*"]
+    bin.install_symlink libexec.glob("bin/*")
   end
 
   test do
