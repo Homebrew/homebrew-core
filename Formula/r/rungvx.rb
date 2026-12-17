@@ -11,12 +11,12 @@ class Rungvx < Formula
   end
 
   bottle do
-    manifest_sha256 "ddc42248e5fcb3bb28e8144cce55fc433bf07402858cd9e020ea666fa32217fa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed5d904d6d53c61f8cd605b533bf7446904e5c999ca443711f63d3dc3d0fed6f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d44dfc4e2b3e4a48e4465d136ea2c8f37f2ba9d663de409d1351fd4f96a195b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "53cbbf660edb23fa91200a5651a57df111b3a7d1c4f11407caadfc25e5d5c2e0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "40fea5f244874ce1b1cbfb8db87f8fbc11a57c8036f43e4460ff2b225393aaad"
-    sha256 cellar: :any,                 x86_64_linux:      "6b0266ae5df07bcd44c28799026b424de011379faf359a7b8e6eba6d9ae31e45"
+    manifest_sha256 "c74f28de142ad3678042020725ceaf6dda878de6999862357e9e6e997bf10873"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "205ef823e3ba301ba3697cb10227b43c643f0ac377c4a6f7ebbeb2d175e9f660"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cbb466cd2e84b4d6d7c36534feadd55e697565d847128557e4b4a888b8af982"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ab3c2597ccb7fbf63f8580dd4751e30e61ed2ce76e30b3f8120739aea3b2733"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f699662c8293a75c863f08bed39dca6fd40a1ab6b3d91e9808b90f827714551a"
+    sha256 cellar: :any,                 x86_64_linux:      "f1a56d71a82a6f6a5f6aadab61f1c539354e7956a8416bb2881338b348e56231"
   end
 
   depends_on "go" => :build
