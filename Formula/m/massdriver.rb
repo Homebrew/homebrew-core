@@ -15,12 +15,12 @@ class Massdriver < Formula
   end
 
   bottle do
-    manifest_sha256 "0f86d1191f2f80a79052ab1bd6b0649e3b08a75c8387d9f092521578889a9e93"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e9f532d359d8800dc6359db47349ce1fe0eccb767ac11f7db5ba5443c14e39c1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3166f6f37f7b0778ec6140336c3549d83b8a03b2cb1128e106721d5989649b0"
-    sha256 cellar: :any,                 x86_64_linux:      "25b2ba53e1696295398d6ddf7fd5c383bf960c3b484a2e4500e8acb825c2fed6"
+    manifest_sha256 "379c79169a02a0f976bfd3e30b753b4bc9e0e22720252ef9b072047b3cf0e7d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9401859d96286a346db2053f80335ccd64d59f5f5a181ebb318d22c74848bfa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9401859d96286a346db2053f80335ccd64d59f5f5a181ebb318d22c74848bfa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c9401859d96286a346db2053f80335ccd64d59f5f5a181ebb318d22c74848bfa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b307563c859c909cb894adc1e4408bba3e7d71df02a5499dd121cc7611eac3fa"
+    sha256 cellar: :any,                 x86_64_linux:      "40ecd0f89f53e41a7b5e734ed0e81c1401e93279821d008cb408b9dd69a8b144"
   end
 
   depends_on "go" => :build
