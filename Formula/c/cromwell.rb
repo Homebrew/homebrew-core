@@ -26,11 +26,19 @@ class Cromwell < Formula
     end
   end
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    # https://github.com/sbt/sbt/wiki/User-Stories:--Offline-mode-and-Dependency-Locking
+    system "sbt", "assembly"
+  end
+
   def install
     odie "womtool resource needs to be updated" if build.stable? && version != resource("womtool").version
 
     if build.head?
-      system "sbt", "assembly"
       libexec.install Dir["server/target/scala-*/cromwell-*.jar"][0] => "cromwell.jar"
       libexec.install Dir["womtool/target/scala-*/womtool-*.jar"][0] => "womtool.jar"
     else
