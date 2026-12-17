@@ -38,6 +38,8 @@ class Cyan < Formula
     end
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "lief"
 
