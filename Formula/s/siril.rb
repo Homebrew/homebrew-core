@@ -2,11 +2,10 @@ class Siril < Formula
   desc "Astronomical image processing tool"
   homepage "https://www.siril.org"
   license "GPL-3.0-or-later"
-  revision 3
 
   stable do
-    url "https://free-astro.org/download/siril-1.4.5.tar.bz2"
-    sha256 "ed30edc3535d6f8fde2cf84f23039db7c87380f16df740936bdc75362fa50a6d"
+    url "https://free-astro.org/download/siril-1.4.6.tar.bz2"
+    sha256 "051040a0819f70397630130945e1e99aed511308331c6fb35cd4fbcb4b195105"
 
     depends_on "gtk+3"
     depends_on "gtksourceview4"
@@ -72,9 +71,6 @@ class Siril < Formula
   deny_network_access!
 
   def install
-    # OpenCV 5.1.0 removed `Mat_` comma initializers, so build these vectors from `Matx` instead
-    inreplace "src/opencv/opencv.cpp", /\(Mat_<double>\(3,1\) << ([^()]+?)\)/, "Mat(Matx31d(\\1))"
-
     args = %w[
       --force-fallback-for=kplot
       -DlibXISF=false
