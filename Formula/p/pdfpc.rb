@@ -1,22 +1,18 @@
 class Pdfpc < Formula
   desc "Presenter console with multi-monitor support for PDF files"
   homepage "https://pdfpc.github.io/"
-  url "https://github.com/pdfpc/pdfpc/archive/refs/tags/v4.7.0.tar.gz"
-  sha256 "0083a958a2e9288a15c31aabb76b3eadf104672b4e815017f31ffa0d87db02ec"
+  url "https://github.com/pdfpc/pdfpc/archive/refs/tags/v4.8.0.tar.gz"
+  sha256 "f1c23490f223e11db9e8067b2c6205a4d2b56d95d3aa99d688bec7afb32ea8bf"
   license "GPL-3.0-or-later"
   head "https://github.com/pdfpc/pdfpc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4dde81b9c04a84bf1f3be047da78995bbf20444cb2567ae8b44eab2989bfff33"
-    sha256 arm64_golden_gate: "86aebc11e37516867657a43365a376034d92ce7fe2c5605d3e8cd89a079d84a2"
-    sha256 arm64_tahoe:       "b76907d094e032d1c6d6f67be0b1774b0ceaaad44ec21102fcb82084ae8c94c2"
-    sha256 arm64_sequoia:     "76900b6a726ed5f8c747a89957da0b81dd8b18c8b5bda6765f7b1ac4de0c26de"
-    sha256 arm64_sonoma:      "bfbfbdcfb242b5ca2c26764e5175596609bed8b681692a07cc3cf80e1a351de9"
-    sha256 arm64_ventura:     "102466bc213e5b6a13b8285441a3c3a22b80f73f47f197481cf20ea4331b6e71"
-    sha256 sonoma:            "c4b524c67133b5517f563706ba4ef91438ec35d0248ff362ef83147a612c9ae1"
-    sha256 ventura:           "b3074deef95572bbd9128bc964db5f8099b627a93a5d1c63b1f10db35c9f1939"
-    sha256 arm64_linux:       "b1d11c2674eedab4f24630c2f9dc2888815feaa14a321d29e237045890e2b01d"
-    sha256 x86_64_linux:      "243cdb84ac1abdc284cc3ff854d68344f549cc4cb94755eccd7b5c20e1c892b7"
+    manifest_sha256 "2a0203b5a33fc94b406bcc6fabc806bf970e2ad14c094fa1ec38e6ac2aa1db70"
+    sha256 arm64_golden_gate: "5177a7c12c0c8d044649ca2d0ea7bf58f120f3b4306cedb0263e6d5ec23b9ba8"
+    sha256 arm64_tahoe:       "fd80af9d96fc25eb1ab79ac77b507a113222e8c127bf8debb8f9f749d17e0cd7"
+    sha256 arm64_sequoia:     "5a0cf68f6a7665cfd697abf1898311c473f0307cf7b93c80ec2b51679613c015"
+    sha256 arm64_linux:       "fbe1e4b8759a6343ec8310aa8883b7403e27dbe88b88e37d00887b34c94f50cf"
+    sha256 x86_64_linux:      "1d58b8b463fb1aeadd7e4551f8cfaae723f84c35199751dbb6a0dbcdb34d820a"
   end
 
   depends_on "cmake" => :build
