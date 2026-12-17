@@ -9,9 +9,8 @@ class Sshuttle < Formula
   head "https://github.com/sshuttle/sshuttle.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "955e44e66b4759086b8f73c1b0b57e46ce8e84bdd2d18c901246f78091afb2ef"
-    sha256 cellar: :any_skip_relocation, all: "754e347912971329e0e10ce367fa5540294599bf16484b18c4fb3e1bd598c9b6"
+    manifest_sha256 "982fdce3f2f010b87e019f92ace7f3a17392469a5f34ff45a93a82db55d08851"
+    sha256 cellar: :any_skip_relocation, all: "2aa01eff9a7fe4de1a3d3be40e6ab64ed8b2fc5a52e27670d5a1a1ea6c2324d1"
   end
 
   depends_on "python@3.15"
