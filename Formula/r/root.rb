@@ -4,6 +4,7 @@ class Root < Formula
   url "https://github.com/root-project/root/releases/download/v6-42-00/root_v6.42.00.source.tar.gz"
   sha256 "9649ad16d5773bd05199eb5e3cca1580847a30c959e3e68c3717b471c154c4b2"
   license "LGPL-2.1-or-later"
+  revision 1
   head "https://github.com/root-project/root.git", branch: "master"
 
   livecheck do
