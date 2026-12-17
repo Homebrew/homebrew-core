@@ -1,18 +1,18 @@
 class Grype < Formula
   desc "Vulnerability scanner for container images and filesystems"
   homepage "https://github.com/anchore/grype"
-  url "https://github.com/anchore/grype/archive/refs/tags/v0.123.0.tar.gz"
-  sha256 "e0add3d0a3eeebe9b58ebef65d1a40d7ab708ab90232dc8e7e41a14ef959c4d3"
+  url "https://github.com/anchore/grype/archive/refs/tags/v0.124.0.tar.gz"
+  sha256 "11e45594f73761fd4442fc9c147fa28845a06bd08c87c647cb33b3036062cbd4"
   license "Apache-2.0"
   head "https://github.com/anchore/grype.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1864e8d367e015dcd100f463c514ac314848094c913c4b40b1461f5925b9e537"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed419514c2f1d1b3c6c832aa382091fef6d9ffdb1ddeaf7421204b2998b5d942"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ef8c9e61ce2a608998e827472eb907fbe1e83e145defc306bbf423c89555501d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9631b61b816a0603a44d28a72df239dbd67704c49d3c3272a87c4eba0563525f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f23d1aab491f5f57e69116f6c464a70c6dcb0ed03aeae5c102b923793bc4d1e1"
-    sha256 cellar: :any,                 x86_64_linux:      "2ff3938ed147c99402c495460d555b43c717c06c9de7ca9e7bae33315027964b"
+    manifest_sha256 "2e8a397f3a662550fb8c64b966d72f8e5c1d12e7675f5ab7fb7451163a65db0b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "16bc17b3f428c9e574e842ec076fbe5628cf38ca298e2b0135898a04f03aa7a3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8f24a114d880ebb149166531c0bc47d891f2378aea26ffc81c112cc51dc7c815"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b76cae65731ba29e17dbae8aeda86f7f6a3d65286bbaf84682b756aa97e62290"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "be19347672ecfc9210f277231e60b57dddd9f84de49ca607441b7485b1507fd2"
+    sha256 cellar: :any,                 x86_64_linux:      "5ab6be91abfebff35e04b18acb14b8283a2d15512a3be88c9a8a3c5f6d19e4ed"
   end
 
   depends_on "go" => :build
