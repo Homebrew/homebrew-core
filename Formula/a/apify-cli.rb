@@ -5,8 +5,6 @@ class ApifyCli < Formula
   sha256 "1d9725a680ff13ac20369be55960bf49590f7760c3c329cbe4b130055cbe60cf"
   license "Apache-2.0"
 
-  no_autobump! because: :bumped_by_upstream
-
   bottle do
     manifest_sha256 "20ce6d24f1c75b96e1f9305bbc0020100dd6fb98ffb9f93646fb1e6de1991dbe"
     sha256 cellar: :any, arm64_golden_gate: "b93028f906fc44162033e64757f571952337746acd7a6635b28861e6d59c7e3c"
