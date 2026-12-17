@@ -1,18 +1,18 @@
 class Tfsort < Formula
   desc "CLI to sort Terraform variables and outputs"
   homepage "https://github.com/AlexNabokikh/tfsort"
-  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "a87dbd3fd3cbd483dccb338b8bc3e3d4f152e650e872c23ac41f05039b1509ab"
+  url "https://github.com/AlexNabokikh/tfsort/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "d6d1177f1f688bf6947afde83094002712ebd9dfbb0910257147e25623710d52"
   license "Apache-2.0"
   head "https://github.com/AlexNabokikh/tfsort.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8996d7d62a3b2bad54c6185ee07de32c1fd7f9d6f57459d472d79ce4af3d23b9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c004e6ef57abac694653a370c278a598596d7d982b8bdb6ee6097c36df1117f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2c004e6ef57abac694653a370c278a598596d7d982b8bdb6ee6097c36df1117f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2c004e6ef57abac694653a370c278a598596d7d982b8bdb6ee6097c36df1117f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c9c73d21967a6ebe303412b0303ee63ea8937d2fbef2f882509a2e020121892c"
-    sha256 cellar: :any,                 x86_64_linux:      "1303e7db85cd681596d7f4b56d82ca0e5c64c3a1ab7308857eac7e8b93c4b9e7"
+    manifest_sha256 "b5111387e72cc9436b84aad03ca80ce6fb0405b2b0c71a288560e387ba03ea7a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "de5251b6a93495470952bfdeb5cca5089c38a228c3407b21eb3ee61757f965c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1d96c8b4174f1c0df829d0222599201a3702d199441ced54202aedf7d308da25"
+    sha256 cellar: :any,                 x86_64_linux:      "026af88ad09b5451ffe19f5a99a7163eeb60c681502fa100b9f8fa00ca9fcafb"
   end
 
   depends_on "go" => :build
