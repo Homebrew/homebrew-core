@@ -1,8 +1,8 @@
 class Gcx < Formula
   desc "CLI for managing Grafana Cloud resources"
   homepage "https://github.com/grafana/gcx"
-  url "https://github.com/grafana/gcx/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "d319096fe001b271a49dc6a9a41bc8db4063644143a1da8c310929130875fe93"
+  url "https://github.com/grafana/gcx/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "477d193599aaaa4d76d4a768804a55eb1b5975c9169bd89d5103c3b8b4f4301d"
   license "Apache-2.0"
   head "https://github.com/grafana/gcx.git", branch: "main"
 
