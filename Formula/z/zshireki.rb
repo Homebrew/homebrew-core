@@ -1,31 +1,62 @@
 class Zshireki < Formula
-  desc "Zsh plugin that enhances history search interaction"
-  homepage "https://zsh-history-enquirer.zthxxx.me"
-  url "https://registry.npmjs.org/zsh-history-enquirer/-/zsh-history-enquirer-1.3.2.tgz"
-  sha256 "eb5fc111b9122974e086f625ba6b46accb8e06ee7cad9519b0f2daec098f7ff1"
+  desc "Inline Zsh history search widget replacing Ctrl+R"
+  homepage "https://zshireki.zthxxx.me"
+  url "https://github.com/zthxxx/zshireki/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "b8c50427c15fb3a28a1013f759a39d93f0c6e684e7dbbb44c96622deaa07ceb6"
   license "MIT"
+  head "https://github.com/zthxxx/zshireki.git", branch: "main"
 
-  depends_on "node"
+  depends_on "go" => :build
 
-  uses_from_macos "zsh"
+  uses_from_macos "zsh" => :test
 
   deny_network_access!
 
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
-    system "npm", "install", *std_npm_args
-    bin.install_symlink libexec.glob("bin/*")
-    zsh_function.install "zsh-history-enquirer.plugin.zsh" => "history_enquire"
+    ENV["CGO_ENABLED"] = "0"
+    ldflags = %W[
+      -X github.com/zthxxx/zshireki/internal/version.version=#{version}
+      -X github.com/zthxxx/zshireki/internal/version.commit=#{tap.user}
+      -X github.com/zthxxx/zshireki/internal/version.date=#{time.iso8601}
+    ]
+    system "go", "build", *std_go_args(ldflags:), "./cmd/zshireki"
+    pkgshare.install "plugin/zshireki.plugin.zsh"
+
+    # Keeps `autoload -U history_enquire; history_enquire` from the former
+    # zsh-history-enquirer caveats working after the rename.
+    (zsh_function/"history_enquire").write <<~ZSH
+      source "#{opt_pkgshare}/zshireki.plugin.zsh"
+    ZSH
   end
 
   def caveats
     <<~EOS
-      To activate zsh-history-enquirer, add the following to your .zshrc:
+      To enable zshireki in ~/.zshrc, run:
+        zshireki setup
+
+      Or add this line to ~/.zshrc manually:
+        source "#{opt_pkgshare}/zshireki.plugin.zsh"
+
+      If ~/.zshrc still has the zsh-history-enquirer lines
         autoload -U history_enquire
         history_enquire
+      they keep working and now load zshireki; `zshireki setup` replaces them.
+
+      Before `brew uninstall zshireki`, run `zshireki uninstall-self` to remove its ~/.zshrc block.
     EOS
   end
 
   test do
+    assert_match version.to_s, shell_output("#{bin}/zshireki --version")
+
+    widget = shell_output("zsh -fc 'fpath=(#{zsh_function} $fpath); " \
+                          "autoload -U history_enquire; history_enquire; bindkey \"^R\"'")
+    assert_match "_zshireki_widget", widget
+
     (testpath/".zsh_history").write <<~EOS
       echo homebrew
       ls -la
@@ -38,11 +69,8 @@ class Zshireki < Formula
     require "expect"
     require "io/console"
 
-    PTY.spawn(bin/"zsh-history-enquirer", "brew", [:out, :err] => output_log.to_s) do |r, w, pid|
+    PTY.spawn(bin/"zshireki", "--no-color", "--", "brew", [:out, :err] => output_log.to_s) do |r, w, pid|
       r.winsize = [24, 80]
-      # first `node` launch on CI macOS VMs can take over 20s
-      refute_nil r.expect(/\e\[6n/, 60), "expected cursor position query"
-      w.write "\e[1;1R"
       refute_nil r.expect("echo homebrew", 10), "expected the filtered history"
       w.write "\r"
       begin
