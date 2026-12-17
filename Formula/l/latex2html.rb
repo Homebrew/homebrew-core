@@ -24,10 +24,23 @@ class Latex2html < Formula
   depends_on "ghostscript"
   depends_on "netpbm"
 
+  uses_from_macos "perl"
+
+  deny_network_access!
+
   def install
-    system "./configure", "--prefix=#{prefix}",
-                          "--without-mktexlsr",
-                          "--with-texpath=#{share}/texmf/tex/latex/html"
+    # TMP is used to define default runtime TMPSPACE so should use standard path
+    with_env(TMP: "/tmp") do
+      system "./configure", "--prefix=#{prefix}",
+                            "--without-mktexlsr",
+                            "--with-texpath=#{share}/texmf/tex/latex/html"
+    end
+
+    # Avoid writing non-reproducible buildpath to installed files
+    inreplace "cfgcache.pm",
+              "$cfg{'srcdir'} = q'#{buildpath}';",
+              "$cfg{'srcdir'} = q'.';"
+
     system "make", "install"
   end
 
