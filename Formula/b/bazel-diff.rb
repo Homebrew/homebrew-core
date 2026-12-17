@@ -6,12 +6,12 @@ class BazelDiff < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "d5d4c8232a567060a27a97a62689d0cc794819a7708659ae2d5b541091a087bd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21f60a80fad848aa5aaf0f02f5b0656e8481439212c646f9598b99b2eff95d07"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "192b8f052779f64b9022fe7d6679de933b563759cf4a6bd7d36923dfdfbf13fc"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "411c57650b7f5d9a8e582d343213c70439360b478790a3d43a9fe4ff0a30cad0"
-    sha256 cellar: :any,                 arm64_linux:       "91f3d79d4cd3d6c978f8c4a20dce2d7b2a7f87763068a0c660300f5c0ab606a7"
-    sha256 cellar: :any,                 x86_64_linux:      "8578c8bd5d9af46ddea903ba075a5d34f6e4dcdb481c4b5bd521d5fdba0645a7"
+    manifest_sha256 "871e9b7763a027990c5fa00ba551714f3ff746c0cfd5736a0cb5a46ee392c419"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f3eab6596ba226e68d75aae0ebf332f650e0438d30e44d9214e8dc0239fa13c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "585b1512fb96dbd0aa477469f6874e386061da1b71591fd34e68ffb6405b8f3f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bda660c18a0b3abfe10c5d03034a6a528c02d8184a9b82aabab1ab2f233af16"
+    sha256 cellar: :any,                 arm64_linux:       "e6ba4771e283f9e4e45649af767d738dd6dc8cfda3a94b1576f4f7e58477e73e"
+    sha256 cellar: :any,                 x86_64_linux:      "e6ae8550fd463f7f1f086a7514664150fb4ff9cb2c0d35b6edeefc69a00e9e2c"
   end
 
   depends_on "protobuf" => :build
