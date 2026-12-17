@@ -1,8 +1,8 @@
 class Easyengine < Formula
   desc "Command-line control panel to manage WordPress sites"
   homepage "https://easyengine.io/"
-  url "https://github.com/EasyEngine/easyengine/releases/download/v4.16.0/easyengine.phar"
-  sha256 "f00eb92dc40bb374bd7998dd40c9bc7b997bf2b1e438fbd6e94a86633231ceed"
+  url "https://github.com/EasyEngine/easyengine/releases/download/v4.16.1/easyengine.phar"
+  sha256 "8ecf5676eceea2f084b8535ff583e9b0fd92ec441733ea6609220d83ee34486d"
   license "MIT"
 
   bottle do
