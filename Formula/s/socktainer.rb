@@ -1,8 +1,8 @@
 class Socktainer < Formula
   desc "Docker-compatible REST API on top of Apple container"
   homepage "https://socktainer.github.io"
-  url "https://github.com/socktainer/socktainer/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "714c7912d9bbd4376a07f67c5d243818fe56d766643cfa692dd2c416e238cc12"
+  url "https://github.com/socktainer/socktainer/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "4859c5bfc4fd69029b5ac312547d5990f2eb8d6c0c163b3112e7da0251860c25"
   license "Apache-2.0"
   head "https://github.com/socktainer/socktainer.git", branch: "main"
 
