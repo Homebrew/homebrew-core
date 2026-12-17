@@ -11,23 +11,35 @@ class Latex2html < Formula
   end
 
   bottle do
-    manifest_sha256 "5f0c394c6bbffa52d24b932150317ec1077c0aa024dec034f9ea8f8f9f7d32c7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c060d51eba275fa85510aa6194d1c7c17b8280717420945aa8727d27b1aea60"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c4eab1a95e9acbb8c752f81b1edcf03f4f0f0cb287c8c865fb565f68e722075c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7faf0c531948aa38a9bb1025c69c82ef0b66f4c74c2e1b5a6de4239dbd8ab179"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "500bad6a08f2ca7f94d3ce34f5c9e441b9ec1436afc9626d783cc45a354f521f"
-    sha256 cellar: :any_skip_relocation, sonoma:            "9b75fab8d6cc429e7d328bc62b6a677f259fe89cddbd74382b609932d99546ec"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb5fda4ff20cacc7e15cabac8d97e860679d03a9b4c3c07196249500bfae1514"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4707cdb1549e57bd8b2f89dd533e9d76fcc99ae6461a251ee574703d32533bc3"
+    rebuild 1
+    manifest_sha256 "8df864fcafbeab247a19d527598aa4b90055ec7a3cacfc0fb87c4c503e187924"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33bf609e0332a7c2e7a7f6fb25177999f8c63a2e80246484d0b2be4e3cba46f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33bf609e0332a7c2e7a7f6fb25177999f8c63a2e80246484d0b2be4e3cba46f5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33bf609e0332a7c2e7a7f6fb25177999f8c63a2e80246484d0b2be4e3cba46f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6ca8cd0fc2131226578986fb462cf8c4c4889d6990d6467fe1056c846e92926f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6ca8cd0fc2131226578986fb462cf8c4c4889d6990d6467fe1056c846e92926f"
   end
 
   depends_on "ghostscript"
   depends_on "netpbm"
 
+  uses_from_macos "perl"
+
+  deny_network_access!
+
   def install
-    system "./configure", "--prefix=#{prefix}",
-                          "--without-mktexlsr",
-                          "--with-texpath=#{share}/texmf/tex/latex/html"
+    # TMP is used to define default runtime TMPSPACE so should use standard path
+    with_env(TMP: "/tmp") do
+      system "./configure", "--prefix=#{prefix}",
+                            "--without-mktexlsr",
+                            "--with-texpath=#{share}/texmf/tex/latex/html"
+    end
+
+    # Avoid writing non-reproducible buildpath to installed files
+    inreplace "cfgcache.pm",
+              "$cfg{'srcdir'} = q'#{buildpath}';",
+              "$cfg{'srcdir'} = q'.';"
+
     system "make", "install"
   end
 
