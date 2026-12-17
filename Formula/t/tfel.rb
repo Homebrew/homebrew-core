@@ -1,8 +1,8 @@
 class Tfel < Formula
   desc "Code generation tool dedicated to material knowledge for numerical mechanics"
   homepage "https://thelfer.github.io/tfel/web/index.html"
-  url "https://github.com/thelfer/tfel/archive/refs/tags/TFEL-5.1.0.tar.gz"
-  sha256 "1afd98200de332e97e86d109ce0e1aaa8f18cc6c6c81daec3218809509cdfad7"
+  url "https://github.com/thelfer/tfel/archive/refs/tags/TFEL-5.1.1.tar.gz"
+  sha256 "0e4531f46f2e438a729bbfe95fd466c1cabaf104cb3fe325d78f29f6bc2d1ecd"
   license "GPL-1.0-or-later"
   head "https://github.com/thelfer/tfel.git", branch: "master"
 
