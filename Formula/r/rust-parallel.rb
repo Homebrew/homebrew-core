@@ -1,19 +1,17 @@
 class RustParallel < Formula
   desc "Run commands in parallel with Rust's Tokio framework"
   homepage "https://github.com/aaronriekenberg/rust-parallel"
-  url "https://github.com/aaronriekenberg/rust-parallel/archive/refs/tags/v1.24.0.tar.gz"
-  sha256 "9efb8f574ebbe82fad1b89cd94362f75c3b46e7bdf29fc5c640cb9dd10ce2852"
+  url "https://github.com/aaronriekenberg/rust-parallel/archive/refs/tags/v1.25.0.tar.gz"
+  sha256 "14c1e1a4d160f1e5cfac12c9003d4c713215633ce7b978d99d2b9e7fa6bcbbf5"
   license "MIT"
 
   bottle do
-    manifest_sha256 "900596b7164f8a42857918708eb2f0ac93c846236652173e15ddd8fbb6ea3059"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ff99cba5a3882d299ceb984c8aa4f1c8803b3b25ef9e7522bf61c9b69a4b4d77"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4698fe34a0108b36436af0568f2e5a8b47151c8c78da04693d84c02e66394b86"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97023de4183bdf157ce3713fa6e9d5bdd52aef1a932d1871b81699badd636df7"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "a611ca1c52ca98fe2f02826b5b13c8af13d3fab0571a2e9de643246f7548d441"
-    sha256 cellar: :any_skip_relocation, sonoma:            "88b62226152306c8a04c8895b72820150e42cf7e3aa374e2aa7525a2a8eb886b"
-    sha256 cellar: :any,                 arm64_linux:       "e3b05ae08f756c4a76eea32db46424201ec6b0e697c37d1c9d6419843194bd37"
-    sha256 cellar: :any,                 x86_64_linux:      "6831a7aa897be1a15493de30b6c18f1ce217a90ebf131035a980a0cd8272ca13"
+    manifest_sha256 "ae65eaf607ab7784c09e45f8bcc9f0d783eb09ad20a03c66cec5e12299d7b801"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fed3b3dbe4544577ec3705f6ee546d21bb30f813f2b254f384ff656120541ab1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3518b7cf9802be67726cbe873d4d2b5acb468a51bf4f27cd5ed40630dcaa6d2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8594e9c9c528d65728fb83d33966b8fc23ff68b3e5171bab8b55fa40c29b993f"
+    sha256 cellar: :any,                 arm64_linux:       "f04146b84cbb051270c740f0aff2834b7e1d6638e11e9551f93707930ff23d6f"
+    sha256 cellar: :any,                 x86_64_linux:      "6c4f4f1560767396cda7b1ce7454fbe0950f2e2f3fdb6f84288253e58fc7cbb9"
   end
 
   depends_on "rust" => :build
