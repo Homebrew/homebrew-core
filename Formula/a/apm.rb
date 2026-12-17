@@ -3,18 +3,18 @@ class Apm < Formula
 
   desc "Dependency manager for AI agent configuration"
   homepage "https://microsoft.github.io/apm/"
-  url "https://files.pythonhosted.org/packages/c4/cd/026d1a95e44821a2afdecca2e3f5a13f64b47b985ce5f05322fc9f9bf5c4/apm_cli-0.41.0.tar.gz"
-  sha256 "3b824b76ae3452adcc04eceaa4861d419911d550679fe3145c2a2d6f7655e63f"
+  url "https://files.pythonhosted.org/packages/77/73/b84a6b23daf65d6f45ba2028b3e0ab0c3b848409758bef053632b8ba49e4/apm_cli-0.42.0.tar.gz"
+  sha256 "e59715bc0e99c141784ab87032b8fd9ccfa78deee4e5e99aa72bd9275d011627"
   license "Apache-2.0"
   head "https://github.com/microsoft/apm.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6efdf64bc4b3600d4f87169bdbfee2531506137180fe204ad559db13ae92e12d"
-    sha256 cellar: :any, arm64_golden_gate: "c3cc8094dbb13dedb491a4937ecf492f4185dd3cf0c6c75d9263eb1eb5d8ff1c"
-    sha256 cellar: :any, arm64_tahoe:       "0e2e03cfa00252939ccceef16601023de3498ad3757d49385c1027d62ba60a52"
-    sha256 cellar: :any, arm64_sequoia:     "d831e80b0869b88328c08f9f2bde318ca1dc3311ae9e2e9b6f52ca39fb2572f4"
-    sha256 cellar: :any, arm64_linux:       "3a19323751729a1f0209c2872935c4c248e25a7873cc98caff530e8c7a674ade"
-    sha256 cellar: :any, x86_64_linux:      "ee5f730c882577817e886ffeadc02d646bcd353485490af53efd82fa32136fab"
+    manifest_sha256 "b6b3969c483e61c9e3a59ed1982f5b1600d1fe7a564ffac37c2e08beb231c408"
+    sha256 cellar: :any, arm64_golden_gate: "644435ddb342bd47107c8dda6fb20527999198bfbcb6987823dea67804475ef2"
+    sha256 cellar: :any, arm64_tahoe:       "b64cd50c89a18d1b8049254338f6cc928a820154eaa0c83be63236f10d4e39c1"
+    sha256 cellar: :any, arm64_sequoia:     "a6b1e19f9b20327fffe54f78ae9ebdfbcc34a377bfa250898fcf2737aba3bd81"
+    sha256 cellar: :any, arm64_linux:       "dd489a72bb7ed1836b2fed25cae9a79cc59cdac796c7c27af697bdc7b548f754"
+    sha256 cellar: :any, x86_64_linux:      "f06d55aa8f4aa9fc23eaac95c4efa2c39f1a3da89d58edef81e720b397146fe0"
   end
 
   depends_on "rust" => :build # for jiter
@@ -156,8 +156,8 @@ class Apm < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
-    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "openai" do
