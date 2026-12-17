@@ -2,8 +2,8 @@ class Cosign < Formula
   desc "Container Signing"
   homepage "https://github.com/sigstore/cosign"
   url "https://github.com/sigstore/cosign.git",
-      tag:      "v3.1.6",
-      revision: "252f10a80ba871152a12e5ee324ad1e02c85d079"
+      tag:      "v3.1.7",
+      revision: "b885999ed48e497e2d8992e9bb89a3b69eedf687"
   license "Apache-2.0"
   head "https://github.com/sigstore/cosign.git", branch: "main"
 
