@@ -27,6 +27,7 @@ class HaskellLanguageServer < Formula
   depends_on "ghc" => [:build, :test]
   depends_on "ghc@9.12" => [:build, :test]
   depends_on "gmp"
+  depends_on "libyaml"
 
   uses_from_macos "libffi"
   uses_from_macos "ncurses"
@@ -35,20 +36,32 @@ class HaskellLanguageServer < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def ghcs
     deps("ghc").map(&:to_formula).sort_by(&:version)
   end
 
-  def install
+  def fetch
     # Cannot dynamically link when supporting multiple versions of GHC in single formula
-    args = ["--disable-executable-dynamic", "--flags=-dynamic -test-exe"]
+    args = [
+      "--constraint=libyaml +system-libyaml",
+      "--disable-executable-dynamic",
+      "--flags=-dynamic -test-exe",
+    ]
     # Work around failure: ld: B/BL out of range 204883708 (max +/-128MB)
     args << "--ghc-option=-optl-ld_classic" if DevelopmentTools.clang_build_version == 1500 && Hardware::CPU.arm?
 
+    system "cabal", "v2-configure", *args
     system "cabal", "v2-update"
-
     ghcs.each do |ghc|
-      system "cabal", "v2-install", "--with-compiler=#{ghc.bin}/ghc", *args, *std_cabal_v2_args
+      system "cabal", "v2-install", "--only-download", "--with-compiler=#{ghc.bin}/ghc", *std_cabal_v2_args
+    end
+  end
+
+  def install
+    ghcs.each do |ghc|
+      system "cabal", "v2-install", "--with-compiler=#{ghc.bin}/ghc", *std_cabal_v2_args
 
       cmds = ["haskell-language-server", "ghcide-bench"]
       cmds.each do |cmd|
