@@ -2,6 +2,7 @@ class CheckPostgres < Formula
   desc "Monitor Postgres databases"
   homepage "https://bucardo.org/wiki/Check_postgres"
   url "https://bucardo.org/downloads/check_postgres-2.26.0.tar.gz"
+  mirror "https://ftp.openbsd.org/pub/OpenBSD/distfiles/check_postgres-2.26.0.tar.gz"
   sha256 "a3b135c1a205179410ee7b694e528704ebc12358781c98d3763d835872366995"
   license "BSD-2-Clause"
   head "https://github.com/bucardo/check_postgres.git", branch: "master"
@@ -30,6 +31,8 @@ class CheckPostgres < Formula
 
   depends_on "libpq"
   uses_from_macos "perl"
+
+  deny_network_access!
 
   def install
     system "perl", "Makefile.PL", "INSTALL_BASE=#{prefix}", "INSTALLSITEMAN1DIR=#{man1}"
