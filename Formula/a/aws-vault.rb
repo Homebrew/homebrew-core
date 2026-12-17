@@ -1,8 +1,8 @@
 class AwsVault < Formula
   desc "Securely store and access AWS credentials in development environments"
   homepage "https://github.com/ByteNess/aws-vault"
-  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.19.6.tar.gz"
-  sha256 "4dd9425319ec892720ef023f62cebb69465d6436959a52b4de8b25b1cb5c5643"
+  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.19.7.tar.gz"
+  sha256 "aff186f405224fbc52baf71d9db1697c89ddb3297f04c2765aa6aec2e0cfd0d0"
   license "MIT"
   head "https://github.com/ByteNess/aws-vault.git", branch: "main"
 
@@ -12,12 +12,12 @@ class AwsVault < Formula
   end
 
   bottle do
-    manifest_sha256 "664213ca098221615a20c0d4c7fdf3bdd7500f1e3034f4fd4bb9d9e9efb11fab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca65e65cc9e3fda3226c1af47097490d0148aecb1d679ce2fce2f704826a5054"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "841536110f800daff8f5d31aa1260ae63bc3fc8def4d52f98bec0c37dd85697e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac6088179c33bcc952054f1a2ce6f0e8fe3c8ca681320366e6709bd2ea56230e"
-    sha256 cellar: :any,                 arm64_linux:       "65596c1289f31b851bd148017e875c9cf8b4e1051f9d4f0f5e4dd05d3bd3a4f5"
-    sha256 cellar: :any,                 x86_64_linux:      "c92ce188a312cdef0835fe04a90cfa228c121baac24284183439f5de57784374"
+    manifest_sha256 "ec4f17248a19a48bf53d214c642601f3f8f38f2230875c1ec61b414585ad2346"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07f2306487699fdd99fd2b1544240fa3dc364f50e45fa5dc9df9b87785461e21"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "92d2d820c484664a37aeae943b175777d145d622085d07994c4d54d90d2f0cc5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d2d6f947141d3e0a5322e5a30b141a117ab26dc917be9312f8d26b7fd768f575"
+    sha256 cellar: :any,                 arm64_linux:       "55edd9f8e57969b4131055de8ab7b0f542ce567e2e4591a1424b290b98dfb139"
+    sha256 cellar: :any,                 x86_64_linux:      "1c44374a0bf9bc885cad9021c250a5ce657ee3db970fcd030334d54272007bf1"
   end
 
   depends_on "go" => :build
