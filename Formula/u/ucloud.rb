@@ -1,8 +1,8 @@
 class Ucloud < Formula
   desc "Official tool for managing UCloud services"
   homepage "https://www.ucloud.cn"
-  url "https://github.com/ucloud/ucloud-cli/archive/refs/tags/v0.3.10.tar.gz"
-  sha256 "046384f660076a0fe235f18c6916c762c2d6f47a441ab037e64313467c0a2202"
+  url "https://github.com/ucloud/ucloud-cli/archive/refs/tags/v0.3.11.tar.gz"
+  sha256 "9dd905eeb073ae5724a97949ddf4efc3c4d77d8a5fc1df89812f6d5553582220"
   license "Apache-2.0"
 
   bottle do
