@@ -14,9 +14,9 @@ class Ntfs3g < Formula
   end
 
   bottle do
-    manifest_sha256 "65429adba4882f8ae09135b326198637ec4e3c825c9ab0fed67fedc4672ec533"
-    sha256 cellar: :any, arm64_linux:  "123bface2187a0d61dce6658c3a165987ba6adb1295980739753a0e48c290fdb"
-    sha256 cellar: :any, x86_64_linux: "16391f7160985578ab06b2f8b420018d2890527362eabed182c3f1c3a0a8b506"
+    manifest_sha256 "c3660eec5e7097cceb297e944e384b8fef16c92db375d175d87663e1f94bd48e"
+    sha256 cellar: :any, arm64_linux:  "45dc33e3fc2525585665e831b04e85a9c95953c5a3499cdb3a371be17995b212"
+    sha256 cellar: :any, x86_64_linux: "60838b7be80a408d7701328696fb7210bfcca336082b1bd367bcda4538a3593c"
   end
 
   depends_on "autoconf" => :build
