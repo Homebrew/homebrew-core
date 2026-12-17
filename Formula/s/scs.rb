@@ -1,8 +1,8 @@
 class Scs < Formula
   desc "Conic optimization via operator splitting"
   homepage "https://web.stanford.edu/~boyd/papers/scs.html"
-  url "https://github.com/cvxgrp/scs/archive/refs/tags/3.3.2.tar.gz"
-  sha256 "21c06eca0279ca3561bc8b13a4a48dab553b2e7fec337445c2186ec2d4904cf3"
+  url "https://github.com/cvxgrp/scs/archive/refs/tags/3.4.0.tar.gz"
+  sha256 "6c9cbb0188cc73011891f3cf9184771f574cdb0aa4d00fe9340d60859b7ef256"
   license "MIT"
 
   bottle do
