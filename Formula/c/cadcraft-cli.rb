@@ -1,8 +1,8 @@
 class CadcraftCli < Formula
   desc "Headless CADCraft CLI and MCP server to inspect, convert and script drawings"
   homepage "https://getartcraft.com/apps/cadcraft"
-  url "https://github.com/storytold/cadcraft/archive/refs/tags/v0.21.0.tar.gz"
-  sha256 "e498ea16f8ff5dafe5cd34535aa4e0f36480b0ef909cd4535e21a2c08c8959b2"
+  url "https://github.com/storytold/cadcraft/archive/refs/tags/v0.22.1.tar.gz"
+  sha256 "61c3c71223d1621f3079f83a188490f9fb1f82c6357a3bb83cab5470e9896824"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/cadcraft.git", branch: "main"
 
