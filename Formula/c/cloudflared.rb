@@ -1,18 +1,18 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.1.tar.gz"
-  sha256 "dfe0d9e3d3f7bdd497109f6238db745246f11ddd07366fb780438d79fd62ae1e"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.2.tar.gz"
+  sha256 "e3d378cd68010c3f911b9ca33b3b3ea434de21ad5b0863ed5ceecaa311247a4a"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f453dea4693ece18d3c6d2a9881c0566774678cc7925e024923d4f40c0b3edd3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4db2bbca50d671e709d829bd83c825d2dc540d5eabf14f3dca91f3a1734456a7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64c57a7ef8c9291f5d9fb19c824ff33241cf08cfbc37c73156c177410d1248b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c7208601bb847913630661db3bdeef3f9452e62eb67ccaafbaa5fe75f077afdd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "943cf489bb9dffb241918d117b0decafda42363aad0fd5acc1bfbe1ce862f307"
-    sha256 cellar: :any,                 x86_64_linux:      "0ce28c69cc47ee2600c1a10d01b4e6030061db7509a558acf446da40733a335f"
+    manifest_sha256 "0f44a591e0905dbe5b8dffab7e9a4ea8cf73d250bdd7b07064b0b36696e3dc08"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7a287782b539caf77af84561cd79574045a8c6024a6db51a94a28c9165a5832"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "61e004b967a549a67c03e0f9b56a9ad2c08b9ba49c9d3863fff70e4e5b3da03e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e654c76b8148ef66aa58dbd4a779f16fe294f77c72d7d19e793c2829752c501b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dd3644fbc711f09245df00ecc5ad22e0819a02db9abb89d698f505ecdf4d7a1b"
+    sha256 cellar: :any,                 x86_64_linux:      "ded7bdb5a02ce4c5d8551897650bca7a8957f3219e02081a5012cd57de664e5c"
   end
 
   depends_on "go" => :build
