@@ -3,15 +3,14 @@ class Sshuttle < Formula
 
   desc "Proxy server that works as a poor man's VPN"
   homepage "https://github.com/sshuttle/sshuttle"
-  url "https://files.pythonhosted.org/packages/0b/80/a656e8958cd35102aeaa2e5c4edf6d781d806df58650fa4368c8102df47d/sshuttle-2.0.0.tar.gz"
-  sha256 "7347ff01093d471c4e9a299b9c7abd4a18eac4fddfd4cf868bedc623cab71091"
+  url "https://files.pythonhosted.org/packages/a8/40/958254d5c3e24b11e4d25a6be8075cbbc8c968c2d8d11664e9283838eee5/sshuttle-2.1.0.tar.gz"
+  sha256 "6cf782cfe8d25ddb55fc0b27cfaa141fef519e3189153df2f3e06c0932344804"
   license "LGPL-2.1-or-later"
   head "https://github.com/sshuttle/sshuttle.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "955e44e66b4759086b8f73c1b0b57e46ce8e84bdd2d18c901246f78091afb2ef"
-    sha256 cellar: :any_skip_relocation, all: "754e347912971329e0e10ce367fa5540294599bf16484b18c4fb3e1bd598c9b6"
+    manifest_sha256 "982fdce3f2f010b87e019f92ace7f3a17392469a5f34ff45a93a82db55d08851"
+    sha256 cellar: :any_skip_relocation, all: "2aa01eff9a7fe4de1a3d3be40e6ab64ed8b2fc5a52e27670d5a1a1ea6c2324d1"
   end
 
   depends_on "python@3.15"
