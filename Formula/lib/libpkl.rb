@@ -1,8 +1,8 @@
 class Libpkl < Formula
   desc "C library calling into Pkl's message passing API"
   homepage "https://pkl-lang.org/main/current/libpkl/index.html"
-  url "https://github.com/apple/pkl/archive/refs/tags/0.33.1.tar.gz"
-  sha256 "1e244cff4c27cacf800a7db5efeb3c2709364556e67e37bb8369705db49a7a1a"
+  url "https://github.com/apple/pkl/archive/refs/tags/0.33.2.tar.gz"
+  sha256 "5652c2ce609a1fb2ce3370ebd3efe95fd633685def24bcc1174dba9d550d31ef"
   license "Apache-2.0"
 
   bottle do
