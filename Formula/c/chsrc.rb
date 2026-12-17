@@ -1,20 +1,18 @@
 class Chsrc < Formula
   desc "Change Source for every software on every platform from the command-line"
   homepage "https://chsrc.run/"
-  url "https://github.com/RubyMetric/chsrc/archive/refs/tags/v0.2.7.tar.gz"
-  sha256 "0c1ff6ec9e8860d6c0455bc2f0e228647e578fbbe1874141850ec253a9693f10"
+  url "https://github.com/RubyMetric/chsrc/archive/refs/tags/v0.2.8.tar.gz"
+  sha256 "cfb5b0d8bbe1699b72f46780b412eed138884309bfbc21811234f6bce7225d62"
   license "GPL-3.0-or-later"
   head "https://github.com/RubyMetric/chsrc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8d4512d63c02e1a71f63a8e6d3eda6e23ead8fdf527c227e27341993c081b0a8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9518886f940f0412940f97b2f08126691e95d8be89e4293921fb64ac181ac3dc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d7f90c25de6c9f97b35d02a8e13ae0fd92a55dec3325a17a27af4fefd281be8f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d608a1cce2b8e7fc7fbbaea8ddd3d277cd00e25d3c381bad28ab82259cf96c10"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b439a709ecd0c47ccc6230f64b777fd25358bb648f2bcce97d15e797eb3f7ca8"
-    sha256 cellar: :any_skip_relocation, sonoma:            "95a23c1fe921358ab41fa784cd89561e7d76d6557110b3df996598b70d3ce1ea"
-    sha256 cellar: :any,                 arm64_linux:       "edc2e8809f8a0ed9424a92048b78d42fc1b57df1f1ab1569560a0b392c225969"
-    sha256 cellar: :any,                 x86_64_linux:      "34a2da1cd4b1ca1ae81556b7eda7f9e7da37ef6160b7999ccec37dc0d87fcf0a"
+    manifest_sha256 "5635976388039b977a84e9364afb2a3fe87b72d5a4f97bd9fbc8aca0bf256a21"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c16b32d7b99492fd1d97989c0623a6c24cbf774870518c649b07fe010c296a45"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19f9dcff23ea7ea4fdbd6b431610bf908e4bf787218e772346bcd24cfee35e26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17dfea40424e0c91a4512c8b294d0086496e0a991ef2afc4a44ab6209156e317"
+    sha256 cellar: :any,                 arm64_linux:       "b38b825df26056fb0c81a7521b329968010725aa5a76c60d3d7c26d946a913f2"
+    sha256 cellar: :any,                 x86_64_linux:      "89a0ff239bf54ea0bdcaf2c2647c1c460522078bba7a0e16d711c3a65d6dcedd"
   end
 
   deny_network_access!
