@@ -2,20 +2,18 @@ class Fcgi < Formula
   desc "Protocol for interfacing interactive programs with a web server"
   # Last known good original homepage: https://web.archive.org/web/20080906064558/www.fastcgi.com/
   homepage "https://fastcgi-archives.github.io/"
-  url "https://github.com/FastCGI-Archives/fcgi2/archive/refs/tags/2.4.7.tar.gz"
-  sha256 "e41ddc3a473b555bdc0cbd80703dcb1f4610c1a7700d3b9d3d0c14a416e1074b"
+  url "https://github.com/FastCGI-Archives/fcgi2/archive/refs/tags/2.4.8.tar.gz"
+  sha256 "972031fbc9fa16d87f87fe9ce667689a907ef7edf68d6ea987c9835b06291da4"
   license "OML"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "ba9b0a2bc943fc9824da0bda0638f05017aa05293f312c4eeb9c7c59d0e63c07"
-    sha256 cellar: :any,                 arm64_golden_gate: "be1c4909039113d2a7d10ab5b7f6b75d1f1e83c853afb6574554f07fcd4c2bec"
-    sha256 cellar: :any,                 arm64_tahoe:       "eb43b24ff7e561b526e8f85a3c04a855b7696e77a8150b8668407dabaffa1c8c"
-    sha256 cellar: :any,                 arm64_sequoia:     "048a15902fbb7994659f3a3938c5aee8341a92310dcae1faf0f5cbbff909375b"
-    sha256 cellar: :any,                 arm64_sonoma:      "4a2edec9c178ab10694ec0a3204a40ccaac5759522d20a7fd6d33b7ccd31868a"
-    sha256 cellar: :any,                 sonoma:            "e6e30220570ac467e115490979060b091d3d54b6f82995b7779b5f7e91fd0abd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5c0f414d30d3556e91bec294ae0025c954c21d0cdc3cc5125ab9061fda0574d1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1571a2ab11498d22cfe56ea3a859e864e835e5ee3fbb6634a10d82f6214008dc"
+    manifest_sha256 "56752606158da005b9fc5368408c8551d58dc82e94e94971a3a4f1b0f2e7051c"
+    sha256 cellar: :any, arm64_golden_gate: "816c54b8e8c9e03d7f22c91ce723f5a1f40ff72effc68ea0d81e236bc0fae9a2"
+    sha256 cellar: :any, arm64_tahoe:       "4f6cbd05f6d14d2b325f81a6120c375b119617ceff607d702fbcbff058e292ea"
+    sha256 cellar: :any, arm64_sequoia:     "82271555abbd4745f5a485b5507af48b147d8d5f0cb32df51a9f9184b991957d"
+    sha256 cellar: :any, arm64_linux:       "23438628d06abe4a7a60b94f8c84f9cdbbb98a1837b12383b93c86a3554b4440"
+    sha256 cellar: :any, x86_64_linux:      "ef441037e6af1a3e20c011c18399c858ec1414e9829c4758cd7cf3f11452d7e8"
   end
 
   depends_on "autoconf" => :build
