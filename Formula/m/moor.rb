@@ -1,18 +1,18 @@
 class Moor < Formula
   desc "Nice to use pager for humans"
   homepage "https://github.com/walles/moor"
-  url "https://github.com/walles/moor/archive/refs/tags/v2.19.9.tar.gz"
-  sha256 "cfbb70c2ef5663d756663d1d104af0b31f928778a2f0c0c3e4d2620cc9f33119"
+  url "https://github.com/walles/moor/archive/refs/tags/v2.19.10.tar.gz"
+  sha256 "97471c9ceebd2c61af01ae2e7d0ea6baf215743f0fd6a238bdb8d832162c9cfe"
   license "BSD-2-Clause"
   head "https://github.com/walles/moor.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5a714ae54ce489779011ff4e0dd400876aada12f486e641f72528a4fbe7afb7f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c99579aebf6e30a6094e8501cbe128f16328274d6fcbb333f9c7b29182fb626a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c99579aebf6e30a6094e8501cbe128f16328274d6fcbb333f9c7b29182fb626a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c99579aebf6e30a6094e8501cbe128f16328274d6fcbb333f9c7b29182fb626a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "364074128945b0e3fff3fd0f8ece94d99e836b28bef20b4fe065fd761d9ae250"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "55308c3e7251b92aa31d6360cad2d934239d5acbfe8b850fd11b9a3debe3e522"
+    manifest_sha256 "f3666b2ddd9f7e3b9780fbd21b7ce10284a26ea15ef590f6e282123f4b06c6b5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bfad5c03ec99f1bbd7cab71801a27c19542bcb85551b6aaec5836aecb330435d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfad5c03ec99f1bbd7cab71801a27c19542bcb85551b6aaec5836aecb330435d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bfad5c03ec99f1bbd7cab71801a27c19542bcb85551b6aaec5836aecb330435d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "797ada4086a8509f56e1991e033f79e4ea01f499812e4f3ced0de52da001c15b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c4b3066417a9c3757fc26b0d097f828eb6ea2b03f06a18f4b3d29501721dd1df"
   end
 
   depends_on "go" => :build
