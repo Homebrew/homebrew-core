@@ -2,8 +2,8 @@ class Fcgi < Formula
   desc "Protocol for interfacing interactive programs with a web server"
   # Last known good original homepage: https://web.archive.org/web/20080906064558/www.fastcgi.com/
   homepage "https://fastcgi-archives.github.io/"
-  url "https://github.com/FastCGI-Archives/fcgi2/archive/refs/tags/2.4.8.tar.gz"
-  sha256 "972031fbc9fa16d87f87fe9ce667689a907ef7edf68d6ea987c9835b06291da4"
+  url "https://github.com/FastCGI-Archives/fcgi2/archive/refs/tags/2.4.11.tar.gz"
+  sha256 "2dadc907f5e47ee250d4c62900bd2c42a1e568a99b6afaa7f8a971cd17480a25"
   license "OML"
   compatibility_version 1
 
