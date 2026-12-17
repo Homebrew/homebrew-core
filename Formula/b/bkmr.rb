@@ -12,12 +12,12 @@ class Bkmr < Formula
   end
 
   bottle do
-    manifest_sha256 "d5048aaec6d9c5d179395fdee0387aa700c8dd466df76d3796e26ad683294d8c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f63211b361d0512b44b755b129c78a4b5af44c80bccb50631da30a2f40ab25f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "22d0f8b5ab672cbfc94899ab717245ec0da63f39624bc8ceb25be2cbedb8be74"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7a9b2bbd0577c5931ad488c3de5f6c95bb7a64e21478a66e970ca331f24a76ac"
-    sha256 cellar: :any,                 arm64_linux:       "284afa8924ae80e5dae0ce18536375e803d357b954b2e35c0aaeebd7a3194976"
-    sha256 cellar: :any,                 x86_64_linux:      "aac647775652ebb1e835b8bf2ecf7ee2536049a9f6d3944e22d9ff947a08109b"
+    manifest_sha256 "41614ad851f20f4cc697a118ff5f9aee5eea0009795746fb481a491d48138610"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e5bc356522a8a7cdac0a43448ae6dfdb78c5761e115bd31782c8bc071083a38"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c016f9f85166da8cd8e75fd4c7f9be8b7ea5d2dd97f57528945fdc8c4fdf71e6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2227fa6b99854d0aa799a807c666fa9b4868961681d80236a9f4813a12f5441e"
+    sha256 cellar: :any,                 arm64_linux:       "58e0c8a22e508db84d3da82a5b65c191463186dccaa243d684493ec93af91834"
+    sha256 cellar: :any,                 x86_64_linux:      "49b42948b8bad36e54b914224b95b0818b8baa4ceed39650129fb0bd723e8dca"
   end
 
   depends_on "rust" => :build
