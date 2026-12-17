@@ -12,12 +12,12 @@ class Bmake < Formula
   end
 
   bottle do
-    manifest_sha256 "2cd8edd29af79d9e278030b084918cd79b018b9b0689f0e93dbc74fc20c8367a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47a0576cf8407e0ddf40c9f4b2451390098d5b1c95fc6c7530990d487b5382cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93f2a6f6db6d6fa92fa29472294bcf2d8bb358eae85bce25a3c7d80fc3c14956"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aeb5e436cc198a498e1f90442eefa854ac2c46db20fced7bb0e1c9198b2f838d"
-    sha256                               arm64_linux:       "0ff638f07d03a31fe4ad471a955407c33cc4de360d9693e089208d7afd780a71"
-    sha256                               x86_64_linux:      "091dbce9cdb453409cb546dd26ef91771e4b68dea28e5fed5246904b31be3d09"
+    manifest_sha256 "218fe227aba1c35e28bb9b8aa650fd583b9d29e4ed91068f69c3dc09181ed234"
+    sha256 arm64_golden_gate: "357b24ab686bcaa8e8f5815aed6cadda48561bb100b36d155eb9f529606ef2a3"
+    sha256 arm64_tahoe:       "fbc82bec41651ea046ec42fd2f96c7ae9f4933481546edc78e6d2229608025d5"
+    sha256 arm64_sequoia:     "e9ff251dcee7a85e1179f0b0fdc0f85942b1b9cde7ccc792e79c3ca56007273d"
+    sha256 arm64_linux:       "afa336fdae1ca4b7fe29817c5cfc57701cd37c7025d5f37a01117dd72be4df7c"
+    sha256 x86_64_linux:      "7135c3e0a7ca25654985230280833d2a367d1c54d92a11e74271fbc0d85375e1"
   end
 
   uses_from_macos "bc-gh" => :build
