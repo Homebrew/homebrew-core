@@ -12,12 +12,12 @@ class AwsSdkCpp < Formula
   end
 
   bottle do
-    manifest_sha256 "43a2b928e8eee2686639f56c7f991bc6b3b6a20f0e9348d408c4c4008be36237"
-    sha256 cellar: :any, arm64_golden_gate: "c5db1f57bf53b775f85acbec8a4371cdee59be9c08aa1828a063e171c9f1301a"
-    sha256 cellar: :any, arm64_tahoe:       "0c36efe1fa02874f6770bf3ab1608b9b481c063c0d9a3b2f49b37e89e3bdf37c"
-    sha256 cellar: :any, arm64_sequoia:     "d587d713586ea1b286ce4e49cc6cf0f9d1825cbb356190b5aaaedd4a827b8459"
-    sha256 cellar: :any, arm64_linux:       "c6c75e19f45d7a00a2490f2966f4e9bfd26813f3fafe46c328aa8073c1995dfc"
-    sha256 cellar: :any, x86_64_linux:      "ed45c29f33226f0dcdafb954cc75a4645d45ae6dcec46a7026ba587bfb1215a2"
+    manifest_sha256 "f4e5622c2a060c9d6baacefaa33eb8baa5b741802964cee9bac0cf04b7e8a3a0"
+    sha256 cellar: :any, arm64_golden_gate: "5e64cf6e896e207d8b39817bde23b022b54d5afd16b0c610f45a98ee400b478d"
+    sha256 cellar: :any, arm64_tahoe:       "6c33d2cdc4ee7401d6a97f6b0de4aaf56f99b45196cdb37cee4004ccb2d3ab89"
+    sha256 cellar: :any, arm64_sequoia:     "92fa203ec7609a5a983746db7ae0ac37c6d6c9bca4348b505791dec3335f412d"
+    sha256 cellar: :any, arm64_linux:       "3e6aad1bca9f3d89390517bf78dbb2999f7bfd9f62597e1b6fa9af847d54513f"
+    sha256 cellar: :any, x86_64_linux:      "2a45c6ae7ce84653c94cdd3ddc064f8bd38de854045c8caa1d7cfd3b234b5956"
   end
 
   depends_on "cmake" => :build
