@@ -24,12 +24,12 @@ class Juju < Formula
   end
 
   bottle do
-    manifest_sha256 "fceb790df0dd9c4337f6b3217c170e6ab9dd74e759b72d9f02647a0179766ef0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bca0aee25a51eaaf42834148e634e61912b7271c3c93d2d45eb8b876a288d8d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f21cddbb231a9cdf0917ea4537415a0fe12591fb3b64870865ca33bcdc2f100"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c88972267cc8adf9b124dc34fa90436b3e9dbb2240cb04fbadb4f4462cf6ef6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c133f4d2a9a0c15fd220fb607dddc300deaab48a1e57317cd9b089d5a8b1d559"
-    sha256 cellar: :any,                 x86_64_linux:      "1af021fbad8b726501555cfa7c5e9c7565b89caa960dd57c75f82305de88e458"
+    manifest_sha256 "8435708cdaf3f0a080dc12879232b9433d4b12c858c5e4f994b0183b1357a92f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b219e3f97b482895bd65545285b38447221039c3edcf7254d78a6f4e0ac34a8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "666528a03234dcd858f007d5483563e1779d601a9077939a1505b667631f5642"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c5a1b1955b3bfa9a11bd12ed9fb857627b7b6436f304d6e50c4a16c04c2162bf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "19bc1ed89e4301435b8e88b768d477414bcd593eb86542d822b32e10edd25757"
+    sha256 cellar: :any,                 x86_64_linux:      "36f72aa0edd449ce26a5396c2e6a00d20152bdbe303075d70488b0dcb24e51b6"
   end
 
   depends_on "go" => :build
