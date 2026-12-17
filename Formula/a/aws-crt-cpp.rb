@@ -1,8 +1,8 @@
 class AwsCrtCpp < Formula
   desc "C++ wrapper around the aws-c-* libraries"
   homepage "https://github.com/awslabs/aws-crt-cpp"
-  url "https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.8.tar.gz"
-  sha256 "015b76be64f9015371f36255a22b7c7292dc194cc28501de6e2ae20ee74837f4"
+  url "https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.9.tar.gz"
+  sha256 "ab8f5c784f604c0fe2c56322297f36d376bb3779e9f61e348f6ec5a0688129d2"
   license "Apache-2.0"
   compatibility_version 1
 
