@@ -1,8 +1,8 @@
 class Jscpd < Formula
   desc "Copy/paste detector for programming source code"
   homepage "https://jscpd.dev/"
-  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.4.3.tar.gz"
-  sha256 "617d0f3c5a5ba72e734c30d602d828e0eb77d2ab2d63b4f21cfa112ce19ffae7"
+  url "https://github.com/kucherenko/jscpd/archive/refs/tags/v5.4.4.tar.gz"
+  sha256 "774201dbf5df9e266a0d19a334f9daa8f4750fe52fd92301872d1890c6996556"
   license "MIT"
 
   bottle do
