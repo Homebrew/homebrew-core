@@ -24,6 +24,8 @@ class HierarchyBuilder < Formula
   depends_on "rocq"
   depends_on "rocq-elpi"
 
+  deny_network_access!
+
   def install
     ENV["OCAMLFIND_CONF"] = formula_opt_libexec("rocq-elpi")/"lib/findlib.conf"
     system "make", "build"
