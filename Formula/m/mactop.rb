@@ -1,8 +1,8 @@
 class Mactop < Formula
   desc "Apple Silicon Monitor Top written in Go Lang"
   homepage "https://github.com/metaspartan/mactop"
-  url "https://github.com/metaspartan/mactop/archive/refs/tags/v2.1.6.tar.gz"
-  sha256 "5dd47033c00a56859674c149a90118ce39c7a0c5e1e30cefa714b71f943dbf47"
+  url "https://github.com/metaspartan/mactop/archive/refs/tags/v2.1.7.tar.gz"
+  sha256 "21cd5484a44b09a38af856fcd28571685c3c94eea239b107f8d4ce47dfeb54ec"
   license "MIT"
   head "https://github.com/metaspartan/mactop.git", branch: "main"
 
