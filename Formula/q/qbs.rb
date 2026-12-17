@@ -16,12 +16,12 @@ class Qbs < Formula
   end
 
   bottle do
-    manifest_sha256 "21285b11204e799bda46f18ca6efd78047c4b251a7f6d60b92c12a62d8255500"
-    sha256 cellar: :any, arm64_golden_gate: "f2b435d1f6381f70de3706bd61342c03b31840076a417b47307a3bf18bb48e79"
-    sha256 cellar: :any, arm64_tahoe:       "f4b3d4bddb4790db0284879523472bf1089ee0128ebf4d6affe112c544c82117"
-    sha256 cellar: :any, arm64_sequoia:     "5490551c6027eb295956b3ecea9c847e6445a5f9bbc5c616c063ea2f950bfa14"
-    sha256 cellar: :any, arm64_linux:       "4b16d0fb7284fa3371d8e3f43e0ae6e1d8c508bacfd1f7bd93bfd3881ee56a9e"
-    sha256 cellar: :any, x86_64_linux:      "060bd258966849087106dbeb84c3c4bbed59bf65ec4d9e775711416087e8ea75"
+    manifest_sha256 "b7ec55de9299eaa8611261e865a5c83c2e54bbe7a5f14fd9252f50233f9dfb8a"
+    sha256 cellar: :any, arm64_golden_gate: "b31cd868f69e3d5db5603739e0d2ae65937564bfdd2eb2521d2290623a35e064"
+    sha256 cellar: :any, arm64_tahoe:       "996efe8f71dfdaa42f2cd2a021cc111c96ccbffeec0016b8bb42b14d692ecc1d"
+    sha256 cellar: :any, arm64_sequoia:     "20f47c8d2050d0f43839bb52f44d4f26cb0878533847faf156219aab39008bf9"
+    sha256 cellar: :any, arm64_linux:       "b97cf5f62c0e486571f64335e4e701a080901a86574a0ead9c2229d992d07916"
+    sha256 cellar: :any, x86_64_linux:      "7436af70d4d29312672ba9d8d4862c992aa08b7bfc511fa4a0dcedcd37aefca5"
   end
 
   depends_on "cmake" => :build
