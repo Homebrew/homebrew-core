@@ -12,8 +12,8 @@ class Spack < Formula
   end
 
   bottle do
-    manifest_sha256 "6d78c23e4b7164966107b30074ab04e820cbd7ac889a2d566a8ed750796b9ece"
-    sha256 cellar: :any_skip_relocation, all: "c0e8b50cec114b263a4b2afecdfd0157cb667fd78388fcec44eed4a5deeafc98"
+    manifest_sha256 "4953825a92c6f6f6c55bbd51e99bc77580cf53e736b723a7877c611625351fd5"
+    sha256 cellar: :any_skip_relocation, all: "9a8a663669487981d56984fe7e63e5fd7069b9c35c1259fcb205b765dc7855d4"
   end
 
   uses_from_macos "python"
