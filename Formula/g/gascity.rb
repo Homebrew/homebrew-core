@@ -12,12 +12,12 @@ class Gascity < Formula
   end
 
   bottle do
-    manifest_sha256 "806f8d4bb21c356cc401930b91f652b99a388ee7ff93fed45602f45fef1bde5b"
-    sha256                               arm64_golden_gate: "5d78ac656f6778d6046b2ca38edee1bace5280a26dae50e3b746874763784510"
-    sha256                               arm64_tahoe:       "7b13f6cdb82fa4e571baec0a63d442ffbfb935dfed7fc773c0f24377e215299f"
-    sha256                               arm64_sequoia:     "71f5014c17d12989433a543bc6e3152dce1bcc6a8f12e16a564bd761b859b596"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc115a81a967230586227a20b0221ff066f1337f32872c8d45681acba9d5652c"
-    sha256 cellar: :any,                 x86_64_linux:      "c7850eb3fd5f93f9da37c19fecc6df22382e1292465d283ee0435178f9effed0"
+    manifest_sha256 "d9b2d7d66db54a184f9c8fa08515b2cbe105b97882defe15368d9504ee37582c"
+    sha256                               arm64_golden_gate: "432024ded78cfe8976a882db6bae000790faadcfe14f7b18647fbe5cf5090847"
+    sha256                               arm64_tahoe:       "7903468326f2fb1b8bab9e11b1cab234189b54b235c7dfdd6a4d21977b0f2826"
+    sha256                               arm64_sequoia:     "8d85b38d830543b83c818dc97ebc9be3aabd7ce7dd4ec70ca1edf4ee9d05d604"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "79aa862dd4d8cdf12ee11c05f5e564b0dc0794a1f75cdcd5ccfd12b8f4945097"
+    sha256 cellar: :any,                 x86_64_linux:      "5d63002141ef8014ea3b6e2987bf3493fe976ea743eeffef0bbf60190191da18"
   end
 
   depends_on "go" => :build
