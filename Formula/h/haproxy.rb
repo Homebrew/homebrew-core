@@ -11,12 +11,12 @@ class Haproxy < Formula
   end
 
   bottle do
-    manifest_sha256 "8ed074e81a8d6f391856baa0dd11b3e226e8445e565d29b68c57f16a559ec454"
-    sha256 cellar: :any, arm64_golden_gate: "f6e3f0d4a80ca0dd33ed276448868287d7b183e2847a2020c01665d52b26fcf6"
-    sha256 cellar: :any, arm64_tahoe:       "effd5dd00c40d550f3efcc1e518599c95d79e9f2708e2e4c09a620ce520fcacb"
-    sha256 cellar: :any, arm64_sequoia:     "1b4600ddf3a764f7e18859990397b34ad4a34f0ef9394ea36960ea704ef497fa"
-    sha256 cellar: :any, arm64_linux:       "6e7305797509e52ca1a1a1f0789d9b118057e6bec42c7f0eed83b5632ecba332"
-    sha256 cellar: :any, x86_64_linux:      "cd60be45a4bd3a779fa5a3a22d47d1bf7e11bd4e6c98000610f020f1605dcd37"
+    manifest_sha256 "f683d1a6562dece3d5a3ab1627011e577429e82d0db63b717bcabe2e04602e2a"
+    sha256 cellar: :any, arm64_golden_gate: "688bf7d3d4c026a547bcd9bff8837054a50fec4af1979119f3c7c8e7bcbe5fda"
+    sha256 cellar: :any, arm64_tahoe:       "1c287db80de147b5d0b2df78e0c977b420356126e6401fb7b645345ac500b0c4"
+    sha256 cellar: :any, arm64_sequoia:     "cbda34dfb54b746a23e1b25f772f9c6c9455263c2a25e6812427959f283432a4"
+    sha256 cellar: :any, arm64_linux:       "1e5d8bfbb0ea4f702fd6656514c8f8e5471f94ffb5b4eb009a2d219d2db48762"
+    sha256 cellar: :any, x86_64_linux:      "d27944d483b43376f8c4d327ff70897dd3e767a280af1733c6d0dbabac27ae78"
   end
 
   depends_on "openssl@4"
