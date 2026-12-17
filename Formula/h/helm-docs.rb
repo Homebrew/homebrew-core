@@ -16,12 +16,12 @@ class HelmDocs < Formula
   end
 
   bottle do
-    manifest_sha256 "9170a77f73700e7afe6f6814d02f3956d864799a128369706241007d51b1339a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71d492988f216b00cf6656ec5589ca8f5bf6631814550f4665a1abff445b2bb4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71d492988f216b00cf6656ec5589ca8f5bf6631814550f4665a1abff445b2bb4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71d492988f216b00cf6656ec5589ca8f5bf6631814550f4665a1abff445b2bb4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6aa9254b4f67827c719d35a00857845d3f85b0f0ef6ae71c4695795d5b6a1b4a"
-    sha256 cellar: :any,                 x86_64_linux:      "83147d8911d9a1d3b073717743a664a495610a8b64535fd3d0a731ab875ccb55"
+    manifest_sha256 "2d2ea762ec3165e3c34ae34839909c3fbb21a3a1f82b3d221511580d2e624607"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30b72877289aeac45413a8c7404ebf2fc31c1f90e866054e04aea75303a5ef1e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30b72877289aeac45413a8c7404ebf2fc31c1f90e866054e04aea75303a5ef1e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30b72877289aeac45413a8c7404ebf2fc31c1f90e866054e04aea75303a5ef1e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "eb690f70fad1ee2f606834fdc53fc994bcbb9e8b024a6749e04c6228d51c027d"
+    sha256 cellar: :any,                 x86_64_linux:      "00d07fa55064b2969a02204eee32ae1c048a5f366cf24f149a66565704b99319"
   end
 
   depends_on "go" => :build
