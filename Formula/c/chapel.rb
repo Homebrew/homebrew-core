@@ -93,25 +93,38 @@ class Chapel < Formula
       EOS
     end
 
+    gasnet_substrates = ["udp", "smp"]
+    gasnet_cfg_options = "--disable-auto-conduit-detect --enable-udp --enable-smp"
+    # By default GASNet uses POSIX shared memory, which lives in /dev/shm.
+    # On Linux this is frequently too small (e.g. 64MB in Docker containers),
+    # which starves the GASNet segment. Use SystemV shared memory instead.
+    # macOS has no /dev/shm and very small default SystemV limits, so keep
+    # the POSIX default there.
+    gasnet_cfg_options += " --disable-pshm-posix --enable-pshm-sysv" if OS.linux?
+
     # Must be built from within CHPL_HOME to prevent build bugs.
     # https://github.com/Homebrew/legacy-homebrew/pull/35166
     cd libexec do
       system "./util/printchplenv", "--all"
-      system "make"
-      with_env(CHPL_TARGET_COMPILER: cbackend) do
-        system "make"
-      end
-      with_env(
-        CHPL_COMM:               "gasnet",
-        CHPL_COMM_SUBSTRATE:     "udp",
-        CHPL_GASNET_CFG_OPTIONS: "--disable-auto-conduit-detect --enable-udp",
-      ) do
-        system "make"
-        # C backend requires https://github.com/chapel-lang/chapel/pull/27652
-        # to be resolved
-        # with_env(CHPL_TARGET_COMPILER: cbackend) do
-        #   system "make"
-        # end
+      ["none", "pic"].each do |lib_pic|
+        ["llvm", cbackend].each do |target_compiler|
+          with_env(CHPL_LIB_PIC: lib_pic, CHPL_TARGET_COMPILER: target_compiler) do
+            system "make"
+
+            # gnu with GASNet requires https://github.com/chapel-lang/chapel/issues/27652
+            next if target_compiler == "gnu"
+
+            gasnet_substrates.each do |substrate|
+              with_env(
+                CHPL_COMM:               "gasnet",
+                CHPL_COMM_SUBSTRATE:     substrate,
+                CHPL_GASNET_CFG_OPTIONS: gasnet_cfg_options,
+              ) do
+                system "make"
+              end
+            end
+          end
+        end
       end
       with_env(CHPL_LOCALE_MODEL: "gpu", CHPL_GPU: "cpu") do
         system "make"
@@ -127,6 +140,9 @@ class Chapel < Formula
       system "make", "cleanall"
 
       rm_r("third-party/llvm/llvm-src/")
+      rm_r("third-party/llvm/cmake")
+      rm_r("third-party/llvm/libc")
+      rm_r("third-party/llvm/third-party")
       rm_r("third-party/gasnet/gasnet-src/")
       rm_r("third-party/libfabric/libfabric-src/")
       rm_r("third-party/libunwind/libunwind-src/")
@@ -179,8 +195,14 @@ class Chapel < Formula
 
   def caveats
     <<~EOS
-      By default, compiled Chapel programs will be single-locale only.
-      To compile and run multi-locale Chapel programs locally:
+      By default, compiled Chapel programs will be single-locale only. There are
+      two ways to compile and run multi-locale Chapel programs locally:
+
+      Compile your program with:
+        `chpl --comm=gasnet --comm-substrate=smp`
+      And then run it normally.
+
+      OR
 
       Compile your program with:
         `chpl --comm=gasnet --comm-substrate=udp`
@@ -201,31 +223,41 @@ class Chapel < Formula
     ENV["CHPL_START_TEST_ARGS"] = "--test-root #{testpath}"
 
     cd libexec do
-      system "util/test/checkChplInstall"
-      system "util/test/checkChplDoc"
-      with_env(CHPL_TARGET_COMPILER: cbackend) do
-        system "util/test/checkChplInstall"
-      end
-      with_env(CHPL_COMM: "gasnet", CHPL_COMM_SUBSTRATE: "udp") do
-        with_env(
-          GASNET_SPAWNFN:         "L",
-          GASNET_ROUTE_OUTPUT:    "0",
-          GASNET_QUIET:           "Y",
-          GASNET_MASTERIP:        "127.0.0.1",
-          GASNET_WORKERIP:        "127.0.0.0",
-          CHPL_RT_OVERSUBSCRIBED: "yes",
-        ) do
-          system "util/test/checkChplInstall"
-          # C backend requires https://github.com/chapel-lang/chapel/pull/27652
-          # to be resolved
-          # with_env(CHPL_TARGET_COMPILER: cbackend) do
-          #   system "util/test/checkChplInstall"
-          # end
+      ["none", "pic"].each do |lib_pic|
+        ["llvm", cbackend].each do |target_compiler|
+          with_env(CHPL_LIB_PIC: lib_pic, CHPL_TARGET_COMPILER: target_compiler) do
+            system "util/test/checkChplInstall"
+            # gnu with GASNet requires https://github.com/chapel-lang/chapel/issues/27652
+            next if target_compiler == "gnu"
+
+            with_env(
+              CHPL_COMM:              "gasnet",
+              CHPL_COMM_SUBSTRATE:    "udp",
+              GASNET_SPAWNFN:         "L",
+              GASNET_ROUTE_OUTPUT:    "0",
+              GASNET_QUIET:           "Y",
+              GASNET_MASTERIP:        "127.0.0.1",
+              GASNET_WORKERIP:        "127.0.0.0",
+              CHPL_RT_OVERSUBSCRIBED: "yes",
+            ) do
+              system "util/test/checkChplInstall"
+            end
+            # smp co-locales each need their own core, and CI runners may only
+            # have 2 cores, so cap the number of locales
+            with_env(
+              CHPL_COMM:              "gasnet",
+              CHPL_COMM_SUBSTRATE:    "smp",
+              CHPL_CHECK_MAX_LOCALES: "2",
+            ) do
+              system "util/test/checkChplInstall"
+            end
+          end
         end
       end
       with_env(CHPL_LOCALE_MODEL: "gpu", CHPL_GPU: "cpu") do
         system "util/test/checkChplInstall"
       end
+      system "util/test/checkChplDoc"
     end
     system bin/"chpl", "--print-passes", "--print-commands", libexec/"examples/hello.chpl"
     system bin/"chpl", "--target-compiler", cbackend, "--print-passes",
