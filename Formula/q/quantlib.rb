@@ -6,12 +6,12 @@ class Quantlib < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "92af81ae233029bf570578bd03eaf4261eca31226f98adf516b027a26f045015"
-    sha256 cellar: :any, arm64_golden_gate: "2885f3cd85b501f49ec8fd7603ea9991e8606764b6947c19e948445c18313172"
-    sha256 cellar: :any, arm64_tahoe:       "42ee71a9b4188d1106f2395b96042fdab6c254ae1bc914d59cc00b6bb089cb8b"
-    sha256 cellar: :any, arm64_sequoia:     "82e15fc4efd544757aa4a054a8ff8e41eb61871d83b3240e4a14980aa73709da"
-    sha256 cellar: :any, arm64_linux:       "2d700f7ebcc97df96eb3ff9733a1d019cd2298612bc95b9bc030c35d35991ab2"
-    sha256 cellar: :any, x86_64_linux:      "30a0d7acb033600e2372d048fc000bac657aab67c9edf33ca638442b58ffff32"
+    manifest_sha256 "decc93f05c10901a4eb132eb152656383ebe0958c48831aed35a398dadd452fd"
+    sha256 cellar: :any, arm64_golden_gate: "cc7dc639ea1367220612c82208892caedada990062e7d74365138c57ac802a11"
+    sha256 cellar: :any, arm64_tahoe:       "b5ea705e0985a459ad61e2b630e82175f808db8031861f7ea43e6b3365c02dba"
+    sha256 cellar: :any, arm64_sequoia:     "aafa9285a429d9194986f25f71bd0044bdbeb8a6657bc6283264a56f9676e8ed"
+    sha256 cellar: :any, arm64_linux:       "0dbdece9d243301b96d2bdbf97ffda936fa465d5eccb49cdf2074c9d6e27ec3e"
+    sha256 cellar: :any, x86_64_linux:      "e9faf349c6c38a0c3d3093c70f872abfe477c12edb59bdfcf717ebd2f6386033"
   end
 
   head do
