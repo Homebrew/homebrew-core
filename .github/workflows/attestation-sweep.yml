@@ -62,8 +62,14 @@ jobs:
           tap="$(brew --repository homebrew/core)"
           # Every bottle is compared with the JSON API, which lags the tap, so
           # the sweep runs on the revision that the API was generated from.
-          for _ in 1 2 3
+          # GitHub Pages takes about 20 minutes to serve a formulae.brew.sh
+          # deploy from all of its servers and the CDN caches each file for 10
+          # more, so until then each platform's API can name another revision.
+          attempts=20
+          seconds_between_attempts=180
+          for (( attempt = 1; attempt <= attempts; attempt++ ))
           do
+            if (( attempt > 1 )); then sleep "${seconds_between_attempts}"; fi
             rm -rf "$(brew --cache)/api"
             # Every formula in the API has the same tap_git_head.
             revision="$(env -u HOMEBREW_NO_INSTALL_FROM_API brew info --json=v2 --formula homebrew/core/jq |
@@ -72,7 +78,7 @@ jobs:
             git -C "${tap}" checkout --detach "${revision}"
             status=0
             brew verify --tap=homebrew/core --json >"${report}" || status=$?
-            # It stops before it reports if the API was regenerated meanwhile.
+            # It stops before it reports if the platforms' APIs name different revisions.
             if [[ -s "${report}" ]]; then break; fi
           done
           exit "${status}"
