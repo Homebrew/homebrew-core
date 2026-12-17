@@ -16,6 +16,8 @@ class Cpanminus < Formula
 
   depends_on "perl" => :build
 
+  allow_network_access! :test
+
   def install
     cd "App-cpanminus" if build.head?
 
@@ -29,7 +31,7 @@ class Cpanminus < Formula
       bin/"cpanm",
       lib/"perl5/App/cpanminus/fatscript.pm",
       lib/"perl5/App/cpanminus.pm",
-      man3/"App::cpanminus.3",
+      man3/"App::cpanminus.3pm",
     ]
     inreplace inreplace_files, "/usr/local", HOMEBREW_PREFIX, audit_result: build.stable?
 
