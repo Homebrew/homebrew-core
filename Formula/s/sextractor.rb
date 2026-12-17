@@ -4,6 +4,7 @@ class Sextractor < Formula
   url "https://github.com/astromatic/sextractor/archive/refs/tags/2.29.0.tar.gz"
   sha256 "f260886b1609f3a3dbe82ea14152761ed0434bc37631be4121137fee36025111"
   license "GPL-3.0-or-later"
+  revision 1
 
   bottle do
     manifest_sha256 "bbaffafe06de860531c37366de21395b094b3e29bc421c5347535471f68fcc31"
