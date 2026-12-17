@@ -1,9 +1,9 @@
 class Pinot < Formula
   desc "Realtime distributed OLAP datastore"
   homepage "https://pinot.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=pinot/apache-pinot-1.6.0/apache-pinot-1.6.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/pinot/apache-pinot-1.6.0/apache-pinot-1.6.0-bin.tar.gz"
-  sha256 "44699a305190007a0de30645f295a408d365275bf1aec3294ca9a54249df03b3"
+  url "https://www.apache.org/dyn/closer.lua?path=pinot/apache-pinot-1.6.1/apache-pinot-1.6.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/pinot/apache-pinot-1.6.1/apache-pinot-1.6.1-bin.tar.gz"
+  sha256 "7f9ff5964ef7469a05396cb208cc7c5acf1f2c460de4d5c6311348e5b9d2d2bf"
   license "Apache-2.0"
   head "https://github.com/apache/pinot.git", branch: "master"
 
