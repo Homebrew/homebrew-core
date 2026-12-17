@@ -8,12 +8,12 @@ class Fcgi < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "56752606158da005b9fc5368408c8551d58dc82e94e94971a3a4f1b0f2e7051c"
-    sha256 cellar: :any, arm64_golden_gate: "816c54b8e8c9e03d7f22c91ce723f5a1f40ff72effc68ea0d81e236bc0fae9a2"
-    sha256 cellar: :any, arm64_tahoe:       "4f6cbd05f6d14d2b325f81a6120c375b119617ceff607d702fbcbff058e292ea"
-    sha256 cellar: :any, arm64_sequoia:     "82271555abbd4745f5a485b5507af48b147d8d5f0cb32df51a9f9184b991957d"
-    sha256 cellar: :any, arm64_linux:       "23438628d06abe4a7a60b94f8c84f9cdbbb98a1837b12383b93c86a3554b4440"
-    sha256 cellar: :any, x86_64_linux:      "ef441037e6af1a3e20c011c18399c858ec1414e9829c4758cd7cf3f11452d7e8"
+    manifest_sha256 "ef330c7acda15cf4291fe3ebee9946bf18d3b8eeb6cc9e718d00de60c055febe"
+    sha256 cellar: :any, arm64_golden_gate: "c17e0f3861fb58ac9eb67e07d9a402bd80ee779cd9399bfa6b0788c7f5633029"
+    sha256 cellar: :any, arm64_tahoe:       "d4abe4974c1c55e0ec657f1ea8ceb36184b1454c32b13e8172122329096453c9"
+    sha256 cellar: :any, arm64_sequoia:     "f7dc72c5d6304f650e49d93c193863940c200c51d20911f6145985589b39b158"
+    sha256 cellar: :any, arm64_linux:       "fcde57e77b89c23373d24b46b052dbbbbd0a692d7362ffa5d6c696c8e81a4172"
+    sha256 cellar: :any, x86_64_linux:      "87a938db84fe2afb235244fb75193ad822fd12af3634f133daf97d5dbc657643"
   end
 
   depends_on "autoconf" => :build
