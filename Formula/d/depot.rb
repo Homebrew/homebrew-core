@@ -1,8 +1,8 @@
 class Depot < Formula
   desc "Build your Docker images in the cloud"
   homepage "https://depot.dev/"
-  url "https://github.com/depot/cli/archive/refs/tags/v2.103.53.tar.gz"
-  sha256 "270a4a280367549610f90f8bcb0b3bb7fdf3cd9e4111fa08198d59dbe8b9b273"
+  url "https://github.com/depot/cli/archive/refs/tags/v2.103.54.tar.gz"
+  sha256 "ff7ef30cfa8138f7137c254fa2d2e324f6ce9ae4fd24320c699f109c6fdf60f5"
   license "MIT"
   head "https://github.com/depot/cli.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Depot < Formula
   end
 
   bottle do
-    manifest_sha256 "8f001d45bc71ecc5a9ef207ea14cc4ed1898a1afbfba3e8b070da535a72f2b35"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ceae232a6cf845e9961c5f974f34790fea277cb1f124ddd77453aea92b807c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ceae232a6cf845e9961c5f974f34790fea277cb1f124ddd77453aea92b807c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ceae232a6cf845e9961c5f974f34790fea277cb1f124ddd77453aea92b807c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5b5a46e4f2cabe5f37da0cfc3eec36d0348decde448a86a93ca079adb4e88566"
-    sha256 cellar: :any,                 x86_64_linux:      "fb0f51dcf7eb501f893f8918caf20b4ca45deb67530fd0206330315a317b6e5d"
+    manifest_sha256 "efe9134bdde96ae061db1760e794264fa9ea92676d29f37ad02a811a6c90b2ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ed36d048918faad616b62fbbe2f0f39706e3d9e490491a4ed7c9baa2f3b67ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ed36d048918faad616b62fbbe2f0f39706e3d9e490491a4ed7c9baa2f3b67ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ed36d048918faad616b62fbbe2f0f39706e3d9e490491a4ed7c9baa2f3b67ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb96a0deb9938b59916e71aee704d600cc5c24a7dfa76f30600b6bc2383a04df"
+    sha256 cellar: :any,                 x86_64_linux:      "33960de7532c93e6985d7ee6b3ef4d9e1163788d67fa52f7efaa8d9b882a4a4a"
   end
 
   depends_on "go" => :build
