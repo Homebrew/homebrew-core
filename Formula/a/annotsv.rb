@@ -1,8 +1,8 @@
 class Annotsv < Formula
   desc "Annotation and ranking of structural variations"
   homepage "https://lbgi.fr/AnnotSV/"
-  url "https://github.com/lgmgeo/AnnotSV/archive/refs/tags/v3.5.10.tar.gz"
-  sha256 "3cf870cf5a5f3b495b4f23eed8fee1e06ab9a6575b1324a20244db62c1e4a015"
+  url "https://github.com/lgmgeo/AnnotSV/archive/refs/tags/v3.5.11.tar.gz"
+  sha256 "1249461c65534afa9bdf4fe8a9afd8c7414844071c2aa6ebf98f30c6f7b73a29"
   license "GPL-3.0-or-later"
   head "https://github.com/lgmgeo/AnnotSV.git", branch: "master"
 
@@ -34,8 +34,6 @@ class Annotsv < Formula
     (bin/"AnnotSV").write_env_script libexec/"bin/AnnotSV",
                                      PATH: "#{formula_opt_bin("tcl-tk")}:#{formula_opt_bin("bedtools")}:" \
                                            "#{formula_opt_bin("bcftools")}:$PATH"
-
-    doc.install "changeLog.txt"
   end
 
   def caveats
