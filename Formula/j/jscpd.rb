@@ -6,12 +6,12 @@ class Jscpd < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "53fd4b4250519008e856202e872fae2fe0549c3ddd33961dbb567eb3d28081fb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c88fe70cf25b83ee86930e1a1e159d8c52dc399611a9738ec0d110d8baa189f2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "518dd55874820ecac67f74bd25473243ee6f0f8cd2b005dda90b992c5c77a68d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "127753b8923a80b214f3ce3e0569d7d7788071d9a924259caa42f759b38eb94c"
-    sha256 cellar: :any,                 arm64_linux:       "6d3cbc05cda5895a9c46661e54b76be63f6d015224db444071e05982ef2c278a"
-    sha256 cellar: :any,                 x86_64_linux:      "3301143d59e6dc8a9572da8538988de64e62eb04f1d2e02fcd99f192f8622422"
+    manifest_sha256 "6949699c32ffb4543ab041bac37ec97f9491680aa72ddd76eeb462817521eaed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fa02e5c13a446740c3b812a148a9ab950a11a5b1b89fc853bbc66cc5d97f2644"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "606c622e51c8b98554a900d7c0378aa477dd25f554d7d4f0fe66733174d729a8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b137bc5485b091e1599e6693a6258ec96b0ccdf62e082d0848d045390ee4328"
+    sha256 cellar: :any,                 arm64_linux:       "99fbce5cd1a78e81df834fc02bcddb3f0fc2186772cd457857d0178a76b15848"
+    sha256 cellar: :any,                 x86_64_linux:      "0cfb3c6ac2c0a370ab8e712a0c98190d9fe724b42e5f6cda8314bbec75d0d291"
   end
 
   depends_on "rust" => :build
