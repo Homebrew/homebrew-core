@@ -23,6 +23,8 @@ class Leiningen < Formula
     end
   end
 
+  allow_network_access! :test
+
   def install
     odie "jar resource needs to be updated" if build.stable? && version != resource("jar").version
 
