@@ -20,15 +20,33 @@ class Fastlane < Formula
     sha256 cellar: :any, x86_64_linux:      "ed38de180ab0a38bc37e06932b686f4be019537975817342411248aebdd96de1"
   end
 
+  depends_on "openssl@4"
   depends_on "ruby"
 
   on_macos do
+    depends_on xcode: :build # for xcodebuild
     depends_on "terminal-notifier"
   end
+
+  # TODO: Add `on_macos` when autobump correctly is able to handle these
+  resource "xcov-core" do
+    url "https://github.com/fastlane-community/xcov-core/archive/refs/tags/1.0.tar.gz"
+    sha256 "6d762db62759752f2dc49beabef10f569a3aa349b412b792fcceac9c76c5a236"
+
+    livecheck do
+      url :url
+    end
+  end
+
+  deny_network_access!
 
   def fastlane_gem_home
     ruby_version = Formula["ruby"].version.major_minor
     "${HOME}/.local/share/fastlane/#{ruby_version}.0"
+  end
+
+  def fetch
+    system "bundle", "cache", "--no-install"
   end
 
   def install
@@ -37,8 +55,10 @@ class Fastlane < Formula
     ENV["LANG"] = "en_US.UTF-8"
     ENV["LC_ALL"] = "en_US.UTF-8"
 
+    system "bundle", "config", "unset", "path"
+    system "bundle", "install", "--local"
     system "gem", "build", "fastlane.gemspec"
-    system "gem", "install", "fastlane-#{version}.gem", "--no-document"
+    system "gem", "install", "--ignore-dependencies", "--no-document", "fastlane-#{version}.gem"
 
     (bin/"fastlane").write_env_script libexec/"bin/fastlane",
       PATH:                            "#{formula_opt_bin("ruby")}:#{libexec}/bin:#{fastlane_gem_home}/bin:$PATH",
@@ -50,11 +70,24 @@ class Fastlane < Formula
     terminal_notifier_dir = libexec.glob("gems/terminal-notifier-*/vendor/terminal-notifier").first
     rm_r(terminal_notifier_dir/"terminal-notifier.app")
 
-    if OS.mac?
-      ln_sf(
-        (formula_opt_prefix("terminal-notifier")/"terminal-notifier.app").relative_path_from(terminal_notifier_dir),
-        terminal_notifier_dir,
-      )
+    return unless OS.mac?
+
+    app = formula_opt_prefix("terminal-notifier")/"terminal-notifier.app"
+    ln_s app.relative_path_from(terminal_notifier_dir), terminal_notifier_dir
+
+    # Replace pre-built xcov-core binary. Remove pre-built xcov-core-legacy binary.
+    xcov_core_bindir = libexec.glob("gems/xcov-*/lib/xcov-core/bin").first
+    rm_r([xcov_core_bindir/"xcov-core", xcov_core_bindir/"xcov-core-legacy"])
+    resource("xcov-core").stage do
+      # https://github.com/fastlane-community/xcov-core/blob/1.0/.github/workflows/ci.yml#L31-L40
+      xcodebuild "-project", "src/xcov-core.xcodeproj",
+                 "-target", "xcov-core",
+                 "-arch", Hardware::CPU.arch,
+                 "-configuration", "Release",
+                 "CODE_SIGNING_ALLOWED=NO",
+                 "CONFIGURATION_BUILD_DIR=build/Release",
+                 "MACOSX_DEPLOYMENT_TARGET=#{MacOS.version}"
+      xcov_core_bindir.install "src/build/Release/xcov-core"
     end
   end
 
