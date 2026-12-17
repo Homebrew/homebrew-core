@@ -6,12 +6,12 @@ class Skylighting < Formula
   license "GPL-2.0-only"
 
   bottle do
-    manifest_sha256 "c713ce144e75da3808db2540e57a0831ec1e9ea7cc292dff365f8354c26221f9"
-    sha256 cellar: :any, arm64_golden_gate: "64b5cdd95a4a14e40138b354976f8d5287025ad8875b5d4c17d71fd6eb4d280d"
-    sha256 cellar: :any, arm64_tahoe:       "ee6e35a2746226583eae7b1b6ac8c7cd54211b545a31b823b48315a3bad19c65"
-    sha256 cellar: :any, arm64_sequoia:     "a6ccba3bdd1e7962cd27b712c80fceda121d212240758379f27b5c3292e0cfe1"
-    sha256 cellar: :any, arm64_linux:       "709cfb405dc21fa2697c678f467d33174d8653a935dedea60d9d6ce83c5b09cc"
-    sha256 cellar: :any, x86_64_linux:      "5017ff5538fe36afbc1677bb9887867371ca816e1a275143379978d869262a52"
+    manifest_sha256 "8ef7e4549847f3e280e07846922ccb4bede40df288c2a07565a6bafa2719ed85"
+    sha256 cellar: :any, arm64_golden_gate: "234246e2c75cb78442ce39f03c097318ee51eadd016f0636e42c75e55e4d4dd9"
+    sha256 cellar: :any, arm64_tahoe:       "d7047d3c4b461360af3965cd2bc7d451b5f681d4affd952d58ce404f6412ce50"
+    sha256 cellar: :any, arm64_sequoia:     "d6a1428a8cadd785be877f921468317e590b2c28ee277a7b38b956e724935c64"
+    sha256 cellar: :any, arm64_linux:       "3b8f18c871231399333c3d6f2f3a89b87fbbb0a338032e7bc1814d964440d809"
+    sha256 cellar: :any, x86_64_linux:      "9dfb7447b9162f9d137f9bba23a92f1cf3b05ba5f3e1f36719c2995d53db3248"
   end
 
   depends_on "cabal-install" => :build
