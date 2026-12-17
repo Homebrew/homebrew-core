@@ -11,12 +11,12 @@ class BareosClient < Formula
   end
 
   bottle do
-    manifest_sha256 "10e0ff5ef4323eb4eb13d528fec976d1dc5fba50c17e33fbc86a2b64a2eef32f"
-    sha256 arm64_golden_gate: "317e7a1d47c03ea334f01231bdc0227122f22fca46cd7c0d539bb183e3f36cfa"
-    sha256 arm64_tahoe:       "bffebcd82da266159d91b67f84abbb78d9170151ff83ddf664c6b754d907cbd5"
-    sha256 arm64_sequoia:     "10ce3ac9b9686cfb3eb3329ebec537e150c43b12f53bc6f293e257d043f97854"
-    sha256 arm64_linux:       "edd5c64db8df69421f2011ebb296507624b6875ed810963dbfc3ba4383b7b0e9"
-    sha256 x86_64_linux:      "723cfbbe8ac47c30b8b9634fa6f46a36bea3df521bd24759174d96f559d530b8"
+    manifest_sha256 "1b91fb543a2133a8f6d8f93b586b75d7a9ea2c95c86cad42b7f5657dadde1e1c"
+    sha256 arm64_golden_gate: "106bd0aba1e18bb692e45a98b6af749036d733cd4a867a8a68c129287a3ad31e"
+    sha256 arm64_tahoe:       "bdfa963d82d0b728aba547ec355458e547b2b39c2af2f67fa34907ed59dc9c12"
+    sha256 arm64_sequoia:     "68f5a2b4eb46c8b6b4404897274c365164e3466023a8e2b66d045391eedb0405"
+    sha256 arm64_linux:       "0f0b9330a23d7962a12f686e959497019bcc29beea52145d57409c385c2d4d3f"
+    sha256 x86_64_linux:      "9c1ab6446fa868701888c28dd75c75f63da11292fbf4df486fddf85219fe1cfc"
   end
 
   depends_on "cli11" => :build
