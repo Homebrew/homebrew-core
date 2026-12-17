@@ -13,12 +13,12 @@ class Oasdiff < Formula
   end
 
   bottle do
-    manifest_sha256 "9abd869811277566b2d1c6a6974e0a59488e9809b62623e993810e15bda947df"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e1066b0393dc6fe4ab77bd577afecfff6114642f3e890facc7a12588e851a89"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e1066b0393dc6fe4ab77bd577afecfff6114642f3e890facc7a12588e851a89"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e1066b0393dc6fe4ab77bd577afecfff6114642f3e890facc7a12588e851a89"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b7f24077dadbd7818f031c92a839ff2b611dc8b0ffa944ec410d6077eb84d311"
-    sha256 cellar: :any,                 x86_64_linux:      "c6cc7680c8246f8db49f1a824b482358b33bc1aa071068e27d49d7fe68c64630"
+    manifest_sha256 "0045971fbfddd60b3b175db496bd42ab38764b6d0810d5c5eb4990d23248feaf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aea7fc74ad126138a2baa9a161f1e3bb3c3aac9dba6e534cd14ca0ee61b02c2e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "aea7fc74ad126138a2baa9a161f1e3bb3c3aac9dba6e534cd14ca0ee61b02c2e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aea7fc74ad126138a2baa9a161f1e3bb3c3aac9dba6e534cd14ca0ee61b02c2e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c7979ec79f992d64a8453b5610433ed8138376f7ca816b95c948b12016c65702"
+    sha256 cellar: :any,                 x86_64_linux:      "c974f6776641d3d25ff5525e48dfcf874eb50aa8616aa1048ab44ad452081557"
   end
 
   depends_on "go" => :build
