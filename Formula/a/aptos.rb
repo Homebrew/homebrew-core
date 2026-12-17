@@ -1,10 +1,9 @@
 class Aptos < Formula
   desc "Layer 1 blockchain built to support fair access to decentralized assets for all"
   homepage "https://aptosnetwork.com/", browsed: "2026-11-22"
-  url "https://github.com/aptos-labs/aptos-core/archive/refs/tags/aptos-cli-v9.6.0.tar.gz"
-  sha256 "c3386da89449ca7f453b0f92572730d1f08dedc49fd02a5059ddd934321651ef"
+  url "https://github.com/aptos-labs/aptos-core/archive/refs/tags/aptos-cli-v9.7.0.tar.gz"
+  sha256 "76b05cafc6985c0a0ce4d993e637aad542380cce8c9164a14dfc4ec7144fb47d"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/aptos-labs/aptos-core.git", branch: "main"
 
   livecheck do
@@ -40,9 +39,6 @@ class Aptos < Formula
     end
   end
 
-  # Update to openssl 0.10.78 and openssl-sys 0.9.114 for minimum needed to use OpenSSL 4
-  patch :DATA
-
   deny_network_access!
 
   def fetch
@@ -71,33 +67,3 @@ class Aptos < Formula
     assert_match(/output.pub/i, shell_output("#{bin}/aptos key generate --output-file output"))
   end
 end
-
-__END__
-diff --git a/Cargo.lock b/Cargo.lock
-index 8c8cd9bc53..dd3199af76 100644
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -14740,9 +14740,9 @@ dependencies = [
- 
- [[package]]
- name = "openssl"
--version = "0.10.75"
-+version = "0.10.78"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
-+checksum = "f38c4372413cdaaf3cc79dd92d29d7d9f5ab09b51b10dded508fb90bb70b9222"
- dependencies = [
-  "bitflags 2.11.0",
-  "cfg-if",
-@@ -14778,9 +14778,9 @@ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
- 
- [[package]]
- name = "openssl-sys"
--version = "0.9.111"
-+version = "0.9.114"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82cab2d520aa75e3c58898289429321eb788c3106963d0dc886ec7a5f4adc321"
-+checksum = "13ce1245cd07fcc4cfdb438f7507b0c7e4f3849a69fd84d52374c66d83741bb6"
- dependencies = [
-  "cc",
-  "libc",
