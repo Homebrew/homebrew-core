@@ -1,8 +1,8 @@
 class Kor < Formula
   desc "CLI tool to discover unused Kubernetes resources"
   homepage "https://github.com/yonahd/kor"
-  url "https://github.com/yonahd/kor/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "4e1287df86f69cea2bcb7040b36103c6b4ff703e6c60b4a4e7ef4ed58cc808fe"
+  url "https://github.com/yonahd/kor/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "b528bf900ecb0487110e51db2c628987ff30f7557f00afcfc7ab93be2ab8e406"
   license "MIT"
   head "https://github.com/yonahd/kor.git", branch: "main"
 
