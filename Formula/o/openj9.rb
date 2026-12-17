@@ -1,15 +1,14 @@
 class Openj9 < Formula
   desc "High performance, scalable, Java virtual machine"
   homepage "https://www.eclipse.org/openj9/"
-  url "https://github.com/eclipse-openj9/openj9/archive/refs/tags/openj9-0.63.0.tar.gz"
-  sha256 "7a34308256f7c045a5e71f359ee966212aa3c8c5152e5fad0efa137adf494b68"
+  url "https://github.com/eclipse-openj9/openj9/archive/refs/tags/openj9-0.63.1.tar.gz"
+  sha256 "7b217a5e27533b9bf098aa67042ad4ffac11577a2cba1aabeb99ffbabb935755"
   license any_of: [
     "EPL-2.0",
     "Apache-2.0",
     { "GPL-2.0-only" => { with: "Classpath-exception-2.0" } },
     { "GPL-2.0-only" => { with: "OpenJDK-assembly-exception-1.0" } },
   ]
-  revision 1
 
   livecheck do
     url :stable
@@ -72,8 +71,8 @@ class Openj9 < Formula
 
   resource "omr" do
     url "https://github.com/eclipse-openj9/openj9-omr.git",
-        tag:      "openj9-0.63.0",
-        revision: "c2a3a9ae0f8f70ab32e489e453114f37136aa67e"
+        tag:      "openj9-0.63.1",
+        revision: "186491f3686b27462c924a8f30e1e0b0f304c17a"
 
     livecheck do
       formula :parent
@@ -85,8 +84,8 @@ class Openj9 < Formula
   # This matches official documentation and allows us to bootstrap from an OpenJDK formula
   resource "openj9-openjdk-jdk" do
     url "https://github.com/ibmruntimes/openj9-openjdk-jdk25.git",
-        tag:      "openj9-0.63.0",
-        revision: "3edbf43d7f7b5bd8a7dd24936da867d5ccb5257f"
+        tag:      "openj9-0.63.1",
+        revision: "19270c84e8f4ad915523f0df61e9df36b5b97cf5"
 
     livecheck do
       formula :parent
