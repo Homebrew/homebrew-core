@@ -3,8 +3,8 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/bc/70/f591683db313378dc16c4ceade71de7b7a397829b21d9e49c5386316fda4/fobis_py-4.0.2.tar.gz"
-  sha256 "3460117c0ca3b1f1f8eb29669f5c83e23df05b81ecce2c4e1703a07ae1ffd477"
+  url "https://files.pythonhosted.org/packages/cb/1f/3e149cda323aeebdee9e7113345a06fe24ce3799320cd398c410ff398f9d/fobis_py-4.0.3.tar.gz"
+  sha256 "308973c85826210f1d295bf55de198abb7804d8f764373c3aabef3777e1216dc"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -29,8 +29,8 @@ class Fobis < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -54,8 +54,8 @@ class Fobis < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
-    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
+    url "https://files.pythonhosted.org/packages/5f/3a/745090a9aa5928b932e875fb706eda9f957f9455d60c114400e9a23fbc02/typer-0.29.4.tar.gz"
+    sha256 "e28fb5e6b0c64359149bd670a79d3b3bd201136613ea94c85ef84c6c86e17ce6"
   end
 
   allow_network_access! :build
