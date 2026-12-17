@@ -15,12 +15,12 @@ class Apko < Formula
   end
 
   bottle do
-    manifest_sha256 "404aa7998e1425d5bea8bcd6e567615e465d3dfc0b09a52b68e5c5498945fdd0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4c3b25bd6538de8448e7d9d257daf52247f3bd2f6761f62cdffdc36f56109d2f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "412c67ac0ebb453140443de6d896c9eab751665a33c3f04e8a63ee0f11d6784c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "663f7aa214ac8178e7fc2c011497478225a2f6b6cfe2a9b3ef1f59be4467365b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cdf2e5ad2b11c2e729d63a87452b0e33083bb8a713b562419add437e072dc23e"
-    sha256 cellar: :any,                 x86_64_linux:      "5a17df36bdbb583a8168914b735eb72cd41a285cef084ac286e6e0e91a7d342c"
+    manifest_sha256 "5357df00de4c7ac4f1aba697ab2530f43b96e7a03912d9701e097c6277b85e2f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "25b02357081c7dad7cafccd557a4f916f836b4105fdf32be91f798e68fb150da"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bbd3880f4fc17976cc3b71700ebc6cb943a1736210136528fcaa79da5325f2fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b4d776773aac761cd8bb5170efc326cd01373971d1b7c2d56b33cd3de7fd6a9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f6b7fb03d07ba76c47ad0820f62999da231afff7e6f09fe09e06a566b4738ffd"
+    sha256 cellar: :any,                 x86_64_linux:      "79f9d7e33676e6e4369d222c4b830987c9ca7c90c2caf38af1642640988f250e"
   end
 
   depends_on "go" => :build
