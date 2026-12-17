@@ -12,12 +12,12 @@ class GithubMcpServer < Formula
   end
 
   bottle do
-    manifest_sha256 "9b12a479dbfb5a8779917a032ba89b6afec19e24843ec9fd055c29d58ad38e55"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc08e9b66b2a91ff10e6e7fd64ece90f27fbed66acadea7e26e1e0eb4ae7a21f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e61d08551c976258840b971017408c2539f1b4c89538dcfc746bf93c405dd61"
-    sha256 cellar: :any,                 x86_64_linux:      "28b410faffa7f23120e33822faf748b9ca0fddd9764ce06714d501bad0008a66"
+    manifest_sha256 "733e3c2f5f63fdc1fc4215ad254a1cdf3dd8e725b37eba44309a714aae75dcd2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "997bc6a7ab1e3bb097f46cf32864bf8321afaf6f80bdde9d5fec4f3ecd85b722"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "997bc6a7ab1e3bb097f46cf32864bf8321afaf6f80bdde9d5fec4f3ecd85b722"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "997bc6a7ab1e3bb097f46cf32864bf8321afaf6f80bdde9d5fec4f3ecd85b722"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "aa2263a47ae1bb98677a50e7b18cab67f9e7567125b635d280af412c229cf017"
+    sha256 cellar: :any,                 x86_64_linux:      "f580f243ff683cb738a6db4c02c5b492435b11c50241bdd375c14b3e3e239df3"
   end
 
   depends_on "go" => :build
