@@ -1,8 +1,8 @@
 class GeminiCli < Formula
   desc "Interact with Google Gemini AI models from the command-line"
   homepage "https://geminicli.com"
-  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.73.0.tgz"
-  sha256 "e0353318f007d18db3f66033f24d918e0b106ee1b19b904388117cfab06194d0"
+  url "https://registry.npmjs.org/@google/gemini-cli/-/gemini-cli-0.74.0.tgz"
+  sha256 "2ac927d29fbd2bcf8f9f0b8b565ef7a447ba573bdba88f21bc0f0d9e24d30b9e"
   license "Apache-2.0"
 
   livecheck do
@@ -10,12 +10,12 @@ class GeminiCli < Formula
   end
 
   bottle do
-    manifest_sha256 "7a69cf6d09c092bb6e678164e785653d2242d56d5b1ec7fd97f61c1b20663a1c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be465cbb2f0ef07e6e7059f0bc20a4a4ac3ca78768d05895482d4469ac6d789a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "04cec480146b6fdedd7ad5d519bb49be7732086659b8e661e0121ab73642c4bd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a9287b45915eb226002c26b2f193183506fda74c432e447b38e443e2b2a75847"
-    sha256 cellar: :any,                 arm64_linux:       "99ee501411dad8fb0f2cfe2768cdf8e9b250cd0e4741937f091052a8b758a603"
-    sha256 cellar: :any,                 x86_64_linux:      "f65c7afadcaaa5ba734d6f06edc14c9df65c50fbf0ca1844ada301f9b8e0636b"
+    manifest_sha256 "8d90cbaedc2ccdb6ab7b657345c83813a722613b42ee2b331b25331601138dd4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0badb4c6158a8b7c2613174777596186000ceab7830bc9f23d2ed827b54ec202"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05225e67f46d1602c0153605c628487ec30ae092eaaa482814e1951a0295cfc5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18db9993ee30d1821c750f3b3c8720ed279ab47c194a74eb532bc1b4ab6a3c33"
+    sha256 cellar: :any,                 arm64_linux:       "fd8e5fdf1b49b2003a63dff1476b7fa59258b50d72cc40770175e8fabd2c7b46"
+    sha256 cellar: :any,                 x86_64_linux:      "9a237d31683a54f5efd17e382d4b644b7d59c9709a6630fcdab314be61de5877"
   end
 
   deprecate! date: "2026-06-18", because: :unsupported, replacement_cask: "antigravity-cli"
