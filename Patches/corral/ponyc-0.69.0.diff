@@ -1,0 +1,96 @@
+diff --git a/corral/semver/version/compare_versions.pony b/corral/semver/version/compare_versions.pony
+index 8bbebe1d..6e810afd 100644
+--- a/corral/semver/version/compare_versions.pony
++++ b/corral/semver/version/compare_versions.pony
+@@ -34,6 +34,4 @@ primitive CompareVersions
+     | (let s1: String, let u2: U64) => Greater
+     | (let u1: U64, let u2: U64) => u1.compare(u2)
+     | (let s1: String, let s2: String) => s1.compare(s2)
+-    else
+-      Equal // should never get here but compiler complains without it
+     end
+diff --git a/corral/util/action.pony b/corral/util/action.pony
+index 9029248..8351b1b 100644
+--- a/corral/util/action.pony
++++ b/corral/util/action.pony
+@@ -148,11 +148,12 @@ class val ActionResult
+ 
+ primitive Runner
+   """
+-  Run an Action using ProcessMonitor, and pass the resulting ActionResult to a
++  Run an Action using StartProcess, and pass the resulting ActionResult to a
+   given lambda.
+   """
+   fun run(action: Action, result: {(ActionResult)} iso) =>
+-    let c = _Collector(consume result)
++    let sink = _ResultSink(consume result)
++    let c = _Collector(sink)
+     let argv: Array[String] iso = recover argv.create(action.args.size()+1) end
+     let appname =
+       ifdef windows then
+@@ -166,7 +167,7 @@ primitive Runner
+       end
+     argv.push(appname)
+     argv.append(action.args)
+-    let pm = ProcessMonitor(
++    match \exhaustive\ StartProcess(
+       action.prog.process_auth,
+       action.prog.backpressure_auth,
+       consume c,
+@@ -174,19 +175,34 @@ primitive Runner
+       consume argv,
+       action.vars,
+       try action.cwd as FilePath end)
+-    pm.done_writing()
++    | let pm: ProcessMonitor =>
++      pm.done_writing()
++    | let err: ProcessError =>
++      sink.deliver(ActionResult.fail(err.string()))
++    end
++
++actor \nodoc\ _ResultSink
++  var _result: ({(ActionResult)} ref | None)
++
++  new create(result: {(ActionResult)} iso) =>
++    _result = consume result
++
++  be deliver(ar: ActionResult) =>
++    match _result = None
++    | let r: {(ActionResult)} ref => r(ar)
++    end
+ 
+ class _Collector is ProcessNotify
+   """
+-  Collect Action output and exit into an ActionResult and hand it to the given
+-  lambda when ready.
++  Collect Action output and exit into an ActionResult and deliver it via
++  _ResultSink.
+   """
+   let _stdout: String iso = recover String end
+   let _stderr: String iso = recover String end
+-  let _result: {(ActionResult)} iso
++  let _sink: _ResultSink tag
+ 
+-  new iso create(result: {(ActionResult)} iso) =>
+-    _result = consume result
++  new iso create(sink: _ResultSink tag) =>
++    _sink = sink
+ 
+   fun ref created(process: ProcessMonitor ref) =>
+     None
+@@ -204,13 +220,13 @@ class _Collector is ProcessNotify
+         stdout' = recover val _stdout.clone() end,
+         stderr' = recover val _stderr.clone() end
+     )
+-    _result(cr)
++    _sink.deliver(cr)
+ 
+   fun ref dispose(process: ProcessMonitor ref, child_exit_status: ProcessExitStatus) =>
+     let cr = ActionResult.ok(child_exit_status,
+       recover val _stdout.clone() end,
+       recover val _stderr.clone() end)
+-    _result(cr)
++    _sink.deliver(cr)
+ 
+ //https://www.gnu.org/software/libc/manual/html_node/Working-Directory.html
+ //use @chdir[I32](filename: Pointer[U8] tag)
