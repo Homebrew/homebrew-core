@@ -1,8 +1,8 @@
 class Pint < Formula
   desc "Prometheus rule linter/validator"
   homepage "https://cloudflare.github.io/pint/"
-  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.90.0.tar.gz"
-  sha256 "f069c1c34fc31950bf3fd2b89216c531ac750e92d19101e486e8ce7db51ca767"
+  url "https://github.com/cloudflare/pint/archive/refs/tags/v0.91.0.tar.gz"
+  sha256 "50de4cdce4d1890bc9c5342220f428e2f3768fe5195060fc13a164e4f721d64b"
   license "Apache-2.0"
 
   bottle do
