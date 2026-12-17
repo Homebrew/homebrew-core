@@ -1,8 +1,8 @@
 class GitDelta < Formula
   desc "Syntax-highlighting pager for git and diff output"
   homepage "https://dandavison.github.io/delta/"
-  url "https://github.com/dandavison/delta/archive/refs/tags/0.23.0.tar.gz"
-  sha256 "ee7923901d85343cd44133da35de30ec050fd5c67318c416f8173990535c54fb"
+  url "https://github.com/dandavison/delta/archive/refs/tags/0.24.0.tar.gz"
+  sha256 "52b415a1a25a65d571ac1e40c1b104a03e2fc7c3e017da5947cda426367505e5"
   license "MIT"
   compatibility_version 1
   head "https://github.com/dandavison/delta.git", branch: "main"
