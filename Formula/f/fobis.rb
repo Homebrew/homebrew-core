@@ -3,8 +3,8 @@ class Fobis < Formula
 
   desc "KISS build tool for automatically building modern Fortran projects"
   homepage "https://github.com/szaghi/FoBiS"
-  url "https://files.pythonhosted.org/packages/a6/09/e04a8e9ea542632a5203b2ee63eb7d1fbef4bbeb779e71a10123a87ee66a/fobis_py-4.0.1.tar.gz"
-  sha256 "e367ec263f6dadead927238d50cc32de5fdd567d7595538033f5e86fd80d53be"
+  url "https://files.pythonhosted.org/packages/bc/70/f591683db313378dc16c4ceade71de7b7a397829b21d9e49c5386316fda4/fobis_py-4.0.2.tar.gz"
+  sha256 "3460117c0ca3b1f1f8eb29669f5c83e23df05b81ecce2c4e1703a07ae1ffd477"
   license "GPL-3.0-or-later"
 
   bottle do
