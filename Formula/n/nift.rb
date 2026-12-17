@@ -1,8 +1,8 @@
 class Nift < Formula
   desc "Fast dependency-aware website generator"
   homepage "https://nift.dev/"
-  url "https://github.com/nift-dev/nift/archive/refs/tags/v4.14.0.tar.gz"
-  sha256 "424b9ec8cf5d3b2e3574a901a38f0ac135776db762167528e928b8d5fde74767"
+  url "https://github.com/nift-dev/nift/archive/refs/tags/v4.15.0.tar.gz"
+  sha256 "22717403d835b397d819763aa3b8b26575234ae5e0ffd4397213c1664c3d1962"
   license "MIT"
 
   livecheck do
@@ -27,13 +27,6 @@ class Nift < Formula
     fails_with :clang do
       cause "floating-point `std::from_chars` requires macOS 26 libc++"
     end
-  end
-
-  patch do
-    url "https://github.com/nift-dev/nift/commit/ca04565f20c8c8b0b4c2e1f4707c485f6904369d.patch?full_index=1"
-    sha256 "935243c8885c69d194750b8657b096d0578184a87d4e855f08a622cf1f672094"
-    type :unofficial
-    resolves "https://github.com/nift-dev/nift/pull/4"
   end
 
   patch do
