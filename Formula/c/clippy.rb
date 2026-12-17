@@ -1,8 +1,8 @@
 class Clippy < Formula
   desc "Copy files from your terminal that actually paste into GUI apps"
   homepage "https://github.com/neilberkman/clippy"
-  url "https://github.com/neilberkman/clippy/archive/refs/tags/v1.10.1.tar.gz"
-  sha256 "5f26f38a62a358aa12ea48937e1fa490e7ea11b10e08fdb4f3d9262fd30b08c1"
+  url "https://github.com/neilberkman/clippy/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "c647d1d7742ac634605976b95f8446febea22a13cf05508811574cc0262d10a1"
   license "MIT"
 
   bottle do
