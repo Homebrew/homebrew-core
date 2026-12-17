@@ -2,9 +2,9 @@ class PhpAT83 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.3.37.tar.xz"
-  mirror "https://fossies.org/linux/www/php-8.3.37.tar.xz"
-  sha256 "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb"
+  url "https://www.php.net/distributions/php-8.3.38.tar.xz"
+  mirror "https://fossies.org/linux/www/php-8.3.38.tar.xz"
+  sha256 "c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415"
   license all_of: [
     "PHP-3.01",
 
