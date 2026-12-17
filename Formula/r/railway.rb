@@ -1,8 +1,8 @@
 class Railway < Formula
   desc "Develop and deploy code with zero configuration"
   homepage "https://railway.com/"
-  url "https://github.com/railwayapp/cli/archive/refs/tags/v5.90.3.tar.gz"
-  sha256 "7f789132b5dc19d365df598fd95495ff46b83c19eee378168147a622a1bc2089"
+  url "https://github.com/railwayapp/cli/archive/refs/tags/v5.90.4.tar.gz"
+  sha256 "15d1cf097ebdc5f7ae0399c748383c3f92b93954bc777d9b89c6b9476b511231"
   license "MIT"
   head "https://github.com/railwayapp/cli.git", branch: "master"
 
