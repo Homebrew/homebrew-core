@@ -14,12 +14,12 @@ class Rustup < Formula
   end
 
   bottle do
-    manifest_sha256 "c3566b62d04cfe654b5151643e3c5a3460adf77a2f39798b3e99e780d151ae43"
-    sha256 cellar: :any, arm64_golden_gate: "9174c3ed278db65f93f9e48cfc1c0799302bf41eb082b0ad863581aa2941c332"
-    sha256 cellar: :any, arm64_tahoe:       "e54ec7231a85215d201a032cf04f2c407e5da2f653e471ce40b7a72b125923cd"
-    sha256 cellar: :any, arm64_sequoia:     "4ba0416f164113eca218e3db5352087548a03957dcb53f52c7f9904dddf6119a"
-    sha256 cellar: :any, arm64_linux:       "bdf79def1d1256d6b736cd92daea5a81482d1bd0429c3200260921ece8e52d27"
-    sha256 cellar: :any, x86_64_linux:      "c87a1e425f8f5da208bf5c486dddd6b293d7e32428da5ed74649824679c49b5c"
+    manifest_sha256 "6b1a008043dce1b9df6130350b898b21e1be17d30ebc4ec82f64dbebfb2a4ade"
+    sha256 cellar: :any, arm64_golden_gate: "d2219bb26dc64bda8f5cd376a5982d8c104d2d2481612badff11110ab50f02e0"
+    sha256 cellar: :any, arm64_tahoe:       "f139152a752c60c690a5023ef7dca72df4769ce668b3e4275d6824cea26fc2ef"
+    sha256 cellar: :any, arm64_sequoia:     "ea8c8d085e4306b28ada33c178e584ee5d643282ced63e3fd36d1e68bb5c5b5f"
+    sha256 cellar: :any, arm64_linux:       "dc88164dea8edc1143ec1749875d9944058a343d1aa33219ed3e9e508289c7ac"
+    sha256 cellar: :any, x86_64_linux:      "a2f0d18b2fbac602713235f7b04438da65dbf9a02d0819eee628f6ec6dc40be7"
   end
 
   keg_only "it conflicts with rust"
