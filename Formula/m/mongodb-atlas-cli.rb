@@ -1,8 +1,8 @@
 class MongodbAtlasCli < Formula
   desc "Atlas CLI enables you to manage your MongoDB Atlas"
   homepage "https://www.mongodb.com/docs/atlas/cli/stable/"
-  url "https://github.com/mongodb/mongodb-atlas-cli/archive/refs/tags/v1.60.2.tar.gz"
-  sha256 "ff13f3b4c44c383f7081e1b5e1d3e5f43d659f6d8b81db423e8c8527f920e478"
+  url "https://github.com/mongodb/mongodb-atlas-cli/archive/refs/tags/v1.60.3.tar.gz"
+  sha256 "3b464f085c545623d726a61827f4df11e9426a2cefcd988c2c4ca2d84fa11177"
   license "Apache-2.0"
   head "https://github.com/mongodb/mongodb-atlas-cli.git", branch: "master"
 
