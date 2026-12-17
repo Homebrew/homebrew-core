@@ -1,8 +1,8 @@
 class BlockGooseCli < Formula
   desc "Open source, extensible AI agent that goes beyond code suggestions"
   homepage "https://goose-docs.ai/"
-  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.63.0.tar.gz"
-  sha256 "30edca24e78d1f656249e2c232ecef3b579e60982ef8cfad9e6d1abf891f6683"
+  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.64.0.tar.gz"
+  sha256 "31f1cc2fc33ab03f907f37531977ed89ab7006b0245babf9e134b6923ee95156"
   license "Apache-2.0"
   head "https://github.com/aaif-goose/goose.git", branch: "main"
 
@@ -12,12 +12,12 @@ class BlockGooseCli < Formula
   end
 
   bottle do
-    manifest_sha256 "5ca64a0be8bb7019add83c8bd124a9b7c8552caac228221c46077e50c4bbfe79"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d799f6320d583d36f76972ed335d3ece2c023b93815d8d5f8e48740ed463fb55"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a2fbc7ed457fa86ac5efcfc2fb69854ee1355cb434b6d443ff504f0e4629be7"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dcf49f9babeea356ba4e1ee503650c6ec43db1e367cc05c8243321abfa09774"
-    sha256 cellar: :any,                 arm64_linux:       "ac561189a2d6525a18e4324bf23c8b91928cfa9dd7fde3869de164d4154464b3"
-    sha256 cellar: :any,                 x86_64_linux:      "bb2159cb07a19f1880e8ee3d2adbdce15553435299642b42eeaae09780d2c788"
+    manifest_sha256 "8d11b60e4f50985ba35e43e4082df88dbbc9b7e8ec895afe841e8e373fa7312e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9a2ead6fdbbb2e8e577613dec4d4b6ab99fe242cf07ffec614ebeb23d5c6e1b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ba8c1ef6551284701ae8c046e1eddd77fd4f12e4014ceb695e1fb3fa022d8bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b32d1d5f84f6078e407757c1df572ed969ad7b9e63e6ed5cb70dd905fc8f776f"
+    sha256 cellar: :any,                 arm64_linux:       "b179865bff90ac12d1d80af3f9e1bf7123119c97830d2c5f0184db2e59238bfa"
+    sha256 cellar: :any,                 x86_64_linux:      "3efebe5125f71e5db40f9586d475dde9d3898066ebc5c7eb481c91116a7186a8"
   end
 
   depends_on "cmake" => :build
