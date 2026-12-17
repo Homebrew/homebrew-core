@@ -2,9 +2,9 @@ class PhpAT82 < Formula
   desc "General-purpose scripting language"
   homepage "https://www.php.net/"
   # Should only be updated if the new version is announced on the homepage, https://www.php.net/
-  url "https://www.php.net/distributions/php-8.2.36.tar.xz"
-  mirror "https://ftp.osuosl.org/pub/php/php-8.2.36.tar.xz"
-  sha256 "df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa"
+  url "https://www.php.net/distributions/php-8.2.37.tar.xz"
+  mirror "https://ftp.osuosl.org/pub/php/php-8.2.37.tar.xz"
+  sha256 "aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263"
   license all_of: [
     "PHP-3.01",
 
@@ -35,12 +35,12 @@ class PhpAT82 < Formula
   end
 
   bottle do
-    manifest_sha256 "5d9cfbdff32ffd6b8fe41e960eeee16c2f24fb49c7e6c1f90fefe531bdcb14de"
-    sha256 arm64_golden_gate: "fee21df4260677034286de144757c904eb145b005afe0b1b8746253dd84f79d7"
-    sha256 arm64_tahoe:       "44a8c87bd76513e0eb991d388c625047e35dbe4adcb67a9d47d840f477bf6a29"
-    sha256 arm64_sequoia:     "d7eeef75b8615daa2020ee9f16edc3a1a781ef09b45e8bf1d961d68456bf4e35"
-    sha256 arm64_linux:       "5e4bd107ac5074d5842fdac9170cb2c927e00c6257a5c52b7d63000230ac1f86"
-    sha256 x86_64_linux:      "5290733353a26b49f61e8ecbf63bdc2a9f70dd17a1e03a8c0475c2dcdb8bd1ca"
+    manifest_sha256 "ca24d2515dd6a544daf971e4d3fd501aa5f9fcd7c095ad5db0e584595f8c7e0c"
+    sha256 arm64_golden_gate: "0bcc60448ccacf27632cbf31dfba276a651e623099a8423a4a0c6c8cf9bffdfd"
+    sha256 arm64_tahoe:       "329aacbbc7f6a12a44d4f12ee43953f466458624b4aca0f48d13407d85c79d5e"
+    sha256 arm64_sequoia:     "4ba3e751561281ecdf09fc268a18f0eae9c71a7a63209866765e5a17ce6f9b09"
+    sha256 arm64_linux:       "2a56625e6cd29cff91438a1bd59021c7442a4d81830842a0de5cadb95a6ab4c4"
+    sha256 x86_64_linux:      "1ee9d899e3e7b964dbe1bc770c40d35e59ed0c844576b27b1531ad597134bd20"
   end
 
   keg_only :versioned_formula
