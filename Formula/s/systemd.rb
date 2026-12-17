@@ -3,8 +3,8 @@ class Systemd < Formula
 
   desc "System and service manager"
   homepage "https://systemd.io"
-  url "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz"
-  sha256 "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f"
+  url "https://github.com/systemd/systemd/archive/refs/tags/v263.tar.gz"
+  sha256 "0749f85aab882f95d0125077682276e4b3553af9e818ac10a8e16844f46c6851"
   license all_of: [
     # Main license is LGPL-2.1-or-later while systemd-udevd is GPL-2.0-or-later
     "LGPL-2.1-or-later",
@@ -65,8 +65,8 @@ class Systemd < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz"
-    sha256 "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markupsafe" do
@@ -74,10 +74,15 @@ class Systemd < Formula
     sha256 "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
   end
 
-  def install
+  deny_network_access!
+
+  def fetch
     venv = virtualenv_create(buildpath/"venv", python3)
     venv.pip_install resources
-    ENV.prepend_path "PATH", venv.root/"bin"
+  end
+
+  def install
+    ENV.prepend_path "PATH", buildpath/"venv/bin"
     ENV.append "LDFLAGS", "-Wl,-rpath,#{lib}/systemd"
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
 
@@ -89,6 +94,7 @@ class Systemd < Formula
       -Dmode=release
       -Dsshconfdir=no
       -Dsshdconfdir=no
+      -Dshellprofiledir=no
       -Dcreate-log-dirs=false
       -Dhwdb=false
       -Dtests=false
@@ -101,7 +107,7 @@ class Systemd < Formula
       -Dmicrohttpd=disabled
       -Dp11kit=disabled
       -Dpam=disabled
-      -Dshellprofiledir=no
+      -Dukify=disabled
     ]
 
     # D-Bus dirs default to the read-only dbus keg via pkg-config; use our own prefix
