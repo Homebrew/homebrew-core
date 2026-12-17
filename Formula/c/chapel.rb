@@ -67,6 +67,10 @@ class Chapel < Formula
     # This ENV avoids issues with GASNet picking up the wrong linker
     ENV["CHPL_IGNORE_GASNET_LD"] = "1"
 
+    # LLVM's `clang` targets the minor macOS version it runs on, so linking against
+    # the bottled runtime would warn on older minor versions
+    ENV["MACOSX_DEPLOYMENT_TARGET"] = MacOS.version.to_s if OS.mac?
+
     # don't try to set CHPL_LLVM_GCC_PREFIX since the llvm
     # package should be configured to use a reasonable GCC
     (libexec/"chplconfig").write <<~EOS
