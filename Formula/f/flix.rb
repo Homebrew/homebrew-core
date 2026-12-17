@@ -12,8 +12,12 @@ class Flix < Formula
   end
 
   bottle do
-    manifest_sha256 "80e4a3489bf368aa12a92990ae8f147d3ade03efb16503c0abd34f314afff49f"
-    sha256 cellar: :any_skip_relocation, all: "9cac68b8c6d9a5c6e6de1bfd08d673ad77327b41677a58c03db24799ec18bcec"
+    manifest_sha256 "0bc5165e815c4b086978d9210c3247416e8046fe2f33bc91ea026ae8b253f248"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c3ec3f3c531d552cb666107dd0bdacb35aabfedf88ba6369367681686a682dde"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3ec3f3c531d552cb666107dd0bdacb35aabfedf88ba6369367681686a682dde"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3ec3f3c531d552cb666107dd0bdacb35aabfedf88ba6369367681686a682dde"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e50a90f78d3e818ecd1d0ecd3401e1b7f64d00680b60a9a157cdb1c271aad206"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e50a90f78d3e818ecd1d0ecd3401e1b7f64d00680b60a9a157cdb1c271aad206"
   end
 
   depends_on "mill" => :build
