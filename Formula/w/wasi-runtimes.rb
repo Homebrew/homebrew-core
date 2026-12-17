@@ -229,6 +229,8 @@ class WasiRuntimes < Formula
       system clang, "--target=#{target}", "-v", "test.c", "-o", "test-#{target}"
       wasmtime_flags = if target.end_with?("-threads")
         "-W threads=y -W shared-memory=y"
+      elsif target.end_with?("-wasip3")
+        "-W component-model-threading=y"
       else
         ""
       end
