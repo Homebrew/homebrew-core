@@ -3,8 +3,8 @@ class Kubescape < Formula
   homepage "https://kubescape.io"
   # Use GitHub repo URL because the version for the build will be automatically fetched from git.
   url "https://github.com/kubescape/kubescape.git",
-      tag:      "v4.0.21",
-      revision: "42df4e161a97a8a0f4e656d45bba3d60cffb08f7"
+      tag:      "v4.0.23",
+      revision: "343cf6ad466cadaa1b004f7327feb90c3107c7ee"
   license "Apache-2.0"
   head "https://github.com/kubescape/kubescape.git", branch: "master"
 
