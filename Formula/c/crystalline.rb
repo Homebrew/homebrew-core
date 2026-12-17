@@ -29,6 +29,13 @@ class Crystalline < Formula
   end
 
   def install
+    # Exit at the end of input instead of retrying forever
+    # Remove when crystalline uses an `lsp` shard release with this fix
+    inreplace "lib/lsp/src/server.cr" do |s|
+      s.gsub! "content_length = uninitialized Int32", "content_length : Int32? = nil"
+      s.gsub! "break if (header = io.gets).nil?", "raise IO::EOFError.new if (header = io.gets).nil?"
+    end
+
     system "crystal", "build", "./src/crystalline.cr",
       "--release", "--no-debug",
       "-Dpreview_mt",
