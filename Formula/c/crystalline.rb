@@ -7,13 +7,13 @@ class Crystalline < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7222a00feaf105b7829922c2b64004253c05de89c1827c3a99ea72faa7714ec3"
-    sha256 arm64_golden_gate: "5d1b267aa150b0861e16323f7e77ff141546aabaa631b951a8215ff1265fe4ad"
-    sha256 arm64_tahoe:       "ac4becdc7a7232e0ccdeb03db13db3530c8cf52920c835574316fde46b102ec4"
-    sha256 arm64_sequoia:     "bbbfb855eaecc0fc7f6977e9ecf6cbbf3454d65885eaabe65a9adbf03027b76f"
-    sha256 arm64_linux:       "00cef19501f480b1b11f4d94c728762b5c8075d30171a7b0e3d86f7987ce5e15"
-    sha256 x86_64_linux:      "1fcbf4eae5e2e4f3ef37cd665a5fbfd576b8af74d823e17259f0ddba3e0295de"
+    rebuild 2
+    manifest_sha256 "f45f7e8f1ff88a8909f9f1d0d2df594c01ec7219d221953e9a57d8d82aed8e42"
+    sha256 arm64_golden_gate: "2a05e827574f07ab283178ee6688db5bdd79de5d58f1a6491f9b1c7e6d81fa2e"
+    sha256 arm64_tahoe:       "dc548f85712528c310d4ec001c4daf2d34cdbce4be2d7699c7ae7b5483d76513"
+    sha256 arm64_sequoia:     "45d7719e6fc29a1724970f36bfb7bddddd00d6294420b64eec9bbfad7c16c015"
+    sha256 arm64_linux:       "deb03d0e5761d4e6714e403223bfb5171799fe1c18664b06f66945c6753f85d6"
+    sha256 x86_64_linux:      "1896197fe1204605c8d28c2774c5178a2b18ebcb9f4df8d1e75fc9317a258c08"
   end
 
   depends_on "bdw-gc"
