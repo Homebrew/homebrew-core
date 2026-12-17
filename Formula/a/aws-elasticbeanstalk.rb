@@ -8,12 +8,12 @@ class AwsElasticbeanstalk < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "7fccde6cb7e465c1503cc18899d8ac0e59e4a791f3be9cae54ddb2aa504e4ad3"
-    sha256 cellar: :any, arm64_golden_gate: "b1fd7fa1e32ed06c407006f8de89263afa1b71576f8a821a2c19f00107d1cce3"
-    sha256 cellar: :any, arm64_tahoe:       "6d94e5e783d6cc5ea9d76fae3f19745585921c47ee0a0f8a695b09cad67ac875"
-    sha256 cellar: :any, arm64_sequoia:     "3a87b33cbd9b8d3ea8654530be6a694b70271f374dc535ff630fd1e26097647c"
-    sha256 cellar: :any, arm64_linux:       "defed460ca36b76b1cfd3da0c20169b7dba0466be1ed96b5ef3bc178c74d0b2d"
-    sha256 cellar: :any, x86_64_linux:      "5e38e3771a2d17c4af99df1628374e2b47dede2a3be4a12ce3da58224fce3083"
+    manifest_sha256 "03b35ec678838bc4c4f59030dc3d4badb8fcc32117f234afe7c1df6b5c245361"
+    sha256 cellar: :any, arm64_golden_gate: "d79054ac49c991f34be15ac3ec64e34991ed24976f7abfce7d8ac4997afe8f6d"
+    sha256 cellar: :any, arm64_tahoe:       "a2b4789d0cf13c1bf79e74db144b70ea29e47b8b0d65454c0c75f8cc8a4247f9"
+    sha256 cellar: :any, arm64_sequoia:     "f47e5774fd2e4dfa8877dbaf3a317d5ec974a7dc50ea7e305cff2497ca0402d1"
+    sha256 cellar: :any, arm64_linux:       "90c15edd29c01be665a4a5165329fe2301cc570d9180e10e7a164927571101a3"
+    sha256 cellar: :any, x86_64_linux:      "f2c4fc7b4abfaea4f9bd3e1ecbb82a3793f9ee80702f2776781fcd93add40b22"
   end
 
   # `pkgconf` and `rust` are for bcrypt
