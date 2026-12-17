@@ -7,8 +7,8 @@ class Annotsv < Formula
   head "https://github.com/lgmgeo/AnnotSV.git", branch: "master"
 
   bottle do
-    manifest_sha256 "6706dc7c167f7b651e8139b029c46bae8216478487a7885d16451f82fe6ce892"
-    sha256 cellar: :any_skip_relocation, all: "bf5a6441920e56fe816839ddf1f85dd51d97fa701bb3c14712b23209ffd0dc61"
+    manifest_sha256 "c0585172d869f451f5e1616789c69136cf60b9229c1e14081195025114b1ce01"
+    sha256 cellar: :any_skip_relocation, all: "e7d5c087843f46ee41a1e8c754c25e1661060bda0d74c38646a1e0f9add658e1"
   end
 
   depends_on "bcftools"
