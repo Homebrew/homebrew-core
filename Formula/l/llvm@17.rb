@@ -62,6 +62,8 @@ class LlvmAT17 < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     # The clang bindings need a little help finding our libclang.
     inreplace "clang/bindings/python/clang/cindex.py",
