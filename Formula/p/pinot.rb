@@ -1,15 +1,15 @@
 class Pinot < Formula
   desc "Realtime distributed OLAP datastore"
   homepage "https://pinot.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=pinot/apache-pinot-1.6.0/apache-pinot-1.6.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/pinot/apache-pinot-1.6.0/apache-pinot-1.6.0-bin.tar.gz"
-  sha256 "44699a305190007a0de30645f295a408d365275bf1aec3294ca9a54249df03b3"
+  url "https://www.apache.org/dyn/closer.lua?path=pinot/apache-pinot-1.6.1/apache-pinot-1.6.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/pinot/apache-pinot-1.6.1/apache-pinot-1.6.1-bin.tar.gz"
+  sha256 "7f9ff5964ef7469a05396cb208cc7c5acf1f2c460de4d5c6311348e5b9d2d2bf"
   license "Apache-2.0"
   head "https://github.com/apache/pinot.git", branch: "master"
 
   bottle do
-    manifest_sha256 "24d87da51da2d6359a9cdb275f0dec7225428c2240ce16ebb79a5bc280c547df"
-    sha256 cellar: :any_skip_relocation, all: "6357ed9ee896909e0618d8a04032a0f84a163b180bf4d77e606376072ca1ca2c"
+    manifest_sha256 "beb0d3112b3398d3b99a73f9a326ac317767612773ecc8aec9c8801cbbb74cc8"
+    sha256 cellar: :any_skip_relocation, all: "367a8d255debbc1583ae4390ac04accf38de266b684f3ee119c3ec49339c0d59"
   end
 
   depends_on "openjdk@25"
