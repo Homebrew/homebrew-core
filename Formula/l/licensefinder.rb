@@ -1,13 +1,9 @@
 class Licensefinder < Formula
   desc "Find licenses for your project's dependencies"
-  homepage "https://github.com/pivotal/LicenseFinder"
-  # pull from git tag as gemspec uses `git ls-files`
-  # For versions following v7.1.0, may be able to remove 4cac18e5 patch.
-  url "https://github.com/pivotal/LicenseFinder.git",
-      tag:      "v7.2.1",
-      revision: "00b04cb91e8ec9021c939ccfceb69d4047f4c8ca"
+  homepage "https://github.com/sparklemotion/license_finder"
+  url "https://rubygems.org/downloads/license_finder-7.2.3.gem"
+  sha256 "93e56f5cc1e2fbb2eb6da8d70415f706b580854ecf065a0f46f7f88b71de7c93"
   license "MIT"
-  revision 1
 
   bottle do
     manifest_sha256 "dcb43e69c738c59fed3d0d210b0775a053c5435f4627ccc456c7c1a90def9dcd"
@@ -22,24 +18,67 @@ class Licensefinder < Formula
 
   depends_on "ruby"
 
-  # Ruby 3.3 introduced changes that mean we now need to manually require
-  # racc. See https://bugs.ruby-lang.org/issues/19702 for details.
-  # LicenseFinder versions after v7.1.0 may address this requirement.
-  patch do
-    url "https://github.com/pivotal/LicenseFinder/commit/4cac18e5c7a48f72700b8de4db97d3150637a20d.patch?full_index=1"
-    sha256 "7a7a9b201cd34a5f868901841ba5f144f0e75580664c8ec024792449348f5875"
-    type :unofficial
-    resolves "https://github.com/pivotal/LicenseFinder/pull/1013"
+  # List with `gem install --cooldown 1 --explain license_finder -v #{version}`
+  resource "bundler" do
+    url "https://rubygems.org/downloads/bundler-4.1.0.gem"
+    sha256 "d7b7a797b988e544a0677a9c6ed78146f2f63d05ae1af8bc7d9426cf88b46377"
   end
 
-  # The logger gem was removed from the stdlib in Ruby 4.0.0.
-  # Project has had no commits since May 2024, so we patch the gemspec to add it as a dependency.
-  patch :DATA
+  resource "csv" do
+    url "https://rubygems.org/downloads/csv-3.3.5.gem"
+    sha256 "6e5134ac3383ef728b7f02725d9872934f523cb40b961479f69cf3afa6c8e73f"
+  end
+
+  resource "logger" do
+    url "https://rubygems.org/downloads/logger-1.7.0.gem"
+    sha256 "196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203"
+  end
+
+  resource "racc" do
+    url "https://rubygems.org/downloads/racc-1.8.1.gem"
+    sha256 "4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f"
+  end
+
+  resource "rexml" do
+    url "https://rubygems.org/downloads/rexml-3.4.4.gem"
+    sha256 "19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142"
+  end
+
+  resource "rubyzip" do
+    url "https://rubygems.org/downloads/rubyzip-3.7.1.gem"
+    sha256 "483aa0f698822a290c0edf2aee6f41bc80870878cb5cd74af03b48d006c85e9e"
+  end
+
+  resource "thor" do
+    url "https://rubygems.org/downloads/thor-1.5.0.gem"
+    sha256 "e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73"
+  end
+
+  resource "tomlrb" do
+    url "https://rubygems.org/downloads/tomlrb-2.0.5.gem"
+    sha256 "6e9a5e70a94a723842e770fcd14c49867703500d07cd03ebb6c343138a7b4477"
+  end
+
+  resource "with_env" do
+    url "https://rubygems.org/downloads/with_env-1.1.0.gem"
+    sha256 "50b3e4f0a6cda8f90d8a6bd87a6261f6c381429abafb161c4c69ad4a0cd0b6e4"
+  end
+
+  resource "xml-simple" do
+    url "https://rubygems.org/downloads/xml-simple-1.1.9.gem"
+    sha256 "d21131e519c86f1a5bc2b6d2d57d46e6998e47f18ed249b25cad86433dbd695d"
+  end
+
+  allow_network_access! :test
 
   def install
     ENV["GEM_HOME"] = libexec
-    system "gem", "build", "license_finder.gemspec"
-    system "gem", "install", "license_finder-#{version}.gem"
+
+    resources.each do |r|
+      system "gem", "install", r.cached_download, "--ignore-dependencies", "--no-document", "--install-dir", libexec
+    end
+    system "gem", "install", "--ignore-dependencies", "license_finder-#{version}.gem"
+
     bin.install libexec/"bin/license_finder"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
   end
@@ -59,16 +98,3 @@ class Licensefinder < Formula
                   shell_output(bin/"license_finder", 1)
   end
 end
-__END__
-diff --git a/license_finder.gemspec b/license_finder.gemspec
-index 419a3a6d..62e40adc 100644
---- a/license_finder.gemspec
-+++ b/license_finder.gemspec
-@@ -45,6 +45,7 @@ Gem::Specification.new do |s|
-
-   s.add_dependency 'bundler'
-   s.add_dependency 'csv', '~> 3.2'
-+  s.add_dependency 'logger', '~> 1.6.4'
-   s.add_dependency 'rubyzip', '>=1', '<3'
-   s.add_dependency 'thor', '~> 1.2'
-   s.add_dependency 'tomlrb', '>= 1.3', '< 2.1'
