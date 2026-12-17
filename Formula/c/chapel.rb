@@ -11,12 +11,13 @@ class Chapel < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "594562c3702694eaf5d27027ad1e3d03e02680cb6b268958fc14acd003d50953"
-    sha256 arm64_golden_gate: "ed5c58dc8c45515cd39b22fa996b4deefaec33676f425bc7c539f90b323ff9e1"
-    sha256 arm64_tahoe:       "0f61be4ab8c4a66d938ae5b062fa2afd46e3db17563c2ca0dde235bfed0bd544"
-    sha256 arm64_sequoia:     "d0ee5da5a60d7d1e8aa289ae4316c5e2f91c13a63b48f7417426ff144ceadf7a"
-    sha256 arm64_linux:       "0c8af29cd7d2ddc6a5868d91a15eb2926a4c17e8909ea01a7bc1593a3ed837c9"
-    sha256 x86_64_linux:      "822b084e600c29c212114406d8d9ee8ff014dfd7e08805e6ea2fa936f4d52f11"
+    rebuild 1
+    manifest_sha256 "a92973d540c73b9e8578cff4d428a2f99e1955eff83eccdb008b2ce66b0a09e7"
+    sha256 arm64_golden_gate: "7be302075346bc3ab93eff0428fc93706b7538b12ba0ee1a04cff9508b85fb40"
+    sha256 arm64_tahoe:       "d803916ca1a1dcd747c4d38fd0cad7a86b89e8ddb2c3720ace354fb4b390929b"
+    sha256 arm64_sequoia:     "c408c34700757ca1250539a0c8cb548d602dd69ab3271129bc4f975e30b262b2"
+    sha256 arm64_linux:       "fa3639fbdd76d7ccdbb5138ebd428c4b0fa6473273d65c9c2b6d1853e42d6cab"
+    sha256 x86_64_linux:      "577b1102722896387396a3df7e53281cb0179259fdb8ba6857143827065c9a52"
   end
 
   depends_on "cmake"
