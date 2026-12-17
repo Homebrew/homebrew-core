@@ -13,12 +13,12 @@ class DartSass < Formula
   end
 
   bottle do
-    manifest_sha256 "130ce542435937dcbf155471d7ef58fec263ab711067b92981fc5d676e7edac0"
-    sha256 cellar: :any,                 arm64_golden_gate: "71dc8c5a557afeebcb2454642babbbe8d29d03031f4e0df1b37f269a90e08235"
-    sha256 cellar: :any,                 arm64_tahoe:       "3112f31eb61466a8eefd7727e5d110d157a3d0cdb4a849d5a9124eacdddda8c3"
-    sha256 cellar: :any,                 arm64_sequoia:     "99f2891731c430032ee6840d7a09ca35031e1656b1244b8e860d2fcddab5bd3e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "52a3757652c282a17c96d7737b613b70dc9b435b1526a18b9d8394689ad157bc"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4ec6a1c0f609c6a1213a0101defecc2cb12bb364a26232980a5e2438cd00262a"
+    manifest_sha256 "9ac4a2edd061d51e4bb4c3d1d46320b07975e5bf2e3765925be92e9004afac3c"
+    sha256 cellar: :any,                 arm64_golden_gate: "574fb942d3ef53e022e9b4243a6e8af3f64692c528b9e7510b7d871340f92975"
+    sha256 cellar: :any,                 arm64_tahoe:       "2db4e1726bbd20c4e8036a21c1a41c40bbbfadf0a5079e105d1bf894fd45f586"
+    sha256 cellar: :any,                 arm64_sequoia:     "39ddb9f52da4ded3b17da3414c6cfa128550db55d3bbd3d8c9025279d625b5d0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f164b13fcd3aca7635fd72466fb35a985dfe3115f59eea323146b5eb2cb95276"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "36ffad6af5dfd92067c79c8d04f7407cf4c067f4a956c022e6006e2cd2688ff7"
   end
 
   depends_on "buf" => :build
