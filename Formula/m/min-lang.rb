@@ -1,10 +1,9 @@
 class MinLang < Formula
   desc "Small but practical concatenative programming language and shell"
   homepage "https://min-lang.org"
-  url "https://git.sr.ht/~h3rald/min/archive/v0.48.1.tar.gz"
-  sha256 "baec4d176ff138fcf39784ad97a6a9125454a8d3ccb4db3e6ea59aa2d6716a45"
+  url "https://git.sr.ht/~h3rald/min/archive/v1.1.0.tar.gz"
+  sha256 "b4628f045b549f6fefc7c7d32a9d327bbb15030190ad0e1874f7b9f1b8e7a862"
   license "MIT"
-  revision 2
 
   livecheck do
     url :stable
@@ -38,8 +37,14 @@ class MinLang < Formula
   def install
     # Remove bundled libraries
     rm_r(["minpkg/vendor/openssl", "minpkg/vendor/pcre"])
-    inreplace_files = ["minpkg/lib/min_crypto.nim", "minpkg/lib/min_http.nim", "minpkg/lib/min_global.nim"]
-    inreplace inreplace_files, /passL: "-B?static /, 'passL: "'
+    inreplace "minpkg/core/regexutils.nim", 'passL: "-static ', 'passL: "'
+
+    # Link Homebrew OpenSSL in place of the vendored static libraries
+    inreplace "min.nims", 'fileExists(hostSslDir & "/libssl.a")', "true"
+    inreplace "minpkg/core/sslvendor.nim" do |s|
+      s.gsub! 'passL: "-static ', 'passL: "'
+      s.sub! "vendorRoot / osDir / archDir", "\"#{formula_opt_lib("openssl@4")}\""
+    end
 
     system "nimble", "build"
     bin.install "min"
