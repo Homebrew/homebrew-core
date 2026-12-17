@@ -19,6 +19,14 @@ class Flow < Formula
 
   conflicts_with "flow-cli", "flow-control", because: "both install `flow` binaries"
 
+  allow_network_access! :test
+
+  def fetch
+    # TODO: Try removing generate-lockfile in next release. cargo fails with current Cargo.lock.
+    system "cargo", "generate-lockfile", "--manifest-path", "rust_port/crates/flow_cli/Cargo.toml"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "rust_port/crates/flow_cli/Cargo.toml"
+  end
+
   def install
     ENV["RUSTC_BOOTSTRAP"] = "1"
     system "cargo", "install", *std_cargo_args(path: "rust_port/crates/flow_cli")
