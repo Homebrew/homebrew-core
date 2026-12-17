@@ -1,13 +1,17 @@
 class Cdk8s < Formula
   desc "Define k8s native apps and abstractions using object-oriented programming"
   homepage "https://cdk8s.io/"
-  url "https://registry.npmjs.org/cdk8s-cli/-/cdk8s-cli-2.207.95.tgz"
-  sha256 "4753153549734feae352fcc1efd66d87f3244d1633dd1ef1f631203f4dbf9649"
+  url "https://registry.npmjs.org/cdk8s-cli/-/cdk8s-cli-2.207.96.tgz"
+  sha256 "20df864f28e72f8264794c32da0ef6b4b6acb3c209488f82195247acf411d107"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "f4ea71a74103fb074e6056e317fff67087c6fdc9a5939893f268d8626a20c47a"
-    sha256 cellar: :any_skip_relocation, all: "3a331402d23e4e6ce504f5507698cbb4fcbd760694c2d18a0098350fd72458ae"
+    manifest_sha256 "796c676929cead217e9a2dca26ba7688b2493cbd7289e7367038d5c45b006ec0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3d4bea6e4e594cfe937d0a5a18e6f091acef35a438a27bd67356d0e66c683d93"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d4bea6e4e594cfe937d0a5a18e6f091acef35a438a27bd67356d0e66c683d93"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d4bea6e4e594cfe937d0a5a18e6f091acef35a438a27bd67356d0e66c683d93"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "af779d832db233d416122b51155fc908eed05f4788af496ca45ebf710e1b3637"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "af779d832db233d416122b51155fc908eed05f4788af496ca45ebf710e1b3637"
   end
 
   depends_on "node"
