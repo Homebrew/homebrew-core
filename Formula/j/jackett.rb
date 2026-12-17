@@ -7,12 +7,12 @@ class Jackett < Formula
   head "https://github.com/Jackett/Jackett.git", branch: "master"
 
   bottle do
-    manifest_sha256 "26e9880a6d21f9865f3c635498ad700cd5442273fe858d59625cbd6faedcdbb2"
-    sha256 cellar: :any, arm64_golden_gate: "70d782fc0c121ad29f6ea199d13d1f0bb3910c7d4e281779e2cf1b3838d499fd"
-    sha256 cellar: :any, arm64_tahoe:       "a52655972ce9034532d80bbd82687c88bc20235acbea0fe6ac71354ba8310146"
-    sha256 cellar: :any, arm64_sequoia:     "73932aefdde16c0d7d169ed31d4cc61b809838e826ecfc9b2ea2557b9c785d7a"
-    sha256 cellar: :any, arm64_linux:       "9821eb26ecb1161faa8efbf1490d9c2640958b91c1bd4e1d0f12ee1979e9a512"
-    sha256 cellar: :any, x86_64_linux:      "64085aaceed5b2c14dfbeb11433fc4cc8f8fbbf360fe459e66f93d47d2efeef7"
+    manifest_sha256 "79d617af1cbaf7c0586cebfc805c38f936d270206d05b1ad95db58449155a7f1"
+    sha256 cellar: :any, arm64_golden_gate: "874838d75f0db73deb1470da7c7358d34cac5cd109bf184fa966aeeb6674e91a"
+    sha256 cellar: :any, arm64_tahoe:       "d4f03e6301a2a08f45f117ff5fb2f4f2cff49466085160af9e8b3e5732a25ace"
+    sha256 cellar: :any, arm64_sequoia:     "867f847854d007be0242c4c5e14b782825e546f8b2969db6e4fd9d60c98e587a"
+    sha256 cellar: :any, arm64_linux:       "d09249a3d0dfe21d42576903bbc9c878fdd903acf681d136e87ad9d9498b10b0"
+    sha256 cellar: :any, x86_64_linux:      "42c210644e5737fdf6188916b0cb551d5f4062e41a55dac26259eb5227aeaf10"
   end
 
   depends_on "dotnet@10"
