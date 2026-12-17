@@ -1,8 +1,8 @@
 class Quantlib < Formula
   desc "Library for quantitative finance"
   homepage "https://www.quantlib.org/"
-  url "https://github.com/lballabio/QuantLib/releases/download/v1.44/QuantLib-1.44.tar.gz"
-  sha256 "34d7787a367404447f84be6942b19fd091f1e8e45a380d3f153e6cd8c4bb8ad8"
+  url "https://github.com/lballabio/QuantLib/releases/download/v1.44.1/QuantLib-1.44.1.tar.gz"
+  sha256 "ae17481c28c6e44b699419e19a0d03367500aa899b1fe164e3631d1f782591f7"
   license "BSD-3-Clause"
 
   bottle do
