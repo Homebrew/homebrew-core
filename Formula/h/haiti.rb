@@ -21,15 +21,34 @@ class Haiti < Formula
 
   uses_from_macos "llvm" # for libclang
 
+  # Backport dependency update commits to fix build after removal of yard fork.
+  # The diff is the Gemfile updates in following range (other changes are docs/dev):
+  # https://github.com/noraj/haiti/compare/v4.0.0...8dd7b467b5387f8022bf33d01c7e719a6afb45b0
+  patch do
+    file "Patches/haiti/4.0.0.diff"
+    type :backport
+  end
+
+  deny_network_access!
+
+  def fetch
+    ENV["BUNDLE_PATH"] = ".bundle"
+
+    system "bundle", "cache", "--no-install"
+
+    commonmarker = buildpath.glob("vendor/cache/commonmarker-*.gem").first
+    mktemp do
+      system "gem", "unpack", commonmarker
+      system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", commonmarker.basename(".gem")/"Cargo.toml"
+    end
+  end
+
   def install
-    ENV["BUNDLE_FORCE_RUBY_PLATFORM"] = "1"
-    ENV["BUNDLE_VERSION"] = "system" # Avoid installing Bundler into the keg
-    ENV["BUNDLE_WITHOUT"] = "development test"
     ENV["GEM_HOME"] = libexec
     ENV["RB_SYS_FORCE_INSTALL_RUST_TOOLCHAIN"] = "false" # Avoid installing rustup
 
     # commonmarker fails to build with parallel jobs
-    ENV.deparallelize { system "bundle", "install" }
+    ENV.deparallelize { system "bundle", "install", "--local" }
     system "gem", "build", "#{name}.gemspec"
     system "gem", "install", "--ignore-dependencies", "#{name}-hash-#{version}.gem"
 
