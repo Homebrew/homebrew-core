@@ -7,12 +7,12 @@ class Polaris < Formula
   head "https://github.com/FairwindsOps/polaris.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3ec6de218f4e6dc19d8c214aaf080c2d08af7ab7c9112e1c9ba9b1bb9c6dc800"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7b2bdc23aa7a864af0066ba57fbc09ae8f552e0b57d11a65ce21951d7e17a969"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4de59bfbcbb3851bc204fe6fdf0c84109be6abe52ac61e1c9dde68fed0608fc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc9fd150f8532073aaf4cc2d23ba8aed4c55db63c35dbd29e0e7381417d8c2af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "02dbb1f1788c6566427e0eac613700fda4e21c939a45c4aa4d277b77d59de61b"
-    sha256 cellar: :any,                 x86_64_linux:      "77b678d2cf7a90d59d93082c486adcb1ea837dcee04f3f620fa753c6c381e2fc"
+    manifest_sha256 "6dc493a51462b1183757dc159d3af7713fb63dc0a55a741b1320e76bc7bbbb72"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b1b6dab8647cb23fa18c72b8f24154f21eb44cfef737de661e063edc4cb25963"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c5880a14bfa4eabd306daf832e24fabc31666c5b6594784b30d9f12bcf3aaf8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c25c84ff57d714f04a603c10e4c2335149aee1a8de265f86e4e5d33353996595"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b429159b7c2e98db7191c9379acb36580159e4b2f7269328d4fa88205d20518f"
+    sha256 cellar: :any,                 x86_64_linux:      "b60ca407c5e8a9b787ef2df39f9fefd488c3bd9a6182c4d36af9922c2a170e5d"
   end
 
   depends_on "go" => :build
