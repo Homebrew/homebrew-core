@@ -6,14 +6,12 @@ class Licensefinder < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "dcb43e69c738c59fed3d0d210b0775a053c5435f4627ccc456c7c1a90def9dcd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cfbdef13adb23b2e6096441e61a793f57560d9162ba744f9bf2be58b52e96a12"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc612bca33980e0d1b2c51b001fc295934c7d23bec6ecd3e546294488bf384eb"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc612bca33980e0d1b2c51b001fc295934c7d23bec6ecd3e546294488bf384eb"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "bc612bca33980e0d1b2c51b001fc295934c7d23bec6ecd3e546294488bf384eb"
-    sha256 cellar: :any_skip_relocation, sonoma:            "bc612bca33980e0d1b2c51b001fc295934c7d23bec6ecd3e546294488bf384eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d19855c60c9c10d7332caa54afd4af6edf8d2238ca52ff7501b3dc0a9753c43e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d19855c60c9c10d7332caa54afd4af6edf8d2238ca52ff7501b3dc0a9753c43e"
+    manifest_sha256 "97e73ac911a1648e86be9c63674e3410c9cb18b512906dabb3175c6c9c0ea239"
+    sha256 cellar: :any, arm64_golden_gate: "dc83a0231473d7ae7841e320dddf37609e3c843643ef04c349cdb74a6975d4c5"
+    sha256 cellar: :any, arm64_tahoe:       "ab9bb89d42796ef6ac405933274e73bed8f8e40c911139beb6dadf2409a06feb"
+    sha256 cellar: :any, arm64_sequoia:     "a1ad1231441e41703d9aa34d3202878b24847193afe0bd8cda70fe57e353292a"
+    sha256 cellar: :any, arm64_linux:       "47e02d4a403f26c0187205dee41ed1e04135c2d5bedb97222a48289cb33a8379"
+    sha256 cellar: :any, x86_64_linux:      "8f9c85c384816ea8cbbde1489d0f4e5db1e9110f6a8822043097e2fbc7ef34bd"
   end
 
   depends_on "ruby"
