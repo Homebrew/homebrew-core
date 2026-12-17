@@ -21,6 +21,8 @@ class LinuxPam < Formula
   depends_on "libxcrypt"
   depends_on :linux
 
+  deny_network_access!
+
   def install
     system "meson", "setup", "build", "--sysconfdir=#{etc}", "-Dvendordir=#{pkgshare}/security",
 "-Dsecuredir=#{lib}/security", *std_meson_args
