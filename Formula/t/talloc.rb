@@ -1,8 +1,8 @@
 class Talloc < Formula
   desc "Hierarchical, reference-counted memory pool with destructors"
   homepage "https://talloc.samba.org/"
-  url "https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz"
-  sha256 "912afa237510ae542a7733998eb18a12bcda35ab6729c8e2ddb43e8d0ebab007"
+  url "https://www.samba.org/ftp/talloc/talloc-2.6.0.tar.gz"
+  sha256 "26e4cfaaf37ef924b453079fcc08ef5deb612caf6579b11fe29ebedd6f60d93d"
   license "GPL-3.0-or-later"
   compatibility_version 1
 
