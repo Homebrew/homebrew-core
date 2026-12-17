@@ -31,12 +31,24 @@ class Influxdb < Formula
 
   uses_from_macos "bzip2"
 
+  allow_network_access! :test
+
+  def fetch
+    # Remove local development overrides which isn't used in upstream CI
+    rm ".cargo/config.toml"
+
+    system "cargo", "fetch", *std_cargo_fetch_args
+
+    # We build iox_query_udf now as it needs to fetch a WASM binary.
+    # TODO: consider building from source. This may require patching build.rs
+    # See https://github.com/influxdata/influxdb/blob/main/core/iox_query_udf/build.rs
+    cargo_args = std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
+    system "cargo", "build", "--package", "iox_query_udf", "--release", *cargo_args
+  end
+
   def install
     ENV["PYO3_PYTHON"] = python3
     ENV["PYTHON_SYS_EXECUTABLE"] = python3
-
-    # Remove local development overrides which isn't used in upstream CI
-    rm ".cargo/config.toml"
 
     # Work around SIGKILL on arm64 linux runner from fat LTO
     github_arm64_linux = OS.linux? && Hardware::CPU.arm? &&
