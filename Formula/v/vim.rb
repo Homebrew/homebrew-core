@@ -5,6 +5,7 @@ class Vim < Formula
   url "https://github.com/vim/vim/archive/refs/tags/v9.2.1536.tar.gz"
   sha256 "09da98db231b37235f0f87c275d6dab18912c681e96848c56564374eb56ca6b0"
   license "Vim"
+  revision 1
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
 
@@ -31,10 +32,12 @@ class Vim < Formula
 
   depends_on "gettext" => :build
   depends_on "lua" => [:build, :test]
+  depends_on "pkgconf" => :build
   depends_on "python@3.15" => [:build, :test]
   depends_on "ruby" => [:build, :test]
   depends_on "libsodium"
   depends_on "ncurses"
+  depends_on "pixman"
 
   uses_from_macos "perl" => [:build, :test]
 
@@ -76,6 +79,7 @@ class Vim < Formula
                           "--with-compiledby=Homebrew",
                           "--enable-cscope",
                           "--enable-terminal",
+                          "--enable-pixman",
                           "--enable-perlinterp#{perl_linkage}",
                           "--enable-python3interp=dynamic",
                           "--enable-rubyinterp=dynamic",
@@ -106,7 +110,10 @@ class Vim < Formula
     VIM
     system bin/"vim", "-T", "dumb", "-s", "commands.vim", "test.txt"
     assert_equal "hello perl\nhello ruby\nhello python3\nhello lua", File.read("test.txt").chomp
-    assert_match "+gettext", shell_output("#{bin}/vim --version")
-    assert_match "+sodium", shell_output("#{bin}/vim --version")
+    features = shell_output("#{bin}/vim --version").split
+    assert_includes features, "+gettext"
+    assert_includes features, "+image"
+    assert_includes features, "+image_popup"
+    assert_includes features, "+sodium"
   end
 end
