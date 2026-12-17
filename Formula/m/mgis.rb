@@ -7,13 +7,12 @@ class Mgis < Formula
   head "https://github.com/thelfer/MFrontGenericInterfaceSupport.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "dbc52013dff34ad4282d36d2c2c5b210789dcd183442308acbe0fb1fa5c50884"
-    sha256 cellar: :any, arm64_golden_gate: "93d3ad11a8a7be016d96188709fb77aae71e09945fddae2cd922115340c32b2f"
-    sha256 cellar: :any, arm64_tahoe:       "65d74f15dc392729d425774c8af8a30aaa280cc8ec6551eef21420f8c5cf95a1"
-    sha256 cellar: :any, arm64_sequoia:     "0e87d8c6178fa5ee20cdf9da93d7fccea5fb2fe808dd9bae82ba2a40a30c21cd"
-    sha256 cellar: :any, arm64_linux:       "1c868d1e538b72f95071c4709a79a5013cd52d4beea84b6db772bce16a3b290c"
-    sha256 cellar: :any, x86_64_linux:      "b44db19b511f7af1ffda2216cbc932320ec52997b78939218ea947d77c13184e"
+    manifest_sha256 "90cafbcbdc7c8aec72485a22aaa8ad48616a663ed93eca888013d6a37ebb4a44"
+    sha256 cellar: :any, arm64_golden_gate: "dcfb55faed6dee10fccebc9f17b8f8ccfb18a16203528631170482fe460f6cd2"
+    sha256 cellar: :any, arm64_tahoe:       "6558fd11704faa082976d8d9a7a5eaa7f09a1262d48919144d3d68d864e6ebec"
+    sha256 cellar: :any, arm64_sequoia:     "7b230d22e07b98b3903324c77380606a7258f3fb3f36d66149b0377580dea177"
+    sha256 cellar: :any, arm64_linux:       "17b5f015a75b4ed3d9e997c7a17c2a6dfa24712c01c2c7e47b93acc65a7225d1"
+    sha256 cellar: :any, x86_64_linux:      "64f5f80f0dde47590f0d2d0263a382cb5c781d05f2c0bcd033a7a3f0ea3851b9"
   end
 
   depends_on "cmake" => :build
