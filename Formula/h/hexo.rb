@@ -13,6 +13,8 @@ class Hexo < Formula
 
   depends_on "node"
 
+  allow_network_access!
+
   def install
     mkdir_p libexec/"lib"
     system "npm", "install", *std_npm_args(ignore_scripts: false)
