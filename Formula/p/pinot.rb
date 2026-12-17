@@ -8,8 +8,8 @@ class Pinot < Formula
   head "https://github.com/apache/pinot.git", branch: "master"
 
   bottle do
-    manifest_sha256 "24d87da51da2d6359a9cdb275f0dec7225428c2240ce16ebb79a5bc280c547df"
-    sha256 cellar: :any_skip_relocation, all: "6357ed9ee896909e0618d8a04032a0f84a163b180bf4d77e606376072ca1ca2c"
+    manifest_sha256 "beb0d3112b3398d3b99a73f9a326ac317767612773ecc8aec9c8801cbbb74cc8"
+    sha256 cellar: :any_skip_relocation, all: "367a8d255debbc1583ae4390ac04accf38de266b684f3ee119c3ec49339c0d59"
   end
 
   depends_on "openjdk@25"
