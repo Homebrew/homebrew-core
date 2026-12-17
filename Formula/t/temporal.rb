@@ -1,8 +1,8 @@
 class Temporal < Formula
   desc "Command-line interface for running and interacting with Temporal Server and UI"
   homepage "https://temporal.io/"
-  url "https://github.com/temporalio/cli/archive/refs/tags/v1.10.2.tar.gz"
-  sha256 "1a38774bbecd369c82d569b0a56792e022b6b11da75342795bbb119a891c1762"
+  url "https://github.com/temporalio/cli/archive/refs/tags/v1.11.0.tar.gz"
+  sha256 "f0995f07850bb44a0dff6617557753f8198ff4357969fc190e5f4c726315f4b6"
   license "MIT"
   head "https://github.com/temporalio/cli.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Temporal < Formula
   end
 
   bottle do
-    manifest_sha256 "3da1b15a665349ece4b09d3baf600acb7357005fda4e4beb791ac3f39660c55c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b07df8554aca05e2ba75535e4e7fbbe55ef4dba7e7c474fcaf751d1db5250066"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c6ca8004dcb61418c7e289c4d99fe1cb66d9b9658166416b1059a2b8ba0346fd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "689b6e0271c47cb3217b1d4f4d0b9f40873cebc30a21af9144959dee9a8fe923"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bce673627cc602fb7464d7042e19b232014a3b4cb064b0fb4d8e0f027b664757"
-    sha256 cellar: :any,                 x86_64_linux:      "8f119495d927a882d4998ef94dd86067eb737794231f63e53f9f99d0a9d29986"
+    manifest_sha256 "21796a22aac1fb83550cc6bac92015161f9042e4a9d4d99bd0e31511ef156830"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96e570a422092737d91ff3df2f068e8bb0759a82ea72b5760479e868f5e83487"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c802767659726211294dc75ad24d190d6a4c425aac46c06569a0ce08d930c6d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d4cbf8a03e23f3d376b808779f1594184c10261a2dcc66a6703d9f0dff8db3c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "56e23e6abf65bb26e48c07ebce62644afc4489d16ea8abba4a1fb730cd40b7c5"
+    sha256 cellar: :any,                 x86_64_linux:      "87f686ca19453fc4914e67eb35d83e74567d7105cdc43e47f2ca285671403796"
   end
 
   depends_on "go" => :build
