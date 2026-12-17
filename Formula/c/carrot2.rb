@@ -32,6 +32,9 @@ class Carrot2 < Formula
     end
   end
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
+
   def install
     # Make possible to build the formula with the latest available in Homebrew gradle
     inreplace "gradle/wrapper/gradle-wrapper.properties", "gradle-9.3.1", "gradle-#{Formula["gradle"].version}"
