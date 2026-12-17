@@ -8,12 +8,12 @@ class Dxpy < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a6f34bb2556ac77f9930b471da3ca5131439db46ddea9a285e17b48ddbf9b518"
-    sha256 cellar: :any, arm64_golden_gate: "07e2b2c612a01a21351bac3aab41e72ec7322ab0344c199949da369ea64bcf45"
-    sha256 cellar: :any, arm64_tahoe:       "f0f8e7833002e43ad7b790defe14e7f229cbcbfcd6368bed09952add715beb3a"
-    sha256 cellar: :any, arm64_sequoia:     "af6d1aa8ee1bf87159e0c93cf4e6e50cd11389b1d03ff758be179030ba79a35a"
-    sha256 cellar: :any, arm64_linux:       "5b09eddac3c31c6acd99dfe800a67df37245ac409a96f5a9962d7d3af0e98d62"
-    sha256 cellar: :any, x86_64_linux:      "8f35ebe617662d40be456018d4b394d644041064cb032b9caa8607a2673b22a5"
+    manifest_sha256 "ed5990efc941079bf17524177cbeed0b6151c4c49670f37b575ba3380b82f324"
+    sha256 cellar: :any, arm64_golden_gate: "7dcb4d1ad80817da2c55f7b4edb6a07ffaea77944f3af48e85e8da9aa163acb3"
+    sha256 cellar: :any, arm64_tahoe:       "3f318f29cd101c3e803333b6cc70d5dc284bbe66424e75099506cca6659656b0"
+    sha256 cellar: :any, arm64_sequoia:     "aee2f3de63261db3da8535121c3a11c0868a81ac4f4845d62a9b52bc5af537de"
+    sha256 cellar: :any, arm64_linux:       "7e205c47a873352884788e7192daadf45cb8f4673f89122524226031c1c56b9d"
+    sha256 cellar: :any, x86_64_linux:      "25451965b514b0de651fb8e3461e3efbae207fa6149dfe80d32f59cceeac3d42"
   end
 
   depends_on "aws-c-auth"
