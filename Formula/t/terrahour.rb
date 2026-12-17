@@ -8,6 +8,11 @@ class Terrahour < Formula
   license "MIT"
   head "https://github.com/ACoci86/terrahour.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "4c6e162baf26a8231400dec7a8a478c85a37b34ebfb3da535f416180108cbb99"
+    sha256 cellar: :any_skip_relocation, all: "09411bcfb964c33ef384addabb584dcb26238ca557e37273157dc9bc9067f7cf"
+  end
+
   depends_on "python@3.15"
 
   allow_network_access! :build
