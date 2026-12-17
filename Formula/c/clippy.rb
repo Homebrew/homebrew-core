@@ -6,10 +6,10 @@ class Clippy < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "6ce3203e79561d18c667a3e81e21adc1b1db6763c2e63ff460e8d5f10670b820"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "558790bfac2fcb06eec68a9c40a78c5f46baf88b33c932d127395304e3abef1b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41dbce57d68b3d0ff92712bece4d6144a50799d00da64c0e9e39b9925c89d323"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a309d0114fd40534720f5697b0c115940f99cff7b1213c488c4c846b1698caef"
+    manifest_sha256 "e45a1e2bc0520f0f48f5426606e91d875a05a206fdc98da4e7775515b97679d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55d577887cffb1857dddd6399f4a17cd0713d0adeb42e0cfcb70832c602adcf6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e27e3baeb0fc3b1e2b221789983feda9f95d0a1b3102863a80b665ed381f3b36"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "734ac21f48d8870dfaedfc8a8a24efc41ec12fc1d38c8c59ed862931259cc958"
   end
 
   depends_on "go" => :build
