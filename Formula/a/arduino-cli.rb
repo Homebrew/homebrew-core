@@ -12,12 +12,12 @@ class ArduinoCli < Formula
   end
 
   bottle do
-    manifest_sha256 "0c1ed8ed82f8a47ac2ba3d1b68cec886dcc375ac29956ca6c339c2a1408249ad"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7414060afe50509dffdd50f3f83f8020983fa335170a2e8f740cadbc8f43b551"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a39ed700252fd746ae57aacc6ebbd51abf4f2493483f169e5995dc50425ccb8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d344cca1ac9b903b1a6e7ebb0d5dc0b0eb11f8fb4c39dc0149d9dbe6b12136c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cfeda7b7926fa21ccca6b27c4937944db876ed6023e36ea504eb84ceb0221c98"
-    sha256 cellar: :any,                 x86_64_linux:      "856e2730f80a3d04790ff9b98c8b7d4d5994924c310600f86039223dbcad8b28"
+    manifest_sha256 "7f0d69542bd429e655ab697f4bdaba0a9ab8101bbf9eb8a444e88e9f6e96b6f4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ff18db645048250d1a304edb6e2522969be6e7cba49570964294a17754b5724"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0393afdaf4386023aa32a9b0b9cc0bcb42fd122bf96a25d1433ac21fb5b20d65"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9a6a3464ce2594502e8dcc77e6dc937eb1677e089486cca272f6039897b3613"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b68f972c2b113c284b1253e28993ebd04ea10e371695dc631f6b344d16efe48"
+    sha256 cellar: :any,                 x86_64_linux:      "1b35173701be93fc6891f18cdd6483667efddc1bea256f37c3f856889fb5988e"
   end
 
   depends_on "go" => :build
