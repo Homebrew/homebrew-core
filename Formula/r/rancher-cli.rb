@@ -15,12 +15,12 @@ class RancherCli < Formula
   end
 
   bottle do
-    manifest_sha256 "bd1bc8be8a3eada88eb8f51675ceadf482daa552cf24ff1d7a1777507f72106e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8695443bbc69ed2c845e543c012a9370007a1a74eafb830bce08163f9e8c05c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ede956e6e6acf0159831d6aa1ee9ecba36b3bdb0a922caaec55c4a3447f3b86c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "80a298d2eb207c77aa794e6def2901bb79d97ebe6203b25dd4d8fc3cd2d4ed07"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b0ed1222b91c24f92f3307255d117c71391e6e79107f7a91fd8e27ddc0847b93"
-    sha256 cellar: :any,                 x86_64_linux:      "76ea639b88d93e781f1b0b19dc2bedb7f1dbda044ee680c8a52dc17b6b5200bf"
+    manifest_sha256 "69b5f770a70aeb3d7e8d14324e46f19b78eaee025211b40d0834a77ce974544c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3b6a871e3123537ecf8f29ebc9b209fb155bbf83d1cb9991ffb70eecdc1249cb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a06706f840837f95b0273f0b3848b1ec827abd60cd5a91d548481da098f0677d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "adff47c18271424648fa9a461a35e3c4a0b7d383291e7ea18d5f011d1c6ad19f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b489f768975d5b72c53671b740de4acaf49df014c9daa58b8011b3018769e1b2"
+    sha256 cellar: :any,                 x86_64_linux:      "f67b9a1b2ba757a11c45f9a9d773d7529f6b808c6250f7df2a50f13bc8449314"
   end
 
   depends_on "go" => :build
