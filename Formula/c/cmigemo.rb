@@ -1,16 +1,13 @@
 class Cmigemo < Formula
   desc "Migemo is a tool that supports Japanese incremental search with Romaji"
   homepage "https://www.kaoriya.net/software/cmigemo"
-  license "MIT"
-  head "https://github.com/koron/cmigemo.git", branch: "main"
-
-  stable do
-    url "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/cmigemo/cmigemo-default-src-20110227.zip"
-    sha256 "4aa759b2e055ef3c3fbeb9e92f7f0aacc1fd1f8602fdd2f122719793ee14414c"
-
-    # Patch per discussion at: https://github.com/Homebrew/legacy-homebrew/pull/7005
-    patch :DATA
-  end
+  url "https://github.com/koron/cmigemo/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "5b7c1661c7453844b4f1a316d1441477b3c898dae1feaf8db95fba4ca2d02e8e"
+  license all_of: [
+    "MIT",
+    "GPL-2.0-or-later", # SKK-JISYO.L
+  ]
+  version_scheme 1
 
   bottle do
     manifest_sha256 "97f1df4eeafeca773615cd1918d59073648c6671def53ccd6591a51553501dc8"
@@ -29,21 +26,38 @@ class Cmigemo < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "3551bebcc00f059d5acf9e60c4e757596c4c8349cb2870a00fcfdb75aa079db1"
   end
 
-  depends_on "nkf" => :build
+  head do
+    url "https://github.com/koron/cmigemo.git", branch: "main"
+    depends_on "zstd"
+  end
+
+  depends_on "cmake" => :build
+
+  uses_from_macos "perl" => :build
+
+  # Build script downloads https://skk-dev.github.io/dict/SKK-JISYO.L.gz but it
+  # is unversioned so using the file from corresponding GitHub repository
+  resource "SKK-JISYO.L" do
+    url "https://raw.githubusercontent.com/skk-dev/dict/92805b63e10b16fc3724d8ec5e0e0977a91dc136/SKK-JISYO.L.gz"
+    version "92805b63e10b16fc3724d8ec5e0e0977a91dc136"
+    sha256 "4236e1ae2ba667520922fc5aa406f77d8e30f3590421d34f41f46af641bb48aa"
+
+    livecheck do
+      url "https://api.github.com/repos/skk-dev/dict/branches/gh-pages"
+      strategy :json do |json|
+        json.dig("commit", "sha")
+      end
+    end
+  end
+
+  deny_network_access!
 
   def install
-    chmod 0755, "./configure"
-    system "./configure", *std_configure_args
-    os = if OS.mac?
-      "osx"
-    else
-      "gcc"
-    end
-    system "make", os
-    ENV.deparallelize # Install can fail on multi-core machines unless serialized
-    system "make", "#{os}-dict"
-    system "make", "-C", "dict", "utf-8" if build.stable?
-    system "make", "#{os}-install"
+    (buildpath/"build/dict").install resource("SKK-JISYO.L")
+
+    system "cmake", "-S", ".", "-B", "build", "-DCMAKE_INSTALL_RPATH=#{rpath}", *std_cmake_args
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
   end
 
   def caveats
@@ -54,20 +68,8 @@ class Cmigemo < Formula
   end
 
   test do
-    output = pipe_output("#{bin}/cmigemo -q -d #{share}/migemo/utf-8/migemo-dict", "kaki\n", 0)
+    output = pipe_output("#{bin}/cmigemo -q -d #{pkgshare}/utf-8/migemo-dict", "kaki\n", 0)
     assert_match "かき", output
     assert_match "カキ", output
   end
 end
-
-__END__
---- a/src/wordbuf.c	2011-08-15 02:57:05.000000000 +0900
-+++ b/src/wordbuf.c	2011-08-15 02:57:17.000000000 +0900
-@@ -9,6 +9,7 @@
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <limits.h>
- #include "wordbuf.h"
-
- #define WORDLEN_DEF 64
