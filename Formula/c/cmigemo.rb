@@ -10,20 +10,12 @@ class Cmigemo < Formula
   version_scheme 1
 
   bottle do
-    manifest_sha256 "97f1df4eeafeca773615cd1918d59073648c6671def53ccd6591a51553501dc8"
-    sha256 cellar: :any,                 arm64_golden_gate: "457d81dd9101c789a5844edb826b1665fb39ccbf780a4ca6572b1c0b0910da23"
-    sha256 cellar: :any,                 arm64_tahoe:       "b8bf233fe044c8a2bd5bc24fc9bf11eed7aeb0464f67bd7d7ad48f6d9e8edbbf"
-    sha256 cellar: :any,                 arm64_sequoia:     "68bc0630d1414e71d16c8a0f39add12897a7f874119a8eeae19e44f28df8706c"
-    sha256 cellar: :any,                 arm64_sonoma:      "f5e1a00386582c24b8b0659a907f9f92a52aa22a428d054969d180f43d2a340a"
-    sha256 cellar: :any,                 arm64_ventura:     "4da77419c2e50f2a97340f7d6ad6a125895c46ed40900ba6c60ffb73256185c3"
-    sha256 cellar: :any,                 arm64_monterey:    "772f9659f6828e8404a849a9f52accab024a59e012d7b1c671a47facf7afdead"
-    sha256 cellar: :any,                 arm64_big_sur:     "231afa328130c08c9ae6429cedbd5221633dca46fa478477f5ff441ec6c1ff8a"
-    sha256 cellar: :any,                 sonoma:            "98d5b0ab1db6fa4d3ce9aea1932b88cf9dd973e1130a0fe1a5803bfd69fa8012"
-    sha256 cellar: :any,                 ventura:           "20da1760b82a2a4b9857dbddc20f48ea095f655df971cf06d3dcfa9abc2932d5"
-    sha256 cellar: :any,                 monterey:          "19cbf239012e58e7d04dafdf6b10b52f46331f1db420343d7a51331f98b86395"
-    sha256 cellar: :any,                 big_sur:           "a113cec93a42734d9751b9199f7aef92d77649d7921128f9f04d83260dd0effb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6b4c7d33ec77482edaa20121f9060c0661de32d941565e67da798e5adc37b8c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "3551bebcc00f059d5acf9e60c4e757596c4c8349cb2870a00fcfdb75aa079db1"
+    manifest_sha256 "39a59f736166a379fbcbcb5492b990690cbf54c97cfd77c4ae34daada1133f74"
+    sha256 arm64_golden_gate: "047792f30bd975d5d307e19efae9283f34dccca17bb4df35855a4b6ab3bee506"
+    sha256 arm64_tahoe:       "6712e53f97f4dc6171a0b1571116f707d8dc3ba6052531066527dab4a1c2c6a6"
+    sha256 arm64_sequoia:     "4b2e8a8e4b7afab0e20f9624e8271a93dbb01fa36b16f2271a50568763f914ac"
+    sha256 arm64_linux:       "1238aa5126124529e02d80588aaf19aeaab1b2c7192f687fd9f3166e3806402f"
+    sha256 x86_64_linux:      "43e7aac495587ab3cba8adff007e6a641dd9bfb6a29175465a1b8d2e57eb0741"
   end
 
   head do
