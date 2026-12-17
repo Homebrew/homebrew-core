@@ -12,12 +12,12 @@ class Regal < Formula
   end
 
   bottle do
-    manifest_sha256 "1224535e4dd57c78016ba9a5ac14a357e2ace6e6e9e245537da545301f711f9e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b62c1d88ad24042ef9c287778efc2a06c11408913e61c060ffc05ead5da6731"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b62c1d88ad24042ef9c287778efc2a06c11408913e61c060ffc05ead5da6731"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b62c1d88ad24042ef9c287778efc2a06c11408913e61c060ffc05ead5da6731"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a36d61453505489408de35a841f03fe6f4511ad6705e35e1518636cb78d97b3"
-    sha256 cellar: :any,                 x86_64_linux:      "7ca0a7c15df35c114483a97a55aa65c451661a6575e6897a82e1e468e8f6e413"
+    manifest_sha256 "d700a2e2e126f297ec1a5d94ab10a32310f710191c2fd2ae79bdbfea0e9e47a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a8f16c116e876421e8035d98df307d28f42775f67da816d1a877a5200b4a5d67"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2eda6e6ed5c546b93ad43859d575a8b919af0c39c79c0abc81b3f64e7e40f582"
+    sha256 cellar: :any,                 x86_64_linux:      "52846cec1674e8c3865b8512649c47b615e242b884631fdf876d39458adf5f1e"
   end
 
   depends_on "go" => :build
