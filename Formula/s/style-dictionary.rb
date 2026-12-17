@@ -6,8 +6,8 @@ class StyleDictionary < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "906bf6b43c699c9f9fe6b79fca8c39f31185d590e1d02e813d7794452197467c"
-    sha256 cellar: :any_skip_relocation, all: "1c12a49bd91dd3dddcbb4f44bac9507dcfab81ebf8a144c44277bf500343cf42"
+    manifest_sha256 "bc0ed0036562c76d4505efa1c709fe9d9ea53d53aeadcca43b75100b3a04f7ac"
+    sha256 cellar: :any_skip_relocation, all: "a12ba61827de0772ba530a0e977dc6bc0bb3a3c2a1f0e32adbe31e6d1e75afa5"
   end
 
   depends_on "node"
