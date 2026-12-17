@@ -1,18 +1,18 @@
 class Meow < Formula
   desc "High-performance, rule-based tunneling proxy kernel"
   homepage "https://meow-rs.github.io/meow-rs/"
-  url "https://github.com/meow-rs/meow-rs/archive/refs/tags/v0.31.3.tar.gz"
-  sha256 "313933e836445f22776abe667e7f6edc81ed28f66dcc2e324c3e0185288b8560"
+  url "https://github.com/meow-rs/meow-rs/archive/refs/tags/v0.32.0.tar.gz"
+  sha256 "f7ef0621ec0601bb95f8fcc003538126388884211bc2a5f9188f3e72819b608f"
   license "MIT"
   head "https://github.com/meow-rs/meow-rs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c29e88c3cb2532498b826ddb67f3b2c822185a278bd36a5887fa1e34cd76aee3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f6ae111b5ec6f6ef26f6afc469efacdcf74be8e6a8b64cbdf085620e14ab132a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ccbe4164da0a0162b62ef2cdc4c26a2d29bb5914412f9877f3a6e263e5f3b0b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "13510f7c97fb3fe32322e3c56d2d8efffb9ee37411024cdb07150be6fe3d40ae"
-    sha256 cellar: :any,                 arm64_linux:       "5b6d806639f3fc237beeb6110d8948e2d34fa03532bf27ae8cd31e5a491b8053"
-    sha256 cellar: :any,                 x86_64_linux:      "232228a0d109568e496aab29ac7a1902e025392dbf2b18ea2cb7b4ea7fa99834"
+    manifest_sha256 "c093a8a87ac5002b50d8dcd969cc03f46b1031375365e13fb4b4831d50af59e1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0ee2e7606d621ac174bdefa0fe1c437c2da6dd21b2a026d9d66527fa0f24f33"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05154016df6de6b3d8b574666b89c013f68195711928d07022340b0858561a9f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "179436448e207a19f872cc82b1620be2485f76c773e108d5577f85e828c5769f"
+    sha256 cellar: :any,                 arm64_linux:       "557b184adaa251274043dfec1a834b1543af84cb8ab79b1a40a830c805501097"
+    sha256 cellar: :any,                 x86_64_linux:      "f8fdb8eeda8b59cd90b983b8e84cfd1b2a3c44c3d9c3e4921169ea48518cae16"
   end
 
   depends_on "cmake" => :build # For the vendored BoringSSL library
