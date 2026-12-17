@@ -55,6 +55,8 @@ class LlvmAT14 < Formula
   # Backport of https://reviews.llvm.org/D130060
   patch :DATA
 
+  deny_network_access!
+
   def install
     # The clang bindings need a little help finding our libclang.
     inreplace "clang/bindings/python/clang/cindex.py",
