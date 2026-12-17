@@ -12,12 +12,13 @@ class WasiRuntimes < Formula
   end
 
   bottle do
-    manifest_sha256 "5c4247ece054614e2270448cbe3f724a4d3d8903b2989567e032f2124f7ff53d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ae7cf16a5026f6d330e49ff712a8b731b56f03c1393e6e823000cc0cbe63010"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "66c3b3c7bdd3e44c02f17553e0082e2af1b8b2abf3e82cec4995e60666ff74b8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cfbbd408c2e6f70aafd902c1901e8349b0f0a6ec834a49235fd8e820ad5aa856"
+    rebuild 1
+    manifest_sha256 "7c5f6d3fd942e5d1aa307c4fe84b928dde3e53983be37fc2c3dac0413c09e7b5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b30b4d2a61a528d5782d4d959569b19de229ead32dd7baa4bb9569e50d3eedce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b30b4d2a61a528d5782d4d959569b19de229ead32dd7baa4bb9569e50d3eedce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b30b4d2a61a528d5782d4d959569b19de229ead32dd7baa4bb9569e50d3eedce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f7ec432d5f08ac97fe64b8236e022b527a9a07c9a0dec9225351a996e599f0a8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "019a219e78a1d18f874261c1385d9453ffad119f5c44923850f79d3114d69ff9"
   end
 
   depends_on "cmake" => :build
