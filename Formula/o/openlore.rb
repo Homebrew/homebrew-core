@@ -1,8 +1,8 @@
 class Openlore < Formula
   desc "Persistent architectural memory and structural cognition for AI coding agents"
   homepage "https://github.com/clay-good/OpenLore"
-  url "https://registry.npmjs.org/openlore/-/openlore-3.10.1.tgz"
-  sha256 "f8324d0341cf92299609a4b50a7d1a84a0efca3a45d6ce610cd3a29466706f28"
+  url "https://registry.npmjs.org/openlore/-/openlore-3.11.0.tgz"
+  sha256 "96d1859d497fb1d2502dcd668b64eb0ae605f0677ec2b6e4dbdc99e844a52a32"
   license "MIT"
 
   bottle do
@@ -59,7 +59,7 @@ class Openlore < Formula
 
     (testpath/"test.ts").write("function foo() { bar(); } function bar() {}")
     assert_match "Initialization Complete", shell_output("yes | #{bin}/openlore init")
-    assert_match "Ready for generation!", shell_output("#{bin}/openlore analyze")
+    assert_match "Index ready.", shell_output("#{bin}/openlore analyze")
     # call-graph nodes only appear when the native parser loaded
     assert_match "test.ts::foo", (testpath/".openlore/analysis/llm-context.json").read
   end
