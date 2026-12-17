@@ -56,6 +56,8 @@ class Lammps < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     %w[serial mpi].each do |variant|
       build_omp = "yes"
@@ -74,6 +76,7 @@ class Lammps < Formula
         "-DBUILD_MPI=#{build_mpi}",
         "-DBUILD_OMP=#{build_omp}",
         "-DBUILD_SHARED_LIBS=yes",
+        "-DDOWNLOAD_POTENTIALS=OFF",
         "-DFFT=FFTW3",
         "-DWITH_GZIP=yes",
         "-DWITH_JPEG=yes",
