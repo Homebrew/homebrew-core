@@ -70,6 +70,10 @@ class Duck < Formula
   # Skip the build number plugin needing `.git` and the unused Linux rpm/deb packages
   patch :DATA
 
+  # TODO: Try `mvn dependency:go-offline` in Maven 4 which can handle annotationProcessorPaths
+  # Issue ref: https://github.com/apache/maven-dependency-plugin/issues/1413
+  allow_network_access! [:build, :test]
+
   def install
     # Consider creating a formula for this if other formulae need the same library
     resource("jna").stage do
