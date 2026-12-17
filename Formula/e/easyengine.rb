@@ -6,12 +6,12 @@ class Easyengine < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "69fb68ec9f6ed6734c65b6e24d6cc5632baa2b419b9bcb7d610dac978155531f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6eea336e971c744a512e80b8e593de1831844055d5ed26592350f5144dc9b9e3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6eea336e971c744a512e80b8e593de1831844055d5ed26592350f5144dc9b9e3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6eea336e971c744a512e80b8e593de1831844055d5ed26592350f5144dc9b9e3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dbce32b262fbb2d74776a1ec77a64b3dc5ee1cec2ab92b700741698b242e1f91"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "dbce32b262fbb2d74776a1ec77a64b3dc5ee1cec2ab92b700741698b242e1f91"
+    manifest_sha256 "b8a95ce601801cfd91c5cf1f60460341e2b51c86a7a34d62eb61590b19ec4982"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "29ae569dd298d4fba1c7ace986f9f78adf584d5c6740108e9d1d8424b5e5b183"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e6c128cdc820481b6994aa2d5fe30f44cf763e7b95f0f5517d62566f8aba55a6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e6c128cdc820481b6994aa2d5fe30f44cf763e7b95f0f5517d62566f8aba55a6"
   end
 
   depends_on "dnsmasq"
