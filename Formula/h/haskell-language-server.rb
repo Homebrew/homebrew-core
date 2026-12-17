@@ -15,12 +15,13 @@ class HaskellLanguageServer < Formula
   end
 
   bottle do
-    manifest_sha256 "2f76cbdf530e49261a41c255d65eb90ad80179d733a4f222e584f4c02950173d"
-    sha256 cellar: :any, arm64_golden_gate: "6ba67077e95b10113101ad3a720e8673e3da7a83194cb0e6e4535323f66bb6b9"
-    sha256 cellar: :any, arm64_tahoe:       "6966b807d9f51058b712e8f08e9560e035a5c8ae363ee2d1b2eb8993abb50d05"
-    sha256 cellar: :any, arm64_sequoia:     "fd2453e138366a67a5a7a1f9c3c7f58d0c6af52e13bae91c3c3b07ed39d7243c"
-    sha256 cellar: :any, arm64_linux:       "c905ee532fa1002c3cf1d156e2a64ac519b39bf874bb686d87b34b7d3f2dab83"
-    sha256 cellar: :any, x86_64_linux:      "1887673d1b1a5fce13a2491c20be5c549a08c2ada37e55fcfaeae2fce513f5b1"
+    rebuild 1
+    manifest_sha256 "0a6cabee6e465a66f4fcb63c87acae8c2a904ff4c66299aa848bd9a202b250a9"
+    sha256 cellar: :any, arm64_golden_gate: "b5b6fa989291c838e53f0a713768d21d004662ac35321bc914daeea929d19732"
+    sha256 cellar: :any, arm64_tahoe:       "9bef49d4d54ec5eab2a34d1c24df8b631db0975ecef8571bc3d5a3524227f7e3"
+    sha256 cellar: :any, arm64_sequoia:     "80ae0611b5cfa0ef547f2b8e1f3801cc7454da894abd296bd914c7466c5f3b7f"
+    sha256 cellar: :any, arm64_linux:       "1df3395b34aaf6895a5b0a3700148f030a9e142026279634f37f7db2a7fcd39a"
+    sha256 cellar: :any, x86_64_linux:      "326f789ef1b852dc2f658433d7a8be642feba57641d900dd67203c42ed0862dc"
   end
 
   depends_on "cabal-install" => [:build, :test]
