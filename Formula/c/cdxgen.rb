@@ -6,12 +6,12 @@ class Cdxgen < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "0411020e88f640e082613efb1dd46a1494bb9b97298bf99d0ba421311b8d1f44"
-    sha256               arm64_golden_gate: "6ca23e5463c68829114eff24e89483fb0c66572b4e825f59880a7fdd60075036"
-    sha256               arm64_tahoe:       "9ed770c2dd02d38d0d83cc0c9f5e14c06d6fb07dbb875d65809a15291f2603ad"
-    sha256               arm64_sequoia:     "d1697f5a5baac5bc35844586cd16ace5bdb5ebeae30abcc8db85dbf38c07243f"
-    sha256 cellar: :any, arm64_linux:       "d4799ca8c07dee4cf003cf8a0bd3c4818f11dbc01730afba3e078beba6d38fc5"
-    sha256 cellar: :any, x86_64_linux:      "8abfe82b3b75747e7b09160cd9c85e47b060780a80b29ab3754c96b72e1e6eca"
+    manifest_sha256 "cced5772129f0baa6a467df3949ec1847c59f2c15e3d9d6525f9ba1b4347fc4c"
+    sha256               arm64_golden_gate: "e088e778383a419682704a2341b0bcd2a3d34669c3eb3ca15343ffe5b897bd24"
+    sha256               arm64_tahoe:       "96ab59a0d328bf27199857e0123950d16554baa345589818dd438d79f3bda96d"
+    sha256               arm64_sequoia:     "d07d105cb81417a032cb47926cca57360a63433a52127688a4f7235f358368e2"
+    sha256 cellar: :any, arm64_linux:       "88191611e92c06ef3ff65aab5312797d12ef97c14bbf033916f8278c0bbf507b"
+    sha256 cellar: :any, x86_64_linux:      "692c4bc9fc3d3a4ada6c88284c723c2a2129fc4a9a5cbd032a76b113521a5500"
   end
 
   depends_on "dotnet" # for dosai
