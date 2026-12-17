@@ -1,8 +1,8 @@
 class Likec4 < Formula
   desc "Architecture modeling tool with live diagrams from code"
   homepage "https://likec4.dev"
-  url "https://registry.npmjs.org/likec4/-/likec4-1.61.1.tgz"
-  sha256 "5d778c7adf94c81deef7c586c5585bfea9bf7a75478547cc80dfae5aa58f16ca"
+  url "https://registry.npmjs.org/likec4/-/likec4-1.62.0.tgz"
+  sha256 "e243ed78b153133fbdf2067be2d04bdbfd6e4b926e8be26f36da943e7121fc30"
   license "MIT"
 
   bottle do
