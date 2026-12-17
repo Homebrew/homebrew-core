@@ -1,18 +1,18 @@
 class Kew < Formula
   desc "Command-line music player"
   homepage "https://github.com/ravachol/kew"
-  url "https://github.com/ravachol/kew/archive/refs/tags/v4.4.3.tar.gz"
-  sha256 "e2d3f508c56a03acadbb35a1659ab7c64f4fa4ef11fa0c9b5bcf880ef8bdc75e"
+  url "https://github.com/ravachol/kew/archive/refs/tags/v4.4.5.tar.gz"
+  sha256 "c7f4e0a7b0936ba950b6859e7825cd8cd6b204f1a1650ace4d4aeba93ce842c0"
   license "GPL-2.0-or-later"
   head "https://github.com/ravachol/kew.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6153844b57038f96c751e2b329e8a2acc6bafa000cb8bd7ac325cc95b41c40af"
-    sha256 arm64_golden_gate: "d5526152a0701a0dc01fa34b084baf11f70e51fa3a58082ed766afdbb3fd1e39"
-    sha256 arm64_tahoe:       "b9dc5769b1228540cc03b300c3f182808a1eb82c0a60592598a31b1c6538fcba"
-    sha256 arm64_sequoia:     "5faa54a2c22f617fc625dad49ba673efa0a74c660daf58bf70503aaceb9ed9af"
-    sha256 arm64_linux:       "0ca5d997d8f67cc47482d64772620d0f10d0aca01fc2cb96036d9ba57fd9ba0a"
-    sha256 x86_64_linux:      "ffdcd450947e0486e27bd5f02ec3a9bfde5494d76ab09da6016150298353d536"
+    manifest_sha256 "a5e30bf543e1508e9fd8c93a2471e7400595dada3841bd139c6af59938c48785"
+    sha256 arm64_golden_gate: "7ee395e73e65f682ceb3d288163302e0166f8e5a42f54a6911a8ff29d4911c4e"
+    sha256 arm64_tahoe:       "c18697a03cb1fdc1d3b7b943242c475496a5f278560e62bdf11c86d6de5a0f6b"
+    sha256 arm64_sequoia:     "c0da99082ae2ec63b9b1c29f4297e3c0b5c8d31d9323d104fae55a4b39ca1b66"
+    sha256 arm64_linux:       "4ab2d72c4b8bb6ba3d89dc87d16c498e8ecac622c9ac6f1c03c2da22d83ad45e"
+    sha256 x86_64_linux:      "67f1bee75b8b9e8e568d6d3b97a0cec971f8b73db02676afb11491be38add2eb"
   end
 
   depends_on "pkgconf" => :build
