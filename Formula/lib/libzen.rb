@@ -1,23 +1,11 @@
 class Libzen < Formula
   desc "Shared library for libmediainfo"
   homepage "https://github.com/MediaArea/ZenLib"
+  url "https://mediaarea.net/download/source/libzen/0.4.42/libzen_0.4.42.tar.bz2"
+  sha256 "caff4795598ee84004909ffbb4cf8870c9d0858ce8d94400917447ae865442d1"
   license "Zlib"
-  revision 1
   compatibility_version 1
   head "https://github.com/MediaArea/ZenLib.git", branch: "master"
-
-  stable do
-    url "https://mediaarea.net/download/source/libzen/0.4.41/libzen_0.4.41.tar.bz2"
-    sha256 "eb237d7d3dca6dc6ba068719420a27de0934a783ccaeb2867562b35af3901e2d"
-
-    # Fixes build with CMake 4.0+. Remove on next release.
-    patch do
-      url "https://github.com/MediaArea/ZenLib/commit/2350bc442963ba9e4ddcf4e67ba1ff2c95d44635.patch?full_index=1"
-      sha256 "fea2e76c5017ab98f2501dfdc24bedf4682b7336544529a08d9e1827c4de6bae"
-      type :backport
-      resolves "https://github.com/MediaArea/ZenLib/pull/174"
-    end
-  end
 
   livecheck do
     url "https://mediaarea.net/en/MediaInfo/Download/Source"
