@@ -1,8 +1,8 @@
 class Netbird < Formula
   desc "Securely connects across any network with one identity-based platform"
   homepage "https://netbird.io"
-  url "https://github.com/netbirdio/netbird/archive/refs/tags/v0.85.1.tar.gz"
-  sha256 "e4c124d1c9f3625cdb6606bb682a428cb14c1e216024588e9255b388a67fdb70"
+  url "https://github.com/netbirdio/netbird/archive/refs/tags/v0.85.2.tar.gz"
+  sha256 "fb661f07545b665e54d50e1f970b3bafa2162f67c0e820f928117b9a28028ff6"
   license "BSD-3-Clause"
 
   livecheck do
