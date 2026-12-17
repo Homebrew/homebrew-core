@@ -1,8 +1,8 @@
 class Oasis < Formula
   desc "CLI for interacting with the Oasis Protocol network"
   homepage "https://github.com/oasisprotocol/cli"
-  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.25.0.tar.gz"
-  sha256 "ee608ff2b9979096bae2653fede1072f24b54b019bb5b5e1fe5865956847495a"
+  url "https://github.com/oasisprotocol/cli/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "1fee72beb20d41341061f1433294da1bb4476d390b6da88efecbbca8e43ae650"
   license "Apache-2.0"
   head "https://github.com/oasisprotocol/cli.git", branch: "master"
 
