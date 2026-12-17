@@ -4,6 +4,7 @@ class Wcslib < Formula
   url "https://www.atnf.csiro.au/computing/software/wcs/wcslib-releases/wcslib-8.10.tar.bz2"
   sha256 "b394d3306da9a52410f056136911496e599b5c48f1cff2f221563697077bbd8d"
   license "LGPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
   livecheck do
