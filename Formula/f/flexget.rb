@@ -3,17 +3,17 @@ class Flexget < Formula
 
   desc "Multipurpose automation tool for content"
   homepage "https://www.flexget.com"
-  url "https://files.pythonhosted.org/packages/be/4f/560d8e94ac02b4c657701aede630c2d7fa87ce20384dc5c6538b78cbe549/flexget-3.22.22.tar.gz"
-  sha256 "0c50dd75e0892ade348463889fae986e17498ca55ed2ce86ea1688be3cae3ba5"
+  url "https://files.pythonhosted.org/packages/aa/03/d1cd1d9ec240d6c6069232d297cb29b5773c323453c2c3cd5b34a5ae4f62/flexget-3.22.23.tar.gz"
+  sha256 "680573f3bd707a579e4e6f4a7b1f379f816389f0373f67e6dff5f51605a0d758"
   license "MIT"
 
   bottle do
-    manifest_sha256 "c8a40db6a1e425a903588bbf3c17eff2638103e2d61804d6aba637419a6a5d37"
-    sha256 cellar: :any, arm64_golden_gate: "ae986dc8438ab2e7056a80ed2102a281f2dbb107e61736bad880797dc301117c"
-    sha256 cellar: :any, arm64_tahoe:       "d963b073bfe60ff4cbf71f22fcf9ea774e4c62ad6a2ed39afb75131c77a91c6c"
-    sha256 cellar: :any, arm64_sequoia:     "77c20b8128b787ce168e450facd676b00fb6a43ba0c839a86d6879f9eff98c7c"
-    sha256 cellar: :any, arm64_linux:       "006350f61a6ff0929258817952b064211f413389898faf841622b3e671674772"
-    sha256 cellar: :any, x86_64_linux:      "82d4a751b1ca28bfa2669d0656341084a2a64461fc5d8cc65e3d54a7eaccb97f"
+    manifest_sha256 "5c3c56af46a40c5c9ab488f8e0fdbada83c30915ee7cc364fcf27a6e4e6df046"
+    sha256 cellar: :any, arm64_golden_gate: "379b83182f388e5641b5886c165460ae2ac24658f1c20922ba28d3c70a267b7a"
+    sha256 cellar: :any, arm64_tahoe:       "700333b4bd9ae67cb72ff504a701247927eb410b1731fd105a61ec3cde6bbe14"
+    sha256 cellar: :any, arm64_sequoia:     "942fa839fc3d94f64397354eae883780762627bb7f4b6136ba49ed0552ce2d7d"
+    sha256 cellar: :any, arm64_linux:       "b5736dd18260c7f00e27eb03c47a15889bb82b8bf012d48fecda8200ff578c21"
+    sha256 cellar: :any, x86_64_linux:      "249e81035a32021e9b0743813018231fd93632972e966cfaee30192e3eb6ba12"
   end
 
   depends_on "rust" => :build
@@ -285,8 +285,8 @@ class Flexget < Formula
   end
 
   resource "pyparsing" do
-    url "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
-    sha256 "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+    url "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz"
+    sha256 "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
   end
 
   resource "pyrss2gen" do
