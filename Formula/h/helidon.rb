@@ -32,6 +32,10 @@ class Helidon < Formula
   depends_on "maven"
   depends_on "openjdk"
 
+  # Unable to get `mvn dependency:go-offline` to fetch dependencies needed by `mvn package`.
+  # Test needs to bind to a port.
+  allow_network_access! [:build, :test]
+
   def install
     system "mvn", "package", "-f", "cli/impl/pom.xml", "-DskipTests"
     system "unzip", "cli/impl/target/helidon-cli"
