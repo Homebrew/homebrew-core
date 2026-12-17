@@ -30,6 +30,8 @@ class Libmaa < Formula
   depends_on "bmake" => :build
   depends_on "mk-configure" => :build
 
+  deny_network_access!
+
   def install
     system "mkcmake", "install", "CC=#{ENV.cc}", "PREFIX=#{prefix}"
   end
