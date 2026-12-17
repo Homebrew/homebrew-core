@@ -31,9 +31,9 @@ class Systemd < Formula
   head "https://github.com/systemd/systemd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0fc23a9c4a8302b371dcf9d8fb3ac0df6fc13ce4e6045df6b4e1158618fb5f60"
-    sha256 arm64_linux:  "f5bd02faabb94d8f1f5d1032023c2387f87549d7bbebbfffe424305828420e3c"
-    sha256 x86_64_linux: "7fd66c1eced33a927c0713cf6bec221235c6f404794ca917639552dea09b4257"
+    manifest_sha256 "7e3c6c67f8f56db06a40b3be1e906c941dc59d7898836a33671a16dd9d797005"
+    sha256 arm64_linux:  "d55df18bd0c286e10e1b317e0b1f36800466ea1863bc2c3ec5e1e05f0f1fcf46"
+    sha256 x86_64_linux: "3df721665499bfb7c1a597541380b9b94e4c6b9ad1f224a6a40a24afac2a2212"
   end
 
   keg_only "it will shadow system systemd if linked"
