@@ -18,27 +18,32 @@ class Tilt < Formula
     sha256 cellar: :any,                 x86_64_linux:      "8eda1111fadbea9ecce552f43fc5deae988377527ab2c57b698726b74bd3a861"
   end
 
-  depends_on "corepack" => :build # for newer yarn
   depends_on "go" => :build
   depends_on "node" => :build
+  depends_on "yarn" => :build
 
   deny_network_access!
 
   def fetch
-    ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
-
     # Go dependencies are vendored, so only the frontend assets need
     # downloading; bundling them downloads yarn and npm packages.
-    system "make", "build-js"
+    cd "web" do
+      system "yarn", "install", "--immutable"
+    end
   end
 
   def install
     ENV["CGO_ENABLED"] = "1"
+
     ldflags = %W[
       -X main.version=#{version}
       -X main.commit=#{Utils.git_head}
       -X main.date=#{time.iso8601}
     ]
+    cd "web" do
+      system "yarn", "build"
+      (buildpath/"pkg/assets/build").install Pathname("build").children
+    end
     system "go", "build", *std_go_args(ldflags:), "./cmd/tilt"
 
     generate_completions_from_executable(bin/"tilt", shell_parameter_format: :cobra)
