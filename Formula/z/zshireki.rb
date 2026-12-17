@@ -1,14 +1,9 @@
-class ZshHistoryEnquirer < Formula
+class Zshireki < Formula
   desc "Zsh plugin that enhances history search interaction"
   homepage "https://zsh-history-enquirer.zthxxx.me"
   url "https://registry.npmjs.org/zsh-history-enquirer/-/zsh-history-enquirer-1.3.2.tgz"
   sha256 "eb5fc111b9122974e086f625ba6b46accb8e06ee7cad9519b0f2daec098f7ff1"
   license "MIT"
-
-  bottle do
-    manifest_sha256 "48f57d61f1988e1645770c3c182bf33123af109e13407e9dae295110b0907f02"
-    sha256 cellar: :any_skip_relocation, all: "60dedf5a5d359d96f5bdb7ce3bfbf3e87c145b95082781a364e39437b17fea86"
-  end
 
   depends_on "node"
 
