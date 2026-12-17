@@ -12,12 +12,12 @@ class Mtr < Formula
   head "https://github.com/traviscross/mtr.git", branch: "master"
 
   bottle do
-    manifest_sha256 "898efd783d9d040a5c64498fe7f7a1ee798371e1a70aed0d03b634bcf17c7ce0"
-    sha256 cellar: :any, arm64_golden_gate: "c015e8e3f7110930bb34a31480ddcabcc4d3b8c0c73a6f3521dc649a6daef0f2"
-    sha256 cellar: :any, arm64_tahoe:       "b5882b9f55c26bc1b73782a81057cf73bfb115b3a4fc6b25a160f3d27cc99213"
-    sha256 cellar: :any, arm64_sequoia:     "724489937de38cce61cb1e8bcf2126a97124ef23463d6df4b010b595974404a5"
-    sha256 cellar: :any, arm64_linux:       "265202723448545358c2dbeefab5b10291fd30a6a3461756b5034f28ca8e9f8a"
-    sha256 cellar: :any, x86_64_linux:      "714f0aacbaee7df10e998a289047ade4b5ef57f6c8df797165f9f7a5cd2e76be"
+    manifest_sha256 "c4cf670ec4e864175c2f48d8e0feefd9134eca530226f045781560e74f2928f2"
+    sha256 cellar: :any, arm64_golden_gate: "b202a1495e80ffb8173b73459802ef3024cb3a3cd7dba979769b861b85cdcb80"
+    sha256 cellar: :any, arm64_tahoe:       "21f0f520a555578eb22bbf4a969caed320c195ef6e9abb99d4975af45633090b"
+    sha256 cellar: :any, arm64_sequoia:     "c23fc8780b9870a2ab8f64400f2c1413c7b16ec7f07ed2f0cb9d933fd52c78e0"
+    sha256 cellar: :any, arm64_linux:       "0c41b06405f12379995526cae23aee20ac7474b5ff58e78c80a46115ca69ae13"
+    sha256 cellar: :any, x86_64_linux:      "70391e9bf486af3c6dc426ddeffed585787173e13a8674ceb8a4146b18590c89"
   end
 
   depends_on "autoconf" => :build
