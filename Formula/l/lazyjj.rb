@@ -24,6 +24,9 @@ class Lazyjj < Formula
   depends_on "rust" => :build
   depends_on "jj"
 
+  # TODO: Deny build network if formula is ever undeprecated
+  allow_network_access! :build
+
   def install
     system "cargo", "install", *std_cargo_args
   end
