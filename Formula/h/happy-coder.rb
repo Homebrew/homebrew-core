@@ -31,6 +31,8 @@ class HappyCoder < Formula
   depends_on "node"
   depends_on "ripgrep"
 
+  allow_network_access! :build
+
   def install
     # Remove bundled binary archives before build
     rm_r "tools/archives"
