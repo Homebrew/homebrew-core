@@ -1,9 +1,9 @@
 class Proftpd < Formula
   desc "Highly configurable GPL-licensed FTP server software"
   homepage "http://www.proftpd.org/"
-  url "https://github.com/proftpd/proftpd/archive/refs/tags/v1.3.9f.tar.gz"
-  version "1.3.9f"
-  sha256 "3b317c78af677d3678adb29c3a57590d3725c5446e1226d5080098f19871b9ef"
+  url "https://github.com/proftpd/proftpd/archive/refs/tags/v1.3.9g.tar.gz"
+  version "1.3.9g"
+  sha256 "4ffe82920d07cc5ab3ff06759c04471e48ff2d33927695ef29afb39094b91bf5"
   license "GPL-2.0-or-later"
 
   # Proftpd uses an incrementing letter after the numeric version for
