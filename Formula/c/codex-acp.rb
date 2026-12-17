@@ -7,12 +7,12 @@ class CodexAcp < Formula
   head "https://github.com/agentclientprotocol/codex-acp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "622a97cb1c9e3833065be2dee28af05e80e60fcf9c7dbfaabd65424fb1520fff"
-    sha256 cellar: :any, arm64_golden_gate: "995028300a067b033df03074c95596970e753ad56f17f14712edf38e3e3e0053"
-    sha256 cellar: :any, arm64_tahoe:       "995028300a067b033df03074c95596970e753ad56f17f14712edf38e3e3e0053"
-    sha256 cellar: :any, arm64_sequoia:     "995028300a067b033df03074c95596970e753ad56f17f14712edf38e3e3e0053"
-    sha256 cellar: :any, arm64_linux:       "d407c09f62a1c679ac230333e5d5b49b02e2c285dbc66bc57fffa703e6f7574f"
-    sha256 cellar: :any, x86_64_linux:      "41a9c08eee2d257d42b638ce2b6e1f49f28d503c51b1d936caf6977eccb1479f"
+    manifest_sha256 "f12812c1aa9de8ea5e976e6ac176ce9f1336870e14253942a9b2eeda79744065"
+    sha256 cellar: :any, arm64_golden_gate: "9c30d516cb74b1c0ebd86be75dd6e3593ba133e190cd4c0e32d1ecd3cd13fa28"
+    sha256 cellar: :any, arm64_tahoe:       "9c30d516cb74b1c0ebd86be75dd6e3593ba133e190cd4c0e32d1ecd3cd13fa28"
+    sha256 cellar: :any, arm64_sequoia:     "9c30d516cb74b1c0ebd86be75dd6e3593ba133e190cd4c0e32d1ecd3cd13fa28"
+    sha256 cellar: :any, arm64_linux:       "af3bb459082ea81e492cd49586f5472630377e4dbfa69963c83a8f3ac84a28a8"
+    sha256 cellar: :any, x86_64_linux:      "81a3d8979b1e516791c09b51ff23bde185eba34a0ad89d8254dd5997f9353eaa"
   end
 
   depends_on "node"
