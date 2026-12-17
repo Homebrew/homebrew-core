@@ -1,10 +1,9 @@
 class Zebra < Formula
   desc "Information management system"
   homepage "https://www.indexdata.com/resources/software/zebra/"
-  url "https://ftp.indexdata.com/pub/zebra/idzebra-2.2.11.tar.gz"
-  sha256 "f8a2745425967d6dd133a55b9e8431484e50b0d62f6c90b7bca37399bd528dec"
+  url "https://ftp.indexdata.com/pub/zebra/idzebra-2.2.12.tar.gz"
+  sha256 "02d9c02c86bcdb9a79943fa4cbaa56f9f0efc37e302a4d9d14ad21d2d603db78"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "https://ftp.indexdata.com/pub/zebra/"
@@ -21,6 +20,7 @@ class Zebra < Formula
   end
 
   depends_on "pkgconf" => :build
+  depends_on "snowball" => :build
 
   depends_on "icu4c@79"
   depends_on "yaz"
