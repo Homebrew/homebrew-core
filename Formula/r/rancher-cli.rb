@@ -1,8 +1,8 @@
 class RancherCli < Formula
   desc "Unified tool to manage your Rancher server"
   homepage "https://github.com/rancher/cli"
-  url "https://github.com/rancher/cli/archive/refs/tags/v2.16.0.tar.gz"
-  sha256 "e49dba69a763fbbf3c9e6fcca1062a7d1454908787f87112aab7880fb78faa92"
+  url "https://github.com/rancher/cli/archive/refs/tags/v2.16.1.tar.gz"
+  sha256 "19f0b01d1d421bae7568e0b49a055fa3d676946eda4a62e52efef75beac6891b"
   license "Apache-2.0"
   head "https://github.com/rancher/cli.git", branch: "main"
 
