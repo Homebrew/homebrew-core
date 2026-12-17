@@ -3,8 +3,8 @@ class Faker < Formula
 
   desc "Python-based fake data generator"
   homepage "https://faker.readthedocs.io"
-  url "https://github.com/joke2k/faker/archive/refs/tags/v40.69.0.tar.gz"
-  sha256 "4fa2be88d1adbf12b8e521d31e8a5edceb38f78a0e44eb653a61d9ec317c177b"
+  url "https://github.com/joke2k/faker/archive/refs/tags/v40.78.0.tar.gz"
+  sha256 "7df8c3c53d4678789294754318d932b2ffd68bc49db955c7532da08c6afcbfdc"
   license "MIT"
 
   bottle do
