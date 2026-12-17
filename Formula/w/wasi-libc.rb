@@ -29,13 +29,12 @@ class WasiLibc < Formula
   end
 
   bottle do
-    manifest_sha256 "2f254d27c0a9a74320bf31b23553a89a182ad2cab36421c0c418844a44979a27"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b7d1b3f8492a5982a0d26655ba75afbed1b823abad3adc794f2873537b0911f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5e53927e23f5981de6b3efafffc42dc6656f8b19f2c53013474a0a97edb6528"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5e53927e23f5981de6b3efafffc42dc6656f8b19f2c53013474a0a97edb6528"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b5e53927e23f5981de6b3efafffc42dc6656f8b19f2c53013474a0a97edb6528"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8366085c21d11ba0f45a84cfce10038c733538736a259c6de5f9058d46662989"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8366085c21d11ba0f45a84cfce10038c733538736a259c6de5f9058d46662989"
+    manifest_sha256 "04a8e694257abe774ca9a54fe1406ee9cc11748ef8dfc368f029d437c48d1904"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30923bf9cd3f9681009e4263900769feec735eebae0fd693b433d24986b866c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30923bf9cd3f9681009e4263900769feec735eebae0fd693b433d24986b866c1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30923bf9cd3f9681009e4263900769feec735eebae0fd693b433d24986b866c1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f9c2dd1cff959193940eaeee1847e4472cdcb95f0005de38d8a9555894c25daf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f9c2dd1cff959193940eaeee1847e4472cdcb95f0005de38d8a9555894c25daf"
   end
 
   depends_on "cmake" => :build
