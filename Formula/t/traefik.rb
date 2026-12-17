@@ -1,8 +1,8 @@
 class Traefik < Formula
   desc "Modern reverse proxy"
   homepage "https://traefik.io/"
-  url "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik-v3.8.2.src.tar.gz"
-  sha256 "279b51c2a98afc5eb2abf25809e23b061d879ee93b74c606ea5f9bb262d9f4ad"
+  url "https://github.com/traefik/traefik/releases/download/v3.8.3/traefik-v3.8.3.src.tar.gz"
+  sha256 "9d16fbe0c59d93bb009ec42270ec87211a9ebe48e87c35fd3e3f08b0c5bb0bbd"
   license "MIT"
   head "https://github.com/traefik/traefik.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Traefik < Formula
   end
 
   bottle do
-    manifest_sha256 "ab5cfca9fb89ac8013417053a51ac4b98662f4955e3a3b41f69da728d10a943c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d774b46475085610e502f127f51e63f60518ef4af69f2d6f6f65cf64daf552b6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f008d903f417ce5350a03b1a7bcf53a17ec16e4bf8239e266dc8e723c6596991"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08fbd2cb803b199d89e7b72f1765095a294cce6b7240d71dfa849242e986829b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "af624917dfd967cffa9b602e0c30855391a4cf6e316c8ba37daa50ab2359fc7c"
-    sha256 cellar: :any,                 x86_64_linux:      "de3402ecf44572abed4cbc97b4f517022d6e439b6cc3e327baf55fa570f2de0a"
+    manifest_sha256 "83cdc86fd2320922c8cb23a6f6a677862dc9180b559883dd884adad5ec8f5528"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0aa6ccdea2b12f31927ee84b06b4f4fd4076350b4004333b09144bc365aadf0f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8e82d81d9efb26c9e3cbd356d426d51dd9ae957b69bb50ea6add35a3aee2cce4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40966f6430e06cf66fa6c15409394b26fda9711c33eac60916328317c019b8f5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd1d73da2e8b2d76c7817a84dad0d326a592700e69fdd192c51185d8e0741545"
+    sha256 cellar: :any,                 x86_64_linux:      "117bceb7895c8468e40b0ebf3fdbfbbda183e3d66eae99cdc7d8f2a7a146c557"
   end
 
   depends_on "corepack" => :build
