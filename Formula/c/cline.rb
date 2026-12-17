@@ -34,6 +34,8 @@ class Cline < Formula
     depends_on maximum_macos: :tahoe # doesn't run on macOS 27 and unable to update
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
