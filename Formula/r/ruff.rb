@@ -8,12 +8,12 @@ class Ruff < Formula
   head "https://github.com/astral-sh/ruff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a362748954a4584d4e9b542c8e209aa338e717bf677f83aef6f32ebe30e7ad83"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "edb0dbf6b48d41b95084de032ff6eb70c6e32e3628562e2787285d3e4953154c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6e6b371ecc7de932b0ee7ed72d92b05d95295179f16d32cdaba3d4f092d608c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ebee88533b4d53df7d887bd8b586084c4fcb781d0e21e696b664779e66d85a6"
-    sha256 cellar: :any,                 arm64_linux:       "2b961cf3b0d2a37b094d54ca463999abe088d38c8feef6622fd50f8dca2a7f27"
-    sha256 cellar: :any,                 x86_64_linux:      "93987b3e74b73c0980ca837ff22a622f91300813b7d5bdd661d56dd4c262dc9d"
+    manifest_sha256 "dbe28a9a450c5e5fa73af6428e9da051f00601b1bed37dd2f295eba911a52ad3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6b1577d837183d0beadb9f0033c9f88721bd112d081930df28a381f6e1d7b825"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "95930ddd82b6019c8e1e0648110e665d5807f41399c83f037765f8cd9cd2b1ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0b2a36de4336a873c683e6097ea9cb2dee3fa08cdd2f76be84c7af1b55852c5"
+    sha256 cellar: :any,                 arm64_linux:       "e3a33749593dae12cc05cd36a401694914b3c734b561a7ccc884adbdc38ef35d"
+    sha256 cellar: :any,                 x86_64_linux:      "f19d6cfeae6a19d50b9ab0bf638500b09522fa5fcd7078191b152ed94d5120de"
   end
 
   depends_on "rust" => :build
