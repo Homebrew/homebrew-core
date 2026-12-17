@@ -7,8 +7,8 @@ class Nave < Formula
   head "https://github.com/isaacs/nave.git", branch: "main"
 
   bottle do
-    manifest_sha256 "887230be4e0491195af8d0d18b47897e9abd78afe4d42cbd2ab74375feb9226d"
-    sha256 cellar: :any_skip_relocation, all: "7f476c7839cadc0d37a067e2fd4b5d2de7fccbba142e6aa8d9aeb92e984587c2"
+    manifest_sha256 "24ad00199d97eaa9b0b598509c47270433ff1021c141e6b2f8352d5265d0ce64"
+    sha256 cellar: :any_skip_relocation, all: "679e77c8d665fdb026693a925c60334261d01ddd1657bb2ece40ccf36d0f5eb1"
   end
 
   allow_network_access! :test
