@@ -27,6 +27,8 @@ class Corral < Formula
 
   depends_on "ponyc"
 
+  deny_network_access!
+
   def install
     system "make", "prefix=#{prefix}", "install"
   end
