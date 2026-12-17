@@ -34,6 +34,12 @@ class CrystalIcr < Formula
     resolves "https://github.com/crystal-community/icr/pull/136"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "shards", "install", "--production", "--skip-postinstall"
+  end
+
   def install
     system "make", "install", "PREFIX=#{prefix}"
   end
