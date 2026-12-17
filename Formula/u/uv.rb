@@ -1,19 +1,19 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.16.tar.gz"
-  sha256 "770640858dd13799d06beba1abf4c6c49b1c573038330fd9b062498de4821686"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.17.tar.gz"
+  sha256 "7571ba3b4ff03a0151f543f2f5ec3de24c4895c117724b55f909a9be6293016b"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4195382c2390084821d3aefc9d1e79e24084d1b7aefe658953bf476e5b114f22"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1f0e4282364e406ae58e39fc5a2c2810e08931c4536542fe24d317d2dbe9f546"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3d29f862977bf30edb9e80f7e1d050a7fd2ff463c2e401db74e3208faa0efd62"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "406838b7b999b8ab19d19dadd6a5099d5f64b0a7757e72288fb3586c6f05ce28"
-    sha256 cellar: :any,                 arm64_linux:       "554e2aa14482c368365a9e13bcf18d5d0059d78c90f1c179e8cc84ae6657867d"
-    sha256 cellar: :any,                 x86_64_linux:      "85d2037e5e666eac3a04cc5cb445a628857c916e71f4e6ccad8b6e771d968a70"
+    manifest_sha256 "b46e756a77705c477e8e6de3fc2d8cd04597bf20fd91bff1155f2082024d0870"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2dbb2c2abd4dc020573a888f6d446ef5315e6a1f623d209db85ad8d6e509e27"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e57a46f8e31a0e9b1e9c2a9337dc0ac1666e1cf7cc5c3e57688466548f03a7c8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52caefcb94076e7de99987e847181b552604c754649336bb7b4c381c8538152c"
+    sha256 cellar: :any,                 arm64_linux:       "74e762e96f35c2879af12bd0e7b71b0769545cbd4f6e7d90b7ad5fbf3177ce64"
+    sha256 cellar: :any,                 x86_64_linux:      "6f8bcc7bee3ab75616db41b66a0862abfab8017669694514d31fc500dacc660a"
   end
 
   depends_on "pkgconf" => :build
