@@ -37,7 +37,12 @@ class Clip < Formula
 
   conflicts_with "geomview", because: "both install `clip` binaries"
 
+  deny_network_access!
+
   def install
+    # Workaround for newer GCC
+    ENV.append "CXXFLAGS", "-include cstring"
+
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
