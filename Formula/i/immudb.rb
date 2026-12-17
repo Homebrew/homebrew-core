@@ -22,7 +22,25 @@ class Immudb < Formula
 
   depends_on "go" => :build
 
+  resource "webconsole" do
+    url "https://github.com/codenotary/immudb-webconsole/releases/download/v1.0.18/immudb-webconsole.tar.gz"
+    sha256 "a32f6ee96b24d1d6d8b189d513887a2b1632df698c5ba4ae9b0c46b67cc7b6b3"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/codenotary/immudb/refs/tags/v#{LATEST_VERSION}/Makefile"
+      regex(/^DEFAULT_WEBCONSOLE_VERSION=v?(\d+(?:\.\d+)+)$/i)
+    end
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "go", "mod", "download"
+  end
+
   def install
+    (buildpath/"webconsole/dist").install resource("webconsole")
+
     ENV["WEBCONSOLE"] = "default"
     system "make", "all"
 
