@@ -59,6 +59,9 @@ class Lanraragi < Formula
     sha256 "cd5ac2f3e2dfd60c4eb8a6f8df04646337611caf24fdcfce5e026e01b492125f"
   end
 
+  # cpanm doesn't have a way of prefetching CPAN packages
+  allow_network_access! [:build, :test]
+
   def install
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
     ENV["OPENSSL_PREFIX"] = dep("openssl").opt_prefix
