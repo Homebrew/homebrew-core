@@ -1,8 +1,8 @@
 class Nest < Formula
   desc "Neural Simulation Tool (NEST) with Python3 bindings (PyNEST)"
   homepage "https://www.nest-simulator.org/"
-  url "https://github.com/nest/nest-simulator/archive/refs/tags/v3.10.tar.gz"
-  sha256 "fd4def89c109e19d50e4630ab56bb9ddd4f15bf0ef735070189f0a83e2416a55"
+  url "https://github.com/nest/nest-simulator/archive/refs/tags/v3.11.tar.gz"
+  sha256 "1124dd5cbbfb4c4523f73530131f66893d95a68321792ba2183de2d329bdcd61"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -26,9 +26,6 @@ class Nest < Formula
   depends_on "libtool"
   depends_on "numpy"
   depends_on "python@3.15"
-  depends_on "readline"
-
-  uses_from_macos "ncurses"
 
   on_macos do
     depends_on "libomp"
@@ -37,14 +34,9 @@ class Nest < Formula
   deny_network_access!
 
   def install
-    # Help FindReadline find macOS system ncurses library
-    args = if OS.mac? && (sdk_path = MacOS.sdk_path)
-      ["-DNCURSES_LIBRARY=#{sdk_path}/usr/lib/libncurses.tbd"]
-    else
-      []
-    end
-
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args, *args
+    # Keep building without Boost and drop options newly rejected as unknown
+    system "cmake", "-S", ".", "-B", "build", "-Dwith-boost=OFF",
+                    *std_cmake_args.reject { |s| s["BUILD_TESTING"] || s["CCACHE_FOUND"] }
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
