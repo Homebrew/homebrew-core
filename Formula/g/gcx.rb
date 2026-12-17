@@ -1,18 +1,18 @@
 class Gcx < Formula
   desc "CLI for managing Grafana Cloud resources"
   homepage "https://github.com/grafana/gcx"
-  url "https://github.com/grafana/gcx/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "d319096fe001b271a49dc6a9a41bc8db4063644143a1da8c310929130875fe93"
+  url "https://github.com/grafana/gcx/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "477d193599aaaa4d76d4a768804a55eb1b5975c9169bd89d5103c3b8b4f4301d"
   license "Apache-2.0"
   head "https://github.com/grafana/gcx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "f9981a51d318e4053eee029baa8a9b2994fd793d6ae51e02fbcc2d0e8c9ff46c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "461849423aba67423b315ff7a2a789e55c258bed3f414f3911c1ef42cc723cd8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e6f597935bba63fbb9b0e5a8b4183e548701923749dcf86a2e0c0f8b559ed04e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d59e16f059ab13b1882c16620b9de7a4265fe71f8e2cafaf608ba292107b4ea3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "defee5b26193bc3ba5c12ea5b6968f37ac58d78a0bb9165bb8fc158393841177"
-    sha256 cellar: :any,                 x86_64_linux:      "14157591d431e63da98d5fc189a196595df3a8cd49fa55d335ef4dd68b4cd930"
+    manifest_sha256 "e9780d7abe86b57c9e263b77a062aba38723ac493ebd106052389d7bb10b5320"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d48b18cfae0e1a863a2dea39a1945bb8f544caf26f049337bdbd23ec309aa076"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76e7f8be87b658e0272015cd8ba3ce12735c3cac8d94a5691cbe508965a38e26"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "46877f90469a03dbfad84573b37f76af6bde9798cdee98a6c23d95d554716ae2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4069a628214262988d8372372072f51d612ae87b2c8e0329bfc05daa466b600"
+    sha256 cellar: :any,                 x86_64_linux:      "7a9a45f87f8ad18e932fce64a9995397d9b80334941107a63f761fe97f07ce4d"
   end
 
   depends_on "go" => :build
