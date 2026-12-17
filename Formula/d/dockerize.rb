@@ -1,18 +1,18 @@
 class Dockerize < Formula
   desc "Utility to simplify running applications in docker containers"
   homepage "https://github.com/jwilder/dockerize"
-  url "https://github.com/jwilder/dockerize/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "22668ccf855bb2ae7cdd86d2669ea3597d19d490bd3b88d0e8dd0bc575dfb887"
+  url "https://github.com/jwilder/dockerize/archive/refs/tags/v0.17.1.tar.gz"
+  sha256 "ac6f9a4d6e9d181a8931a6e0edbfc1cad592c85e094adc0e5228b269a9702c62"
   license "MIT"
   head "https://github.com/jwilder/dockerize.git", branch: "master"
 
   bottle do
-    manifest_sha256 "42b8856f3c4940f609995595a6aa0a5d5499baac351d973b4d225b6c1e0abecd"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19698212d2c12dd1e55dd7f7c2f1a98ae9789d33da3c5da172a95d25681c4b36"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19698212d2c12dd1e55dd7f7c2f1a98ae9789d33da3c5da172a95d25681c4b36"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19698212d2c12dd1e55dd7f7c2f1a98ae9789d33da3c5da172a95d25681c4b36"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "61ecc99bdc4649bf44740ff6827bb28816f8b8dab0531b75a5501b9fd602c03c"
-    sha256 cellar: :any,                 x86_64_linux:      "48fe849ad5f39a86ae609a2ea3d63543f2da2a8d7ade641311b9f03532c19568"
+    manifest_sha256 "5ae777fe51b2804fbf7f88d40c28b74c4067ebf0bbdfdbe6e21560c97c7686a6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f39c2c8c837d65d46de90da270787c3c57c1eba35fabedfa2a56cec9369d054"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f39c2c8c837d65d46de90da270787c3c57c1eba35fabedfa2a56cec9369d054"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f39c2c8c837d65d46de90da270787c3c57c1eba35fabedfa2a56cec9369d054"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f0e3589ba321b7863903b401d2716c13d3d5141b37fb59da68e92bca1a8ebbe"
+    sha256 cellar: :any,                 x86_64_linux:      "02e7f6e74e7a66c66bf527d5a596c1338356e10ba2d24a7246988725b870a681"
   end
 
   depends_on "go" => :build
