@@ -1,8 +1,8 @@
 class Pdfpc < Formula
   desc "Presenter console with multi-monitor support for PDF files"
   homepage "https://pdfpc.github.io/"
-  url "https://github.com/pdfpc/pdfpc/archive/refs/tags/v4.7.0.tar.gz"
-  sha256 "0083a958a2e9288a15c31aabb76b3eadf104672b4e815017f31ffa0d87db02ec"
+  url "https://github.com/pdfpc/pdfpc/archive/refs/tags/v4.8.0.tar.gz"
+  sha256 "f1c23490f223e11db9e8067b2c6205a4d2b56d95d3aa99d688bec7afb32ea8bf"
   license "GPL-3.0-or-later"
   head "https://github.com/pdfpc/pdfpc.git", branch: "master"
 
