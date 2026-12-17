@@ -4,8 +4,8 @@ class Foundry < Formula
   # `build.rs` in `common` crate requires `.git` repository
   # https://github.com/foundry-rs/foundry/blob/4072e48705af9d93e3c0f6e29e93b5e9a40caed8/crates/common/build.rs#L9-L12
   url "https://github.com/foundry-rs/foundry.git",
-      tag:      "v1.10.1",
-      revision: "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378"
+      tag:      "v1.11.0",
+      revision: "a85487150c92bfc121bd8e574288c60373253c0c"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/foundry-rs/foundry.git", branch: "master"
 
