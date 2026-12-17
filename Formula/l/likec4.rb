@@ -6,12 +6,12 @@ class Likec4 < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ba3645a8e1d3fa5ff598002b195dd8fa3b21ebf447e09bcc3b6d121246944e06"
-    sha256 cellar: :any,                 arm64_golden_gate: "da03e66527c4acd001aff966b682f6837db125a07e5c484bae098c35644ec1eb"
-    sha256 cellar: :any,                 arm64_tahoe:       "da03e66527c4acd001aff966b682f6837db125a07e5c484bae098c35644ec1eb"
-    sha256 cellar: :any,                 arm64_sequoia:     "da03e66527c4acd001aff966b682f6837db125a07e5c484bae098c35644ec1eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "684be4547db5cd7adfc63d24db64297467caec0addd1aa04ffb0d31c87371248"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0d88f1bdbbaeb9983b7f94a048e6695e687210c254f12665c73fcf126f55b9d7"
+    manifest_sha256 "29a7e5baa7549b02b823e4868bab985b6578242069927b73094fce6d3b2738b6"
+    sha256 cellar: :any,                 arm64_golden_gate: "f0320f11f043ee9d9be9d051d373e5ff624d04692ce2bf567bf96c6b7d981c59"
+    sha256 cellar: :any,                 arm64_tahoe:       "f0320f11f043ee9d9be9d051d373e5ff624d04692ce2bf567bf96c6b7d981c59"
+    sha256 cellar: :any,                 arm64_sequoia:     "f0320f11f043ee9d9be9d051d373e5ff624d04692ce2bf567bf96c6b7d981c59"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5f972e9c5ab72b970dcfbec7ca37b1929b463784c20ffed6b22c71a6a398211f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d2f8ca2c3100f4380918e162bb31351686717af9fb0bbf20385a3a26ad836717"
   end
 
   depends_on "graphviz"
