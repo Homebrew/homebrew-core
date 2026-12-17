@@ -1,8 +1,8 @@
 class Zinit < Formula
   desc "Flexible and fast Zsh plugin manager"
   homepage "https://zdharma-continuum.github.io/zinit/wiki/"
-  url "https://github.com/zdharma-continuum/zinit/archive/refs/tags/v3.17.1.tar.gz"
-  sha256 "736d14e17f9ab8b4ef54150a13262e069a456dce04156aa76174bfa1baac4663"
+  url "https://github.com/zdharma-continuum/zinit/archive/refs/tags/v3.17.2.tar.gz"
+  sha256 "e82c6ecb9694868be6aec7a3b97db2889b10efdaeaa65b51cb2cb1c120107d3b"
   license "MIT"
   head "https://github.com/zdharma-continuum/zinit.git", branch: "main"
 
