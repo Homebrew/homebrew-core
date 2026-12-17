@@ -7,12 +7,12 @@ class Texmath < Formula
   head "https://github.com/jgm/texmath.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b9015f6da1baf69125530903b6df89e758809ac65724f8a3160a48cafb649cda"
-    sha256 cellar: :any, arm64_golden_gate: "73016536cbef0ac21c6f1d1125f7e2cf86cec655b3f541e323531ab783f469be"
-    sha256 cellar: :any, arm64_tahoe:       "bc6673ceb63af27ea13e135ce32ef83cf368e5ea846b31387460ef35f1552a14"
-    sha256 cellar: :any, arm64_sequoia:     "7e199f36c711947097c9e2e674aa7b2fdadb43c44abb5aa2d95b64cb4a71e091"
-    sha256 cellar: :any, arm64_linux:       "b3af41671dcb3e220b061487594ae05bfeb969362819a8a2cefa8c9c14777ce2"
-    sha256 cellar: :any, x86_64_linux:      "5f5aa08cc81b5e491d0db533e4b9244ed5e9cbec249348247637e060e804cb25"
+    manifest_sha256 "0c7444e2da5c7bef10701ef5a14770cb12766cc4b8cb98c0fcdc2a7ee5f91ba1"
+    sha256 cellar: :any, arm64_golden_gate: "fcfcf8f53ce0f3bacf331f40dc00987dcd1ca10a4bb11700a6422e9f64462c30"
+    sha256 cellar: :any, arm64_tahoe:       "7341d5fdcc26120ba193326084b255f1bd1cbee2607d0d9707f81c6dda4fb56c"
+    sha256 cellar: :any, arm64_sequoia:     "de0a23074a5c9b6e8c2943b8e4edc79e6425af37cd7ab557ac8aa130c954c0e5"
+    sha256 cellar: :any, arm64_linux:       "1882c894e64f8e70fb84ed43ab0db96772c6254e3eedb33d96391bf131a0d1b0"
+    sha256 cellar: :any, x86_64_linux:      "5775876e09f31bb931c629e115eac5bbf57198ab550545b4fecc2a987c21fee1"
   end
 
   depends_on "cabal-install" => :build
