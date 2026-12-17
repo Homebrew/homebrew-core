@@ -27,7 +27,29 @@ class Libtensorflow < Formula
     sha256 "147fab50ddc945972818516418942157de5e7053d4b67e7fca0b0ada16733ecb"
   end
 
-  def install
+  deny_network_access!
+
+  # //tensorflow/tools/lib_package:libtensorflow target was removed in 2.20.0.
+  # For now, the deps used by original target still exist so use those to build.
+  # https://github.com/tensorflow/tensorflow/commit/724f36e00941ad3abf3c32209adc2ee186602b70
+  def libtensorflow_deps
+    %w[
+      cheaders
+      clib
+      clicenses
+      eager_cheaders
+    ]
+  end
+
+  def bazel_targets
+    %w[
+      //tensorflow/tools/benchmark:benchmark_model
+      //tensorflow/tools/graph_transforms:summarize_graph
+      //tensorflow/tools/graph_transforms:transform_graph
+    ] + libtensorflow_deps.map { |dep| "//tensorflow/tools/lib_package:#{dep}" }
+  end
+
+  def fetch
     optflag = ENV["HOMEBREW_OPTFLAGS"].presence
     optflag ||= if Hardware::CPU.arm? && OS.mac?
       "-mcpu=apple-m1"
@@ -48,8 +70,18 @@ class Libtensorflow < Formula
     # Build with brew Bazel rather than Bazelisk downloading it
     rm ".bazelversion"
 
-    system "./configure"
+    # Shared options needed by fetch and build
+    (buildpath/".bazelrc.user").write <<~STARLARK
+      common --config=monolithic
+      common --repo_env=USE_PYWRAP_RULES=
+      common --repo_env=ML_WHEEL_TYPE=release
+    STARLARK
 
+    system "./configure"
+    system "bazel", "fetch", *bazel_targets
+  end
+
+  def install
     # Bazel clears environment variables which breaks superenv shims.
     # Bazel already dodges our superenv on macOS by using its own shim.
     ENV.remove "PATH", Superenv.shims_path if OS.linux?
@@ -57,32 +89,15 @@ class Libtensorflow < Formula
     bazel_args = %W[
       --jobs=#{ENV.make_jobs}
       --compilation_mode=opt
-      --copt=#{optflag}
       --linkopt=-Wl,-rpath,#{rpath}
+      --nofetch
       --verbose_failures
-      --config=monolithic
-      --repo_env=USE_PYWRAP_RULES=
-      --repo_env=ML_WHEEL_TYPE=release
     ]
     # Bazel's Apple toolchain passes an explicit `-target` whose macOS version defaults
     # to the SDK version, so bottles would carry the builder's SDK as their minimum OS.
     # Pin it so LC_BUILD_VERSION matches the macOS the bottle is built for.
     bazel_args << "--macos_minimum_os=#{MacOS.version}" if OS.mac?
-    # //tensorflow/tools/lib_package:libtensorflow target was removed in 2.20.0.
-    # For now, the deps used by original target still exist so use those to build.
-    # https://github.com/tensorflow/tensorflow/commit/724f36e00941ad3abf3c32209adc2ee186602b70
-    libtensorflow_deps = %w[
-      cheaders
-      clib
-      clicenses
-      eager_cheaders
-    ]
-    targets = %w[
-      //tensorflow/tools/benchmark:benchmark_model
-      //tensorflow/tools/graph_transforms:summarize_graph
-      //tensorflow/tools/graph_transforms:transform_graph
-    ] + libtensorflow_deps.map { |dep| "//tensorflow/tools/lib_package:#{dep}" }
-    system "bazel", "build", *bazel_args, *targets
+    system "bazel", "--batch", "build", *bazel_args, *bazel_targets
 
     bin.install %w[
       bazel-bin/tensorflow/tools/benchmark/benchmark_model
