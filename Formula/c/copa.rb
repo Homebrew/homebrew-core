@@ -1,18 +1,18 @@
 class Copa < Formula
   desc "Tool to directly patch container images given the vulnerability scanning results"
   homepage "https://project-copacetic.github.io/copacetic/"
-  url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.15.1.tar.gz"
-  sha256 "2e287a8bbfffb9e06af57674e7b9a80c8d4ff3ca9587ad61f93a7d0bd0b01f08"
+  url "https://github.com/project-copacetic/copacetic/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "0ab91f17cdd3f92ab8edb843cadd4b5375032ce7657d8c740656d2fc24748fe1"
   license "Apache-2.0"
   head "https://github.com/project-copacetic/copacetic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a134ba9cc76a4521c8220207e398bc82e57274d9759a3222b544d2669149c95c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f991f5d22f9a81a64f57dc11b406be2cc753497619b38998449e62257c866045"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f991f5d22f9a81a64f57dc11b406be2cc753497619b38998449e62257c866045"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f991f5d22f9a81a64f57dc11b406be2cc753497619b38998449e62257c866045"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bff964745580cbb47eacf1549fe2126cc3b50dcb9c92c9c3cd48d4324a93d390"
-    sha256 cellar: :any,                 x86_64_linux:      "b79cf160b6c751664051bac947992ae1690e2f1aeb3d64aec0176a87d97bd155"
+    manifest_sha256 "7f05e3ad16d690a3c955f593abba38f63a81776638aaff08236d55e66ae3a960"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab17d0e1edeb1689d5c3f59e9a576be5dd8105ec4811727e58f2c3cda518e22b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab17d0e1edeb1689d5c3f59e9a576be5dd8105ec4811727e58f2c3cda518e22b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab17d0e1edeb1689d5c3f59e9a576be5dd8105ec4811727e58f2c3cda518e22b"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "59a5f3256c481e19a67f2f6795f0267c8692fd030080ac18916d6ad2e77ce4fe"
+    sha256 cellar: :any,                 x86_64_linux:      "a1647efe7634edd9b4544aef865facb6429318ed039a434c85bfdf109669ab45"
   end
 
   depends_on "go" => :build
