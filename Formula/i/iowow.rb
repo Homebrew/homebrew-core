@@ -17,9 +17,11 @@ class Iowow < Formula
 
   # TODO: Can be considered for undeprecation if upstream verifies checksum change
   deprecate! date: "2026-09-18", because: :checksum_mismatch
-  disable! date: "2027-09-18", because: :checksum_mismatch
+  disable! date: "2027-03-18", because: :checksum_mismatch
 
   depends_on "pkgconf" => :build
+
+  deny_network_access!
 
   def install
     ENV["BUILD_TYPE"] = "Release"
