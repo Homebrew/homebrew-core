@@ -7,12 +7,12 @@ class AwsCrtCpp < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "35b370578746288ead9871f6a0e9652d205f2974289b5af592df17bce8e2d69c"
-    sha256 cellar: :any, arm64_golden_gate: "8a41ce87d3685c88bb0786ec795f41f03956800380866363ec1fa4703d053580"
-    sha256 cellar: :any, arm64_tahoe:       "0252fcb5f4cf7143fd1e123f0ee8bcd33c56dbb86d1a38838873b22ba6dd6bae"
-    sha256 cellar: :any, arm64_sequoia:     "b70b1bc18ee28a0ddc49218fa88429e88e9aa50789da17a90ffcc50cad649c0f"
-    sha256 cellar: :any, arm64_linux:       "df06d6c980289e6f9357f7da6e264619886acbdf9a11261589a1f59181aacae0"
-    sha256 cellar: :any, x86_64_linux:      "8a40d31749539fe4379b41dff68dd47c1b91ad95f0ee24b4147cb3c6dc3dc5a3"
+    manifest_sha256 "5b5abdb104ec0426f428a33a06e6b673fe26fe3d046f7193fbd95a4d459865b7"
+    sha256 cellar: :any, arm64_golden_gate: "f524a9ca5acfc45187e2061d7693ad4fe38c2c6e1cc745f7219f888cb9da5d17"
+    sha256 cellar: :any, arm64_tahoe:       "2914d01112c9e7e7e1d1f6e0d496c6da168cd7f308cb2a5acf72d8313e1e9550"
+    sha256 cellar: :any, arm64_sequoia:     "08aad13c0870f2958b02ba183c4089d1bc1c87e3449de02c0a7cf95009873431"
+    sha256 cellar: :any, arm64_linux:       "bb89218ef070279acf9ebdb83a3ffdaa4675df937bddad669b648ef9984d948f"
+    sha256 cellar: :any, x86_64_linux:      "3379523ec177c086a957d01531eefb7149139a07badc596e96e57008a8f0173b"
   end
 
   depends_on "cmake" => :build
