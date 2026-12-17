@@ -8,8 +8,8 @@ class Rustup < Formula
   stable do
     # TODO: Remove curl when release has following:
     # https://github.com/rust-lang/rustup/commit/747057342d4616d6cd2cda6b00826c0ebdd0e671
-    url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.3.tar.gz"
-    sha256 "e830fb32300e2bb69068321e701a328a5ebbfe86ec468dbda82f4fc3f6d3f276"
+    url "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.4.tar.gz"
+    sha256 "8a0b6c3eba8712fc93e94f451c6c468e8d3af0422706d8c62e13d0c5dcfa558c"
     uses_from_macos "curl"
   end
 
