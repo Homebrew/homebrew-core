@@ -1,8 +1,8 @@
 class Rustqc < Formula
   desc "Fast genomics quality control tools for sequencing data"
   homepage "https://seqeralabs.github.io/RustQC/"
-  url "https://github.com/seqeralabs/rustqc/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "ae8036a60aeba4b68b335a23ef6f0b7468a24b8c4cc42c0dad74f1c423fb7f89"
+  url "https://github.com/seqeralabs/rustqc/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "2a7000e419093a74293eeb85ee3c22d59a3c10099a1bc744c77f40fc761c460b"
   license "GPL-3.0-or-later"
   head "https://github.com/seqeralabs/rustqc.git", branch: "main"
 
@@ -18,7 +18,6 @@ class Rustqc < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  uses_from_macos "llvm" => :build # for `libclang` used by `bindgen`
   uses_from_macos "xz" => :build
   uses_from_macos "bzip2"
   uses_from_macos "curl"
@@ -29,32 +28,14 @@ class Rustqc < Formula
     depends_on "zlib-ng-compat"
   end
 
-  # hts-sys 2.2.0 uses bindgen 0.69, which emits broken bindings with libclang 22+:
-  # https://github.com/rust-lang/rust-bindgen/issues/3275
-  resource "hts-sys" do
-    url "https://static.crates.io/crates/hts-sys/hts-sys-2.2.1.crate"
-    sha256 "fc7e68eb880b02c80cfb41e8dc7904062a3ea7e27b7c4556e88d648dd2f038da"
-  end
-
   deny_network_access!
 
   def fetch
-    system "cargo", "update", "-p", "hts-sys", "--precise", resource("hts-sys").version.to_s
     system "cargo", "fetch", *std_cargo_fetch_args
   end
 
   def install
-    ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm") if OS.linux?
-
-    # Use system curl and zlib instead of building bundled curl, OpenSSL, xz and zlib-ng
-    resource("hts-sys").stage(buildpath/"hts-sys")
-    inreplace "hts-sys/Cargo.toml" do |s|
-      s.gsub!(/^features = \[\n\s*"static-curl",\n\s*"static-ssl",/, "features = [")
-      s.gsub!(/^features = \["static"\]$/, "")
-      s.gsub!(/^features = \[\n\s*"zlib-ng",\n\s*"static",\n\]$/, "")
-    end
-
-    system "cargo", "install", "--config", 'patch.crates-io.hts-sys.path="hts-sys"', *std_cargo_args
+    system "cargo", "install", *std_cargo_args
   end
 
   test do
