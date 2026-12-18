@@ -1,8 +1,8 @@
 class Workmux < Formula
   desc "Git worktrees + tmux windows for zero-friction parallel dev"
   homepage "https://workmux.raine.dev"
-  url "https://github.com/raine/workmux/archive/refs/tags/v0.1.288.tar.gz"
-  sha256 "1152c93299f8c34e56a1d10a99ebf2b68ebd4d42379bd5af4eadc7cae1ecede4"
+  url "https://github.com/raine/workmux/archive/refs/tags/v0.1.289.tar.gz"
+  sha256 "bcc9c4834fd89e4c0560b049adfc866932cb7e5d389a0237b257046535bb3720"
   license "MIT"
 
   bottle do
