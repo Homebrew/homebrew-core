@@ -1,18 +1,18 @@
 class Tfel < Formula
   desc "Code generation tool dedicated to material knowledge for numerical mechanics"
   homepage "https://thelfer.github.io/tfel/web/index.html"
-  url "https://github.com/thelfer/tfel/archive/refs/tags/TFEL-5.1.1.tar.gz"
-  sha256 "0e4531f46f2e438a729bbfe95fd466c1cabaf104cb3fe325d78f29f6bc2d1ecd"
+  url "https://github.com/thelfer/tfel/archive/refs/tags/TFEL-5.2.0.tar.gz"
+  sha256 "b89ed0a39e8f2289347ebd52aa4ea444f2ff9e8c3b1abd55b5599f94af5ea072"
   license "GPL-1.0-or-later"
   head "https://github.com/thelfer/tfel.git", branch: "master"
 
   bottle do
-    manifest_sha256 "27345180f698099fdf0ad6e9c57006ec5697e4bdf34b267cf3abcc5804b18ed1"
-    sha256 arm64_golden_gate: "0abe56374dc5357f8aed3e919260056e93e19d46ace940f6f01022da2ec2f208"
-    sha256 arm64_tahoe:       "38abfc5d083543e4769c053159768bc01acfb99dfb79b97f1829a036e51f0598"
-    sha256 arm64_sequoia:     "5026c8a7b3ac81bfdd0b82f89b3e44ab4ba17d39eb6961e5966f62c0344a1990"
-    sha256 arm64_linux:       "5da8307e3c104c43be910bb3156914046e2ab36cea92fce6ee0f99589145a2d5"
-    sha256 x86_64_linux:      "d364c4e6a6cd62a118df82226cc7a01045c29d811da2691f4a660729ad2cdb16"
+    manifest_sha256 "f6f03043498f3563c58e4b07a5b5cfd218a135261e87ea1cf3b03abb658a3320"
+    sha256 arm64_golden_gate: "61a3811f2834191a4b5e51a581ed21899a1759fe19bd1971e32dbbd299f667f1"
+    sha256 arm64_tahoe:       "cb63e062dddc92ba4cfe848aef605cfe8b70d4de209fcf4a589d6b7216ab5b01"
+    sha256 arm64_sequoia:     "05cfa45e5adb03d41bfbec256f2f43f0dffd60ef5bf9ac7f5d387bb35461d8b8"
+    sha256 arm64_linux:       "a4a120d8ae53320bc40d0156d634b0567197b3f576e22765f36107da11bae0d7"
+    sha256 x86_64_linux:      "b3c15c898e8ff37959d17433e940a942f93100b528cb64b8dc816e6716224a4a"
   end
 
   depends_on "cmake" => :build
