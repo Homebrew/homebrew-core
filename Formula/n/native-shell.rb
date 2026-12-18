@@ -1,8 +1,8 @@
 class NativeShell < Formula
   desc "Native UI framework and toolchain for Rust and TSX apps"
   homepage "https://nsh.dev"
-  url "https://github.com/longbridge/nsh/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "64f3df1a489d9ac7ae9d620e6b78634f93d7c6d651d1e2a1beb42fcc82786948"
+  url "https://github.com/longbridge/nsh/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "1137d0dedfbb41a5b32dadc906e5ce0276a5b3063572e71ecb343135ed3f01bc"
   license "Apache-2.0"
   head "https://github.com/longbridge/nsh.git", branch: "main"
 
@@ -51,8 +51,8 @@ class NativeShell < Formula
              *std_cargo_args(root: built, path: "crates/nsh-linux-host")
       system "cargo", "install", "--no-default-features",
              *std_cargo_args(root: built, path: "crates/nsh-linux-app",
-                             features: %w[js shader editor highlight math plot rich-editor zlib crypto
-                                          websocket updater svg net sound])
+                             features: %w[js shader editor emoji-picker highlight math plot rich-editor zlib crypto
+                                          websocket updater svg net sound webp])
     end
     (libexec/"runtime"/platform).install (built/"bin").children
 
