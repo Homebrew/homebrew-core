@@ -23,10 +23,18 @@ class OpenapiDiff < Formula
     sha256 "07e872b876df5afdc1933c2eca9ee18262aeab941dc5222c0ae58363d9eec567"
   end
 
-  def install
-    ENV["JAVA_HOME"] = formula_opt_prefix("openjdk")
+  deny_network_access!
 
-    system "mvn", "clean", "install", "-DskipTests"
+  def fetch
+    ENV["JAVA_HOME"] = Language::Java.java_home
+
+    system "mvn", "dependency:go-offline"
+  end
+
+  def install
+    ENV["JAVA_HOME"] = Language::Java.java_home
+
+    system "mvn", "clean", "package", "-DskipTests"
     libexec.install "cli/target/openapi-diff-cli-#{version}-all.jar" => "openapi-diff-cli-all.jar"
     bin.write_jar_script libexec/"openapi-diff-cli-all.jar", "openapi-diff"
   end
