@@ -7,12 +7,12 @@ class BitbucketCli < Formula
   head "https://github.com/avivsinai/bitbucket-cli.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bf6eccbe7cedf792c68b76b535cad4b77dcd04dd718f0ca1af53f685829dcd23"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f2996c648b34b1f89b6f4ad5f5954445dc387e040dec5c03b221f513bbefd73"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "df770e0b12a0444b833306d225678a2ad5c4e215a3efcc173ca7639b6a40ec69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb807e407c88bc44c19849a7e2aa878153e75816b4b4868d6107bd23ddae229c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3f861043dc9ef59218ae81eb3702d16315073248ca3f041b8f4c8654af159a19"
-    sha256 cellar: :any,                 x86_64_linux:      "31b70e534fee811f0ec63a01f7e953cb6aafd71ab8c02f628f6474c395e4bef0"
+    manifest_sha256 "8f927857f78f5546afa2224d80146933cd23bf53661126dd6d8d84145b7f6b64"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4305f1b78c2fd51361d2495d309d7b88d4af361fc5cbdc1ccf461d593c79a9f0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3cf4cdb15c2940239d2273e705b8204ad453af9facacc4ff0e46ad6e3f3040a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "50c9e3cc87fbce1f48a4856da6257b797c37a5d42f46a6a4927766cbe0b48c2f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cee48c969fb92803eb44d5078009caee3636998c03eb8dd9f5b6ae1a376f1328"
+    sha256 cellar: :any,                 x86_64_linux:      "6b694c430376ed7a00d9a75aa042a02dad35fac42b7d0d07605df7f57ee952c2"
   end
 
   depends_on "go" => :build
