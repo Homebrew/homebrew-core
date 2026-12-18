@@ -1,9 +1,9 @@
 class Krb5 < Formula
   desc "Network authentication protocol"
   homepage "https://web.mit.edu/kerberos/"
-  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.4.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/krb5-1.22.4.tar.gz"
-  sha256 "f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d"
+  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/krb5-1.22.5.tar.gz"
+  sha256 "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
   # From Fedora: https://src.fedoraproject.org/rpms/krb5/blob/rawhide/f/krb5.spec
   license all_of: [
     "BSD-2-Clause",
