@@ -1,8 +1,8 @@
 class NodeSass < Formula
   desc "JavaScript implementation of a Sass compiler"
   homepage "https://github.com/sass/dart-sass"
-  url "https://registry.npmjs.org/sass/-/sass-1.109.0.tgz"
-  sha256 "94895b7e0bad64c9b2ec51e71a65d1ef2a482a45a895ad4675bbfadfc08a3862"
+  url "https://registry.npmjs.org/sass/-/sass-2.0.0.tgz"
+  sha256 "c9a77be79ea13c84b4f8f0f16274d39dae2b4d84c643a2562ec7c542c6d90f40"
   license "MIT"
 
   bottle do
