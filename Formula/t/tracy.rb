@@ -3,8 +3,8 @@ class Tracy < Formula
   homepage "https://tracy.nereid.pl/"
   # NOTE: Do not report issues with dependencies upstream as they only support
   # vendored dependencies, see https://github.com/wolfpld/tracy/issues/1079
-  url "https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "3d57da54aa67d7875da1e8fecd0bd5957675cef73c27dd52bffb6ab8d290a5e6"
+  url "https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.1.tar.gz"
+  sha256 "a76f40ad734dcbf1f0fcb9b010b20be7aa61799ccd1f0cfd9204d741055625a4"
   license "BSD-3-Clause"
 
   bottle do
@@ -53,12 +53,6 @@ class Tracy < Formula
   resource "PPQSort" do
     url "https://github.com/GabTux/PPQSort/archive/refs/tags/v1.0.6.tar.gz"
     sha256 "12d9c05363fa3d36f4916a78f1c7e237748dfe111ef44b8b7a7ca0f3edad44da"
-  end
-
-  resource "usearch" do
-    url "https://github.com/unum-cloud/USearch.git",
-        tag:      "v2.26.4",
-        revision: "1e8a19253138510f35ee2c68dc641e5b5c83c7b5"
   end
 
   def install
@@ -112,17 +106,6 @@ class Tracy < Formula
       system "cmake", "--install", "build"
     end
 
-    resource("usearch").stage do
-      args = %w[
-        -DUSEARCH_INSTALL=ON
-        -DUSEARCH_BUILD_BENCH_CPP=OFF
-        -DUSEARCH_BUILD_TEST_CPP=OFF
-      ]
-      system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: staging_prefix)
-      system "cmake", "--build", "build"
-      system "cmake", "--install", "build"
-    end
-
     args = %w[CAPSTONE GLFW FREETYPE LIBCURL PUGIXML].map { |arg| "-DDOWNLOAD_#{arg}=OFF" }
     args << "-DCMAKE_MODULE_PATH=#{staging_prefix}"
     args << "-DNO_CCACHE=ON"
@@ -141,7 +124,7 @@ class Tracy < Formula
 
       system "cmake", "-S", child, "-B", child/"build", *args, *extra_args, *std_cmake_args
       system "cmake", "--build", child/"build"
-      bin.install child.glob("build/tracy-*").select(&:executable?)
+      bin.install child.glob("build/tracy-*").select { |path| path.file? && path.executable? }
     end
 
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", "-DTRACY_ENABLE=ON", *std_cmake_args
