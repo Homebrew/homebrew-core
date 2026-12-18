@@ -7,12 +7,12 @@ class Fallow < Formula
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5d908c9866fbfb657eb163dfa9a993ad91c4f48d64b957f4f467c7b78761feed"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ac6ab431484274de0c594e3909731494729e68b914f3a2e19024a4bf29e1a5c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b18672280459d30502077e564c548c1bdc3adb1acc3016f0ad3bfe995fa33a93"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb5aa3cf330f9f3144348de4b67c1a7d8cf218ae06ffba89a8d72591edc249ee"
-    sha256 cellar: :any,                 arm64_linux:       "529d84bf67a77ba2d6966887c9345f2c2a4c65698bb9cbb578ef4911cc84d758"
-    sha256 cellar: :any,                 x86_64_linux:      "00d1853cec28be7a9befecf269311d9d2c8f22990a7325ce53b9ee22978a0272"
+    manifest_sha256 "bb4ef81bc5a12dc67d4ccfc72db8de0fc51312dae5afdf62c61c7362849ad417"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7538a884cfb105db6f17f4f190572a06f2b2634edcf82b9babd6f43c8b4636ff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e63e895425a9ee33b232d6bfb85eb6c4a620d2831d4b1926222b37fe2eb1e3b1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26974dfe9e3ae136b98de30f49952467e5eb24c5dcdaa4543a5fdac2ed906da2"
+    sha256 cellar: :any,                 arm64_linux:       "903075192d8a540c0eb29bcfaeb19038e55dd411577a13105e7c18eb67970ffa"
+    sha256 cellar: :any,                 x86_64_linux:      "243e6924d45d2179c5cd6a84ab2130f5a0b4b4950fd1dea9f4a3a2c1353639c3"
   end
 
   depends_on "rust" => :build
