@@ -19,6 +19,9 @@ class Opensearch < Formula
   # TODO: Use the vendored Gradle wrapper until its minor version matches Homebrew's `gradle`.
   depends_on "openjdk@25"
 
+  # Gradle needs to start a localhost server which network sandbox blocks
+  allow_network_access! [:build, :test]
+
   def install
     platform = OS.kernel_name.downcase
     platform += "-arm64" if Hardware::CPU.arm?
