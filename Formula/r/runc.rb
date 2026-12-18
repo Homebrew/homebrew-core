@@ -1,8 +1,8 @@
 class Runc < Formula
   desc "CLI tool for spawning and running containers according to the OCI specification"
   homepage "https://github.com/opencontainers/runc"
-  url "https://github.com/opencontainers/runc/releases/download/v1.6.0/runc-1.6.0.tar.xz"
-  sha256 "c83a737790643178e9c758df18fa5f92aa5678b210bbc148f3ebd32fbacf8e48"
+  url "https://github.com/opencontainers/runc/releases/download/v1.6.1/runc-1.6.1.tar.xz"
+  sha256 "4b42cc153f4b092ef0b0b316d586e1c6c4f3549943edbf1676280044a9b6c75c"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/opencontainers/runc.git", branch: "main"
