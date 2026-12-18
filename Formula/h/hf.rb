@@ -3,18 +3,18 @@ class Hf < Formula
 
   desc "Client library for huggingface.co hub"
   homepage "https://huggingface.co/docs/huggingface_hub/guides/cli"
-  url "https://files.pythonhosted.org/packages/fa/32/78e91fba3951e7676f285427272cd78b1e72efbd40796ee75e549c9a9568/huggingface_hub-2.7.0.tar.gz"
-  sha256 "b26eb4d291078cb7dfa29f7673e58c9656e2f6cdefb6af7ea409b2e372e52e4c"
+  url "https://files.pythonhosted.org/packages/6a/8f/690d128b12a6b6fca6d296e503808bbcf39112ca89f374d524dfa186992e/huggingface_hub-2.8.0.tar.gz"
+  sha256 "4c14389247457225fa4f2eddbf59d39ec7fa5dcaec3d5d3aa641df19f443fa3e"
   license "Apache-2.0"
   head "https://github.com/huggingface/huggingface_hub.git", branch: "main"
 
   bottle do
-    manifest_sha256 "88f5065641a3295fe488fbb21e10a7b7bb50ec59dae624de63ca7761b6cef907"
-    sha256 cellar: :any, arm64_golden_gate: "dec15f9f7e18a4aea8b6f2f65b70f7aaa431c6475f84fb97fc888668426f2b94"
-    sha256 cellar: :any, arm64_tahoe:       "58381e25e62efdec467b73ce40c73393a9c2c534d3616edaf6b2216259bfbac3"
-    sha256 cellar: :any, arm64_sequoia:     "45712becbca7481df00843e8a7b5ac14c658e25ba0c24111f5da8638a7c47a3d"
-    sha256 cellar: :any, arm64_linux:       "04d63bc700f46a2df4ae6b20b35313c190ee0627d142a7edef5712f05d82794f"
-    sha256 cellar: :any, x86_64_linux:      "de5198dc42f67b6902011e62a6a83c94d4f7f53e14336e70c513fb2b19904a4c"
+    manifest_sha256 "81a9a15c25b59a393031119a5b1dda20a9bf3a131829bc6cd7b5bdb3c2ca2754"
+    sha256 cellar: :any, arm64_golden_gate: "a00dc289076b6842e3950d999b6c83043c1556405d8b1b8a8b1bd0fcefc5096d"
+    sha256 cellar: :any, arm64_tahoe:       "3d4e55c140bbc1fac51de993805902da5ddb333d37c6b36ea94aae95b48aaf2a"
+    sha256 cellar: :any, arm64_sequoia:     "926a900af98ddee0ba90f9dfd0d0596e6744efc65c6e74d3229902b7344f8533"
+    sha256 cellar: :any, arm64_linux:       "23dcea106856be5169472d57f27255d5f029ee4fab1d14793e46ad4c2169ca35"
+    sha256 cellar: :any, x86_64_linux:      "c0c9a4a46fd52fce90220754ee945de713ed02b1b79e4260e88a71186b9ba0ed"
   end
 
   depends_on "pkgconf" => :build
@@ -43,8 +43,8 @@ class Hf < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/7c/39/51b235d04c19e43a3ab4c5ea5176449aecdb42d67ecbc0ea6cd212b4941b/filelock-4.4.2.tar.gz"
-    sha256 "e7b6e583ddc6ed5c6989122d4d01ce7b3f7a7fbcf1399397cb6a35b0bec849ce"
+    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
   end
 
   resource "fsspec" do
@@ -73,8 +73,8 @@ class Hf < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "packaging" do
@@ -83,13 +83,13 @@ class Hf < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "tqdm" do
-    url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
-    sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    url "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+    sha256 "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
   end
 
   resource "truststore" do
