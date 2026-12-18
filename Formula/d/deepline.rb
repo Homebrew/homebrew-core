@@ -10,12 +10,12 @@ class Deepline < Formula
   end
 
   bottle do
-    manifest_sha256 "2b65414783953f03f88b4647ed8808f94536ceae0dc2daf45eb8f8aea43dd618"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f98df0bc0dae8780ad3eb1608b9ebcf39b6af8f5cc79252b4d109d6398a4d8f6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f98df0bc0dae8780ad3eb1608b9ebcf39b6af8f5cc79252b4d109d6398a4d8f6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f98df0bc0dae8780ad3eb1608b9ebcf39b6af8f5cc79252b4d109d6398a4d8f6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "81f44dfb91a0ffc5a845fec297ebe6159d4470477c04f1bd2c5705c8a8326f0f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d36fc6aaf9bf09f2f02060fb0d60265e849838b9fcea9ea95bbdfb842f33b57c"
+    manifest_sha256 "5f5b2b534507f3b3ccbaea2699aead29f173de82dba447633e62d3fe5e02db79"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "995497d4e6f26a3dc90e3039eb139ad019e6337350c85c80d7608cfc52d25c8a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "995497d4e6f26a3dc90e3039eb139ad019e6337350c85c80d7608cfc52d25c8a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "995497d4e6f26a3dc90e3039eb139ad019e6337350c85c80d7608cfc52d25c8a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "86822a6beeaa4327e037401964be75a7d168462c3bf296afb12dedf9829f447e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0f055b428e9ca925a9e104ee23275ceda1ecfb8624cfef48e946b21bec6a49fe"
   end
 
   depends_on "node"
