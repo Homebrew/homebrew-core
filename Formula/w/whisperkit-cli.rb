@@ -1,8 +1,8 @@
 class WhisperkitCli < Formula
   desc "Swift native on-device speech recognition with Whisper for Apple Silicon"
   homepage "https://github.com/argmaxinc/argmax-oss-swift"
-  url "https://github.com/argmaxinc/argmax-oss-swift/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "65a0dc984802026d03382a32af234ba0cdde3b49de5a19f4df711bc9fee9f0fe"
+  url "https://github.com/argmaxinc/argmax-oss-swift/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "40e75cfa44f6363e28dad2ff6fdc5e7b0fdb8b245b3ad4188cea79b84da054e1"
   license "MIT"
 
   no_autobump! because: :bumped_by_upstream
