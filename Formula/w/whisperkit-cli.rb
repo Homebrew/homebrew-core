@@ -8,10 +8,10 @@ class WhisperkitCli < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "3a32242fc8b3c65bc82fc3660b3f9c57afca896cc26124bc361423240b3d5e30"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9671ccd6ad3cfbd39a55c3a8c2c364672c94902fc20a6eca102de0c76b08f7f5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98d932596bf479fac27ff32936432eaf9ce30bd7eedf2190ed740beb2d69f334"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ddd45bb672a553bf23f713fe135bf8d6c1c303de2f7a0bb220c420674e734fab"
+    manifest_sha256 "8d800008c424726bd0590c262dcde5bb44fe287186a583a9d14ab2d42a4c6490"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31d622fe0f7c13b4af885a85922f69bd409007bfcda3aa01e5fae43114a4d2a7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d02ae698761c3298c6889f78dc42a1322b98709417b0083fefe23874cc12229"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bdf917e25c33e35f34c0985e710a8c0b27e5401146c4359a1815d18d26514dc1"
   end
 
   depends_on xcode: ["16.0", :build]
