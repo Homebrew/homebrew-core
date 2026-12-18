@@ -9,8 +9,8 @@ class Vermin < Formula
   head "https://github.com/netromdk/vermin.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0297764c850ac69fa9c3e15d3a3721f33cbe9ff66ddecff88a43022dbb7c92ca"
-    sha256 cellar: :any_skip_relocation, all: "1f1c520e383f4d4dc145217f5fabf02c1ac4c6b9e16fd2b047667fc337713eb6"
+    manifest_sha256 "67319668bdc04cd57523d54e34f3e718d36e3df0a1eab9e6f82d0439e98b1433"
+    sha256 cellar: :any_skip_relocation, all: "b49754dd49b8dbf35a2670fa152fbe999a40116b3dd46afdaa61c55e335788b9"
   end
 
   depends_on "python-setuptools" => :build
