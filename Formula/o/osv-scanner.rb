@@ -1,29 +1,21 @@
 class OsvScanner < Formula
   desc "Vulnerability scanner which uses the OSV database"
   homepage "https://google.github.io/osv-scanner/"
-  url "https://github.com/google/osv-scanner/archive/refs/tags/v2.7.1.tar.gz"
-  sha256 "35472c072bca6571df8019843c3d2c2c7379160cc2c32fa1fe4c68f86cdd7704"
+  url "https://github.com/google/osv-scanner/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "24f5d55b3ae6b0deb77591112a10d9646d337cbeeb3226c655ca75b5cc62a25d"
   license "Apache-2.0"
   head "https://github.com/google/osv-scanner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ab5583dd55c407efa02600e87649d875e2d526db1d97aa649fb6ebf9b7b2ef4d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "16c47f14fb532822191c9d5bee870101928273fbab88e190340c96b340ab355e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d0d61874effbde485f5b4bda0481e1707237ec788a80e431314a843b0e358e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95d9a9295755a8d067a0bf0d2cf164e54ba8f08b40bdefa0169da150e641e94b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb55208b8bdf7b9f7d4ea00cb79e7a708b67e404b657bc2900aba8b8600188ec"
-    sha256 cellar: :any,                 x86_64_linux:      "5d22c06e81022d2adf7450ec7931a410e4697a70765bb5c7323228782192d3a2"
+    manifest_sha256 "c689212ee75b9a0a35d6972c44779b2adba285ccf07caeec88c301dc4f30b392"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21273d70fae7fb45f24453fc7e3536b41ca6fd46d6b055e001e7ae851168f9b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24c75c0ddeebe4fc040fc01029158be143b18e96e8c177ef49a99539021a5413"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a186cd6c008a872fead00a6cb06be8088999444e9115ab8a78ee27879148d836"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fa95cdf95a04e0037cec64d6851331bea7c89a3e92b9bab7d684abbee2a6efd3"
+    sha256 cellar: :any,                 x86_64_linux:      "a22efa84c9a13b1d65215e8cf615197767338b960f9e86ad8dcb11579fa4c353"
   end
 
   depends_on "go" => :build
-
-  # Avoid opening the host filesystem root during sandboxed source scans.
-  patch do
-    url "https://github.com/google/osv-scanner/commit/3acb3df177c53aa6be3e3a611608ed2b405a2bbc.patch?full_index=1"
-    sha256 "5336c703db656024d968a5990f55a3ae277e861baf54e0688d25d090107dfc30"
-    type :unofficial
-    resolves "https://github.com/google/osv-scanner/pull/3269"
-  end
 
   # `test do` block queries api.osv.dev
   allow_network_access! :test
