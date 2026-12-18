@@ -1,8 +1,8 @@
 class Crun < Formula
   desc "Fast and lightweight fully featured OCI runtime and C library"
   homepage "https://github.com/containers/crun"
-  url "https://github.com/containers/crun/releases/download/1.31/crun-1.31.tar.zst"
-  sha256 "cb76a7951438205466725307e4061da6d1dfdc202bdf675cf209c7037b94002b"
+  url "https://github.com/containers/crun/releases/download/1.32/crun-1.32.tar.zst"
+  sha256 "db19d11654d27631f14d8db79c30eea0fda40f2ed166470a3be22b2650dbf7e9"
   license any_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   compatibility_version 1
 
