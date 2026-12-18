@@ -1,8 +1,8 @@
 class Sdb < Formula
   desc "Ondisk/memory hashtable based on CDB"
   homepage "https://www.radare.org/"
-  url "https://github.com/radareorg/sdb/archive/refs/tags/2.6.4.tar.gz"
-  sha256 "f07818d0f9888a1070b3c7acc1c243f0e41fba2ff43c71cd58700ef554d043db"
+  url "https://github.com/radareorg/sdb/archive/refs/tags/2.6.6.tar.gz"
+  sha256 "f1ae8a3ad5ad86ef42110acbd2c2be2f6298a4b2fa07654952e4be7c298f011b"
   license "MIT"
   head "https://github.com/radareorg/sdb.git", branch: "master"
 
