@@ -7,12 +7,12 @@ class Erpc < Formula
   head "https://github.com/erpc/erpc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "620b8166a472d5dd59aa2c4c7a58f22e20a2b83500eaa1c8935084ed00f5f636"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "13c5182beb654a36cc0fc75bfb7da8b468a0155668e413c0a1e8fb2cea1f2e5e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a09485b3b55493891f4275cb479a1538a22ceeb20e56457255a664c0f57d0610"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1b23f359766a40c8c6494983419506fd52add21a86b5d88aa514f2c4c505929"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a3697f152a729ab6086fc0c2a3b85abf62c2f7161b7c43426623dae3abad5b7a"
-    sha256 cellar: :any,                 x86_64_linux:      "283993019df9696fceb848c75d4ea272fa9b26acdf032aeaa4126f31476014d5"
+    manifest_sha256 "ffd5be9165a27e05afcad1b762bd7cca54a65fde24a6d7dffaabd02d6599f364"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5a50a1543f6266658f9b5f4e05df8ae082e191bef6e730c192a11d2aac67bb3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f5a73e7b003398a5ec4c7b297eb233844e0c5a1992f90c6f67cb72b01cf76137"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c74cbeded03d5b9bf43334b02118365ef753053b0dc0c5c3631a32849b35bcc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e940a501bf577f8924de6c1cf110152f4a6416cebf79f99651a0fc9f62c6e73f"
+    sha256 cellar: :any,                 x86_64_linux:      "3df0a1cb515a4e974481904a1020b7cb174fd81704c6ac841461d99cb1289a32"
   end
 
   depends_on "go" => :build
