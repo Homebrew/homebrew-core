@@ -33,6 +33,8 @@ class Macvim < Formula
 
   depends_on "gettext" => :build
   depends_on "libsodium" => :build
+  depends_on "pixman" => :build
+  depends_on "pkgconf" => :build
   depends_on xcode: :build # for xcodebuild
   depends_on "cscope"
   depends_on "lua"
@@ -56,6 +58,7 @@ class Macvim < Formula
                           "--enable-rubyinterp",
                           "--enable-tclinterp",
                           "--enable-terminal",
+                          "--enable-pixman",
                           "--with-tlib=ncurses",
                           "--with-compiledby=Homebrew",
                           "--with-local-dir=#{HOMEBREW_PREFIX}",
@@ -101,9 +104,12 @@ class Macvim < Formula
                  shell_output("codesign --verify --deep --strict --verbose=2 #{prefix}/MacVim.app 2>&1")
 
     output = shell_output("#{bin}/mvim --version")
-    assert_match "+ruby", output
-    assert_match "+gettext", output
-    assert_match "+sodium", output
+    features = output.split
+    assert_includes features, "+gettext"
+    assert_includes features, "+image"
+    assert_includes features, "+image_popup"
+    assert_includes features, "+ruby"
+    assert_includes features, "+sodium"
 
     # Simple test to check if MacVim was linked to Homebrew's Python 3
     py3_exec_prefix = shell_output("#{python3}-config --exec-prefix")
