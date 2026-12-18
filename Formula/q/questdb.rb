@@ -11,8 +11,8 @@ class Questdb < Formula
   end
 
   bottle do
-    manifest_sha256 "cc383aba74b20481a9fc234b87963f27cfa4b5f6aa9bdb6a3110b8450870b2be"
-    sha256 cellar: :any_skip_relocation, all: "0e47d4b1f9c310a781d469bc083f9d3d200e051a14f9c86a96ab9b2f39ee3a66"
+    manifest_sha256 "f4426df45cb947730dcb337e41fc152943565120ce64fefc34b3f8f624cb4e2d"
+    sha256 cellar: :any_skip_relocation, all: "448ee77c39ca309fb96f1082814f2c5b58a5330f22065c9c17a452d07defbe3a"
   end
 
   depends_on "openjdk"
