@@ -1,10 +1,9 @@
 class Typescript < Formula
   desc "Language for application scale JavaScript development"
   homepage "https://www.typescriptlang.org/"
-  url "https://github.com/microsoft/TypeScript/archive/refs/tags/v7.0.2.tar.gz"
-  sha256 "8472f284b1465f5c4826a64c88853eccba667446f31a435ed1d0b28d373dbc0b"
+  url "https://github.com/microsoft/TypeScript/archive/refs/tags/v7.1.2.tar.gz"
+  sha256 "d6b2903e9ba50144a3d5580bdc9d59e80f0a0534574f4afee94088574b727fca"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -27,33 +26,25 @@ class Typescript < Formula
   deny_network_access!
 
   def fetch
+    # codegen records up-to-date outputs under `os.tmpdir()`; share it with `install`
+    ENV["TMPDIR"] = buildpath/"tmp"
     system "go", "mod", "download", "-C", "tsc"
-    cd "tsc" do
-      system "npm", "ci", "--ignore-scripts"
-      # the build's codegen resolves dprint plugins from the npm registry at
-      # runtime; run it once here to populate dprint's plugin cache
-      system "npm", "run", "generate", "--workspace=@typescript/native-preview"
-    end
+    system "npm", "ci", "--ignore-scripts"
+    # the build's codegen resolves dprint plugins from the npm registry at
+    # runtime; run it once here to populate dprint's plugin cache
+    system "npm", "run", "generate"
   end
 
   def install
-    cd "tsc" do
-      # Upstream stamps the built package.json with the current commit, which
-      # is unavailable when building from a release tarball.
-      inreplace "Herebyfile.mjs" do |s|
-        s.gsub!(/^[ \t]*const \{ stdout: gitHead \} = await \$pipe`git rev-parse HEAD`;\R/, "")
-        s.gsub!(/^[ \t]*inputPackageJson\.gitHead = gitHead;\R/, "")
-      end
+    ENV["TMPDIR"] = buildpath/"tmp"
+    # Without `--forRelease` upstream packs the host platform package only.
+    system "./node_modules/.bin/hereby", "typescript:pack"
 
-      # Without `--forRelease` upstream packs the host platform package only.
-      system "./node_modules/.bin/hereby", "native-preview:pack-packages"
-    end
-
-    cd "tsc/built/npm/typescript" do
+    cd "built/npm/typescript" do
       # The `typescript` package only lists the platform package as an optional
       # dependency, so install the locally built one instead of the registry's.
-      platform_package = Pathname.glob("../typescript-*.tgz").fetch(0)
-      system "npm", "install", *std_npm_args, "--omit=optional", platform_package
+      platform_package = Pathname.glob("../typescript-#{OS.kernel_name.downcase}-*.tgz")
+      system "npm", "install", *std_npm_args, "--omit=optional", *platform_package
     end
 
     # Prefer the native executable over the Node launcher that wraps it.
