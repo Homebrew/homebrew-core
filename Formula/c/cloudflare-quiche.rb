@@ -13,12 +13,12 @@ class CloudflareQuiche < Formula
   end
 
   bottle do
-    manifest_sha256 "5168972e97f12c76bd91e89ad65b1b21e66983650c7e108485bf719aa3d00e57"
-    sha256 cellar: :any, arm64_golden_gate: "9d6c4f8b3936075503f9626cd5ae802b1d44b85df0378be5700c5446a48236b4"
-    sha256 cellar: :any, arm64_tahoe:       "58efb22f599205c17d359384e27e351e76cbda47a36f58e3255ce68ca8ef5f93"
-    sha256 cellar: :any, arm64_sequoia:     "b668d76758f8c791fa66c18636fbe25ff895e0e6f639b873bce234e030282b99"
-    sha256 cellar: :any, arm64_linux:       "0cdb5e7d2e804d0455875b71330bb5e1e88005a95c92adcea34416605d094480"
-    sha256 cellar: :any, x86_64_linux:      "a09b8f5815959a390517310067e6f911c85c69b0fec26fa03366229d4efd3126"
+    manifest_sha256 "cb8a382d7eefa6f3c92fa9b1167be389ffbdc388cd48b7610a1c9662896341e0"
+    sha256 cellar: :any, arm64_golden_gate: "6804d8150f78d5c910eed2c1b5412d739866c99c78615c66b14957c01ff6bcab"
+    sha256 cellar: :any, arm64_tahoe:       "2b608748c2ec8f2ee133b425882a880f86fca5bfacb728600faeb7b2d5810198"
+    sha256 cellar: :any, arm64_sequoia:     "ccfae4d7f48d4f9acf562d6120ce125b76857ab473bd4cf60218048e9aaf33fa"
+    sha256 cellar: :any, arm64_linux:       "e290da58b9e2abb13cc08b899d8f236a327431e47e6f7b75f657ac4dbaa49365"
+    sha256 cellar: :any, x86_64_linux:      "11b96591504d07d1153edadec931e8b6e8beee088bf67a1ef089f379e7454885"
   end
 
   depends_on "cmake" => :build
