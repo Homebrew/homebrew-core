@@ -8,12 +8,12 @@ class Sqlfluff < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f8022e2759f3c8efeb9104de5004c36a78d71629c61359113e93661f043da4fa"
-    sha256 cellar: :any, arm64_golden_gate: "9b90189f1853e75cd42b3e6ce6f364542ad6daea1c72baf011c0587c7a5ddd36"
-    sha256 cellar: :any, arm64_tahoe:       "da0f72de4abff28d01a480d3efbf376fe8f855b3b4a31fa1a9753fdceb94922b"
-    sha256 cellar: :any, arm64_sequoia:     "146432529293ef046c121850a5a754e3c85cdf405a9fb0f9c89e55bf64ed0167"
-    sha256 cellar: :any, arm64_linux:       "672ba1fc7543f508c24fa3fac1f95396771b9ba336e4b48656a8ccb5be3349fe"
-    sha256 cellar: :any, x86_64_linux:      "cd984a5afc4089b981f4a12019b1bd3b2b6408e51a3f4e6dfd38520ebd207dfc"
+    manifest_sha256 "caf7efd5cd16cb719f0a9dc65593b70cc0c0fbcc70bf529e558a98b897893b94"
+    sha256 cellar: :any, arm64_golden_gate: "91635d69bd8635c7ce4bf7cf9c32a33a92c48f3d951ab99dc22bfa530b5b568f"
+    sha256 cellar: :any, arm64_tahoe:       "4ad2aec885eefa67d70e7646f31749b3c66a3c02f1ed044826665107f157e130"
+    sha256 cellar: :any, arm64_sequoia:     "686dc5bbc88cf0f5b2a6e4386955b249be6d18cee34952b4dab137e0dccea30f"
+    sha256 cellar: :any, arm64_linux:       "bf1449a88feb9efc01f50273717593e791db94d6c4779d3ad87629e3644d71dc"
+    sha256 cellar: :any, x86_64_linux:      "17d117193aaedb972053f6381a50ba46506b354a88ecd42282b47b8fde90ca1a"
   end
 
   depends_on "rust" => :build # for platformdirs
