@@ -1,8 +1,8 @@
 class McpToolbox < Formula
   desc "MCP server for databases"
   homepage "https://github.com/googleapis/mcp-toolbox"
-  url "https://github.com/googleapis/mcp-toolbox/archive/refs/tags/v1.20.0.tar.gz"
-  sha256 "20629bf5d9c5a820aea4296e2310118fceaccf2f1beed5642a6b7860a4153c98"
+  url "https://github.com/googleapis/mcp-toolbox/archive/refs/tags/v1.21.0.tar.gz"
+  sha256 "cf3e082ad924475905f05b9a84a33724d3cb7a3cc2f23dc224452584a696a18d"
   license "Apache-2.0"
 
   bottle do
