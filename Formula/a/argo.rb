@@ -2,8 +2,8 @@ class Argo < Formula
   desc "Get stuff done with container-native workflows for Kubernetes"
   homepage "https://argoproj.io"
   url "https://github.com/argoproj/argo-workflows.git",
-      tag:      "v4.1.7",
-      revision: "21748f1a8b8df09c8f8b1d8d3c8d701d93991f29"
+      tag:      "v4.1.8",
+      revision: "f35309420c4c81033e1c3eb8c28aa9a18d42d973"
   license "Apache-2.0"
   head "https://github.com/argoproj/argo-workflows.git", branch: "main"
 
