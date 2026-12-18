@@ -1,8 +1,8 @@
 class TexturecraftCli < Formula
   desc "Headless TextureCraft CLI and MCP server to build, bake and export textures"
   homepage "https://getartcraft.com/apps/texturecraft"
-  url "https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "22363b2e05e9cf554e0dfdcdf63d2fdc945c084b681526ea93a6d2594b056570"
+  url "https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "69031c962bbae181a23007a9bb4e37d59a944dd3f224434f6f4f90729082d054"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/texturecraft.git", branch: "main"
 
