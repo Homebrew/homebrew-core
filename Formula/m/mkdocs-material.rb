@@ -8,12 +8,12 @@ class MkdocsMaterial < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "1f95e17c5268d54e8eacd78f91f000a94ecdfd826b07238d513c40dfa840a491"
-    sha256 cellar: :any, arm64_golden_gate: "f541dc7da158768c2e5e5f0cf1e241366cd42977440366494c023a6ac0d9edf6"
-    sha256 cellar: :any, arm64_tahoe:       "ea17caff8c1b550168962670c0183108d80986264e9f9f1bdace2760c3f2148f"
-    sha256 cellar: :any, arm64_sequoia:     "6bbd6e5626520c5697dde6ba503e82c32ad0318222b56666434e746e00543786"
-    sha256 cellar: :any, arm64_linux:       "9ed89b1590c8388b1d331a68bbcc2050980dfbca4dcd9ad8a58f1cafdd247c94"
-    sha256 cellar: :any, x86_64_linux:      "ba2e57d6f1c5628aecdd9c6058b262d3d038f9a4ae77b7e0bbf62b6a11dd6251"
+    manifest_sha256 "524f6b208e2187c70b1850cd5f14dcd6b45a3484510ed7a00134a6af1f256ce5"
+    sha256 cellar: :any, arm64_golden_gate: "a4f66f4a81a1fed910af82a67a0ab3b08bb9a8b1cbe3ada9075066c611aa983a"
+    sha256 cellar: :any, arm64_tahoe:       "00ed369da6b5f630e5cbb3549da6ccd8f7c36edd18e0aee277cbb37694b74c5f"
+    sha256 cellar: :any, arm64_sequoia:     "dc5d2bd3f457165bba217b1842e9f5dee2255cfc75dfe016e677a8fb0eef927c"
+    sha256 cellar: :any, arm64_linux:       "091ceec30bb92047fe5e17e6d13e900746c67e6c02e7457bed2652804fef0d71"
+    sha256 cellar: :any, x86_64_linux:      "7092ccb3b3eca40b9a70bfb30e523d3db1cc6747563380f0eee3d35dbacc4e87"
   end
 
   depends_on "rust" => :build # for platformdirs
