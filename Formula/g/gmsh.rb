@@ -12,14 +12,12 @@ class Gmsh < Formula
   end
 
   bottle do
-    manifest_sha256 "0d32f1a38c0cbd2881d92a169b1ae73bc2225c99e0691293586babadfeae912e"
-    sha256 cellar: :any,                 arm64_golden_gate: "0b4c771d3e8f2f54744d52f2d391fc1b45730b3617c5882aea9a694a6baca135"
-    sha256 cellar: :any,                 arm64_tahoe:       "021355a55df545d20640f58c27322ed74a61ba5965b38a86c3f9bfc1f64fa6b9"
-    sha256 cellar: :any,                 arm64_sequoia:     "ebddad85ddc6d3c372c6fdff29232c511d5445630501a5402a2bc1649562b945"
-    sha256 cellar: :any,                 arm64_sonoma:      "506439d54d5c01c6b0a2b0eda6b0e7607273477bad06f4a41c9201bb60302a7d"
-    sha256 cellar: :any,                 sonoma:            "740feb7cc42af02b825255611137a8425530f57fa793e37d7bc2623b9df742e9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c5c03ba09e23c9499b7d1d35648fc37ee517dc66f722170087ff0d24fe3f8355"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "73a7facb003343261dcaba2d3cbe5cd09448d61e730ed0087c6d44907dafc46f"
+    manifest_sha256 "27b5cb0dc1f1edf973a701b29d7009d91ef972ba75ed1fd449fa563571293c5d"
+    sha256 cellar: :any, arm64_golden_gate: "4afef6d6cf68a3193c34fdf5221c3db3a092d3b7ac88a4465bcac7edfef5aef6"
+    sha256 cellar: :any, arm64_tahoe:       "b00bf97a50c1922999164c664cd01f64b0ef4df04fbbc92f759f7e3d9be28fc0"
+    sha256 cellar: :any, arm64_sequoia:     "0495a9d62bd9deef7610c7b148842f74470cfe3cb1a84630fae43a0d6824c486"
+    sha256 cellar: :any, arm64_linux:       "c0a4692baf571fae5ced7e14df55dd701763154f0847bad5416363355b6b6e36"
+    sha256 cellar: :any, x86_64_linux:      "94c184b91063f6e143acefddb6b4ca0abf518f13ee4c528a2ae27a181ff29861"
   end
 
   depends_on "cmake" => :build
