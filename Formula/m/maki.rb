@@ -1,8 +1,8 @@
 class Maki < Formula
   desc "Efficient AI coding agent extendable by neovim-like Lua plugins"
   homepage "https://maki.sh"
-  url "https://github.com/tontinton/maki/archive/refs/tags/v0.7.4.tar.gz"
-  sha256 "ef36113861acbf94e745caf5254d455f42047be9cc14d67ee2df32aa0929f77e"
+  url "https://github.com/tontinton/maki/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "f052db82b4cc1673324631eae0a618cdf42ee7b2faf66a1c51a525da51fa6253"
   license "MIT"
   head "https://github.com/tontinton/maki.git", branch: "main"
 
@@ -15,6 +15,7 @@ class Maki < Formula
     sha256 cellar: :any,                 x86_64_linux:      "d68a782c83870b85504ad8585d609f0c7135f86993d9db5f12d12bf99c5fefc7"
   end
 
+  depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
