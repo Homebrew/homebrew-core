@@ -1,10 +1,10 @@
 class Libkrun < Formula
   desc "Dynamic library providing KVM-based process isolation capabilities"
   homepage "https://github.com/libkrun/libkrun"
-  url "https://github.com/containers/libkrun/archive/refs/tags/v1.19.8.tar.gz"
-  sha256 "8896c71117462f868f41d26efd157c3270091814eaab3af27ca70c6857a85eb2"
+  url "https://github.com/containers/libkrun/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "8c9537beca68a4877122781fc7844e48449bd23007d01a1809f1fd08270da128"
   license "Apache-2.0"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     rebuild 1
@@ -17,10 +17,11 @@ class Libkrun < Formula
   end
 
   depends_on "rust" => :build
-  depends_on "zig" => :build
+  depends_on "rustup" => :build
   depends_on "libkrunfw" => :no_linkage # via dlopen
 
   on_macos do
+    depends_on "lld" => :build
     depends_on "meson" => :build
     depends_on "ninja" => :build
     depends_on "pkgconf" => :build
@@ -46,6 +47,13 @@ class Libkrun < Formula
 
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
+
+    # The guest init needs a musl Rust standard library, which `rust` does not provide
+    ENV["RUSTUP_HOME"] = buildpath/".rustup"
+    musl_target = Hardware::CPU.arm? ? "aarch64-unknown-linux-musl" : "x86_64-unknown-linux-musl"
+    system formula_opt_bin("rustup")/"rustup", "toolchain", "install", Formula["rust"].version.to_s,
+           "--profile", "minimal", "--target", musl_target
+    system "cargo", "fetch", "--locked", "--manifest-path", "init/init-binary/Cargo.toml", "--target", musl_target
   end
 
   deny_network_access!
@@ -70,13 +78,8 @@ class Libkrun < Formula
       ENV.prepend_path "PKG_CONFIG_PATH", buildpath/"virglrenderer-krun/lib/pkgconfig"
     end
 
-    # Zig provides static musl for the embedded guest init on both platforms.
-    # On macOS, a non-empty SYSROOT_LINUX disables the Makefile's Debian sysroot.
-    make_args = %w[BLK=1 NET=1 GPU=1 TIMESYNC=1]
-    target = Hardware::CPU.arm? ? "aarch64-linux-musl" : "x86_64-linux-musl"
-    make_args << "CC_LINUX=#{formula_opt_bin("zig")}/zig cc -target #{target}"
-    make_args << "SYSROOT_LINUX=#{buildpath}/.empty" if OS.mac?
-    system "make", *make_args
+    ENV["RUSTUP_HOME"] = buildpath/".rustup"
+    system "make", "BLK=1", "NET=1", "GPU=1", "TIMESYNC=1"
     install_args = ["PREFIX=#{prefix}"]
     install_args << "LIBDIR_Linux=lib" if OS.linux?
     system "make", *install_args, "install"
