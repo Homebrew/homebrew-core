@@ -15,12 +15,12 @@ class Duck < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "7a04c725b78822422d008f24ecebb339696915bd50974a8eee7cfa0a12995e67"
-    sha256 cellar: :any, arm64_golden_gate: "9c621c590ed681efb4b04611c38bea956188c41ac98c52e2a8656c4a576940c8"
-    sha256 cellar: :any, arm64_tahoe:       "4788f4c18971e3c2f4faa78033968e682cdcde58d7ea231ea760e53549a1ef44"
-    sha256 cellar: :any, arm64_sequoia:     "c3bf3ef4d2989a21302e7970fd6ae2036a81ab8b120613eb47f6b44b52a59fef"
-    sha256 cellar: :any, arm64_linux:       "c4f08a754662f86980174bf2044732df6f0f03f3d152380f41a80115096e83db"
-    sha256 cellar: :any, x86_64_linux:      "b29c69145a7a5a12001cf77efe0050d2c5944d37c221f5d639d2cbcb28da779a"
+    manifest_sha256 "d7ac39d20e8f78f9be6a5aa59225def91a84d621ac182abcb389ad4ef6365076"
+    sha256 cellar: :any, arm64_golden_gate: "2a37a92d9ff872005157a4103caa7177b00c870bc57eeaa6bb77e9e88e3ad543"
+    sha256 cellar: :any, arm64_tahoe:       "1c50b8ff2a0953adb61b55d233040c17ebaa0e3ebe4740042e47c3b71d631f38"
+    sha256 cellar: :any, arm64_sequoia:     "c95c984bed9bf49a67b8824be534140b4fc41bb5e85a7c31f3853e6b6a2a56ab"
+    sha256 cellar: :any, arm64_linux:       "d054839c80ddd8d362fa4af1c57cd65eab6e0911b47c5e395179f5537691a975"
+    sha256 cellar: :any, x86_64_linux:      "cbf2dd719529d4c6b7ef37e63ccaf7173c0264abb49c9a80bd42a6199d7037b8"
   end
 
   depends_on "ant" => :build
