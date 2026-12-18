@@ -1,8 +1,8 @@
 class Workerd < Formula
   desc "JavaScript and WebAssembly runtime for Cloudflare Workers"
   homepage "https://github.com/cloudflare/workerd"
-  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261216.1.tar.gz"
-  sha256 "19676a170760faacf9d6d6e4ab21f29178014784b10ad47fc348eccd80a05a0d"
+  url "https://github.com/cloudflare/workerd/archive/refs/tags/v1.20261217.1.tar.gz"
+  sha256 "e9d35dbb9cc94337454ed28ece947aba77368981c28c77771b109231dcec33ee"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/cloudflare/workerd.git", branch: "main"
@@ -13,12 +13,12 @@ class Workerd < Formula
   end
 
   bottle do
-    manifest_sha256 "69f7d0b62548ec348141524c70b078b11f6ee86b9c2cdd4bd820e5a14306bc09"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c6d719e8ed6e2b7c424cb63034a539c44801e2e1cf500447c71966bb1f34b67"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c6d719e8ed6e2b7c424cb63034a539c44801e2e1cf500447c71966bb1f34b67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63474370bda89fa0879db2a55cb1e477f01b0534d0576b53597760e909d23d66"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7c76053a5176fe630fe20c65bf6f0cbb2f45251cd73f11a1c142fb05527329e0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8ebb5126bced218e66a8dfa21149a49b6d8f34d9b967c90aa956724bae616109"
+    manifest_sha256 "cf1f0321d3ab604fee0f6bfe5d75a6ebef55df7df31cbc3ebcefeb1c208bd29c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02b7a4d8dc5b65dd5d9d4673cb057b4fa5eb392c0d895810acdcdce54d801e57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "02b7a4d8dc5b65dd5d9d4673cb057b4fa5eb392c0d895810acdcdce54d801e57"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c597e19ad9cba11defcb9a663f3aac5028672a4cf25f52df8f4f7788b0d60b5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "034f701ddb51ee4cedd431004aed9b0f0da178ec255c2d154c30c04e3f809693"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8e357b7d800c4cdd8dbae7d32d2e153b348b3da93abda61915081bfcf3b44cd3"
   end
 
   depends_on "bazel" => :build
