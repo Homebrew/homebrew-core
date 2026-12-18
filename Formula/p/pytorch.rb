@@ -6,6 +6,7 @@ class Pytorch < Formula
   url "https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz"
   sha256 "946cc8ab1c15a156f9721e0e6a627fce099284cce883aefe8d152706dccbb098"
   license "BSD-3-Clause"
+  revision 1
   compatibility_version 4
 
   livecheck do
