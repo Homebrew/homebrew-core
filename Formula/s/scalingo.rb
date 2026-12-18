@@ -1,8 +1,8 @@
 class Scalingo < Formula
   desc "CLI for working with Scalingo's PaaS"
   homepage "https://doc.scalingo.com/cli"
-  url "https://github.com/Scalingo/cli/archive/refs/tags/1.53.0.tar.gz"
-  sha256 "b52e2fd6509a1dfe1e94e5e6440bedb0d60329acecb852e7503123b6eb1747a3"
+  url "https://github.com/Scalingo/cli/archive/refs/tags/1.54.0.tar.gz"
+  sha256 "c5e113edcd273d3c5fd84c8114dff09ad3b4f7b7775cde1d74dec9ef7d30054e"
   license "BSD-4-Clause"
 
   bottle do
