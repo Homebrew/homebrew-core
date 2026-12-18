@@ -1,8 +1,8 @@
 class Viu < Formula
   desc "Simple terminal image viewer written in Rust"
   homepage "https://github.com/atanunq/viu"
-  url "https://github.com/atanunq/viu/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "a03981b0a6ff8cff88e45d59086380e7cbfd88c5c323d14788a9ae159f1fe552"
+  url "https://github.com/atanunq/viu/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "4edb8a699533eee0bb2f17ee96d276c43d144ec5b5a3a16c726acaa31d828886"
   license "MIT"
   head "https://github.com/atanunq/viu.git", branch: "master"
 
