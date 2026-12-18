@@ -18,12 +18,12 @@ class Mariadb < Formula
   end
 
   bottle do
-    manifest_sha256 "21663cf4d184d3e50398e608d8b0dbd675f56f92e30b72751705b6b8ad30f9e0"
-    sha256 arm64_golden_gate: "104b0fbc4de0e23f942b487dc7b42e574ed91032f94dc1db87f4b516a0fb1d99"
-    sha256 arm64_tahoe:       "8b31e117671db68de7d93ed506b300a137c48e1f39b86f1e2307611fae29ef7b"
-    sha256 arm64_sequoia:     "207a32bd1c042a11dfa6eff856d2b7fd0122edd59557517995b89dbe32903a6d"
-    sha256 arm64_linux:       "4bce72f2400622a8bea4c5f0cad9fad263b5a39dc9b4b9038ee64bb109073070"
-    sha256 x86_64_linux:      "69c28a1193e9491de175de423899f3980d07b82b1f311525461b008b00641a1c"
+    manifest_sha256 "f7c66a734cb27df80505d0ec048b1a9eb7d085bc3779218ee3faa9ede3e48f95"
+    sha256 arm64_golden_gate: "8b8f2377eab5ba3fb5ccf5b12167c2eab8fe611730e67acf5f969e2510866873"
+    sha256 arm64_tahoe:       "3815ca54ac42c49f3bd86194ad3f15b44c93d21c74691a7d76ff5f460c7f8185"
+    sha256 arm64_sequoia:     "eba1a9f8c27b432ba3eb8acef835855c9856ee0ad549867265b8dcd91192874a"
+    sha256 arm64_linux:       "fa23327a2f79c2fd412741d20634df412b6e9edcb3a7d6773dba7f9d27dc38a4"
+    sha256 x86_64_linux:      "4f3802219f4e2b8d7cc579731e777bfbf9e8fdf69123fe8b143cc033e11227d6"
   end
 
   depends_on "bison" => :build
