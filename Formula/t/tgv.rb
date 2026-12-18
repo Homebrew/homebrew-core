@@ -1,8 +1,8 @@
 class Tgv < Formula
   desc "Terminal genome browser with vim-like motions"
   homepage "https://github.com/zeqianli/tgv"
-  url "https://github.com/zeqianli/tgv/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "6bfac78d2c7eff4aaa35970a387f52c9e40a627ea002c7fad9c923ac32b4a7c9"
+  url "https://github.com/zeqianli/tgv/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "a8dc344236c70b9ee301a429eae9b3cc16650753c08713bb2d8a49198a6d36c6"
   license "MIT"
   head "https://github.com/zeqianli/tgv.git", branch: "main"
 
