@@ -3,13 +3,13 @@ class Mlx < Formula
 
   desc "Array framework for Apple silicon"
   homepage "https://ml-explore.github.io/mlx/build/html/index.html"
-  url "https://github.com/ml-explore/mlx/archive/refs/tags/v0.32.5.tar.gz"
-  sha256 "b318f8763a31c9eb66b38e378ae2655e6c9874a51d1ef03aa7c4de4ab977c5af"
+  url "https://github.com/ml-explore/mlx/archive/refs/tags/v0.33.0.tar.gz"
+  sha256 "b554c53c568487047f1bb69b00b06921d11678aec0a8b8069981293760ad9498"
   license all_of: [
     "MIT", # main license
     "Apache-2.0", # metal-cpp resource
   ]
-  compatibility_version 8
+  compatibility_version 9
   head "https://github.com/ml-explore/mlx.git", branch: "main"
 
   livecheck do
