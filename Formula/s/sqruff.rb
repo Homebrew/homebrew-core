@@ -1,8 +1,8 @@
 class Sqruff < Formula
   desc "Fast SQL formatter/linter"
   homepage "https://github.com/quarylabs/sqruff"
-  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.44.0.tar.gz"
-  sha256 "24345a86b4b5ec5f312f8951071f75d1b0b918077bfe23fa21642034abd8641d"
+  url "https://github.com/quarylabs/sqruff/archive/refs/tags/v0.45.0.tar.gz"
+  sha256 "d29ca7297214b937a8b0722b5236aef19d46a296876c61bbfd91daad32641e34"
   license "Apache-2.0"
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
@@ -30,7 +30,7 @@ class Sqruff < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/sqruff --version")
 
-    assert_match "AL01:	[aliasing.table]", shell_output("#{bin}/sqruff rules")
+    assert_match "AL01: [aliasing.table]", shell_output("#{bin}/sqruff rules")
 
     (testpath/"test.sql").write <<~SQL
       SELECT * FROM user JOIN order ON user.id = order.user_id;
