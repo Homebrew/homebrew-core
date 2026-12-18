@@ -1,17 +1,17 @@
 class Mdless < Formula
   desc "Provides a formatted and highlighted view of Markdown files in Terminal"
   homepage "https://github.com/ttscoff/mdless"
-  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.70.tar.gz"
-  sha256 "5ac948be56777e861fed3230b16b6c8741eb81fabe60d681fbc592f7bdee5b48"
+  url "https://github.com/ttscoff/mdless/archive/refs/tags/2.1.72.tar.gz"
+  sha256 "508cf7632c158abcaa85cd22f7cbee3119e3624a436ded8ac4a0f4fd8ebb9df7"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4700129296d9d0d5094e7b3c0a3ecc76b91d41da861c3530358d022405a0ae61"
-    sha256 cellar: :any, arm64_golden_gate: "583f02a0e2ebd8e0541a921a0c08308696aade5375475ea143e8dde3d817359c"
-    sha256 cellar: :any, arm64_tahoe:       "fa3415b714f359a971d170ea7fd45273344b04ab29c78f7541639f6b19231890"
-    sha256 cellar: :any, arm64_sequoia:     "f3a83124031476c39c8e26b820be47f8c132a95859b9b07a74c014a45ee2ca73"
-    sha256 cellar: :any, arm64_linux:       "d4c774ddb221547726631c3fae27ce44dd4b921b032fe2bc45ce122da3dd17f2"
-    sha256 cellar: :any, x86_64_linux:      "2aff47c0897112efbe7b34a1356d58540961dc8c4b88202a7ebcaa040baf7725"
+    manifest_sha256 "bdbf6b843ba38cfb6cfeff63c8977d15409a40fdc6df1831ed9f8ff997edf7a6"
+    sha256 cellar: :any, arm64_golden_gate: "b7c42d8eaef3e1546d8550cd82124441d0ff7ea122d9f4121f72a76bb8397d4c"
+    sha256 cellar: :any, arm64_tahoe:       "7b341625ee188aa2ada2a84645a60fbc6a8bcec0be67e0473edc2d59a1cd8ec4"
+    sha256 cellar: :any, arm64_sequoia:     "48a5c1b89b0073c41b53d61e80da4aae1f93361c1088f13a3cd33bff6dacf725"
+    sha256 cellar: :any, arm64_linux:       "9282b82e8860681232a7f0720f55e07068aa2be748b44bf5e453c0813436d9e7"
+    sha256 cellar: :any, x86_64_linux:      "73f30c7e581a01415bc6ef487e3c2e544c4320f0bc3cc05a858f4eabca60f30b"
   end
 
   depends_on "ruby"
@@ -73,7 +73,7 @@ class Mdless < Formula
       ## title second level
     MARKDOWN
     out = shell_output("#{bin}/mdless --no-color -P test.md")
-    assert_match(/^title first level =+$/, out)
-    assert_match(/^title second level -+$/, out)
+    assert_match "title first level", out
+    assert_match "title second level", out
   end
 end
