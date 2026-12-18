@@ -1,8 +1,8 @@
 class Cmctl < Formula
   desc "Command-line tool to manage cert-manager"
   homepage "https://cert-manager.io"
-  url "https://github.com/cert-manager/cmctl/archive/refs/tags/v2.6.2.tar.gz"
-  sha256 "5dd1bc9a68e0d3a76776746b4c20b60e44516176b97921dd5d8e71c304726182"
+  url "https://github.com/cert-manager/cmctl/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "b2dca0f342428107b448f5005bc7c914d83a655a533407e3e423c235c962e49b"
   license "Apache-2.0"
   head "https://github.com/cert-manager/cmctl.git", branch: "main"
 
