@@ -30,8 +30,13 @@ class OpensearchDashboards < Formula
   # - Do not download node and discard all actions related to this node
   patch :DATA
 
-  def install
+  allow_network_access! :test
+
+  def fetch
     system "yarn", "osd", "bootstrap"
+  end
+
+  def install
     system "node", "scripts/build", "--release", "--skip-os-packages", "--skip-archives", "--skip-node-download"
 
     os = OS.kernel_name.downcase
