@@ -11,13 +11,12 @@ class Nest < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "8aec3bf0fc9a23cf1f9709fb9b7624b6d5264a6a585244d1ede1cf79afd4fa01"
-    sha256 arm64_golden_gate: "4526de21f025292a04991033ae3db0e4cd01d4514ab0870807b4b9f805076e75"
-    sha256 arm64_tahoe:       "d92504fd5c36cad9f8074cd9e6e0a75c0fca51b4edcc70d9d08df489e48128b2"
-    sha256 arm64_sequoia:     "a5488e8621d032e13576d5d597efdba3dbc99a8c356a53c8ae6d94db9dbfe821"
-    sha256 arm64_linux:       "5e5315405e5cc62aba772793ca34e61643e1e4d7fea2ebc96587ae90b552f83a"
-    sha256 x86_64_linux:      "cb32c5520f06bef7340c01be12e1dd12754f5c5eeeaa46444b9e78fdda46ad87"
+    manifest_sha256 "6f78cc9b85e9619afdea75593dcc5f7316b8fd1d1b163ec8912d0a2071029c45"
+    sha256               arm64_golden_gate: "e84c4339b7b5b68529626e58e9cf5b1dff03f7c5b1aa941a1089ea997bee9f06"
+    sha256               arm64_tahoe:       "654fa910eb82d6e8e4a74f15f4bd8885d381f5ac5451c837fc865b3b0568d688"
+    sha256               arm64_sequoia:     "957402bd9c99f99c347a1fedfb9929e4512fd45660a01ce64e96973f8dbe5817"
+    sha256               arm64_linux:       "12297f19640628b5213407cdeea5780bd4643a4071ebdf404ea8c587cf61e3ff"
+    sha256 cellar: :any, x86_64_linux:      "231867628b59294ee1b1002b3cf033c73e249bb0a072df6b30f8e7f231477b16"
   end
 
   depends_on "cmake" => :build
