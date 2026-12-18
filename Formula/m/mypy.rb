@@ -3,18 +3,18 @@ class Mypy < Formula
 
   desc "Experimental optional static type checker for Python"
   homepage "https://www.mypy-lang.org/"
-  url "https://files.pythonhosted.org/packages/4a/3c/78ecece71ee4b5445389a4ccd11627cfb9c69e4de554d11060171f376305/mypy-2.4.1.tar.gz"
-  sha256 "63b590965691e540a335fa74dadf31a7069142f6b72e234689bbd244edf55623"
+  url "https://files.pythonhosted.org/packages/ff/85/13e41bf81822685e87e4093e08a810504e22e15c6f9a4c3fe24cd95b264b/mypy-2.5.0.tar.gz"
+  sha256 "98b7f06ae06aa27862e051eb6ac72292f23f6dc2db0a38086febec62d4256ad6"
   license "MIT"
   head "https://github.com/python/mypy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a1686f1ce321eb483937c29c5033bdcdd6ec141a45a600d24fd72401f15578f0"
-    sha256 cellar: :any, arm64_golden_gate: "bee3c4d12b801e8ba2af1674e81e12f5b52ebe5ac13630be79072caa7bafca6c"
-    sha256 cellar: :any, arm64_tahoe:       "e37a855ce6a4e74234e3f445ccdfc5f95dada1f92279d19f17c573fd84fd6c2e"
-    sha256 cellar: :any, arm64_sequoia:     "3fbce133d2be663cee53b21291f176720675e7166d9da925c6d997bc2c0199a7"
-    sha256 cellar: :any, arm64_linux:       "638b18e02f4cd626f952b4dc5143223b3ee711568a1a6f1957881f46f3024b74"
-    sha256 cellar: :any, x86_64_linux:      "20bc1317332437423cc07ea91af329742dab93846fb1dee92b27fb1743a03577"
+    manifest_sha256 "74fe6f07bd9c517c1b55a67694e69e5ba1ae72d6072507e15218d0281df49186"
+    sha256 cellar: :any, arm64_golden_gate: "ccc2dfcce8561aa291b53ac29cdc5ebc228626050bf7be889de09e4b929e4304"
+    sha256 cellar: :any, arm64_tahoe:       "475f2f835c8fad6aa9f5045cebd88d525a97fcb997a6d58518f22c022e5c181a"
+    sha256 cellar: :any, arm64_sequoia:     "000816a0da8e2ef3aac902ed6fb306c14f0635de83403d7dc29c4c2fa613d198"
+    sha256 cellar: :any, arm64_linux:       "0fb2ab646a902a746b89c4eefb0af9229aea03e652ebfdc9e5d556fb0fb7061e"
+    sha256 cellar: :any, x86_64_linux:      "727e1e95af93da5846beb3f46403486915161bb227779d1e53cb44d497a1305f"
   end
 
   depends_on "rust" => :build # `ast-serialize`
@@ -26,13 +26,13 @@ class Mypy < Formula
   end
 
   resource "librt" do
-    url "https://files.pythonhosted.org/packages/04/f5/9dc696772d241814bacac7880bac32f2930b5a6ebc1f85317b83161a011c/librt-0.16.0.tar.gz"
-    sha256 "ac38d6d8d66bf3d744148dbbc0b8e193e195a51e364ed55e224631f5721891fc"
+    url "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz"
+    sha256 "fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b"
   end
 
   resource "mypy-extensions" do
-    url "https://files.pythonhosted.org/packages/a2/6e/371856a3fb9d31ca8dac321cda606860fa4548858c0cc45d9d1d4ca2628b/mypy_extensions-1.1.0.tar.gz"
-    sha256 "52e68efc3284861e772bbcd66823fde5ae21fd2fdb51c62a211403730b916558"
+    url "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz"
+    sha256 "c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51"
   end
 
   resource "pathspec" do
