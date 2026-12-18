@@ -12,12 +12,12 @@ class DnscryptProxy < Formula
   end
 
   bottle do
-    manifest_sha256 "0ab42035ae4e94c6aa14e6b99c17d363a9594e9eab40a30261416c503693c1c9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a949f2a103572ba6b6a11937c11ff377ccbca07a3404ba617dca63cc6ca488a2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "77294bc45d233e4ff7819becce7dc3361cb765911354c9b6676330845a9d1b85"
-    sha256 cellar: :any,                 x86_64_linux:      "1cd284d20dc71f3958f7779031fc6466dca572cf77da7bca69b9d07aff2cda26"
+    manifest_sha256 "dee0d355b56cd86088b14429280913b35047d7dece0ba4c887355a5182e99a94"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "64bd98fcafa76573de4c42cc3152c8d5ba4bc6ced95a0fb58cca8aebe512110d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d2b2eb2beea7984e348c300e61e442e359bbfce1d13cc9d5c4c16103dccf258"
+    sha256 cellar: :any,                 x86_64_linux:      "8e111000176733a870eb1281a92bd41175996b438b1e803aa72ffbaefcc03222"
   end
 
   depends_on "go" => :build
