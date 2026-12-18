@@ -1,8 +1,8 @@
 class Ldcli < Formula
   desc "CLI for managing LaunchDarkly feature flags"
   homepage "https://launchdarkly.com/docs/home/getting-started/ldcli"
-  url "https://github.com/launchdarkly/ldcli/archive/refs/tags/v3.16.0.tar.gz"
-  sha256 "ac06d967db75d1256cd73b88fabc41bdae20b57efeea148dd13611c9b740e566"
+  url "https://github.com/launchdarkly/ldcli/archive/refs/tags/v4.0.2.tar.gz"
+  sha256 "31e838f9fb7cfcdabdfc114dff06c97bee56e7e016b0ad25373f1983c06c289e"
   license "Apache-2.0"
   head "https://github.com/launchdarkly/ldcli.git", branch: "main"
 
