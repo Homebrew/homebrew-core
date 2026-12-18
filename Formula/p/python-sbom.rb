@@ -9,12 +9,12 @@ class PythonSbom < Formula
   head "https://github.com/tox-dev/python-sbom.git", branch: "main"
 
   bottle do
-    manifest_sha256 "6e4b36c6980a372812a33ec63ac2546d68954f65b5702e0ca77f1e9da4ceaefb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "281b773ff3d9416e03aa3cd25b747021a1a6fae3da1add83b7a72f34bdb6b7ba"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "281b773ff3d9416e03aa3cd25b747021a1a6fae3da1add83b7a72f34bdb6b7ba"
+    manifest_sha256 "b160fa25353da1033b319d6c907da60766eef04ce0a376842ac543d36671bf53"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9eb68c023e1ce93c69583fad08a74c4248bfdd4a48daaa0e0e4905c8b74d9ef"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c9eb68c023e1ce93c69583fad08a74c4248bfdd4a48daaa0e0e4905c8b74d9ef"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c9eb68c023e1ce93c69583fad08a74c4248bfdd4a48daaa0e0e4905c8b74d9ef"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f9941bf9c3b1987c775c1f510f2b5fa9864c7c2aaa8e90695dcb3758145b0a50"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f9941bf9c3b1987c775c1f510f2b5fa9864c7c2aaa8e90695dcb3758145b0a50"
   end
 
   depends_on "python@3.15"
