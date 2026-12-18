@@ -5,13 +5,6 @@ class BalenaCli < Formula
   sha256 "9c12f15e43fe4b3818cf9b389cdd9b8a9b9ce9367cd5b35a91ab9db4e6d3f404"
   license "Apache-2.0"
 
-  livecheck do
-    url "https://registry.npmjs.org/balena-cli/latest"
-    strategy :json do |json|
-      json["version"]
-    end
-  end
-
   bottle do
     manifest_sha256 "c5e1d6a75a7017b2b456535eeccb9d3f1e9d24f1e6a3d59ebbe1fd5fd32170ac"
     sha256 cellar: :any, arm64_golden_gate: "70da3eefb5eef629602145707334a59fdb868f692c717ad8eecd36ee313cb871"
