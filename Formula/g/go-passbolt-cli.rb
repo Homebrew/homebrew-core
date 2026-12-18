@@ -1,8 +1,8 @@
 class GoPassboltCli < Formula
   desc "CLI for passbolt"
   homepage "https://www.passbolt.com/"
-  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.3.tar.gz"
-  sha256 "e9150c09cd05d78b666cfdbe8475dd0124bbd8a4719561411a9ec82ea1980893"
+  url "https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.4.tar.gz"
+  sha256 "c099e2712b0d8cb16f631076ad4180b9048fc1c6d40717fc2ae4a0a80ab01f3f"
   license "MIT"
   head "https://github.com/passbolt/go-passbolt-cli.git", branch: "main"
 
