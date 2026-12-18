@@ -7,12 +7,12 @@ class Tgv < Formula
   head "https://github.com/zeqianli/tgv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "aba4cf096b719b6c1ace8dff316c7b2dedb813d586fc4be3aca8ac6dc8bcd5cc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "abaf86a25afd8f34d7dcd4fa8985f2c9ffe36b4dc0d1e674b9e21dbb1510b511"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "93a26932957f230a352eb0eaf79ee75aa763115d4530ee49e8fb921cc54f2011"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff4e4cc3a5acaf5601bcf0211acd171308c4449dec3325f663964ba1164d94bb"
-    sha256 cellar: :any,                 arm64_linux:       "2e80f7d944bfebf6231d69fa5be0cb1ecc7a75f22946b0af19ee12e42eee10eb"
-    sha256 cellar: :any,                 x86_64_linux:      "834a1e42745e6d633e02866a178c0fa410b572620ce935eeabb2d64991e7f134"
+    manifest_sha256 "43cdaaadfe900c09593d44415cccfa486564f0d01c8a3ece67b0ffd579649dce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbeefe70d7a830e20e95b9992a6575f3c7078ab74943923c6f2155b5f7e65daf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d615cd7f71febf4fb52e90d2b835c02c069f5ab255abb65a98e1b7cd3a1fc644"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97f1571f505f069d0f3d0bb9743d74ef7c621ac3385b84a2f319d47439584989"
+    sha256 cellar: :any,                 arm64_linux:       "fb57d677cee270028465302d2276cd780fa1b3bb84b6cf09bf3c84f402ebf11c"
+    sha256 cellar: :any,                 x86_64_linux:      "ceb1a86cc29b4d99437906ae8a7b68c9f290ced890b7fc297b6a85ab8877472b"
   end
 
   depends_on "rust" => :build
