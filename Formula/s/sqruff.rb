@@ -7,12 +7,12 @@ class Sqruff < Formula
   head "https://github.com/quarylabs/sqruff.git", branch: "main"
 
   bottle do
-    manifest_sha256 "471fbc3f0858bc2e17c5e82be9ce0eef9fe2724c4d919797948fd5557a515372"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "572b0a437663e0862672efb6c624a342a62b74113784f973afe2b39c70f70aad"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "db9eebe4dd421cca72b0057ff65176b817013ef4856437f43a0dce80fa219d67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba33d7216504ea0f59ac419f8499584463eb22ee0d6a2f3a01691435de5c74ea"
-    sha256 cellar: :any,                 arm64_linux:       "d5d05d974078bdb5508a0bf13e6acf83f906b97e80c30ca481d44e854acee4ae"
-    sha256 cellar: :any,                 x86_64_linux:      "84f06721d3ceb28d77ed2c3d6a95cf2726e9b5ae62c1d37601bb7c0ca071354d"
+    manifest_sha256 "88351b35ba193ba4dd85603e5296ecde6fe72bc63beeaa411010cddc6ae8e927"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b778ce29e4b1291df552b8ffb5968ee9eee530d3aacb75c45d3427c2eb48aa6c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9cfcfdd4b28aa18fcd159bd60eed81aaea4e70a12eb92d910bee16b965a97b88"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ecbdbaa474e2276788bd8d90c9b668a4e4e32e9e25456c7ac75c475bf73e27b"
+    sha256 cellar: :any,                 arm64_linux:       "9853495d653562ef200b71ae02af5fc01f24aa0dc99f601e92934e142b612b53"
+    sha256 cellar: :any,                 x86_64_linux:      "5b7906678e3a867fed237d5816f8a2f1400526d91a70b947816dd10309eb1928"
   end
 
   depends_on "rust" => :build
