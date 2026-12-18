@@ -9,12 +9,12 @@ class Mypy < Formula
   head "https://github.com/python/mypy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "a1686f1ce321eb483937c29c5033bdcdd6ec141a45a600d24fd72401f15578f0"
-    sha256 cellar: :any, arm64_golden_gate: "bee3c4d12b801e8ba2af1674e81e12f5b52ebe5ac13630be79072caa7bafca6c"
-    sha256 cellar: :any, arm64_tahoe:       "e37a855ce6a4e74234e3f445ccdfc5f95dada1f92279d19f17c573fd84fd6c2e"
-    sha256 cellar: :any, arm64_sequoia:     "3fbce133d2be663cee53b21291f176720675e7166d9da925c6d997bc2c0199a7"
-    sha256 cellar: :any, arm64_linux:       "638b18e02f4cd626f952b4dc5143223b3ee711568a1a6f1957881f46f3024b74"
-    sha256 cellar: :any, x86_64_linux:      "20bc1317332437423cc07ea91af329742dab93846fb1dee92b27fb1743a03577"
+    manifest_sha256 "74fe6f07bd9c517c1b55a67694e69e5ba1ae72d6072507e15218d0281df49186"
+    sha256 cellar: :any, arm64_golden_gate: "ccc2dfcce8561aa291b53ac29cdc5ebc228626050bf7be889de09e4b929e4304"
+    sha256 cellar: :any, arm64_tahoe:       "475f2f835c8fad6aa9f5045cebd88d525a97fcb997a6d58518f22c022e5c181a"
+    sha256 cellar: :any, arm64_sequoia:     "000816a0da8e2ef3aac902ed6fb306c14f0635de83403d7dc29c4c2fa613d198"
+    sha256 cellar: :any, arm64_linux:       "0fb2ab646a902a746b89c4eefb0af9229aea03e652ebfdc9e5d556fb0fb7061e"
+    sha256 cellar: :any, x86_64_linux:      "727e1e95af93da5846beb3f46403486915161bb227779d1e53cb44d497a1305f"
   end
 
   depends_on "rust" => :build # `ast-serialize`
