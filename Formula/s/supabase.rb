@@ -12,12 +12,12 @@ class Supabase < Formula
   end
 
   bottle do
-    manifest_sha256 "86064f29a3d56dac9167a67d3c6272963e3a68b2898db32600b6d28f6d9c6136"
-    sha256 arm64_golden_gate: "18ee91f0616988ac0c0c76a6c741c9a3f5e16759f94e6712762137289f32f654"
-    sha256 arm64_tahoe:       "20f910fa0d6ebbd04bb3d37b11f3fedf89ed4c7ee3efed34087b96e478552388"
-    sha256 arm64_sequoia:     "0999191ba56330e330e487202d940829345d31fa8650283d7c11f383d866b580"
-    sha256 arm64_linux:       "5d7254a74935d7d348f4239c15e8d1ae2549f2a468cd8bccd1618bd4e0b47634"
-    sha256 x86_64_linux:      "c5ffd8833bd2ad9bd34e2ae19a67fce2c27dff791b5375ca42c0d1470ee01f0f"
+    manifest_sha256 "874faccea0653b7bce6ebee8f8235eb521b8ad440e55a58abebcbfd12760b03b"
+    sha256 arm64_golden_gate: "8dd41497ded5cd48e34a297d2d7a2bdc3756e73afe1ac7380502eebb9a2716dc"
+    sha256 arm64_tahoe:       "beefa91130642823c27f9f675ec577126273887340f4a8b545bef51d98a1e426"
+    sha256 arm64_sequoia:     "990195e7b7ae3f0d29e0caf77275ff25b4b23f98288e1d3151ebf5b956b93b65"
+    sha256 arm64_linux:       "879912e25c198ec8361d22ffd481419df1e09efc3bc73bdb3a5aea790d1ebb10"
+    sha256 x86_64_linux:      "ad8ba575418fb5f0581d7ea904cacc90e5207a17c38928a7904c41ef4ef478ab"
   end
 
   depends_on "bun" => :build
