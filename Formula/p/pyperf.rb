@@ -8,6 +8,15 @@ class Pyperf < Formula
   license "MIT"
   head "https://github.com/psf/pyperf.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "34c5d9b78a235d6509e14395465ba4937770bf1ceec57e72c1a1c68be46f5bf3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5fdadbd7db3b352bcbc014efff0e4ee639126bd2a3e50f579acac3076674b1ec"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e153b9c4d3e31006801eed7c4e5b2547acbf12b9c737836c68c6b59a5e810f28"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "21940e8047ca3909d99e5ccb41230207746cb30afc7e7de3d3cb749182f0c39b"
+    sha256 cellar: :any,                 arm64_linux:       "f8734f5326311bd21ba4aaa9d47a4e77bf6d37b06177c7a7001fdd4b64bcdfbd"
+    sha256 cellar: :any,                 x86_64_linux:      "135155d3bebd3de1747adedb37810824c7a23c756840ebbefb74a8133364dce6"
+  end
+
   depends_on "python@3.15"
 
   resource "psutil" do
