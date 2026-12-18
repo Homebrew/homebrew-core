@@ -6,12 +6,13 @@ class Oxfmt < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "92b0af075d52caba76325cedd47f0813192f6c0cd45c8d59b9c9d495ccd9992b"
-    sha256 cellar: :any,                 arm64_golden_gate: "a55ccde549de787919bfc193c1e106c62a8611d6620751d7ff6fda150171f9af"
-    sha256 cellar: :any,                 arm64_tahoe:       "a55ccde549de787919bfc193c1e106c62a8611d6620751d7ff6fda150171f9af"
-    sha256 cellar: :any,                 arm64_sequoia:     "a55ccde549de787919bfc193c1e106c62a8611d6620751d7ff6fda150171f9af"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eef0340ffe10a58906d86dcf89bcf36f6fb702b71e6326d965b620994bc4b35a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "10d8cd4c933fb6210420b87a66646e43561ad5ee6bf1f1b7f960470204925653"
+    rebuild 1
+    manifest_sha256 "aee8ae975c1e7caa606d2d85be9073bab872c31a9dc8bd8086fecd33e83e5624"
+    sha256 cellar: :any, arm64_golden_gate: "a2c80ab879d51b40347ee9361d1d7875341153f399bac0147c2024212a233a82"
+    sha256 cellar: :any, arm64_tahoe:       "479a5f680f45992cbc6c1168900ce6ef9c924e656a96d1c3747ca988362a3de8"
+    sha256 cellar: :any, arm64_sequoia:     "758f68c115abfeabadb94007016f2bc03232bf864e6be3dc4e5e2586adefdd42"
+    sha256 cellar: :any, arm64_linux:       "867c1b8e9b1ff5d3b2d84361db84b78de4d394f3ec8d11f79bee051eed6d143e"
+    sha256 cellar: :any, x86_64_linux:      "550d431479f928ccfd9c0fe9eb2cdbd73e59aa5ad242aed86e8525cc514f268c"
   end
 
   depends_on "cmake" => :build # for libmimalloc-sys2
