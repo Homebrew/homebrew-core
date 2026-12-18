@@ -1,14 +1,14 @@
 class CppHttplib < Formula
   desc "C++ header-only HTTP/HTTPS server and client library"
   homepage "https://yhirose.github.io/cpp-httplib/"
-  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.71.0.tar.gz"
-  sha256 "b66e15b68cd154e44192fcf76299d5b13c88a820361b14b48da75702f43a6bd0"
+  url "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.72.0.tar.gz"
+  sha256 "9de44ef21c61ed0ab09d2f3d3ee31fb3d51b7c2926c6da4623f409df8ba2f510"
   license "MIT"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "e210085e2e57c90b7a7b4bb8becc7ff370818c7d65303aa05505de50043c4ae9"
-    sha256 cellar: :any_skip_relocation, all: "8dd99760412c569f2c9d4db9dea69911a219965ffb6f7096c8f76e8af6e532cc"
+    manifest_sha256 "5b99f07a12c80cebe553ef7b788ccf6f679296864f38ec3129a278403b5b8230"
+    sha256 cellar: :any_skip_relocation, all: "8829f509357979d0350a0f4dec16f24f450c250034b09a83723d3bf657d96a68"
   end
 
   depends_on "cmake" => :build
