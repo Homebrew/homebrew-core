@@ -1,8 +1,8 @@
 class Protolint < Formula
   desc "Pluggable linter and fixer to enforce Protocol Buffer style and conventions"
   homepage "https://github.com/yoheimuta/protolint"
-  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.59.1.tar.gz"
-  sha256 "dc8c48dc380f8ee362b7855c5677cc076995bcaf8633bf2b731add0f6052c0ff"
+  url "https://github.com/yoheimuta/protolint/archive/refs/tags/v0.60.0.tar.gz"
+  sha256 "2bac32cf2569b4f411f0525d5acf3d7c2b629aab81850ca28a297c9337fca59a"
   license "MIT"
   head "https://github.com/yoheimuta/protolint.git", branch: "master"
 
