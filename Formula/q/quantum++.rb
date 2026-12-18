@@ -7,8 +7,8 @@ class Quantumxx < Formula
   head "https://github.com/softwareQinc/qpp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "caefd9734c4bc2dfcfd3b2e5a4ebbe84d069481435c073bd4bb46329775389f9"
-    sha256 cellar: :any_skip_relocation, all: "0750d36e8676217a618b4f2ab85bb5a2f04a44cb88c7aa2243f8a11c807eeac9"
+    manifest_sha256 "1c9319aa33cce2988feb8c9b27d8c5b1540f59ffa191f1826587785867a32f39"
+    sha256 cellar: :any_skip_relocation, all: "220ef5ae06d7300619d1b44773b644034d0d9af5fe53f99df2a582fd3a0c71e2"
   end
 
   depends_on "cmake" => [:build, :test]
