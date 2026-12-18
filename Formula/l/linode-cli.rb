@@ -9,12 +9,12 @@ class LinodeCli < Formula
   head "https://github.com/linode/linode-cli.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "11873ef29da49742c016ac7f73716a1a5d51883d6598d9b45d1d7973e90220e1"
-    sha256 cellar: :any, arm64_golden_gate: "f12bbdf8144b2dbf5ea37256438a6b0298773c336aaed8be5ba7b624df548ced"
-    sha256 cellar: :any, arm64_tahoe:       "daf2eddff6bfb10a7d6db584eb25759286bcd15b027b8f68bf106be08ede2226"
-    sha256 cellar: :any, arm64_sequoia:     "0cf2caba6f0f211388b89253a8aca2ea438a466bff0ef1807348a21fcba12479"
-    sha256 cellar: :any, arm64_linux:       "74fc4e9a0750e6dd793a6900ca76cd1723ae0cb04374e4a915ccd9869ee2bd71"
-    sha256 cellar: :any, x86_64_linux:      "2e0dc44b27b3f16a2a7ac4bdb992be8e6a8421649e6721c80bdf2f37ab24baba"
+    manifest_sha256 "6aed1741852c99099c6df665c8e6ebe340e2743aa9a7c19ae2cf755b110af8b5"
+    sha256 cellar: :any, arm64_golden_gate: "33dcdecb85e766ce6a42c68e9c30418c2899ff83e501b72bfcf6752f6d758331"
+    sha256 cellar: :any, arm64_tahoe:       "c28a6dddacc934328e3e0e806712fff668d5ed30d9d64eadcb90b74e46a98bc2"
+    sha256 cellar: :any, arm64_sequoia:     "59dc7f82b1dcf6e8322f2142c9bd531663f32e2f2b7e6b874c72a2ca65e2acd2"
+    sha256 cellar: :any, arm64_linux:       "937585ddfe8584868afb554c89d4fad7133e4a74f73cbc2b3b8c69b698691f81"
+    sha256 cellar: :any, x86_64_linux:      "0d98fad0249f6ccfeb26f47f9232bcb981bd1e2c2748fb45c0dbeb3b5c8ad184"
   end
 
   depends_on "certifi" => :no_linkage
