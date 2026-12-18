@@ -8,12 +8,12 @@ class Uv < Formula
   head "https://github.com/astral-sh/uv.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b46e756a77705c477e8e6de3fc2d8cd04597bf20fd91bff1155f2082024d0870"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2dbb2c2abd4dc020573a888f6d446ef5315e6a1f623d209db85ad8d6e509e27"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e57a46f8e31a0e9b1e9c2a9337dc0ac1666e1cf7cc5c3e57688466548f03a7c8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52caefcb94076e7de99987e847181b552604c754649336bb7b4c381c8538152c"
-    sha256 cellar: :any,                 arm64_linux:       "74e762e96f35c2879af12bd0e7b71b0769545cbd4f6e7d90b7ad5fbf3177ce64"
-    sha256 cellar: :any,                 x86_64_linux:      "6f8bcc7bee3ab75616db41b66a0862abfab8017669694514d31fc500dacc660a"
+    manifest_sha256 "fdedaa0050a801402acd6ada7f8ee7d8f8eb3685996ec74404722ce0e3a5160e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "55e609da6436e7a1624f5cd6e058f61df738efbe58765368c3892f6b0c23a187"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e79e45aab96699a7cea4497e27c661f6d4c42c5bc1892c027f0887288a48c8c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30c2ad7d918d8af461b79a2396235ca1448cd81aee5da69fedd0859a49d92e9b"
+    sha256 cellar: :any,                 arm64_linux:       "09a8fc069e71f9633ca323ae3fd5e7d85246ca1e0533d9c501d914ce2aef0953"
+    sha256 cellar: :any,                 x86_64_linux:      "ee91e2641afc9b7dcb7ccb4966f371cc97d9297b4be11643eb149e51cd77f2da"
   end
 
   depends_on "pkgconf" => :build
