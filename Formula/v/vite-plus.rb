@@ -1,8 +1,8 @@
 class VitePlus < Formula
   desc "Unified toolchain and entry point for web development"
   homepage "https://viteplus.dev"
-  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "734fbc837d1e0bf8438546ed516e8dd6479a223cb48664a989a21703b5709fb8"
+  url "https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v1.11.1.tar.gz"
+  sha256 "45492facc6b43d99adf6ad549eb6bd2b49345ee3b72bce61a4612608fadddbc8"
   license "MIT"
   head "https://github.com/voidzero-dev/vite-plus.git", branch: "main"
 
@@ -25,8 +25,8 @@ class VitePlus < Formula
 
   resource "rolldown" do
     url "https://github.com/rolldown/rolldown.git",
-        revision: "8f03933d7466b036ff7894d4a1aab8052a5677dd"
-    version "8f03933d7466b036ff7894d4a1aab8052a5677dd"
+        revision: "c2591e1ce0bcc1ec828fbdbbba338429e0c7b2c7"
+    version "c2591e1ce0bcc1ec828fbdbbba338429e0c7b2c7"
 
     livecheck do
       url "https://raw.githubusercontent.com/voidzero-dev/vite-plus/refs/tags/v#{LATEST_VERSION}/packages/tools/.upstream-versions.json"
