@@ -1,8 +1,8 @@
 class TclTkAT8 < Formula
   desc "Tool Command Language"
   homepage "https://www.tcl-lang.org"
-  url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tcl8.6.18-src.tar.gz"
-  sha256 "14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e"
+  url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.19/tcl8.6.19-src.tar.gz"
+  sha256 "667c2d3302c90d9d8c7285a3de744ee8ad97e725b959b4049a0f45a1d7a65238"
   license "TCL"
   compatibility_version 1
 
@@ -57,8 +57,8 @@ class TclTkAT8 < Formula
   end
 
   resource "tk" do
-    url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tk8.6.18-src.tar.gz"
-    sha256 "95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
+    url "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.19/tk8.6.19-src.tar.gz"
+    sha256 "819e4b60ff0ff37595673d69848a90377503366728a310ec9c7af0ef4eb7d013"
 
     livecheck do
       formula :parent
