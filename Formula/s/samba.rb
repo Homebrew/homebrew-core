@@ -15,12 +15,12 @@ class Samba < Formula
   end
 
   bottle do
-    manifest_sha256 "01951e536a999bb05b26b2a95b6602e4a7d00c78710e9def566a9930e0b2b0a6"
-    sha256 arm64_golden_gate: "e7b9d46dc1dedd7d3455844397ca5059ffbd2fe58277381ea4a594fdd3769d3f"
-    sha256 arm64_tahoe:       "13b000a417a98101c116e3dedb825b7a88280eda6c7e0dcb17550fcd05628bb3"
-    sha256 arm64_sequoia:     "3d47d904e941362f9d486b8af24423fd1992f165859fa8cc5bb024195489c6eb"
-    sha256 arm64_linux:       "3d4455bbb396763746ad24a3c3b2c98f256c84962aad63d986cbec1184831ef4"
-    sha256 x86_64_linux:      "ab2378cd560f874e46e495471ec99ca1c7b140efffdbe6c493dfe41e78093c14"
+    manifest_sha256 "ca6bfe6025eb00e274b4d5599cb327533afd8a491239208dcf1f7d8cfe676570"
+    sha256 arm64_golden_gate: "75e22f34682b09749e923e1ac239e888fa114d4b24d5f0bedac99e79a73d1346"
+    sha256 arm64_tahoe:       "fe7dc215028b382c2c3f74a57da20c5794accfac1acadefd7ef368fd5d891681"
+    sha256 arm64_sequoia:     "211c9ccc85ec6cd3141f8c035b558fe6042605530499aca5e87e64f5926b4d9b"
+    sha256 arm64_linux:       "b583daff243485f1c0e644df588758b32ab3e47a2e44ffd861241e5db9970224"
+    sha256 x86_64_linux:      "1c3b95fb1aae8b3dbd8003528b268489d31ab4b634faf95eed8f498c759276e7"
   end
 
   depends_on "bison" => :build
