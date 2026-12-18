@@ -40,6 +40,8 @@ class Ospray < Formula
     sha256 "0c7faa9582a93e93767afdb15a6c9c9ba154af7ee83a6b553705797be5f8af62"
   end
 
+  deny_network_access!
+
   def install
     # Workaround for newer `ispc` + `llvm` until support is added
     inreplace "cmake/compiler/ispc.cmake", "define_ispc_isa_options(AVX512KNL avx512knl-x16)", ""
