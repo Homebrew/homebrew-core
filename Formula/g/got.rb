@@ -1,9 +1,9 @@
 class Got < Formula
   desc "Version control system"
   homepage "https://gameoftrees.org/", browsed: "2026-10-17"
-  url "https://gameoftrees.org/releases/portable/got-portable-0.132.tar.gz"
-  mirror "https://pkg.freebsd.org/ports-distfiles/got-portable-0.132.tar.gz"
-  sha256 "9bfe84fb354062f4e16dd38b6ce7644cb20317bcdd3b6bbc8dfe39a3c8ed5014"
+  url "https://gameoftrees.org/releases/portable/got-portable-0.133.tar.gz"
+  mirror "https://pkg.freebsd.org/ports-distfiles/got-portable-0.133.tar.gz"
+  sha256 "510dfeeaba4558253eadf313a48285da3ecc3cceaa5ac2ad28089d13da422f0c"
   license "ISC"
 
   # Since GitHub runners are not able to access the homepage, our Linux build
