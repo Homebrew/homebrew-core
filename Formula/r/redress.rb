@@ -12,12 +12,12 @@ class Redress < Formula
   end
 
   bottle do
-    manifest_sha256 "4697a0a2673eb70ef888b1cb14cbe5e5ff11310f9cb94b9bd83045ab515bb48d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "411ee330d6b672ad4d2802595dba80cd1d0abff5ca75ec12d54a1f79ca3a18cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a403eb2c552cd27613723bb1590b18e3bae9242f8eae48c5da681ba63870163"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "39bc28c33e0d18b54ab3970f9de46f4ecc2cbae78ac0eaac037fe8d7a4ecc757"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5c6e206d9fd4accb6e710faac82f2d22a1d9b4bdca0a108a42b698c5436aa870"
-    sha256 cellar: :any,                 x86_64_linux:      "24b8a4b552ed912d84ec06255653945da709a71ddeb01d75e5d6f5cdfd34f5a0"
+    manifest_sha256 "bafc01235c6f10b4b5967f362f84dfa0ed41b9194af8222921abcfe0240975d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b87409f5b7f820fe73b156b1f2d0630ffa32952f2dff85c7101e3e753a16d5b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e686e2c2e2293a702fe9f704c7943992fef3c59fea200745ef683a194e022806"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b35bf7491b7e312dd09b41215a444e6672d157018035e2637880cdc0a2eafe80"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "354f42b23637d65f2e7b5e4a86df442f97eadfa5555cc989d012530a58aa239a"
+    sha256 cellar: :any,                 x86_64_linux:      "a1b245eb7f4820499c73a64390c6ca882b03e4fa022333121d6a112c6e037856"
   end
 
   depends_on "go" => :build
