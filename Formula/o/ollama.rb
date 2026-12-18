@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.23",
-      revision: "eaa0a17dfbf61ef062452e45f676c4d8ccc30803"
+      tag:      "v0.40.24",
+      revision: "f15458bf676886a48e2d8792f8cf6735fae19794"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -45,8 +45,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b13269",
-        revision: "467be7e230bcba3ba9464fd6b3e594b3c6ed1beb"
+        tag:      "b13448",
+        revision: "3ea58b123c87a5a9f414fd9cd7476092655e6b8f"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -164,13 +164,9 @@ class Ollama < Formula
     port = free_port
     ENV["OLLAMA_HOST"] = "localhost:#{port}"
 
-    pid = spawn bin/"ollama", "serve"
-    begin
+    with_test_process(bin/"ollama", "serve") do
       sleep 3
       assert_match "Ollama is running", shell_output("curl -s localhost:#{port}")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
 
     # Test MLX (Apple silicon only)
@@ -185,16 +181,12 @@ class Ollama < Formula
       end
       (testpath/"Modelfile").write "FROM #{testpath}/tiny"
 
-      pid = spawn bin/"ollama", "serve"
-      begin
+      with_test_process(bin/"ollama", "serve") do
         sleep 3
         system bin/"ollama", "create", "tiny", "-f", testpath/"Modelfile"
         request = { model: "tiny", prompt: "hi", stream: false, format: { enum: ["ok"] } }
         response = shell_output("curl -s localhost:#{port}/api/generate -d '#{request.to_json}'")
         assert_equal '"ok"', JSON.parse(response)["response"]
-      ensure
-        Process.kill "TERM", pid
-        Process.wait pid
       end
     end
     testpath.install resource("homebrew-test-model")
@@ -203,8 +195,8 @@ class Ollama < Formula
 
     llama_port = free_port
     output = +""
-    r, _w, pid = PTY.spawn(libexec/"lib/ollama/llama-server", "-m", "stories260K.gguf", "--port", llama_port.to_s)
-    begin
+
+    PTY.spawn(libexec/"lib/ollama/llama-server", "-m", "stories260K.gguf", "--port", llama_port.to_s) do |r, _w, pid|
       timeout = Time.now + 20
       until output.include?("listening on")
         raise "timed out waiting for llama-server to start\n#{output}" if Time.now > timeout
@@ -218,7 +210,7 @@ class Ollama < Formula
         end
       end
 
-      assert_match "listening on http://127.0.0.1:#{llama_port}", output
+      assert_match "listening on http://localhost:#{llama_port}", output
     ensure
       Process.kill "TERM", pid
       Process.wait pid
