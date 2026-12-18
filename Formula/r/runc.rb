@@ -13,9 +13,9 @@ class Runc < Formula
   end
 
   bottle do
-    manifest_sha256 "ae011b37b84b6002d88207d8a49191b0e9839db25d47c1f9cb5abf117164b171"
-    sha256 cellar: :any, arm64_linux:  "be5cd92eac812d6aae25109193ef42eda3a00c9a8ae58e7a3a7f39662a71ca0f"
-    sha256 cellar: :any, x86_64_linux: "e3b1b7015793a40956ff83f5bcf849a7564b3e4d0aa84af6fd994bb45e18cc00"
+    manifest_sha256 "455c89253ac571682be28decb65896771321c733ad3f7b1253b246d0bcb45301"
+    sha256 cellar: :any, arm64_linux:  "1c68e61057644264165e6710e8a80497b3f4cfe871e9e3f60ef7b8376abf453b"
+    sha256 cellar: :any, x86_64_linux: "5b5d3b498cdee6050728ca6ac310c4a0866bb8eaa19916f50f5dcdd1e4071307"
   end
 
   depends_on "go" => :build
