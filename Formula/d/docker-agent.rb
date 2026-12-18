@@ -1,8 +1,8 @@
 class DockerAgent < Formula
   desc "Agent Builder and Runtime by Docker Engineering"
   homepage "https://docker.github.io/docker-agent/"
-  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.171.0.tar.gz"
-  sha256 "dbeb0eb33005db26671b825b6eb623066d02316b448c234ed29cd2e02f1c80d7"
+  url "https://github.com/docker/docker-agent/archive/refs/tags/v1.172.0.tar.gz"
+  sha256 "098372a44fb5401127900fd386424d3e078e4ea3fd71d7f0741e614d76b8fc4b"
   license "Apache-2.0"
   head "https://github.com/docker/docker-agent.git", branch: "main"
 
@@ -24,8 +24,6 @@ class DockerAgent < Formula
   end
 
   def install
-    ENV["CGO_ENABLED"] = "1" if OS.linux? && Hardware::CPU.arm?
-
     ldflags = %W[
       -X github.com/docker/docker-agent/pkg/version.Version=v#{version}
       -X github.com/docker/docker-agent/pkg/version.Commit=#{tap.user}
