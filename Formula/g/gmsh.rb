@@ -1,8 +1,8 @@
 class Gmsh < Formula
   desc "3D finite element grid generator with CAD engine"
   homepage "https://gmsh.info/"
-  url "https://gmsh.info/src/gmsh-4.15.2-source.tgz"
-  sha256 "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e"
+  url "https://gmsh.info/src/gmsh-5.0.0-source.tgz"
+  sha256 "53c52947240ef56edd82ca568f82345a0b4b7814e6090bb473233dab32b56851"
   license "GPL-2.0-or-later"
   head "https://gitlab.onelab.info/gmsh/gmsh.git", branch: "master"
 
@@ -38,6 +38,7 @@ class Gmsh < Formula
   end
 
   on_linux do
+    depends_on "libx11"
     depends_on "mesa"
     depends_on "mesa-glu"
     depends_on "zlib-ng-compat"
@@ -46,11 +47,9 @@ class Gmsh < Formula
   deny_network_access!
 
   def install
-    # Remove some bundled libraries to make sure brew formula is used
-    rm_r(%w[
-      contrib/eigen
-      contrib/metis
-    ])
+    # Remove some bundled libraries to make sure brew formula is used,
+    # keeping the license files that `cmake --install` copies
+    rm_r(Dir["contrib/{eigen,metis}/*"] - Dir["contrib/eigen/COPYING.*"] - ["contrib/metis/LICENSE.txt"])
 
     # Fix compile with newer Clang
     ENV.append_to_cflags "-Wno-implicit-function-declaration" if DevelopmentTools.clang_build_version >= 1403
