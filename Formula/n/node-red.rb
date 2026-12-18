@@ -1,17 +1,17 @@
 class NodeRed < Formula
   desc "Low-code programming for event-driven applications"
   homepage "https://nodered.org/"
-  url "https://registry.npmjs.org/node-red/-/node-red-5.0.10.tgz"
-  sha256 "3575bea4be2308a890a4510194ba475304eb12c6deef82c3c9f10fa7ea1690d3"
+  url "https://registry.npmjs.org/node-red/-/node-red-5.0.11.tgz"
+  sha256 "0aa16fcf671b36c6728bf921930cf9d4086eef08ed3dacb171f84e8ed2cd3512"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "fae0dd5b52ee1e1f1549ee60dcea72d072356b2db58cd8e396b66db1d621cb80"
-    sha256 cellar: :any,                 arm64_golden_gate: "8ce7c6b03c511ae21e0036037d1bdfcb815bc10c0a1d419ec7ff5e903a8da538"
-    sha256 cellar: :any,                 arm64_tahoe:       "8ce7c6b03c511ae21e0036037d1bdfcb815bc10c0a1d419ec7ff5e903a8da538"
-    sha256 cellar: :any,                 arm64_sequoia:     "8ce7c6b03c511ae21e0036037d1bdfcb815bc10c0a1d419ec7ff5e903a8da538"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d210bbc604886af5e342fcf98a3824c3ef44b2f9180b1290c867286689496167"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "4d7c5a2535f030aa16d40366f5d8edf49fa706cf6120c7ba846cbfa1d5f2f88e"
+    manifest_sha256 "1f7511dde93b7289a17a86f39a90dbe249ae058c439cf4903555ce8a1299f302"
+    sha256 cellar: :any,                 arm64_golden_gate: "32d24db31254176d22bc51197be77648414fd1ee50e448a8f149995b7f29e779"
+    sha256 cellar: :any,                 arm64_tahoe:       "5f84bd47748f4521910c304a11ec5568eed315bf53092b312f514dc4fbd4f10a"
+    sha256 cellar: :any,                 arm64_sequoia:     "5f84bd47748f4521910c304a11ec5568eed315bf53092b312f514dc4fbd4f10a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4be22291d448810981349e8403d4bc6abcb1183778b97468a6a9062bcdadbf81"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "79dc165bcaee8a4ce6069a04ef2aa1754def45ac0633649ec8b931c1852f3080"
   end
 
   depends_on "node"
