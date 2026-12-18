@@ -2,7 +2,7 @@ class Librist < Formula
   desc "Reliable Internet Stream Transport (RIST)"
   homepage "https://code.videolan.org/rist/"
   url "https://code.videolan.org/rist/librist/-/archive/v0.2.21/librist-v0.2.21.tar.gz"
-  sha256 "d91bb46e22f28bbb4ba92a3c7b75f045ce4da5cebb1a4d16efa8439c09adf790"
+  sha256 "5c0f9f9327c0947eedd965016f9c4987cdf96e621153c74da38d8dc40c65deb2"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://code.videolan.org/rist/librist.git", branch: "master"
