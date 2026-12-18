@@ -6,12 +6,12 @@ class Scalingo < Formula
   license "BSD-4-Clause"
 
   bottle do
-    manifest_sha256 "190fdbcac6a035535fb9a4aab66b1c029af909e1f0f7cc9d5a80c2b0203345cb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e4881cdba9b9ef940e096e4516daedda36079673dc2481676127c61f19c5e25"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e4881cdba9b9ef940e096e4516daedda36079673dc2481676127c61f19c5e25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e4881cdba9b9ef940e096e4516daedda36079673dc2481676127c61f19c5e25"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "19663f2c031b306c48c9a8072d33c2ee27a6f41bfb6a6b7183cca447cc1fce62"
-    sha256 cellar: :any,                 x86_64_linux:      "9745ae5955e079cb84859b85d6cbb493cf12530e1666c46bb07aaaedd2191949"
+    manifest_sha256 "65255021ef0eea6886fcc930ed67ffd87a1e4bb89639241b373718f4b1a33990"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "201bbb7a000f4dfda043e7807ede326fba78411942172a57201469aea88f7b54"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "201bbb7a000f4dfda043e7807ede326fba78411942172a57201469aea88f7b54"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "201bbb7a000f4dfda043e7807ede326fba78411942172a57201469aea88f7b54"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "5346cbe95d96f3851c60f98f2439cc1149e3dee90eeaf8ced458600c4d70afeb"
+    sha256 cellar: :any,                 x86_64_linux:      "8f5be79f52822610275579ddc631ad1e2aa5893f792e54b83b5c766bc552c241"
   end
 
   depends_on "go" => :build
