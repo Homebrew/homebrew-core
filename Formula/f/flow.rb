@@ -7,12 +7,12 @@ class Flow < Formula
   head "https://github.com/meta/flow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "202311d67ff17829e7e5dc1a5fc40cc603653327dfb7af04e5424bf8cda9e26e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ec034cd2a998d4c641d5112e5f3372a9867a4d42e21ad2bcc66aa4b5c8938c4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "70b962576ddb0e8e0869c76d6af606f5fa933f19d5a2d9f7d0772a9ac4d4a312"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3e2c218dc98e852a5165a35f62a88826e97d34e563d25c9c95ce236f97844607"
-    sha256 cellar: :any,                 arm64_linux:       "10f5ecb07ea58c8371d1aff23abdf70ca1d97d41e48f60ad5639d17c9de839d4"
-    sha256 cellar: :any,                 x86_64_linux:      "103202942d6cc2718ea4f926f4036c313018b9b6ae084d6146181f58d6a89d04"
+    manifest_sha256 "07fa431b548992ad2abdba933943b93e8dbee98523dd65054d6b77d5a87d5eb0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0b5b69154a6349f5472f47555c73703ae23f95ede27758dad0bbb7b7a1601b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a06fc417e92c80dddefa1ed17f8dd9d805359274c7098661d22b0e7f8ba8b142"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "880fb5b7868848c0963b462c6e931a55b3767971d872b7b8f8ad6f20393b1476"
+    sha256 cellar: :any,                 arm64_linux:       "5aebca82857ab617a7c64a2c45ebae489d4916bffce5d0ae1e89a2860f386545"
+    sha256 cellar: :any,                 x86_64_linux:      "d6815e6b93b36c6dc3be21a9ca0b3d74b799c430bd1aa7ecbbff67bd8d6b7bdc"
   end
 
   depends_on "rust" => :build
