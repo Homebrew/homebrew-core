@@ -14,12 +14,12 @@ class Mac < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "526fe6afae77b0d5442b25d5bbabe0cde1783672259abc7593956be5430595ca"
-    sha256 cellar: :any, arm64_golden_gate: "035cb1b3e57ca6ad08e8c9a6e50b126acca1e2216e3077dd1e0cf0ed651293da"
-    sha256 cellar: :any, arm64_tahoe:       "bd07b40909ff55d894b672544d4a5e8955831a252d51aa7709070a4dc320f0ac"
-    sha256 cellar: :any, arm64_sequoia:     "ddb6999124239340e693382ce167639519725fe6376fde6e59c0add28e929816"
-    sha256 cellar: :any, arm64_linux:       "d7e2e7ed3e271906f350eebb3bb0cadb62ae906231103c331ee3b5960e3aebe1"
-    sha256 cellar: :any, x86_64_linux:      "28885b53f5c3cd4ff0911a86deaabaaca140ba2b7275fb034496892cbdb05dfc"
+    manifest_sha256 "e1ef82c1eec371314e3ea2298a79e2af7bafde42ceeec1a43518e16512270484"
+    sha256 cellar: :any, arm64_golden_gate: "e70cc2647bc8bcec4a89b128da19b450d5542e3322b8e523ee0a5de60bd277de"
+    sha256 cellar: :any, arm64_tahoe:       "e959ac970afb603930037f5a05c037877658182a6cbc7a6b5bd71b36629fa6cb"
+    sha256 cellar: :any, arm64_sequoia:     "ea7e1e5423928f2f98a861f2781c80e226c8ee59fb1c67fd6950c411f9d90966"
+    sha256 cellar: :any, arm64_linux:       "ab84cb3b8e3f4178d90b29118a640fddda0e9ea21ab292ddfd441ede3eaca4ef"
+    sha256 cellar: :any, x86_64_linux:      "4cbd821b92a42b5e29227e4bd9b8832b06fab95aea0f2aa80a836bab9e064c55"
   end
 
   depends_on "cmake" => :build
