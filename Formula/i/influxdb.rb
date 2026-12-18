@@ -2,8 +2,8 @@ class Influxdb < Formula
   desc "Time series, events, and metrics database"
   homepage "https://influxdata.com/time-series-platform/influxdb/"
   url "https://github.com/influxdata/influxdb.git",
-      tag:      "v3.12.3",
-      revision: "51f4ac865b8670e0d3555ae992639ec05ecc334e"
+      tag:      "v3.12.4",
+      revision: "4f12e593bd7f24a2df517a0cf32b126919934581"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/influxdata/influxdb.git", branch: "main"
