@@ -3,18 +3,18 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/c6/59/4e8430e6ffe6f36fbf75a40c08970d1d9c0dad97ffe9a41e5d866c3a9aba/pipx-1.21.5.tar.gz"
-  sha256 "3f838158771e72b221f69b072e847572656556f1a198a6388651e4dafa55a32e"
+  url "https://files.pythonhosted.org/packages/e1/df/78c24d20449c7312bfc3259961f6eb10b18d5fe6ebff49d0cd7c803b4aa1/pipx-1.21.7.tar.gz"
+  sha256 "861532a1491dc2baafface0cf98f7d71c6411750d9f0715d7f0288445ff265f9"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
   bottle do
-    manifest_sha256 "612f176f04ed976673a6943b7d3451e71f97d723a77f4bd4e782bddf814dccdf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e5bc41cbcfa25d196dd96124b54ac091c35e6d6305d0972671fe2f350a8a897f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e5bc41cbcfa25d196dd96124b54ac091c35e6d6305d0972671fe2f350a8a897f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5bc41cbcfa25d196dd96124b54ac091c35e6d6305d0972671fe2f350a8a897f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "98b2956bf5b14783c7068f1f1a0cb22576d9e5698ac1a730df31d6616293067d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "98b2956bf5b14783c7068f1f1a0cb22576d9e5698ac1a730df31d6616293067d"
+    manifest_sha256 "f9d5353a25432a8fcc66ba9c51380efe2636d394219dfc7ae9edd0fb6829e5de"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2544a0cb615ca29d2f00a09560f74de4d012c73527efe7e03355270ce0fc3973"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2544a0cb615ca29d2f00a09560f74de4d012c73527efe7e03355270ce0fc3973"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2544a0cb615ca29d2f00a09560f74de4d012c73527efe7e03355270ce0fc3973"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fba0d156d8f62e794854547b3ad308b1a58ca3dd3cbe06d7fb930f26dc42e670"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fba0d156d8f62e794854547b3ad308b1a58ca3dd3cbe06d7fb930f26dc42e670"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
