@@ -1,8 +1,8 @@
 class Shpool < Formula
   desc "Persistent shell session manager"
   homepage "https://github.com/shell-pool/shpool"
-  url "https://github.com/shell-pool/shpool/archive/refs/tags/v0.11.7.tar.gz"
-  sha256 "a521a6fc38434c6f881145b726ad4101e4bd1dc06f6f17260fdb881b52f172b6"
+  url "https://github.com/shell-pool/shpool/archive/refs/tags/v0.11.8.tar.gz"
+  sha256 "d73937c9ecd7c3e5f3d92317e686b90786ce615bb14582431438d27e6c2e5ef6"
   license "Apache-2.0"
   head "https://github.com/shell-pool/shpool.git", branch: "master"
 
