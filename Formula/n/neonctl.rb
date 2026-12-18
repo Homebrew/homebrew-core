@@ -1,8 +1,8 @@
 class Neonctl < Formula
   desc "Neon CLI tool"
   homepage "https://neon.com/docs/cli"
-  url "https://registry.npmjs.org/neonctl/-/neonctl-9.19.2.tgz"
-  sha256 "d91c6456f9bb89183b7f0e141650295677c700114b7eead60916ba24d3130548"
+  url "https://registry.npmjs.org/neonctl/-/neonctl-9.19.3.tgz"
+  sha256 "802c60dbaa0635d2f3fec6b595a8c1df636a4354443e7d584e5cdffb8d3cbac6"
   license "Apache-2.0"
 
   bottle do
