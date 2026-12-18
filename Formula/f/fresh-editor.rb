@@ -6,12 +6,12 @@ class FreshEditor < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "a06e98b1e174e9364dcf773fab46bec43747f0c3fcf3a2895481c437ccc711c6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f43f54bdda9ff6646d91e20a4c6786208de9e401a311543b9f0c167a8c0d362"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fb749d55ed08c30f0e679914f4ec0be0de3dea6dc546d870a9ecac8560adcf19"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "47f9d3a6cb859ab5a7a71f7e055a01c754a40ae85fc8c8d87d87174c38d6bc7c"
-    sha256 cellar: :any,                 arm64_linux:       "418e77b7a9a93a065e0c50630abc165e6244731d16aed976db86fb1111079607"
-    sha256 cellar: :any,                 x86_64_linux:      "a31c97737fcc4de30cae5efcdfd8925dd6f10687347e2d476ae4770de375ceb5"
+    manifest_sha256 "610eaaaecc80e6efa4915ed6935400c0dd4e33917f42a7ba41dcaab713dcbf3d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31179129ea7c26cbb59f3ff62899a0ca376148df9fa2a826247c2fd6a88164e2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dae84e2d6f0c22bc38ac2f1071f7e5fca7dd783d0c410f39e7fde16f92b0da99"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e87fc806452573d2cf135e607b935d67eb86ac016a10476133c2b6289114d648"
+    sha256 cellar: :any,                 arm64_linux:       "6e9634fdc680af4bd114537918a166547fbb37ae5b5116491dfaa693ebba5c12"
+    sha256 cellar: :any,                 x86_64_linux:      "0473aadb009fe336fe45cadc48e9745199ca0eeb934336131813226186d55ef1"
   end
 
   depends_on "rust" => :build
