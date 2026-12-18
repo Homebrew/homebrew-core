@@ -1,8 +1,8 @@
 class Delve < Formula
   desc "Debugger for the Go programming language"
   homepage "https://github.com/go-delve/delve"
-  url "https://github.com/go-delve/delve/archive/refs/tags/v1.27.2.tar.gz"
-  sha256 "8ea5979dfc5978c9690dc1dd533a830815441dd33617f4a61bcdff7d2c3c7e90"
+  url "https://github.com/go-delve/delve/archive/refs/tags/v1.28.0.tar.gz"
+  sha256 "44cb6f1a7a4163b1f7782eeaa8ad98747c8d3067cd4ee97fb6128ee1c227dcda"
   license "MIT"
   head "https://github.com/go-delve/delve.git", branch: "master"
 
