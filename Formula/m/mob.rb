@@ -1,7 +1,7 @@
 class Mob < Formula
   desc "Tool for smooth Git handover in mob programming sessions"
   homepage "https://mob.sh"
-  url "https://github.com/remotemobprogramming/mob/archive/refs/tags/v5.4.4.tar.gz"
+  url "https://github.com/remotemobprogramming/mob/archive/refs/tags/5.4.4.tar.gz"
   sha256 "1a55de8b278885b57347e3cadcb498b5d24b83f6e8299d867782294586b6b91a"
   license "MIT"
   head "https://github.com/remotemobprogramming/mob.git", branch: "main"
