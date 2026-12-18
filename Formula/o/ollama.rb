@@ -2,8 +2,8 @@ class Ollama < Formula
   desc "Create, run, and share large language models (LLMs)"
   homepage "https://ollama.com/"
   url "https://github.com/ollama/ollama.git",
-      tag:      "v0.40.23",
-      revision: "eaa0a17dfbf61ef062452e45f676c4d8ccc30803"
+      tag:      "v0.40.24",
+      revision: "f15458bf676886a48e2d8792f8cf6735fae19794"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ollama/ollama.git", branch: "main"
@@ -17,12 +17,12 @@ class Ollama < Formula
   end
 
   bottle do
-    manifest_sha256 "091cd48e74f6ff664fcc76417a7a5fd7077e6eb8afd5bfa93750d7d038658a92"
-    sha256 cellar: :any, arm64_golden_gate: "fed8c76263dd25d4516d2440d15a522a4ddd18130ed79b0119eb24c908830343"
-    sha256 cellar: :any, arm64_tahoe:       "6c983242115211804abe505876d02574eddce771ac45c47f0a2dc2c30991890c"
-    sha256 cellar: :any, arm64_sequoia:     "f8a0c81bad0869359d94beda4004229c9bf80bc72a2ada4b5f6d8e586817242d"
-    sha256 cellar: :any, arm64_linux:       "b21a79d7f513e6515ffeafe383634cd9ff1931aed1df87deea74c3fbd221b743"
-    sha256 cellar: :any, x86_64_linux:      "1d3352936f83489ea43fe2be6145ad5ed5c180c01e1aa0e56371fd886235c90c"
+    manifest_sha256 "56cab1e9cfb364b6c530eecf22ff591d6ecf97b6f1b56fee8fffb0981c5224bc"
+    sha256 cellar: :any, arm64_golden_gate: "4a56e2a3f243fba9b1f4a798c7f2f156ca3acaffcdec9a5ca5a185d92935987d"
+    sha256 cellar: :any, arm64_tahoe:       "e4ebcc519f1972e830ea489936a29b29bb6b807c37e45303c4dc53777064fb6c"
+    sha256 cellar: :any, arm64_sequoia:     "0b4fedfa569fc844a8e153d4c491654a4d0b72729a5db08857f36fc34452c446"
+    sha256 cellar: :any, arm64_linux:       "328e1be455b39c9485a68951cd4ce7e44323be554eb0759f1931af428f89fb3e"
+    sha256 cellar: :any, x86_64_linux:      "f7f1e54de49f4e57fd8bc5a669e1df24c40ea54a1ea23061f86914a74503a61f"
   end
 
   depends_on "ccache" => :build
@@ -45,8 +45,8 @@ class Ollama < Formula
   # Pinned dependency required by llama-server
   resource "llama.cpp" do
     url "https://github.com/ggml-org/llama.cpp.git",
-        tag:      "b13269",
-        revision: "467be7e230bcba3ba9464fd6b3e594b3c6ed1beb"
+        tag:      "b13448",
+        revision: "3ea58b123c87a5a9f414fd9cd7476092655e6b8f"
 
     livecheck do
       url "https://raw.githubusercontent.com/ollama/ollama/refs/tags/v#{LATEST_VERSION}/LLAMA_CPP_VERSION"
@@ -164,13 +164,9 @@ class Ollama < Formula
     port = free_port
     ENV["OLLAMA_HOST"] = "localhost:#{port}"
 
-    pid = spawn bin/"ollama", "serve"
-    begin
+    with_test_process(bin/"ollama", "serve") do
       sleep 3
       assert_match "Ollama is running", shell_output("curl -s localhost:#{port}")
-    ensure
-      Process.kill "TERM", pid
-      Process.wait pid
     end
 
     # Test MLX (Apple silicon only)
@@ -185,16 +181,12 @@ class Ollama < Formula
       end
       (testpath/"Modelfile").write "FROM #{testpath}/tiny"
 
-      pid = spawn bin/"ollama", "serve"
-      begin
+      with_test_process(bin/"ollama", "serve") do
         sleep 3
         system bin/"ollama", "create", "tiny", "-f", testpath/"Modelfile"
         request = { model: "tiny", prompt: "hi", stream: false, format: { enum: ["ok"] } }
         response = shell_output("curl -s localhost:#{port}/api/generate -d '#{request.to_json}'")
         assert_equal '"ok"', JSON.parse(response)["response"]
-      ensure
-        Process.kill "TERM", pid
-        Process.wait pid
       end
     end
     testpath.install resource("homebrew-test-model")
@@ -203,8 +195,8 @@ class Ollama < Formula
 
     llama_port = free_port
     output = +""
-    r, _w, pid = PTY.spawn(libexec/"lib/ollama/llama-server", "-m", "stories260K.gguf", "--port", llama_port.to_s)
-    begin
+
+    PTY.spawn(libexec/"lib/ollama/llama-server", "-m", "stories260K.gguf", "--port", llama_port.to_s) do |r, _w, pid|
       timeout = Time.now + 20
       until output.include?("listening on")
         raise "timed out waiting for llama-server to start\n#{output}" if Time.now > timeout
@@ -218,7 +210,7 @@ class Ollama < Formula
         end
       end
 
-      assert_match "listening on http://127.0.0.1:#{llama_port}", output
+      assert_match "listening on http://localhost:#{llama_port}", output
     ensure
       Process.kill "TERM", pid
       Process.wait pid
