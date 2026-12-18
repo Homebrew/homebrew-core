@@ -33,9 +33,16 @@ class Monika < Formula
     sha256 "d6570f64e2efa79d5bbeb6765b2ad42f41e732e900e5668f5336d5033f250137"
 
     livecheck do
-      url "https://registry.npmjs.org/@napi-rs/nice/latest"
-      strategy :json do |json|
-        json["version"]
+      url "https://registry.npmjs.org/@napi-rs/nice"
+      regex(/^v?(\d+(?:\.\d+)+)$/i)
+      strategy :json do |json, regex|
+        cooldown_interval = DateTime.now - Homebrew::RELEASE_COOLDOWN_DAYS
+        json["time"]&.filter_map do |version, datetime|
+          next unless version.match?(regex)
+          next if DateTime.parse(datetime) > cooldown_interval
+
+          version
+        end
       end
     end
   end
