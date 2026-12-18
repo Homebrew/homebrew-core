@@ -12,12 +12,12 @@ class Typescript < Formula
   end
 
   bottle do
-    manifest_sha256 "9cb36b217672a77afa5d0209f1da550bb76e42f15e8ca95837a5c0d1e1ff0b2b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "470f605fe17553307fd39545f9966ad8be2a8e34f5f05b0e0262bb9e5a159713"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "470f605fe17553307fd39545f9966ad8be2a8e34f5f05b0e0262bb9e5a159713"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "470f605fe17553307fd39545f9966ad8be2a8e34f5f05b0e0262bb9e5a159713"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8f7a78a6bad897ac04acb2cf520f5743b8c501dae50898a9075f256844238ad7"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8b46d60170f22d1a52b565f01509f594f450cd71b94342250e9f930e96fa8da6"
+    manifest_sha256 "2b2635a2b99b4f5fdadbe7f1c267f641d8005a11e2c8ef2f7dcaf5cd30797963"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "964fe53952a04ee3aac60d103c916a2b4a7950fb22df0a26cb32dba869ecc11a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "964fe53952a04ee3aac60d103c916a2b4a7950fb22df0a26cb32dba869ecc11a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "964fe53952a04ee3aac60d103c916a2b4a7950fb22df0a26cb32dba869ecc11a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "70579d35e03bc5b851e338aef8398257df7f99b1ad3791c99b730b20dff559a2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6a18fc102360e5188be0b2f2868b1321291d6b28b4050c2c03bbe3ed23689191"
   end
 
   depends_on "go" => :build
