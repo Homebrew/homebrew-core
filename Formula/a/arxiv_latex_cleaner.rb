@@ -9,12 +9,12 @@ class ArxivLatexCleaner < Formula
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cc41c631a593ef4cde126d5a616c55bcfb32868a4d3e4b3293faff845f799e29"
-    sha256 cellar: :any, arm64_golden_gate: "48a15a515bdb35eb46a9d44316c68c9a29316e2d12ab66f701ab2d38a5a2062c"
-    sha256 cellar: :any, arm64_tahoe:       "c0c36f9446fb2ae691652fd73ca764418f008ee5884fd3e31aa8fe6df5a0c5af"
-    sha256 cellar: :any, arm64_sequoia:     "b05c424321f5bf0e11d122406a2bdd0eaf1094670d4267c1aefd6001dc915e69"
-    sha256 cellar: :any, arm64_linux:       "f5a87e40ef72d7a126ed9d66178f4f621fb77aefc7bc8e351fcabf90758054b3"
-    sha256 cellar: :any, x86_64_linux:      "eefc211a1714548e75ac28267f459248d18ec5368d40675992b3a2ba80420ad3"
+    manifest_sha256 "708d7587cafcd1aee0cdc4c810deeb4c7e8b6193d7e093e719ce04dddc37f4b1"
+    sha256 cellar: :any, arm64_golden_gate: "58a54d0ba75a956ff71078d15705f8bc34c3a046bb059f607edcca430cf6cea9"
+    sha256 cellar: :any, arm64_tahoe:       "c1e60d92b763bbf4453a5a60fa96426ce0e8b2fd00c180ead097533117449cf3"
+    sha256 cellar: :any, arm64_sequoia:     "e1a31b7e1e6d5f37bb6c580f35ba6d6f52bf4cc2cd545bb44a91bfd3a39fc03b"
+    sha256 cellar: :any, arm64_linux:       "10d48eb6c7fc6ab53059fd6e6ea26574324cb122f39aba1fdafced45a9769911"
+    sha256 cellar: :any, x86_64_linux:      "352c3c4e83def5951f54c4a8a43031992d35dc0c0eee30724cdb0ad0a7080fc3"
   end
 
   depends_on "libyaml"
