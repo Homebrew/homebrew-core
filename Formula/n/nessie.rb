@@ -1,8 +1,8 @@
 class Nessie < Formula
   desc "Transactional Catalog for Data Lakes with Git-like semantics"
   homepage "https://projectnessie.org"
-  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.1.tar.gz"
-  sha256 "1c509dec4cbbeca5098e0f170082a1fad4111ffed007a489451f0c11701c2b86"
+  url "https://github.com/projectnessie/nessie/archive/refs/tags/nessie-0.110.2.tar.gz"
+  sha256 "87a8316924061d951c2ed1ca2dec7c8cb215569f9724dff3e6963a93cde7a0d2"
   license "Apache-2.0"
 
   bottle do
@@ -23,8 +23,13 @@ class Nessie < Formula
   # TODO: Remove when Nessie's Quarkus Gradle plugin includes the Gradle 9.8 fix.
   # https://github.com/quarkusio/quarkus/pull/57352
   resource "quarkus-gradle-model" do
-    url "https://github.com/quarkusio/quarkus/archive/refs/tags/3.40.1.2.tar.gz"
-    sha256 "535a6f316b13ef2a4e9ad6a609341e389a2c53c5d930e80d33504ca3025c4eea"
+    url "https://github.com/quarkusio/quarkus/archive/refs/tags/3.40.2.1.tar.gz"
+    sha256 "8325c4cbdea553728322ce1bfa028cdb5435bef1866e2ad6f51ba1325dca925e"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/projectnessie/nessie/nessie-#{LATEST_VERSION}/gradle/libs.versions.toml"
+      regex(/^quarkus\s*=\s*["']v?(\d+(?:\.\d+)+)["']/i)
+    end
 
     # Fix Gradle 9.8 dependency resolution, upstream PR ref, https://github.com/quarkusio/quarkus/pull/57352
     patch do
