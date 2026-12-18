@@ -1,10 +1,9 @@
 class Gowall < Formula
   desc "Tool to convert a Wallpaper's color scheme / palette"
   homepage "https://achno.github.io/gowall-docs/"
-  url "https://github.com/Achno/gowall/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "df19d8a7f4d138cfa233415ad71250c788aa1a3d310b4b19ca952fb0750c0c36"
+  url "https://github.com/Achno/gowall/archive/refs/tags/v0.2.5.tar.gz"
+  sha256 "2533b40a24153bf6ef13f3f396968145ec1377dd826b9febe219af6787926b7f"
   license "MIT"
-  revision 8
   head "https://github.com/Achno/gowall.git", branch: "main"
 
   bottle do
