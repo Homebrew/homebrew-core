@@ -32,6 +32,7 @@ class PhoronixTestSuite < Formula
   def install
     # Use homebrew's share directory
     inreplace "phoronix-test-suite", "/usr/share/phoronix-test-suite/", "#{pkgshare}/"
+    inreplace "pts-core/pts-core.php", "/usr/local/share/phoronix-test-suite/", "#{pkgshare}/"
 
     ENV["DESTDIR"] = buildpath/"dest"
     system "./install-sh", prefix
