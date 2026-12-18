@@ -6,12 +6,12 @@ class Openlore < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "ddf70fbf24524964fdea338dbe36c9f8cf3b76314757110b7e5e39970d148861"
-    sha256 cellar: :any, arm64_golden_gate: "e3af5ad4336897c9d4be197332d855945cafbcb79dd02344c17d3a640b6748ed"
-    sha256 cellar: :any, arm64_tahoe:       "95571d71155933ab37c9234447b404bed02940815937d0e20f503c12aca74d59"
-    sha256 cellar: :any, arm64_sequoia:     "c97d036affb893acf534a1aedb7731734ae41a9c3d706a6e55a6a5653dd79225"
-    sha256 cellar: :any, arm64_linux:       "e49f461dd1302c31589f8bcab03d01b99784134a990fbad48249f836c7eab401"
-    sha256 cellar: :any, x86_64_linux:      "2b32aa607322ce370aeeae244ad6df6e0cd6dd707107fac3a024f54248002d34"
+    manifest_sha256 "6834568b2585cd004c95cc3017202a37369b2fa2f34911b07c1d44ee5593538a"
+    sha256 cellar: :any, arm64_golden_gate: "977004938d4f5bca57fe81b1c6f51ccf68e01b8c3a4de91a9f734415221138f2"
+    sha256 cellar: :any, arm64_tahoe:       "26b4dad2c7cf688bbb846f3b1961540f42745a82556ba9c76b9b1522f3dc8d90"
+    sha256 cellar: :any, arm64_sequoia:     "9efe4f7279f1c19255952349504f0d3b20e6543af19f1e7a7f042bace601b849"
+    sha256 cellar: :any, arm64_linux:       "a0d214cf043dac2ea566135887daad7d6188146d9da5f28f3aea38f6150547f9"
+    sha256 cellar: :any, x86_64_linux:      "9fd9d7ff8b3b509bd899217df94b75072b80ed53f096327989a2be917c967f5a"
   end
 
   depends_on "node"
