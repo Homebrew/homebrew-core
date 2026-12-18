@@ -1,19 +1,19 @@
 class GitDelta < Formula
   desc "Syntax-highlighting pager for git and diff output"
   homepage "https://dandavison.github.io/delta/"
-  url "https://github.com/dandavison/delta/archive/refs/tags/0.24.0.tar.gz"
-  sha256 "52b415a1a25a65d571ac1e40c1b104a03e2fc7c3e017da5947cda426367505e5"
+  url "https://github.com/dandavison/delta/archive/refs/tags/0.25.0.tar.gz"
+  sha256 "01039e7f14e2a42c79498b188291f8a739153848fd2b8a0e1613102cb4a940fe"
   license "MIT"
   compatibility_version 1
   head "https://github.com/dandavison/delta.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1b04d0c8ba1721a52e860846d2f84a12c79ff46fc77c02094f4a10b9c49c4daf"
-    sha256 cellar: :any, arm64_golden_gate: "b9b4cc87e183cf79c37bac3fb37a564837ecc9e0f5ce5ea02d03e381bb2db09c"
-    sha256 cellar: :any, arm64_tahoe:       "7d4dd60883969ac6c3c9c01619cc6c2c97abbcdb891e67781167691f54920d81"
-    sha256 cellar: :any, arm64_sequoia:     "85aa87c42245832f37355d1f9479d0694ea2ccce4571a0be63fcbc09c8f92f44"
-    sha256 cellar: :any, arm64_linux:       "d51e2896d5e5973483a95926b635e1c29b6325f42ee26222470918508803877f"
-    sha256 cellar: :any, x86_64_linux:      "b2c3f4bca332f4c951c6234cdc058979731025bf26fe28eae6ed800c4e209b08"
+    manifest_sha256 "94d8a171fb5114a8ef6571f21ee3a0f54702e3a0d888e57984a2da1f460ad0b0"
+    sha256 cellar: :any, arm64_golden_gate: "7aaa032a604821f09b845887d25869cb165fdc0868cb814d9ac66fc1e3a00b30"
+    sha256 cellar: :any, arm64_tahoe:       "11922582a4380916165e6fa484ecddbdbb3b2b68b7b19ec71134f9e6c13fe404"
+    sha256 cellar: :any, arm64_sequoia:     "343170ca116020cca70e8472f8330c0bd0ffe274ae928f3a78839e84d5d3d852"
+    sha256 cellar: :any, arm64_linux:       "a478f6aeb3b968098f0fa6ea313a45e6ae48f858d4b0606c2b88ecc112395424"
+    sha256 cellar: :any, x86_64_linux:      "81c67d1cffb5d893312b6874be338e064ed2edc0d8385b1f185a1a704076be43"
   end
 
   depends_on "pkgconf" => :build
