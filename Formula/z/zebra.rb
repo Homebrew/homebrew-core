@@ -11,12 +11,12 @@ class Zebra < Formula
   end
 
   bottle do
-    manifest_sha256 "863a9a83445ad720cef58b861e32e00c3180478f3203dc4c28f57f39a9d2300f"
-    sha256 arm64_golden_gate: "e75de204bccfd984aa544ac7be99337ee2e0c4f97bcb8794e15d0a22cdfb30e8"
-    sha256 arm64_tahoe:       "6f2d39bb8881559788a41d4aa0983818a8a46ae07b30b05df33a67f8dc2533c8"
-    sha256 arm64_sequoia:     "45666b5a6246de532ffa5387733b1bf735d3826ce512f178d054ee3617114db6"
-    sha256 arm64_linux:       "5b4ddb1aedd0fc2ecd193be7b474afd9482066be0fc8b91ed22d57aef881f655"
-    sha256 x86_64_linux:      "c4f77d2e56ca41e3594b308047ecc106b334b3580634d2c8519c226d0fe7f2ab"
+    manifest_sha256 "65273a59e3a246b93cdbcfd7a4740586772fa484db6f1546eced139da4875717"
+    sha256 arm64_golden_gate: "b01af875b266fdf7bddde50cd14b1438790e4d8d78c23e1d76f7d46c46e5e7a1"
+    sha256 arm64_tahoe:       "a903813ecf53e540353545198d0beffd822a93709f043c3631e7242d7d38f300"
+    sha256 arm64_sequoia:     "42e4403d32aed56c7fc186fecfc9e05c1b8a0940f35d343dc4111b4a642e16af"
+    sha256 arm64_linux:       "05a5840456397f52717d9f1d9668637be00c5b33ff373fe7c937d21409a9919c"
+    sha256 x86_64_linux:      "348306df89ee75c1730a14976814fa1274701e71e49a1d49006146e0b250da11"
   end
 
   depends_on "pkgconf" => :build
