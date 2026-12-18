@@ -3,8 +3,8 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/c6/59/4e8430e6ffe6f36fbf75a40c08970d1d9c0dad97ffe9a41e5d866c3a9aba/pipx-1.21.5.tar.gz"
-  sha256 "3f838158771e72b221f69b072e847572656556f1a198a6388651e4dafa55a32e"
+  url "https://files.pythonhosted.org/packages/e1/df/78c24d20449c7312bfc3259961f6eb10b18d5fe6ebff49d0cd7c803b4aa1/pipx-1.21.7.tar.gz"
+  sha256 "861532a1491dc2baafface0cf98f7d71c6411750d9f0715d7f0288445ff265f9"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
