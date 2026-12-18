@@ -1,9 +1,9 @@
 class Duck < Formula
   desc "Command-line interface for Cyberduck (a multi-protocol file transfer tool)"
   homepage "https://duck.sh/"
-  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-6-0.tar.gz"
-  version "9.6.0.46406"
-  sha256 "5f7e04a2c3ca32f7d35069f4d53b7d424f8b8f31936656fb6df68a011f21ff02"
+  url "https://github.com/iterate-ch/cyberduck/archive/refs/tags/release-9-7-0.tar.gz"
+  version "9.7.0.46636"
+  sha256 "617ccaeffece9205d92a8b59657701144fcb7df4df8f0f1a68a255a176903e35"
   license "GPL-3.0-only"
   head "https://github.com/iterate-ch/cyberduck.git", branch: "master"
 
@@ -32,6 +32,7 @@ class Duck < Formula
 
   on_macos do
     depends_on xcode: ["13.1", :build]
+    depends_on "opensc"
   end
 
   on_linux do
@@ -58,8 +59,8 @@ class Duck < Formula
   end
 
   resource "rococoa" do
-    url "https://github.com/iterate-ch/rococoa/archive/refs/tags/0.10.0.tar.gz"
-    sha256 "8ce789a7b27c37ed37dcb6517b76de8eee144bf7269c3c645d791f21c20a3046"
+    url "https://github.com/iterate-ch/rococoa/archive/refs/tags/0.11.0.tar.gz"
+    sha256 "c43a87acaa0ffae3f97b7ce0ea8cd11e5a52b0e3c60d3f2516a6f1b3e5e3021a"
   end
 
   resource "JavaNativeFoundation" do
@@ -186,6 +187,10 @@ class Duck < Formula
       rm libdir/shared_library("librococoa")
       libdir.install buildpath/shared_library("librococoa")
 
+      # Use Homebrew OpenSC instead of the bundled prebuilt binaries
+      opensc_libs = %w[libopensc.dylib opensc-pkcs11.so]
+      ln_sf opensc_libs.map { |lib| (formula_opt_lib("opensc")/lib).relative_path_from(libdir) }, libdir
+
       # Replace runtime with already installed dependency
       rm_r libexec/"Contents/PlugIns/Runtime.jre"
       ln_s Formula["openjdk"].libexec/"openjdk.jdk", libexec/"Contents/PlugIns/Runtime.jre"
@@ -206,28 +211,29 @@ class Duck < Formula
 end
 
 __END__
---- a/pom.xml
-+++ b/pom.xml
-@@ -844,6 +844,7 @@
-                 <configuration>
-                     <repositoryDirectory>${main.basedir}</repositoryDirectory>
-                     <runOnlyAtExecutionRoot>false</runOnlyAtExecutionRoot>
-+                    <skip>true</skip>
-                 </configuration>
-             </plugin>
-             <plugin>
 --- a/cli/linux/build.xml
 +++ b/cli/linux/build.xml
-@@ -51,12 +51,6 @@
+@@ -50,12 +50,6 @@
+         <copy file="${setup}/deb/duck.prerm" tofile="${build.resources}/prerm"/>
          <copy file="${setup}/deb/duck.postrm" tofile="${build.resources}/postrm"/>
          <copy file="${license}" tofile="${build.resources}/copyright"/>
-         <antcall target="jpackage">
+-        <antcall target="jpackage">
 -            <param name="type" value="rpm"/>
 -        </antcall>
 -        <antcall target="jpackage">
 -            <param name="type" value="deb"/>
 -        </antcall>
--        <antcall target="jpackage">
+         <antcall target="jpackage">
              <param name="type" value="app-image"/>
          </antcall>
-     </target>
+--- a/pom.xml
++++ b/pom.xml
+@@ -838,7 +838,7 @@
+                 <configuration>
+                     <repositoryDirectory>${main.basedir}</repositoryDirectory>
+                     <runOnlyAtExecutionRoot>false</runOnlyAtExecutionRoot>
+-                    <skip>${git.buildnumber.skip}</skip>
++                    <skip>true</skip>
+                 </configuration>
+             </plugin>
+             <plugin>
