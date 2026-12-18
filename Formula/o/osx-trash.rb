@@ -24,6 +24,8 @@ class OsxTrash < Formula
   conflicts_with "trash-cli", because: "both install a `trash` binary"
   conflicts_with "trash", because: "both install a `trash` binary"
 
+  deny_network_access!
+
   def install
     bin.install "src/trash"
   end
