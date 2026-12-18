@@ -92,6 +92,9 @@ class Openj9 < Formula
     end
   end
 
+  # uses local ports during build process
+  allow_network_access! :build
+
   def install
     # Make sure JDK resource is on latest supported LTS and using correct tag
     jdk_resource = resource("openj9-openjdk-jdk")
