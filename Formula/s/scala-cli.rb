@@ -21,41 +21,43 @@ class ScalaCli < Formula
     sha256 cellar: :any, x86_64_linux:      "654b474c77e4c7ccac694ae5d0777f3303690cd843f5e225cbc7332e649e334b"
   end
 
-  depends_on "openjdk@17" => [:build, :test]
+  depends_on "graalvm" => :build
+  depends_on "mill" => :build
+  depends_on "openjdk" => :test
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    ENV["JAVA_HOME"] = dep("openjdk").opt_prefix
-    ENV["COURSIER_CACHE"] = "#{HOMEBREW_CACHE}/coursier/v1"
-    ENV["COURSIER_ARCHIVE_CACHE"] = "#{HOMEBREW_CACHE}/coursier/arc"
-    ENV["COURSIER_JVM_CACHE"] = "#{HOMEBREW_CACHE}/coursier/jvm"
+  allow_network_access! :test
 
-    system "./mill", "-i", "cli[].base-image.writeDefaultNativeImageScript",
-           "--scriptDest", "generate-native-image.sh"
-
-    # Without removing shims, native-image fails with:
-    #   Error: Unable to detect supported DARWIN native software development toolchain.
-    #   Querying with command '.../shims/mac/super/cc -v' prints:
-    #   cc: The build tool has reset ENV; --env=std required.
-    # The native-image binary does not propagate HOMEBREW_RUBY_PATH to child
-    # processes, so the superenv cc shim aborts. Remove shims so it uses the real C compiler.
-    ENV.remove "PATH", Superenv.shims_path
-    # The builder needs ~4GB of heap but defaults to ~3GB on macOS CI, where it runs out of memory
-    extra = ["-J-Xmx5g"]
-    if OS.linux?
-      # native-image doesn't propagate env vars to the gcc subprocess it spawns,
-      # so LIBRARY_PATH won't reach the linker. Inject the path directly via
-      # -H:CLibraryPath so native-image passes -L to the linker command.
-      zlib_lib = formula_opt_lib("zlib-ng-compat")
-      extra << "-H:CLibraryPath=#{zlib_lib}"
-      extra << "-H:NativeLinkerOption=-Wl,-rpath,#{zlib_lib}"
+  def fetch
+    ENV["GRAALVM_HOME"] = if OS.mac?
+      formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"
+    else
+      formula_opt_libexec("graalvm")
     end
-    extra_flags = extra.map { |f| "'#{f}'" }.join(" ")
-    inreplace "generate-native-image.sh", "'--no-fallback'",
-              "'--no-fallback' #{extra_flags}"
+
+    # Avoid running ./mill script which downloads Zulu JDK
+    system "mill", "--no-daemon", "cli[].base-image.writeDefaultNativeImageScript",
+           "--scriptDest", "generate-native-image.sh"
+  end
+
+  def install
+    # GraalVM resets the environment so need to explicitly set following for superenv
+    required_keys = %w[
+      HOMEBREW_RUBY_PATH
+      HOMEBREW_CC
+      HOMEBREW_CELLAR
+      HOMEBREW_OPT
+      HOMEBREW_LIBRARY_PATHS
+      HOMEBREW_RPATH_PATHS
+    ]
+    native_image_env = required_keys.map { |key| "-E#{key}" }
+    ENV.append "NATIVE_IMAGE_OPTIONS", native_image_env.join(" ")
+    # The builder needs ~4GB of heap but defaults to ~3GB on macOS CI, where it runs out of memory
+    ENV.append "NATIVE_IMAGE_OPTIONS", "-J-Xmx5g"
+
     system "bash", "./generate-native-image.sh"
 
     bin.install Dir["out/cli/*/base-image/nativeImage.dest/scala-cli"].first
