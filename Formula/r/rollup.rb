@@ -1,8 +1,8 @@
 class Rollup < Formula
   desc "Next-generation ES module bundler"
   homepage "https://rollupjs.org/"
-  url "https://registry.npmjs.org/rollup/-/rollup-4.71.1.tgz"
-  sha256 "ef8b3d1436845927a7a77c59dd9111ad9bc0d617a7191b14fda9c347257f8f23"
+  url "https://registry.npmjs.org/rollup/-/rollup-5.0.1.tgz"
+  sha256 "8c7e9c53c456ebed7aaafebc22663ae835a67f3cf677e7f10206f6215a6351fa"
   license all_of: ["ISC", "MIT"]
 
   bottle do
@@ -21,10 +21,6 @@ class Rollup < Formula
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
-
-    # Replace universal binaries with their native slices
-    node_modules = libexec/"lib/node_modules/rollup/node_modules"
-    deuniversalize_machos node_modules/"fsevents/fsevents.node"
   end
 
   test do
