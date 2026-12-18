@@ -6,12 +6,12 @@ class Workmux < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "072c262fde397e7d6206af2a1db0aede058424aa7961f3ff84c7e2a8c7aab47e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6eb16ee719e088aa237137c33dc3e5cdb68cc469dd3424031ebc5bc0c9a89cf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8c595c06764bf36109f95dd69fee9c34dfa3edb2f44a032824bbbec04dea5484"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0500ec800766a00e242fb30bfa141b2a031aae225463b3e89aeaabab28ca7047"
-    sha256 cellar: :any,                 arm64_linux:       "ee9579b5c4ad15d1d381b277b21515da0c5ae54cd019947620e4a7ad656ec6c7"
-    sha256 cellar: :any,                 x86_64_linux:      "1059fb36a436dbb1c65731d2664da06ec13aac1e2095968785354f2050b7e29e"
+    manifest_sha256 "753cb75948310e4338b6c8c3905fcbbf516dd86c19a81524decc7a65b813ec2a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6df21afbb2ddd2aea94986e47a9abc8d7002102889bc34b9075563188da2e56"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "07c2d1574ecf5287f276492e6881df2a5b453202cd5cf9f8e83b20fa86dabc68"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a559732c77477b2f765bd677ebf67e678de2ae15c32f2479d3e005d76cc832e"
+    sha256 cellar: :any,                 arm64_linux:       "46c2f08b51df07d527451d29d52cf4809b53f3c88121d03e5a9e98bcaaae793f"
+    sha256 cellar: :any,                 x86_64_linux:      "a8071b0e6bef7ed690ab25699985cae1207fc3692f1f6a39b228f48ec5ed01c3"
   end
 
   depends_on "rust" => :build
