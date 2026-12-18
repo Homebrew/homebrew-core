@@ -1,18 +1,18 @@
 class Freerdp < Formula
   desc "X11 implementation of the Remote Desktop Protocol (RDP)"
   homepage "https://www.freerdp.com/"
-  url "https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.34.2.tar.gz"
-  sha256 "257b0a89562166adc3e752a2425a4e26dead741f2eaed8afefb741c8f631d187"
+  url "https://github.com/FreeRDP/FreeRDP/archive/refs/tags/3.35.0.tar.gz"
+  sha256 "9434c15d96864f2e5693750bf87093c1fba29f89476d4bb61a5702d5955938f8"
   license "Apache-2.0"
   head "https://github.com/FreeRDP/FreeRDP.git", branch: "master"
 
   bottle do
-    manifest_sha256 "fd777e4c4d6c75edfb3edfd494c304b98bef2383453d937263490896f515d66c"
-    sha256 arm64_golden_gate: "c2673122751f17bf0ec91e0a30c531a84be60244044803206d526d1f3eba3511"
-    sha256 arm64_tahoe:       "3fef3487d84c8b0edc9cbffbc5aef1a67d98d48ebf306f8152e1d497169dab32"
-    sha256 arm64_sequoia:     "fe7cb22419eb27d842cc13e5ec6330cdd3509a54efa5cc08ea2e00d4b4f895cb"
-    sha256 arm64_linux:       "8d6b8fcf846e8eac97f609d67936b8061a7a393ba19d07c88343a51f660cfd7b"
-    sha256 x86_64_linux:      "bc4b3639b83083c26a2c74bee7df1e9d5c2a719ac74e8ce8e8a332f80cf1cf68"
+    manifest_sha256 "4fbed7bbadc21828ce64d743f290227477322d20bdc7769687fd2b91aef4880a"
+    sha256 arm64_golden_gate: "df507d57fb2de9f2a5ac8ee36a75fbfd6203152c7516e691e691148106abe68f"
+    sha256 arm64_tahoe:       "1e94d1a024c944ecd114fd6c16a3739ac45b0639f0ad9ce2878820e6953b1cb3"
+    sha256 arm64_sequoia:     "45a4c589fe285229c65b8d042a818e1b0ee1a69565c3dbcd948c4df16077612f"
+    sha256 arm64_linux:       "36f756143cc18a17e6265e0f3d85ea22ad272e6be4df28e2d35134b496763850"
+    sha256 x86_64_linux:      "d3d23599625e9726038ecfb13a1702303832d526c45eed5d57d44e1d48b9b991"
   end
 
   depends_on "cmake" => :build
