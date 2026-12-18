@@ -12,12 +12,12 @@ class LibtorrentRakshasa < Formula
   end
 
   bottle do
-    manifest_sha256 "9e151efc0e3931c899914fef934d169b891c163a8d04a230266f7613c801ecd4"
-    sha256 cellar: :any, arm64_golden_gate: "dbab7c5dd132524933c8d79a21bc9ba3a52f201502d273676a2a9c306346ea62"
-    sha256 cellar: :any, arm64_tahoe:       "7e4504f9a86eb0199ae34cf0e59c8999bf0d40752e8de729bb52b03b1a38145b"
-    sha256 cellar: :any, arm64_sequoia:     "0cd9f2e20bbafb17f3c1bbec4a0bfd2bd036ff42d3aaf2cb1fd71cbed2079e44"
-    sha256 cellar: :any, arm64_linux:       "0ff8a5a0bc5cca774572a48b16e2b69e7208824c0d0c850e70fcf6a43ae9dc86"
-    sha256 cellar: :any, x86_64_linux:      "87a0fbba5ba294ce51fb6f9f3bd19bdfc9cdd06c35a186cbcc4fb866a21100c6"
+    manifest_sha256 "d80c59583bd57b2ad002325b896574eb216b9ac7ba72f5e3f36db8c1df48d1f3"
+    sha256 cellar: :any, arm64_golden_gate: "6b351c462fa566fb4a4c021149e374270fba7ae4802bc3ea7c4c91b7fa6e674b"
+    sha256 cellar: :any, arm64_tahoe:       "96123ace0e4c232484766b88b504308df4a0b7a6a419ca02b8bd62f6eee691ff"
+    sha256 cellar: :any, arm64_sequoia:     "c6ccdfc05d317b6dd5c7eafedcc7c9effaa6152ede55f6a91837865bff2ee88e"
+    sha256 cellar: :any, arm64_linux:       "e158cd5846327f89e2b6f973be0c5f812c7f3f79e3befbbf6ac6bf64729420e8"
+    sha256 cellar: :any, x86_64_linux:      "22f7937e6c9d5362b9bf7a6f2bec71f7cb1b252bd93a74256e97c9e97d546a5e"
   end
 
   depends_on "autoconf" => :build
