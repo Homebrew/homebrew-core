@@ -1,8 +1,8 @@
 class Bazel < Formula
   desc "Google's own build tool"
   homepage "https://bazel.build/"
-  url "https://github.com/bazelbuild/bazel/releases/download/9.3.3/bazel-9.3.3-dist.zip"
-  sha256 "d78e9aa4edd22076affca23c04d376a031982d63f75cbee16d0233fe3e848149"
+  url "https://github.com/bazelbuild/bazel/releases/download/9.4.0/bazel-9.4.0-dist.zip"
+  sha256 "56d5b5ed0f5a3d7abbc4260d011b08fed3f2f48f1e61682cde0630d4cb313bd3"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -80,6 +80,11 @@ class Bazel < Formula
     end
 
     ENV["EXTRA_BAZEL_ARGS"] = extra_bazel_args.join(" ")
+
+    # FIXME: The `brew test` sandbox blocks notifyd, so the test-only memory pressure notification aborts the server.
+    # Remove once the sandbox allows `com.apple.system.notification_center`.
+    inreplace "src/main/native/darwin/system_memory_pressure_jni.cc",
+              "BAZEL_CHECK_EQ(status, NOTIFY_STATUS_OK);", "(void)status;"
 
     (buildpath/"sources").install buildpath.children
 
