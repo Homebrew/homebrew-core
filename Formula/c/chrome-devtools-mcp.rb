@@ -6,8 +6,8 @@ class ChromeDevtoolsMcp < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "0a02ec55c96764b751f0a84667c742ee745f07ec84c7d004b3e2bae897ef352a"
-    sha256 cellar: :any_skip_relocation, all: "86f3a1653f9d5287f007a8b46398dc4c114d0055917290026348320face94038"
+    manifest_sha256 "9e156e6080252c54cd8b25813cda0fb3075e5ec3c14016c944dd36ae382277d4"
+    sha256 cellar: :any_skip_relocation, all: "3490c30aefd9ce0220fea144033895aab1820c1c82a1113943109330cff6da76"
   end
 
   depends_on "node"
