@@ -12,12 +12,12 @@ class Tun2proxy < Formula
   end
 
   bottle do
-    manifest_sha256 "0a34e51d3ef65b1018fae711058c29f4eb9248252ae7768bd78af83b4a9fee69"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1209006d71f01485ab799ae84443b1b897abc93a4525c81a3cb5dc00c0a60e8a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f8d6f6fd1e96a383f5dbedb2d72cde64d11ea71385336aa7150d376ac9737f7e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6a818445e568f269a11243b1e9df0b3a12aad16581a35831772988908e53e2ec"
-    sha256 cellar: :any,                 arm64_linux:       "b6d086676c8af0e0e617161ddd6e05ea5855cdde2269fac61f2ef480f5b95446"
-    sha256 cellar: :any,                 x86_64_linux:      "35a99f5c32d8fbc952365c4e4ea187e82f310f7a97d0d243388805f556c08a68"
+    manifest_sha256 "0c8347e2b8a4eb64b74b4e037d7ba12d845f9e110192c31fa4c7a7540da8bef1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb9d7619715a1a56259c6c4113a76e4910a9d454231badc4557f3943fc437bb3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0ab4c78b2bc6986475df7d8ee6872a295d60562805190f6a5254dab38281b59"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9c815053b16e2c9c1cbad2cf303b67f86e01f8a5ebacc77b61e0bd96e340ed19"
+    sha256 cellar: :any,                 arm64_linux:       "8f7b418a3e3f55f4b976b149ea1471c2cbe12c45063b259ba4f52b7ceb7caadb"
+    sha256 cellar: :any,                 x86_64_linux:      "110d833ef8274345ce92d3c871b3a7c6157d3a792bf0a74fb69107f9d7bb5749"
   end
 
   depends_on "rust" => :build
