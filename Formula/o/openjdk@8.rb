@@ -98,6 +98,9 @@ class OpenjdkAT8 < Formula
   end
   patch :p0, :DATA
 
+  # uses local ports during build process
+  allow_network_access! :build
+
   def install
     _, _, update = version.to_s.rpartition("-")
 
