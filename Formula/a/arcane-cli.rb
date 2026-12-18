@@ -1,18 +1,18 @@
 class ArcaneCli < Formula
   desc "Command-line client for the Arcane Docker management platform"
   homepage "https://getarcane.app"
-  url "https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.3.1.tar.gz"
-  sha256 "a5e8fef54fdaeb0914095954cf44f9237afd2baa69d09a2744dd89262eb76c94"
+  url "https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "faeda17429a2976dda247295b77c1f846e29e16a152833df8cc9bf0bf439ea64"
   license "BSD-3-Clause"
   head "https://github.com/getarcaneapp/arcane.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0c16744a962cf7df3b4a57d9fa039d3037a3ad4d5b6c940a13ffe0861d3f0811"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "43a684754b66ec0255d5e3f376802693c1744bfac9caa3a13aac020d90c8eeff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "43a684754b66ec0255d5e3f376802693c1744bfac9caa3a13aac020d90c8eeff"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43a684754b66ec0255d5e3f376802693c1744bfac9caa3a13aac020d90c8eeff"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "3296749c7955d475dee537d2de284314f5ec5b0a3359a47d337a4485fb682f43"
-    sha256 cellar: :any,                 x86_64_linux:      "7bb13a4cf870e8841c18518c9730a295987fe0f63bee5501c8097bab28753f53"
+    manifest_sha256 "df661fb41aa932ab96b7a40a0f14c6a966fbb676e0193da8c6a5fce1e7d12879"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "527df3c0d9870cbd817f8423faa0b2425f018b6b3bfb9dd178c7d67b78279393"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "527df3c0d9870cbd817f8423faa0b2425f018b6b3bfb9dd178c7d67b78279393"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "527df3c0d9870cbd817f8423faa0b2425f018b6b3bfb9dd178c7d67b78279393"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad736a4b4ac245ae42a3096efd4371eb0a1a1aa754e7172d8e51e3fad6cd90cf"
+    sha256 cellar: :any,                 x86_64_linux:      "4782f6b9b8955939656bfb2a5985971be32b0e37be5c8121634a3a2a2ed94ced"
   end
 
   depends_on "go" => :build
