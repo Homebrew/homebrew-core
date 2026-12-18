@@ -1,8 +1,8 @@
 class Azion < Formula
   desc "CLI for the Azion service"
   homepage "https://github.com/aziontech/azion"
-  url "https://github.com/aziontech/azion/archive/refs/tags/4.29.0.tar.gz"
-  sha256 "a61e123fb3a9d700de134dd7fdab5792d70006f4d3f4814b51f299face6a9463"
+  url "https://github.com/aziontech/azion/archive/refs/tags/4.30.0.tar.gz"
+  sha256 "999ad2f7f938be516439dc68c998ff74e8886df243207051e0f327edd62e2323"
   license "MIT"
   head "https://github.com/aziontech/azion.git", branch: "main"
 
