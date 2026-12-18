@@ -1,8 +1,8 @@
 class Librefang < Formula
   desc "Self-hostable operating system for autonomous AI agents"
   homepage "https://librefang.ai"
-  url "https://github.com/librefang/librefang/archive/refs/tags/v2026.10.16.tar.gz"
-  sha256 "513c4310967d66f7e3346384323ab3a26ec191cf9e3c75ad7cac44003fae3f74"
+  url "https://github.com/librefang/librefang/archive/refs/tags/v2026.12.18.tar.gz"
+  sha256 "3c7d0045972d43a8517320d6d2b88a59f3550a7fdade7f114b440a7474baa081"
   license "MIT"
   head "https://github.com/librefang/librefang.git", branch: "main"
 
@@ -21,14 +21,6 @@ class Librefang < Formula
 
   on_linux do
     depends_on "dbus"
-  end
-
-  # Support Rust 1.99+
-  patch do
-    url "https://github.com/librefang/librefang/commit/2d0e85b0d6755aa928f552116ac9680c4eb16d26.patch?full_index=1"
-    sha256 "2c6aaad8951e2f8adfc4293f147c15ebb4bf7dd1a0acaa97ccbda1c5303ec0df"
-    type :unofficial
-    resolves "https://github.com/librefang/librefang/pull/8635"
   end
 
   deny_network_access!
