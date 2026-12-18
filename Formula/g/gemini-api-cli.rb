@@ -7,12 +7,12 @@ class GeminiApiCli < Formula
   head "https://github.com/google-gemini/gemini-api-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "42b71484a3af7108d7a5dcbe5d41d169f518de2763d1135498f91f876e60f0d5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bf5ba5afe8129546dd3baa1a0b209e681d442bd22184d85235e6414f5e72f17"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bf5ba5afe8129546dd3baa1a0b209e681d442bd22184d85235e6414f5e72f17"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bf5ba5afe8129546dd3baa1a0b209e681d442bd22184d85235e6414f5e72f17"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "042372329850c28019f0ba8d88ddb1b5fd5756631b607693e3ce87f2c61e3eba"
-    sha256 cellar: :any,                 x86_64_linux:      "af63fcae16570635204321b8cbe76584ec1441762779b14f5b930ce85ba95d59"
+    manifest_sha256 "c089121b59233dd50b7147aa1680af119061124b2616c198044c99770a363d11"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f1b15120527d3646d6776dda9be7b64e8ec127d57711b86c0bfc4ae4ed71db03"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1b15120527d3646d6776dda9be7b64e8ec127d57711b86c0bfc4ae4ed71db03"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f1b15120527d3646d6776dda9be7b64e8ec127d57711b86c0bfc4ae4ed71db03"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "05326d57ece269b15b5144ca46821deac0eedc691de76e5e243f155ad085bcc9"
+    sha256 cellar: :any,                 x86_64_linux:      "7bf501beb715ef5a0f2f739f9f9d8939c1ec2bafe4f0cb753b5c17195fa42866"
   end
 
   depends_on "go" => :build
