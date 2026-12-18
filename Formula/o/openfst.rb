@@ -24,6 +24,8 @@ class Openfst < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "3e99e7fd868352d8f1956c5e2721ec89dbe064c39018c680d19e2ddaab3bb787"
   end
 
+  deny_network_access!
+
   def install
     system "./configure", "--disable-silent-rules",
                           "--enable-fsts",
