@@ -17,9 +17,17 @@ class Overarch < Formula
 
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    system "lein", "deps"
+  end
+
   def install
     if build.head?
-      system "lein", "uberjar"
+      system "lein", "-o", "uberjar"
       jar = "target/overarch.jar"
     else
       jar = "overarch.jar"
