@@ -6,12 +6,12 @@ class MdTui < Formula
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "4e57198e8d6d2ceb69f8b3a03c2b71e01d47b3c79e51ed7e89e8ad0c58071ef9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6417a5e0d0dea3f5abba25efef89532578143e368e23e8cf48e3db215fad25f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ba0ea675bc87a1e9d226fde49a3f31ba913005b610ae335d0ba1cec08842207"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65418b105f16e516dab80b928dcdf455142db734381bd500f6a8bfaa98fb04b0"
-    sha256 cellar: :any,                 arm64_linux:       "d025315fd1ef46f17080423db0b260e574d6f9fad17f83bf260d05a356bf6d87"
-    sha256 cellar: :any,                 x86_64_linux:      "4c5cf8470c42462846e31b4bc3cb08bed0877bd16a0bc0c12457102c74122454"
+    manifest_sha256 "546030fae1bb30dfe1ea2fb2554742c9780640c6ce9ebb328f75e1d685ac653e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6beea9bc3f3d74c144d4b461c25644eb17975ed6c43707a8cd5e1621fd8236bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bee212811b404d322eb1dfb2f762dc93ec752553583a815b5fa9cc7242f4e0f3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f48bc767fa7830f1e5defacf343feb15b45679a05e554826d6161c46a2dbd05"
+    sha256 cellar: :any,                 arm64_linux:       "b9f79f4acd8b2a9acf9e31c457572d8d91e4729a2fbbae07fbc0c3a2c9fb3445"
+    sha256 cellar: :any,                 x86_64_linux:      "eec1f056bf024955c395fb8e7c10f57c8035d90971b8c00a7ca450eda1f65c54"
   end
 
   depends_on "rust" => :build
