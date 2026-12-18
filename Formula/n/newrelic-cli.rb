@@ -12,12 +12,12 @@ class NewrelicCli < Formula
   end
 
   bottle do
-    manifest_sha256 "bbc8ac23e280296591c81ef92c4c74a1a7ee2865f4178c1f083f6421b5234af3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f695b68dca3bfbb968463f2ea7c4c1a103a7f346126c440693ccbdba0e3f699"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3877f997acb6b9f46f6836ade96f530ffbf4714bc3d6813492488b6d233c2e50"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a4d995e6875ab3b2aef7b3026cabf69af0bc53fb9f2e0a447dbcc2688ca702b6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c8b0563ec5c08d2c83c81b8cb2474b6d53f553f662251df7edcc517d4f67bea8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f6971b5422e8ceb019130f5e3903572494834509a6ee307a78e3789d7443f4fd"
+    manifest_sha256 "a70f13f00cc3007bb265c92b49d7cbd0cb5e61ca2cb73fc60002983221c17394"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ccb3aae8ca058add8cf0c70789feb254a45488fd365b1c2fb13b7ce670621c57"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ca40d834bfaacc0f1c03a0b0488d455613f8d8fd270229b6bde0e137ab6e6b1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c629a3c8c42a4f2b9aabf140cb3a8ff25f02a4f35c64b3c40e5c16beea70aee"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4539f0c0cd9051f6a027f1b25436677282d183e7d4d0e2e6793302fb89621dd0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "13f6f46671a6cb5fe759d68282df0dada91a9f0f09dd92d616dd6c1677e05ec5"
   end
 
   depends_on "go" => :build
