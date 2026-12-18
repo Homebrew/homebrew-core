@@ -1,8 +1,8 @@
 class OpenMesh < Formula
   desc "Generic data structure to represent and manipulate polygonal meshes"
   homepage "https://www.graphics.rwth-aachen.de/software/openmesh/"
-  url "https://www.graphics.rwth-aachen.de/media/openmesh_static/Releases/11.0/OpenMesh-11.0.0.tar.bz2"
-  sha256 "9d22e65bdd6a125ac2043350a019ec4346ea83922cafdf47e125a03c16f6fa07"
+  url "https://www.graphics.rwth-aachen.de/media/openmesh_static/Releases/12.0/OpenMesh-12.0.0.tar.bz2"
+  sha256 "3822b97b3e4f3391284d71cbb04a67e692162ce7f0f6d436ba98b7fa57defd2a"
   license "BSD-3-Clause"
   head "https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git", branch: "master"
 
