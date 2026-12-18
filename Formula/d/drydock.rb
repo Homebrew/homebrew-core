@@ -1,8 +1,8 @@
 class Drydock < Formula
   desc "Dashboard for a fleet of Git repositories"
   homepage "https://github.com/yetidevworks/drydock"
-  url "https://github.com/yetidevworks/drydock/archive/refs/tags/v1.4.2.tar.gz"
-  sha256 "5ee0696186293ae613de662a5d88bfa863b2f32f6be333c2a38fe4c902add2e9"
+  url "https://github.com/yetidevworks/drydock/archive/refs/tags/v1.4.3.tar.gz"
+  sha256 "06a716f95e0f0a33674088e8bc6a5c94d96ede7386d231fe42a4426ddbdb3f53"
   license "MIT"
   head "https://github.com/yetidevworks/drydock.git", branch: "main"
 
