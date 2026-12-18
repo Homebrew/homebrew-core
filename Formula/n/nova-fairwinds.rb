@@ -1,8 +1,8 @@
 class NovaFairwinds < Formula
   desc "Find outdated or deprecated Helm charts running in your cluster"
   homepage "https://github.com/FairwindsOps/nova"
-  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.13.0.tar.gz"
-  sha256 "b3d2dffcc1e45b72187e641d3876b08b084e6abb0c512f064459e98015ed0cb1"
+  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.13.1.tar.gz"
+  sha256 "5a2de8cd2b8be747eff04f980cbb9d62e7a094dae3fb5817ca29f6e2ac2f112c"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/nova.git", branch: "master"
 
