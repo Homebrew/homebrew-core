@@ -1,8 +1,8 @@
 class Wasmedge < Formula
   desc "Lightweight, high-performance, and extensible WebAssembly runtime"
   homepage "https://WasmEdge.org/"
-  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.2/WasmEdge-0.18.2-src.tar.gz"
-  sha256 "952fa2b46225c44e5f41791f8b1341b93fe363c866e71a4ea0f7dfe052a73d8c"
+  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.19.0/WasmEdge-0.19.0-src.tar.gz"
+  sha256 "df6ba6556abe7bd7290ea9e4e9c581bfd3908a125b74ce19a9a561eb1e1e5e2c"
   license "Apache-2.0"
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
@@ -16,12 +16,12 @@ class Wasmedge < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "fmt"
   depends_on "lld"
   depends_on "llvm"
   depends_on "spdlog"
-
-  # fmt 12.2 dropped operator~ on uint128_fallback; upstream fix not in 0.17.1.
+  depends_on "tree-sitter"
 
   deny_network_access!
 
