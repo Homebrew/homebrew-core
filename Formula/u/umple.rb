@@ -1,8 +1,8 @@
 class Umple < Formula
   desc "Modeling tool/programming language that enables Model-Oriented Programming"
   homepage "https://cruise.umple.org/umple/"
-  url "https://github.com/umple/umple/releases/download/v1.38.0/umple-1.38.0.8918.bda708970.jar"
-  sha256 "64a4c87bf83c8a977f7e84511a400673590d9b648b4e08567e1a86f0f944598e"
+  url "https://github.com/umple/umple/releases/download/v1.38.1/umple-1.38.1.9144.b5290eeda.jar"
+  sha256 "9a1e320aa2cdb0810eadc01716564947ebb9b04658d3143fcb92d962ebfcac45"
   license "MIT"
   version_scheme 1
 
