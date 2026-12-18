@@ -12,12 +12,12 @@ class Arkade < Formula
   end
 
   bottle do
-    manifest_sha256 "4c49eba11569ac45872ab12156992aa0a5406b86aafad8c68883b5f3a6451c2d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec63bb818d25e96d4111424d65082a5e0bbbd4b5d9f292732864aa5b721cbedd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec63bb818d25e96d4111424d65082a5e0bbbd4b5d9f292732864aa5b721cbedd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ec63bb818d25e96d4111424d65082a5e0bbbd4b5d9f292732864aa5b721cbedd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "18597187169509ced7b37051774434928bf14c530813bfb1d65025a53d551a44"
-    sha256 cellar: :any,                 x86_64_linux:      "1fb2142a10e714809a757817adab55cc19745892dab32aa405d6c858fae55d8a"
+    manifest_sha256 "471b1fb2be8dbd58e725b8b2bdfed43c71ea9cf31af3113457c64d3d66e5d0a1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d3ef731dded105e6e6ec607ca929190f02a11d48d07cf178d1ed85edbe28700"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d3ef731dded105e6e6ec607ca929190f02a11d48d07cf178d1ed85edbe28700"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d3ef731dded105e6e6ec607ca929190f02a11d48d07cf178d1ed85edbe28700"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ffbf5a937683eb944517c394ddd6762febd839ed3d45eb18ef19ceedb1e755d"
+    sha256 cellar: :any,                 x86_64_linux:      "fc5562edbea450e6c50f4795e50b04a200930c7c00af8201462d46459a5f4924"
   end
 
   depends_on "go" => :build
