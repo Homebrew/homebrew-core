@@ -1,8 +1,8 @@
 class Erpc < Formula
   desc "Fault-tolerant RPC proxy with re-org-aware permanent caching"
   homepage "https://docs.erpc.cloud/"
-  url "https://github.com/erpc/erpc/archive/refs/tags/0.6.0.tar.gz"
-  sha256 "86ed748b4eef3bfaf0c58f85649b1e8cd175aeeade5efc17b9668f9b671f143b"
+  url "https://github.com/erpc/erpc/archive/refs/tags/0.7.0.tar.gz"
+  sha256 "af337d6041475544501bdc49530820524b35ba3b6b1bd0758b86da72927cbe75"
   license "Apache-2.0"
   head "https://github.com/erpc/erpc.git", branch: "main"
 
