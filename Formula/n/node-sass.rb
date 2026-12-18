@@ -6,12 +6,12 @@ class NodeSass < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "215401a37e56a67a11a9b5bf63f70d7b72aacbddd41fdf2be3fedae9dbb36571"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0438312eafcc10ad5ca94f7fac0deb68bcd2982f1bfaf2441150e8635b5d3e08"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0438312eafcc10ad5ca94f7fac0deb68bcd2982f1bfaf2441150e8635b5d3e08"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0438312eafcc10ad5ca94f7fac0deb68bcd2982f1bfaf2441150e8635b5d3e08"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e19f11fd1d2b9032f9140f73ccaa032a501d0f3e2a998fd595cb6805c3264d7b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "650f1aa33d3127035f50f27de86bece392ea0ac6d8d37612cb6af4042c80482f"
+    manifest_sha256 "68061b6745144776fa693f21e3e26da8990f8882e9090e5be8f3912c41ff04f2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "010720405ef60ccfdb38f9941209e1c29d1e76ed39978e700fce6566a5e94c66"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "010720405ef60ccfdb38f9941209e1c29d1e76ed39978e700fce6566a5e94c66"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "010720405ef60ccfdb38f9941209e1c29d1e76ed39978e700fce6566a5e94c66"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2c14bdf34115ffadf52d76214a031e2511f4e2ec5ad8da901f7b55aa86a2b94c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7c27ba3edacfa78257d73676fdc1a03dc6bd11d06d6ac099ab719ad008de28c1"
   end
 
   depends_on "node"
