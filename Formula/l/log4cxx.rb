@@ -1,9 +1,9 @@
 class Log4cxx < Formula
   desc "Library of C++ classes for flexible logging"
   homepage "https://logging.apache.org/log4cxx/index.html"
-  url "https://www.apache.org/dyn/closer.lua?path=logging/log4cxx/1.8.0/apache-log4cxx-1.8.0.tar.gz"
-  mirror "https://archive.apache.org/dist/logging/log4cxx/1.8.0/apache-log4cxx-1.8.0.tar.gz"
-  sha256 "6a2e40dfa6b81a9a814ef2083d181b254f88324efff678368e5e61188a58fd3d"
+  url "https://www.apache.org/dyn/closer.lua?path=logging/log4cxx/2.0.0/apache-log4cxx-2.0.0.tar.gz"
+  mirror "https://archive.apache.org/dist/logging/log4cxx/2.0.0/apache-log4cxx-2.0.0.tar.gz"
+  sha256 "52bdc3cd7039b0e3ca0fe6ce6aaab1c693b47d53d2aabb2e11e83dc1e0a355e0"
   license "Apache-2.0"
 
   bottle do
