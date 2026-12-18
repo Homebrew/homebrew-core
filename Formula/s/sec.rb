@@ -6,8 +6,8 @@ class Sec < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "4192a644a4be2f459f2265dda39c9221c15c08e67cd8481702c6351ae8505530"
-    sha256 cellar: :any_skip_relocation, all: "7ac5555f3b48c112484a49be8909c19ad5d8a0f81d776cd2f70d165e495b790a"
+    manifest_sha256 "237b44a281e148e86299f967e121f69999232ea0453caf9fe3d116cd74eff1c2"
+    sha256 cellar: :any_skip_relocation, all: "07fe979d5000e2959a6fc6985220a23e0c34824a632c42d836ab8d2bdac0f100"
   end
 
   deny_network_access!
