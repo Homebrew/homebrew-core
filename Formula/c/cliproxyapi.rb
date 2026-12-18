@@ -1,8 +1,8 @@
 class Cliproxyapi < Formula
   desc "Wrap Gemini CLI, Codex, Claude Code, Qwen Code as an API service"
   homepage "https://github.com/router-for-me/CLIProxyAPI"
-  url "https://github.com/router-for-me/CLIProxyAPI/archive/refs/tags/v8.1.29.tar.gz"
-  sha256 "78ec2d69e97a1ea7169be81969ef8e82185d5178ac9dcd74ba3358d713678976"
+  url "https://github.com/router-for-me/CLIProxyAPI/archive/refs/tags/v8.1.31.tar.gz"
+  sha256 "141ee26dd9e289c16ac01817c935972e204a7f6fdef94987093b59db2d65c252"
   license "MIT"
   head "https://github.com/router-for-me/CLIProxyAPI.git", branch: "main"
 
