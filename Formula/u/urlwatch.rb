@@ -8,13 +8,12 @@ class Urlwatch < Formula
   license "BSD-3-Clause"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "47fb03691fa1675dc9ea42d67a46691362ffccce023c0b44d127079cc66733ff"
-    sha256 cellar: :any, arm64_golden_gate: "f9889a3885bbf9f8b9234283893c8164bc0ff58dcb942ae8406078d2c2a2c8f6"
-    sha256 cellar: :any, arm64_tahoe:       "b0e5e22c4423559f7b2db5e2a49dbf436ae75d98097fffedf81895e4253fed59"
-    sha256 cellar: :any, arm64_sequoia:     "50b228b2ea421cc84ae4b8127f973b4b4a6d226f6acdb6284dff5f56217d2daa"
-    sha256 cellar: :any, arm64_linux:       "83a6a3a110988b1a9ce64e9032396a6a0b3b372ccd97616ee8e736d6a73fd061"
-    sha256 cellar: :any, x86_64_linux:      "b2501e30af53c68c0a1f020ac9a1a31251ec02d24815af3c2e2271abb8bbdfab"
+    manifest_sha256 "4d265f43c30ca4f5b67c2bcbc0aaefb1684e722187a85f5cbeb82ba744410074"
+    sha256 cellar: :any, arm64_golden_gate: "a44f59df86eb08947a7cfdae45637f7df9f891a327d71fd03989edc840994bd7"
+    sha256 cellar: :any, arm64_tahoe:       "4021f4288a4a43ee184d750c85b8414a86126ceef4fb47657b825d97be425374"
+    sha256 cellar: :any, arm64_sequoia:     "3984cd5ed3850000005dbf81535b519923dae4e09e1e25881d082a370940139c"
+    sha256 cellar: :any, arm64_linux:       "a873281aebd8d336f122b91f2bfe5dd8795c04f20c33c9a4ef81a92942e1d121"
+    sha256 cellar: :any, x86_64_linux:      "75aa2b3e573b5d0e8aae9df7e6eb893fac14594608947a0049cb8910a09973d6"
   end
 
   depends_on "rust" => :build # for platformdirs
