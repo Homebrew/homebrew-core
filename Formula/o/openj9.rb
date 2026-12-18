@@ -17,12 +17,12 @@ class Openj9 < Formula
   end
 
   bottle do
-    manifest_sha256 "91ea96822af0a84acadcd9028606d9af65afac226fa5dc917514f8beffb7f17d"
-    sha256 cellar: :any, arm64_golden_gate: "de1763fc45a8ed3451c7fc6b83554316f5cee341735d3bf7c783fcd833c4a911"
-    sha256 cellar: :any, arm64_tahoe:       "45c3040dc6aeb63bbf2bf5065c7f225cfd2386b8bca4f1979b878ba4f09247a7"
-    sha256 cellar: :any, arm64_sequoia:     "fbf000f0b5b4644de780e7714813a559ca6fb26bf4758f29f459f03150ecb0d4"
-    sha256               arm64_linux:       "8584107c010be09d03f5cb6df8fc93952048d9929868baa921f59a12708bb6cd"
-    sha256               x86_64_linux:      "d9d19e349a6d0dec6548d9d88d3fb3783a3ba1efebbbf34fe74c645804a31399"
+    manifest_sha256 "ea4ac625e97b9e93672524e3ee9e5bb36512e490846d803f15dde43bd5578a61"
+    sha256 cellar: :any, arm64_golden_gate: "e5ec3f0929b19efcef53ed15b5aa2bba4f5e28ea6f3107d38c9b049cb2bfdac8"
+    sha256 cellar: :any, arm64_tahoe:       "f4093190084f32557e212860333c446397829b33d19a67bc59e3bb16c8c13014"
+    sha256 cellar: :any, arm64_sequoia:     "67cc43084750a6829554f887dae4c16e6186d06eaca31c5efac5499a3530636c"
+    sha256               arm64_linux:       "b5a1b19f9b091a52af208740901aeb2e1daa681795146fc413588ff778ded525"
+    sha256               x86_64_linux:      "443ce9fadfab25b8105fd8d6a2611b3595f720978ed45a6dc3df31f571a29a4f"
   end
 
   keg_only :shadowed_by_macos
