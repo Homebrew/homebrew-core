@@ -1,10 +1,9 @@
 class Esbmc < Formula
   desc "Efficient SMT-based context-bounded model checker for C, C++, and Python"
   homepage "https://esbmc.github.io/"
-  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.8.tar.gz"
-  sha256 "c1b2b89f5c5701a551cfe41a953dec00ba35cc5e1f916f4049cfeab79a2ba7d1"
+  url "https://github.com/esbmc/esbmc/archive/refs/tags/v8.9.tar.gz"
+  sha256 "d650b53300a9f9beca4f88def3b2d62180045958607f51b237bd14fa18c50cc7"
   license "Apache-2.0"
-  revision 1
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
   livecheck do
@@ -13,12 +12,12 @@ class Esbmc < Formula
   end
 
   bottle do
-    manifest_sha256 "14f9f5ca99c7d1626c26b596d18da0830d9166c05c95160d834dddebb5c3a236"
-    sha256 cellar: :any, arm64_golden_gate: "4644da6a229d1c03532d8075d2a3b922b002fda79b8a0a4ae1c01017f5f3b451"
-    sha256 cellar: :any, arm64_tahoe:       "ab07ba66447e6ec9180696c0fc2937dce55c42b3c66d8983037b889ba94f82b0"
-    sha256 cellar: :any, arm64_sequoia:     "d513dbf809d2bde568fde3ed961cf2beaf98b7cbef21e37920c70750c9aae652"
-    sha256 cellar: :any, arm64_linux:       "ab79592b8e13d2bb27ff7189497a5b19b646d6d159a9e26e96c2feb5d3e7dd42"
-    sha256 cellar: :any, x86_64_linux:      "c02707848c133961ac4d8a31af6d71a14862dd0ec2ed171d5f936e9717c49814"
+    manifest_sha256 "2b2c59d75b1676850eb15e90785f9d83a79437aa6e1dbb93e8cf7c374595f77a"
+    sha256 cellar: :any, arm64_golden_gate: "bf4bc739bcd7d35628e8b9c64e835d41676c4deae4453d028b64443995126d5b"
+    sha256 cellar: :any, arm64_tahoe:       "939fc0538865cf5092ff28d596594cf0394a137a08505c7564adb14534c0c41a"
+    sha256 cellar: :any, arm64_sequoia:     "cd44d1091dcb2efa27aab82e20f4de0ee51f47b3a4f75ef6aeb845263a205821"
+    sha256 cellar: :any, arm64_linux:       "6d603412d8204781092ed725fb4d4a357d5f0b7e8a208f33ac65bdeb23e34f2f"
+    sha256 cellar: :any, x86_64_linux:      "8f9f6fed87d9ecf9a1429e9459d82e570c9a4214ce436b5d82379b81cb9ce52b"
   end
 
   depends_on "bison" => :build # macOS ships 2.3; esbmc requires >= 2.6.1
@@ -49,6 +48,9 @@ class Esbmc < Formula
   deny_network_access!
 
   def install
+    # Boolector's CMake downloads CPM.cmake even when Boolector is disabled
+    inreplace "src/solvers/boolector/CMakeLists.txt", "include(CPM)\n", ""
+
     llvm_lib = dep("llvm").opt_lib
     args = %W[
       -DLLVM_DIR=#{llvm_lib}/cmake/llvm
