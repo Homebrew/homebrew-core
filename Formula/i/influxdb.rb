@@ -2,8 +2,8 @@ class Influxdb < Formula
   desc "Time series, events, and metrics database"
   homepage "https://influxdata.com/time-series-platform/influxdb/"
   url "https://github.com/influxdata/influxdb.git",
-      tag:      "v3.12.3",
-      revision: "51f4ac865b8670e0d3555ae992639ec05ecc334e"
+      tag:      "v3.12.4",
+      revision: "4f12e593bd7f24a2df517a0cf32b126919934581"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/influxdata/influxdb.git", branch: "main"
@@ -16,12 +16,12 @@ class Influxdb < Formula
   end
 
   bottle do
-    manifest_sha256 "35ad64d8b7d55a3e04c3c8f0e67671af14f3b25eb486963cc589a0d9e9a1ee13"
-    sha256 cellar: :any, arm64_golden_gate: "5504274b88313cab0b10865f143d8433bf0bb1e0e3cba83ec5f73717f7fe23f2"
-    sha256 cellar: :any, arm64_tahoe:       "a36de877779610f8b09906842609ac6561a840ef32536f7ae7ad1ddb5bb3e257"
-    sha256 cellar: :any, arm64_sequoia:     "f395a67592c924de3103f90b70d3fe07d85802872f6e508a43ef59d856274ff7"
-    sha256 cellar: :any, arm64_linux:       "996c86bf5beeba42d33f6a9f2bf167d7d2a6f169396632c1a9316f6178f1f4bc"
-    sha256 cellar: :any, x86_64_linux:      "17e922a9799cdf28cb679c2be76f523186a6c3a3e910899bb47c5e737afd25ab"
+    manifest_sha256 "d382d27a5e635bd8f23a2ccdf6c23c70852649ecf579e0e1f1e3c99ac3af5317"
+    sha256 cellar: :any, arm64_golden_gate: "63469de3a9b0ae1554700a2147470fed06a2d870ed3f885c4cbf4208fe72741a"
+    sha256 cellar: :any, arm64_tahoe:       "6e38c6cbda24fc9ac7624bf5536d5f7adf9971caaaca982eb7dc5f57d5e4ab25"
+    sha256 cellar: :any, arm64_sequoia:     "56864f140345ea4a1c594903a30af2e82039131e987a6b2e10b3d9a202eaad3c"
+    sha256 cellar: :any, arm64_linux:       "3c95a257b3ef9e17410c542dfa590ff9efad8e5b3a6c7f1d9c36bc9a9b21630f"
+    sha256 cellar: :any, x86_64_linux:      "4d727f8256ccdcfeaa202af80adfc75d2389cc345eee4446bc9da3f8f1696986"
   end
 
   depends_on "pkgconf" => :build
