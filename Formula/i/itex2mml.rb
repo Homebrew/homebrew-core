@@ -6,8 +6,9 @@
 
 class Itex2mml < Formula
   desc "Text filter to convert itex equations to MathML"
-  homepage "https://golem.ph.utexas.edu/~distler/blog/itex2MML.html"
+  homepage "https://web.archive.org/web/20260929195035/https://golem.ph.utexas.edu/~distler/blog/itex2MML.html"
   url "https://golem.ph.utexas.edu/~distler/blog/files/itexToMML-1.6.1.tar.gz"
+  mirror "https://distfiles.gentoo.org/distfiles/f3/itexToMML-1.6.1.tar.gz"
   sha256 "3ef2572aa3421cf4d12321905c9c3f6b68911c3c9283483b7a554007010be55f"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
@@ -33,8 +34,14 @@ class Itex2mml < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "809bf39b25611efdd6f0c297918b0376788c1a4f380a69489b1e4495bd19821e"
   end
 
+  # On deprecation date, homepage was gone and analytics showed 0 installs in 90 days
+  deprecate! date: "2026-12-17", because: :unmaintained
+  disable! date: "2027-06-17", because: :unmaintained
+
   uses_from_macos "bison" => :build
   uses_from_macos "flex" => :build
+
+  deny_network_access!
 
   def install
     bin.mkpath
