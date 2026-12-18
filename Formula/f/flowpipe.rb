@@ -23,7 +23,7 @@ class Flowpipe < Formula
     sha256 cellar: :any,                 x86_64_linux:      "bd6e9080c0183600e96c5464810c826a792b81849cb926aec81bcdfd62e371d6"
   end
 
-  depends_on "corepack" => :build
+  depends_on "corepack" => :build # for newer yarn
   depends_on "go" => :build
   depends_on "node" => :build
 
@@ -32,16 +32,15 @@ class Flowpipe < Formula
   def fetch
     ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
 
-    system "corepack", "enable", "--install-directory", buildpath
     cd "ui/form" do
-      system buildpath/"yarn", "install", "--immutable"
+      system "yarn", "install", "--immutable"
     end
     system "go", "mod", "download"
   end
 
   def install
     cd "ui/form" do
-      system buildpath/"yarn", "build"
+      system "yarn", "build"
     end
 
     # Workaround to avoid patchelf corruption when cgo is required (for go-sqlite3)
