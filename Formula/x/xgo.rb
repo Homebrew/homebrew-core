@@ -4,6 +4,7 @@ class Xgo < Formula
   url "https://github.com/goplus/xgo/archive/refs/tags/v1.8.0.tar.gz"
   sha256 "f32d699348a7f549787941506060f9e217c160d4f0db683bde24866df2e4a9ff"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/goplus/xgo.git", branch: "main"
 
   livecheck do
