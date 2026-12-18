@@ -8,12 +8,12 @@ class Faac < Formula
   head "https://github.com/FreewareAdvancedAudio/faac.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b6ed89853a73c33c21dd2a9008bdbbeb8e3ef3a7a2ffa34d6ce6e0b4b29ded79"
-    sha256 cellar: :any, arm64_golden_gate: "e026cbc635a4131b28c12a91fdaee4523ba69ad22c01725d58b2d1ece831dfbe"
-    sha256 cellar: :any, arm64_tahoe:       "7a409f96b219101f7fab0018b887704f5a79715d2c2667ded638ac01a03cbdd8"
-    sha256 cellar: :any, arm64_sequoia:     "10a2c567b30d93dd373d6455a991987c753b95383a1fd593493837af51ea0b56"
-    sha256 cellar: :any, arm64_linux:       "a292496664ddcbbbfed4ece3c03d7e210429837757e72c62a8e874697c5579e1"
-    sha256 cellar: :any, x86_64_linux:      "a6ffaf7f36d957f695b586cd71eaf69c7f6f956dea1e998368f021c2b66a22e5"
+    manifest_sha256 "1c497609056b4d6723aa739799c55f9f898cf5d230fd1af3003ed823f0a27a59"
+    sha256 cellar: :any, arm64_golden_gate: "20923359cc36383de375eb5cd5dcac9e07bb9c18ca305200f4e433e630832f82"
+    sha256 cellar: :any, arm64_tahoe:       "6211dae7bfbd8b48e378f2cf4194fb78399f595a37f8f656aae6d340f28ba62a"
+    sha256 cellar: :any, arm64_sequoia:     "e01a58eacb46ddb07fd293d86f9638f63e057fcf4692d49698d0cbe2047ac831"
+    sha256 cellar: :any, arm64_linux:       "5bea8e495fabe1ccc22667ee27e8a90a3b155036c4a535118a7823a04e2e8e61"
+    sha256 cellar: :any, x86_64_linux:      "38587dd3d4b61bc26429b1b592e3f37898300dbafbc194c76b95f72773e0fc40"
   end
 
   depends_on "meson" => :build
