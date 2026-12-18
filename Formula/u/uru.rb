@@ -22,6 +22,10 @@ class Uru < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "36ec6869ab83065e9bc5a08b7a4ec769297c4e608bc85001886d73598919c6cb"
   end
 
+  # Repo https://bitbucket.org/jonforums/uru not available anymore
+  deprecate! date: "2026-12-18", because: :repo_removed
+  disable! date: "2027-12-18", because: :repo_removed
+
   depends_on "go" => :build
 
   deny_network_access!
