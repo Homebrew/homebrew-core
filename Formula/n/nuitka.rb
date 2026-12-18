@@ -3,18 +3,18 @@ class Nuitka < Formula
 
   desc "Python compiler written in Python"
   homepage "https://nuitka.net"
-  url "https://files.pythonhosted.org/packages/98/10/23da3bb108ddadd64dca0f6d8f5ddf2a483f1bb2804aff45d1ff6bcbb9f3/nuitka-4.4.3.tar.gz"
-  sha256 "e6fbbd2890b697befcc974d8afbd699d0e5d25c1960cd8a7461a0297fdaa6950"
+  url "https://files.pythonhosted.org/packages/f2/00/b1b9661c006976e88b393032a6b6e8a21ec564222eefb7cf8b875fc63c28/nuitka-4.4.4.tar.gz"
+  sha256 "9bd3f93943d96f2688a25a23879560c4aa0b95c9c4b8033f88f718669273c4e5"
   license "AGPL-3.0-only"
   head "https://github.com/Nuitka/Nuitka.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "2ddbb42bacbbd490a9db550ee5a72230552a97dbc710fffc94d7dbaa2b4808c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bada26cd16f9f535485a3ec02808f98d7a26370434ecefdb8603ef80909258ba"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac84884188d3e14da7ab6c82c118d207e48a5f56bf60464e2d8d68d20f84ebb9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7cc009f6b1f07834a6a3142624297f5d0ae02c187427e1b00b56882c3e75ced"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "403b32db2d8e2f5233144abb426ba765fe92786062a248b85ca7ac205bb5a7d3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f802ff46ea6b1d85ce198c91923ebc4d160b3ae89558d843a6e3277f8590f168"
+    manifest_sha256 "6c119146c2075e09a783f71b439f2f2353478828e708f64078e7a1670aac70dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "41de4f77747cae403e01f74ec13111fc9a9ca45e83e6257f5be796ef49d3c79c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ab1b70a4b55acb093c6b217204db25189edfd235fc0fd46efb91c3e707287de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7cf52501f4259e808624cf9063042ae4546f156d223a86a675cac28106f5bde0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea139fea5463564b1db9026e89293034c00538043a5ee975421fea6d3ad319af"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "381a0ff7d020bf1f935ed873c43b7549a58990d0608b1d0c2f34b50c2fbada20"
   end
 
   depends_on "ccache"
