@@ -6,8 +6,8 @@ class LaunchctlCompletion < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "47f929b2df3ef7f1ed19096105e82350637e0f0794582ebfa993b06eecb6d8f2"
-    sha256 cellar: :any_skip_relocation, all: "bb5ad864a24035baedca788946f7d39c9d7da36e5a14ab43abf26544ef753e0d"
+    manifest_sha256 "7e3eb1df93c26ea5af9cc18dd9e8f42ce0b1aff15a5bdeae9a959645138e4508"
+    sha256 cellar: :any_skip_relocation, all: "56db74304f0f5933881c9967b31a706a13211d5cc4f771ade1592033d2fde0bc"
   end
 
   deny_network_access!
