@@ -1,8 +1,8 @@
 class Incus < Formula
   desc "CLI client for interacting with Incus"
   homepage "https://linuxcontainers.org/incus"
-  url "https://linuxcontainers.org/downloads/incus/incus-7.7.tar.xz"
-  sha256 "e15430899f970472f7abfdf8151edf86d30558df2b39cf1e65aa53b9eb5a7a48"
+  url "https://linuxcontainers.org/downloads/incus/incus-7.8.tar.xz"
+  sha256 "522c22e0e8372d0a1c52cc7cdb81af552747582661f5a0cbb4375b97a35c527c"
   license "Apache-2.0"
   head "https://github.com/lxc/incus.git", branch: "main"
 
@@ -10,6 +10,8 @@ class Incus < Formula
     url "https://linuxcontainers.org/incus/downloads/"
     regex(/href=.*?incus[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
+
+  no_autobump! because: :bumped_by_upstream
 
   bottle do
     manifest_sha256 "83140c47f1ae9f29ffaaea086cbf24aa82f11851cca712045c1d8305f4552767"
