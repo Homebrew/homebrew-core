@@ -7,12 +7,12 @@ class Rustqc < Formula
   head "https://github.com/seqeralabs/rustqc.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b84b3b6a079b240f7b191c880058734dc975e782b2c309309d28712128086cc9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "993c0a29d1c51a2890b8cb0a41221f6b57f90c97349daf7ea61f3bf087be7f2f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b1419ed17b22f68162252b1f4ada6162e2d14d030bc5591abe4d5971be73492"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82cd229a6d4de7d597bbabf4a2e5817f5445649afe72d6b52bd9e5296501a66f"
-    sha256 cellar: :any,                 arm64_linux:       "64fe2dd8ab1f91037e2a4735941f81e4d8c0a4edf1137bdd0d718b6652f5b249"
-    sha256 cellar: :any,                 x86_64_linux:      "4df4b7cf5df823bec6a8cc94f18e0477dee9c103649fd04e075f659e82b04a43"
+    manifest_sha256 "a37b0089e4c0748c03c4d2bd1f5dd5a38d299791e903281a04314614b7d01fce"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a5baa04c377a36d69d045ab1112c988c075012329333cff1b2f214a605fe006"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2e038a0ba312c00701887babcfd88a0eef1fd872efc83107f3fb0999fbbd8675"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c804c05584a7f5154de082738eda23f06fe17e7137a59aee916323b7a8181f4c"
+    sha256 cellar: :any,                 arm64_linux:       "4a08201313a8610b936a5d41727463300c278451a39b8a59c95a599fc9ebfe25"
+    sha256 cellar: :any,                 x86_64_linux:      "e3227b9aa03f37663584620ed276496fff158ae555ea8e234a1dba2bb5466b89"
   end
 
   depends_on "pkgconf" => :build
