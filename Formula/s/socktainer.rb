@@ -7,9 +7,9 @@ class Socktainer < Formula
   head "https://github.com/socktainer/socktainer.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cd05d72377ccdc0961d7a3f596395c3871ef6b26d042cb72488f401080ab7edb"
-    sha256 arm64_golden_gate: "35e3d7e84dcabd273fc795e3c9a0bae3fa281ea0a153c27b3f60b984ffbd2ad6"
-    sha256 arm64_tahoe:       "61c305d18405fbfac571c9bc92c3be7e69a2f47720c55ee37f1327d962436202"
+    manifest_sha256 "8191649dc532d30d231b27723ce102e0cea053bf12df9d0fab7559419763795c"
+    sha256 arm64_golden_gate: "79a5796d5b0578aa3bf291654a52ce20093b61b2381fbc3790d16f2fd3f15d46"
+    sha256 arm64_tahoe:       "cf08fe359549ade4b174487fb5436c87ccbcb1215525dd149d7caa012ae59501"
   end
 
   depends_on xcode: ["26.0", :build]
