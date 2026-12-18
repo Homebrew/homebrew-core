@@ -2,8 +2,8 @@ class Mavsdk < Formula
   desc "API and library for MAVLink compatible systems written in C++17"
   homepage "https://mavsdk.mavlink.io/main/en/index.html"
   url "https://github.com/mavlink/MAVSDK.git",
-      tag:      "v4.5.0",
-      revision: "2136c108dc50b84f6cd63c723366c28513136af1"
+      tag:      "v4.6.0",
+      revision: "8c7704961265a4b6d53323ff1667d888fb18a5ac"
   license "BSD-3-Clause"
 
   livecheck do
