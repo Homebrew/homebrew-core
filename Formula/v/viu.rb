@@ -7,12 +7,12 @@ class Viu < Formula
   head "https://github.com/atanunq/viu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3cfa45e30ddbff69bccfe380bef3a6772c2a2c488f87602cdc9080637bb9ce9d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a15598b55fcf36078c0598114b9439d7e121ef4a8c303fa2bcde1f118e6a22ff"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "09885878f433e163a0dbfe6aa6787cb18cfbe11437cd17495f33156bdb85b4d9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dbab955b26cf1a17c3189009a37a9ec60eb45de5cc55a27b52c48a0635b3d7b8"
-    sha256 cellar: :any,                 arm64_linux:       "71d2aef67142bab8d054ac90f8ac330742f4cab0777d80824cbe5dbf54663495"
-    sha256 cellar: :any,                 x86_64_linux:      "87a117987382c8d1d6d6caf51a6f0c255735101df1ac360a675a8dee60d026b1"
+    manifest_sha256 "28ee8aafd8c73d55c0296c5e63734b136ad88a39f12eaa4dbfa49a977d7f5108"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32bfec646c93be05833a5ff518c7bfb68033a0ac0575867b41c653457301ce77"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "137eba3486d0b7a6622d93d945e5acf159e6b83970bc31cb7337b230adf8d252"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ba57ac19e7535c7f1a7e084243b42112a4f196b8bbc895a033f487d5eaf0dc31"
+    sha256 cellar: :any,                 arm64_linux:       "e9407268fb2ba2b100b937b352bcc5afebfdb6ba11cebcd9d379f66c0b0abd83"
+    sha256 cellar: :any,                 x86_64_linux:      "be906014eaf59784ae86cad6d642cb99da82a319a360efade2a74603dd9611af"
   end
 
   depends_on "rust" => :build
