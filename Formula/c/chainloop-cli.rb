@@ -1,8 +1,8 @@
 class ChainloopCli < Formula
   desc "CLI for interacting with Chainloop"
   homepage "https://docs.chainloop.dev"
-  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.142.1.tar.gz"
-  sha256 "d5df90b7f4dca2f1852776a07fdd7213ffbae1ddd39918f906228a92f25c4ed4"
+  url "https://github.com/chainloop-dev/chainloop/archive/refs/tags/v1.142.2.tar.gz"
+  sha256 "163820c9bedff67313bbe319e788602f24fa8739e18f2c6f55d5ef58116a1cc7"
   license "Apache-2.0"
   head "https://github.com/chainloop-dev/chainloop.git", branch: "main"
 
@@ -12,12 +12,12 @@ class ChainloopCli < Formula
   end
 
   bottle do
-    manifest_sha256 "b42d200f635f11155d70e6e8ee24c0fcc47d0275ce40e3e46715c292b8d2be57"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "595a5b962ea9260e82ce6a4faff548d17256e995e89fde32bb70b6124c476811"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "595a5b962ea9260e82ce6a4faff548d17256e995e89fde32bb70b6124c476811"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "595a5b962ea9260e82ce6a4faff548d17256e995e89fde32bb70b6124c476811"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c0f085df700817be61be74e7aa23e9964a2020eecf9cb0c073c08e340900dbd7"
-    sha256 cellar: :any,                 x86_64_linux:      "7a4f96d40ef5bb08f404368799be10235280ddc3257e333c45cf4031de749622"
+    manifest_sha256 "fe8dc4d94d5cdd8b531c9c43546e68fe87dbcda9b83daf02cba98925037995b4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9ecf133ba96d187255c23641b5b0554ea41c1cee55e0ecedeb4c9666033b277d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9ecf133ba96d187255c23641b5b0554ea41c1cee55e0ecedeb4c9666033b277d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ecf133ba96d187255c23641b5b0554ea41c1cee55e0ecedeb4c9666033b277d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "38f0ea4e295a864f7df717364a38461a8b0b0e87df20fbe5acbe9b3b5f657d13"
+    sha256 cellar: :any,                 x86_64_linux:      "88d82e37805d51b4e142736cfa41e7479c74dc794b8a993c30cb756ae716684e"
   end
 
   depends_on "go" => :build
