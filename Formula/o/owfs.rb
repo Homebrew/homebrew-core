@@ -33,18 +33,24 @@ class Owfs < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     ENV.append_to_cflags "-D_DARWIN_C_SOURCE" if OS.mac? && MacOS.version >= :sequoia
 
-    system "./configure", "--disable-swig",
-                          "--disable-owtcl",
-                          "--disable-zero",
-                          "--disable-owpython",
-                          "--disable-owperl",
-                          "--disable-swig",
-                          "--enable-ftdi",
-                          "--enable-usb",
-                          *std_configure_args
+    args = %w[
+      --disable-swig
+      --disable-owtcl
+      --disable-zero
+      --disable-owpython
+      --disable-owperl
+      --disable-swig
+      --enable-ftdi
+      --enable-usb
+    ]
+    args << "--with-systemdsystemunitdir=#{lib}/systemd/system" if OS.linux?
+
+    system "./configure", *args, *std_configure_args
     system "make", "install"
   end
 
