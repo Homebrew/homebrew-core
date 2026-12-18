@@ -6,12 +6,12 @@ class Tldx < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "299ca63a3569f0ccde17de2cf96bec2230eeefbd5b9f6e0f590582ad4c272605"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d44a663ef699c960834486193e166e37149f7c421d1440365549ea9b9420807d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d44a663ef699c960834486193e166e37149f7c421d1440365549ea9b9420807d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d44a663ef699c960834486193e166e37149f7c421d1440365549ea9b9420807d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d19cea7241cb4d7cf3cb3c62a50d0f3952f4ddff53acad8d231ade94b3417499"
-    sha256 cellar: :any,                 x86_64_linux:      "8af4f5590e817403bcaa431e7871ba1ce143b9014ff76140e2e447390300a145"
+    manifest_sha256 "e590e9f7842a2f570920e9718237ad7564602c324a71fa2f2965bf84ca19abd7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "709b32a230664d4f76db05771c89632c925a61a0262a4b4fb5caf4e2b2d91ac7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "709b32a230664d4f76db05771c89632c925a61a0262a4b4fb5caf4e2b2d91ac7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "709b32a230664d4f76db05771c89632c925a61a0262a4b4fb5caf4e2b2d91ac7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "96181c3228e0c36cc367eaf9b1049bb22b71ff03cdf86a4897378679bdf8183c"
+    sha256 cellar: :any,                 x86_64_linux:      "0f3ea31eb80475358333e669ab7646ac979382088f0f01c61524e696b67775e0"
   end
 
   depends_on "go" => :build
