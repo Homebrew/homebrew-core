@@ -12,12 +12,13 @@ class Fastlane < Formula
   end
 
   bottle do
-    manifest_sha256 "f8b350977a1f25e7ead89085a0dc9a3534f5d7ea0696b70d133abdbdc9b3c20a"
-    sha256 cellar: :any, arm64_golden_gate: "b1f163a8d36d0706cc8eab905287638e6c84577b2ad8244c1bb7de5609aa8977"
-    sha256 cellar: :any, arm64_tahoe:       "63e86887b0a006d69d808903c12ac891e7b0587fafc167a27fab48e1f7be95a0"
-    sha256 cellar: :any, arm64_sequoia:     "500bcfac05cb647e2dea1855b71aa58b02be4c26c30035189c04a888c0d0dc3a"
-    sha256 cellar: :any, arm64_linux:       "6569890a8fb14d6e60cf1ee662fa0b4a12182ac4e9f5757eb2c741267f0ad8ce"
-    sha256 cellar: :any, x86_64_linux:      "ed38de180ab0a38bc37e06932b686f4be019537975817342411248aebdd96de1"
+    rebuild 1
+    manifest_sha256 "5a54ffb1242b9bdbc5713a0d06cd2e6ac45664718ff1ce999f22699860cc2262"
+    sha256 cellar: :any, arm64_golden_gate: "fe1a212353ec74ae9a24caa9cf793414a1f3b2a161311146a4631db3f09892cf"
+    sha256 cellar: :any, arm64_tahoe:       "42ff0e1364ce3d9cb17460dff9dff20164cc33540438cf521739bf2d1bde587a"
+    sha256 cellar: :any, arm64_sequoia:     "a1dc0541d85caa3a3c25169617eeb9b68dda7ebb1bb92b84ca1ab2fd4b1177b7"
+    sha256 cellar: :any, arm64_linux:       "c75c23fa2e28ea0d2d5f0ec6385f37b8bb91f7c1529d5d40dd06042696b55b7d"
+    sha256 cellar: :any, x86_64_linux:      "e1b25aee7acd910a641bd131ca834101f1a4d4fe3cda00cab0a0e364df116d17"
   end
 
   depends_on "openssl@4"
