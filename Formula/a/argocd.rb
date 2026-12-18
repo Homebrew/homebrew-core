@@ -26,19 +26,15 @@ class Argocd < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "b2b03aad998a121009b80c6d3179b890f5a32385c18b83bbdf6db2690bbdebf8"
   end
 
-  depends_on "corepack" => :build # requires newer `yarn`
   depends_on "go" => :build
   depends_on "node" => :build
+  depends_on "pnpm" => :build
 
   deny_network_access!
 
   def fetch
-    ENV["COREPACK_ENABLE_DOWNLOAD_PROMPT"] = "0"
-
     system "go", "mod", "download"
-    cd "ui" do
-      system "pnpm", "install", "--frozen-lockfile"
-    end
+    system "pnpm", "with", "current", "--dir", "ui", "install", "--frozen-lockfile", "--ignore-scripts"
   end
 
   def install
@@ -46,9 +42,7 @@ class Argocd < Formula
       NODE_ENV:        "production",
       NODE_ONLINE_ENV: "online",
     ) do
-      cd "ui" do
-        system "pnpm", "run", "build"
-      end
+      system "pnpm", "with", "current", "--dir", "ui", "run", "build"
     end
     system "make", "cli-local", "GIT_TAG=v#{version}"
     bin.install "dist/argocd"
