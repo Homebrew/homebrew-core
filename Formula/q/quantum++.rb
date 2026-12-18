@@ -1,8 +1,8 @@
 class Quantumxx < Formula
   desc "Modern C++ quantum computing library"
   homepage "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208073"
-  url "https://github.com/softwareQinc/qpp/archive/refs/tags/v8.0.0.tar.gz"
-  sha256 "fd58258fd9c15554713f43fad25ed2676f59a8c0df7fe7996c22d45ae3cb3eb2"
+  url "https://github.com/softwareQinc/qpp/archive/refs/tags/v8.0.1.tar.gz"
+  sha256 "6b44d24c44eeaef6eb7c5e26440a4655605e56907fa33f05cc68247a7e4498c0"
   license "MIT"
   head "https://github.com/softwareQinc/qpp.git", branch: "main"
 
