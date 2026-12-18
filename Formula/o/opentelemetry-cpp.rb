@@ -35,6 +35,8 @@ class OpentelemetryCpp < Formula
     sha256 "c0bdd2ff083665e0504a6574923ebe53c60c086ea11836c5aa543683f55a6c32"
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"opentelemetry-proto").install resource("opentelemetry-proto")
 
