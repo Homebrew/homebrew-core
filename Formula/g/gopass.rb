@@ -8,12 +8,12 @@ class Gopass < Formula
   head "https://github.com/gopasspw/gopass.git", branch: "master"
 
   bottle do
-    manifest_sha256 "2f2ca61a70f857ed96aeaaaa6ca4501f20d58a1b40d11924adbf095feccfdb25"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca8bb2b3f0bc79b5e70c8da521cca780fe3831e1d1da2c0440f220222626d20c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f63c488e28819593c0df2bc99ce8f3dedaeaa5303698be02292cfb9ff17e3e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e0e4d578aabdc4cb26f702cc71b4a262a4aeecc3522f0f1737c74eb2dfe8d405"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e7f6711c84da69fac9e74a4a610ba412ac82261b4db4f51718c916774f8f4ed1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "29380150c37eadf3654f372b95679c1a9743e14148020cf2a004647eefe500b2"
+    manifest_sha256 "606521410874b7a0adef5c1c519978715fa59b827079c42df795c072164e732e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a476b37e8afe1c5a8393f1020776fec15675d406d9f52bbf6b644e6a0b693d0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fafb74992021ae5958833c9494f647fdb4c51e8bb6ad10f5db2b798b8c62626d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9553b81f52ec95e4e6bd3966e16cc3686bf003e3f959b26a81ef1590ad1b64bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1bef2cf5571e504ed53ea89cdac066fbf48e6cca36762ff192d24bcdae508759"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "63f82d500149ef19b96c7ada395317a2e06737ebc0a0dcd0a2f106ca21e6c3ff"
   end
 
   depends_on "go" => :build
