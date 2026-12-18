@@ -1,8 +1,8 @@
 class DnscryptProxy < Formula
   desc "Secure communications between a client and a DNS resolver"
   homepage "https://dnscrypt.info"
-  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.21.tar.gz"
-  sha256 "8427c2d3c16a0509db89abaebe7a4390014c7e5919290d5dabef8130c5ff7019"
+  url "https://github.com/DNSCrypt/dnscrypt-proxy/archive/refs/tags/2.1.22.tar.gz"
+  sha256 "3ac00a25fa45aeebd67bc9f748c33d650f66e2e1d4ab1b568c0e1e18dac7a75c"
   license "ISC"
   head "https://github.com/DNSCrypt/dnscrypt-proxy.git", branch: "master"
 
