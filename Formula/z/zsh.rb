@@ -10,14 +10,14 @@ class Zsh < Formula
   compatibility_version 1
 
   stable do
-    url "https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz"
-    mirror "https://www.zsh.org/pub/zsh-5.9.2.tar.xz"
-    sha256 "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81"
+    url "https://downloads.sourceforge.net/project/zsh/zsh/5.9.3/zsh-5.9.3.tar.xz"
+    mirror "https://www.zsh.org/pub/zsh-5.9.3.tar.xz"
+    sha256 "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
 
     resource "htmldoc" do
-      url "https://downloads.sourceforge.net/project/zsh/zsh-doc/5.9.2/zsh-5.9.2-doc.tar.xz"
-      mirror "https://www.zsh.org/pub/zsh-5.9.2-doc.tar.xz"
-      sha256 "020ee644be1749507b282e619cdcd95c56ff36144e79b7a3c245458aacd9458f"
+      url "https://downloads.sourceforge.net/project/zsh/zsh-doc/5.9.3/zsh-5.9.3-doc.tar.xz"
+      mirror "https://www.zsh.org/pub/zsh-5.9.3-doc.tar.xz"
+      sha256 "c1e5846ff4b6d18eb3f1f9839eaa58c34721aedc382bf2c9dad8a81448d65c11"
 
       livecheck do
         formula :parent
