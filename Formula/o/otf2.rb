@@ -36,6 +36,8 @@ class Otf2 < Formula
     type :unofficial
   end
 
+  allow_network_access! :test
+
   def install
     ENV["PYTHON"] = python3
     ENV["SPHINX"] = formula_opt_bin("sphinx-doc")/"sphinx-build"
