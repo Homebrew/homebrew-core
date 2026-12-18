@@ -7,12 +7,12 @@ class Librefang < Formula
   head "https://github.com/librefang/librefang.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5b43d5b6a9cce0e3f9a8b997350b7f1312522e38021622271c8d76017f3b8d1a"
-    sha256 cellar: :any, arm64_golden_gate: "e92982abb03181019ce832947f98d5933dfae2ea6f356fcca56759c96e05c67f"
-    sha256 cellar: :any, arm64_tahoe:       "4131278025e3b5cbd0ea4ea9db15c511a3b8e66384d93d9a27f64dd9d70c6a14"
-    sha256 cellar: :any, arm64_sequoia:     "12050fa9ede503ad4104a437c4e9f5864b34b1c31adfa32dbeabe8b219b5d86d"
-    sha256 cellar: :any, arm64_linux:       "fd64023d89ea7a69c6b4b19eebe7ae4c7c82c0b94d46e065f856ea07feacd0ef"
-    sha256 cellar: :any, x86_64_linux:      "cb1a025c9734bd72ac8121d3c0ee38ec8ae2102c854070d569a11364f57393fa"
+    manifest_sha256 "9eb9cf77903838335845ce6c1eb8ee1d85e7dee0dad2f90a9d4e78b051391c15"
+    sha256 cellar: :any, arm64_golden_gate: "fbf30c799a0932b001e168e127584d28b76cc4294f886d8f4396b850e27b3ada"
+    sha256 cellar: :any, arm64_tahoe:       "2452709407450c905fddce095d841bc3da1221076c5f31569471121df5b3a1eb"
+    sha256 cellar: :any, arm64_sequoia:     "4a70d25f1c395e0f73ae6ac42018b6722b3e8818de080c9ecb20d88a4f4e3354"
+    sha256 cellar: :any, arm64_linux:       "b4afc88b2a441fe160884c77f817253af163e2a6820101d4adcfec34b7ade463"
+    sha256 cellar: :any, x86_64_linux:      "3b1efbc1c29e82f3d60fbffce3cc4432c5e89edea05ac67e9bcab8ed5fdcf766"
   end
 
   depends_on "pkgconf" => :build
