@@ -4,7 +4,7 @@ class MlxC < Formula
   url "https://github.com/ml-explore/mlx-c/archive/refs/tags/v0.8.0.tar.gz"
   sha256 "ea6251d37968ec3a7975982d2eb38b008ee2a6bfa75bee1132cae178a39765e2"
   license "MIT"
-  revision 2
+  revision 3
   compatibility_version 3
 
   bottle do
@@ -34,6 +34,14 @@ class MlxC < Formula
     sha256 "65f6208fc241290a0dfbe27879637a7078337514491330af321d1f0a01813e5c"
     type :backport
     resolves "https://github.com/ml-explore/mlx-c/pull/148"
+  end
+
+  # Support mlx 0.33.0, passing the defaults of new `quantized_matmul` and `gated_delta_update` arguments
+  patch do
+    url "https://github.com/ml-explore/mlx-c/commit/47b2ec5bb2f0d5d8b566d3b1497522c3113e526b.patch?full_index=1"
+    sha256 "4b2996d093e79cde49aa53c8bbba15206d55c0b8c132b911c564564d0ef93305"
+    type :unofficial
+    resolves "https://github.com/ml-explore/mlx-c/pull/150"
   end
 
   deny_network_access!
