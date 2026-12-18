@@ -1,8 +1,8 @@
 class TexturecraftCli < Formula
   desc "Headless TextureCraft CLI and MCP server to build, bake and export textures"
   homepage "https://getartcraft.com/apps/texturecraft"
-  url "https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "22363b2e05e9cf554e0dfdcdf63d2fdc945c084b681526ea93a6d2594b056570"
+  url "https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "69031c962bbae181a23007a9bb4e37d59a944dd3f224434f6f4f90729082d054"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/texturecraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class TexturecraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "c214698d24d299081580d16c5029906ce3d2d34e754401ac69449603d3443826"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "167ca926d027a82915a8cdfad8bd9a053206f0ad3de4b5e483fbefae0f9341d3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "79456c701ae7797e75be08939d0991ed6ba3b248990ead2e1221d94c02afb958"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02dad8ae5ee67b5d967ef8a517f75bf73034b200dc7eec13d5867c65241d2b68"
-    sha256 cellar: :any,                 arm64_linux:       "e1e4466420ccd2ff1939f1cae7d9ffb7654243ce0eb2a8a43019b27e9cd0371b"
-    sha256 cellar: :any,                 x86_64_linux:      "942a70c2aab4ca19d07b8d3d583b02f843357100179af9e7483ab9dc8e71c4d3"
+    manifest_sha256 "365fda2b17133147bed0e0f503ac4c46049d0393eca50b6af5f299ab364d8036"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b66726deef231f4a69f0a18ed735d46d9f7097737a50d673549f285b25155e5f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f126a9b4a2851091dde047823e0b1bf3bdbabd3a1e7612a685f4803bfc13d3a3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "59fe40a1fd0b8d40fd2231f0f7144c503260879f4540e4153f12a99dac1be442"
+    sha256 cellar: :any,                 arm64_linux:       "e00d515f2f417534545e76904b1950ba090e334b6d6524bb1f82eb90773ae5af"
+    sha256 cellar: :any,                 x86_64_linux:      "b91a4f0cea10caf93323ea908383664e60995597bc7908b27e43a80e0b911950"
   end
 
   depends_on "rust" => :build
