@@ -3,17 +3,17 @@ class Zensical < Formula
 
   desc "Modern static site generator by the Material for MkDocs team"
   homepage "https://zensical.org/docs/"
-  url "https://files.pythonhosted.org/packages/a8/84/69ce8c69b7c67fcf679a427cfeb2e89837fdeaa0c12c207e0aeba2506958/zensical-0.1.6.tar.gz"
-  sha256 "d8596afd707c5ba6479e0ccb829a43718120c4bb943d6cb55f94a8d5494b8108"
+  url "https://files.pythonhosted.org/packages/99/5b/fe76fe145ed17090d79bda16e3689008128aa3b4dc2bef0a61962ba40eb1/zensical-0.1.7.tar.gz"
+  sha256 "317ede866a0aeafb5b67fb5b2d97f086198ceabe3b3a20ce2cfa73e1c4d189a7"
   license "MIT"
 
   bottle do
-    manifest_sha256 "321196fc19d3e63b76a0fb336928647d31abfde77b79abfd201fa0046edefb12"
-    sha256 cellar: :any, arm64_golden_gate: "5e55ae0f8d85209b2696edc6cd19207ec809593b95a8c41af19b894fa63b117a"
-    sha256 cellar: :any, arm64_tahoe:       "169a10fa24b1ec355547880d10cdad724d1904fa4b4b8408bf2f5bc6ab3a330c"
-    sha256 cellar: :any, arm64_sequoia:     "0339784d04997513282ec44ddd073d939bc8cdcca3456fab7010146a9aa56851"
-    sha256 cellar: :any, arm64_linux:       "71921b3b4fcfe2391882086b8c16bd822ba35e9bf3fe33fde989a3d384cc4b98"
-    sha256 cellar: :any, x86_64_linux:      "8894e9bd6e490e6d1a70d466d953f3378b58962fb30980ecf0e259c2df180caf"
+    manifest_sha256 "5fa0bae6dee779c49b1695b124bbf336bf49993d8090424285a285f2182fcb46"
+    sha256 cellar: :any, arm64_golden_gate: "7d081b32a1731ac1c7b59a78dbc4d801ef99ad0183ae01eb8aa9884ef722714b"
+    sha256 cellar: :any, arm64_tahoe:       "a62724b0921490649d07b7c6227a22200d43d8dce945294643cbd324bfe14f2f"
+    sha256 cellar: :any, arm64_sequoia:     "c1af7e597343dc4c875f7cc0054afbda067aa8b1ddc268a573e1553636d146df"
+    sha256 cellar: :any, arm64_linux:       "35380f14aa881b6416ea8ec86c09f340538d02a569a46fd54b08b9a00fbdc707"
+    sha256 cellar: :any, x86_64_linux:      "a96958c02e7f56968a3ba438c2185a1d958c072adc359891f0c7b4c45b7aa592"
   end
 
   depends_on "rust" => :build
@@ -51,13 +51,13 @@ class Zensical < Formula
   end
 
   resource "pymdown-extensions" do
-    url "https://files.pythonhosted.org/packages/fc/68/6da10ec6620ea74b621437f2d20df2e96f1c44dc3976c7136de4ebd0cc68/pymdown_extensions-13.1.2.tar.gz"
-    sha256 "724701395585d027fb18a6ad3377636570bac4f2917ed809f06cbc811d7e60bb"
+    url "https://files.pythonhosted.org/packages/35/c8/128aa3781e5c32761270f2360dfdfa80730872121d0717958a2f2238dd4c/pymdown_extensions-14.0.tar.gz"
+    sha256 "d2bc372f0e6ebd9b47ceaca2ff135caa52332852fa75179a6bdc69d8bd9ab326"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "tomli" do
@@ -66,8 +66,8 @@ class Zensical < Formula
   end
 
   resource "zensical-ui" do
-    url "https://files.pythonhosted.org/packages/c9/a3/3b877979fda1fd1156dba241c3fd03a4c580319ab1d193c07ab3adcc183b/zensical_ui-0.0.45.tar.gz"
-    sha256 "d894cc122af985b27631336d7220a54fe2ecfc809fc52125d467d6b0dee46503"
+    url "https://files.pythonhosted.org/packages/9b/36/8c865f0b06ff487133510081350ffa176a8b519a5c04d0acf051d4d559d6/zensical_ui-0.0.46.tar.gz"
+    sha256 "ba90f90210f3856fc6a82e82cab720cb285df26c22f395f9b9fd1a026fd4155d"
   end
 
   allow_network_access! :build
