@@ -7,12 +7,12 @@ class Kagent < Formula
   head "https://github.com/kagent-dev/kagent.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ce9705e7a285040b294fc4c61f1468289b9a8ac943e8374b50317a21e2a5db41"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed5513be9dad3166e6483999fac1cf906505bc7ac9348e039aae1f2aefdfafc3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8821e065d0ad89fdb2eebd5931496236b2e5f2ac6f2218a0be5355eb3022532a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "74f2d718c06fcc7c7af9e0bb7c5ffbfb3eb7d13687502ab1e6153970d2ace7cc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "348da4980901c04e0d4999014f4e6b3e6f215a29f97fd18a5e4e50f440bfdb13"
-    sha256 cellar: :any,                 x86_64_linux:      "987d05dd89db1189f4b7cde669f8b05e2f400e3201a22b20cc44cf1b487c33c5"
+    manifest_sha256 "3a3c3a87edbf8532717a2cbf916c2e314eedb984cca620d9a17936cdc52cfe6c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "46a3eb7a3558a75c57914f36e64c7b654abef533dc6ccc2a01c3f1c82ef9093c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3a72e579d80cd7ba284e5df9542f6c74a499aeac38104933d4cdde49699da4ca"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9e09198ea5080cdf9be3c1d0c27f532c7c025044c8063d745ade8fb3b0a86ab9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "acc7e7a453836b472b559819efd87583b068481f66689d103fe2fb01e2245a10"
+    sha256 cellar: :any,                 x86_64_linux:      "3bd5be0002dc097d3adb69a18d353270753096d9cded4049572883e78dbc1ff7"
   end
 
   depends_on "go" => :build
