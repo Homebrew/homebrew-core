@@ -2,8 +2,8 @@ class CloudflareQuiche < Formula
   desc "Savoury implementation of the QUIC transport protocol and HTTP/3"
   homepage "https://docs.quic.tech/quiche/"
   url "https://github.com/cloudflare/quiche.git",
-      tag:      "0.30.1",
-      revision: "7ccccc7b7f4bd4ec6bc70219fdbe491024f5cb0b"
+      tag:      "0.30.2",
+      revision: "39247d722b59b470723cc4dad51ed2bad9f63d46"
   license "BSD-2-Clause"
   head "https://github.com/cloudflare/quiche.git", branch: "master"
 
