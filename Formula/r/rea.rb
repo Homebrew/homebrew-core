@@ -1,8 +1,8 @@
 class Rea < Formula
   desc "Reverse engineering CLI and MCP server for agents"
   homepage "https://github.com/morluto/rea"
-  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.1.0.tgz"
-  sha256 "a5df17c007fd6a85072a368c9b944f57699185909cdeee690d0ba274cbebf439"
+  url "https://registry.npmjs.org/rea-agents/-/rea-agents-7.2.0.tgz"
+  sha256 "1c49ea2df2187a1dcb80add4a271cc981293d9cb99184128dce89607957d93f8"
   license "MIT"
 
   bottle do
