@@ -1,11 +1,10 @@
 class Onnx < Formula
   desc "Open standard for machine learning interoperability"
   homepage "https://onnx.ai/"
-  url "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.tar.gz"
-  sha256 "2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40"
+  url "https://github.com/onnx/onnx/archive/refs/tags/v1.24.0.tar.gz"
+  sha256 "d3ff16e69f07de9ee1447a219cf13a8a7bc20037dacf96426c22f62d2bd2eb7f"
   license "Apache-2.0"
-  revision 2
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     manifest_sha256 "55b70d42572a0092b4b68cc51ca55bb1100e62bfb038d27087da3012e86233c7"
