@@ -8,12 +8,12 @@ class CBlosc2 < Formula
   head "https://github.com/Blosc/c-blosc2.git", branch: "main"
 
   bottle do
-    manifest_sha256 "13378e805eb64083189fb8bf14e4dc26b768731a20c16a34c5b0cd4443232862"
-    sha256 cellar: :any, arm64_golden_gate: "245e9326f087b1943090efa0c31c00e655d0be14aaebbb68699befffd2d8b728"
-    sha256 cellar: :any, arm64_tahoe:       "c84049f5072dbe13ba3036c5bfad491e533e8f9955356db5f71ea2e2821534e1"
-    sha256 cellar: :any, arm64_sequoia:     "b17da35154b4166441ad621fa94bace9b1e31897f16cf3b5461b1c24e9e3ce90"
-    sha256 cellar: :any, arm64_linux:       "7ca0e6d44dc097caafd6392d758cef0af3f46371449730862121223669db47c0"
-    sha256 cellar: :any, x86_64_linux:      "cc3b9e2eaa7ea7d834ba32f896a2d6bddf630084a2842c9708419443213835eb"
+    manifest_sha256 "7347438b94fe9a63fbf3f744dc1145e8bb586a2c1dd4e11bceffc3c3e20ca7e6"
+    sha256 cellar: :any, arm64_golden_gate: "f19932fcae950ca07145616c4ba29bbd437e4fab7b4763f3a76e0eadfff278d6"
+    sha256 cellar: :any, arm64_tahoe:       "dec956c8134cd5dc1e9b1195894a07842faf6384b40aa1990423825be996661b"
+    sha256 cellar: :any, arm64_sequoia:     "38e3d67bffc4438f00ea6d10ab7c3bd0c333c69cbbd3aef1dc8e8fd63108cf9c"
+    sha256 cellar: :any, arm64_linux:       "2377f7f94e4e6598f5154f2258d1474a82fdd1111a9c2a998616397417e932f0"
+    sha256 cellar: :any, x86_64_linux:      "3ee385f3be675ce1fe4f946ed15767cd93b9e7184f8505d1621412ea288d16c4"
   end
 
   depends_on "cmake" => :build
