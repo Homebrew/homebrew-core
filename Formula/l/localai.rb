@@ -4,6 +4,7 @@ class Localai < Formula
   url "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-v5.3.0-source.tar.gz"
   sha256 "37cd9083eb18126773ded62830f90704b37612f98498db16f7648b808f781f16"
   license "MIT"
+  revision 1
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
@@ -24,11 +25,14 @@ class Localai < Formula
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
 
-    system "make", "build", "VERSION=#{version}"
+    # Upstream only treats a `v`-prefixed version as a tagged release
+    system "make", "build", "VERSION=v#{version}"
     bin.install "local-ai"
   end
 
   test do
+    assert_match "v#{version}", shell_output("#{bin}/local-ai --version")
+
     addr = "127.0.0.1:#{free_port}"
 
     # The add-on owner opens `/` at startup, which the Linux test sandbox denies
