@@ -8,6 +8,15 @@ class PythonSbom < Formula
   license "MIT"
   head "https://github.com/tox-dev/python-sbom.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "6e4b36c6980a372812a33ec63ac2546d68954f65b5702e0ca77f1e9da4ceaefb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68bbcea469a2b8fc8537fe7b6edce93812a93ca3e76e7a3ee8bb24eb50bb205e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "281b773ff3d9416e03aa3cd25b747021a1a6fae3da1add83b7a72f34bdb6b7ba"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "281b773ff3d9416e03aa3cd25b747021a1a6fae3da1add83b7a72f34bdb6b7ba"
+  end
+
   depends_on "python@3.15"
 
   resource "installer" do
