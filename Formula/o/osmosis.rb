@@ -21,6 +21,8 @@ class Osmosis < Formula
   # need to adjust home dir for a clean install
   patch :DATA
 
+  deny_network_access!
+
   def install
     libexec.install %w[bin/osmosis lib script]
     (bin/"osmosis").write_env_script libexec/"osmosis", Language::Java.overridable_java_home_env
