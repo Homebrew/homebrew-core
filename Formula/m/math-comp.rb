@@ -8,12 +8,12 @@ class MathComp < Formula
   head "https://github.com/math-comp/math-comp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "3fde5f7be21d6eb3d8a6133b5cc21a43bc5e3d2ba45ecee212940425eb473626"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "84d37a978db4c36eb42382681e30eeec08189cfb6b636474d01fee0ebc67fff3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "69a5f971a12a280e1d493e7edf6b460ae77af20c664f03b0e2bc112f8d618526"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "62a5c69ba2ed66177aa6d3052d910f18731b85a0e73e61ab105dd7211a68dd2a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "075b5fbe071bd6a9ee8e4f81f6f8e75d1fb12dd9799d0b56c3314dbaa11ee37f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2b185d984a1d2b3c6f112f7261cf0bef9f5589725994b0ec1ff92ce5f58a0f9f"
+    manifest_sha256 "7cc190999593db12c506bddfa1414c3697b8211127238387c7362d528dad2099"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "99438d8b96494381028b8dc07501e7170f37762866249be54bf86e2802822476"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f0a34651cdce44e3dcce8ce2a168f5bdd19f7234f842413d29a3af5e191d92d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f3db1f88a869c9c5e97b32cc97a0e439928775c940e3ec2547c69161fad08e9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec031826caa91ecbb3d56b206cacdda763be943f8790573b991169bf12c613bf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "82cca4bb9f0e8ed65bf2e4ba7fb204c5f854daac2923f21f1b51faae5494f4c8"
   end
 
   depends_on "ocaml" => :build
