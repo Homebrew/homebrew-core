@@ -2,11 +2,10 @@ class RocqElpi < Formula
   desc "Elpi extension language for Rocq"
   homepage "https://github.com/LPCIC/coq-elpi"
   # Update resources based on https://github.com/LPCIC/coq-elpi/blob/v#{version}/rocq-elpi.opam#L18-L26
-  url "https://github.com/LPCIC/coq-elpi/releases/download/v3.7.0/rocq-elpi-3.7.0.tar.gz"
-  sha256 "56c8279b16fdc01d972aab28bbe672a3c93067d497cde98884d8305ea65a6a5a"
+  url "https://github.com/LPCIC/coq-elpi/releases/download/v3.8.0/rocq-elpi-3.8.0.tar.gz"
+  sha256 "5c386e952e931ab94300591c3b94fc98897f25fc6e38fff5ea228fc944f253cd"
   license "LGPL-2.1-or-later"
-  revision 1
-  compatibility_version 6
+  compatibility_version 7
 
   livecheck do
     url :stable
