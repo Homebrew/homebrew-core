@@ -37,6 +37,8 @@ class Osm2pgsql < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # This is essentially a CMake disrespects superenv problem
     # rather than an upstream issue to handle.
