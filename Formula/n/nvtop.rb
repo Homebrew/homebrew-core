@@ -1,8 +1,8 @@
 class Nvtop < Formula
   desc "Interactive GPU process monitor"
   homepage "https://github.com/Syllo/nvtop"
-  url "https://github.com/Syllo/nvtop/archive/refs/tags/3.4.0.tar.gz"
-  sha256 "7979f425dc2b748ff191e3999a0994af6154795e0e8640fae1e177684a296e08"
+  url "https://github.com/Syllo/nvtop/archive/refs/tags/4.0.0.tar.gz"
+  sha256 "768d0f8f0d60c01cff8bdc78d5913f3be2e0fb0ecaa65aab7386307d8def3bff"
   license "GPL-3.0-or-later"
 
   bottle do
