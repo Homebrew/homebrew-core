@@ -1,8 +1,8 @@
 class Forcecli < Formula
   desc "Command-line interface to Force.com"
   homepage "https://force-cli.herokuapp.com/"
-  url "https://github.com/ForceCLI/force/archive/refs/tags/v1.21.0.tar.gz"
-  sha256 "09bf4cebd470a135353d17a23b2350b5739c4289557c1c000249cbefeee05184"
+  url "https://github.com/ForceCLI/force/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "6155b712f761c641320674f7f9740e4949e68f68322dbe1b95d6b0442f089e8d"
   license "MIT"
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
