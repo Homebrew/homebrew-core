@@ -7,12 +7,12 @@ class DejaVu < Formula
   head "https://github.com/vshulcz/deja-vu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d8f07aae28637c21f0bc1e833afe283dc3adc7794fd109755017eb76bdeedba1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1948d68c4c886656ffdb164cd198007f128ddd14f9d231a351a4d4e3786d6c50"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1948d68c4c886656ffdb164cd198007f128ddd14f9d231a351a4d4e3786d6c50"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1948d68c4c886656ffdb164cd198007f128ddd14f9d231a351a4d4e3786d6c50"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "50c764f7d93d91182e61f45c995934b2b1706008510fcf14eaf42433e4c2f381"
-    sha256 cellar: :any,                 x86_64_linux:      "c14b545f7381d3ff0c1dee157a809f78875b15bc5045a7f65bde76f4ddacc119"
+    manifest_sha256 "ab695463efcdae67214c5884cb47330b0bee6648d28ea1117d7f544f4b1009df"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ec6761bf66fa992f1547594ee62d1beaaa800e2624eee92fcce3567f534056a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ec6761bf66fa992f1547594ee62d1beaaa800e2624eee92fcce3567f534056a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ec6761bf66fa992f1547594ee62d1beaaa800e2624eee92fcce3567f534056a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "46365f88b18f2033f56be288de31f5096210b755e3994c86547366cdfde82e8d"
+    sha256 cellar: :any,                 x86_64_linux:      "619c6c6ab983cebc47b3b20d43d539b9db3d7765e821759c3686a5026770857a"
   end
 
   depends_on "go" => :build
