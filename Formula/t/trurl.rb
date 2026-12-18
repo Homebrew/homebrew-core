@@ -1,8 +1,8 @@
 class Trurl < Formula
   desc "Command-line tool for URL parsing and manipulation"
   homepage "https://curl.se/trurl/"
-  url "https://github.com/curl/trurl/releases/download/trurl-0.16.1/trurl-0.16.1.tar.gz"
-  sha256 "aac947d4fb421a58abc19a3771e87942cd4721b8f855c433478c94c11a8203ba"
+  url "https://github.com/curl/trurl/releases/download/trurl-0.16.2/trurl-0.16.2.tar.gz"
+  sha256 "b07ef059eb1655a88bf964046a6c7205613b04492c510c8ec87528e2d12d616f"
   license "curl"
   head "https://github.com/curl/trurl.git", branch: "master"
 
