@@ -30,6 +30,8 @@ class Osqp < Formula
     end
   end
 
+  deny_network_access!
+
   def install
     (buildpath/"qdldl").install resource("qdldl")
 
