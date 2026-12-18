@@ -35,7 +35,7 @@ jobs:
     env:
       COMMENT_BODY_FILE: comment.txt
     steps:
-      - uses: Homebrew/actions/find-related-workflow-run-id@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+      - uses: Homebrew/actions/find-related-workflow-run-id@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
         with:
           run-id: ${{ github.event.workflow_run.id }}
           workflow-name: Triage tasks
