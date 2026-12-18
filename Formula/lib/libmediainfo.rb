@@ -13,12 +13,12 @@ class Libmediainfo < Formula
   end
 
   bottle do
-    manifest_sha256 "86fde7b3201ccc433fec5f139b8e6f23b0b3450df386d1f537a424c0b1b62463"
-    sha256 cellar: :any, arm64_golden_gate: "cd110ce0d72727bf2e4433aa5bb5e5a7c29d966f440e0b70401a6064da18be51"
-    sha256 cellar: :any, arm64_tahoe:       "eda9eddad2c74ebf59e91541264a9323680ea0ba26cf77bdaf74b42e7448fd7c"
-    sha256 cellar: :any, arm64_sequoia:     "fbe973993be24f71841704cf04d5b8a79bf54c2a1d2f2a0d74b7102ade54c258"
-    sha256 cellar: :any, arm64_linux:       "e3f44abf0827c0c8dbe015988ca47d5124b050bf2a25d10bcdd68e87f88d125d"
-    sha256 cellar: :any, x86_64_linux:      "54f65c86fc90fa0b5529586fefade935c7f6a5bacd09031eac938f9625e28713"
+    manifest_sha256 "1bf8f5d1e41dec5bae6a4ae2198a9daf46a4e01dd1e5b40bd033cfd6284ad568"
+    sha256               arm64_golden_gate: "06f216c6a136b931663444651385f2ec350bf5ca1c6ac4a31e4614535f18b249"
+    sha256               arm64_tahoe:       "74737947dad21c088edbe2b70ce5cf3e27e913f7f6de482d298c403ff91813eb"
+    sha256               arm64_sequoia:     "7d8363738f806c5331567d1a3715fa122094178a4244ed0ae2f6ee4de884660f"
+    sha256 cellar: :any, arm64_linux:       "4dc5cf50f224e5cd90121d46dc89b3c7f3c9c728ff983f6a60c289ff311896cd"
+    sha256 cellar: :any, x86_64_linux:      "0f89c7544be559a90e563363934e1f4e6cb0c0858e742adea4c366723164a049"
   end
 
   depends_on "cmake" => :build
