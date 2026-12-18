@@ -3,18 +3,18 @@ class ArxivLatexCleaner < Formula
 
   desc "Clean LaTeX code to submit to arXiv"
   homepage "https://github.com/google-research/arxiv-latex-cleaner"
-  url "https://files.pythonhosted.org/packages/26/05/c76f29166e7c64ced4ecd0f878cc60802b28c84f3bf9449cf3e3e7255cc3/arxiv_latex_cleaner-1.4.3.tar.gz"
-  sha256 "bebac02282ece41bd527d9ef4fcd6218c7fa98f6f003e4c0a70908d0813e53bb"
+  url "https://files.pythonhosted.org/packages/ed/34/569d5ba61f0725bb9ac7e4155afe441223e906866da5609ea671070773b7/arxiv_latex_cleaner-1.4.4.tar.gz"
+  sha256 "d345b3aca3aeec55c2df2a6a90b46970289aa331ffa541dedd421b7e91b457ee"
   license "Apache-2.0"
   head "https://github.com/google-research/arxiv-latex-cleaner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "cc41c631a593ef4cde126d5a616c55bcfb32868a4d3e4b3293faff845f799e29"
-    sha256 cellar: :any, arm64_golden_gate: "48a15a515bdb35eb46a9d44316c68c9a29316e2d12ab66f701ab2d38a5a2062c"
-    sha256 cellar: :any, arm64_tahoe:       "c0c36f9446fb2ae691652fd73ca764418f008ee5884fd3e31aa8fe6df5a0c5af"
-    sha256 cellar: :any, arm64_sequoia:     "b05c424321f5bf0e11d122406a2bdd0eaf1094670d4267c1aefd6001dc915e69"
-    sha256 cellar: :any, arm64_linux:       "f5a87e40ef72d7a126ed9d66178f4f621fb77aefc7bc8e351fcabf90758054b3"
-    sha256 cellar: :any, x86_64_linux:      "eefc211a1714548e75ac28267f459248d18ec5368d40675992b3a2ba80420ad3"
+    manifest_sha256 "708d7587cafcd1aee0cdc4c810deeb4c7e8b6193d7e093e719ce04dddc37f4b1"
+    sha256 cellar: :any, arm64_golden_gate: "58a54d0ba75a956ff71078d15705f8bc34c3a046bb059f607edcca430cf6cea9"
+    sha256 cellar: :any, arm64_tahoe:       "c1e60d92b763bbf4453a5a60fa96426ce0e8b2fd00c180ead097533117449cf3"
+    sha256 cellar: :any, arm64_sequoia:     "e1a31b7e1e6d5f37bb6c580f35ba6d6f52bf4cc2cd545bb44a91bfd3a39fc03b"
+    sha256 cellar: :any, arm64_linux:       "10d48eb6c7fc6ab53059fd6e6ea26574324cb122f39aba1fdafced45a9769911"
+    sha256 cellar: :any, x86_64_linux:      "352c3c4e83def5951f54c4a8a43031992d35dc0c0eee30724cdb0ad0a7080fc3"
   end
 
   depends_on "libyaml"
@@ -29,13 +29,13 @@ class ArxivLatexCleaner < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/fa/b8/61d96601b737305a04161da340499cbb3299029d4ea0f9c717bc35977c2b/regex-2026.11.25.tar.gz"
-    sha256 "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
+    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
+    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
   end
 
   allow_network_access! :build
