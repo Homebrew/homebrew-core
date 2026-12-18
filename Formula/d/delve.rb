@@ -7,13 +7,12 @@ class Delve < Formula
   head "https://github.com/go-delve/delve.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4869d61eeddae631df69ddfde2271bc2c28f5ff856254a6a0a509f2f59db70b3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b95af1ceba96c075ff60bdbbd7ba5ea120a0f8a73cab85a47b123d3cf405638"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b95af1ceba96c075ff60bdbbd7ba5ea120a0f8a73cab85a47b123d3cf405638"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b95af1ceba96c075ff60bdbbd7ba5ea120a0f8a73cab85a47b123d3cf405638"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2b95af1ceba96c075ff60bdbbd7ba5ea120a0f8a73cab85a47b123d3cf405638"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "6dbd2cb7b11055a81966f06164d73b8143bf1430e21fc78d07a91767c9951c1b"
-    sha256 cellar: :any,                 x86_64_linux:      "a15fd6e27bf78aea43375733c495ecab278c090a4ea11bb9af9d43564594ac39"
+    manifest_sha256 "b9b595b0c5455d414d6f4a8547afb569c89c9aafcb4a0abbb5d41e398d09c187"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "979dab83ba77f0d09faf4ed93a8ffaf36c99a7ac347df31acae73a012403f586"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "979dab83ba77f0d09faf4ed93a8ffaf36c99a7ac347df31acae73a012403f586"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "979dab83ba77f0d09faf4ed93a8ffaf36c99a7ac347df31acae73a012403f586"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b343f8989e05094c030efddbebe46aedeecf278d351f1bd89804eecb930ab4eb"
+    sha256 cellar: :any,                 x86_64_linux:      "8fba395f3f5571af08cd8c787b6960bde7e56c187bfdc2c31628b034e1766610"
   end
 
   depends_on "go" => :build
