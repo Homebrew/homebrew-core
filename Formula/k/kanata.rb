@@ -1,8 +1,8 @@
 class Kanata < Formula
   desc "Cross-platform software keyboard remapper for Linux, macOS and Windows"
   homepage "https://github.com/jtroo/kanata"
-  url "https://github.com/jtroo/kanata/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "7081073d1d22fe4e404cf8e7d1dfa3f72562fb2d96538367c07f64877dcbf87a"
+  url "https://github.com/jtroo/kanata/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "d5545d186acdf640bb28fded0f178f42897bdd86ee050ce9c0794cec8a8367be"
   license "LGPL-3.0-only"
   head "https://github.com/jtroo/kanata.git", branch: "main"
 
@@ -18,6 +18,11 @@ class Kanata < Formula
   end
 
   depends_on "rust" => :build
+
+  on_linux do
+    depends_on "pkgconf" => :build
+    depends_on "systemd" # for libudev
+  end
 
   deny_network_access!
 
