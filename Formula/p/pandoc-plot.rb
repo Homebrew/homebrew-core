@@ -1,8 +1,8 @@
 class PandocPlot < Formula
   desc "Render and include figures in Pandoc documents using many plotting toolkits"
   homepage "https://laurentrdc.github.io/pandoc-plot/"
-  url "https://hackage.haskell.org/package/pandoc-plot-1.9.2/pandoc-plot-1.9.2.tar.gz"
-  sha256 "3e94528e2fd42029054addaea25ff09ee55b78b4f1b0e610ede6f04eb859aead"
+  url "https://hackage.haskell.org/package/pandoc-plot-1.9.3/pandoc-plot-1.9.3.tar.gz"
+  sha256 "45f20ffbf7a093d268c1f714816b9fe515e08a9ad24efa3305757ab810f1b368"
   license "GPL-2.0-or-later"
 
   bottle do
