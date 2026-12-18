@@ -23,6 +23,8 @@ class Osxutils < Formula
 
   depends_on :macos
 
+  deny_network_access!
+
   def install
     # workaround for newer clang
     # upstream bug report, https://github.com/specious/osxutils/issues/11
