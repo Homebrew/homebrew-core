@@ -1,8 +1,8 @@
 class UmkaLang < Formula
   desc "Statically typed embeddable scripting language"
   homepage "https://github.com/vtereshkov/umka-lang"
-  url "https://github.com/vtereshkov/umka-lang/archive/refs/tags/v1.5.7.tar.gz"
-  sha256 "b4dce5652a7e974e9ad63182f74b6033269b2d3ecad81b7d88f093816446e646"
+  url "https://github.com/vtereshkov/umka-lang/archive/refs/tags/v2.0.tar.gz"
+  sha256 "73c00c93070fb009dd716f41780e53b5b52d3e77bbec45ae3aee82b828cc75ca"
   license "BSD-2-Clause"
   head "https://github.com/vtereshkov/umka-lang.git", branch: "master"
 
