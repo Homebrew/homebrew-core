@@ -2,6 +2,7 @@ class Opensc < Formula
   desc "Tools and libraries for smart cards"
   homepage "https://github.com/OpenSC/OpenSC/wiki"
   license "LGPL-2.1-or-later"
+  compatibility_version 1
 
   stable do
     url "https://github.com/OpenSC/OpenSC/releases/download/0.27.1/opensc-0.27.1.tar.gz"
