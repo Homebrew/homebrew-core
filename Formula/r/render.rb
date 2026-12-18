@@ -1,8 +1,8 @@
 class Render < Formula
   desc "Command-line interface for Render"
   homepage "https://render.com/docs/cli"
-  url "https://github.com/render-oss/cli/archive/refs/tags/v2.44.0.tar.gz"
-  sha256 "3d4ac8a5738642c13cb20d93510bcd330819b398fa5f55097e7d12c58b407718"
+  url "https://github.com/render-oss/cli/archive/refs/tags/v2.45.0.tar.gz"
+  sha256 "016c6233ff096db688fa7ad8387e196fcedd6b3dd3b254cb1f7adcb200bb7905"
   license "Apache-2.0"
   head "https://github.com/render-oss/cli.git", branch: "main"
 
