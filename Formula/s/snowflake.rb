@@ -7,12 +7,12 @@ class Snowflake < Formula
   head "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dd54fad03ead9956efee188b68b57334f3cc77519ad8c6c94a83a91844738e73"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a856a820881b2916c5858285bfc1b238da2b693096d4571ef6dc3b0c5e1cfc9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "41dd8d1e53967cba6e00993e7e589eb3bba47c135e2832945b5ef1bf5a459dd9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d09e0025fb7a90e4f305bad743f801b007fc2e5e1daad7a8125b23abcc001dfc"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1996db77ca2d46ee45619b86f90c5f886a943c46a46e4ca8689a2be74fa9759d"
-    sha256 cellar: :any,                 x86_64_linux:      "3e1de001964ec90ecc9dd6f2461b3ff266e796a0f34f4c6ea533b4aea7f89a2f"
+    manifest_sha256 "48264b3b629fbae897cab0e882fc608a3ab9508475b7ecbcfef4b3a1cb5cf9ff"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aaa37aefafe62aeef105373ad6db7b86de7edefc5052174cfd06f26c47933859"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "521b39566bae953b3d0cc82afee117fb8111873a32ca0bf779e7029991f94b35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "769bc0a9e27b5110fad7761fefbcd0b3bf23ca7a9629afcfa859c5a7a1df34b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9854f6bd085349487e7245e1e033c8bb03bb9cbe9be174458ab0970e817be1a4"
+    sha256 cellar: :any,                 x86_64_linux:      "90941d4f9d6062fbca49103ce5941f31a9d6d85f54df79f0fdf223bd536f7a7f"
   end
 
   depends_on "go" => :build
