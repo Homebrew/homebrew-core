@@ -1,8 +1,8 @@
 class Fallow < Formula
   desc "Codebase intelligence for TypeScript and JavaScript"
   homepage "https://docs.fallow.tools"
-  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v3.58.0.tar.gz"
-  sha256 "3e882aad39fea20887680ed42d8aacf68426094e321e6dfda082b7146831577f"
+  url "https://github.com/fallow-rs/fallow/archive/refs/tags/v3.59.0.tar.gz"
+  sha256 "e073357e5fadecd8616f3605450f50a7cff79ea93714850c3117bcbf97d685f0"
   license "MIT"
   head "https://github.com/fallow-rs/fallow.git", branch: "main"
 
