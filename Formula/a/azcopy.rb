@@ -12,12 +12,12 @@ class Azcopy < Formula
   end
 
   bottle do
-    manifest_sha256 "dbccddc96bdfff1f1aa3a62d0a97ae01b5367799971a4c63d049857ba5a7145d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af489e6e9e7580683e32000e1962eb1f498ab6bbaaf05ded778e9983437bf90d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ec0dbe76fa42bfff86b887a8dfadb311277effe2b4908a102b6acba88ff05d0b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4d50cea492c98f26b00ece8aa9230fcf665d0eff36e1dc7bf8ca630a7f01ce87"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "03be519f0cc33a2e4c5e30b658980b8d8587b4bc80791ea9903f71ab3a771d82"
-    sha256 cellar: :any,                 x86_64_linux:      "34a4bb58e1cd903aaffbf6dc76504f772ea084168d3a9e9ec4b4068cee5cfeb9"
+    manifest_sha256 "3aad3a1f885512cc50eb727bb73f739e70690225133eecf111829b31baa80723"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0489faa8d79eb3200eecdf0de164cd8587315ab0d0e051f8c617fde58777d900"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cdf3b0af8d55ef263ec1b7ee8c165526f90a829efd01647cdc9c4f071e131719"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e73e633d8468c14fe7d23711aca0a9e6ab8c3c088e3dc128c1303f8a9c8c025d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "cba477c861279610ea7e265418488d38010916c753e5148908d557272f4f15c0"
+    sha256 cellar: :any,                 x86_64_linux:      "54178f1a7560366a34eb3e944125454e552319821849a5237204dac93e858680"
   end
 
   depends_on "go" => :build
