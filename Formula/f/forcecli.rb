@@ -7,12 +7,12 @@ class Forcecli < Formula
   head "https://github.com/ForceCLI/force.git", branch: "master"
 
   bottle do
-    manifest_sha256 "d6d2922f60768941e3caacee6bf9761a1598fa587a33915d54aa23f54d0a6b45"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be8bf9c037ab1353bec4931e86c39bb763e3482a12302c379e0d513b550f2ce3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "be8bf9c037ab1353bec4931e86c39bb763e3482a12302c379e0d513b550f2ce3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "be8bf9c037ab1353bec4931e86c39bb763e3482a12302c379e0d513b550f2ce3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dc0539cfa958146730e35a8de8f028aafaa6a398c25423bcfaaff1e7395c767c"
-    sha256 cellar: :any,                 x86_64_linux:      "e23dbf45574515241d25ed22701c59dd439728fc393ddb283aeb7920982ccc5a"
+    manifest_sha256 "e086117763786f0b4b024c3d7040bd37ddd2a318ac689898f44957d4a1045c18"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "493d32ce6d47cdd35d4d0025d2623f425e4ed1b15e8c0278d9e7d634bd22b56a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dec9786deab81c2fcfc7dfb2c0569ddf44ad9f0896fa95898134252eb26c2d05"
+    sha256 cellar: :any,                 x86_64_linux:      "938f16d670e91906482242a6db74ba63a223c068544c5bb056144b606fca0800"
   end
 
   depends_on "go" => :build
