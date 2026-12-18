@@ -7,14 +7,12 @@ class Log4cxx < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "499ff98b613aaa85f1a846a98b5a6b181b933683dca7288fc2186a3671ccff87"
-    sha256 cellar: :any, arm64_golden_gate: "51d1f2f5770c49b19589b1641e96e8434bcaa0ceac8a2782e475bad50cd0045c"
-    sha256 cellar: :any, arm64_tahoe:       "0d7ee7d9aa9ce60bb61374e38eb310beaea6390bf1ccfec1e18df144ca35d176"
-    sha256 cellar: :any, arm64_sequoia:     "d912c164e94ed6069b98961cc16fb6cc17e8c61ce65537852fefec4fb1bfd167"
-    sha256 cellar: :any, arm64_sonoma:      "fc6942a54e1a11342b21a8b02d21f2ed3467edfd0a6a3a5429cdceee1ccb5519"
-    sha256 cellar: :any, sonoma:            "434a7da60c211de91e6c14cbe7f195909d442eeb29723db277b842f421180c10"
-    sha256 cellar: :any, arm64_linux:       "c1f1f810a4b3a6e6826411cf81c5e05d22fa8a0f4e23bcc9101ad7f1a235f2dc"
-    sha256 cellar: :any, x86_64_linux:      "fd0de58650d630bb157fcbc21a719f615894360b2336ef06863175aa0ba051c5"
+    manifest_sha256 "4faac08e68628aa0cc0626ad3df36ec4d939e01d180ef990db18902c5571f556"
+    sha256 cellar: :any, arm64_golden_gate: "780e8db006e9d776590c0955b73f66463920cddb86e5b64a956f4f5da0c1e4f8"
+    sha256 cellar: :any, arm64_tahoe:       "d3705a7ab192dec9e08ffce8672be30baf9516949c12e917dd483d1f181b97d7"
+    sha256 cellar: :any, arm64_sequoia:     "e31d7f2f305c7784568a3a4197aba2632639c80c03672b2be486691411f9a02e"
+    sha256 cellar: :any, arm64_linux:       "8231033d2e896276ef00d4e88d47fddfd093f99241456a5412a2c2cfc236e692"
+    sha256 cellar: :any, x86_64_linux:      "4a7f266e56a1a0cbb091bb714e0d9c9564beb253cc2f5b7b4006a166ce603ae8"
   end
 
   depends_on "cmake" => :build
