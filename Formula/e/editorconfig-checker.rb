@@ -12,12 +12,12 @@ class EditorconfigChecker < Formula
   end
 
   bottle do
-    manifest_sha256 "a119e6b799eb9ab7a191dc81a47b4c5efc133f6e20f2d940b24bf7f2db9cd974"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "096881de3cd292015d02a4d671ec045e51ac1c2247c71e7c4ef758e9cfbe4d73"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "096881de3cd292015d02a4d671ec045e51ac1c2247c71e7c4ef758e9cfbe4d73"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "096881de3cd292015d02a4d671ec045e51ac1c2247c71e7c4ef758e9cfbe4d73"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4bc2fd4433323399b07107ab722d507a0c8d939599db5f149fb3097ae2182693"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "89d03d96a4481b358d9c72ba7b764ccbb5f5ac650cd589b7d1802834dd0c47a1"
+    manifest_sha256 "641e387f1369b66376837083a2276f74ff8829d3f88ef8a6ade2a7d685a14310"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82c45e2a69aee0c4fa569cc2d6207257837d988f0b63e4333f628feb0c09eaf0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82c45e2a69aee0c4fa569cc2d6207257837d988f0b63e4333f628feb0c09eaf0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "82c45e2a69aee0c4fa569cc2d6207257837d988f0b63e4333f628feb0c09eaf0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4804942ee2a4250806f8919d4ae262625d0d4e708745589ee25816774c78078d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "610bbebb8f64c70fc7818aa8661bb331d1f01683f3ea8f283af16a312faa4b0b"
   end
 
   depends_on "go" => :build
