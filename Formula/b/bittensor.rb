@@ -8,12 +8,12 @@ class Bittensor < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "85ba7d0c67ccc3773b47bfe80276b866ca6f2807e9fb5495fbbe8ec6b3a551ef"
-    sha256 cellar: :any, arm64_golden_gate: "4496fa57280b06ef809b523c40f8c27f68082c65c938499349a34bdebef3ee04"
-    sha256 cellar: :any, arm64_tahoe:       "86d62c723dd849c1d0a49927710fde3c5c87cda48629cee22db9499697eeb7b0"
-    sha256 cellar: :any, arm64_sequoia:     "029d8ebd9ca9f2a5760eb831d42c0106b03c1dbaf663b06c90570e476cbe666d"
-    sha256 cellar: :any, arm64_linux:       "53795c517d8aac121b717c59b6877ad4b3a13a54ab88d011743a2f399dc2fe89"
-    sha256 cellar: :any, x86_64_linux:      "870bd33e850d4571fe45a754a89286d74d47158a1b57a0ca248848e8586af042"
+    manifest_sha256 "3d8dfc2db9397222ec4e29785b16ef76f6fad83be54c74e3c48bc7b2dd1078aa"
+    sha256 cellar: :any, arm64_golden_gate: "eafd00a274d51192151b6b5bbd2197a8bb7b1f7fdf7b89885bbdbb2f62742ef5"
+    sha256 cellar: :any, arm64_tahoe:       "fd6482bd6e0a7f7c47d2d126359fc6e230c021a16da69a7b11d04e9dda94dd00"
+    sha256 cellar: :any, arm64_sequoia:     "7011a84236396f85f8d84a672c9bc6fd28e99f2ddc06c81ddb211f4f9a2fecd6"
+    sha256 cellar: :any, arm64_linux:       "7dd933831936c9b07297ccbcaa84bf4cfb534c3364592a6aaf24f410304c5d74"
+    sha256 cellar: :any, x86_64_linux:      "dff1ff1f5263c527e93623077166315218c557a2e02745d75032e6d0d3d6022b"
   end
 
   depends_on "rust" => :build # for bittensor-core
