@@ -19,13 +19,22 @@ class OpenapiGenerator < Formula
     url "https://github.com/OpenAPITools/openapi-generator.git", branch: "master"
 
     depends_on "maven" => :build
+    depends_on "openjdk@25" => :build
   end
 
   depends_on "openjdk"
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
+    system "mvn", "clean", "package", "-Dmaven.javadoc.skip=true", "-DskipTests"
+  end
+
   def install
     if build.head?
-      system "mvn", "clean", "package", "-Dmaven.javadoc.skip=true"
       libexec.install "modules/openapi-generator-cli/target/openapi-generator-cli.jar"
     else
       libexec.install "openapi-generator-cli-#{version}.jar" => "openapi-generator-cli.jar"
