@@ -11,12 +11,12 @@ class Spot < Formula
   end
 
   bottle do
-    manifest_sha256 "b839e5ef0c2df7a2e343d594d7fe7a4deee23445ab2b807884d7a00ce8997925"
-    sha256 cellar: :any, arm64_golden_gate: "409252f2848e5e8be3cb83225d98cb38fa055eefcdb886a9db6c2ebe4e75a9dc"
-    sha256 cellar: :any, arm64_tahoe:       "631fe3942d1e847d320c9d3d5609f8bda8a842fe7db9057cbb18605cff89d8f8"
-    sha256 cellar: :any, arm64_sequoia:     "c648d8c1fbba1ca30a9309a04f82bf89689c9e1ff689e285ab3267655186c187"
-    sha256 cellar: :any, arm64_linux:       "fb635c6589511c3b535d018b78d706921baf53cb8fef25d910b48ea8c967c845"
-    sha256 cellar: :any, x86_64_linux:      "1cb1f01bf4e96af52834567e41ccdf0ee8d8a3c79841564869ea6e21b7ae49ac"
+    manifest_sha256 "45a9be7b1908ec0b261763c024167f17777801d5f72a02e678f837094eee802b"
+    sha256 cellar: :any, arm64_golden_gate: "d447c33dedb308d2b5805348ea7786949c38b6d7e57e6ea3bda9941186e5ab96"
+    sha256 cellar: :any, arm64_tahoe:       "6e32afab7ba9b75a46e8878347e58c5b998a03c87ab110ec5b531715221b6b36"
+    sha256 cellar: :any, arm64_sequoia:     "a16c5793f7821ba23d9423116e6d9a009eccb2fd18bab8b2bce9457ff70e4b68"
+    sha256 cellar: :any, arm64_linux:       "5fec5062397f10d0cee3c867eea253cdcbe096ec97668f8a5421a615ca0363eb"
+    sha256 cellar: :any, x86_64_linux:      "217a14f94091d1e9d46230a30b330aa7ff8c3c2de97e1858c69f85875851d37f"
   end
 
   # Use Homebrew Python for C headers
