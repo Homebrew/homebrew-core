@@ -6,6 +6,14 @@ class GopassJsonapi < Formula
   license "MIT"
   head "https://github.com/gopasspw/gopass-jsonapi.git", branch: "master"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "e202dc44db72183e233eebeb828723c1562ade5c7b38ee7827dc77acbc0dbc71"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9b478f76d71b6835126808fb3004d0f413edd21b60c523b3f717b632f9487081"
