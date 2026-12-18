@@ -7,13 +7,12 @@ class Azion < Formula
   head "https://github.com/aziontech/azion.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "daf1e710caf71205c4de7acf4c588dd80b5beb0e46641c119d9435b5c6195dfa"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2afc20e9dfb6becfadb47b9c649d5437b781c7dfe329fc7354c5c96054820be8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2afc20e9dfb6becfadb47b9c649d5437b781c7dfe329fc7354c5c96054820be8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2afc20e9dfb6becfadb47b9c649d5437b781c7dfe329fc7354c5c96054820be8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "79241927dfa3ab7a206dce4cab9b2b009418cdab05ac0b57f5e994a2ebeb9c57"
-    sha256 cellar: :any,                 x86_64_linux:      "8aac7d78ca75e758b067eb8d750d3401248ec5820126ea657e61078dbe5b1963"
+    manifest_sha256 "8126d5b4c3d8d88d60b6347d3cc646e298615e59bd4f2b7b9856ead940a4b076"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7868cd0261295c0730a06af6e2d60410675e9be4e5d59a3e6b761747e0cb86b6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7868cd0261295c0730a06af6e2d60410675e9be4e5d59a3e6b761747e0cb86b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7868cd0261295c0730a06af6e2d60410675e9be4e5d59a3e6b761747e0cb86b6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8dd58e619fdabde6f32ac6530e72e66edf58d63b5283c38650f01817deddc0fb"
+    sha256 cellar: :any,                 x86_64_linux:      "2b07852175346180affe650550015c8dab7150e8e0b0269719b429ed02403549"
   end
 
   depends_on "go" => :build
