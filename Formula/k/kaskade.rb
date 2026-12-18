@@ -9,12 +9,12 @@ class Kaskade < Formula
   head "https://github.com/sauljabin/kaskade.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ca87de97eca91c7b3584e471dba0b12fa43199e1eafb9c96c46f25fd24a8e18b"
-    sha256 cellar: :any, arm64_golden_gate: "858be94d81e70997aa603887e2061f2e5dd9250f0211048e2cd89631f6162c40"
-    sha256 cellar: :any, arm64_tahoe:       "2501ac7cdff93eb4aeb049592d1db58b6d47b6a13eba0aeb74807aa958edc329"
-    sha256 cellar: :any, arm64_sequoia:     "e1ca14f4b279a472484fdf5bde3536b9726debef692833c1d6f91633540d761f"
-    sha256               arm64_linux:       "41d2db3837a7ab8845162bf480f6532f74b2253d2bfa35de137089c7f4b59261"
-    sha256               x86_64_linux:      "757496a4a375962b98dc613e445bf8cb5de6ca5212a55a8b4b6e56e9f25a9a93"
+    manifest_sha256 "74a4c42d12b682c39da3b19b4c21f3e52d7be9d70fb17bf7f974107642c2c718"
+    sha256 cellar: :any, arm64_golden_gate: "95840b6ea28c75136425117f985616829c8573ef4c4573f6778a1c1783a2aaa8"
+    sha256 cellar: :any, arm64_tahoe:       "27c8ce42645d9a3796dbbb2529f0a20155f523f3b24be429008ae5c6821e88a7"
+    sha256 cellar: :any, arm64_sequoia:     "249dc6b36b2ff41f010b3f8d41aca028fb0f86b47b75b317ffffa01a1a677860"
+    sha256               arm64_linux:       "253aaadbf0a4d5a6accfd295322054de34515d9fe8ac0c4006f87e8a53ae8474"
+    sha256               x86_64_linux:      "b6b403b35ede1b24f39fe2edcd5c0ea7198c42dc1062569d77b963bf307b6111"
   end
 
   depends_on "rust" => :build # for platformdirs
