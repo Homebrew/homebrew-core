@@ -4,6 +4,7 @@ class Buffa < Formula
   url "https://github.com/anthropics/buffa/archive/refs/tags/v0.9.2.tar.gz"
   sha256 "318b363643469c50517cabed7e28c8950f895457b1165fca84f09ca884121d49"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/anthropics/buffa.git", branch: "main"
 
   bottle do
