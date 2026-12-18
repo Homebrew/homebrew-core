@@ -6,12 +6,12 @@ class Diffle < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "598cee1d5061e26b46603e73037010c99dec7b00c65c549c2a3fede9ce151b5c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "79b1b45583d30caa612f1de81659d24f6f1c05593dc771bb851309cfe1191a52"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b42a6b4a0924d984b9f80cf0a564c4c38de10a6498b854d7074f6dcb53e19ce3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f32a4bb0be7120e1fb1c390953eebac0bb0cc7bd532d9672ab5fa0e578e31df"
-    sha256 cellar: :any,                 arm64_linux:       "44e7e53e11f1471765195736926b5d484ecaf1fb546b7b921223c2b5aa9ef055"
-    sha256 cellar: :any,                 x86_64_linux:      "26fc497db3edb7526f3f8382958c85fce24e48c0e15fad66191f82ca52ce1121"
+    manifest_sha256 "4fe46181d9fa772178102564f5bc1c03f0b92fac5d1d4752262750f7db54c129"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5df8cd40cec3a04fa517126c30fce0e075adbeb83822421391125f49ed0a1a00"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "038263be7c8992dbbef4fd6ca410d35b38c26a94b7d66b399639a2f24f2a4eaf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ff93d51bf976f6181b53cdb881bf2a5c107aa6d6b8b3e1e724670ab92eb0299b"
+    sha256 cellar: :any,                 arm64_linux:       "287c363c287f35f1bb2c7252d831fbe4df7ab9740c4e9ca0647f0d78bde13564"
+    sha256 cellar: :any,                 x86_64_linux:      "945024b1d8841b8ecc2231f31d7d2928a25d947c59695c36b3deb4c3888fca42"
   end
 
   depends_on "node" => :build
