@@ -11,12 +11,12 @@ class TreallaProlog < Formula
   end
 
   bottle do
-    manifest_sha256 "4c3d3d995aad677d0acccf37f246845493709866c16cc23b007026cf25b4f02a"
-    sha256 arm64_golden_gate: "ae056739d135778eb009c5e570b0a64d710aa28829b4a074e1199b5d6bae553d"
-    sha256 arm64_tahoe:       "11195c234daf62039347525e3d3ffe9a5201346017ec53d82eb8f0af9cfd7a4c"
-    sha256 arm64_sequoia:     "ac1d1ddefdbb492692ab7aef70803ee967a0083cbc69ceac40f317e8caad5536"
-    sha256 arm64_linux:       "ba72380f9e0c352cd7dcedf1411a1a0271609fd04e7d9f02a0454212bca9bb39"
-    sha256 x86_64_linux:      "c644305716437825ec0715df1595749a062bd35daa94b0530d94aa0a9b34872e"
+    manifest_sha256 "d8cf0ddea699da92efbccd1c355c41014c91f6e36d6f30ae205e570b1017fe63"
+    sha256 arm64_golden_gate: "8e10542f7492f2d48257f94250b6d698075e04c08561dac4fe04cf24f347dfa9"
+    sha256 arm64_tahoe:       "b04abeab4d68b060a544f933c119e4ba835fc0a05076099e62381a85f7aecf72"
+    sha256 arm64_sequoia:     "f1bee84f7ccbcd211d62e31f99fdaa62dd67d17c418429cb3413d9b5acfda653"
+    sha256 arm64_linux:       "5e314bd6e6e99954f01880297ae63e3e231495f3bf17c5dd7fccac4d44c507a1"
+    sha256 x86_64_linux:      "012d0bc139a922237f8d5ba16340bc2f42d830fc4d36ce6a6b39454f6506ef73"
   end
 
   depends_on "openssl@4"
