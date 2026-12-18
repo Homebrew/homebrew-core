@@ -6,12 +6,12 @@ class McpToolbox < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "c97e35292036ee60bc1b5341189d09ed0670643f0c65796ab13fc226fbbde938"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3e2bdebf97b99e2ee5b75bc4b341089907d816695c949ab974fbc20e85db0e46"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c86def3848ca5e1d1f209abf901905e72bc2c9870f22fc0822bac8e22b871e37"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb8bd1d4646afae576defe7b71d45e87b5a9dc2211a1aee8aff1bfaca2400bb0"
-    sha256 cellar: :any,                 arm64_linux:       "3d55dbe8a55e11733a25a6f4830e629f348c78b1979ca4d3afb930671d69b4e7"
-    sha256 cellar: :any,                 x86_64_linux:      "1674970e5d5a85320cc7cde906db5441f58c6f45e4774a7e149ccbb2cc765072"
+    manifest_sha256 "498a53d0e8e68b1cb263755160b0811a603636c002a0829ab0b0c9c51cc35098"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8e1752ee1b21edfd94b2a1a16e735f4ae41fab187f2578e908bbe4885d11dd5a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a12456dc85ce6de04260f93e268620566cf0bcdef15c9c36a1f418df3a36ae76"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "685c858850a74f14e47713007c5e16b372ea3e425b43fb9471acdfe4d31dc7f3"
+    sha256 cellar: :any,                 arm64_linux:       "91f20a37a4727eb40fb9ebcf440feb49b29f536e4473da583a209c910c197d9f"
+    sha256 cellar: :any,                 x86_64_linux:      "ec9ff349c293b8a7f41b324c1ad6eb9e56e64e92bb6166e2167f31d8c799d5ab"
   end
 
   depends_on "go" => :build
