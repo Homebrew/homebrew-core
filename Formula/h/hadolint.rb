@@ -6,12 +6,12 @@ class Hadolint < Formula
   license "GPL-3.0-only"
 
   bottle do
-    manifest_sha256 "2a76217308ff662adbfaf3572a0950d09795402af6833f1f3865b2286d985f31"
-    sha256 cellar: :any, arm64_golden_gate: "9abc5b19ad47c068d4227e801568715f9766ae0535b39556f333e4af461739b5"
-    sha256 cellar: :any, arm64_tahoe:       "87865668240290ad78ea28f1b0be3aae3c13c8d3d7c66f49802780b7024f09dd"
-    sha256 cellar: :any, arm64_sequoia:     "d6fd385a1e72bb501d4f53acc84aec56110d78780332e8aa991e7869e61392c1"
-    sha256 cellar: :any, arm64_linux:       "c9ce142dd1d6cfe60754f4ee4e5cb20eca690b535c7ed5d2bad6d338cb9978cf"
-    sha256 cellar: :any, x86_64_linux:      "30171078895a4c4fc19a16c5652a96cac5404efd5cd390bf4f23f0707abc40ce"
+    manifest_sha256 "96c5fed60ccf4618cae4ae91f711c5f6e0a070475dc8d95cd001ffb3b99d6117"
+    sha256 cellar: :any, arm64_golden_gate: "944c293a6ee2e1d2b391c861639821a67258fc79c0cc5835c34f42d3c54c4378"
+    sha256 cellar: :any, arm64_tahoe:       "910a3245ad8ecf462b6ac7d0cd481b5950574e7925b07568c7d6c16ca12e8608"
+    sha256 cellar: :any, arm64_sequoia:     "345a3f1aabeb48a8e26840b6ba5682e0a02d2d68dd79e44b846417ce2943d681"
+    sha256 cellar: :any, arm64_linux:       "eb08eea7612436c09ba504319ca69932bdfa6ac47d94858ff0a449ee53cb5974"
+    sha256 cellar: :any, x86_64_linux:      "a4e4c24c8cf41a5584c0c5d58fd8a4ee81eb66d73f206cc23783ff8fda824c66"
   end
 
   depends_on "cabal-install" => :build
