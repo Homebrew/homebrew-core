@@ -3,17 +3,17 @@ class Modal < Formula
 
   desc "Client library and CLI for Modal"
   homepage "https://modal.com/"
-  url "https://files.pythonhosted.org/packages/fe/73/093f135f29c9e217c4abaefca8330d08302e4e26936d8e3f864f623b6ddb/modal-1.7.0.tar.gz"
-  sha256 "32f9ebb3b55ff10fca694dc10c5ebebbc83c2cac85248f6042f3987997762e66"
+  url "https://files.pythonhosted.org/packages/61/5e/2bbf74d55f5c08e38209000b4104863dde3c179c640b4e2f907aa02a9b54/modal-1.7.1.tar.gz"
+  sha256 "2d696c92fba64c2fc4becc3bd22a7dcd984751723d1dc3574d81e1b46298856d"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "58d2a9ce2525b89233c3afa439b97a00db2da0a3bde7881c00a9cd802c9f507d"
-    sha256 cellar: :any, arm64_golden_gate: "708e207969eea7cc1f2c308e9c7f9f02424581e1071577e908dd221268f0546d"
-    sha256 cellar: :any, arm64_tahoe:       "6ff55dea4c489c9e9e7de12cdce5f685e8654de995af1f8de12b782f020c70b9"
-    sha256 cellar: :any, arm64_sequoia:     "9053dcb36a74fea8db44b0923ad256ff0634498b3c927b685c6ae4b8fd5356c4"
-    sha256 cellar: :any, arm64_linux:       "d560b376fedc082f6fef9063ad6ef2dd686f2bd30d42fa9cd0f0503656b91f4d"
-    sha256 cellar: :any, x86_64_linux:      "a1246d9ef844e3d439c46bbb3cdc5813547009df07f6cecbcdc15f67c460d5c1"
+    manifest_sha256 "edcba8aa197cef5f3d727a77e3add832e3ffa8a208a573ed97b3b2d24e66a747"
+    sha256 cellar: :any, arm64_golden_gate: "74b528be8821d22c737150dbd95b65764485726d941abe7e10c12ccd1e93c200"
+    sha256 cellar: :any, arm64_tahoe:       "5650dac8e62b47e4f0aab6d5b8aec2f6a8e5ee6f846ab9661174e9389644e858"
+    sha256 cellar: :any, arm64_sequoia:     "4a96cd2e85ea7f3a10f5e01513b6e4b1a5c831193e9788a8697b0941ac70bd93"
+    sha256 cellar: :any, arm64_linux:       "a8745148061dc4f225a9f0acc4b32f46897dc113b53b0fd103d35e29d8d37a86"
+    sha256 cellar: :any, x86_64_linux:      "c484800fd103301530544654679f883cf7d3b81a026a75741c7c1f69f3c646fd"
   end
 
   depends_on "rust" => :build # for `cbor2`
@@ -83,13 +83,13 @@ class Modal < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -98,8 +98,8 @@ class Modal < Formula
   end
 
   resource "multidict" do
-    url "https://files.pythonhosted.org/packages/7b/6b/29ef8e752f5854dcc267ded0652c475bec99b86f255957a0d4fcad657b18/multidict-7.2.1.tar.gz"
-    sha256 "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+    url "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz"
+    sha256 "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
   end
 
   resource "propcache" do
@@ -108,8 +108,8 @@ class Modal < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "pygments" do
@@ -127,19 +127,9 @@ class Modal < Formula
     sha256 "6d86ba0fb797cc3cb7637f97cf9472a3ed20e50e85130b44c3292b43e2389b90"
   end
 
-  resource "toml" do
-    url "https://files.pythonhosted.org/packages/be/ba/1f744cdc819428fc6b5084ec34d9b30660f6f9daaf70eead706e3203ec3c/toml-0.10.2.tar.gz"
-    sha256 "b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f"
-  end
-
   resource "types-certifi" do
     url "https://files.pythonhosted.org/packages/52/68/943c3aeaf14624712a0357c4a67814dba5cea36d194f5c764dad7959a00c/types-certifi-2021.10.8.3.tar.gz"
     sha256 "72cf7798d165bc0b76e1c10dd1ea3097c7063c42c21d664523b928e88b554a4f"
-  end
-
-  resource "types-toml" do
-    url "https://files.pythonhosted.org/packages/4b/11/6ece999e91f2ccb848ab4420f3f4816e78ac0541f739e6864affdaaa5737/types_toml-0.10.8.20260518.tar.gz"
-    sha256 "80e10facd24fdeda9d5c672187d72be3ac284843788d67f5aae59e3e016db6fe"
   end
 
   resource "typing-extensions" do
