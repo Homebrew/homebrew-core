@@ -1,8 +1,8 @@
 class Infracost < Formula
   desc "Cost estimates for Terraform, Terragrunt, and CloudFormation"
   homepage "https://www.infracost.io/docs/"
-  url "https://github.com/infracost/cli/archive/refs/tags/v2.24.0.tar.gz"
-  sha256 "878f6e17398756f2292827a48bbfdf7eefd6b631c8bb7fc2ab2c370a13ca7864"
+  url "https://github.com/infracost/cli/archive/refs/tags/v2.25.0.tar.gz"
+  sha256 "baf3afa108b95187ffa0bc38d4758f540fd05e9d48a9809d60f5179d90c1b8d5"
   license "Apache-2.0"
   head "https://github.com/infracost/cli.git", branch: "main"
 
