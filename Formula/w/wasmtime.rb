@@ -2,8 +2,8 @@ class Wasmtime < Formula
   desc "Standalone JIT-style runtime for WebAssembly, using Cranelift"
   homepage "https://wasmtime.dev/"
   url "https://github.com/bytecodealliance/wasmtime.git",
-      tag:      "v51.0.1",
-      revision: "af889753ac9218cb98eb0ed3ffd5e26ee8650c3e"
+      tag:      "v51.0.2",
+      revision: "64d947f7a7e9d4f7e57514242653738f63d19dce"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
   head "https://github.com/bytecodealliance/wasmtime.git", branch: "main"
@@ -17,12 +17,12 @@ class Wasmtime < Formula
   end
 
   bottle do
-    manifest_sha256 "762e31641de9c61b77227307737a4bd89c6adb0cf742c90f181aeb9b8315c4c9"
-    sha256 cellar: :any, arm64_golden_gate: "a38bed210033e3a45365e837a11e01a2e8b7e7e9cc6fa732feb2fbe31381f2b9"
-    sha256 cellar: :any, arm64_tahoe:       "5f6181d0339e24fb79ede5f5d5f81e201ec6ab5a9f07897c9ab65fea4b27d298"
-    sha256 cellar: :any, arm64_sequoia:     "232cec6db30801622b6341aa7073b0ae541642f83911156a05cde6f9fb23a39e"
-    sha256 cellar: :any, arm64_linux:       "6d25f85bc534bbc735ffee3d89b1bd6bf04baaef24875f51316fca1e8ae11437"
-    sha256 cellar: :any, x86_64_linux:      "20a847ba8fc79bee0f4bd4320dfd8060df4f3cae41e413353dcfec7c0cdd6e0b"
+    manifest_sha256 "52058ac38a6c3517e786d2ad69ce3e721ff51cb49cdeddda9a98ca8a88f1c536"
+    sha256 cellar: :any, arm64_golden_gate: "44949cacfbe14960d0311e1d7ebf0fd6f2c1dcac33fa098194944c313746d1c2"
+    sha256 cellar: :any, arm64_tahoe:       "ffd07f4a0e63eb3967fd5c0057b35a82d4ff42a889780c4c84fffb7e0e4ac966"
+    sha256 cellar: :any, arm64_sequoia:     "00fd902ca6f8c3461bda35f09dff5ffd8efe9332f16c10609ff58619f9f5a7f5"
+    sha256 cellar: :any, arm64_linux:       "9a13fc474a57ce73861c6de9cc900ccabbed6413ab7708ca065719a49470c015"
+    sha256 cellar: :any, x86_64_linux:      "b30543f6d908f04d36f7ce0cc428ed384193d0354beee8a09329308991b00328"
   end
 
   depends_on "cmake" => :build
