@@ -1,8 +1,8 @@
 class Uv < Formula
   desc "Extremely fast Python package installer and resolver, written in Rust"
   homepage "https://docs.astral.sh/uv/"
-  url "https://github.com/astral-sh/uv/archive/refs/tags/0.13.17.tar.gz"
-  sha256 "7571ba3b4ff03a0151f543f2f5ec3de24c4895c117724b55f909a9be6293016b"
+  url "https://github.com/astral-sh/uv/archive/refs/tags/0.14.0.tar.gz"
+  sha256 "7104c5c72c4d820f0f17827185eeae6e49130c734ee216d57f9dac8366ec0d45"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/astral-sh/uv.git", branch: "main"
