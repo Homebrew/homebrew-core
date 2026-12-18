@@ -7,12 +7,12 @@ class OsvScanner < Formula
   head "https://github.com/google/osv-scanner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ab5583dd55c407efa02600e87649d875e2d526db1d97aa649fb6ebf9b7b2ef4d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "16c47f14fb532822191c9d5bee870101928273fbab88e190340c96b340ab355e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d0d61874effbde485f5b4bda0481e1707237ec788a80e431314a843b0e358e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95d9a9295755a8d067a0bf0d2cf164e54ba8f08b40bdefa0169da150e641e94b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb55208b8bdf7b9f7d4ea00cb79e7a708b67e404b657bc2900aba8b8600188ec"
-    sha256 cellar: :any,                 x86_64_linux:      "5d22c06e81022d2adf7450ec7931a410e4697a70765bb5c7323228782192d3a2"
+    manifest_sha256 "c689212ee75b9a0a35d6972c44779b2adba285ccf07caeec88c301dc4f30b392"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21273d70fae7fb45f24453fc7e3536b41ca6fd46d6b055e001e7ae851168f9b3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24c75c0ddeebe4fc040fc01029158be143b18e96e8c177ef49a99539021a5413"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a186cd6c008a872fead00a6cb06be8088999444e9115ab8a78ee27879148d836"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fa95cdf95a04e0037cec64d6851331bea7c89a3e92b9bab7d684abbee2a6efd3"
+    sha256 cellar: :any,                 x86_64_linux:      "a22efa84c9a13b1d65215e8cf615197767338b960f9e86ad8dcb11579fa4c353"
   end
 
   depends_on "go" => :build
