@@ -6,7 +6,7 @@ class MlxLm < Formula
   url "https://files.pythonhosted.org/packages/e1/46/eff1c17019b82912020d4d716527e6fcf4ac392b55cddef03eeb60566ab4/mlx_lm-0.32.2.tar.gz"
   sha256 "1af8a92f6a141c3e2bf5b0369ac4464203a8e2189c47b9e40d3e921e5b3a1fe9"
   license "MIT"
-  revision 2
+  revision 3
   head "https://github.com/ml-explore/mlx-lm.git", branch: "main"
 
   bottle do
