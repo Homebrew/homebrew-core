@@ -3,8 +3,8 @@ class Awscli < Formula
 
   desc "Official Amazon AWS command-line interface"
   homepage "https://aws.amazon.com/cli/"
-  url "https://github.com/aws/aws-cli/archive/refs/tags/2.44.3.tar.gz"
-  sha256 "31e2eca34a4d173be34446e494c196c98bb1dec10ce9c5185772d95230c48e3a"
+  url "https://github.com/aws/aws-cli/archive/refs/tags/2.44.4.tar.gz"
+  sha256 "4f644c5c6afbeef6134fcfdaa3eae54cd2f8b404e2b746ad9392cf1e6f9127d3"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/aws/aws-cli.git", branch: "v2"
