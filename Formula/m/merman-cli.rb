@@ -1,8 +1,8 @@
 class MermanCli < Formula
   desc "Mermaid.js, but headless, in Rust"
   homepage "https://frankorz.com/merman/"
-  url "https://github.com/Latias94/merman/archive/refs/tags/v0.12.5.tar.gz"
-  sha256 "274925e8577fb6540647851b600e74ce89049f0ca062f14fcdf7281ff93be7dd"
+  url "https://github.com/Latias94/merman/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "2eea75e3ac54577a36a07a019c11e2cdf0d7ab4a5acc47714a76bf91321a1df2"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
@@ -23,7 +23,7 @@ class MermanCli < Formula
   end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/merman-cli")
+    system "cargo", "install", *std_cargo_args(path: "crates/merman-cli", features: %w[math network-icons])
 
     generate_completions_from_executable(bin/"merman-cli", "completion", shells: [:bash, :zsh, :fish, :pwsh])
     man1.install Dir["crates/merman-cli/assets/man/*.1"]
