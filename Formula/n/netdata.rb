@@ -4,6 +4,7 @@ class Netdata < Formula
   url "https://github.com/netdata/netdata/releases/download/v2.13.1/netdata-v2.13.1.tar.gz"
   sha256 "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -36,6 +37,7 @@ class Netdata < Formula
   depends_on "pcre2"
   depends_on "protobuf"
   depends_on "snappy"
+  depends_on "sqlite" # macOS sqlite fails on sqlite3_hard_heap_limit64
   depends_on "zstd"
 
   uses_from_macos "curl"
@@ -52,7 +54,23 @@ class Netdata < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Backport support for system sqlite
+  patch do
+    url "https://github.com/netdata/netdata/commit/f6debbc6bfa6bd7b45659ca824e729e399be7777.patch?full_index=1"
+    sha256 "003f42d9bb647b3261a87e60749147b2e98b5a9a165afdff6644a1e85eff01fb"
+    type :backport
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", "--locked", "--manifest-path", "src/crates/Cargo.toml"
+    system "go", "mod", "download", "-C", "src/go"
+    system "go", "mod", "download", "-C", "src/web/mcp/bridges/stdio-golang"
+  end
+
   def install
+    ENV["CARGO_NET_OFFLINE"] = "true"
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
 
@@ -83,8 +101,13 @@ class Netdata < Formula
     inreplace "packaging/cmake/Modules/NetdataTopologyIPIntel.cmake",
               'elseif(NETDATA_PACKAGE_KIND MATCHES "^(deb|rpm)$")', "elseif(FALSE)"
 
+    # Dashboard is non-free NCUL1 license, https://github.com/netdata/netdata/issues/16035
     args = %w[
       -DNETDATA_PACKAGE_KIND=deb
+      -DENABLE_BUNDLED_SQLITE=OFF
+      -DENABLE_DASHBOARD=OFF
+      -DENABLE_LIBBACKTRACE=OFF
+      -DENABLE_PLUGIN_EBPF=OFF
       -DENABLE_PLUGIN_NFACCT=OFF
       -DENABLE_PLUGIN_XENSTAT=OFF
     ]
@@ -103,6 +126,10 @@ class Netdata < Formula
     (var/"lib/netdata/lock").mkpath
     (var/"log/netdata").mkpath
     (var/"netdata").mkpath
+  end
+
+  def caveats
+    "The dashboard is not included as it does not meet https://docs.brew.sh/Licence-Guidelines"
   end
 
   service do
