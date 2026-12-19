@@ -1,8 +1,8 @@
 class AliyunCli < Formula
   desc "Universal Command-Line Interface for Alibaba Cloud"
   homepage "https://github.com/aliyun/aliyun-cli"
-  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.6.8.tar.gz"
-  sha256 "4aec15a19f0ef5c255523ad909242715fabc9489048bf9bc8d73632410b0b34d"
+  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.7.0.tar.gz"
+  sha256 "4786b4879c27af278794042362f8ca4c9574b6e256dbad21aec4612ff46ae9b1"
   license "Apache-2.0"
   head "https://github.com/aliyun/aliyun-cli.git", branch: "master"
 
