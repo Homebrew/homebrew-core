@@ -5,6 +5,7 @@ class Wireshark < Formula
   mirror "https://1.eu.dl.wireshark.org/src/all-versions/wireshark-5.0.1.tar.xz"
   sha256 "5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
   head "https://gitlab.com/wireshark/wireshark.git", branch: "master"
 
@@ -74,6 +75,7 @@ class Wireshark < Formula
       -DBUILD_wireshark=OFF
       -DBUILD_logray=OFF
       -DENABLE_APPLICATION_BUNDLE=OFF
+      -DENABLE_SEPARATE_PROJECT_NAME=ON
       -DCMAKE_INSTALL_RPATH=#{rpath};#{extcap_rpath}
       -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{codecs_rpath}
     ]
