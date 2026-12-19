@@ -1,8 +1,8 @@
 class CodeCli < Formula
   desc "Command-line interface built-in Visual Studio Code"
   homepage "https://code.visualstudio.com"
-  url "https://github.com/microsoft/vscode/archive/refs/tags/1.151.0.tar.gz"
-  sha256 "18e6f578b9aa6f225dd84fdba87ce6b021ce439226c3d7c7fb4de4a5a2f866ba"
+  url "https://github.com/microsoft/vscode/archive/refs/tags/1.151.1.tar.gz"
+  sha256 "065cb1bae23dc8e36a2d3fa00470ed065956768801f1edb816d2ce00c971e33f"
   license "MIT"
   head "https://github.com/microsoft/vscode.git", branch: "main"
 
