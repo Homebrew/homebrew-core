@@ -1,8 +1,8 @@
 class Jcode < Formula
   desc "AI coding agent harness for the terminal"
   homepage "https://jcode.sh"
-  url "https://github.com/1jehuang/jcode/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "ac718e8a619c3ca2c7ec6a063f9b2f3f3ccf1f9de1dfb070be335c51f556ccbe"
+  url "https://github.com/1jehuang/jcode/archive/refs/tags/v1.11.2.tar.gz"
+  sha256 "713942b1749ab3cad7c84485e46560a3c4db113ad56001f583b811a79fcf195b"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
@@ -14,12 +14,12 @@ class Jcode < Formula
   end
 
   bottle do
-    manifest_sha256 "b7a2511bbc3928ee22c0d336ffe0a9ab1964a0ecb091cdbd48d38d17dc72089c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8e09d9c093b585149148bfd28e69d700171d89f448b1edc37e83ef756a29f20c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e05e82eb69573d6008908780a2a6d25e0448fde009ab747a091937439932920f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c2fe8f231df0c5c1710deadfe79a343bb8e1b5aa442dbe9f5b28fa13e5e2e0b"
-    sha256 cellar: :any,                 arm64_linux:       "58b047d4044bb3439b1523911ac236a25a37d6aa48fc7add5dbcbfa3d9a5391d"
-    sha256 cellar: :any,                 x86_64_linux:      "fa84aeb071acb606309acef6572a0f6529c0f6bade503164d217d2b596053482"
+    manifest_sha256 "477e255bf765536e7c235b8f7f7135451ae47266fd5b15db5a6281e8ed735c92"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c5f1b063695ea61e93c93aa3a25fbb8e47f1d0bc18b38c180b9753b3c29e5b0d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53b9ecbc248ae99dd3d51788b45b277874e1439b07a83ad4414678ffe6966163"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "687aff082fc186c2b2a8940d3302f45606b9ae4d713659d2e206bb5868d3ad59"
+    sha256 cellar: :any,                 arm64_linux:       "2072a789a4fbf9aabff3eafe6e1ffaa701d57a593b8f8ed64daa3baa37d41543"
+    sha256 cellar: :any,                 x86_64_linux:      "da212147959cdb34a1255bc9bb547468ad233affd88af7998c7e2a29046b99c0"
   end
 
   depends_on "cmake" => :build
