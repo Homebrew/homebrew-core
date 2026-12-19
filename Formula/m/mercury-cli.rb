@@ -1,17 +1,17 @@
 class MercuryCli < Formula
   desc "CLI interface for Mercury banking"
   homepage "https://github.com/MercuryTechnologies/mercury-cli"
-  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.17.0.tar.gz"
-  sha256 "f8e5c9df4eff99b92549871d90e23df74a7d6824785c65f51d78ef4ab2de2136"
+  url "https://github.com/MercuryTechnologies/mercury-cli/archive/refs/tags/v0.18.0.tar.gz"
+  sha256 "785497f62727e552921eba4fe7346f87b244b990312888aa0b03c2308cde1b06"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "89291b369eb64b47141a6f7ce432d107a12d946a577ac8de4c3b19cb6f7a366e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed788f7a72e588f27c1c1e968dc46924b8b9710c6c8ee380069f100d301f858f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed788f7a72e588f27c1c1e968dc46924b8b9710c6c8ee380069f100d301f858f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed788f7a72e588f27c1c1e968dc46924b8b9710c6c8ee380069f100d301f858f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4a8b646711ef8d901c9fb412a7d922e0d5f122fa213c8dbb673b98e32bbfcade"
-    sha256 cellar: :any,                 x86_64_linux:      "14064afab9e502ef8e2c215134cbdd01a2a128314f5f1331895b19b325f0a8bc"
+    manifest_sha256 "7c379e38f66fc0d176b808fd7e529272725a68b9652f2bc707ab8f5e6cdc7162"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a54d1296eba3c4548de2f8f01dd9092670a4019debf706405048d4a5f557586f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a54d1296eba3c4548de2f8f01dd9092670a4019debf706405048d4a5f557586f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a54d1296eba3c4548de2f8f01dd9092670a4019debf706405048d4a5f557586f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7d45b3e3636b39f337dbff3ecf9289198825faeaf45e82ae5273cb42ced51e21"
+    sha256 cellar: :any,                 x86_64_linux:      "7ffcc5e3e3d22779763f699579db8e3b96c13cd656590b013e50c283f3018094"
   end
 
   depends_on "go" => :build
