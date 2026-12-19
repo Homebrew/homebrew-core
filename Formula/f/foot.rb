@@ -1,14 +1,14 @@
 class Foot < Formula
   desc "Fast, lightweight and minimalistic Wayland terminal emulator"
   homepage "https://codeberg.org/dnkl/foot"
-  url "https://codeberg.org/dnkl/foot/releases/download/1.28.0/foot-1.28.0.tar.gz"
-  sha256 "ee73c292a4b457004b38c2df178eac025ab0b849fdd9e13253c1f8b5cf110710"
+  url "https://codeberg.org/dnkl/foot/releases/download/1.29.0/foot-1.29.0.tar.gz"
+  sha256 "492c4017de59ccd6a49601e4b706274d24359a8e7b9afe3d70a0ec089f9b2fa0"
   license "MIT"
 
   bottle do
-    manifest_sha256 "3c8f5059de789c922930cc099e9f2f9de1708e23df758dee524535dc78430b1a"
-    sha256 cellar: :any, arm64_linux:  "71c4df04a0e31846d7e9a9cba3acdb91aaa6f92e53c4452e78727f12b0a6d5cb"
-    sha256 cellar: :any, x86_64_linux: "4d702336db3b0885ea84b20f2f2c5d8875d6b0f815231fef460f00e988cd4d8f"
+    manifest_sha256 "1a0a5726bbfe0e78e323b40a016986b5415506623a46e22fbf8d376a624cc72b"
+    sha256 cellar: :any, arm64_linux:  "80e406ccfaa7a7591494d811bfbb992834a2fabbf2d505ecbc0147907f725eaa"
+    sha256 cellar: :any, x86_64_linux: "309353ab1f3a84382efe7ffcbd7350f5de68689f36fa046f5cc5675931256c12"
   end
 
   depends_on "cmake" => :build
