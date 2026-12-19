@@ -5,6 +5,7 @@ class PandocCrossref < Formula
   version "0.3.26b"
   sha256 "c4f3cba662ab5e66a0f3081ac88ecc03b4eda9e2319a4afda1a77fae20392b47"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
@@ -26,6 +27,14 @@ class PandocCrossref < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Support pandoc 3.15
+  patch do
+    url "https://github.com/lierdakil/pandoc-crossref/commit/4f431d2578a8b7cba649d6bdc00ede6ad040ebe0.patch?full_index=1"
+    sha256 "43d8e5d791bdecf5b309e89b00812a954cb644cbb1835de1d4584048be20890b"
+    type :unofficial
+    resolves "https://github.com/lierdakil/pandoc-crossref/pull/522"
   end
 
   deny_network_access!
