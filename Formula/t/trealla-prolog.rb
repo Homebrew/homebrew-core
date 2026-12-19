@@ -1,8 +1,8 @@
 class TreallaProlog < Formula
   desc "Compact and efficient ISO Prolog interpreter written in plain old C"
   homepage "https://github.com/trealla-prolog/trealla-prolog"
-  url "https://github.com/trealla-prolog/trealla-prolog/archive/refs/tags/v4.1.31.tar.gz"
-  sha256 "a406f3c6e174b852ee9e89c823520ce6e3fd3c7eed12837e70d3013ec82c92e2"
+  url "https://github.com/trealla-prolog/trealla-prolog/archive/refs/tags/v4.1.35.tar.gz"
+  sha256 "807c4098cd673ea0c0163a4b43e6c23a753d859b3e49fb84848c4f456897315c"
   license "MIT"
   head "https://github.com/trealla-prolog/trealla-prolog.git", branch: "main"
 
