@@ -8,12 +8,12 @@ class Tracy < Formula
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "e3601242a17ae8121562f03fb4d7920f55e6ea0acafd1989c1872472886a05ed"
-    sha256 cellar: :any, arm64_golden_gate: "6163cb10b3d30890fdfcb096ebe2a4994ffe936eecb4b0716365bf1331f13141"
-    sha256 cellar: :any, arm64_tahoe:       "a5dde636b3875485e2f329105a90682420d68643979da705226661dfe9579895"
-    sha256 cellar: :any, arm64_sequoia:     "ec2b049029e222e2518e17d00c1b53c8121aa2aed68adb32c88bf8b3cd45ff78"
-    sha256 cellar: :any, arm64_linux:       "7dc720e12f049686f0e10ef86b70bdecfa0e8599419320c82d9ae9a72c84514c"
-    sha256 cellar: :any, x86_64_linux:      "b99ed1057fb77eec27b71eb2324fa3eaaef0da96b83983c2fef0a3a3fefe8ffe"
+    manifest_sha256 "f523190f97f4d771c8ac557b82a17bc08025f90cdd4d14ca09ae44bffb325e2c"
+    sha256 cellar: :any, arm64_golden_gate: "d917a279e73f60b703da0fd11a70f37896597d35d9fd2132436e0f4fe2ab5eb8"
+    sha256 cellar: :any, arm64_tahoe:       "68bc464c3726d7fe6b43824d140f5a4d239dce4bd3f4242b9e61d43b0e6aff33"
+    sha256 cellar: :any, arm64_sequoia:     "0d3522e37c09f21b785fea5c02a4fa61589f1fab757583242a91af3b64fb8de2"
+    sha256 cellar: :any, arm64_linux:       "b6c499e7d1dea9c2da331b53bce726718a3899636a58fb418a3d7b291c26ec6d"
+    sha256 cellar: :any, x86_64_linux:      "c31ac87edc83c2a28917b9980b464c5191b96d547df9538ad69d8808e3997415"
   end
 
   depends_on "cmake" => :build
