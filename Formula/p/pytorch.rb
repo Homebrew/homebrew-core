@@ -14,12 +14,12 @@ class Pytorch < Formula
   end
 
   bottle do
-    manifest_sha256 "5855d014f50287179adb5d08e45e07ce019b5170495fca926bb0315daeb336b0"
-    sha256 cellar: :any, arm64_golden_gate: "3d08e6012ce0b75b3f0cd48169641297f3008105117164d9466c4b3f6a900651"
-    sha256 cellar: :any, arm64_tahoe:       "d04735bfa905b2a6016c84df5c2b355e19549bc2310e1eb7a3f816373e54c605"
-    sha256 cellar: :any, arm64_sequoia:     "034a11c591cd1ae53f9d7a9b0ab04af155f8754dc25bf91569fcb0fe469bfed0"
-    sha256 cellar: :any, arm64_linux:       "dbf41ac5e69e0531e10579e3b107140c206c8c7280fe82d94356f11fa015942d"
-    sha256 cellar: :any, x86_64_linux:      "648dabdfe54f854f365a8b9ecf5920c26dc31302ea57e951ca9120c08b65c734"
+    manifest_sha256 "72e42196edd75803a9d363d4fde090df172cdb915f1274e59dba431146a12ee7"
+    sha256 cellar: :any, arm64_golden_gate: "a0d426ddfed00c95848a4b152a8f8507677a63ff99aee1d3aad356a079538385"
+    sha256 cellar: :any, arm64_tahoe:       "4bc4c5db5055ed6e3aed54f57cf39b2621c2df6011a71940732759ff21e0e655"
+    sha256 cellar: :any, arm64_sequoia:     "e998d0234ea62e778c96fe835ac0afa7114f28b9d4a7657bcab984dbc2127a36"
+    sha256 cellar: :any, arm64_linux:       "7b7950ce6edccf4f9e1e51f78f4b618fa0353e000d629ef9214d85a7e570c2b8"
+    sha256 cellar: :any, x86_64_linux:      "6ef6781fcb75ac656bdbda7092321222c9669107f8824faf1d10e63fc22dcf99"
   end
 
   depends_on "cmake" => :build
