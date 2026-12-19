@@ -6,8 +6,8 @@ class H2 < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "bf586c1c75891bacbb7a68445ca66a12d749257293c87495fdbc5b116892c27c"
-    sha256 cellar: :any_skip_relocation, all: "c311538a50ec4b368318f006d38da2e05ebc07676cc48602afaff7e96563e52d"
+    manifest_sha256 "9b1695a51df69db8e2a2a200e2f74a5a575363cca977ce811e070a4d8ebd341b"
+    sha256 cellar: :any_skip_relocation, all: "0c0bc3be554cc824cf2cbb5cefb323481a2ab2e54b652c8e49d44e4dda57e502"
   end
 
   depends_on "openjdk"
