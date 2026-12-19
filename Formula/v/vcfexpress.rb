@@ -1,8 +1,8 @@
 class Vcfexpress < Formula
   desc "Filter and format VCF/BCF files with Lua expressions"
   homepage "https://github.com/brentp/vcfexpress"
-  url "https://github.com/brentp/vcfexpress/archive/refs/tags/v0.3.8.tar.gz"
-  sha256 "c1f7e1c15a73f3e1718f9d2c49aef7feb0c8ac7a5db3df7c3d8ce2ce84e54b8c"
+  url "https://github.com/brentp/vcfexpress/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "02b6a9beeac746328f5f08176a4ebe26feca57c10503a5a22f112663a6c0d0b1"
   license "MIT"
   head "https://github.com/brentp/vcfexpress.git", branch: "main"
 
