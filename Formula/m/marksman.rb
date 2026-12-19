@@ -1,8 +1,8 @@
 class Marksman < Formula
   desc "Language Server Protocol for Markdown"
   homepage "https://github.com/artempyanykh/marksman"
-  url "https://github.com/artempyanykh/marksman/archive/refs/tags/2026-02-08.tar.gz"
-  sha256 "a3ba5f8ef5be5d7ede2ec5ae9f303d2d776f476734ff66254be8e6df0e0f090e"
+  url "https://github.com/artempyanykh/marksman/archive/refs/tags/2026-12-18.tar.gz"
+  sha256 "234d1fff8744a552c91bd1de3f4bb7ed06fb01af7e5396e5531e6aae71210c83"
   license "MIT"
   head "https://github.com/artempyanykh/marksman.git", branch: "main"
 
@@ -18,11 +18,7 @@ class Marksman < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "9d7dc81a783f1866894aaaa40d440034da2230c09389c74a4411697ea9293990"
   end
 
-  # Aligned to .NET dependency. Can remove if updated to latest .NET
-  deprecate! date: "2026-11-10", because: "needs end-of-life .NET 9"
-  disable! date: "2027-11-10", because: "needs end-of-life .NET 9"
-
-  depends_on "dotnet@9" # https://github.com/artempyanykh/marksman/pull/446
+  depends_on "dotnet@10"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -37,7 +33,7 @@ class Marksman < Formula
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "true"
 
-    dotnet = Formula["dotnet@9"]
+    dotnet = Formula["dotnet@10"]
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
