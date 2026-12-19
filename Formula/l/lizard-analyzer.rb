@@ -3,17 +3,17 @@ class LizardAnalyzer < Formula
 
   desc "Extensible Cyclomatic Complexity Analyzer"
   homepage "https://github.com/terryyin/lizard"
-  url "https://files.pythonhosted.org/packages/72/b1/47a2a3ca5aa0d57e8affeafaef79827e971dc448fb2b40b55708c81ebf62/lizard-1.26.1.tar.gz"
-  sha256 "9a4d7372faa12dbe725cfb6dcadf9bed4916f9176a154b285917713012ac35c3"
+  url "https://files.pythonhosted.org/packages/eb/b8/6ec0dedb2db677b7457d6503b57883da1056f79714e4c36822053c147f5c/lizard-1.26.2.tar.gz"
+  sha256 "1ad9ea298b72957748e9bd866acabbe96a39341f16b60f3bcba71d8269777cc7"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a6cb925156202ff2332ee0c3882983dadc129673dc028cceea4e0a2fac5266ab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "560b869733a216747c372c4ce5723a318fe4d8fd1b97e543c345cd5706341e57"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c3f5be283c5363c35c66a676599f5137b331ddee20c08f96427260d30310cd76"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e67b8fd450751c887db1127355a806aa5cf1b2afb7c912f2d66e9724f2d7fce9"
-    sha256 cellar: :any,                 arm64_linux:       "84f9e39ac0db7e8344be5cac7ebba5a89f6f8254bf255668b109dc78f87bdab2"
-    sha256 cellar: :any,                 x86_64_linux:      "c2348caf4e9adda48438dbe40b270bb584f8f9d90662744b8c02934363f9ca31"
+    manifest_sha256 "de943c212c538e99f3f399d697c57aa58c6a0ba032b44e2eab6b83645d02839b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "47b36b848d6a58df9407651927299dc644586ed2edf860bd513b1f7ae0b83da8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b28db89180f8c454521320b262801861418a26ec220a7c2673fa9e36a5b8fc62"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "117d9f4a69a05e409e4311ef63ff37165f63e5055cf28080aec7e352370cc6ec"
+    sha256 cellar: :any,                 arm64_linux:       "8b0c364e24a23685f35d157687159d4813177a00238d844db9bb5a37598f7a1a"
+    sha256 cellar: :any,                 x86_64_linux:      "c380abf944146d0dff636d0f24411fc458de8b323505e491afd29ee8e7c5773e"
   end
 
   depends_on "python@3.15"
