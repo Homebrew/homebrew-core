@@ -10,11 +10,10 @@
 class Mutt < Formula
   desc "Mongrel of mail user agents (part elm, pine, mush, mh, etc.)"
   homepage "http://www.mutt.org/"
-  url "https://ftp.osuosl.org/pub/mutt/mutt-2.4.3.tar.gz"
-  mirror "http://ftp.mutt.org/pub/mutt/mutt-2.4.3.tar.gz"
-  sha256 "ce9154e3afede622d98b90a22c87d06f32051c930a9afb2b7ef41656c4dbc948"
+  url "https://ftp.osuosl.org/pub/mutt/mutt-2.5.0.tar.gz"
+  mirror "http://ftp.mutt.org/pub/mutt/mutt-2.5.0.tar.gz"
+  sha256 "79f6570357a8b9c85360e60c7729e7df271916781a4f3eb53b01b644dc4faa09"
   license "GPL-2.0-or-later"
-  revision 1
 
   livecheck do
     url "http://www.mutt.org/download.html"
