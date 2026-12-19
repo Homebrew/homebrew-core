@@ -43,6 +43,8 @@ class Sysprof < Formula
   depends_on "polkit"
   depends_on "systemd"
 
+  deny_network_access!
+
   def install
     ENV.prepend_path "XDG_DATA_DIRS", HOMEBREW_PREFIX/"share"
     ENV["DESTDIR"] = "/"
