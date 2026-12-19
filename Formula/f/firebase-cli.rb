@@ -6,12 +6,12 @@ class FirebaseCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "f674d87ef3e1b998d348fd4b6b0fdca93c963b8fee3b477dd47686e7b636f919"
-    sha256 cellar: :any, arm64_golden_gate: "391a897be9464bb4a0fac632aec6e361eabde3f7220873d9f581e623d2b57665"
-    sha256 cellar: :any, arm64_tahoe:       "391a897be9464bb4a0fac632aec6e361eabde3f7220873d9f581e623d2b57665"
-    sha256 cellar: :any, arm64_sequoia:     "391a897be9464bb4a0fac632aec6e361eabde3f7220873d9f581e623d2b57665"
-    sha256 cellar: :any, arm64_linux:       "9010e66c9edfc26879840aa9b70aefffb0b706fe7ab3774299f44ef5122bfbce"
-    sha256 cellar: :any, x86_64_linux:      "202bcfe8a8cd9c4d0a5f3f0da46c151469106f00b2eaf52c07b90aa55cbc6958"
+    manifest_sha256 "c1966ed535d29dac1bdee41320586f281763248c3f61a3971cc8d85749834a48"
+    sha256 cellar: :any, arm64_golden_gate: "2ffaad2ee20504bb94afec3ad7233334920d2079ad58774ec04fe530265ecc56"
+    sha256 cellar: :any, arm64_tahoe:       "2ffaad2ee20504bb94afec3ad7233334920d2079ad58774ec04fe530265ecc56"
+    sha256 cellar: :any, arm64_sequoia:     "e4c5daf9d44c27f6c36dc68a5dda3ca326c91edae6762e31653604f65b6364aa"
+    sha256 cellar: :any, arm64_linux:       "143d121100285a2617f6490c43aa48deec6722bbc1988ba9224ff318f9bc62a8"
+    sha256 cellar: :any, x86_64_linux:      "02dd00c3371e98d10a59e903fa90f132e27bf04e4d1d8bcf86d89a9861683192"
   end
 
   depends_on "node"
