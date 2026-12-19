@@ -29,6 +29,9 @@ class Newlisp < Formula
 
   depends_on "readline"
 
+  # `make check` runs a server that needs to bind to port
+  allow_network_access! :build
+
   def install
     # Required to use our configuration
     ENV.append_to_cflags "-DNEWCONFIG -c"
