@@ -5,6 +5,7 @@ class Powershell < Formula
       tag:      "v7.7.1",
       revision: "abbce1456961d285e94183bc2e0a243a5cf3fa79"
   license "MIT"
+  compatibility_version 1
 
   livecheck do
     url :stable
