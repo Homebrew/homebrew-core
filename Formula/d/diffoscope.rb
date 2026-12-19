@@ -3,17 +3,17 @@ class Diffoscope < Formula
 
   desc "In-depth comparison of files, archives, and directories"
   homepage "https://diffoscope.org"
-  url "https://files.pythonhosted.org/packages/3b/65/433c68fed941af4c40a60bf01ff60c6ffd827241dd077de27824409f565c/diffoscope-342.tar.gz"
-  sha256 "46eff3ae757d6eaae79c88d64db67796cdbb094dca0b516dc93972f0a0d924c1"
+  url "https://files.pythonhosted.org/packages/de/ee/6e475340059cbe5fb20608935ecac421999c316ef940b57f4bfb777ebac3/diffoscope-343.tar.gz"
+  sha256 "0def06f8082d945c3247dff9bffda592e1c754dbda4ed4e40090aa6be6afcddd"
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "f46bd62c93df993c2c33b4170485d767a0cb49b95196639446f30e80aa0fbfd9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbdee6e57947f9e31c9dafd3253acfc3a4bd57db4cab5123f39b84c024c4564e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cbdee6e57947f9e31c9dafd3253acfc3a4bd57db4cab5123f39b84c024c4564e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbdee6e57947f9e31c9dafd3253acfc3a4bd57db4cab5123f39b84c024c4564e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5d4605f19dcba6a559f42dd667e6a530fcfebbdedb0d2ec242fb4bc18f6ce79a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "19bbe43b8836a0bff8880e6068c494ef42b847a65f717f0c62b7e75d34383a92"
+    manifest_sha256 "169dc70a54f2d2ebb0b18cc916fee550f0030a82b0389cc816d41db1fef5c65e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7781f2cb775ac8abe4358ac540ceb6cd119c4e95135bebf749169294bc7e0ab1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "30c3968b034951f4e97667c3095ef4bc407cd2a253d456291d7bfd50e640c713"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "30c3968b034951f4e97667c3095ef4bc407cd2a253d456291d7bfd50e640c713"
   end
 
   depends_on "libarchive"
