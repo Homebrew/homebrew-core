@@ -28,6 +28,14 @@ class Nethack < Formula
       type :backport
       resolves "https://github.com/NetHack/NetHack/issues/1512"
     end
+
+    # Fix save (de)compression path when the playground differs from HACKDIR.
+    patch do
+      url "https://github.com/NetHack/NetHack/commit/4a04a897a76d5d9ea79cb777832ce2057f4edd48.patch?full_index=1"
+      sha256 "b353538d07b044307dcd7f0b569ba66a9bc715d5b40e35a7bf33cf69500f42fd"
+      type :unofficial
+      resolves "https://github.com/NetHack/NetHack/pull/1629"
+    end
   end
 
   # The /download/ page loads the following page in an iframe and this contains
@@ -53,12 +61,48 @@ class Nethack < Formula
   depends_on "groff" => :build
   depends_on "ncurses"
 
-  # Fix save (de)compression path when the playground differs from HACKDIR.
-  patch do
-    url "https://github.com/NetHack/NetHack/commit/4a04a897a76d5d9ea79cb777832ce2057f4edd48.patch?full_index=1"
-    sha256 "b353538d07b044307dcd7f0b569ba66a9bc715d5b40e35a7bf33cf69500f42fd"
-    type :unofficial
-    resolves "https://github.com/NetHack/NetHack/pull/1629"
+  deny_network_access!
+
+  # TODO: move into `def install` on next release as no longer need to run `make fetch-lua`
+  def fetch
+    cd "sys/unix" do
+      os = OS.mac? ? "macOS" : "linux"
+      hintfile = if build.head?
+        Dir["hints/#{os}.*"].first
+      else
+        "hints/#{os}.#{version.major.to_i}#{version.minor.to_i}#{version.patch.to_i}"
+      end
+
+      # Enable wizard mode for all users
+      inreplace "sysconf", /^WIZARDS=.*/, "WIZARDS=*"
+
+      # Enable curses interface
+      # Setting VAR_PLAYGROUND preserves saves across upgrades
+      if build.head?
+        inreplace "hints/include/dirs-perms#{File.extname(hintfile)}" do |s|
+          s.change_make_var! "HACKDIR", libexec
+          s.change_make_var! "CHOWN", "true"
+          s.change_make_var! "CHGRP", "true"
+        end
+        inreplace hintfile do |s|
+          s.gsub! "#-POST", "CFLAGS+=-DVAR_PLAYGROUND='\"#{HOMEBREW_PREFIX}/share/nethack\"'\n#-POST"
+        end
+      else
+        inreplace hintfile do |s|
+          s.change_make_var! "HACKDIR", libexec
+          s.change_make_var! "CHOWN", "true"
+          s.change_make_var! "CHGRP", "true"
+          s.gsub! "#NHCFLAGS+=-DLIVELOG",
+                  "#NHCFLAGS+=-DLIVELOG\nCFLAGS+=-DVAR_PLAYGROUND='\"#{HOMEBREW_PREFIX}/share/nethack\"'"
+        end
+      end
+
+      system "sh", "setup.sh", hintfile
+    end
+
+    return unless build.stable?
+
+    system "make", "fetch-lua"
   end
 
   def install
@@ -68,41 +112,6 @@ class Nethack < Formula
     # see https://github.com/Homebrew/brew/issues/14763.
     ENV.O0
 
-    cd "sys/unix" do
-      hintfile = if OS.mac?
-        "macOS.500"
-      else
-        "linux.500"
-      end
-
-      # Enable wizard mode for all users
-      inreplace "sysconf", /^WIZARDS=.*/, "WIZARDS=*"
-
-      # Enable curses interface
-      # Setting VAR_PLAYGROUND preserves saves across upgrades
-      if build.head?
-        inreplace "hints/include/dirs-perms.500" do |s|
-          s.change_make_var! "HACKDIR", libexec
-          s.change_make_var! "CHOWN", "true"
-          s.change_make_var! "CHGRP", "true"
-        end
-        inreplace "hints/#{hintfile}" do |s|
-          s.gsub! "#-POST", "CFLAGS+=-DVAR_PLAYGROUND='\"#{HOMEBREW_PREFIX}/share/nethack\"'\n#-POST"
-        end
-      else
-        inreplace "hints/#{hintfile}" do |s|
-          s.change_make_var! "HACKDIR", libexec
-          s.change_make_var! "CHOWN", "true"
-          s.change_make_var! "CHGRP", "true"
-          s.gsub! "#NHCFLAGS+=-DLIVELOG",
-                  "#NHCFLAGS+=-DLIVELOG\nCFLAGS+=-DVAR_PLAYGROUND='\"#{HOMEBREW_PREFIX}/share/nethack\"'"
-        end
-      end
-
-      system "sh", "setup.sh", "hints/#{hintfile}"
-    end
-
-    system "make", "fetch-lua"
     system "make", "install", "WANT_WIN_CURSES=1", "WANT_WIN_TTY=1"
     bin.install_symlink libexec/"nethack"
     man6.install "doc/nethack.6"
