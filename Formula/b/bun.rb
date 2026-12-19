@@ -1,8 +1,8 @@
 class Bun < Formula
   desc "Incredibly fast JavaScript runtime, bundler, test runner, and package manager"
   homepage "https://bun.com/"
-  url "https://github.com/oven-sh/bun/archive/refs/tags/bun-v1.4.5.tar.gz"
-  sha256 "118dc25c12ec4ef3d95b597866a477079e170a071c79ccebca90954e05b0215e"
+  url "https://github.com/oven-sh/bun/archive/refs/tags/bun-v1.5.0.tar.gz"
+  sha256 "be9dd039f54e742b026598a6e2a7de29cdf6760505301261b61b94edd3f07355"
   license all_of: [
     "MIT",
     "LGPL-2.0-or-later", # JavaScriptCore
