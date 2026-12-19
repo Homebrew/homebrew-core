@@ -1,10 +1,34 @@
 class Radare2 < Formula
   desc "Reverse engineering framework"
   homepage "https://radare.org"
-  url "https://github.com/radareorg/radare2/archive/refs/tags/6.2.6.tar.gz"
-  sha256 "ef5ae9a0785be28ff38ea61e3b1351232c068691868bab98613c67a8b7aa4872"
   license "LGPL-3.0-only"
   head "https://github.com/radareorg/radare2.git", branch: "master"
+
+  stable do
+    url "https://github.com/radareorg/radare2/archive/refs/tags/6.2.6.tar.gz"
+    sha256 "ef5ae9a0785be28ff38ea61e3b1351232c068691868bab98613c67a8b7aa4872"
+
+    resource "qjs" do
+      url "https://github.com/quickjs-ng/quickjs/archive/b51e5278439b2fa0510fbb1f3b3dff9f0064d5d7.tar.gz"
+      version "b51e5278439b2fa0510fbb1f3b3dff9f0064d5d7"
+      sha256 "34e92aefe62e06638c72fe9d13e6f0c1cf445744aa0068f7fd29afba4d31fdf9"
+
+      livecheck do
+        url "https://raw.githubusercontent.com/radareorg/radare2/refs/tags/#{LATEST_VERSION}/subprojects/qjs.wrap"
+        regex(/^revision = (\h+)$/i)
+      end
+    end
+
+    resource "sdb" do
+      url "https://github.com/radareorg/sdb/archive/refs/tags/2.6.2.tar.gz"
+      sha256 "ca634db0bc0f85f1e65b05c576b791905422426df0f0a6d99cd4d0e1a40b1e8a"
+
+      livecheck do
+        url "https://raw.githubusercontent.com/radareorg/radare2/refs/tags/#{LATEST_VERSION}/subprojects/sdb.wrap"
+        regex(/^revision = v?(\d+(?:\.\d+)+)$/i)
+      end
+    end
+  end
 
   livecheck do
     url :stable
@@ -20,13 +44,48 @@ class Radare2 < Formula
     sha256 x86_64_linux:      "cc6109ceb473994dd891c790512f357ec90b81e6d7a3aff2fcae7fe1459988db"
   end
 
-  # Required for r2pm (https://github.com/radareorg/radare2-pm/issues/170)
-  depends_on "pkgconf"
+  depends_on "meson" => :build
+  depends_on "ninja" => :build
+  depends_on "capstone"
+  depends_on "libmagic"
+  depends_on "libzip"
+  depends_on "lz4"
+  depends_on "pkgconf" => :no_linkage # Required for r2pm (https://github.com/radareorg/radare2-pm/issues/170)
+  depends_on "xxhash"
+  depends_on "zydis"
+
+  uses_from_macos "python" => :build
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
+
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    # Allow HEAD to download the versions of subprojects it needs
+    system "meson", "subprojects", "download", "sdb", "qjs"
+  end
 
   def install
-    system "./configure", "--prefix=#{prefix}"
-    system "make"
-    system "make", "install"
+    resources.each { |r| r.stage("subprojects/packagecache/#{r.name}") } if build.stable?
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}" if OS.mac?
+
+    args = %w[
+      -Denable_tests=false
+      -Duse_sys_capstone=true
+      -Duse_sys_lz4=true
+      -Duse_sys_magic=true
+      -Duse_sys_xxhash=true
+      -Duse_sys_zip=true
+      -Duse_sys_zlib=true
+      -Duse_sys_zydis=true
+    ]
+    system "meson", "setup", "build", *args, *std_meson_args
+    system "meson", "compile", "-C", "build", "--verbose"
+    system "meson", "install", "-C", "build"
   end
 
   test do
