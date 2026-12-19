@@ -1,8 +1,8 @@
 class Dicebear < Formula
   desc "CLI for DiceBear - An avatar library for designers and developers"
   homepage "https://www.dicebear.com"
-  url "https://registry.npmjs.org/dicebear/-/dicebear-11.2.0.tgz"
-  sha256 "4fc85afa9c0b25783e4a6e236ffb7c15abf72b1d03f893a81d9ebea432bf1ee7"
+  url "https://registry.npmjs.org/dicebear/-/dicebear-11.2.1.tgz"
+  sha256 "d0eaefeb91d395b15a111e7bc0cc28c6fa8f3afea64633d680ffbb745abc3e1f"
   license "MIT"
 
   bottle do
@@ -35,8 +35,8 @@ class Dicebear < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
 
     livecheck do
       url :url
