@@ -1,17 +1,17 @@
 class Tidemail < Formula
   desc "TUI email client, supports IMAP, Gmail & Outlook OAuth"
   homepage "https://github.com/allisonhere/tidemail"
-  url "https://github.com/allisonhere/tidemail/archive/refs/tags/v1.12.0.tar.gz"
-  sha256 "6b2752c157bcfd664fdf71f121d3c5ee4df70864b5b82946b22c045320ec7852"
+  url "https://github.com/allisonhere/tidemail/archive/refs/tags/v1.13.0.tar.gz"
+  sha256 "8034f361c79f395371879d11fc8c270e408e1f8398d8b8086a7b5e2955a7f1a6"
   license "MIT"
 
   bottle do
-    manifest_sha256 "81480fa63c087c454d8dcf48a1b95b743b39a2f8e41707e47819b150ab762fb2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d0274b151b4bf590035bebc6e347bb0494add0c4194c2a389a7c4ba7807ce9a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d0274b151b4bf590035bebc6e347bb0494add0c4194c2a389a7c4ba7807ce9a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d0274b151b4bf590035bebc6e347bb0494add0c4194c2a389a7c4ba7807ce9a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "daacbb451c65fe036f383a116446c6928b0ad4e94554621b51ecaafb6f2efb08"
-    sha256 cellar: :any,                 x86_64_linux:      "ac3e0d89df3708c33c1473e5a402f151902cfa500a2953e917762e9c3dc0bf7a"
+    manifest_sha256 "5e1fb4c348d94335f15f6308e1762b4066498f78ef7c893d4d96de017f3085a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "846014b1e55938cef46f8669cab5438c8366db5117327345de64ec4eee4d72b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "846014b1e55938cef46f8669cab5438c8366db5117327345de64ec4eee4d72b4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "846014b1e55938cef46f8669cab5438c8366db5117327345de64ec4eee4d72b4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "34e3ad27b7c1843f8e2762779b93eebd8fcf3a00519371fd60235c3f19cdb5de"
+    sha256 cellar: :any,                 x86_64_linux:      "25a7c5fe5b9667fed209c3f1dc0416eaba7ed7d1dd87dd738a6be6e2da3533d8"
   end
 
   depends_on "go" => :build
