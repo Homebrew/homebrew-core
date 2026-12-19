@@ -1,22 +1,18 @@
 class Tfocus < Formula
   desc "Tool for selecting and executing terraform plan/apply on specific resources"
   homepage "https://github.com/nwiizo/tfocus"
-  url "https://github.com/nwiizo/tfocus/archive/refs/tags/v0.1.5.tar.gz"
-  sha256 "cf8d841d170c551e8f669e8fe71b5c85f0f2b36623ca6e2b8189aa041e76b75d"
+  url "https://github.com/nwiizo/tfocus/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "5e0d59a00f9a2d2b37979765544fef26870f3b2a0ce2311742972f05334b1916"
   license "MIT"
   head "https://github.com/nwiizo/tfocus.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7b7261ed98c5a5a1eef1d5efc9c76461c6f7d0f34a92ff471c1bd17b622faf6a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5ce7f86b9d665b48d9439924e0c37a11d6feaf7b5ed04539f6a9af3e4c5ef4b8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "258361e1ca78414d867f992032a024b6391dfc49737fbf25e184a3b6b6274cc3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5dbfaf820e34ef9e6bb04d45a1d277fea9a27cda78fed88ae90f3686efa0006"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "c72c12d7d0620fe84de30e04a49bdd1c98961891ec81267b95957c3dbc5dfbeb"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "ae42614fc40aafade49f9d100c5062396a5ae898c69967234a0762103fa550bf"
-    sha256 cellar: :any_skip_relocation, sonoma:            "0b997ef677047ba1e07f50d7bef51846e68c022fc7dfb73fcf1a6abc1f674654"
-    sha256 cellar: :any_skip_relocation, ventura:           "fedfc7f38e939c9774d87f0a0323dbc998a4ff996d9bf871ac59c9c00e52050b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "773b63ffe352855a4c69c081dfa3286c894f02c352108f66bb2a7635fbc62542"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8fac1961de78a056730c0b3a0695287a27eb52bed318bd05bb5606b105a0ac1c"
+    manifest_sha256 "e9d3ae1dbc1c80d95090ee06c686f4cd84c561b38dd8619e5335c5e67e54dcd4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7fcc6dfe464e243f27265a4694e7285f2f1748e417e921bf04bbd2462ed5bf19"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39e28e1b114e37ae07c2c38bf395fe2b8cc474b7b3ba37251650842db8ba64c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4ecf485726f5c8ba8033526f8b8c4d2d11ad27579c38189e2530408d53f5f6e"
+    sha256 cellar: :any,                 arm64_linux:       "56a79ca774d0513836cb582383704c75809029663c532f52fd676a56e1017da6"
+    sha256 cellar: :any,                 x86_64_linux:      "b458f4dad4b14f7e6395112c7f8f6327586fc14e81178eb15c7a1dd50b98a67b"
   end
 
   depends_on "rust" => :build
