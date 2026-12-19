@@ -1,8 +1,8 @@
 class Concord < Formula
   desc "Terminal user interface client for Discord"
   homepage "https://github.com/chojs23/concord"
-  url "https://github.com/chojs23/concord/archive/refs/tags/v2.7.4.tar.gz"
-  sha256 "db2704b73e56d081f73444dc7e340601b8466740f872cf68c126168fb16119fb"
+  url "https://github.com/chojs23/concord/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "c9636dcfb8b6d1bad43ef3b24442fcd1d8d2ce39a2cb9cad49ac2a98b0da6816"
   license "GPL-3.0-only"
 
   bottle do
