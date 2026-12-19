@@ -1,8 +1,8 @@
 class McpInspector < Formula
   desc "Visual testing tool for MCP servers"
   homepage "https://modelcontextprotocol.io/docs/tools/inspector"
-  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.19.0.tgz"
-  sha256 "3c5512bcbce51de3c0c7a158519d2361a86b7a26ff58a7b311d8632ff246c88c"
+  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.20.0.tgz"
+  sha256 "6b7025dbfbc8ac6618277d5a96f2c574adce1c418ab4e30eb5d741a408d78bc4"
   license "MIT"
 
   bottle do
@@ -22,8 +22,8 @@ class McpInspector < Formula
   end
 
   resource "rolldown" do
-    url "https://github.com/rolldown/rolldown/archive/refs/tags/v1.2.16.tar.gz"
-    sha256 "4caefdecedcba5a0c182fabe4d51f72dac72358b31ee0df6f1ab5be0d81ec5d0"
+    url "https://github.com/rolldown/rolldown/archive/refs/tags/v1.4.0.tar.gz"
+    sha256 "9cc37c01f151c45b3c7bd207b524294129f4cf3b72cdfef4411b6e8b99b78d52"
 
     livecheck do
       url "https://raw.githubusercontent.com/modelcontextprotocol/inspector/#{LATEST_VERSION}/package-lock.json"
