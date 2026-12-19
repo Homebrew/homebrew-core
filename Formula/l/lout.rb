@@ -6,12 +6,12 @@ class Lout < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "32c974bcc3cd88f1d30e25c3129fac501dd141771ec38a108f26b06fe88af16f"
-    sha256 arm64_golden_gate: "596ebce00fde112509194bd163b44b4687dd16f79256026d7a364b64f269b113"
-    sha256 arm64_tahoe:       "46005d3b968adbad2b64375332f61f017c8ce2febc2b378d1da08baeaf4a7251"
-    sha256 arm64_sequoia:     "c3c17d794b896c0199b0eefce605e8cc031554f838087103659eab0978e3ba47"
-    sha256 arm64_linux:       "ce913e297a8caf430cc09ddbf0d655d76b3094ef87854e02a7f15bff51770d94"
-    sha256 x86_64_linux:      "5f84b4c8ab1e5e1d6291068ef2bdbf095e00939f96e6b6df1c1d45f3d5dcd5fb"
+    manifest_sha256 "cc02af9ee81339039abda5b10bf8eb243b065252a737654d834da039e4bc3731"
+    sha256 arm64_golden_gate: "6b58954ce12946a40f3dc6d3c5eb6dff74afee43634208e2c27a1745f6f76ce6"
+    sha256 arm64_tahoe:       "2a6ce478b8140ab7cd3c458eb4db9f605ef9832db0b573efc760efb67a8af133"
+    sha256 arm64_sequoia:     "d88f7b9fc211f589558f9a316abc71f0e12fe58887bc0b04a736d2d6487c51f1"
+    sha256 arm64_linux:       "80f4df2cabf311f44afb0193fa6f0b8e07bca4c114a069b3a3015551b9911d55"
+    sha256 x86_64_linux:      "e419560d7847aa3e6046734ce8e334b20d3ea70652e12f2e4e24b8147959c619"
   end
 
   deny_network_access!
