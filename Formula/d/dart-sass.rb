@@ -1,8 +1,8 @@
 class DartSass < Formula
   desc "Reference implementation of Sass, written in Dart"
   homepage "https://sass-lang.com/dart-sass"
-  url "https://github.com/sass/dart-sass/archive/refs/tags/2.1.0.tar.gz"
-  sha256 "89e9de64e720d58c191f5e2a67b2bd34867e2575618ed4a74ec57cac99c0a724"
+  url "https://github.com/sass/dart-sass/archive/refs/tags/2.2.0.tar.gz"
+  sha256 "f2e7df29505f0420769accae34896b5def0b4b543dbdadd37abcf10c78cb0925"
   license "MIT"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class DartSass < Formula
   end
 
   bottle do
-    manifest_sha256 "9ac4a2edd061d51e4bb4c3d1d46320b07975e5bf2e3765925be92e9004afac3c"
-    sha256 cellar: :any,                 arm64_golden_gate: "574fb942d3ef53e022e9b4243a6e8af3f64692c528b9e7510b7d871340f92975"
-    sha256 cellar: :any,                 arm64_tahoe:       "2db4e1726bbd20c4e8036a21c1a41c40bbbfadf0a5079e105d1bf894fd45f586"
-    sha256 cellar: :any,                 arm64_sequoia:     "39ddb9f52da4ded3b17da3414c6cfa128550db55d3bbd3d8c9025279d625b5d0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f164b13fcd3aca7635fd72466fb35a985dfe3115f59eea323146b5eb2cb95276"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "36ffad6af5dfd92067c79c8d04f7407cf4c067f4a956c022e6006e2cd2688ff7"
+    manifest_sha256 "a92b4df686ca6c5543762998921716fc0c381e763aea6c43ea86e81f3dc57767"
+    sha256 cellar: :any,                 arm64_golden_gate: "562d6f61bcb1a17ffa73bfbc5b16aef57dccd3d62abea6d942ca197e61abd8ad"
+    sha256 cellar: :any,                 arm64_tahoe:       "f50c7c634695dbc4e6032d163b8e81b02eef642785983a79b055e880edb88658"
+    sha256 cellar: :any,                 arm64_sequoia:     "2452a12f3960033112dd398b69e36c84929eabf95a0476e401025e129f56bedf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8c0453fc7ba7e3a82288850b77bdc6d03b55dd9d0abf00e8bc1eb39583adec1f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f09548cc5151799ccb9e7fc525dc4fbc4bd002bb55537581188bb816c266fc9e"
   end
 
   depends_on "buf" => :build
