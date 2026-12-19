@@ -10,9 +10,19 @@ class Repl < Formula
     sha256 cellar: :any_skip_relocation, all: "497a5e7b673fbd288181f823e1b1a7ba71770b6d3da82bd66ac100c60b0295b3"
   end
 
+  deprecate! date: "2026-12-19", because: :unmaintained
+  disable! date: "2027-06-19", because: :unmaintained
+
+  depends_on :macos # not compatible with Ruby 3.2+
+
   conflicts_with "nmh", because: "both install `repl` binaries"
 
+  deny_network_access!
+
   def install
+    # Need old Ruby
+    inreplace "bin/repl", %r{^#!/usr/bin/env ruby$}, "#!/usr/bin/ruby"
+
     bin.install "bin/repl"
     man1.install "man/repl.1"
   end
