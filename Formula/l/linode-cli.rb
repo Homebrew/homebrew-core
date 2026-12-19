@@ -3,18 +3,18 @@ class LinodeCli < Formula
 
   desc "CLI for the Linode API"
   homepage "https://github.com/linode/linode-cli"
-  url "https://files.pythonhosted.org/packages/76/98/c4012c94341939f535f47a3791cd1ffa361d07c2208cffb23bb150546269/linode_cli-5.71.0.tar.gz"
-  sha256 "5dcfe192cff3141d9f1fd350ae673c212db086bceae4d9555679a1363032099c"
+  url "https://files.pythonhosted.org/packages/bf/b7/b628522c783dcca11d1e7322bb95145be21dd3c7cf25786f5c512830c4c9/linode_cli-5.72.0.tar.gz"
+  sha256 "fad4686dd89fa4228b1c1822b87e778b5757ee9b8f8cc77b12fb979255ce1e20"
   license "BSD-3-Clause"
   head "https://github.com/linode/linode-cli.git", branch: "dev"
 
   bottle do
-    manifest_sha256 "6aed1741852c99099c6df665c8e6ebe340e2743aa9a7c19ae2cf755b110af8b5"
-    sha256 cellar: :any, arm64_golden_gate: "33dcdecb85e766ce6a42c68e9c30418c2899ff83e501b72bfcf6752f6d758331"
-    sha256 cellar: :any, arm64_tahoe:       "c28a6dddacc934328e3e0e806712fff668d5ed30d9d64eadcb90b74e46a98bc2"
-    sha256 cellar: :any, arm64_sequoia:     "59dc7f82b1dcf6e8322f2142c9bd531663f32e2f2b7e6b874c72a2ca65e2acd2"
-    sha256 cellar: :any, arm64_linux:       "937585ddfe8584868afb554c89d4fad7133e4a74f73cbc2b3b8c69b698691f81"
-    sha256 cellar: :any, x86_64_linux:      "0d98fad0249f6ccfeb26f47f9232bcb981bd1e2c2748fb45c0dbeb3b5c8ad184"
+    manifest_sha256 "7a24c83d2e9250da4216f59a38b4d7c6559540d99b13541a2cd8fdf74c412fd8"
+    sha256 cellar: :any, arm64_golden_gate: "538257ae641286cf7db55e587616c85579969a5fc9194dc3afdede497e5ffefa"
+    sha256 cellar: :any, arm64_tahoe:       "82a3c8e7c72318ceb8ef230bd873523cbff7fdb822b43cf004e56d452c2f0121"
+    sha256 cellar: :any, arm64_sequoia:     "a8c1fe7c78baf2936bdd534454abb5e3185ca7fdb22bc8422e364bb65962cf09"
+    sha256 cellar: :any, arm64_linux:       "b215269bbebb7f770b1091f6f21bf38e6f4444f341701c29d44f142bf8380bad"
+    sha256 cellar: :any, x86_64_linux:      "b55e14a8f5779c323728485bc19a346ecce0780d502c572d28d3fad055cd385d"
   end
 
   depends_on "certifi" => :no_linkage
