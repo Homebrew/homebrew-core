@@ -1,18 +1,18 @@
 class Analog < Formula
   desc "Logfile analyzer"
   homepage "https://www.c-amie.co.uk/software/analog/"
-  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.19.tar.gz"
-  sha256 "7b5041cdf2edaa3b69e5a83d3d39bbf0234adac5324c054310d9bb9e55e3e8b3"
+  url "https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.20.tar.gz"
+  sha256 "77d9ca5c5a372fa32002a755b1b7caf58105e99ccaa4d19b447076758d284d5e"
   license "GPL-2.0-only"
   head "https://github.com/c-amie/analog-ce.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e58d9a056b754500df8feceff1d54e6d20fa0945a6b3145e56edd08026b32f56"
-    sha256 arm64_golden_gate: "0e34be496a5548a072a34d6ee97faede5877d9826f23693aa0d850e777d587e1"
-    sha256 arm64_tahoe:       "c038562fce75d7d2c19ce355594854afe45a20ec9430b93044cc26b3c7d8229d"
-    sha256 arm64_sequoia:     "e8b260855ac7ddbb7198dbb9b2b28301380cf2400cd6b8b614aa54c23b714cae"
-    sha256 arm64_linux:       "6b0581a0bd3fe790f8b39226b67d9c5b258f70bcd26e12d2cbb07709a70f98f9"
-    sha256 x86_64_linux:      "8fa29d02f874f8f02258a68757d6a5cf49d2dbaf0e8b421ffff4a223e1d35fec"
+    manifest_sha256 "b96708af156c8755d619ca6a028f5454af47f18aed36376f3d8fad01f2964bc0"
+    sha256 arm64_golden_gate: "807e0ed3bae5837a59dbd88fced3583bfcff8ea917beff59607f52b0a3a2d624"
+    sha256 arm64_tahoe:       "f60f8e30ecb676bccf0bda41fa605eaae8ed2b803ed48fab328804ba9917761e"
+    sha256 arm64_sequoia:     "e8fdcd4666f22c2ed4c406f4c1003a7618b7058c090d78d27463dfe7f941d47a"
+    sha256 arm64_linux:       "701478b44c03f86be055e9d95009839d2b4231bcac05b3d7c2d0bfc81cd4f4f9"
+    sha256 x86_64_linux:      "5d44b9f094171dae948269ce4d837786cf7c061e5d3a54d0997c1bd551ae10af"
   end
 
   depends_on "gd"
