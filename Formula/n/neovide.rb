@@ -50,6 +50,12 @@ class Neovide < Formula
     cause "Skia build uses clang target option"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     ENV["FORCE_SKIA_BUILD"] = "1" # avoid pre-built `skia`
 
