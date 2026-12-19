@@ -7,12 +7,12 @@ class McpPublisher < Formula
   head "https://github.com/modelcontextprotocol/registry.git", branch: "main"
 
   bottle do
-    manifest_sha256 "02ba999f7bba417a81437d353e14dc861747fefe44c66fc27f3f410424ddca47"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "163bef5e3f14bacc3045b3c9b3df26293557f0c13c7c5410a2011b84fe53da19"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "163bef5e3f14bacc3045b3c9b3df26293557f0c13c7c5410a2011b84fe53da19"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "163bef5e3f14bacc3045b3c9b3df26293557f0c13c7c5410a2011b84fe53da19"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "61975706120f65030116b5bdf6a0876a415494432275532fe2f798ffcc2cd4c1"
-    sha256 cellar: :any,                 x86_64_linux:      "b2066ada7dd26ff08a9b1207be6895b01a3bda995847d625242dd8e0e91c5020"
+    manifest_sha256 "651a2b9535a4037fbfe8ba8555f291cadfc425e35d0a0af0865c1421477bb509"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "441670aab6ca05da7ad2318c6a62a6a902fcdec5d12d3f8df5745c3e68857846"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "441670aab6ca05da7ad2318c6a62a6a902fcdec5d12d3f8df5745c3e68857846"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "441670aab6ca05da7ad2318c6a62a6a902fcdec5d12d3f8df5745c3e68857846"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "499f2969e6d2fd47fca1fc8217c5bc5e39b2bf27ffad6136b30dd5d2ead0033d"
+    sha256 cellar: :any,                 x86_64_linux:      "63d1958b0431e114fcfa00f896f00debf0127299e7c5d1625497f1b7bc730db7"
   end
 
   depends_on "go" => :build
