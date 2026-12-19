@@ -7,6 +7,15 @@ class Pynitrokey < Formula
   sha256 "005ce92e2d0b91481bda36f205716056eedab5490a2cfb6577e19eb1ea5558f7"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    manifest_sha256 "7254e4329d7b4b9a6fabe0792bf3816f9012a220d026ed809ba753d5db6fb9ca"
+    sha256 cellar: :any, arm64_golden_gate: "d68e45cd9b7c07800fafc00369f29b597b3f5b947c5ce0ba67ee8a7bb2253ec1"
+    sha256 cellar: :any, arm64_tahoe:       "e213609ed18775fc076cc907693aa3bc99c84f8d4c6a25ea6f01d66b4248360b"
+    sha256 cellar: :any, arm64_sequoia:     "4ac15ed696e695ca83c3e2d4fa31c00deb30aa7db557869e371cd0ea2bc29cbd"
+    sha256 cellar: :any, arm64_linux:       "f4f79fc79f1ffff1167ba4a8d560b6e9653eb4609b69aea7f9bc5e2c4cc72429"
+    sha256 cellar: :any, x86_64_linux:      "61edd9ef6f1bee65cd994b49314dc27f5fa1b4d20c4f920f02719fd3ba66a371"
+  end
+
   depends_on "pkgconf" => :build # for hidapi resource
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
