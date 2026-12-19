@@ -36,6 +36,9 @@ class Nexus < Formula
   # 4. Add NoopRepositoryMetricsService to satisfy DI in OSS-only build.
   patch :DATA
 
+  # Failed running `mvn dependency:go-offline` to fetch dependencies
+  allow_network_access! [:build, :test]
+
   def install
     # Workaround build error: Couldn't find package "@sonatype/nexus-ui-plugin@workspace:*"
     # Ref: https://github.com/sonatype/nexus-public/issues/417
