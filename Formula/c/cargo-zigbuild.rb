@@ -1,18 +1,18 @@
 class CargoZigbuild < Formula
   desc "Compile Cargo project with zig as linker"
   homepage "https://github.com/rust-cross/cargo-zigbuild"
-  url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.25.0.tar.gz"
-  sha256 "b77bc4ba86a8029a1a876c707e3bb1caeacf0e2670d0c96d8ac09f404a30dcad"
+  url "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.25.1.tar.gz"
+  sha256 "e44b24c2b1e964af9ffa26608d854e1dd4e992a3ed97e36bfc2c6e101f6aafae"
   license "MIT"
   head "https://github.com/rust-cross/cargo-zigbuild.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5a3811708bd2b1c1aff2614a17cfda9a873f6d9aac5dcd8e44a3540312bee55d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9058a011b67f02dbdd558fec4e61fb6aa82eed7aa1f433c183eba0da9a8b7a10"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3450d0780f7b7c9387099d06c5436922bfc95f077b5da02f6d8dc80767208bda"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08813aaf5cb285614b73a852ba34ee3f96330fde1417618d22e6f6511bd87e37"
-    sha256 cellar: :any,                 arm64_linux:       "2b164993832992b981d58c638c0a9adf6578a063583fc791f4c5a1b20867b6b0"
-    sha256 cellar: :any,                 x86_64_linux:      "d65e7b14d7d30b37d02d0653719b5f9600c39089b713ebb55f812ba0bc5c3762"
+    manifest_sha256 "fff8bf305626101610d001af9a2a7b2d06378c63941fdc967c78d24ce2471f5a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f3704ffe09edd7b4c29b274dbb0539700693d7bbf6c29dba7e9e2eff69705f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4cbbc2b59ebc74d0fd8b6cc47795f7635365f3dd1b28bb2fa7121ecc83aa97ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5275b8758edaeb2aee77872553b3b5756f15ee1196311d6e5526d8a41e12dcd9"
+    sha256 cellar: :any,                 arm64_linux:       "e78550a839b20c1fe5c34b7d2ff7dd2cea22a4d6ce251b039cdbcbb5b22ee3c5"
+    sha256 cellar: :any,                 x86_64_linux:      "c61d8a988cace2644bd8d98d5b03792753e44c1e4689be0e6dcac38b9142cbf7"
   end
 
   depends_on "rust" => :build
