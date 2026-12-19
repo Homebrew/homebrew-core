@@ -12,12 +12,12 @@ class FxAgent < Formula
   end
 
   bottle do
-    manifest_sha256 "1ec20b374d26ced05e43bbf34805e2677594113135b9b27efa572a09b65fe0d6"
-    sha256                               arm64_golden_gate: "c0e945dc4d7b0806905ba9715c835c21cd06ec5fa6537fc9df74e46b7afc594e"
-    sha256                               arm64_tahoe:       "f3bdc79c61fcd482085a9db484aa342d6574d20c45f7833de8ec18ff07ae5e21"
-    sha256                               arm64_sequoia:     "97951dd3b8803aa24f42e49cb44a4f26014f0ef1592aa95e1fb87651afe34235"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "89ec4a5543386806e1885b4cc185945c5f915a5d5a11c31c43bbcced663242d3"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5fd6503c7916ca729752ac81e223e53578212908ce5faec2f7bf8d876fbf4a99"
+    manifest_sha256 "0b7158f12547d349b965e509d19af8d15f4a7e228189f2d8a570483607e5c016"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a35aa7574382ae159a49d9b0cf0fff7cfd3a5ef68964505636b5b724b825ad6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "42bf9a93b3a733f3240def19d9e58fedcac8d5ae6882682d86b97ad82be5f4c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "18c303a9bb43e7a4c75da30399e55c32438434451069bca76d9d055114e7df94"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "151938fbf34b42c935422fe2e32c912cb57a3aedff19ef5004851b8085bce22d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cbc7d3dff66702cdb3720d5712a89571f7971c9f80dc94136d5989dd4a115e66"
   end
 
   depends_on "zig" => :build
