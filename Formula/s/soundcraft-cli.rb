@@ -30,6 +30,15 @@ class SoundcraftCli < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: "apps/soundcraft-cli")
+
+    # Shell completions and man pages, generated from the CLI's clap definition by the
+    # project's own example.
+    system "cargo", "run", "--locked", "--release", "--package", "soundcraft-cli",
+           "--example", "man-and-completions", "--", buildpath/"cli-docs"
+    bash_completion.install "cli-docs/soundcraft-cli.bash" => "soundcraft-cli"
+    zsh_completion.install "cli-docs/_soundcraft-cli"
+    fish_completion.install "cli-docs/soundcraft-cli.fish"
+    man1.install Dir["cli-docs/*.1"]
   end
 
   test do
