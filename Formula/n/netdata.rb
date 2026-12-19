@@ -4,6 +4,7 @@ class Netdata < Formula
   url "https://github.com/netdata/netdata/releases/download/v2.13.1/netdata-v2.13.1.tar.gz"
   sha256 "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,12 +13,12 @@ class Netdata < Formula
   end
 
   bottle do
-    manifest_sha256 "f56bbffb69e1483a3b39b1aa385d937b4f9e136c6a31dc553494c27d0c054021"
-    sha256 arm64_golden_gate: "332bea52d6b8a44c049eeb4c68df20e42a99f7f16d031057bf6646e83d236d1a"
-    sha256 arm64_tahoe:       "91c90dd07c2a8ef8b25a06fdb8a45c3c7135c989fe028250a548c0387e55eb93"
-    sha256 arm64_sequoia:     "735390f4afd0de4e72af49f2cbc21c2b48e69145cf0956265531b0195287ec21"
-    sha256 arm64_linux:       "23d6293c6941710dfdad67270497b0e9f9fad08104e481fd651ed718ff5a7cf6"
-    sha256 x86_64_linux:      "2e1bfc4bb6f731b23a9e5ada385d1358a1e080771fe02f1c572fd37310ae8feb"
+    manifest_sha256 "c665aec8693f29ddf38094488fbf39764909fd0e5c4d361031538b7e3ff19d6b"
+    sha256 arm64_golden_gate: "0bc4d6a992186a7b071d1ad2807352ff2cb43e7b383b45f1cb4ae783183ddfce"
+    sha256 arm64_tahoe:       "3072fdf56f585159716afa123ef2434599cf9a6aa21a353e34b0b7708cde0ad8"
+    sha256 arm64_sequoia:     "73ac340d2d92416489bd25abe8a6c2779ce38d923443926cc466c147f5118f80"
+    sha256 arm64_linux:       "7d02cc73a97427f63f60adda34d846480a3e79267515f04c6cdba1e1e9677f20"
+    sha256 x86_64_linux:      "5f169431a4839dd78beb142ec13c2289ddd72b22e9e4f707bdc487b4bb81f5e4"
   end
 
   depends_on "cmake" => :build
@@ -36,6 +37,7 @@ class Netdata < Formula
   depends_on "pcre2"
   depends_on "protobuf"
   depends_on "snappy"
+  depends_on "sqlite" # macOS sqlite fails on sqlite3_hard_heap_limit64
   depends_on "zstd"
 
   uses_from_macos "curl"
@@ -52,7 +54,23 @@ class Netdata < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Backport support for system sqlite
+  patch do
+    url "https://github.com/netdata/netdata/commit/f6debbc6bfa6bd7b45659ca824e729e399be7777.patch?full_index=1"
+    sha256 "003f42d9bb647b3261a87e60749147b2e98b5a9a165afdff6644a1e85eff01fb"
+    type :backport
+  end
+
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", "--locked", "--manifest-path", "src/crates/Cargo.toml"
+    system "go", "mod", "download", "-C", "src/go"
+    system "go", "mod", "download", "-C", "src/web/mcp/bridges/stdio-golang"
+  end
+
   def install
+    ENV["CARGO_NET_OFFLINE"] = "true"
     # Work around superenv breaking aws-lc-sys `-O0` needed to build CPU Jitter RNG
     ENV["AWS_LC_SYS_NO_JITTER_ENTROPY"] = "1"
 
@@ -83,8 +101,13 @@ class Netdata < Formula
     inreplace "packaging/cmake/Modules/NetdataTopologyIPIntel.cmake",
               'elseif(NETDATA_PACKAGE_KIND MATCHES "^(deb|rpm)$")', "elseif(FALSE)"
 
+    # Dashboard is non-free NCUL1 license, https://github.com/netdata/netdata/issues/16035
     args = %w[
       -DNETDATA_PACKAGE_KIND=deb
+      -DENABLE_BUNDLED_SQLITE=OFF
+      -DENABLE_DASHBOARD=OFF
+      -DENABLE_LIBBACKTRACE=OFF
+      -DENABLE_PLUGIN_EBPF=OFF
       -DENABLE_PLUGIN_NFACCT=OFF
       -DENABLE_PLUGIN_XENSTAT=OFF
     ]
@@ -103,6 +126,10 @@ class Netdata < Formula
     (var/"lib/netdata/lock").mkpath
     (var/"log/netdata").mkpath
     (var/"netdata").mkpath
+  end
+
+  def caveats
+    "The dashboard is not included as it does not meet https://docs.brew.sh/Licence-Guidelines"
   end
 
   service do
