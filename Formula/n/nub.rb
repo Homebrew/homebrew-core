@@ -23,11 +23,17 @@ class Nub < Formula
   depends_on "node" => [:build, :test]
   depends_on "rust" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "crates/nub-native/Cargo.toml"
     # `runtime` has no package.json, so npm resolves up to the repository root
     # either way. Install there, where package-lock.json pins the versions.
     system "npm", "install", *std_npm_args(prefix: false)
+  end
 
+  def install
     # The `embed-runtime` feature tars `runtime` into the binary, and the tree that
     # binary extracts at runtime has no parent node_modules to resolve through. Copy
     # in the packages that tree loads: the transpile helpers and the web API
@@ -46,7 +52,8 @@ class Nub < Formula
     end
 
     cd "crates/nub-native" do
-      system "cargo", "build", "--release", "--lib"
+      cargo_args = std_cargo_args.reject { |arg| arg["--root"] || arg["--path"] }
+      system "cargo", "build", "--release", "--lib", *cargo_args
     end
     mkdir_p "runtime/addons"
     cp shared_library("target/release/libnub_native"), "runtime/addons/nub-native.node"
