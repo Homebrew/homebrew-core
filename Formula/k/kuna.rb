@@ -1,8 +1,8 @@
 class Kuna < Formula
   desc "Agent-first decompiler for analyzing native binaries"
   homepage "https://github.com/Noelo-Lab/kuna"
-  url "https://github.com/Noelo-Lab/kuna/archive/refs/tags/v1.1022.tar.gz"
-  sha256 "696c045d3429bcf78136c817d64f91a3e264b75d67e48637c2189ef831ac5626"
+  url "https://github.com/Noelo-Lab/kuna/archive/refs/tags/v1.1023.tar.gz"
+  sha256 "1c365e4101e2e311ea43384f8564d99bbde837fe1f09cce0c35bf074fc1ee144"
   license "Apache-2.0"
 
   livecheck do
