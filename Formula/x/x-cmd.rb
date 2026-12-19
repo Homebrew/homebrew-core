@@ -12,12 +12,12 @@ class XCmd < Formula
   end
 
   bottle do
-    manifest_sha256 "c41a5f68f68866b811cc5cdb74f3a455478bf1974e849d7c476e42a31684f050"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "77436aa002f8ae440f61615f90adebb9d47a39c4527e014fd9cace41c4e3a92c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "77436aa002f8ae440f61615f90adebb9d47a39c4527e014fd9cace41c4e3a92c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "77436aa002f8ae440f61615f90adebb9d47a39c4527e014fd9cace41c4e3a92c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "cbe28ad3fb6323778f24702f5667fcc7aab0b64abe439581cf0792c406c79814"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "cbe28ad3fb6323778f24702f5667fcc7aab0b64abe439581cf0792c406c79814"
+    manifest_sha256 "f02fce7d2d207b59fc6ec61a95cd2170538b233a235b6388ac67c0ca06a2ff2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a6fd3ba5ee7824f294de186bb31246686c7ac6009b3b75eb61c3e7be20381515"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3fe69f6681173f8c18c69c97d06f66dfcc5426bf104bbdbdd6ec987e7cf84b4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e3fe69f6681173f8c18c69c97d06f66dfcc5426bf104bbdbdd6ec987e7cf84b4"
   end
 
   deny_network_access!
