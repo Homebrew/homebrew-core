@@ -1,12 +1,9 @@
 class H2 < Formula
   desc "Java SQL database"
   homepage "https://www.h2database.com/"
-  url "https://github.com/h2database/h2database/releases/download/version-2.5.252/h2-2026-09-23.zip"
-  version "2.5.252"
-  sha256 "e81c3cb2174a3a0aa4d7887dd0c8c5e307960e6f47925d8c40283f9bb960b13b"
+  url "https://github.com/h2database/h2database/releases/download/version-2.6.260/h2-2.6.260.jar"
+  sha256 "f56d88d44918981255857ae400f0df7f81cc4b085dd93b0aedccd76f76b9dbc7"
   license "MPL-2.0"
-
-  no_autobump! because: :incompatible_version_format
 
   bottle do
     manifest_sha256 "bf586c1c75891bacbb7a68445ca66a12d749257293c87495fdbc5b116892c27c"
@@ -18,15 +15,15 @@ class H2 < Formula
   deny_network_access!
 
   def install
-    # Remove windows files
-    rm(Dir["bin/*.bat"])
+    (libexec/"bin").install "h2-#{version}.jar"
 
-    # Fix the permissions on the script
-    # upstream issue, https://github.com/h2database/h2database/issues/3254
-    chmod 0755, "bin/h2.sh"
-
-    libexec.install Dir["*"]
-    (bin/"h2").write_env_script libexec/"bin/h2.sh", Language::Java.overridable_java_home_env
+    java_home = Language::Java.overridable_java_home_env[:JAVA_HOME]
+    # https://github.com/h2database/h2database/blob/master/h2/src/installer/h2.sh
+    (bin/"h2").write <<~SH
+      #!/bin/sh
+      export JAVA_HOME="#{java_home}"
+      exec "${JAVA_HOME}/bin/java" -cp "#{libexec}/bin/h2-#{version}.jar:$H2DRIVERS:$CLASSPATH" org.h2.tools.Console "$@"
+    SH
   end
 
   service do
