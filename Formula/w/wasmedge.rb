@@ -1,27 +1,27 @@
 class Wasmedge < Formula
   desc "Lightweight, high-performance, and extensible WebAssembly runtime"
   homepage "https://WasmEdge.org/"
-  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.18.2/WasmEdge-0.18.2-src.tar.gz"
-  sha256 "952fa2b46225c44e5f41791f8b1341b93fe363c866e71a4ea0f7dfe052a73d8c"
+  url "https://github.com/WasmEdge/WasmEdge/releases/download/0.19.0/WasmEdge-0.19.0-src.tar.gz"
+  sha256 "df6ba6556abe7bd7290ea9e4e9c581bfd3908a125b74ce19a9a561eb1e1e5e2c"
   license "Apache-2.0"
   head "https://github.com/WasmEdge/WasmEdge.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8ce703a5ae2f7447cd8db63fead625f523927310c7c0515ac010994539215c70"
-    sha256 cellar: :any, arm64_golden_gate: "9aa52d0328de9c912369650d24e0b1c8993b8a9aa8ca8b71cfe6ed0dbabd49c4"
-    sha256 cellar: :any, arm64_tahoe:       "1c748664b57377bb01edcfd9e5afc2b037c36f751567316b08521fec22ae3f21"
-    sha256 cellar: :any, arm64_sequoia:     "23211d25b15bb378aaf2845f887606c6393e69c3a7eaf94042d812c2a65e70bb"
-    sha256 cellar: :any, arm64_linux:       "9704a8d5893d1a078a694156a8e05bd41645759cf1b30de7fb82d4ad1abf39e2"
-    sha256 cellar: :any, x86_64_linux:      "12b39c519142187f8c86a9a720fc669b3576f13f59c7615d64dac9fdb74a4aa6"
+    manifest_sha256 "6751775f513f17185681eee8bbf68489b21de92552fbb452e625c4af50c18ca5"
+    sha256 cellar: :any, arm64_golden_gate: "9fbdb5f1bde05ad3e2ddf7319e22309b457fac89e5453728a0c9d82ff9487714"
+    sha256 cellar: :any, arm64_tahoe:       "5cf6ff8fd6c070434653fd447fd58d4e17f705f13920870138b9136ed47bbef8"
+    sha256 cellar: :any, arm64_sequoia:     "9f319a6965c657021475a84218de7fbbfc9b2a5645c149cc400de653d7f931ec"
+    sha256 cellar: :any, arm64_linux:       "37d1c7124e5a78db87c411bf1df135fe399595ea01948902fc195df8f71fbb98"
+    sha256 cellar: :any, x86_64_linux:      "01540a53fadfb0cc10ad9880eb7d574db8f04ff7ce7ea917d908fa6520ce82de"
   end
 
   depends_on "cmake" => :build
+  depends_on "pkgconf" => :build
   depends_on "fmt"
   depends_on "lld"
   depends_on "llvm"
   depends_on "spdlog"
-
-  # fmt 12.2 dropped operator~ on uint128_fallback; upstream fix not in 0.17.1.
+  depends_on "tree-sitter"
 
   deny_network_access!
 
