@@ -1,8 +1,8 @@
 class DartSass < Formula
   desc "Reference implementation of Sass, written in Dart"
   homepage "https://sass-lang.com/dart-sass"
-  url "https://github.com/sass/dart-sass/archive/refs/tags/2.1.0.tar.gz"
-  sha256 "89e9de64e720d58c191f5e2a67b2bd34867e2575618ed4a74ec57cac99c0a724"
+  url "https://github.com/sass/dart-sass/archive/refs/tags/2.2.0.tar.gz"
+  sha256 "f2e7df29505f0420769accae34896b5def0b4b543dbdadd37abcf10c78cb0925"
   license "MIT"
   compatibility_version 1
 
