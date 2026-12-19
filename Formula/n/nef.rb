@@ -16,11 +16,16 @@ class Nef < Formula
   depends_on :macos
   depends_on xcode: "13.1"
 
-  def install
-    # Work around Homebrew's sandbox causing build to lock up
-    inreplace "Makefile", /^\t\$\(MAKE\) (bash|zsh)$/, ""
+  deny_network_access!
 
-    system "make", "install", "prefix=#{prefix}", "version=#{version}"
+  def fetch
+    system "swift", "package", "resolve", "--disable-sandbox"
+  end
+
+  def install
+    system "swift", "build", *std_swift_args
+    bin.install buildpath.glob(".build/release/nef*").select(&:file?).select(&:executable?)
+    bin.install bin/"nef-menu" => "nef"
   end
 
   test do
