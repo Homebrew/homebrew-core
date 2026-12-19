@@ -1,20 +1,18 @@
 class Html2markdown < Formula
   desc "Convert HTML to Markdown"
   homepage "https://html-to-markdown.com"
-  url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.5.2.tar.gz"
-  sha256 "1086b066a17bf49d8bec8fa493e07a54580924ad866ed7e8052692accba706dc"
+  url "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.5.3.tar.gz"
+  sha256 "25ba7389886b85605a948faab8f982070e667f8974903973bda50c19c71dbb09"
   license "MIT"
   head "https://github.com/JohannesKaufmann/html-to-markdown.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a1baa1efd0a184eee875b2de4d82894340d03019ecf549a3a19ac480ba1342ee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "317de571158255fdb092e84c956b3973fafb4cdfd2a011f8544aba0130a833c5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2741a60d7d49c4519fe3449fe8b27675f590b4c24496354c913653a1b2af61c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2741a60d7d49c4519fe3449fe8b27675f590b4c24496354c913653a1b2af61c6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "2741a60d7d49c4519fe3449fe8b27675f590b4c24496354c913653a1b2af61c6"
-    sha256 cellar: :any_skip_relocation, sonoma:            "49fcdc6a1b50c7f2ae29372ff96b078e32f60fdfebeee1a27306943b18426e5d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4be3c3ca3b3138b0deea80daa287c3fe0b98beb401869e586b77f4a48dad648"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2c65e2a0ca5484ae9e6d9532ecd83a55e645c8dcaf81652c3d761d27a56e2000"
+    manifest_sha256 "9e805ed32988fb8c20917d56b4f80ecc4c3129ecfbebd98e75dadc26014dc215"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "304e0124166cb0898ee4d9c4b1e4ad16baae76896eac573dfe6c70af70ffbb4a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "304e0124166cb0898ee4d9c4b1e4ad16baae76896eac573dfe6c70af70ffbb4a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "304e0124166cb0898ee4d9c4b1e4ad16baae76896eac573dfe6c70af70ffbb4a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "17523b638b1231ef3467f6f6b08e6ab7e9988049a24f63423e0505de48338cec"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "00bba8150502895335ab6c58551de3ce81994de0121c42030099827564152a52"
   end
 
   depends_on "go" => :build
