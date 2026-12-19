@@ -3,17 +3,17 @@ class Humanbound < Formula
 
   desc "Adversarial security testing engine, SDK, and CLI for AI agents"
   homepage "https://docs.humanbound.ai/"
-  url "https://files.pythonhosted.org/packages/fe/86/c2055a1a9652bdf72fe4db8d1b06274d9c688dd42dd629ce86594bda34b7/humanbound-2.17.0.tar.gz"
-  sha256 "0d9cf5be83673543661daef0a5e4d2db33aa760ab9ce360f2d152bfd1afa957c"
+  url "https://files.pythonhosted.org/packages/ae/09/af9b994dd838d8bdf788ec4563423eb5b8206071c582cd34f5efbfc3904c/humanbound-2.18.0.tar.gz"
+  sha256 "532c320fa5fa41f5406d8709eaa69ae3496410d26b9b0c84cbe0e9374d4e65aa"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6690efac94899af0bc2ee5b26fa8b48693bffb55501461cb351c44050543047e"
-    sha256 cellar: :any, arm64_golden_gate: "b84131e240bd6ebaa22b4ed7119a99173ca3717f03967f2eaa7f161840619168"
-    sha256 cellar: :any, arm64_tahoe:       "843c522a8ab3862d3eb392bb5b5255d5e95aeb66eb63a38668a95dfad7bafce9"
-    sha256 cellar: :any, arm64_sequoia:     "b9634d58d615b775374299fe5e57ca7e649146c2562560913b3ee5123755f62a"
-    sha256 cellar: :any, arm64_linux:       "83afd35e6cd44d74499ee86780d319299ef70e62600034fd769c18667470b7f5"
-    sha256 cellar: :any, x86_64_linux:      "ae52cb1b1cd1866ce82a9ac0e75bd8186c85d4806c5aac94c3f601bd9c457af7"
+    manifest_sha256 "92cf52c6c766ba517232eaeba984472a4ee4784704edce4e7f1807ddbe9ea8c5"
+    sha256 cellar: :any, arm64_golden_gate: "a514c15eb4fd744c8a63009df993354699f899e2478249e5dab43efdcc2149f2"
+    sha256 cellar: :any, arm64_tahoe:       "cfd06f96c0023d02011c01917d7cb71b3162060c2d84b9e3becde77870507d85"
+    sha256 cellar: :any, arm64_sequoia:     "e4865e7398004243e4fd77b8a74510e449cbd66ac166ba688bdb8fcd7a761f58"
+    sha256 cellar: :any, arm64_linux:       "2ae5a321ef9237540b318a89e8e176a5a3441e7a5038058de13dd42f1f0567fa"
+    sha256 cellar: :any, x86_64_linux:      "07043a3606c4347355a4246931e71305d792ffff4dca2e5a5e57c4fd48e936df"
   end
 
   depends_on "certifi" => :no_linkage
@@ -110,8 +110,8 @@ class Humanbound < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
@@ -135,8 +135,8 @@ class Humanbound < Formula
   end
 
   resource "posthog" do
-    url "https://files.pythonhosted.org/packages/6a/71/a6c350252273e8aa50414b64d8d603eb135b135b10dc53b359d69dbfa263/posthog-8.16.0.tar.gz"
-    sha256 "b1625fb51fcc3bbb0827bb6dbc7a8c2ab48e6e8b2545ee876dc133ca3121f1e2"
+    url "https://files.pythonhosted.org/packages/cc/15/e041786609ae7b9c3db556a17eecd2a70f7c78ebe78e2a2c8cdd628a84ce/posthog-8.18.0.tar.gz"
+    sha256 "84270cacb85635216c881140861d52cc90de4f8d1df15d1c8f039d800e78e817"
   end
 
   resource "pygments" do
@@ -155,8 +155,8 @@ class Humanbound < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -170,18 +170,18 @@ class Humanbound < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/0d/e7/b4198ec92a1126496adac10adad7b7dbfdd89177adc8d836d0c920113676/starlette-1.11.0.tar.gz"
+    sha256 "ca68fc7a0d5d20a43b12f006f184b6a4d92f4b02dbf0c5a473b17ab3535758fa"
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
-    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
+    url "https://files.pythonhosted.org/packages/2c/8f/89bff6f7703a2663a234374ee3ae9ec6b99815cb4cfbec2b9f78f781b749/uvicorn-0.58.0.tar.gz"
+    sha256 "fa388b2da85283ab6fe2d656cff2c5e067c510b10db907ef71b5903deca4c62f"
   end
 
   allow_network_access! :build
