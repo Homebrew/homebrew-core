@@ -1,9 +1,9 @@
 class MariadbConnectorOdbc < Formula
   desc "Database driver using the industry standard ODBC API"
   homepage "https://mariadb.org/download/?tab=connector&prod=connector-odbc"
-  url "https://archive.mariadb.org/connector-odbc-3.2.10/mariadb-connector-odbc-3.2.10-src.tar.gz"
-  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.10-src.tar.gz/"
-  sha256 "ee8b3472f9d7c19b50458893a958556a38f3d7900f91f97012a59bc2ab6f8869"
+  url "https://archive.mariadb.org/connector-odbc-3.2.11/mariadb-connector-odbc-3.2.11-src.tar.gz"
+  mirror "https://fossies.org/linux/misc/mariadb-connector-odbc-3.2.11-src.tar.gz/"
+  sha256 "73a0510996fe8709b553c13baf3f70a658ffa9135ca076c275b67d0f1a19f213"
   license "LGPL-2.1-or-later"
 
   livecheck do
@@ -18,12 +18,12 @@ class MariadbConnectorOdbc < Formula
   end
 
   bottle do
-    manifest_sha256 "e1b64e3f8e4a8275b13a9141eb4da7139bdd9bdbcc7df3e404884d40ae307bdc"
-    sha256 cellar: :any, arm64_golden_gate: "f9abf981a59eaaca8e7e8ab3ac893b51ff0adf9bee36cbaf816affa28ad89e5f"
-    sha256 cellar: :any, arm64_tahoe:       "47ed6682dfdf175ac189bba8855fbedc4474f6fbc98c3fe0de333d0a7fc96a24"
-    sha256 cellar: :any, arm64_sequoia:     "5adc3518e66d8c5060fe847b40dcaaa2ad4f591c9fba5a2994fce457ed0b5d65"
-    sha256 cellar: :any, arm64_linux:       "8dab92b09683f1bf99f65e6ad8dc399d8fc22083f673e1895b3b7a0185a5c5ac"
-    sha256 cellar: :any, x86_64_linux:      "60339d93d34e7d95cc53382193a76a485f26ce76b8e02d966e89c9d677edca69"
+    manifest_sha256 "d57f279401224682babcf8528b5b30da775a6b9739c309ab4093952965ed387e"
+    sha256 cellar: :any, arm64_golden_gate: "5e5fec4e94ab1a5782edda6a7ca083b94b8764f8130c94621e80c95dbfd080d8"
+    sha256 cellar: :any, arm64_tahoe:       "eb1f42e650000044b3b767ed18302b7489fb4d0b79b7500146d097f02fb95491"
+    sha256 cellar: :any, arm64_sequoia:     "8d868d0fae3161f704b9c53416b942c4a86bab9724d6f091fb6f2b0c220b420c"
+    sha256 cellar: :any, arm64_linux:       "b529472ea035a7faab822d7bdb2f08f9f78baba8b2bc1e5d9131b41e50cbdbd2"
+    sha256 cellar: :any, x86_64_linux:      "6a1a21a7cad2c11070e335b65db1a0cacf80d108f9a1cf469526014a3a7e1c06"
   end
 
   depends_on "cmake" => :build
