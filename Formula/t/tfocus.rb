@@ -1,8 +1,8 @@
 class Tfocus < Formula
   desc "Tool for selecting and executing terraform plan/apply on specific resources"
   homepage "https://github.com/nwiizo/tfocus"
-  url "https://github.com/nwiizo/tfocus/archive/refs/tags/v0.1.5.tar.gz"
-  sha256 "cf8d841d170c551e8f669e8fe71b5c85f0f2b36623ca6e2b8189aa041e76b75d"
+  url "https://github.com/nwiizo/tfocus/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "5e0d59a00f9a2d2b37979765544fef26870f3b2a0ce2311742972f05334b1916"
   license "MIT"
   head "https://github.com/nwiizo/tfocus.git", branch: "main"
 
