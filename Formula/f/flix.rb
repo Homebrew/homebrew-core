@@ -1,8 +1,8 @@
 class Flix < Formula
   desc "Statically typed functional, imperative, and logic programming language"
   homepage "https://flix.dev/"
-  url "https://github.com/flix/flix/archive/refs/tags/v0.82.1.tar.gz"
-  sha256 "2caaf38893297fe41a96e2297c792a457f5733deb700fd3645c07ca3bbbe021e"
+  url "https://github.com/flix/flix/archive/refs/tags/v0.82.2.tar.gz"
+  sha256 "157989ed59d013772add53a0d52deab2fec33b6b7b2d8b26ad5c0c2b35476fde"
   license "Apache-2.0"
   head "https://github.com/flix/flix.git", branch: "master"
 
