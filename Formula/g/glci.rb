@@ -7,12 +7,12 @@ class Glci < Formula
   head "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1284ca325905b66832b61a7baeac2eab5aaa2028b28fe526a97d6e92a82a8f6b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0e8824267bff105657afbac27476dc28be5bd718263a5a79f14002402967a0b2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0e8824267bff105657afbac27476dc28be5bd718263a5a79f14002402967a0b2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0e8824267bff105657afbac27476dc28be5bd718263a5a79f14002402967a0b2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fe8a8bf2f414e0e820a4c05f9aabdc886df3f54ef3882b7d3ad98fbbf51d1e0d"
-    sha256 cellar: :any,                 x86_64_linux:      "63d60e7b49598b48d2ddc4856e345b2045257aac041c5b57682bb66cc292ccf2"
+    manifest_sha256 "44f6d00078fbeea5a615d03476a5828c2c9635b2998005bdd59f30fb255b837c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2f0f621c8de4075cf515f95083610104585901fd2666f19d2185c920c4b9caa2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2f0f621c8de4075cf515f95083610104585901fd2666f19d2185c920c4b9caa2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2f0f621c8de4075cf515f95083610104585901fd2666f19d2185c920c4b9caa2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ad9cf46cd450abf5172158d11cb2b305d14dfa3f9ee733d64d840e8d45149e68"
+    sha256 cellar: :any,                 x86_64_linux:      "c66c919c16454aa309439c4b765751d85b82a2121d77d55483294fd409c68620"
   end
 
   depends_on "go" => :build
