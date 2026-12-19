@@ -8,6 +8,7 @@
   "blis",
   "botan",
   "bowtie2",
+  "bwa-mem3",
   "coreutils",
   "cryfs",
   "cryptopp",

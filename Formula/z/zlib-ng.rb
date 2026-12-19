@@ -4,6 +4,7 @@ class ZlibNg < Formula
   url "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz"
   sha256 "f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1"
   license "Zlib"
+  compatibility_version 1
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's

@@ -4,6 +4,8 @@ class Libsais < Formula
   url "https://github.com/IlyaGrebnov/libsais/archive/refs/tags/v2.12.3.tar.gz"
   sha256 "ebb0c2ef810290642fa16dbea1824608cb42b46447bdadb24a6b252ee7153b2a"
   license "Apache-2.0"
+  revision 1
+  compatibility_version 1
   head "https://github.com/IlyaGrebnov/libsais.git", branch: "master"
 
   bottle do
@@ -17,10 +19,15 @@ class Libsais < Formula
 
   depends_on "cmake" => :build
 
+  on_macos do
+    depends_on "libomp"
+  end
+
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", "-DLIBSAIS_BUILD_SHARED_LIB=ON", *std_cmake_args
+    system "cmake", "-S", ".", "-B", "build", "-DLIBSAIS_BUILD_SHARED_LIB=ON",
+                    "-DLIBSAIS_USE_OPENMP=ON", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
@@ -32,7 +39,7 @@ class Libsais < Formula
       int main() {
         uint8_t input[] = "homebrew";
         int32_t sa[8];
-        libsais(input, sa, 8, 0, NULL);
+        libsais_omp(input, sa, 8, 0, NULL, 2);
 
         if (sa[0] == 4 &&
             sa[1] == 3 &&
@@ -47,7 +54,7 @@ class Libsais < Formula
         return 1;
       }
     C
-    system ENV.cc, "test.c", "-I#{include}", "-L#{lib}", "-lsais", "-o", "test"
+    system ENV.cc, "test.c", "-DLIBSAIS_OPENMP", "-I#{include}", "-L#{lib}", "-lsais", "-o", "test"
     system "./test"
   end
 end
