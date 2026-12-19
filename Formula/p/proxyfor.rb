@@ -7,16 +7,12 @@ class Proxyfor < Formula
   head "https://github.com/sigoden/proxyfor.git", branch: "main"
 
   bottle do
-    manifest_sha256 "be4ef3e81c7d3ed3707e1888d6b66558076d7ee735a014f0602b43ee248d6017"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "be6e74644f93ced92deccd6c1c53318f4920df521bace175804a50afb60d55ec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "949fa8ba3a87e64a58c042fe41b28d8f81891b08436757a0fd43c55a8a7276b6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6447af4607f2a07504be751324b5771f1db26846b5c4b426a11a615ba9b7487d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "312dae34b5b94992b9224e8eb2b38e11643ca63d2f8c3372544dcce1d39e4d49"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "a39e9bfc86def60ea447ea2e19b335aa72865762cc7eaa2b99275036664d7ff3"
-    sha256 cellar: :any_skip_relocation, sonoma:            "60d4e3ed50f2cd2813b494a02be5386e9b41aade19c5ade38cfd9ecfeea0a6eb"
-    sha256 cellar: :any_skip_relocation, ventura:           "30898aa6abea5af4799fefe20be28ab97cdb1a7492015ad68ee478b28b75af47"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a4b6723eea32a8a33afe29de95462553e9abbf58dcc0b7e944a6504f84b74031"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "88ea7fa84ae3d56bc167a24efa5aecd74e238bc22ba4fb618e0f68339c92a737"
+    manifest_sha256 "478f776b511eb0ba0f0ffc2b094f4730df384dec51cd81c610b618f410f724d6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71db799afa62a1187f1478dbcb62ae20e26d435a703e55008719e25bfe07fa3e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d135a10ae92dd5235cc89d063a61890773b92afa5e2a0cb7937a92961bd822f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bb9b3dfe9f0375f2df684a8776541f237a4e82e779c6914dd46ecbe1d9a1e93f"
+    sha256 cellar: :any,                 arm64_linux:       "83c1a706543b7a58087715dc78c197b63900e443fd1043ab2b4249ece2aea69a"
+    sha256 cellar: :any,                 x86_64_linux:      "19ca7778c50a247ad184641af0456ab2c3d0ed100d8139a19be0d568f8dab2da"
   end
 
   depends_on "rust" => :build
