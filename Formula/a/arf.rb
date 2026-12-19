@@ -1,8 +1,8 @@
 class Arf < Formula
   desc "Modern R console with syntax highlighting and fuzzy search"
   homepage "https://github.com/eitsupi/arf"
-  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "773d70c69bcd066e453b65a385ae1a709cdd00114c630e420c3708e4320e2fc2"
+  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "07ab37d598942d7085635b2edf9d8f2de14c2050b56dee83d59647d0c35cc2d4"
   license "MIT"
 
   bottle do
