@@ -1,8 +1,8 @@
 class Fastfetch < Formula
   desc "Like neofetch, but much faster because written mostly in C"
   homepage "https://github.com/fastfetch-cli/fastfetch"
-  url "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/2.73.0.tar.gz"
-  sha256 "26c1ad3fd414ee645ac5a32daca853bca26d14148c65609c68d7b227a0c1864c"
+  url "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/2.73.1.tar.gz"
+  sha256 "56c00419319b5d5ea33c927da7977c08fcbf52e4a330d83cbd146d653482d71e"
   license "MIT"
   head "https://github.com/fastfetch-cli/fastfetch.git", branch: "dev"
 
@@ -12,12 +12,12 @@ class Fastfetch < Formula
   end
 
   bottle do
-    manifest_sha256 "8565a9cde7df6628c1d8370a151f4f9e186a828472c54b18785d67580f179c82"
-    sha256 arm64_golden_gate: "c176ccc7ee8658712db969c3d594d4b4f5d3ed825ec2a263f16c2f975d228e11"
-    sha256 arm64_tahoe:       "3bcc6ca0a65c3132b7d456fbe98fa89c293741ad6ed37c0d9a38073a58ace100"
-    sha256 arm64_sequoia:     "fee2105c37bc8b600a42192c3fbbefe9914b20c797c378b143bf461913af9de2"
-    sha256 arm64_linux:       "94c577f265179a48f18ebeadf4be8f35754d2510b2078c90fe5eaf5ffebf1c93"
-    sha256 x86_64_linux:      "09ee4e2088ab558fda0782b657fce69cbf67f8de1f641906fd16bf7240ed4874"
+    manifest_sha256 "a96170ae1f0d6c6493d2b65091c3312c0e353ec7276216baef4a016981707642"
+    sha256 arm64_golden_gate: "2ec04837879ec34bf331529e1792851b799d16c92b3696d19ed4fe3f83b1da19"
+    sha256 arm64_tahoe:       "419057cf93c9c2d639bc1ceabd4dc74c716ace5b655f0a47d6553d1723e84080"
+    sha256 arm64_sequoia:     "0baa6347ff9b1ef7fd33b037cfb8c0ba969ee0fb9ff694b3b61dda32e18c6a32"
+    sha256 arm64_linux:       "93ade2dea97253869a8155ccadd679e6f26bc3ed82d4afc7ee96bf8b59c0fe22"
+    sha256 x86_64_linux:      "daf5c061d664314fd06d08d1f2c3b1c31e003e8fdb687c74aad6912f7cbe2864"
   end
 
   depends_on "chafa" => :build
