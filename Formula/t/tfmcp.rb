@@ -1,8 +1,8 @@
 class Tfmcp < Formula
   desc "Terraform Model Context Protocol (MCP) Tool"
   homepage "https://github.com/nwiizo/tfmcp"
-  url "https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "9eb67399692ec7f5d188e4a42064157592286d6ad906c9e2736501f5d697b324"
+  url "https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "fced10a94d11bc0e5794497204783b7a2cf438d0d764ad00ddd2ea91d6e62ffc"
   license "MIT"
   head "https://github.com/nwiizo/tfmcp.git", branch: "main"
 
