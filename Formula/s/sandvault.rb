@@ -1,15 +1,15 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://github.com/webcoyote/sandvault"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.50.0.tar.gz"
-  sha256 "07cdbe88663567b791b59d2d55c923f31e2422f9844d8bda41d3564ecbb80e65"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.51.0.tar.gz"
+  sha256 "3a5fe6f66e8560a463c5eb8c449cebb4d9ebae21140b9bb72a9f92481ca6785c"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "95c526e899ff924f56c7c8408dddce1cda744bac72097a39538148993ed43930"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d389988fd0c89ec97768e9cb31352531d6e9aa08fe6a96a312283db537ccef8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44e98d1451a341b8347fa7f6b97982562c3331ae94fc787d47607ba55c1d4a24"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "014a164b56b4c22f883e8665e756aabfce1eea62e325f0fff78ec21083ede06a"
+    manifest_sha256 "ae602e87adcdce184ef0ec22b6b4e06ab9815489a100e88f8d52bff956df2cb2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9fba700a5855216edc6265493894060dd9b49bbb41a7677b4b0f8e13dbd5d6d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d28ae59a30d593c23f420c7d68d804e2277a756ef46cfb2c529f6065f2135c4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17d82c5944dea1626659f89bf3fb3eaf4202b843d1fae4cbcc6157082fa1b3ba"
   end
 
   depends_on :macos
@@ -49,9 +49,9 @@ class Sandvault < Formula
     if Hardware::CPU.arm?
       assert_match(/^sv2 \d+\.\d+\.\d+$/, shell_output("#{bin}/sv2 --version"))
       # The built-in agent and browser definitions are found in share/sandvault2.
-      help = shell_output("#{bin}/sv2 --help")
+      help = shell_output("#{bin}/sv2 help all")
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
-      assert_match(/--browser=BROWSER .*\bchrome\b/, help)
+      assert_match(/^BROWSERS\n.*\bchrome\b/, help)
     else
       refute_path_exists bin/"sv2"
     end
