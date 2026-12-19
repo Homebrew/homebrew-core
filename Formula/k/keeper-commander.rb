@@ -11,12 +11,12 @@ class KeeperCommander < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "e9552c801b41f38dbacb31f1ab42f8e271a8dad16ad86bb5764ec3a29be59cdf"
-    sha256 cellar: :any, arm64_golden_gate: "cbea35b61f0f20bdde7b84b9bb8e83ba38113d72b2be07d6a2439d7403d6ac9f"
-    sha256 cellar: :any, arm64_tahoe:       "3865ab474352370cee6be97c174582bd23f1f0b4f63c2b035d58737c79e3d680"
-    sha256 cellar: :any, arm64_sequoia:     "80ab7a79d8d41455180654a53c3a42ee8d643fd8a330e0c90d037b4d2b1d687c"
-    sha256 cellar: :any, arm64_linux:       "6080132ece464fb00333575f190d38e351428c121276f7cb01a73a9d0766b9fe"
-    sha256 cellar: :any, x86_64_linux:      "6313e1ae1a63613f5ddbc2c2492031cbb83aec6ef760114ee2f5ad593d0498a7"
+    manifest_sha256 "a76ffc6d618379c081cab5ac6f90de59a550b3aa4ab759ceec38141ee30dce47"
+    sha256 cellar: :any, arm64_golden_gate: "9e45e1740f318e334a5d36a1c53dc8dc9e3d4b74a06cb1c6d3932e9c07c1f75c"
+    sha256 cellar: :any, arm64_tahoe:       "89582a5013daad27b82a003f5e62edbc7e78582417f384323e395c6b758659ab"
+    sha256 cellar: :any, arm64_sequoia:     "02e56d0dea0052f71863832c98b7cb6cff41780dc0992b2deddc6b6fba1d937b"
+    sha256 cellar: :any, arm64_linux:       "f6e34c7ca67318257b7017ab885a12fb741f0171c41e5386587351a834a0ea0e"
+    sha256 cellar: :any, x86_64_linux:      "2f86b2372aea0a817f53f253a125c1c9ec531a339fd4f367f56db5a2c781e685"
   end
 
   # `pkgconf` and `rust` are for bcrypt
