@@ -251,6 +251,7 @@ jobs:
             - label: long build
               path: "Formula/.+/(\
                 agda|\
+                aoe|\
                 deno|\
                 dotnet|\
                 emscripten|\
@@ -263,6 +264,7 @@ jobs:
                 graph-tool|\
                 haskell-language-server|\
                 influxdb|\
+                librefang|\
                 libtensorflow|\
                 llvm|\
                 lovable-oj|\
