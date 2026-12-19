@@ -13,12 +13,12 @@ class Netdata < Formula
   end
 
   bottle do
-    manifest_sha256 "f56bbffb69e1483a3b39b1aa385d937b4f9e136c6a31dc553494c27d0c054021"
-    sha256 arm64_golden_gate: "332bea52d6b8a44c049eeb4c68df20e42a99f7f16d031057bf6646e83d236d1a"
-    sha256 arm64_tahoe:       "91c90dd07c2a8ef8b25a06fdb8a45c3c7135c989fe028250a548c0387e55eb93"
-    sha256 arm64_sequoia:     "735390f4afd0de4e72af49f2cbc21c2b48e69145cf0956265531b0195287ec21"
-    sha256 arm64_linux:       "23d6293c6941710dfdad67270497b0e9f9fad08104e481fd651ed718ff5a7cf6"
-    sha256 x86_64_linux:      "2e1bfc4bb6f731b23a9e5ada385d1358a1e080771fe02f1c572fd37310ae8feb"
+    manifest_sha256 "c665aec8693f29ddf38094488fbf39764909fd0e5c4d361031538b7e3ff19d6b"
+    sha256 arm64_golden_gate: "0bc4d6a992186a7b071d1ad2807352ff2cb43e7b383b45f1cb4ae783183ddfce"
+    sha256 arm64_tahoe:       "3072fdf56f585159716afa123ef2434599cf9a6aa21a353e34b0b7708cde0ad8"
+    sha256 arm64_sequoia:     "73ac340d2d92416489bd25abe8a6c2779ce38d923443926cc466c147f5118f80"
+    sha256 arm64_linux:       "7d02cc73a97427f63f60adda34d846480a3e79267515f04c6cdba1e1e9677f20"
+    sha256 x86_64_linux:      "5f169431a4839dd78beb142ec13c2289ddd72b22e9e4f707bdc487b4bb81f5e4"
   end
 
   depends_on "cmake" => :build
