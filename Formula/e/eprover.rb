@@ -13,12 +13,12 @@ class Eprover < Formula
   end
 
   bottle do
-    manifest_sha256 "036c6669aeb69947fd33dd2a634be658a599a4442f618ccee7673dabfeefa2d0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1cf25b9c8d0e38548b2c4f92c19e6e182bdb2e4b5d6fb04f22c6528735f91188"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f409e72fbac896fc8f64f36dc3e6729f168d99487eff1b93223d80ae06b9824"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "639699bfcdbb32d5de388af9a4f348b593a42bd1770c7a85e21db00c842374a4"
-    sha256 cellar: :any,                 arm64_linux:       "07210148a0004a0f947834aaf15de8059f5dbca740c40f0be73d530a9be5fa5b"
-    sha256 cellar: :any,                 x86_64_linux:      "58cbfc399eac9dc1e55930e73a4357a7a9174277f04b42700caf5e8bceb5ffdd"
+    manifest_sha256 "ef1e16a8d2dc5b2428527291ae6129e4e0b7760414c96b80acad1803d498ed36"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e286f0aab800e62a44901a7dc6aa5f52663ca78236ab80e6945d7dbfba9c922"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7662b1a9f34946e9f6d9f61453b1279ff102a2652a7b250b963a674f6fa9afea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3fac67bf2fd3781d5e50bf2565fac9314f3fb3e30ccb6fe378c7dbb3046c1979"
+    sha256 cellar: :any,                 arm64_linux:       "849baba512b3b762659866c8ad617a35a7fb787dc315232a4f1d068f73403815"
+    sha256 cellar: :any,                 x86_64_linux:      "14ea88b91bfa13226d61171d26e85c3dc9f48503772c204800d835ec7e964331"
   end
 
   deny_network_access!
