@@ -1,8 +1,8 @@
 class NodeRed < Formula
   desc "Low-code programming for event-driven applications"
   homepage "https://nodered.org/"
-  url "https://registry.npmjs.org/node-red/-/node-red-5.0.11.tgz"
-  sha256 "0aa16fcf671b36c6728bf921930cf9d4086eef08ed3dacb171f84e8ed2cd3512"
+  url "https://registry.npmjs.org/node-red/-/node-red-5.0.12.tgz"
+  sha256 "4a2927f1451be0c06152bef91315edff959a0aaedaecf66be409b10b0a560323"
   license "Apache-2.0"
 
   bottle do
