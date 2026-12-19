@@ -30,6 +30,15 @@ class FigcraftCli < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: "apps/figcraft-cli")
+
+    # Shell completions and man pages, generated from the CLI's clap definition by the
+    # project's own example.
+    system "cargo", "run", "--locked", "--release", "--package", "figcraft-cli",
+           "--example", "man-and-completions", "--", buildpath/"cli-docs"
+    bash_completion.install "cli-docs/figcraft-cli.bash" => "figcraft-cli"
+    zsh_completion.install "cli-docs/_figcraft-cli"
+    fish_completion.install "cli-docs/figcraft-cli.fish"
+    man1.install Dir["cli-docs/*.1"]
   end
 
   test do
