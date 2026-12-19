@@ -6,10 +6,10 @@ class Sandvault < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "ae602e87adcdce184ef0ec22b6b4e06ab9815489a100e88f8d52bff956df2cb2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f9fba700a5855216edc6265493894060dd9b49bbb41a7677b4b0f8e13dbd5d6d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d28ae59a30d593c23f420c7d68d804e2277a756ef46cfb2c529f6065f2135c4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "17d82c5944dea1626659f89bf3fb3eaf4202b843d1fae4cbcc6157082fa1b3ba"
+    manifest_sha256 "b681269b9973a4d4395e54ae7ac756b0f059cadd2e6caa1ff09308f5b9d4ff5e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da0861e22ab8c273a165dadb480d22923294eb88d45cce163fc25335addaf50f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ed130c1d11b590200fbe13871eae8189a3d0fa9bc3e17074d0dcc58798a0b60"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06658c3cbb0b7e54990119057f931f01d9bbd7a58be91bd88edb82dc93f2a316"
   end
 
   depends_on :macos
