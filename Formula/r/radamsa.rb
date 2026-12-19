@@ -31,8 +31,24 @@ class Radamsa < Formula
     end
   end
 
+  resource "hex" do
+    url "https://gitlab.com/owl-lisp/hex/-/archive/e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6/hex-e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6.tar.bz2"
+    version "e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6"
+    sha256 "56c087097f6d810830c36da18ff43c4415beb9565c332f37bca9e121a37b0f0f"
+
+    livecheck do
+      url "https://gitlab.com/api/v4/projects/owl-lisp%2Fhex/repository/branches/master"
+      strategy :json do |json|
+        json.dig("commit", "id")
+      end
+    end
+  end
+
+  deny_network_access!
+
   def install
     resource("ol.c").stage { buildpath.install Dir["*"].first => "ol.c" }
+    resource("hex").stage("lib/hex")
     system "make", "install", "PREFIX=#{prefix}"
     # Manually replace the manpage which is not reproducible
     rm(man1/"radamsa.1.gz")
