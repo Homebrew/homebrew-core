@@ -1,9 +1,9 @@
 class Pythia < Formula
   desc "Monte Carlo event generator"
   homepage "https://pythia.org"
-  url "https://pythia8.web.cern.ch/releases/pythia83/pythia8318.tgz"
-  version "8.318"
-  sha256 "85dce1e623f91499b2973e3f939bf760b0f745ad4f4eb1bd0fbce2074e2e8f5c"
+  url "https://pythia8.web.cern.ch/releases/pythia83/pythia8319.tgz"
+  version "8.319"
+  sha256 "3e5fa8f71d423210de62f6c308a00080fa3a710e5f5dc2f6807294bacff3b04d"
   license "GPL-2.0-or-later"
 
   livecheck do
