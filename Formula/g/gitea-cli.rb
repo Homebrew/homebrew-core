@@ -1,8 +1,8 @@
 class GiteaCli < Formula
   desc "Official command-line tool for Gitea"
   homepage "https://gitea.com/gitea/cli"
-  url "https://gitea.com/gitea/cli/archive/v2.2.0.tar.gz"
-  sha256 "052483a18b1c9db50db323fe46482be9e7499bc6df63560b647992a9b09738ad"
+  url "https://gitea.com/gitea/cli/archive/v2.3.0.tar.gz"
+  sha256 "ec59eb0e8163bb396274e926427e246e75081d53a80007188e5a064e3a64f976"
   license "MIT"
   head "https://gitea.com/gitea/cli.git", branch: "main"
 
