@@ -2,6 +2,7 @@ class Radare2 < Formula
   desc "Reverse engineering framework"
   homepage "https://radare.org"
   license "LGPL-3.0-only"
+  revision 1
   head "https://github.com/radareorg/radare2.git", branch: "master"
 
   stable do
@@ -28,6 +29,10 @@ class Radare2 < Formula
         regex(/^revision = v?(\d+(?:\.\d+)+)$/i)
       end
     end
+
+    # Fix build with system Zydis on Linux
+    # PR ref: https://github.com/radareorg/radare2/pull/28001
+    patch :DATA
   end
 
   livecheck do
@@ -44,8 +49,6 @@ class Radare2 < Formula
     sha256 x86_64_linux:      "cc6109ceb473994dd891c790512f357ec90b81e6d7a3aff2fcae7fe1459988db"
   end
 
-  depends_on "meson" => :build
-  depends_on "ninja" => :build
   depends_on "capstone"
   depends_on "libmagic"
   depends_on "libzip"
@@ -66,29 +69,58 @@ class Radare2 < Formula
     return unless build.head?
 
     # Allow HEAD to download the versions of subprojects it needs
-    system "meson", "subprojects", "download", "sdb", "qjs"
+    system "make", "-C", "subprojects", "-f", "qjs.mk"
+    system "make", "-C", "subprojects", "-f", "sdb.mk"
   end
 
   def install
-    resources.each { |r| r.stage("subprojects/packagecache/#{r.name}") } if build.stable?
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}" if OS.mac?
+    resources.each { |r| r.stage("subprojects/#{r.name}") } if build.stable?
 
-    args = %w[
-      -Denable_tests=false
-      -Duse_sys_capstone=true
-      -Duse_sys_lz4=true
-      -Duse_sys_magic=true
-      -Duse_sys_xxhash=true
-      -Duse_sys_zip=true
-      -Duse_sys_zlib=true
-      -Duse_sys_zydis=true
-    ]
-    system "meson", "setup", "build", *args, *std_meson_args
-    system "meson", "compile", "-C", "build", "--verbose"
-    system "meson", "install", "-C", "build"
+    system "./configure", "--prefix=#{prefix}",
+                          "--with-syscapstone",
+                          "--with-syslz4",
+                          "--with-sysmagic",
+                          "--with-sysxxhash",
+                          "--with-syszip",
+                          "--with-syszydis"
+    system "make"
+    system "make", "install"
   end
 
   test do
     assert_match "radare2 #{version}", shell_output("#{bin}/r2 -v")
   end
 end
+
+__END__
+diff --git a/configure b/configure
+index 59876f4122..dd852e9821 100755
+--- a/configure
++++ b/configure
+@@ -333,7 +333,7 @@ echo "EMAIL:       pancake@nopcode.org"
+ echo "DESCRIPTION: The UNIX-like reverse engineering toolkit"
+ echo "LANGS:       c"
+ echo "REQUIRED:    libdl"
+-echo "OPTIONAL:    libatomic libmagic libzydis libz libzip libxxhash libssl liblibuv>=1.0.0"
++echo "OPTIONAL:    libatomic libmagic libZydis libz libzip libxxhash libssl liblibuv>=1.0.0"
+ echo "PKGCONFIG:   capstone zydis libsqsh liblz4 openssl libuv"
+ echo "FLAGS:       --disable-debugger --disable-network --with-libatomic --with-sysmagic --disable-threads --disable-loadlibs --enable-threadsafety --without-qjs --without-dylink --without-fork --without-ptrace-wrap --without-gperf --without-capstone --without-zydis --with-libr --with-static-themes --with-capstone-next --with-capstone5 --with-capstone4 --with-syscapstone --without-syscapstone --with-syszydis --without-syszydis --without-sqsh --with-syslz4 --without-zip --with-syszip --with-sysxxhash --without-gpl --with-ssl --with-ssl-crypto --with-libuv --with-v35 --with-wasm-browser --with-rpath --with-bundle-prefix --with-compiler=gcc --with-ostype=auto --with-libversion=xxx --without-jemalloc --with-checks-level=2 --disable-debug-stuff"
+ 	exit 0
+@@ -737,7 +737,7 @@ echo yes; HAVE_PKGCFG_ZYDIS=1;
+ ZYDIS_LDFLAGS=$tmp; fi; fi
+ check_include HAVE_ZYDIS_ZYDIS_H Zydis/Zydis.h 0
+ 
+-check_library HAVE_LIB_ZYDIS zydis 0; fi
++check_library HAVE_LIB_ZYDIS Zydis 0; fi
+ if [ 11 = "$WITH_ZYDIS$HAVE_PKGCFG_ZYDIS" ]; then
+ 
+ USE_ZYDIS="1"
+@@ -748,7 +748,7 @@ if [ 11 = "$WITH_ZYDIS$HAVE_ZYDIS_ZYDIS_H" ]; then
+ if [ "$HAVE_LIB_ZYDIS" = "1" ]; then
+ USE_ZYDIS="1"
+ USE_SYS_ZYDIS="1"
+-ZYDIS_LDFLAGS="-lzydis"
++ZYDIS_LDFLAGS="-lZydis"
+ else
+ USE_ZYDIS="0"
+ USE_SYS_ZYDIS="0"; fi
