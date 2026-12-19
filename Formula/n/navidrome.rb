@@ -21,6 +21,12 @@ class Navidrome < Formula
   depends_on "ffmpeg"
   depends_on "taglib"
 
+  allow_network_access! :test
+
+  def fetch
+    system "make", "setup"
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required
     if OS.linux? && Hardware::CPU.arm64?
@@ -34,7 +40,6 @@ class Navidrome < Formula
       -X github.com/navidrome/navidrome/consts.gitSha=source_archive
     ]
 
-    system "make", "setup"
     system "make", "buildjs"
     system "go", "build", *std_go_args(ldflags:, tags: "netgo,sqlite_fts5"), "-buildvcs=false"
 
