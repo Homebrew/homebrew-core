@@ -8,12 +8,12 @@ class Localai < Formula
   head "https://github.com/mudler/LocalAI.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0bd639795db4175c396b270a429ea873c21bd6bbb848219491f6e54cd4e79dcc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "023dc5241b1af061064b8a540d36a4118c5a0396077a772c87eef8c92793e038"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "704ee1e9b983c9a98c0428ffc64b80267aea2c83eb2e77e971c48e21e57fc670"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c104b99c977a5fdc0bc2a5bafe5c820a66e430a672af1243930ed312c526e787"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "18ae249703675f425c2cd45f338f605db10621e9dd08f643a8d7fc56bfe1a325"
-    sha256 cellar: :any,                 x86_64_linux:      "20058db67863abeadb64a9d309f91d3b1e18c4db03b7cb5f10334c199be24f0a"
+    manifest_sha256 "9e0d5a998cb4016c6e2beac3804e392d9dfe65471dc112126467f8dcd23d556b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3ba46986e60244e17a5f9e74aabcd2d8fc044a9d9e71f627ee1133c07b945f63"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d316f114298c9861519e377caabad31f4b901baeaf3e765a71eee49d1cefcf0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1c086f1a5041fb2ab09fe61b4c562e26167c5d988b051b29d104f8f5aa5b996a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b2bb1896406f7c330a61016c125ae01d3ebccd5963d6f6c075f5f16649207aa"
+    sha256 cellar: :any,                 x86_64_linux:      "ffd8de730fd0bf985b4656d634e30809f3cb11f2e5f8ede8f035ddcf7510ce72"
   end
 
   depends_on "go" => :build
