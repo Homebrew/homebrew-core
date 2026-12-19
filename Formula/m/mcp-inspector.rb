@@ -6,12 +6,12 @@ class McpInspector < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "affc4bd7389d3ce39b00fa8c2084f94bf57cdc664ed21dfe9f7f045012c4220c"
-    sha256 cellar: :any,                 arm64_golden_gate: "42712810e875b395f7ba695d842ac6dd17332b8d3f695ead9f1712835304741a"
-    sha256 cellar: :any,                 arm64_tahoe:       "4afafc716f781a38ac3920dc327e7773f18c1d7f634aac31ede78ab259f552b3"
-    sha256 cellar: :any,                 arm64_sequoia:     "dce6ad0848fb55faf676805b1656ca4270faed87c288eb9e43eaff1871db93bb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "938c6d99316f35651a410458b1157ac75a9f1b0d26887c179a3a7ac7c9a644c8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c30c9f08a88a4b7edd6506157e90d7af0d384e473fcde8079f06f18d988cd597"
+    manifest_sha256 "6ba5732f0d74c26f3df37b30ed9605933962f8dbb3a2e4e7bf0714b7b8216fc3"
+    sha256 cellar: :any,                 arm64_golden_gate: "c5408055f3d61efc50e84a29cc1cf71b76f3356f0cdfd9809e231912dd0d2e0e"
+    sha256 cellar: :any,                 arm64_tahoe:       "1ab022b806b4800e4b6cc750ab48164ad80fc6aa808bc476838fb8905b125d8b"
+    sha256 cellar: :any,                 arm64_sequoia:     "fdfd2aa274e1e7f6cee90468792967d472c5afd1a034c4148b0077514d0ad972"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "3b60eb97009e0c954d50b802b1f4415a1611cae4a9adad3253ef3cc70cf1166a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "85c6e99cf046b6d5e6d9507f573e7f4e65aab798546e97c676123fddb6abc444"
   end
 
   depends_on "node"
