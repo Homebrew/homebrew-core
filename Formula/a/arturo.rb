@@ -1,8 +1,8 @@
 class Arturo < Formula
   desc "Simple, modern and portable programming language for efficient scripting"
   homepage "https://arturo-lang.io/"
-  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "5ebaf292dbac9bfe090c230c4915afc987ec37db03c5adf2e60ab79cd85e7467"
+  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "dbe6db93e58ae264e5b9636341a5674b27fba6ddf98925ab2a192d7744577d94"
   license "MIT"
 
   # TODO: remove if undeprecated
@@ -34,14 +34,6 @@ class Arturo < Formula
     depends_on "libxcb"
     depends_on "pcre" # https://github.com/arturo-lang/arturo/issues/2027
     depends_on "webkitgtk"
-  end
-
-  # Link to the system PCRE, like `SYSTEM_LIBFFI` does for libffi
-  patch do
-    url "https://github.com/arturo-lang/arturo/commit/615eb66b796e2299d51d0498360bf957ec196666.patch?full_index=1"
-    sha256 "532cd9096aa18bf116989e8c18734e9ddd0d15848b4536e87d3613bea9914934"
-    type :unofficial
-    resolves "https://github.com/arturo-lang/arturo/pull/2896"
   end
 
   deny_network_access!
