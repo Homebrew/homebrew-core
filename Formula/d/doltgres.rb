@@ -1,8 +1,8 @@
 class Doltgres < Formula
   desc "Dolt for Postgres"
   homepage "https://github.com/dolthub/doltgresql"
-  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.5.5.tar.gz"
-  sha256 "c411a40bcb7da377156be9df7c165757d3cdee6a41c25d4763df0f534ad1c7df"
+  url "https://github.com/dolthub/doltgresql/archive/refs/tags/v1.5.6.tar.gz"
+  sha256 "24f7fea0bb516d0acaf66160da9c9b3f5e7235a5b7b1d11c577c6cc5b777ffd7"
   license "Apache-2.0"
   head "https://github.com/dolthub/doltgresql.git", branch: "main"
 
