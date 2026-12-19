@@ -1,8 +1,8 @@
 class Alejandra < Formula
   desc "Command-line tool for formatting Nix Code"
   homepage "https://alejandra.kamadorueda.com/"
-  url "https://github.com/kamadorueda/alejandra/archive/refs/tags/6.0.1.tar.gz"
-  sha256 "48155e5056eac93d5c25f92ef9668f3334f52ddb49fb7d688f7b6f2155076a18"
+  url "https://github.com/kamadorueda/alejandra/archive/refs/tags/6.1.0.tar.gz"
+  sha256 "c3ccce8d17559228740e02d1bb3dd141bf9ac91fc2fb6c49bc969ec16b37ced6"
   license "Unlicense"
   head "https://github.com/kamadorueda/alejandra.git", branch: "main"
 
