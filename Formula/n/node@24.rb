@@ -73,6 +73,8 @@ class NodeAT24 < Formula
     type :unofficial # cherry-picked from V8 but not in node yet
   end
 
+  allow_network_access! :test
+
   def install
     # make sure subprocesses spawned by make are using our Python 3
     ENV["PYTHON"] = python3
