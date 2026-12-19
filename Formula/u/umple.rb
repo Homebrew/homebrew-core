@@ -14,8 +14,8 @@ class Umple < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "b2312d6ccca78765f41139292a34061b5a2eacb50a9a121d16b145dd56713b63"
-    sha256 cellar: :any_skip_relocation, all: "2125eee7a8f7d8a4c805d1acf2a2f0049c701c6af73b1a23f9bb7eba7278ef07"
+    manifest_sha256 "cc60b81d7a1f59e7056a2b7572990cfc2eb16a4b3fd825a331a3b193a1b8266f"
+    sha256 cellar: :any_skip_relocation, all: "de70b6cd431de43509b29559c1cf31334ed3d2636b91a0695386f205c160fdf2"
   end
 
   depends_on "openjdk"
