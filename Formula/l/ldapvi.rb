@@ -1,11 +1,10 @@
 class Ldapvi < Formula
   desc "Update LDAP entries with a text editor"
   homepage "http://www.lichteblau.com/ldapvi/"
-  url "https://github.com/ldapvi/ldapvi/releases/download/1.8/ldapvi-1.8.tar.gz"
-  mirror "http://www.lichteblau.com/download/ldapvi-1.8.tar.gz"
-  sha256 "359c84d61198c4b4b62930e21670c077c380a41a121f299313330907967949db"
+  url "https://github.com/ldapvi/ldapvi/releases/download/1.9/ldapvi-1.9.tar.gz"
+  mirror "http://www.lichteblau.com/download/ldapvi-1.9.tar.gz"
+  sha256 "27d805cfbb69ba24fc1d6e3bb38d66da09580cc9d2185d312b793a83646578d4"
   license "GPL-2.0-or-later"
-  revision 1
   head "https://github.com/ldapvi/ldapvi.git", branch: "master"
 
   livecheck do
@@ -40,6 +39,8 @@ class Ldapvi < Formula
   deny_network_access!
 
   def install
+    # `--disable-debug` sets `-std=c89`, which hides `strdup` on glibc and truncates its pointer
+    ENV.append "CPPFLAGS", "-D_GNU_SOURCE" if OS.linux?
     system "./configure", *std_configure_args
     system "make", "install"
   end
