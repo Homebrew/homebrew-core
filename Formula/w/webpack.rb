@@ -7,8 +7,8 @@ class Webpack < Formula
   head "https://github.com/webpack/webpack.git", branch: "main"
 
   bottle do
-    manifest_sha256 "8ad096a18b617c8282f04e6d0795d3c1b8d62409fb9ee84ece594501c0beb529"
-    sha256 cellar: :any_skip_relocation, all: "45bdf52e3b3fad78e82a36ce8f9b95c5e4d9b2a3fa5c9846b80ba091a4ccb711"
+    manifest_sha256 "89cc22e5e883dc071c63766ce6fb7bcb92c58bb761f209aef9bda48d32b95cfb"
+    sha256 cellar: :any_skip_relocation, all: "6c4b028b8e1d678681a08d17c238edbbcaefe70da62f69438521ae97f097f9c4"
   end
 
   depends_on "node"
