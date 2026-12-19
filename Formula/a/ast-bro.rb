@@ -1,18 +1,18 @@
 class AstBro < Formula
   desc "Fast AST-based code navigation, search, rewrite, and log squeezing"
   homepage "https://github.com/aeroxy/ast-bro"
-  url "https://github.com/aeroxy/ast-bro/archive/refs/tags/4.11.0.tar.gz"
-  sha256 "aa1e37462f3d90137b0aefa3263070ba0257469301f30e15e54c80b222631701"
+  url "https://github.com/aeroxy/ast-bro/archive/refs/tags/4.12.0.tar.gz"
+  sha256 "833b367f4b70d28e3adefcf990e217e17f90af4c0feaf02768a9bba50a81b843"
   license "MIT"
   head "https://github.com/aeroxy/ast-bro.git", branch: "main"
 
   bottle do
-    manifest_sha256 "37f6dbbac2c2e8ed59981b8d616e90ea40cbb419570268dd59184ac9bc44c8f9"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "51639d4381d3fa1772fd19f7b8073c8cf4be50a7ee2a1274565d8d0ae51deaf5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d548530029eb1675e59a9c031bda24d85f916a394ffda50b213752b8b766de9b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7250835599ec92f32389c4d696254afccdd0acd934a0db7aec936458e19b4966"
-    sha256 cellar: :any,                 arm64_linux:       "b35a9618ef414cbf23388764a0e520057f9787c0b88c3fa4b61a1a8281977a34"
-    sha256 cellar: :any,                 x86_64_linux:      "3956d738ee252ad0ad52ab98fd9f8116ea0a7e736601a55e69e5e984f23d96a7"
+    manifest_sha256 "b9c3a9250fbc8ca165200c707350f2965f051ac6942a7a6c84c35bffe94fae83"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "202c76d2b724564186772625a974aa21600e6c376a0b0cea26cfe5aa0130d281"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0184ade1f3b05417c46186fb6399eb880debd2cd0ab53af32f9274fcdbde82b1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "98812ac896afc48a46db4e02154b6faf10266d636e4f78086cae350d9657cba5"
+    sha256 cellar: :any,                 arm64_linux:       "e2bcc58a09c1c8e1c3b588abc6edecd020573aa79ce2b11b4d827fb6c1aec45d"
+    sha256 cellar: :any,                 x86_64_linux:      "47487ae4f53072c10356c50f4c4edcbd6f78a69b71c375711d88c358cce5f0f5"
   end
 
   depends_on "rust" => :build
