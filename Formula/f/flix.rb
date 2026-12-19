@@ -1,8 +1,8 @@
 class Flix < Formula
   desc "Statically typed functional, imperative, and logic programming language"
   homepage "https://flix.dev/"
-  url "https://github.com/flix/flix/archive/refs/tags/v0.82.1.tar.gz"
-  sha256 "2caaf38893297fe41a96e2297c792a457f5733deb700fd3645c07ca3bbbe021e"
+  url "https://github.com/flix/flix/archive/refs/tags/v0.82.2.tar.gz"
+  sha256 "157989ed59d013772add53a0d52deab2fec33b6b7b2d8b26ad5c0c2b35476fde"
   license "Apache-2.0"
   head "https://github.com/flix/flix.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Flix < Formula
   end
 
   bottle do
-    manifest_sha256 "556304b196a0bf4b8e5bcbd5721cb8ce27b54eb5ad2d04f4a1c27563cfe10974"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30f166eedecc0c06cfbc961fa584f6a938680a6da041e086df0bc3420e2efdfa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30f166eedecc0c06cfbc961fa584f6a938680a6da041e086df0bc3420e2efdfa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30f166eedecc0c06cfbc961fa584f6a938680a6da041e086df0bc3420e2efdfa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "367d52f0d7a9533a311439b64d5253e3b51b31da18ceed6dd226cc1f1ffe1db5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "367d52f0d7a9533a311439b64d5253e3b51b31da18ceed6dd226cc1f1ffe1db5"
+    manifest_sha256 "d0519a48da3b9990244504d6dd66acfe859e7bb487c959b17057784d2e1ae476"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c2a2dae0768a32e864dc9c2caedcb002f1f8c643f406d03af7506931a40df9e0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c2a2dae0768a32e864dc9c2caedcb002f1f8c643f406d03af7506931a40df9e0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2a2dae0768a32e864dc9c2caedcb002f1f8c643f406d03af7506931a40df9e0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6a04cb7e80b294fd72eb11c9685baa35e0f41a3f73659495a57d67f4d3c49c7f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6a04cb7e80b294fd72eb11c9685baa35e0f41a3f73659495a57d67f4d3c49c7f"
   end
 
   depends_on "mill" => :build
