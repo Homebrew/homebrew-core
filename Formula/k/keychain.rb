@@ -14,8 +14,8 @@ class Keychain < Formula
   end
 
   bottle do
-    manifest_sha256 "893417b27ff68d0b66fc0cb47239d97dcd2d0ba737eb09b749b3549f873aaed7"
-    sha256 cellar: :any_skip_relocation, all: "2bb96d48ab302f94dc2b0c945583d50ba259f693d4523712b6f8aedc63561b0a"
+    manifest_sha256 "5bd75efd1d168fba88538fdfaf3ee3b6d390416b6910299711a6136dc45c8d7a"
+    sha256 cellar: :any_skip_relocation, all: "f83ab4cf932646bb983427afad0720581efe121dc4e567252e932bac56d42c2c"
   end
 
   depends_on "python-setuptools" => :build
