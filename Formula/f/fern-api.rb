@@ -10,12 +10,12 @@ class FernApi < Formula
   end
 
   bottle do
-    manifest_sha256 "56743fea7f9b55ea7542ddb267e9b8973889e950f80c879a8b9af9dd2b3a32f1"
-    sha256 cellar: :any,                 arm64_golden_gate: "5b7e3e4ce41f0fc90e5aca4a814151337d989230259cd48a8106710a50c3dea2"
-    sha256 cellar: :any,                 arm64_tahoe:       "5b7e3e4ce41f0fc90e5aca4a814151337d989230259cd48a8106710a50c3dea2"
-    sha256 cellar: :any,                 arm64_sequoia:     "5b7e3e4ce41f0fc90e5aca4a814151337d989230259cd48a8106710a50c3dea2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fd7de49dd9e7af4523c71ef564c040e529b80ca6fb018335621620d5a25e353d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81619b93e1261d56368751908450680dbfef23a14ce30488b80cc33f82858828"
+    manifest_sha256 "056ef7c4a0d48f77eb3c46fc80824f97db366c0e01616fb7a5eea9df8723f66b"
+    sha256 cellar: :any,                 arm64_golden_gate: "cc837203c46c97d1218191d2e2b4a85b3cb7f6901091bca83a62c6fdd3485f3f"
+    sha256 cellar: :any,                 arm64_tahoe:       "cc837203c46c97d1218191d2e2b4a85b3cb7f6901091bca83a62c6fdd3485f3f"
+    sha256 cellar: :any,                 arm64_sequoia:     "cc837203c46c97d1218191d2e2b4a85b3cb7f6901091bca83a62c6fdd3485f3f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7fc20fe966725aaa487689382e67f5090bc14f17bee5f16a27aa4b1adc6f13cb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "77536fd20131e6de92df90e92102dbfd09e0ecff89340eeab12dcace13cd18ec"
   end
 
   depends_on "node"
