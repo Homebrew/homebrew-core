@@ -103,5 +103,6 @@
   "vultr": "vultr-cli",
   "wcurl": "curl",
   "whisper-cpp": "whisper.cpp",
-  "xkeyboardconfig": "xkeyboard-config"
+  "xkeyboardconfig": "xkeyboard-config",
+  "zsh-history-enquirer": "zshireki"
 }
