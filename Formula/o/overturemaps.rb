@@ -3,18 +3,18 @@ class Overturemaps < Formula
 
   desc "Python tools for interacting with Overture Maps data"
   homepage "https://overturemaps.org"
-  url "https://files.pythonhosted.org/packages/8a/87/b83bb3dbdcb1e252cc88bf4ddd09729118d96aeda341cda6a29c35745f3e/overturemaps-2.1.2.tar.gz"
-  sha256 "7e89b3bdff9ecb27c663ab406d289539449b96d7ed54cd41992a70904aaf5676"
+  url "https://files.pythonhosted.org/packages/e1/45/79528a598f8937e790b94563db5d5d5d8d94c84a3c7f5c61467badbdbae0/overturemaps-2.2.0.tar.gz"
+  sha256 "c490f1a64d9761286119575d47cdceb847f0d6794d97dbd561f9cdb87ea4826c"
   license "MIT"
   head "https://github.com/OvertureMaps/overturemaps-py.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d94d94b6cf75b10b50a09958a7f540a2e01ac0e8dcad03ec90c47fef5c41f767"
-    sha256 cellar: :any, arm64_golden_gate: "6821876bc17fa95d19642f1c7da43f8a56714dda6a18c7940d02541f5ed93925"
-    sha256 cellar: :any, arm64_tahoe:       "f2ae5efadbc0257209031a14fc50fc1f5f47a0ecec52b58c26a586605b31a432"
-    sha256 cellar: :any, arm64_sequoia:     "f2cbf2a64f3d7923c06f1e0d4d895142751dca3d733d3e691e0cea5f7fcb65c4"
-    sha256 cellar: :any, arm64_linux:       "5080489a23ef36d5255f4a66b60658fd8d818e1ef7b5bf64af0def5a91502df1"
-    sha256 cellar: :any, x86_64_linux:      "248d9d0caa92dad6b5e52bb9f530f057782b3405be2ba02e197ae6aba131b011"
+    manifest_sha256 "89c677e1592fc98830b7782abc8817f3c279f5e914f184611f847f4e4a9c3915"
+    sha256 cellar: :any, arm64_golden_gate: "66dc6b8ecc160ea4b325c0b0228246ff7ebbdf8c7c9e44af5c6b0f6856f0997a"
+    sha256 cellar: :any, arm64_tahoe:       "4a522ed696b13dba80e5858e7364a53940e6187c4886d6c03157a229d0dcd8ec"
+    sha256 cellar: :any, arm64_sequoia:     "51b68012475562e3fe8a84762da23e7c5f754ad91910e12b08cc487004569079"
+    sha256 cellar: :any, arm64_linux:       "4306fa92589bd3c40e292a2977b1d300e5de70263c244c7e22ed77ba25cc5ba4"
+    sha256 cellar: :any, x86_64_linux:      "08e218fd659d20e95b9bbd8936f69f1dcd02070003312ab877bd7545e46e412e"
   end
 
   depends_on "cmake" => :build  # for pyarrow
@@ -62,8 +62,8 @@ class Overturemaps < Formula
   end
 
   resource "tqdm" do
-    url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
-    sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    url "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+    sha256 "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
   end
 
   allow_network_access! :build
