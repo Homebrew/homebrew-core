@@ -47,6 +47,8 @@ class NodeAT22 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  allow_network_access! :test
+
   def install
     # make sure subprocesses spawned by make are using our Python 3
     ENV["PYTHON"] = python3
