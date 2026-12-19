@@ -12,12 +12,12 @@ class Marmot < Formula
   end
 
   bottle do
-    manifest_sha256 "0beb3782d36088ddf024530d5ba8a25903ead6c2038969ebb798999e66fafdd8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7e8f6ec398f34469afc9bad281a735207935067815f7f830d75c1f0e1fe49e5f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7e8f6ec398f34469afc9bad281a735207935067815f7f830d75c1f0e1fe49e5f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7e8f6ec398f34469afc9bad281a735207935067815f7f830d75c1f0e1fe49e5f"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "458c4c0366017d5896bda374edfcbe73702b051544b503525f86477aa3c983ea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "54d29d06a670abdb989a5c5848050d543ff57bc2864358aff47bafeadde48ccf"
+    manifest_sha256 "2fdbc334ce088cea11ff237749e04ea8e2d13cc1d3770f3786242babf7c55e28"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d27e7e4dc410b5647e3e79374756f9480b4f9e4d29af9cf452ab8271d94eaf2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1d27e7e4dc410b5647e3e79374756f9480b4f9e4d29af9cf452ab8271d94eaf2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1d27e7e4dc410b5647e3e79374756f9480b4f9e4d29af9cf452ab8271d94eaf2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b19349396c277e88cf34c6ac0d06d7acf2d5b88c47497f97e8af49ed4e65a422"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "91fe35042f8819d1cc919acecf8a6097b847d49aa0d2002abcd445fca110bfce"
   end
 
   depends_on "go" => :build
