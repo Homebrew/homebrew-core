@@ -1,17 +1,17 @@
 class OpenclawCli < Formula
   desc "Your own personal AI assistant"
   homepage "https://openclaw.ai/"
-  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.14.tgz"
-  sha256 "d5e40ad43a2d0a72ee90bd9b64f541ce627a5548595191be79b0f0a1f37ad220"
+  url "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.15.tgz"
+  sha256 "f3c2226cf0a3c116ea5a6067aeeca4709db6dbe8d99c660aab1fece3c3635b7a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4089472596feb313ed3e399e8ede26ff7042dddba7300c634e226f564addb147"
-    sha256               arm64_golden_gate: "0bf50ef21862e7f1a4defe36b94dc343f143a2f89e972dfc6528ea1766e0c774"
-    sha256               arm64_tahoe:       "0bf50ef21862e7f1a4defe36b94dc343f143a2f89e972dfc6528ea1766e0c774"
-    sha256               arm64_sequoia:     "0bf50ef21862e7f1a4defe36b94dc343f143a2f89e972dfc6528ea1766e0c774"
-    sha256 cellar: :any, arm64_linux:       "ed9bae5fe129dd38bc419e5fbf1ab2d07f644f8cced8caf6256a300ac13816f8"
-    sha256 cellar: :any, x86_64_linux:      "45eda3efaadf38ba9b5e47a26a058da5b120e1ef7105596dd8c3dbb43b6a01c2"
+    manifest_sha256 "a96c277af1cc811e12ff96f6878009cdcdc6a0d8a35b774431492daa1516f6f7"
+    sha256               arm64_golden_gate: "8646cbff9a992bdd27e02d665a11448d5ff79c2db50e0fe73f47fd541c4c1f53"
+    sha256               arm64_tahoe:       "8646cbff9a992bdd27e02d665a11448d5ff79c2db50e0fe73f47fd541c4c1f53"
+    sha256               arm64_sequoia:     "8646cbff9a992bdd27e02d665a11448d5ff79c2db50e0fe73f47fd541c4c1f53"
+    sha256 cellar: :any, arm64_linux:       "5df9e31b59f7aa1824f923d566ecad07a1ac4b76ff757dc13471800df8411be0"
+    sha256 cellar: :any, x86_64_linux:      "6ab6a34c5100db6876db4aa27308ce51a4837d26ac04098d234b7425b31c90ac"
   end
 
   depends_on "esbuild"
