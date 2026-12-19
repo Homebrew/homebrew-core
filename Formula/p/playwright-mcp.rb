@@ -1,8 +1,8 @@
 class PlaywrightMcp < Formula
   desc "MCP server for Playwright"
   homepage "https://github.com/microsoft/playwright-mcp"
-  url "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.87.tgz"
-  sha256 "f5edce9e8ec1bc03bf6450f2923fba1749e4ce9681969a3426a721fcb7fa3033"
+  url "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.88.tgz"
+  sha256 "65a5a2034dadf3f21950a132027e93d8b88f18237caee0f34eee3d347b09c4a7"
   license "Apache-2.0"
 
   bottle do
