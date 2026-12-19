@@ -6,7 +6,7 @@ class Backgroundremover < Formula
   url "https://files.pythonhosted.org/packages/01/23/b6db66a9a7ad24e34581bae7910e77e16fce103fd9658bd5b6aef4e5effd/backgroundremover-0.4.5.tar.gz"
   sha256 "b9fe5ebaa234d43bfae02a2f28734e589ee895a861e55c02f6f1a41518587852"
   license "MIT"
-  revision 3
+  revision 4
 
   bottle do
     manifest_sha256 "26c2ee069268c1720c0203e6290af2f790915e523d39c8de706cc1abdec8f420"
@@ -207,6 +207,14 @@ class Backgroundremover < Formula
   resource "werkzeug" do
     url "https://files.pythonhosted.org/packages/a4/34/4dd12fc8bb7d61c91467ec3efe415ffa7d5456f799954b40c5bbaeae470e/werkzeug-3.1.9.tar.gz"
     sha256 "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
+  end
+
+  # Re-save the legacy models PyTorch 2.16 refuses to load with `weights_only=True`
+  patch do
+    url "https://github.com/nadermx/backgroundremover/commit/5a3ae8eedf90e19f6be5ca8056807e167adce888.patch?full_index=1"
+    sha256 "4d6005a0bfc9d4fb448adc197872a003eeeaf48e24ffe2c6f34991fc9e35aed3"
+    type :unofficial
+    resolves "https://github.com/nadermx/backgroundremover/pull/192"
   end
 
   allow_network_access! [:build, :test]
