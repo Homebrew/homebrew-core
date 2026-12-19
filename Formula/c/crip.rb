@@ -23,6 +23,18 @@ class Crip < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    ENV["JAVA_HOME"] = if OS.mac?
+      formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"
+    else
+      formula_opt_libexec("graalvm")
+    end
+    system "mvn", "dependency:go-offline"
+    system "mvn", "dependency:go-offline", "-Pnative-image"
+  end
+
   def install
     ENV["JAVA_HOME"] = if OS.mac?
       formula_opt_libexec("graalvm")/"graalvm.jdk/Contents/Home"
@@ -41,7 +53,7 @@ class Crip < Formula
     native_image_env = required_keys.map { |key| "-E#{key}" }
     ENV.prepend "NATIVE_IMAGE_OPTIONS", native_image_env.join(" ")
 
-    system "mvn", "clean", "package", "-Pnative-image", "-DskipTests=true"
+    system "mvn", "clean", "package", "-Pnative-image", "-DskipTests=true", "--offline"
     bin.install "target/crip"
   end
 
