@@ -3,8 +3,8 @@ class Rojo < Formula
   homepage "https://rojo.space/"
   # pull from git tag to get submodules
   url "https://github.com/rojo-rbx/rojo.git",
-      tag:      "v7.8.0",
-      revision: "588c7b82bd2c05a8935a787cc6050e5bfa1b434a"
+      tag:      "v7.8.1",
+      revision: "f486090545b4d6168d1ee7b91d474e5a6e9616fd"
   license "MPL-2.0"
   head "https://github.com/rojo-rbx/rojo.git", branch: "master"
 
