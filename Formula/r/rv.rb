@@ -30,6 +30,12 @@ class Rv < Formula
 
   conflicts_with "rv-r", because: "both install `rv` binary"
 
+  allow_network_access! :test
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/rv")
     generate_completions_from_executable(bin/"rv", "shell", "completions")
