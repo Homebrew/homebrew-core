@@ -1,8 +1,8 @@
 class Runyte < Formula
   desc "Terminal workspace built around a modal text editor"
   homepage "https://runyte.com"
-  url "https://github.com/runyte/runyte/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "f5cefeb992f6ec144288d91c1b587435db917124c5d3679d888d975a14f4474a"
+  url "https://github.com/runyte/runyte/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "b24e8b413ee80c318339b0870235921684d06aae0e9f6b7684708359c8076829"
   license "MPL-2.0"
 
   bottle do
