@@ -4,6 +4,7 @@ class Nano < Formula
   url "https://www.nano-editor.org/dist/v9/nano-9.4.tar.xz"
   sha256 "f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be"
   license "GPL-3.0-or-later"
+  compatibility_version 1
 
   livecheck do
     url "https://www.nano-editor.org/download.php"
