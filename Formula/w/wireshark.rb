@@ -5,6 +5,7 @@ class Wireshark < Formula
   mirror "https://1.eu.dl.wireshark.org/src/all-versions/wireshark-5.0.1.tar.xz"
   sha256 "5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251"
   license "GPL-2.0-or-later"
+  revision 1
   compatibility_version 1
   head "https://gitlab.com/wireshark/wireshark.git", branch: "master"
 
@@ -16,12 +17,12 @@ class Wireshark < Formula
   end
 
   bottle do
-    manifest_sha256 "b1efa13ebf04f2a6062527c704e448f3c6fdba2f6a2f6bab8642735d7dac6aff"
-    sha256               arm64_golden_gate: "083e10968327fcbb55252410735c6c97f7a967c922e85f735b7964072ff96733"
-    sha256               arm64_tahoe:       "75b345c102e970e52149d8b5af66e4f5a906a0e23d0f6f7af9e44ed45e855f26"
-    sha256               arm64_sequoia:     "814787ab27a15a671b7fd4b7a2fe76c1389ee83ce99929c8951001bf6b600578"
-    sha256               arm64_linux:       "4e13a824f59d98ef971f19e20ffea8ace3d8de2e4e2e7eb3cb431ee2aa7f5f54"
-    sha256 cellar: :any, x86_64_linux:      "1663dbe05af2cf900f4525b68ca778e9619043bcb74e4bad94ae7041a64986c0"
+    manifest_sha256 "2248974cc48a3c98048c54cebc8e793dd90b8c11b9210a5dce85653dcb0c05f2"
+    sha256               arm64_golden_gate: "1cb2dd13ed09e9e0507a49eeec0621e56f6b037ef3318991e5b7749f3cf945f8"
+    sha256               arm64_tahoe:       "809c00ae7252a3fe5314c5b71a971144fa3c16b55285f1b3e0c207b478eb4167"
+    sha256               arm64_sequoia:     "4ff4415db85a5688adeca13c40c7d59ae4402b1dbdf4ad3994cec7cc13fae4e5"
+    sha256               arm64_linux:       "04bb603833fa8d7d64e8e104512fd5390ae3f166eb57c0ce28736130fdc4b4ad"
+    sha256 cellar: :any, x86_64_linux:      "a9d74aed46c19b44f70dbe516fc7bdf14444cc298096dc30f2308f914c710ca0"
   end
 
   depends_on "cmake" => :build
@@ -74,6 +75,7 @@ class Wireshark < Formula
       -DBUILD_wireshark=OFF
       -DBUILD_logray=OFF
       -DENABLE_APPLICATION_BUNDLE=OFF
+      -DENABLE_SEPARATE_PROJECT_NAME=ON
       -DCMAKE_INSTALL_RPATH=#{rpath};#{extcap_rpath}
       -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,#{codecs_rpath}
     ]
