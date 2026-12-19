@@ -1,13 +1,13 @@
 class RedoclyCli < Formula
   desc "Your all-in-one OpenAPI utility"
   homepage "https://redocly.com/docs/cli"
-  url "https://registry.npmjs.org/@redocly/cli/-/cli-2.95.1.tgz"
-  sha256 "e2e78726cbda99b5c2ff53152b9771b63b8545bcaaff5d96a2d896fad5704ee6"
+  url "https://registry.npmjs.org/@redocly/cli/-/cli-2.96.0.tgz"
+  sha256 "78de8e537b5935e8724433fdf64c5f903904a3fc861ad6d51e26d0092f9e617f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "728a601dfbb4d5600289dba965647292f8449e7ccec9c482e0abdb764395b7cb"
-    sha256 cellar: :any_skip_relocation, all: "0ff7406cf0b3529a1e6ea9d4324b86a085448814cfdc84c7e4115ae70c414e93"
+    manifest_sha256 "a9a551dd2bdfd7caddbb6bf93edb3eb9ee139e7ec181ac6f0a95a7a7ef45aa6d"
+    sha256 cellar: :any_skip_relocation, all: "d95a843f30ffc596922a01321d8fd4d226bb55bcd7744f5bc509a6712a9edc35"
   end
 
   depends_on "node"
