@@ -7,12 +7,12 @@ class Gammaray < Formula
   head "https://github.com/KDAB/GammaRay.git", branch: "master"
 
   bottle do
-    manifest_sha256 "1d568b27a3b13955729c15e009a64b26680962f68935ea6822e2b3bd7580c4e5"
-    sha256 cellar: :any, arm64_golden_gate: "7cc4d656ec29e288cde7f67ef54a6feedf8e579e0f8f10ec3028d35557e04704"
-    sha256 cellar: :any, arm64_tahoe:       "3f8f07614cb0b93347c43efac6e6fd0252f66db651ea8c1dc543334043f6eb66"
-    sha256 cellar: :any, arm64_sequoia:     "cee87e550ee7c82d1887372c330fc48d6042a7270bb4aead270632738ee7b4d4"
-    sha256 cellar: :any, arm64_linux:       "453a344a0e9c931f6b1e722c390c46b8624cef02386a7c3706df7d70c4cdc499"
-    sha256 cellar: :any, x86_64_linux:      "0014a99c8331d8d2eff449be0e96314ef7de35bb78947b0f79999ec47ef267e2"
+    manifest_sha256 "751e435be55ac047c04b122612f9c4573178063b5b3e28be4b1b73d701d76ac0"
+    sha256 cellar: :any, arm64_golden_gate: "e33fe1cb84501eec0c4a7f71399a20751fe0e1f8aba2e5bdea3496269e14b066"
+    sha256 cellar: :any, arm64_tahoe:       "7802554b58f52a322f4f1863cc9477f5d70a73bfb821d2ed55dc1b66220f49da"
+    sha256 cellar: :any, arm64_sequoia:     "bba689ef7626220b44a2b4a7be3d3cd2d9b054fc3f54838be83a0a3a7521d041"
+    sha256 cellar: :any, arm64_linux:       "8aca2f8784746d472ab682d45da5a83538ca3f0bfb109d8496f8b6572336c86d"
+    sha256 cellar: :any, x86_64_linux:      "cef644ae53f09ffddaff2d266c5734a3171cb8bb6abd5021cfbdbe3d5e4786fb"
   end
 
   depends_on "cmake" => :build
