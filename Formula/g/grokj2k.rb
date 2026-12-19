@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v22.0.0/source-full.tar.gz"
-  sha256 "23591a038cc65d2c0f62f02c66b4cfff2817f15c70acf8123f8458a171a067a5"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v22.1.0/source-full.tar.gz"
+  sha256 "303101655babc2ecc60d147e261a918a82581f3e1c8bf5745730513ee7a5861a"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Grokj2k < Formula
   end
 
   bottle do
-    manifest_sha256 "7b9cd116efdb522ede6ba520dd64fb8d535b96562099f1c7a58b8c3e2921ee86"
-    sha256 cellar: :any, arm64_golden_gate: "d873a848fa71affdefa3b935dbacabd9d326b9cb34fe66b60513702748664aa4"
-    sha256 cellar: :any, arm64_tahoe:       "0aa487b7c62e02d8057aec6fcad2ac96ee406b25df3578f36f32a4ccf8cf0770"
-    sha256 cellar: :any, arm64_sequoia:     "c915489b7639292c9842b18a8d9a7291c74911fd9197d0eaa35fd1cb9cf495f7"
-    sha256 cellar: :any, arm64_linux:       "fe5a443181c511871fcc581690b5429352685d483e74e3e9b327de1e447ed98f"
-    sha256 cellar: :any, x86_64_linux:      "02770478ed8878d104281f68e8d70bbb0ba23218f98099eb057e9af5c3d0b0e0"
+    manifest_sha256 "1e7d3d709d524be4f4314a6dff9c037b31b7d4e437d1c211d2feb3ec8af990e1"
+    sha256 cellar: :any, arm64_golden_gate: "b8095b68e40e0f6c33974e2248be2ca6634ad9a4428d736ac3cdf8e9456e6d6e"
+    sha256 cellar: :any, arm64_tahoe:       "b4aaa2e821125916f0ff61e7ca45957d1e7f29630bc7575166daa854b12d4e17"
+    sha256 cellar: :any, arm64_sequoia:     "d7c97941503ab124040cfc761d05359bb70d2a9bb7b25feefc85ec6c11fdf26e"
+    sha256 cellar: :any, arm64_linux:       "e48a90de4ef835824d2f3b9672dea1095343fba7658a9eb6355e2c539c8635e3"
+    sha256 cellar: :any, x86_64_linux:      "074b4fec489b924b4a400fc567967f830fd98c4cbb00d879adbc4db1556b43ca"
   end
 
   depends_on "cmake" => :build
