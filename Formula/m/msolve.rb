@@ -1,8 +1,8 @@
 class Msolve < Formula
   desc "Library for Polynomial System Solving through Algebraic Methods"
   homepage "https://msolve.lip6.fr"
-  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "0f4e8276cacc26eb6abef47982dcb39a6d98d17c5a20b34488d6fd8676d4822d"
+  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "59d2b3d6e9cc44e37c0fd2d9c545a2a56b0938fa0e59efade70c0584d3c6b7ba"
   license "GPL-2.0-or-later"
   head "https://github.com/algebraic-solving/msolve.git", branch: "master"
 
@@ -37,8 +37,6 @@ class Msolve < Formula
       ENV.append "LDFLAGS", "-L#{formula_opt_lib("libomp")} -lomp"
     end
 
-    # only compile with cpu baseline features for the pre-built binaries
-    inreplace "configure.ac", /AX_EXT/, " " if build.bottle?
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-silent-rules", "--enable-openmp=yes", *std_configure_args
     system "make", "install"
