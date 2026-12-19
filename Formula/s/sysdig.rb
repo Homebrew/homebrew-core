@@ -67,6 +67,8 @@ class Sysdig < Formula
     resolves "https://github.com/draios/sysdig/pull/2176"
   end
 
+  deny_network_access!
+
   def install
     falco_prefix = libexec/"falcosecurity-libs"
 
