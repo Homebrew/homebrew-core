@@ -1,18 +1,18 @@
 class Tfmcp < Formula
   desc "Terraform Model Context Protocol (MCP) Tool"
   homepage "https://github.com/nwiizo/tfmcp"
-  url "https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "9eb67399692ec7f5d188e4a42064157592286d6ad906c9e2736501f5d697b324"
+  url "https://github.com/nwiizo/tfmcp/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "fced10a94d11bc0e5794497204783b7a2cf438d0d764ad00ddd2ea91d6e62ffc"
   license "MIT"
   head "https://github.com/nwiizo/tfmcp.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e197b772cf39267e9f88c57f6e01448475fa8f5b8430639be7c01664f04c9b3b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b13a7b7e33962bf7cc11eb1cee0aca60e4ff7bd9dd8413c47b0832dacc12931f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc5090189f95811b5e7fd7e78eee084af8595dab79fbc4afd866e6a261cc56ab"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b080181f0bdbeaa02de7b183b08c34bbea4f09ccf059de9de11b7fb6eb409121"
-    sha256 cellar: :any,                 arm64_linux:       "42737c0a9d274485d0bbbd7ffb2d6b890446ed703effedda6ef29c0b72151e37"
-    sha256 cellar: :any,                 x86_64_linux:      "50e140548e6e4452a80a0e10f3655226f1cec56fa9d16e0bda6645706662d513"
+    manifest_sha256 "4d0e9b04f88302e52f7d2f40b3663dd07e5d3be84416b2e760216cf8ea96802b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40e9872ef26b293daddbc0858333a0d2167df26898378a7ed15aacb26569c8a6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "baa8a72023a029822df4b12ecfdc470a87dd01166ddaa989ad0697e5ba9d0300"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b1ce527e26ad4046d7c471e7ed1489d602f52469b5c9d2ac95b71a3345f793c8"
+    sha256 cellar: :any,                 arm64_linux:       "6d2bb34682be8f8fffd8e38734a04e00f36711c89104f0124f180e9cea9d7ee6"
+    sha256 cellar: :any,                 x86_64_linux:      "9922da857e06d0a03b4d9202c6509f20b830fa7be32d8e4241477c99808bb61d"
   end
 
   depends_on "rust" => :build
