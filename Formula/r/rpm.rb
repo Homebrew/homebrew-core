@@ -77,6 +77,8 @@ class Rpm < Formula
     resolves "https://github.com/rpm-software-management/rpm/pull/4291"
   end
 
+  deny_network_access!
+
   def install
     # Ensure that the `openssl` crate picks up the intended library.
     ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
