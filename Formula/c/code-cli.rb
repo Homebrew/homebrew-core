@@ -1,8 +1,8 @@
 class CodeCli < Formula
   desc "Command-line interface built-in Visual Studio Code"
   homepage "https://code.visualstudio.com"
-  url "https://github.com/microsoft/vscode/archive/refs/tags/1.151.0.tar.gz"
-  sha256 "18e6f578b9aa6f225dd84fdba87ce6b021ce439226c3d7c7fb4de4a5a2f866ba"
+  url "https://github.com/microsoft/vscode/archive/refs/tags/1.151.1.tar.gz"
+  sha256 "065cb1bae23dc8e36a2d3fa00470ed065956768801f1edb816d2ce00c971e33f"
   license "MIT"
   head "https://github.com/microsoft/vscode.git", branch: "main"
 
@@ -12,12 +12,12 @@ class CodeCli < Formula
   end
 
   bottle do
-    manifest_sha256 "ece2143650c9efec415f9833f4d125efa3e88a2dae1fd12289b0369997580a12"
-    sha256 cellar: :any, arm64_golden_gate: "9121613a6743b0e5eb9fc295bb8aa3c414ea023c5a3c928046c2e33d4603fcf7"
-    sha256 cellar: :any, arm64_tahoe:       "7725a1f97137e1449f77078bd5ab3fb45dfadc71fd601602aca697f3e4b5fb2c"
-    sha256 cellar: :any, arm64_sequoia:     "8844465f761c4323d32891f51ee2e35fbe418aa81df153e9304125c948eb305a"
-    sha256 cellar: :any, arm64_linux:       "ea81f5fe19499ecf0a31d8c42b6bed1bf0a492487ee32926dba03371dee4469a"
-    sha256 cellar: :any, x86_64_linux:      "01d3c847956f09bdb6f14d45d64d24cf7d3b3d15a0930a19b1342cb0e967424b"
+    manifest_sha256 "e15b7d7149ec9c3c0de70e173760229c6260e737f0eabf3ace4aab06097ed913"
+    sha256 cellar: :any, arm64_golden_gate: "b3947cdc3e7540e8568bfce43afa34a147132060412fde4cc9e0b4b783944a5e"
+    sha256 cellar: :any, arm64_tahoe:       "3609a6589ae502b0ea8cccf6670e5fe84295043cd3c7db3f7c761708f1393ee1"
+    sha256 cellar: :any, arm64_sequoia:     "fedc8a4708a613c966ca17d9e589fcc441aeef5850b45b25ff30b9ca28fc5ff5"
+    sha256 cellar: :any, arm64_linux:       "152bd097fbf244584daba568991a008de3e676d2d7e5d5968954e45742030e24"
+    sha256 cellar: :any, x86_64_linux:      "8a0bc17005e253f21bf0fcad781f791c1783b2fbbd2ad3110ee7690da40fb3a1"
   end
 
   depends_on "pkgconf" => :build
