@@ -7,12 +7,12 @@ class Bbrew < Formula
   head "https://github.com/Valkyrie00/bold-brew.git", branch: "main"
 
   bottle do
-    manifest_sha256 "b035229c602fb8df7a1e169e2a78eafeb4e64eecc12a9ca1d7a242d49add3598"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8d837e916a66c53053a6c92fd1b415cf74b92aa359d16a7a5dff079c12c1ed81"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8d837e916a66c53053a6c92fd1b415cf74b92aa359d16a7a5dff079c12c1ed81"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8d837e916a66c53053a6c92fd1b415cf74b92aa359d16a7a5dff079c12c1ed81"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fcc6b53c131cd7a8287735d9239643470d7520f0ff8226f01a938a9189c9f1e7"
-    sha256 cellar: :any,                 x86_64_linux:      "fb963683d00aa6ac382827fe5fff75ae8f3975ea08b6e68d835d1e85a5f81acc"
+    manifest_sha256 "87775f6a2627692fad763b46f3b056e8f8aa239ce07eba794f658877c00f3ab5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "568f80af528d5e902c0e2a9f8246bb9a9013d5d8ce3856716dffc7700913c0ac"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "568f80af528d5e902c0e2a9f8246bb9a9013d5d8ce3856716dffc7700913c0ac"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "568f80af528d5e902c0e2a9f8246bb9a9013d5d8ce3856716dffc7700913c0ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "135f3d3e4a4985c1f8698c86fffa36f88e8bb69f69275d993a4ef34701a6e67c"
+    sha256 cellar: :any,                 x86_64_linux:      "a5aaa4cfa27ae9ea937a9af9e5f47517fb5422a6011eaa26632ec57560e659e1"
   end
 
   depends_on "go" => :build
