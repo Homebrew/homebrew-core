@@ -1,8 +1,8 @@
 class Cookcli < Formula
   desc "CLI-tool for cooking recipes formated using Cooklang"
   homepage "https://cooklang.org"
-  url "https://github.com/cooklang/cookcli/archive/refs/tags/v0.43.0.tar.gz"
-  sha256 "4522b58f0e92835c1b9eba274ec027a27e33f45c0da941504d47fa94f303f5f2"
+  url "https://github.com/cooklang/cookcli/archive/refs/tags/v0.43.1.tar.gz"
+  sha256 "8ad05153722ec0238db4cf8088457f8237f958fc82e22168248a9595ff27f85d"
   license "MIT"
   head "https://github.com/cooklang/cookcli.git", branch: "main"
 
