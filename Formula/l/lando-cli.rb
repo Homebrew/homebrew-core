@@ -12,14 +12,12 @@ class LandoCli < Formula
   end
 
   bottle do
-    manifest_sha256 "405363881d275a23d37f27b1a2b78b6bb29cbddc9681116087950ba375386a76"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0ef94e0a91d24dec7cd9ec3238ffbfc004dbdc7eb1c98c8221f1151003e53370"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "48514fa0c92ef770de24b85dc19dd2364f1a54fa8a3f4ae4675998ecc1ec934a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "48514fa0c92ef770de24b85dc19dd2364f1a54fa8a3f4ae4675998ecc1ec934a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "48514fa0c92ef770de24b85dc19dd2364f1a54fa8a3f4ae4675998ecc1ec934a"
-    sha256 cellar: :any_skip_relocation, sonoma:            "48514fa0c92ef770de24b85dc19dd2364f1a54fa8a3f4ae4675998ecc1ec934a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f63020fe76bb1e48d488562506c947b90e3251b4100c6fcc1cda59754a3c7d4c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f63020fe76bb1e48d488562506c947b90e3251b4100c6fcc1cda59754a3c7d4c"
+    manifest_sha256 "f4be75fd97beef9ccf42883c0b98800cd15cc51531c954960f068987e2e146cb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1fc3e483f7b8854ab31708f81228feb8462b62e224539e0369ef18726cc65eea"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1fc3e483f7b8854ab31708f81228feb8462b62e224539e0369ef18726cc65eea"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1fc3e483f7b8854ab31708f81228feb8462b62e224539e0369ef18726cc65eea"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "071f9cd3cb1d3fce1e511a55210e951a02c5035cfc5ff35fa868ec1da734a5a8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6ef930b9613dfd87f47a0986bb94c3629f5b7f90609898f8540857b2f5c5f588"
   end
 
   depends_on "node"
