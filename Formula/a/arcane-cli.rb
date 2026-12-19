@@ -1,8 +1,8 @@
 class ArcaneCli < Formula
   desc "Command-line client for the Arcane Docker management platform"
   homepage "https://getarcane.app"
-  url "https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.4.0.tar.gz"
-  sha256 "faeda17429a2976dda247295b77c1f846e29e16a152833df8cc9bf0bf439ea64"
+  url "https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.4.1.tar.gz"
+  sha256 "d843abf5c00f02221c6f08fc77e97280a2f9043e7a29811f7e305cb7854e6aab"
   license "BSD-3-Clause"
   head "https://github.com/getarcaneapp/arcane.git", branch: "main"
 
