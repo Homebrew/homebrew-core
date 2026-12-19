@@ -1,18 +1,17 @@
 class PandocPlot < Formula
   desc "Render and include figures in Pandoc documents using many plotting toolkits"
   homepage "https://laurentrdc.github.io/pandoc-plot/"
-  url "https://hackage.haskell.org/package/pandoc-plot-1.9.2/pandoc-plot-1.9.2.tar.gz"
-  sha256 "3e94528e2fd42029054addaea25ff09ee55b78b4f1b0e610ede6f04eb859aead"
+  url "https://hackage.haskell.org/package/pandoc-plot-1.9.3/pandoc-plot-1.9.3.tar.gz"
+  sha256 "45f20ffbf7a093d268c1f714816b9fe515e08a9ad24efa3305757ab810f1b368"
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "b466822e53713ab462bde6d75658c6fba417b6934d93858e70eed4ccd073b69b"
-    sha256 cellar: :any, arm64_golden_gate: "9a53d9c205d76705f6d131af146fad195389ee73bc998ef3cdb7022c9d990e2c"
-    sha256 cellar: :any, arm64_tahoe:       "c92340ba0ca97a6ed8c389d42faa13452250de3d61725c78bd52331bd358e0f9"
-    sha256 cellar: :any, arm64_sequoia:     "85cfcac7074546f2111cdf9773d338015bfbe621c94dd0a227142f208be02734"
-    sha256 cellar: :any, arm64_linux:       "f1d87810e7a194267652ea7b0c4b0204dc42db772602d880d65a91bcc75d467d"
-    sha256 cellar: :any, x86_64_linux:      "e31f1e9df5838e67dd027ebdca96e2153b18d2d56b22cea98348e97429651607"
+    manifest_sha256 "8645ebfc4e836cd2a9963cfa486e21017732f0b3503391cadd6f5390afb4dd1c"
+    sha256 cellar: :any, arm64_golden_gate: "6d8fd706ab369f76fb0f7f30b34d76f909cbc4c203bffd86638ba0ed89bad4fd"
+    sha256 cellar: :any, arm64_tahoe:       "822332ce5c8dee8dd0f5ce3d50e34e5f5edefcd6bf63a2423ce9009f22e5c81e"
+    sha256 cellar: :any, arm64_sequoia:     "da15ec5931d0aaf5575344fabb24f0c063bbf5917a4694b23e53a7f2a3fdffd0"
+    sha256 cellar: :any, arm64_linux:       "e8448f1c756e2ca3cbe826255a2fbabe6247d85ca1252957a40e62dfe698974b"
+    sha256 cellar: :any, x86_64_linux:      "c9f862f44caaf26593f85adbaeb36ea718258bd55e3227be50508f9b91a96053"
   end
 
   depends_on "cabal-install" => :build

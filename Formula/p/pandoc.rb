@@ -1,20 +1,19 @@
 class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
-  url "https://github.com/jgm/pandoc/archive/refs/tags/3.14.tar.gz"
-  sha256 "e4c4292642531b94793c2f5dea38f3b8d5424b2d048818a4d047f8b8320b999a"
+  url "https://github.com/jgm/pandoc/archive/refs/tags/3.15.tar.gz"
+  sha256 "c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50"
   license "GPL-2.0-or-later"
-  compatibility_version 10
+  compatibility_version 11
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "d11c80c8347948c330e665b3c58c65e0f7ed9c87ef155059d081bbd74f413ade"
-    sha256 cellar: :any, arm64_golden_gate: "dd525712bb5fe0f15e52333429d3867332e44a42c3267208ca616f56600d44ba"
-    sha256 cellar: :any, arm64_tahoe:       "c5195af2764e9e8d22536274d2f5cbe2b644628f3c0797357db155afb015bda2"
-    sha256 cellar: :any, arm64_sequoia:     "df8d1aa5821db72c7fcbfd4ba831df7a79d910d9d8d16616648c60a113842630"
-    sha256 cellar: :any, arm64_linux:       "f8919ff37c911816719f560617262e73e65ef9679341f2032e736ea28c799c4f"
-    sha256 cellar: :any, x86_64_linux:      "ec0627a2cfc07c35848ce77d1d1e69ae5f28081f3d91d712947fa8bd5b761d68"
+    manifest_sha256 "8c3eb68cd30bc6dfa6f3df36040502a5da383001b77f4d160dcd1426c3d22a6e"
+    sha256 cellar: :any, arm64_golden_gate: "6659ecb6c5eba85b3c8401895eafc61db6c1d33894e96bf5f1de6d5b0b5feac3"
+    sha256 cellar: :any, arm64_tahoe:       "207279f3e965bd078ce7df1f5535da70721c4c5473652a906b713be9c2fcb34e"
+    sha256 cellar: :any, arm64_sequoia:     "fc79b21e67fe02c4ce04efd4c791ec2f59a64c6e8af5a30dd91c9004bc6c53e2"
+    sha256 cellar: :any, arm64_linux:       "cbe1d90b36a1a200b9a124a85647f75236ab63f61573a3c8daa3419628366dfd"
+    sha256 cellar: :any, x86_64_linux:      "e9a2807de093acebd2361187ec29d5375c46b718a41b554a02c62bf99bda8ca2"
   end
 
   depends_on "cabal-install" => :build
