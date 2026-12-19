@@ -5,6 +5,15 @@ class F5c < Formula
   sha256 "043eeb57733a81c6d27b4a4978909d771e496f5c568f6eb43df99200c02e7200"
   license "MIT"
 
+  bottle do
+    manifest_sha256 "0dd6f6a0f0ca8e1dc0d243f492349b4ed314b90132bfb48cbacd30020ad71e08"
+    sha256 cellar: :any, arm64_golden_gate: "93ff6af319f9f2fa1d70d84a00abb9ea2065b242ef49dde211539c63d0494cac"
+    sha256 cellar: :any, arm64_tahoe:       "e26f64c8814cacf3ae1e050b673c6cc1891a3e719f2718ed5b9826b7e3c5c9e0"
+    sha256 cellar: :any, arm64_sequoia:     "90f9a676ae714fe284504c45f93ae810c2ead6d64adb4ccfa392d8ce703e300a"
+    sha256 cellar: :any, arm64_linux:       "d3c626873dc6579ab90f430edd357b6c182b728b6198e0e9a2219f3446148c1a"
+    sha256 cellar: :any, x86_64_linux:      "f946d5b7cf35958ae6ae9fa4caed5f57a54cb09e584bd64484440dc5b7416bd0"
+  end
+
   depends_on "hdf5"
   depends_on "htslib"
   depends_on "zstd"
