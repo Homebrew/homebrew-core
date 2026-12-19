@@ -17,12 +17,12 @@ class Oxen < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "91643f0a97f4d4a2e811f81d8e23f2fc9b63c19a26d234cc0165f62944c3c6cf"
-    sha256 cellar: :any, arm64_golden_gate: "a3d904ce3192ec4a63ad0900077939bfcc5d8a16f860a4cb86029d50934c239a"
-    sha256 cellar: :any, arm64_tahoe:       "5c76ff0b89614dd4c872f4b901988f426653cf301f48cc7df51c376df28de925"
-    sha256 cellar: :any, arm64_sequoia:     "8f06fc183ae872297dafa5b407564d73e0bc7c4a47c7b689ea69aebd633ae326"
-    sha256 cellar: :any, arm64_linux:       "f54af24281ddabdd7c1b70e6dc27b2ee307bb185f5eae48384adc111d2f987d6"
-    sha256 cellar: :any, x86_64_linux:      "1d96657f22168618a9f7422400f62ecf897bfdefc4de4de68a13d29baea22f08"
+    manifest_sha256 "f09327b9b4dfd91756b696848461117f07a9399573afec2d753a2848543c48ae"
+    sha256 cellar: :any, arm64_golden_gate: "2460a79ea8ddfe8e03ac9e43d1725108183e233f9d10338cd3e4a79fe92f5be8"
+    sha256 cellar: :any, arm64_tahoe:       "20328de3df0a9715e4478b42a1a05210c5a3409438dde1ef05dc0fae448ad8de"
+    sha256 cellar: :any, arm64_sequoia:     "4ea3356af843da9a36833db2c27c04250b349a328a7b2311b9527eb8911feaac"
+    sha256 cellar: :any, arm64_linux:       "2aa77ea2572ce11983ac8cf7ee584d922cb94454fb745cb3e50fbc49d639b797"
+    sha256 cellar: :any, x86_64_linux:      "98bc5c2393a8f13ded7cb8de2d058a8dd8ad91850ad56f70a301c990d6b98a31"
   end
 
   depends_on "cmake" => :build # for libz-ng-sys
