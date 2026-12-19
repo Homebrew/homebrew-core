@@ -18,12 +18,12 @@ class Cmake < Formula
   end
 
   bottle do
-    manifest_sha256 "092a06d81363a7ae51f23d1d4c719c4f8df5ac82a87625a48ee9663ad4bdb48a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "85c89cef809cac14bd5fc155038a878c6caf19b1b6b94382204265e99dc42498"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "75374193e7da7edf9aa4b7792aca1a3c8c95b35bd8def890b6bfd50e9ac68918"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c539c1f95ed398d2eef8d3e8f0e5de3e96b918c6af91aa3ad337408adb26d7e"
-    sha256 cellar: :any,                 arm64_linux:       "51cdf80e6d6d6cf4373168899755e2ddf2b4c5e8b937844f920fad5c91b0f3e0"
-    sha256 cellar: :any,                 x86_64_linux:      "038d3b38795d567f18768b5cd668f4d728804c1490f2fe554e726d132e237097"
+    manifest_sha256 "c40355297b0c5f6752f12aa5c5e077ae3f8ea22f8bcc7a034acae71580d4f39a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71d414bdfdafb704d85276f634f10edc1defbac7aaf565f73af42e0efc605f0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f4f1f9180382cc194ab7c3e4e8c21ada80b865aef14bac01f92a869cf31abbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9142ef47cef4ed28ac4ab22baa0171da755cd707e11336cc5a22378ee589fe83"
+    sha256 cellar: :any,                 arm64_linux:       "25690cce8597cb8ddc24e470e4e7874a4acf5b7b9c68757d35395dcef3bf7fd3"
+    sha256 cellar: :any,                 x86_64_linux:      "06e88a3dfcd36ee752b6486c2d1ad3fce3b47daef8e8c940c2c2614c1c94ee5a"
   end
 
   uses_from_macos "ncurses"
