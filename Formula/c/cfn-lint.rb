@@ -9,12 +9,12 @@ class CfnLint < Formula
   head "https://github.com/aws-cloudformation/cfn-lint.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4f7ef8ff51c9acaccd788a29502bed0305a482fb3d3e5c4cd56af2c095d58cc8"
-    sha256 cellar: :any, arm64_golden_gate: "546c9143b99b6e86a45191d168afd729781ec3626fa5beb1b294160cabdcbc2f"
-    sha256 cellar: :any, arm64_tahoe:       "087d552a33ddae0f683f997843838241b2a97944424cc0dd4a79c4418a4945c6"
-    sha256 cellar: :any, arm64_sequoia:     "2a39faea6964f4f8ee3ff2e771de09fa8364c84811a4d8a390f774c595d80dd0"
-    sha256 cellar: :any, arm64_linux:       "f7e1d5cecc0765b59fe238826ada8157afb45435c6df6b3a102074355408091d"
-    sha256 cellar: :any, x86_64_linux:      "458f9b6d2d3d425f341f2f1245a7a3775fa1e1d1f734778c4a03135b39faae36"
+    manifest_sha256 "84f7575a091cd5cbb794b69af05cca988218a75da914a07c82a65b0a50ff02a4"
+    sha256 cellar: :any, arm64_golden_gate: "fa5a85bfc4d1a392a9f0b3a36a03727f4aaed74a4312e31abbc4537865de8f99"
+    sha256 cellar: :any, arm64_tahoe:       "54e7ebd093bf58461a160f71717b7c7e5b792dd9ce676b5b858bd42e4bf32301"
+    sha256 cellar: :any, arm64_sequoia:     "9b4f96b45dfdb2fd0e09e128d3e798d2f5d716931fb64ba812f138761bea270b"
+    sha256 cellar: :any, arm64_linux:       "10fa7cb1b0e94476c9f5aac785668847800107924555bdf1ce2d391da04d9ae6"
+    sha256 cellar: :any, x86_64_linux:      "36ac43b7882189e5fb5e9e0ec9d67286685bcfe6626f27cc49f71ba53a292ca2"
   end
 
   depends_on "libyaml"
