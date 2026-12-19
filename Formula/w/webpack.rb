@@ -1,8 +1,8 @@
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.113.0.tgz"
-  sha256 "095755cb8e271b3f38615ae794264f314b1e4dd3158c5677e8700aee9ea20bb7"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.0.tgz"
+  sha256 "832f68098fcee9d9567d5f82efde2e355b7bf407d4df89e8f02ce03062c0103f"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
@@ -14,8 +14,12 @@ class Webpack < Formula
   depends_on "node"
 
   resource "webpack-cli" do
-    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.1.tgz"
-    sha256 "833aab597a1f8748bd943a961763fe4a5640c7efa6c6e5c0e88a497db90c42dd"
+    url "https://registry.npmjs.org/webpack-cli/-/webpack-cli-7.3.3.tgz"
+    sha256 "2816776f9c9103da44b40a6d2d37f133242e6194e37ec5dc929b22aa1450375a"
+
+    livecheck do
+      url :url
+    end
   end
 
   allow_network_access! :build
@@ -52,6 +56,6 @@ class Webpack < Formula
     JS
 
     system bin/"webpack", "bundle", "--mode=production", testpath/"index.js"
-    assert_match 'const e=document.createElement("div");', (testpath/"dist/main.js").read
+    assert_match "document.createElement(`div`)", (testpath/"dist/main.js").read
   end
 end
