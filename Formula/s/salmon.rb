@@ -8,12 +8,12 @@ class Salmon < Formula
   head "https://github.com/COMBINE-lab/salmon.git", branch: "master"
 
   bottle do
-    manifest_sha256 "b8a33c9f2cb9a628b6d0a0c25d10b0582fedf2fd69eb8c4e96aeb52512a6f5e8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1ff160fd8342d2d06f16bc704605a35fdf068309ad85ab99179f35b032eaf20d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfd0f8c58c6758ecf190efe0bca36cb0d65a30895541be7634cd482826ed9616"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9531b423320df5f06bc2fee27ce164fd3358f10faf5446a142fee95d5c216688"
-    sha256 cellar: :any,                 arm64_linux:       "c6c37ea23592a402fca6908d2656eb2d04cbe5dd3682443416d23f77ae7f0795"
-    sha256 cellar: :any,                 x86_64_linux:      "1fecc6af70ed40b41be4aee40467be64052cbc8adbe4c47417923bc2f710d443"
+    manifest_sha256 "9a5c57a47d4efd8c260c61d65bcbbffa42b4cabe4fe30358cb12973d5fa27776"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bb8dc6793b6846f57b81e965dae58aeec02fe123a121db0932173963303f6dce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "150d723e2883072f777948884c7894055a8b7998c7107d8c2e96b38213bd6a45"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81e7ef21338fd8806dc735367b177c5e4fb88ead92192ae1ffa3f1ef8cb1d900"
+    sha256 cellar: :any,                 arm64_linux:       "70120f65a70fcd238433ac5dd229780921d587a81438b15e5c89678225a9e433"
+    sha256 cellar: :any,                 x86_64_linux:      "39c6f1bc35741ad3b5f8623a701f0ecf86b9d7fc0c8bcbed87ba7f40edd74443"
   end
 
   depends_on "rust" => :build
