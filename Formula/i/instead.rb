@@ -1,17 +1,17 @@
 class Instead < Formula
   desc "Interpreter of simple text adventures"
   homepage "https://instead.hugeping.ru/"
-  url "https://github.com/instead-hub/instead/releases/download/3.6.0/instead_3.6.0.tar.gz"
-  sha256 "ecc15268824d4cbd1d56ba4e44491069accaebaa642a6d275169878492ede80b"
+  url "https://github.com/instead-hub/instead/releases/download/3.6.1/instead_3.6.1.tar.gz"
+  sha256 "6b3a52d25acf1d912c88d010552bc860bd90f056fed33dc25ed71be4db4e1223"
   license "MIT"
 
   bottle do
-    manifest_sha256 "04892585d667ef4a235e3ada8fd1e3e651b09065221dc2062764a37dcb8b0713"
-    sha256 arm64_golden_gate: "86219e7e5aca92b1a1d4b8f639d1946232d2221e527b749f49ba407e533d2452"
-    sha256 arm64_tahoe:       "7d0732d392fc927db7d778ea935d92d2e0c12de4286b8b3bf44f5a93d12a5a7e"
-    sha256 arm64_sequoia:     "cb326b3adb5f8d7f31bc7e7a4cde8924a47cdd0c7e3c7f65420ca73fa2eaca57"
-    sha256 arm64_linux:       "8612458c7ecc9521efeaca057ea01660529bcfe107e9757a957fb05024a282e2"
-    sha256 x86_64_linux:      "899c00dc314cc1d7aa40732c86d50f6e1e1c338fdb901db9ff9b9ed18c388f45"
+    manifest_sha256 "64a979382679bc4478896b8e3a0ca972c6c9a97ea50b6cef2e56862d144e0b81"
+    sha256 arm64_golden_gate: "3d6a39fd9a943a282c39189aa47598ac38ee57f691a3d87c83ddf4c31adceb9c"
+    sha256 arm64_tahoe:       "207313c89f4616991b490f2133b6e2c4785f531936bfc3c19b8db5e48a207418"
+    sha256 arm64_sequoia:     "7b95a364dd29ba200e15b08ea42450b3b1565d2563976619a380e6a77d4f7dfd"
+    sha256 arm64_linux:       "ff4bd8eb0de197475a1b068aa5d0c08a58e0590667e387f2dbda1e28af82e938"
+    sha256 x86_64_linux:      "42f936e14193b1d2a2130f115116b09b6c13ae26b3f978decb913ad57486d15c"
   end
 
   depends_on "cmake" => :build
