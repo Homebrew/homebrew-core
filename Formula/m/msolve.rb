@@ -1,8 +1,8 @@
 class Msolve < Formula
   desc "Library for Polynomial System Solving through Algebraic Methods"
   homepage "https://msolve.lip6.fr"
-  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "0f4e8276cacc26eb6abef47982dcb39a6d98d17c5a20b34488d6fd8676d4822d"
+  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "ba937dfc366862e2fc993747f16bb1b70515def4800db88d3812eee2780ada57"
   license "GPL-2.0-or-later"
   head "https://github.com/algebraic-solving/msolve.git", branch: "master"
 
