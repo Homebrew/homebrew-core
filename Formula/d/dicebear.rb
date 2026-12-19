@@ -1,17 +1,17 @@
 class Dicebear < Formula
   desc "CLI for DiceBear - An avatar library for designers and developers"
   homepage "https://www.dicebear.com"
-  url "https://registry.npmjs.org/dicebear/-/dicebear-11.2.0.tgz"
-  sha256 "4fc85afa9c0b25783e4a6e236ffb7c15abf72b1d03f893a81d9ebea432bf1ee7"
+  url "https://registry.npmjs.org/dicebear/-/dicebear-11.2.1.tgz"
+  sha256 "d0eaefeb91d395b15a111e7bc0cc28c6fa8f3afea64633d680ffbb745abc3e1f"
   license "MIT"
 
   bottle do
-    manifest_sha256 "6ca399b7e8fbc81c4a7d9a2d22a778a9dd22015b4bc7348275046369d033cbb6"
-    sha256 cellar: :any, arm64_golden_gate: "5fd4eee47eba7232945c5201a72b2682e31e37bc367e841c9afe8def1820e378"
-    sha256 cellar: :any, arm64_tahoe:       "d1e420f339b620b5fe373a3be9b53b2d169d4bb7aee8b211fdb20156aaf66851"
-    sha256 cellar: :any, arm64_sequoia:     "1706dbe5fb5fc259aa9908f796136bf406e9cd57512f08ee13cfcac4a9d5b04e"
-    sha256 cellar: :any, arm64_linux:       "5657b91173fa024b657c69c04828aa2d7e9790022555011fdf3f7e5bc3a51cb2"
-    sha256 cellar: :any, x86_64_linux:      "7d87add58e623da652af8bd2aa17f335799010fb5afc999d90dd2c5958a5148e"
+    manifest_sha256 "521d2f22454610900ecccf130323e716125c02ee8f88c661026105f9017b9f98"
+    sha256 cellar: :any, arm64_golden_gate: "f0d09a0328c3cbab6bdc8028f15a82f7f1ebb477cfc4003f1b87b5dee0c7ecef"
+    sha256 cellar: :any, arm64_tahoe:       "4d4c3d0c1e87c9226196dbdc9f6cfdf205ce64c4b4eacedc163e2b8a38dde21e"
+    sha256 cellar: :any, arm64_sequoia:     "39bc6017a6cb24f6b992c605289b0cc2e1bc3e51c9f0e059124a5cbb09cb8ebd"
+    sha256 cellar: :any, arm64_linux:       "13f5ab52af2f4bda095b762d59ce60824e61046f779281db36849d63047adfec"
+    sha256 cellar: :any, x86_64_linux:      "9cac59257a54ebef9e52aa4b98dd6933135210bc64c12ea40de5be6875ebefa2"
   end
 
   depends_on "pkgconf" => :build
@@ -35,8 +35,8 @@ class Dicebear < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
 
     livecheck do
       url :url
