@@ -13,8 +13,8 @@ class Nanoflann < Formula
   end
 
   bottle do
-    manifest_sha256 "2ba68949641d8e9be3f092d063e5b4a43c81d5d525828601c257053d718a1602"
-    sha256 cellar: :any_skip_relocation, all: "22a9f9d04c692124dfb19783c04ceb510c51d9e97930a1e2df3dd0f8625df459"
+    manifest_sha256 "37577766945257ea0ef9495e75e5499c9bb9f5bd82999795d44bf74904dbb7f4"
+    sha256 cellar: :any_skip_relocation, all: "9f301c4944629fd199aad2ea3a8cb3abad4f637e7006088c048d71da31ca59b4"
   end
 
   depends_on "cmake" => :build
