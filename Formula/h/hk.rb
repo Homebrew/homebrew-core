@@ -14,12 +14,12 @@ class Hk < Formula
   end
 
   bottle do
-    manifest_sha256 "a6c6e8f4580b2d3919437a02477941b9745651603499cbc3cf583ec8b007c4f1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d6c7a2dc3f4eea53212883f89c7d9baf4381439610aa08de5112e7543cce549a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "264ef9414eb8a16470d4a8564d757f362146c3f743639c20a3e63181ad822daf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61d0b5dc18d4fa1b3d4682846e2cd73a0ab68e12efb5bd5a37fbd08967b93093"
-    sha256 cellar: :any,                 arm64_linux:       "c8b7a85c00ab03ff0b20abad916bc41e775f165ba64dbb47a3c7185b3f1cf552"
-    sha256 cellar: :any,                 x86_64_linux:      "c8506b2fa245a4919f1eb616cc4ab51d4104afbd15464373d5a8b88e18faad7e"
+    manifest_sha256 "7a7d5d08ed353d184aa41091ac901988c40630a18457bfe8b63811047c457375"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c969f6678bf66e214ec2bb95ec0d11cd2dd56c53fc0d8ff95a946e46842cfa23"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ae6e58dfe52dd6d639121e98b790f468369c5b47ebdc86d318ea9672e816b37"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c852dd8f62c55f7a4f77eeadc784f6a97acbfa49ec6a45906bac9d70f47f1988"
+    sha256 cellar: :any,                 arm64_linux:       "eadcf50d826c44f4e9728cf6a6444239b4183091418be83f3d9ef20bbe9c876d"
+    sha256 cellar: :any,                 x86_64_linux:      "e3201f88c795fb4e9709124be5fcb476e37fa0607e10d3ed3c9df44820b86c58"
   end
 
   depends_on "pkl" => :build
