@@ -12,9 +12,9 @@ class Gcsfuse < Formula
   end
 
   bottle do
-    manifest_sha256 "c5b6d4d1ee225225ec3b93160814c03db9715cf3b0be77b711a040912d23fb9d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "bc9b6fd8c9158fc0cd211ed264a28471f7bfb00778ea2763242d80dd27f527b8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "7f643b4000c7b49d3fa78793326114f1177b4847a872af2d6cacbebd7c03d1c7"
+    manifest_sha256 "9dedd68821265c98b80441f4a04282c8e9fc614808752af4f92f7632bc746263"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "717691d5d3f907e7199447610d2066050d890b3bfda49e5fadbae76348c5c54b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "e2408d7480342f46d6683ecd161680f2f0e4b4f9ffe8ba58fec42d2971cbe103"
   end
 
   depends_on "go" => :build
