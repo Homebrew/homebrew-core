@@ -44,8 +44,6 @@ class Radare2 < Formula
     sha256 x86_64_linux:      "cc6109ceb473994dd891c790512f357ec90b81e6d7a3aff2fcae7fe1459988db"
   end
 
-  depends_on "meson" => :build
-  depends_on "ninja" => :build
   depends_on "capstone"
   depends_on "libmagic"
   depends_on "libzip"
@@ -66,26 +64,22 @@ class Radare2 < Formula
     return unless build.head?
 
     # Allow HEAD to download the versions of subprojects it needs
-    system "meson", "subprojects", "download", "sdb", "qjs"
+    system "make", "-C", "subprojects", "-f", "qjs.mk"
+    system "make", "-C", "subprojects", "-f", "sdb.mk"
   end
 
   def install
-    resources.each { |r| r.stage("subprojects/packagecache/#{r.name}") } if build.stable?
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{rpath}" if OS.mac?
+    resources.each { |r| r.stage("subprojects/#{r.name}") } if build.stable?
 
-    args = %w[
-      -Denable_tests=false
-      -Duse_sys_capstone=true
-      -Duse_sys_lz4=true
-      -Duse_sys_magic=true
-      -Duse_sys_xxhash=true
-      -Duse_sys_zip=true
-      -Duse_sys_zlib=true
-      -Duse_sys_zydis=true
-    ]
-    system "meson", "setup", "build", *args, *std_meson_args
-    system "meson", "compile", "-C", "build", "--verbose"
-    system "meson", "install", "-C", "build"
+    system "./configure", "--prefix=#{prefix}",
+                          "--with-syscapstone",
+                          "--with-syslz4",
+                          "--with-sysmagic",
+                          "--with-sysxxhash",
+                          "--with-syszip",
+                          "--with-syszydis"
+    system "make"
+    system "make", "install"
   end
 
   test do
