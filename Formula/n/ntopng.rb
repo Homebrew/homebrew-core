@@ -4,7 +4,7 @@ class Ntopng < Formula
   url "https://github.com/ntop/ntopng/archive/refs/tags/7.0.tar.gz"
   sha256 "fba4607596526d26c15bec3619a9b1ec7c0a482fdd4495cbbf29bb4cb2271521"
   license "GPL-3.0-only"
-  revision 2
+  revision 3
   head "https://github.com/ntop/ntopng.git", branch: "dev"
 
   bottle do
@@ -52,6 +52,11 @@ class Ntopng < Formula
     sha256 "bac497857759e991fa4e1638bccf936cb36d10ad79273695a570272cc4891428"
   end
 
+  resource "ntopng-dist" do
+    url "https://github.com/ntop/ntopng-dist/archive/73db7d7e43e2f0b624d1666f52dcdbbe1db0c189.tar.gz"
+    sha256 "c8afcbfd11b9b08b8e70e09173ce0abaf1f0658dddf6bb7579832d473d4291a2"
+  end
+
   allow_network_access! :test
 
   def install
@@ -59,6 +64,8 @@ class Ntopng < Formula
     rm_r Dir["third-party/{json-c,rrdtool}*"]
 
     resource("clickhouse-cpp").stage buildpath/"third-party/clickhouse-cpp"
+
+    resource("ntopng-dist").stage buildpath/"httpdocs/dist"
 
     args = %W[
       --with-dynamic-ndpi
