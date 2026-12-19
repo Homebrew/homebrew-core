@@ -1,18 +1,17 @@
 class Librime < Formula
   desc "Rime Input Method Engine"
   homepage "https://rime.im"
-  url "https://github.com/rime/librime/archive/refs/tags/1.18.0.tar.gz"
-  sha256 "5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c"
+  url "https://github.com/rime/librime/archive/refs/tags/1.19.0.tar.gz"
+  sha256 "33c4c23139bcd3abe67bdd1c1ca42e82762ab63e0c8a40a4b1338ed03ab1810d"
   license "BSD-3-Clause"
-  revision 2
 
   bottle do
-    manifest_sha256 "f726ea2cc5fd3172ef6ad586274f6ad5a6a5885eeb9e0b870b6351e718e7ae1d"
-    sha256 cellar: :any, arm64_golden_gate: "1a542cea43d6145714c99c0f6b24b121c79a648db33c56da4bf8c2e903f07b4c"
-    sha256 cellar: :any, arm64_tahoe:       "0ea617a3b4369ef2567b4eda731ead8100e11d25b36db4d7f8a02b50365b94f1"
-    sha256 cellar: :any, arm64_sequoia:     "3549a50438e8fc65b0e83e453202734758f532786565b746468f4760974f6863"
-    sha256 cellar: :any, arm64_linux:       "b55de1cd21c89932a795871fb495c7a0ad56f3f66b71a54048efee014f613313"
-    sha256 cellar: :any, x86_64_linux:      "823c59b4d19547f762711f1ce5aa70e57dbee395a2b7f26e8edeea9039254fd1"
+    manifest_sha256 "5debd599bd6f9997a5143365507e2ad3fc1ae60f576e5f3ff2dbfada0bec6647"
+    sha256 cellar: :any, arm64_golden_gate: "d73891a549fb029310e169a5fb073a8ce41ebbd833223c696663671aaa8da9f7"
+    sha256 cellar: :any, arm64_tahoe:       "1d75f727a62f250576b3aed742729d3c758a468dc387fb654bd4321cdadcbbf9"
+    sha256 cellar: :any, arm64_sequoia:     "058bb39687b65c19b15ec245b10296b99f5e4a9802e63b679c88ead36510dfb8"
+    sha256 cellar: :any, arm64_linux:       "e93d68b34d659705f56d26f29e15ad9ffc9b7b7a9359b27de7d7d9e6f932c9d8"
+    sha256 cellar: :any, x86_64_linux:      "cc09d2e2043dee9804784e27d0778b38babc86502513fb3788ef1cf1e76d2628"
   end
 
   depends_on "boost" => :build
