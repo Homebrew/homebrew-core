@@ -1,17 +1,17 @@
 class Arf < Formula
   desc "Modern R console with syntax highlighting and fuzzy search"
   homepage "https://github.com/eitsupi/arf"
-  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.3.tar.gz"
-  sha256 "773d70c69bcd066e453b65a385ae1a709cdd00114c630e420c3708e4320e2fc2"
+  url "https://github.com/eitsupi/arf/archive/refs/tags/v0.7.4.tar.gz"
+  sha256 "07ab37d598942d7085635b2edf9d8f2de14c2050b56dee83d59647d0c35cc2d4"
   license "MIT"
 
   bottle do
-    manifest_sha256 "a0b73d568edb92fdb7917cd9b81a0caa38b0e1f99fc71fff96c57d4d6c9f7454"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec7db217efa00f71a6c3446fb63602c2b1d6f2852b99c5d28e4f161c8ba486e2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd049671a876fbb6a3f80c6f2f4389513e8610bf5809541be3eaaf24933f6b95"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "38ac41a135d7cb6a679e6213e2a444af327214be9ca6ed5cd0cfd8eaf6b89f47"
-    sha256 cellar: :any,                 arm64_linux:       "a295b9f2b8c70591a0d22c7862b5e4c07a24423b9b8a0bb6a56fe17f8319aa76"
-    sha256 cellar: :any,                 x86_64_linux:      "1025d1b40d36b8aa5f0d4c0d042bf3760e88f67d6dafcd7810e84c88efeb6309"
+    manifest_sha256 "b3a2087b35fa397202c3ea41e1c0b5f17bc0918ed7728b2247fc533932c14af9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "27169927f7b8ebd8bb3b0a0d7aa974f672192ef691002e846b2cdd2685487809"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc5ccdbfae552cbb013e275adc06fa7a9c4770151e7db5b658081af05e4d7601"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6267cb2bfedf472aecde92ab7f3bcdf127889fb2ee51e8c870a66b9eda09ef0b"
+    sha256 cellar: :any,                 arm64_linux:       "f9d4d710b01fce098d7a6a8558af8e9ce07185b9c3ed058d893036b6a17e880e"
+    sha256 cellar: :any,                 x86_64_linux:      "abef457eabea950b6af7daea483799fdd2ae71821a8e4cc29c812065472029bc"
   end
 
   depends_on "rust" => :build
