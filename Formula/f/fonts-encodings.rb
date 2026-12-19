@@ -21,6 +21,7 @@ class FontsEncodings < Formula
   end
 
   depends_on "font-util"   => :build
+  depends_on "gzip"        => :build
   depends_on "mkfontscale" => :build
   depends_on "util-macros" => :build
 
