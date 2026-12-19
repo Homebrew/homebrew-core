@@ -6,8 +6,8 @@ class NotionMcpServer < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "25417cfc8a10efad5eb6e3f5b69066431ee8b33da831b051ba1a86a4a5381408"
-    sha256 cellar: :any_skip_relocation, all: "7f63c6de045af10d7bc704eaf4938380438bdeb8fa77a385dc50692a1ad9c269"
+    manifest_sha256 "89b0326cdee55be8602a323986da750129b75f965f28d4da8d76c95f2538721b"
+    sha256 cellar: :any_skip_relocation, all: "9a6a790de03ca7a1a9faedbceca6fe9714dc58b1cae2ca5fbf8c54a004897fb7"
   end
 
   depends_on "node"
