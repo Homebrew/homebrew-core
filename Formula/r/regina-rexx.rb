@@ -19,14 +19,19 @@ class ReginaRexx < Formula
 
   uses_from_macos "libxcrypt"
 
+  deny_network_access!
+
   def install
     ENV.deparallelize # No core usage for you, otherwise race condition = missing files.
-    system "./configure", *std_configure_args,
-                          "--with-addon-dir=#{HOMEBREW_PREFIX}/lib/regina-rexx/addons",
-                          "--with-brew-addon-dir=#{lib}/regina-rexx/addons"
+
+    install_addon_dir = lib/"regina-rexx/addons"
+    addon_dir = HOMEBREW_PREFIX/install_addon_dir.relative_path_from(prefix)
+    system "./configure", "--with-addon-dir=#{addon_dir}",
+                          "--with-brew-addon-dir=#{install_addon_dir}",
+                          *std_configure_args
     system "make"
 
-    install_targets = OS.mac? ? ["installbase", "installbrewlib"] : ["install"]
+    install_targets = OS.mac? ? ["installbase", "installbrewlib"] : ["install", "addonsdir=#{install_addon_dir}"]
     system "make", *install_targets
   end
 
