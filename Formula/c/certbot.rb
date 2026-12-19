@@ -9,12 +9,12 @@ class Certbot < Formula
   head "https://github.com/certbot/certbot.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0d844eefb085c51eaede7106d5f403a153cad7b71c39e8ea3dd5bf5fc9b3d68e"
-    sha256 cellar: :any, arm64_golden_gate: "563bb3f6ef55ff341fdcacfee2fb1681cb31b6925b9702e069616ec7682cadb9"
-    sha256 cellar: :any, arm64_tahoe:       "707fa74158ba29bbd1abd1b28729439ad62696d362ba60b2caa2b076d0c53da1"
-    sha256 cellar: :any, arm64_sequoia:     "fc2028c3c83e905a195178d83c2ed388c599b9084e7df2cb0547487a095ab25f"
-    sha256 cellar: :any, arm64_linux:       "1d1b4a92b9fffd93eb4452661658a7a08443166f9f2a6917e520dbf390c9c62c"
-    sha256 cellar: :any, x86_64_linux:      "e1d415426ac4960966ccdd0901f6a830965deb36c427bec2cd86342ce51e8b49"
+    manifest_sha256 "3b1a11c63c07eae5375efc7d6385e8036b6edffe9aecf7809da0116ef8e2d39b"
+    sha256 cellar: :any, arm64_golden_gate: "8a95cbe5c7cd46a0c73b0ae2cfcd1ac41dbb7ce8c2461f2b5774359a756aef54"
+    sha256 cellar: :any, arm64_tahoe:       "1d5c42e321b00773b878cfd66683b258f5d5d77f4649f89fff4dcc47c2a617e8"
+    sha256 cellar: :any, arm64_sequoia:     "b837a60e91a756708b4394cd77adc6fb157405efc88712a33b214d0676437b0e"
+    sha256 cellar: :any, arm64_linux:       "3f47fb3be6d3b51d3256590142f0badbde198cfdeb0e2c8169b0e73f7f4c2ca9"
+    sha256 cellar: :any, x86_64_linux:      "5330199a7d9555248c3b213cfa1f726de7f74bb92386d49f3cc1dd8648914648"
   end
 
   depends_on "augeas"
