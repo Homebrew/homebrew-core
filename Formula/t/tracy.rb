@@ -3,17 +3,17 @@ class Tracy < Formula
   homepage "https://tracy.nereid.pl/"
   # NOTE: Do not report issues with dependencies upstream as they only support
   # vendored dependencies, see https://github.com/wolfpld/tracy/issues/1079
-  url "https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "3d57da54aa67d7875da1e8fecd0bd5957675cef73c27dd52bffb6ab8d290a5e6"
+  url "https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.1.tar.gz"
+  sha256 "a76f40ad734dcbf1f0fcb9b010b20be7aa61799ccd1f0cfd9204d741055625a4"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "e3601242a17ae8121562f03fb4d7920f55e6ea0acafd1989c1872472886a05ed"
-    sha256 cellar: :any, arm64_golden_gate: "6163cb10b3d30890fdfcb096ebe2a4994ffe936eecb4b0716365bf1331f13141"
-    sha256 cellar: :any, arm64_tahoe:       "a5dde636b3875485e2f329105a90682420d68643979da705226661dfe9579895"
-    sha256 cellar: :any, arm64_sequoia:     "ec2b049029e222e2518e17d00c1b53c8121aa2aed68adb32c88bf8b3cd45ff78"
-    sha256 cellar: :any, arm64_linux:       "7dc720e12f049686f0e10ef86b70bdecfa0e8599419320c82d9ae9a72c84514c"
-    sha256 cellar: :any, x86_64_linux:      "b99ed1057fb77eec27b71eb2324fa3eaaef0da96b83983c2fef0a3a3fefe8ffe"
+    manifest_sha256 "f523190f97f4d771c8ac557b82a17bc08025f90cdd4d14ca09ae44bffb325e2c"
+    sha256 cellar: :any, arm64_golden_gate: "d917a279e73f60b703da0fd11a70f37896597d35d9fd2132436e0f4fe2ab5eb8"
+    sha256 cellar: :any, arm64_tahoe:       "68bc464c3726d7fe6b43824d140f5a4d239dce4bd3f4242b9e61d43b0e6aff33"
+    sha256 cellar: :any, arm64_sequoia:     "0d3522e37c09f21b785fea5c02a4fa61589f1fab757583242a91af3b64fb8de2"
+    sha256 cellar: :any, arm64_linux:       "b6c499e7d1dea9c2da331b53bce726718a3899636a58fb418a3d7b291c26ec6d"
+    sha256 cellar: :any, x86_64_linux:      "c31ac87edc83c2a28917b9980b464c5191b96d547df9538ad69d8808e3997415"
   end
 
   depends_on "cmake" => :build
@@ -53,12 +53,6 @@ class Tracy < Formula
   resource "PPQSort" do
     url "https://github.com/GabTux/PPQSort/archive/refs/tags/v1.0.6.tar.gz"
     sha256 "12d9c05363fa3d36f4916a78f1c7e237748dfe111ef44b8b7a7ca0f3edad44da"
-  end
-
-  resource "usearch" do
-    url "https://github.com/unum-cloud/USearch.git",
-        tag:      "v2.26.4",
-        revision: "1e8a19253138510f35ee2c68dc641e5b5c83c7b5"
   end
 
   def install
@@ -112,17 +106,6 @@ class Tracy < Formula
       system "cmake", "--install", "build"
     end
 
-    resource("usearch").stage do
-      args = %w[
-        -DUSEARCH_INSTALL=ON
-        -DUSEARCH_BUILD_BENCH_CPP=OFF
-        -DUSEARCH_BUILD_TEST_CPP=OFF
-      ]
-      system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args(install_prefix: staging_prefix)
-      system "cmake", "--build", "build"
-      system "cmake", "--install", "build"
-    end
-
     args = %w[CAPSTONE GLFW FREETYPE LIBCURL PUGIXML].map { |arg| "-DDOWNLOAD_#{arg}=OFF" }
     args << "-DCMAKE_MODULE_PATH=#{staging_prefix}"
     args << "-DNO_CCACHE=ON"
@@ -141,7 +124,7 @@ class Tracy < Formula
 
       system "cmake", "-S", child, "-B", child/"build", *args, *extra_args, *std_cmake_args
       system "cmake", "--build", child/"build"
-      bin.install child.glob("build/tracy-*").select(&:executable?)
+      bin.install child.glob("build/tracy-*").select { |path| path.file? && path.executable? }
     end
 
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_SHARED_LIBS=ON", "-DTRACY_ENABLE=ON", *std_cmake_args
