@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.00.tar.gz"
-  sha256 "4202890113b663fa2e696d716c40fb1d89cc26c08c56e5777b100c5a1f58cb65"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.01.tar.gz"
+  sha256 "75ddf0916f26deb8bffe31ffa037d9be55a551f3dc69371a99449cff72d0e255"
   license "Apache-2.0"
 
   livecheck do
@@ -181,8 +181,8 @@ class Gam < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
-    sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
+    url "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz"
+    sha256 "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"
   end
 
   resource "passlib" do
