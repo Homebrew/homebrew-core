@@ -1,8 +1,8 @@
 class Bazel < Formula
   desc "Google's own build tool"
   homepage "https://bazel.build/"
-  url "https://github.com/bazelbuild/bazel/releases/download/9.3.3/bazel-9.3.3-dist.zip"
-  sha256 "d78e9aa4edd22076affca23c04d376a031982d63f75cbee16d0233fe3e848149"
+  url "https://github.com/bazelbuild/bazel/releases/download/9.4.0/bazel-9.4.0-dist.zip"
+  sha256 "56d5b5ed0f5a3d7abbc4260d011b08fed3f2f48f1e61682cde0630d4cb313bd3"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Bazel < Formula
   end
 
   bottle do
-    manifest_sha256 "553868ac01b5dd395cb01c56c257487fe7b8372127b651006012545d5913fe80"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "32fc5d7886b874989c22fceb574b0e914c3f0c8bfd3275732afd1a3bffe6815e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dd7d0c51ed33f30ff9f080b1bf62fbcdfc9ab05bc973564ed8a3778fdfee2e38"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "42cbf946a321e241dcc1235f1ef5513aa9f8d858bffbe0812c14a7745e6a1a10"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "47bb73191cc5cf9b1658687082d9836b626c3b96ff478328717615fa8ff2d489"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "200b0f421322e670acf9710d3bd628e63c4d7a9e623d227978d42ab8cc2602d9"
+    manifest_sha256 "0cd22592df20d2e7e6ac6a3d1bfe5cce8d757b5825f2afceb5b5db7fb4032f9b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0479ecbe9f740730592b282fff57e46c96eb18bca293e496e4358c1c90c7fe98"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cf606f1d14ec66f4ab8aa3f977795cb5e47c009ddf824d474b4313bcb97dc16b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aaf7705bf2834a561aa7600594f79651737f47694bed9af38fdb6cdc9c4e50a0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "54a8189446e66e2ee75f6ebe17d40029762acaa944e664a5a0042cae5d254742"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1f9c2682bd476f6dd1826dcecf92fd9542197ad20b24ececda822fd3c20769d3"
   end
 
   depends_on "openjdk@21"
@@ -80,6 +80,11 @@ class Bazel < Formula
     end
 
     ENV["EXTRA_BAZEL_ARGS"] = extra_bazel_args.join(" ")
+
+    # FIXME: The `brew test` sandbox blocks notifyd, so the test-only memory pressure notification aborts the server.
+    # Remove once the sandbox allows `com.apple.system.notification_center`.
+    inreplace "src/main/native/darwin/system_memory_pressure_jni.cc",
+              "BAZEL_CHECK_EQ(status, NOTIFY_STATUS_OK);", "(void)status;"
 
     (buildpath/"sources").install buildpath.children
 
