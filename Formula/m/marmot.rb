@@ -1,8 +1,8 @@
 class Marmot < Formula
   desc "Open-source data catalog exposing metadata to AI agents"
   homepage "https://marmotdata.io"
-  url "https://github.com/marmotdata/marmot/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "3c76ee2d3ad618824eba1106af8f1b22ef447c4df2ea9d1297ebe4868a611998"
+  url "https://github.com/marmotdata/marmot/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "14f358cc2db7597bd1e83f17ea8dbe47642168ec1e2569819faabfa9fc2c660c"
   license "MIT"
   head "https://github.com/marmotdata/marmot.git", branch: "main"
 
