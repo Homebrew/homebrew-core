@@ -3,8 +3,8 @@ class Keychain < Formula
 
   desc "User-friendly front-end to ssh-agent(1)"
   homepage "https://www.funtoo.org/Keychain"
-  url "https://github.com/danielrobbins/keychain/archive/refs/tags/3.0.11.tar.gz"
-  sha256 "e5db14dd44caab2b479c00a7b3e2ce801d7ef6577a8bbf4f5295cd238da86115"
+  url "https://github.com/danielrobbins/keychain/archive/refs/tags/3.0.12.tar.gz"
+  sha256 "49319f3d8468635577ae63488f1c820b79facec5bb4269c1d8022f05b3764165"
   license "GPL-3.0-only"
   head "https://github.com/danielrobbins/keychain.git", branch: "master"
 
