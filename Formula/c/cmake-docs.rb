@@ -11,12 +11,12 @@ class CmakeDocs < Formula
   end
 
   bottle do
-    manifest_sha256 "5e52dddfab2e9d24ff007f516036cdaaa214e44a12e2da81047cbc1af1c00b9f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d69f13702cc8a42122c611747cc628a7afddab78ac3603ba0e444eb7416fa353"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d69f13702cc8a42122c611747cc628a7afddab78ac3603ba0e444eb7416fa353"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d69f13702cc8a42122c611747cc628a7afddab78ac3603ba0e444eb7416fa353"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e19544a58f149fa1a3933e05e7c8da67d82d7b3e59c6c47c9674a379f1aab451"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "e19544a58f149fa1a3933e05e7c8da67d82d7b3e59c6c47c9674a379f1aab451"
+    manifest_sha256 "48ce9354c43347febf22edc6b34d5141b14563db83373f45af7b7521c3c2ae3a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed219588b9e4f1df086e16567f5411ae764e3507272dab3b76eb596bca48fd04"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ed219588b9e4f1df086e16567f5411ae764e3507272dab3b76eb596bca48fd04"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed219588b9e4f1df086e16567f5411ae764e3507272dab3b76eb596bca48fd04"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2c2d36d0734a9d7cd47fe4e3eb601261b84163937a3a3366933e6c81ced0e6cc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2c2d36d0734a9d7cd47fe4e3eb601261b84163937a3a3366933e6c81ced0e6cc"
   end
 
   depends_on "cmake" => :build
