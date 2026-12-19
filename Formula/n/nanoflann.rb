@@ -1,8 +1,8 @@
 class Nanoflann < Formula
   desc "Header-only library for Nearest Neighbor search with KD-trees"
   homepage "https://github.com/jlblancoc/nanoflann"
-  url "https://github.com/jlblancoc/nanoflann/archive/refs/tags/2.1.0.tar.gz"
-  sha256 "a2d6950550ee184b751dcf45c53dd2f4343b603a917450ff8bf5a8de1b268c13"
+  url "https://github.com/jlblancoc/nanoflann/archive/refs/tags/2.1.1.tar.gz"
+  sha256 "f4e2a6a7ec7d5deb216523247261f996dbd2257950ae518fc52ff65604a9d77d"
   license "BSD-2-Clause"
   compatibility_version 1
   head "https://github.com/jlblancoc/nanoflann.git", branch: "master"
