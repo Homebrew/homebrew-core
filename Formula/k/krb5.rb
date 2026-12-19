@@ -1,9 +1,9 @@
 class Krb5 < Formula
   desc "Network authentication protocol"
   homepage "https://web.mit.edu/kerberos/"
-  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.4.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/krb5-1.22.4.tar.gz"
-  sha256 "f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d"
+  url "https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/krb5-1.22.5.tar.gz"
+  sha256 "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
   # From Fedora: https://src.fedoraproject.org/rpms/krb5/blob/rawhide/f/krb5.spec
   license all_of: [
     "BSD-2-Clause",
@@ -33,12 +33,12 @@ class Krb5 < Formula
   end
 
   bottle do
-    manifest_sha256 "ec769b4eed58502865fbcaca6c6363da94b88e025ace9c94272a1df180371bd3"
-    sha256 arm64_golden_gate: "1cf1044ff64af758d10481e8b8493f4644ed617873c0aff8713f4d46b2784d25"
-    sha256 arm64_tahoe:       "a9eaa8f6695ca427547fe21f2e5e9d538d99c79b62474b0e5b37c5616d2c6a53"
-    sha256 arm64_sequoia:     "cfed38fb8d3610cf15bfd96f9a7a6de64f899af16c97ab49a34e2f0d82bb8116"
-    sha256 arm64_linux:       "8ce5df58627369f02f03f46e52d6bb624622ceec1f70150f28cbb6087d51cfc0"
-    sha256 x86_64_linux:      "59fd585fd9f41e6488adc827d99478ba831bb9e19cfa74a99a5f6af999309fca"
+    manifest_sha256 "2e9ca2590f17a1038a80c959ac5a083f16a01ec1b9cdb845806e044b4fb7658c"
+    sha256 arm64_golden_gate: "45cfb98bf25481e9b67c94a04d823e097fecb9c14f85d569c7c5ba2ae17189c6"
+    sha256 arm64_tahoe:       "a806b967d80a91ce6b17fcd2b80c98214f1f545b1f6802568a4563af80a6fbbc"
+    sha256 arm64_sequoia:     "3fb39dbbe0b81886b612c6db38fec7f8bef7c6b4dab84eb81411282d650f4af2"
+    sha256 arm64_linux:       "7ca4301faaa38647cd36f865077b1b84d09e611549990c3c2cb54cb22ae9ec1d"
+    sha256 x86_64_linux:      "392d9b33d45d67fb2f80368e6cb043f9e17acd0e42d5e4b40fbe29baf71a0ce6"
   end
 
   keg_only :provided_by_macos
