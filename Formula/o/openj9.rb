@@ -12,8 +12,7 @@ class Openj9 < Formula
 
   livecheck do
     url :stable
-    regex(/^openj9-(\d+(?:\.\d+)+)$/i)
-    strategy :github_latest
+    regex(/^openj9-(\d+(?:\.\d+){2})$/i)
   end
 
   bottle do
