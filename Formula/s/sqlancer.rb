@@ -28,6 +28,12 @@ class Sqlancer < Formula
 
   uses_from_macos "sqlite" => :test
 
+  deny_network_access!
+
+  def fetch
+    system "mvn", "dependency:go-offline"
+  end
+
   def install
     if build.head?
       inreplace "pom.xml", %r{<artifactId>sqlancer</artifactId>\n\s*<version>#{stable.version}</version>},
