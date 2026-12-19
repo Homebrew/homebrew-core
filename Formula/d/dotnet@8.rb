@@ -70,6 +70,10 @@ class DotnetAT8 < Formula
     sha256 "255f71f4a6fc7b9ffd0c598d0eba11630dc01262f1fa45ec4f1794508f7033cf"
   end
 
+  # .NET 8 needs online build, https://github.com/dotnet/dotnet/tree/v8.0.134#online-build-only
+  # Test verifies `dotnet restore` which downloads dependencies
+  allow_network_access! :test
+
   def install
     # The bootstrap SDK puts user mutexes under the passwd home, which the Linux build sandbox blocks
     ENV["XDG_RUNTIME_DIR"] = buildpath
