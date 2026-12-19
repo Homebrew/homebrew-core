@@ -3,11 +3,10 @@ class Pytorch < Formula
 
   desc "Tensors and dynamic neural networks"
   homepage "https://pytorch.org/"
-  url "https://github.com/pytorch/pytorch/releases/download/v2.15.0/pytorch-v2.15.0.tar.gz"
-  sha256 "d0688c9feb1139c6304675c41f4c5fbb8e5b084f19a83d9f95ddcb10ced9e3e7"
+  url "https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz"
+  sha256 "946cc8ab1c15a156f9721e0e6a627fce099284cce883aefe8d152706dccbb098"
   license "BSD-3-Clause"
-  revision 1
-  compatibility_version 3
+  compatibility_version 4
 
   livecheck do
     url :stable
@@ -15,17 +14,18 @@ class Pytorch < Formula
   end
 
   bottle do
-    manifest_sha256 "5855d014f50287179adb5d08e45e07ce019b5170495fca926bb0315daeb336b0"
-    sha256 cellar: :any, arm64_golden_gate: "3d08e6012ce0b75b3f0cd48169641297f3008105117164d9466c4b3f6a900651"
-    sha256 cellar: :any, arm64_tahoe:       "d04735bfa905b2a6016c84df5c2b355e19549bc2310e1eb7a3f816373e54c605"
-    sha256 cellar: :any, arm64_sequoia:     "034a11c591cd1ae53f9d7a9b0ab04af155f8754dc25bf91569fcb0fe469bfed0"
-    sha256 cellar: :any, arm64_linux:       "dbf41ac5e69e0531e10579e3b107140c206c8c7280fe82d94356f11fa015942d"
-    sha256 cellar: :any, x86_64_linux:      "648dabdfe54f854f365a8b9ecf5920c26dc31302ea57e951ca9120c08b65c734"
+    manifest_sha256 "72e42196edd75803a9d363d4fde090df172cdb915f1274e59dba431146a12ee7"
+    sha256 cellar: :any, arm64_golden_gate: "a0d426ddfed00c95848a4b152a8f8507677a63ff99aee1d3aad356a079538385"
+    sha256 cellar: :any, arm64_tahoe:       "4bc4c5db5055ed6e3aed54f57cf39b2621c2df6011a71940732759ff21e0e655"
+    sha256 cellar: :any, arm64_sequoia:     "e998d0234ea62e778c96fe835ac0afa7114f28b9d4a7657bcab984dbc2127a36"
+    sha256 cellar: :any, arm64_linux:       "7b7950ce6edccf4f9e1e51f78f4b618fa0353e000d629ef9214d85a7e570c2b8"
+    sha256 cellar: :any, x86_64_linux:      "6ef6781fcb75ac656bdbda7092321222c9669107f8824faf1d10e63fc22dcf99"
   end
 
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "python@3.15" => [:build, :test]
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "abseil"
   depends_on "eigen"
   depends_on "libuv"
@@ -50,8 +50,8 @@ class Pytorch < Formula
                                      nvidia-nccl-cu13 nvidia-nvshmem-cu13 nvidia-nvtx triton]
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
-    sha256 "c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d"
+    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
   end
 
   resource "fsspec" do
@@ -85,8 +85,8 @@ class Pytorch < Formula
   end
 
   resource "packaging" do
-    url "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
-    sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "pathspec" do
@@ -95,13 +95,13 @@ class Pytorch < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "scikit-build-core" do
-    url "https://files.pythonhosted.org/packages/b2/1a/8c00b19c0a1e7acf890676af2efa430339d38e59fa9437f2aab8517af3f4/scikit_build_core-1.1.1.tar.gz"
-    sha256 "e347a59193c878ac56a363e57506938652a6dd8c965790cb1cbc6bc7e8d5abad"
+    url "https://files.pythonhosted.org/packages/b2/d8/34a4c4eb35f7be68332f420a7b0db252d9c7bfe2bd395a02f321c7f3e338/scikit_build_core-1.2.0.tar.gz"
+    sha256 "03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826"
   end
 
   resource "setuptools" do
@@ -126,7 +126,7 @@ class Pytorch < Formula
 
   def install
     # Avoid building AVX512 code
-    inreplace "cmake/Modules/FindAVX.cmake", /^CHECK_SSE\(CXX "AVX512"/, "#\\0"
+    inreplace "cmake/Modules/FindAVX.cmake", /^ *CHECK_SSE\(CXX "AVX512"/, "#\\0"
 
     # Avoid bundling libomp
     inreplace "cmake/PostBuildSteps.cmake", "if(APPLE AND BUILD_PYTHON AND USE_OPENMP AND OpenMP_FOUND)", "if(FALSE)"
