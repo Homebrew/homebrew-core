@@ -1,8 +1,8 @@
 class Arturo < Formula
   desc "Simple, modern and portable programming language for efficient scripting"
   homepage "https://arturo-lang.io/"
-  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "5ebaf292dbac9bfe090c230c4915afc987ec37db03c5adf2e60ab79cd85e7467"
+  url "https://github.com/arturo-lang/arturo/archive/refs/tags/v0.11.1.tar.gz"
+  sha256 "dbe6db93e58ae264e5b9636341a5674b27fba6ddf98925ab2a192d7744577d94"
   license "MIT"
 
   # TODO: remove if undeprecated
@@ -11,12 +11,12 @@ class Arturo < Formula
   end
 
   bottle do
-    manifest_sha256 "752a65579a524c522d430b62c7d3535d2627b13ebd950a29749860f0050eb4cc"
-    sha256 cellar: :any, arm64_golden_gate: "ecff3bba01296fce57a84015efe638adb25e375d92a5d1ebcfde6be0aa313277"
-    sha256 cellar: :any, arm64_tahoe:       "fcf78e7c03a6876794b2a50a9d4c7e8a2fd6459ca00fd8f7e23f45f275009d30"
-    sha256 cellar: :any, arm64_sequoia:     "311f84ac13cbbd8a3049842572c855606d3d0a4d0417b374906650d51e5dd14c"
-    sha256 cellar: :any, arm64_linux:       "c2fa3b5bb6639c0104eecbcfe3ecbb1b96a8a929c8beacb518b0ef3e458a7a97"
-    sha256 cellar: :any, x86_64_linux:      "d5ea0d7e97b6ff7b41be5c73973c7b63d27028575b140eb2435ae3f4f6b6d5de"
+    manifest_sha256 "2f55e91d36e26e765e19ed15155a72b1fe9ae3f0aa7eadb25f6530c12d10f97d"
+    sha256 cellar: :any, arm64_golden_gate: "a1ac9de1d0ba1effdc3365abb0cce7810ad63d31a3f626b369996aff62e55e9a"
+    sha256 cellar: :any, arm64_tahoe:       "4a497056b15217c8f5fc1c14be400927ddb4d05b40f2fd8196bf92db32a3b7b4"
+    sha256 cellar: :any, arm64_sequoia:     "316d298f30dd792a64da33b69e1397cad03802ec4b4007531f18fc2d7c04eb4a"
+    sha256 cellar: :any, arm64_linux:       "8c0eda019d4319aa71a6ddaf0110d27c2ea023a0dbcd959249f4559096da5c01"
+    sha256 cellar: :any, x86_64_linux:      "20c7b50fd0c6a13ddc5fe89c9a3d2d44e42c8c448dd21176c2d251a575eb9db4"
   end
 
   depends_on "nim" => :build
@@ -34,14 +34,6 @@ class Arturo < Formula
     depends_on "libxcb"
     depends_on "pcre" # https://github.com/arturo-lang/arturo/issues/2027
     depends_on "webkitgtk"
-  end
-
-  # Link to the system PCRE, like `SYSTEM_LIBFFI` does for libffi
-  patch do
-    url "https://github.com/arturo-lang/arturo/commit/615eb66b796e2299d51d0498360bf957ec196666.patch?full_index=1"
-    sha256 "532cd9096aa18bf116989e8c18734e9ddd0d15848b4536e87d3613bea9914934"
-    type :unofficial
-    resolves "https://github.com/arturo-lang/arturo/pull/2896"
   end
 
   deny_network_access!
