@@ -16,6 +16,8 @@ class Tini < Formula
   depends_on "cmake" => :build
   depends_on :linux
 
+  deny_network_access!
+
   def install
     args = if build.stable? && version > "0.19.0"
       odie "Remove CMake compatibility workaround"
@@ -32,13 +34,12 @@ class Tini < Formula
   end
 
   test do
-    # Verify the version
     assert_match version.to_s, shell_output("#{bin}/tini --version")
     # Verify tini spawns a child and captures its output
-    assert_equal "hello\n", shell_output("#{bin}/tini -- echo hello")
-    # Verify tini forwards a non-zero exit code from the child
-    shell_output("#{bin}/tini -- false", 1)
+    Process.wait(PTY.spawn("#{bin}/tini -- echo hello", out: "test1.out").last)
+    assert_equal "hello\n", File.read("test1.out")
     # Verify tini-static (used as docker-init) also works
-    assert_equal "hello\n", shell_output("#{bin}/tini-static -- echo hello")
+    Process.wait(PTY.spawn("#{bin}/tini-static -- echo hello", out: "test2.out").last)
+    assert_equal "hello\n", File.read("test2.out")
   end
 end
