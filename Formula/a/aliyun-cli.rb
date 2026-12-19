@@ -1,8 +1,8 @@
 class AliyunCli < Formula
   desc "Universal Command-Line Interface for Alibaba Cloud"
   homepage "https://github.com/aliyun/aliyun-cli"
-  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.6.8.tar.gz"
-  sha256 "4aec15a19f0ef5c255523ad909242715fabc9489048bf9bc8d73632410b0b34d"
+  url "https://github.com/aliyun/aliyun-cli/archive/refs/tags/v3.7.0.tar.gz"
+  sha256 "4786b4879c27af278794042362f8ca4c9574b6e256dbad21aec4612ff46ae9b1"
   license "Apache-2.0"
   head "https://github.com/aliyun/aliyun-cli.git", branch: "master"
 
@@ -12,12 +12,12 @@ class AliyunCli < Formula
   end
 
   bottle do
-    manifest_sha256 "90c954528f266dc1b49d105b4c49f965ff72456a579f2b00d949de597ad49da7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5bb530e16b7829876ef0ca5fa47651a013dd3acf56b7f63ad0daec631ad8be92"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bb530e16b7829876ef0ca5fa47651a013dd3acf56b7f63ad0daec631ad8be92"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5bb530e16b7829876ef0ca5fa47651a013dd3acf56b7f63ad0daec631ad8be92"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b068b4d8f29400c820a92c3776973f0c83e97c6df8fd02ff78f8e356978b3721"
-    sha256 cellar: :any,                 x86_64_linux:      "6a1efd08da1fba7798c1709bdc21dab049d0de835e97920c918db94938945d85"
+    manifest_sha256 "7bafa0a9949fac56c3d30ace25bbd478cd42be632463537c918c9769f1e03850"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d1a624e72fa163ce87e066470eda3d1b4d733a1d22f31de97bc5410516fd468"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d1a624e72fa163ce87e066470eda3d1b4d733a1d22f31de97bc5410516fd468"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d1a624e72fa163ce87e066470eda3d1b4d733a1d22f31de97bc5410516fd468"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "52ad768a6a8dfa4331e5f6d57ed065d9f807feb58b58979323b10ad7e2e0a5a9"
+    sha256 cellar: :any,                 x86_64_linux:      "fc71171e9fc1f20c5e35d00d7d28f60b1dec8006d774b515e7f455321598afa0"
   end
 
   depends_on "go" => :build
