@@ -3,8 +3,8 @@ class RapidMlx < Formula
 
   desc "Fast local AI engine for Apple Silicon with an OpenAI-compatible API"
   homepage "https://github.com/raullenchai/Rapid-MLX"
-  url "https://files.pythonhosted.org/packages/f4/5a/831fa0baa1d55815a4f9cb4480c6c282c805331b1a2bdb33803ea06d52f6/rapid_mlx-1.2.0.tar.gz"
-  sha256 "893cf8ddbceeeac65263d9df8c305f32950ac8220be316ec8698ed4d61e47497"
+  url "https://files.pythonhosted.org/packages/8a/09/6f201e1770f2afb3e98f9bfba31b00978ed977e1b7854460a5af3d8d0aa7/rapid_mlx-1.2.1.tar.gz"
+  sha256 "1a8b4c8151f39637b11e5e2f3125ba213682a4f74cbad4434dbe93ded2ae351d"
   license "Apache-2.0"
 
   no_autobump! because: "macOS resources cannot be updated on linux CI"
@@ -150,8 +150,8 @@ class RapidMlx < Formula
   end
 
   resource "jiter" do
-    url "https://files.pythonhosted.org/packages/14/74/186d547d973ce15dab68d6cc895ce581242ad398b1565db56e5d317d593f/jiter-0.20.1.tar.gz"
-    sha256 "948631fbd1bd964a076dc39d6356bc6effb2b274c9f8b9ea214bb9040d6d2513"
+    url "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz"
+    sha256 "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8"
   end
 
   resource "jsonschema" do
@@ -165,8 +165,8 @@ class RapidMlx < Formula
   end
 
   resource "llguidance" do
-    url "https://files.pythonhosted.org/packages/cc/43/a69d1894d4e3d30573ebc9ab4375228b8f36bae12b4f93db61980530028c/llguidance-1.10.1.tar.gz"
-    sha256 "daed96b5d30d1a72e5b7d10c985ce246549f359ab9a50b382ae22a6cb5b528f4"
+    url "https://files.pythonhosted.org/packages/9d/d8/e14cd32985287fb5ff9670253d31c804816df8f7496959625c9277325f79/llguidance-1.11.0.tar.gz"
+    sha256 "19cf5cdc148b1066f1ef805079b8f14d385d63bcab4cc00a5ed9ab0a029d9d47"
   end
 
   resource "logfire-api" do
@@ -225,8 +225,8 @@ class RapidMlx < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/fc/8c/43aed2d4019381d47a60e2a1ffac93ba8874a7f4be55ea085e89cb48ff32/openai-3.72.0.tar.gz"
-    sha256 "f61827ddd51b8bbbe9f889633630f26a0faad93cd3e1aeac6db43578b53d68dd"
+    url "https://files.pythonhosted.org/packages/ba/88/3138c2db3953c0cc5aed8f0a06102221aae2d63f03a99774f87a0caee8ae/openai-3.73.0.tar.gz"
+    sha256 "3ac176dc3035b6e89221285916e27443fb0418ea8f3576eb662dc46886024da6"
   end
 
   resource "openai-harmony" do
@@ -245,8 +245,8 @@ class RapidMlx < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
-    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "prompt-toolkit" do
