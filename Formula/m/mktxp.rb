@@ -3,8 +3,8 @@ class Mktxp < Formula
 
   desc "Prometheus Exporter for Mikrotik RouterOS devices"
   homepage "https://github.com/akpw/mktxp"
-  url "https://files.pythonhosted.org/packages/be/5b/5121c732c982091ef67aa08a86e46134d504bd403f4e72928d0b4bbb1404/mktxp-2.1.1.tar.gz"
-  sha256 "50f9f821f567c223738e3892bf8e7ca7e2642e3427c5e2031f21fc2fe47fe884"
+  url "https://files.pythonhosted.org/packages/71/0e/391f243be2553d2ac5f14c455d316a888b74590e77ea3329d86c8b1bd314/mktxp-2.2.0.tar.gz"
+  sha256 "71b8d9a6f7c8c1ec977590bfb6fff54a65aaf6ef8f3569a8d83c8e30455f877d"
   license "GPL-2.0-or-later"
 
   bottle do
@@ -35,13 +35,13 @@ class Mktxp < Formula
   end
 
   resource "prometheus-client" do
-    url "https://files.pythonhosted.org/packages/52/73/f1334c29c2af4cd9dba6c7817e61b611bd0215e2eb5565c6064a4de18802/prometheus_client-0.26.0.tar.gz"
-    sha256 "04a91bcf94e2cf74a44a1a874d651a2e853ed354b6e822f3b7487751465d5c2b"
+    url "https://files.pythonhosted.org/packages/1d/30/09679b96a81c4a2e908013d5a55fbbcfa053879bc7d921a79242a1fcefa0/prometheus_client-0.27.0.tar.gz"
+    sha256 "31d444c2b0ede36066a749b48b81cd7ef7f9243a0b3a8a13834f1dd51ffb78d0"
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "routeros-api" do
@@ -55,8 +55,8 @@ class Mktxp < Formula
   end
 
   resource "texttable" do
-    url "https://files.pythonhosted.org/packages/92/f2/2d43e9505895dc66929a26a46d89c7e96835aff72a28ec5ef54d6e96ee24/texttable-1.7.3.tar.gz"
-    sha256 "ff99aa7562c6cbcd0982cb6fae9145126b19878182496cdc46b8d6816721c5da"
+    url "https://files.pythonhosted.org/packages/ba/5a/14653a5a28c66a984bce5bdceae61543b92c8d656e85b073ce3d38f6ee5f/texttable-1.7.5.tar.gz"
+    sha256 "e6f02c0b32912b8537f64a7e12cf49cd6c32b98751e952f49f842260d0792ed9"
   end
 
   resource "waitress" do
