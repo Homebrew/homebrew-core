@@ -1,8 +1,8 @@
 class MermanCli < Formula
   desc "Mermaid.js, but headless, in Rust"
   homepage "https://frankorz.com/merman/"
-  url "https://github.com/Latias94/merman/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "2eea75e3ac54577a36a07a019c11e2cdf0d7ab4a5acc47714a76bf91321a1df2"
+  url "https://github.com/Latias94/merman/archive/refs/tags/v0.13.1.tar.gz"
+  sha256 "1d757307a6e99aa4dd66110def278406dfd79c16c06fdfe36d0c2e440b664ec7"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
