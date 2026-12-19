@@ -4,7 +4,6 @@ class Neovide < Formula
   url "https://github.com/neovide/neovide/archive/refs/tags/0.17.7.tar.gz"
   sha256 "073da250168ecc2330ebc39aa0be6059fcc2a19b522d09368b95b4a618dc46d4"
   license "MIT"
-  head "https://github.com/neovide/neovide.git", branch: "main"
 
   bottle do
     manifest_sha256 "8e29e8b0b105f68f4ab98c28f3716f3bdceff9a314935120e71dc9abd8cec1b4"
@@ -15,17 +14,20 @@ class Neovide < Formula
     sha256 cellar: :any,                 x86_64_linux:      "61e67dc523eec777ab85973d1c02c14fd3308b3f9e6954e303c7c437b6bdde41"
   end
 
+  head do
+    url "https://github.com/neovide/neovide.git", branch: "main"
+
+    resource "rust-skia" do
+      url "https://github.com/rust-skia/rust-skia.git", branch: "master"
+    end
+  end
+
   depends_on "ninja" => :build
   depends_on "rust" => :build
   depends_on "neovim"
 
   uses_from_macos "llvm" => :build
   uses_from_macos "python" => :build
-
-  on_macos do
-    # work around https://github.com/rust-skia/rust-skia/issues/1331
-    depends_on "llvm@22" => :build if DevelopmentTools.clang_build_version >= 2100
-  end
 
   on_linux do
     depends_on "xorg-server" => :test
@@ -50,8 +52,79 @@ class Neovide < Formula
     cause "Skia build uses clang target option"
   end
 
+  resource "skia" do
+    url "https://github.com/rust-skia/skia/archive/refs/tags/m158.4.tar.gz"
+    sha256 "6f47a67d0e290f6a1495098415ad071d4a6eb57a1e58af46486cf2a90cc5e98c"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/neovide/neovide/refs/tags/#{LATEST_VERSION}/Cargo.lock"
+      regex(/^skia = "m(\d+(?:\.\d+)+)"$/i)
+      strategy :page_match do |page, regex|
+        bindings_version = page[/name = "skia-bindings"\s*version = "(\d+(?:\.\d+)+)"/i, 1]
+        next unless bindings_version
+
+        url = "https://raw.githubusercontent.com/rust-skia/rust-skia/" \
+              "refs/tags/#{bindings_version}/skia-bindings/Cargo.toml"
+        Homebrew::Livecheck::Strategy.page_content(url)[:content]&.[](regex, 1)
+      end
+    end
+  end
+
+  resource "gn" do
+    url "https://gn.googlesource.com/gn.git",
+        revision: "b2afae122eeb6ce09c52d63f67dc53fc517dbdc8"
+    version "b2afae122eeb6ce09c52d63f67dc53fc517dbdc8"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/neovide/neovide/refs/tags/#{LATEST_VERSION}/Cargo.lock"
+      regex(/^\s*rev = ["'](\h+)["']$/i)
+      strategy :page_match do |page, regex|
+        bindings_version = page[/name = "skia-bindings"\s*version = "(\d+(?:\.\d+)+)"/i, 1]
+        next unless bindings_version
+
+        bindings_url = "https://raw.githubusercontent.com/rust-skia/rust-skia/" \
+                       "refs/tags/#{bindings_version}/skia-bindings/Cargo.toml"
+        bindings_manifest = Homebrew::Livecheck::Strategy.page_content(bindings_url)[:content]
+        skia_version = bindings_manifest&.[](/^skia = "m(\d+(?:\.\d+)+)"$/i, 1)
+        next unless skia_version
+
+        url = "https://raw.githubusercontent.com/rust-skia/skia/refs/tags/m#{skia_version}/bin/fetch-gn"
+        Homebrew::Livecheck::Strategy.page_content(url)[:content]&.[](regex, 1)
+      end
+    end
+  end
+
+  deny_network_access!
+
+  def fetch
+    # On HEAD, prefer skia resource if compatible but switch to rust-skia submodule if newer version is needed
+    skia_bindings_version = File.read("Cargo.lock")[/name = "skia-bindings"\s*version = "(\d+(?:\.\d+)+)"/i, 1]
+    if build.head? && resource("skia").version.major != Version.new(skia_bindings_version).minor
+      resource("rust-skia").stage do
+        system "git", "checkout", "--force", "--recurse-submodules", "refs/tags/#{skia_bindings_version}"
+        buildpath.install "skia-bindings/skia"
+      end
+    else
+      resource("skia").stage("skia")
+    end
+
+    ENV["GIT_SYNC_DEPS_SKIP_EMSDK"] = "1"
+    ENV["GIT_SYNC_DEPS_SKIP_FETCH_GN"] = "1"
+
+    system "python3", "skia/tools/git-sync-deps"
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
+    resource("gn").stage do
+      system "python3", "build/gen.py"
+      system "ninja", "-C", "out", "gn"
+      buildpath.install "out/gn"
+    end
+
     ENV["FORCE_SKIA_BUILD"] = "1" # avoid pre-built `skia`
+    ENV["SKIA_GN_COMMAND"] = buildpath/"gn"
+    ENV["SKIA_SOURCE_DIR"] = buildpath/"skia"
 
     # FIXME: On macOS, `skia-bindings` crate only allows building `skia` with bundled libraries
     if OS.linux?
@@ -61,9 +134,6 @@ class Neovide < Formula
       # GN doesn't use CFLAGS so pass extra paths using superenv
       ENV.append_path "HOMEBREW_INCLUDE_PATHS", formula_opt_include("freetype")/"freetype2"
       ENV.append_path "HOMEBREW_INCLUDE_PATHS", formula_opt_include("harfbuzz")/"harfbuzz"
-    elsif DevelopmentTools.clang_build_version >= 2100
-      # Work around https://github.com/rust-skia/rust-skia/issues/1331
-      ENV["CLANG_PATH"] = formula_opt_bin("llvm@22")/"clang"
     end
 
     system "cargo", "install", *std_cargo_args
@@ -103,27 +173,23 @@ class Neovide < Formula
 
     IO.pipe do |read_io, write_io|
       xvfb = formula_opt_bin("xorg-server")/"Xvfb"
-      xvfb_pid = spawn(xvfb, "-displayfd", write_io.fileno.to_s, write_io => write_io)
-      write_io.close
-      ENV["DISPLAY"] = ":#{read_io.read.strip}"
+      with_test_process(xvfb, "-displayfd", write_io.fileno.to_s, write_io => write_io) do
+        write_io.close
+        ENV["DISPLAY"] = ":#{read_io.read.strip}"
 
-      neovide_cmd = [bin/"neovide", "--no-fork", "--server=#{socket}"]
-      ohai neovide_cmd.join(" ")
-      neovide_pid = spawn(*neovide_cmd)
+        neovide_cmd = [bin/"neovide", "--no-fork", "--server=#{socket}"]
+        ohai neovide_cmd.join(" ")
+        neovide_pid = spawn(*neovide_cmd)
 
-      sleep 1 until Utils.safe_popen_read(
-        "nvim", "--headless",
-                "--server", socket,
-                "--remote-expr", 'luaeval("vim.tbl_count(vim.api.nvim_list_uis())")'
-      ).chomp.to_i.positive?
-      system "nvim", "--server", socket, "--remote-send", ":q<CR>"
+        sleep 1 until Utils.safe_popen_read(
+          "nvim", "--headless",
+                  "--server", socket,
+                  "--remote-expr", 'luaeval("vim.tbl_count(vim.api.nvim_list_uis())")'
+        ).chomp.to_i.positive?
+        system "nvim", "--server", socket, "--remote-send", ":q<CR>"
 
-      Process.wait nvim_pid
-      Process.wait neovide_pid
-    ensure
-      if xvfb_pid
-        Process.kill "TERM", xvfb_pid
-        Process.wait xvfb_pid
+        Process.wait nvim_pid
+        Process.wait neovide_pid
       end
     end
   end
