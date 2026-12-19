@@ -1,8 +1,8 @@
 class Arkade < Formula
   desc "Open Source Kubernetes Marketplace"
   homepage "https://blog.alexellis.io/kubernetes-marketplace-two-year-update/"
-  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.2.tar.gz"
-  sha256 "147e89047f07e9907dff1cb65a25ad4396d5a4278cd328bc0ab92e1c94cf46aa"
+  url "https://github.com/alexellis/arkade/archive/refs/tags/0.12.3.tar.gz"
+  sha256 "9508475aa14ea78ed2d7159113e54d4d9318f4031a848d52c8633680548c11d2"
   license "MIT"
   head "https://github.com/alexellis/arkade.git", branch: "master"
 
