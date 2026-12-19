@@ -3,14 +3,14 @@ class Docutils < Formula
 
   desc "Text processing system for reStructuredText"
   homepage "https://docutils.sourceforge.io"
-  url "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz"
-  sha256 "8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
+  url "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
+  sha256 "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
   license all_of: [:public_domain, "BSD-2-Clause", "GPL-3.0-or-later", "Python-2.0"]
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "243877eddaa7efbb1c95a5f5e8dc40b644a3faa3bbb9177fc1af2531c774b3d8"
-    sha256 cellar: :any_skip_relocation, all: "84eeb08b5364b9f80f7aa53b4b0f65d1ebaf72600d47a8c0a6662269d5861bb9"
+    manifest_sha256 "3c0674f806b4c836922cbc73a9b50121e4db397855b228b4716afdbd1784afa7"
+    sha256 cellar: :any_skip_relocation, all: "f52a6ce0dad7175724f9e92943b0cbabc06f856fd21398b9e62f7475f4d9ac59"
   end
 
   depends_on "python@3.15"
