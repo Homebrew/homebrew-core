@@ -10,8 +10,8 @@ class PyqtBuilder < Formula
   head "https://github.com/Python-PyQt/PyQt-builder.git", branch: "main"
 
   bottle do
-    manifest_sha256 "405fe2501068070b56ab908c685254493c2708da294bdee5bea412922736e199"
-    sha256 cellar: :any_skip_relocation, all: "1a154e6a623e9b6dcc808c9e9e4440b9b79b9832be28145cd97d994dbbb3a1b4"
+    manifest_sha256 "77a3555d56328fb9ed3731403f45c6559411c7e8b9acdc8af201c4bf9723bb68"
+    sha256 cellar: :any_skip_relocation, all: "461325a6001d952681f9d13941e20a45cecf4ea8a0c3621fb6b1c40909ce2a8e"
   end
 
   depends_on "python@3.15"
