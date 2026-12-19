@@ -1,18 +1,18 @@
 class Mgis < Formula
   desc "Provide tools to handle MFront generic interface behaviours"
   homepage "https://thelfer.github.io/mgis/web/index.html"
-  url "https://github.com/thelfer/MFrontGenericInterfaceSupport/archive/refs/tags/MFrontGenericInterfaceSupport-3.1.1.tar.gz"
-  sha256 "ab8c0a7589a90701eda3651961987b422b5955e0403b8e775cbfff79fc33e38c"
+  url "https://github.com/thelfer/MFrontGenericInterfaceSupport/archive/refs/tags/MFrontGenericInterfaceSupport-3.2.tar.gz"
+  sha256 "eb526f191cf25437a8398183a50c8264761489aa8d0fa3cedc82b63663031fb2"
   license any_of: ["LGPL-3.0-only", "CECILL-1.0"]
   head "https://github.com/thelfer/MFrontGenericInterfaceSupport.git", branch: "master"
 
   bottle do
-    manifest_sha256 "90cafbcbdc7c8aec72485a22aaa8ad48616a663ed93eca888013d6a37ebb4a44"
-    sha256 cellar: :any, arm64_golden_gate: "dcfb55faed6dee10fccebc9f17b8f8ccfb18a16203528631170482fe460f6cd2"
-    sha256 cellar: :any, arm64_tahoe:       "6558fd11704faa082976d8d9a7a5eaa7f09a1262d48919144d3d68d864e6ebec"
-    sha256 cellar: :any, arm64_sequoia:     "7b230d22e07b98b3903324c77380606a7258f3fb3f36d66149b0377580dea177"
-    sha256 cellar: :any, arm64_linux:       "17b5f015a75b4ed3d9e997c7a17c2a6dfa24712c01c2c7e47b93acc65a7225d1"
-    sha256 cellar: :any, x86_64_linux:      "64f5f80f0dde47590f0d2d0263a382cb5c781d05f2c0bcd033a7a3f0ea3851b9"
+    manifest_sha256 "4c1f76d8e72fdf9fa45a43b4058c1802c88aad47818d3021190e570a43d93216"
+    sha256 cellar: :any, arm64_golden_gate: "3eae6899c386f881fcffda88ffaaa657c3927dd5973b6e2a4540773b44625301"
+    sha256 cellar: :any, arm64_tahoe:       "b9c475b8b4fcfd8d4cd11399bbeea32fffd64ccf25cda3e9f9c71bc78793351a"
+    sha256 cellar: :any, arm64_sequoia:     "842bcbfb50a392dd0498581f2883d154a44a3d205cbe5cadf89b5c3f12f7a706"
+    sha256 cellar: :any, arm64_linux:       "3993376e663639b4e15ec2dc27671d1bee699a68a18532ee49297d185a0030b9"
+    sha256 cellar: :any, x86_64_linux:      "eb5f75542efcbf4bd27ed447bd690a18ce1705137043f9c7cbdea3d777b21cb4"
   end
 
   depends_on "cmake" => :build
