@@ -17,12 +17,12 @@ class Pythia < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "fae0a223379c45afd6c402c8648689c5c6647dae87146e86d9c47d4b056bb705"
-    sha256 arm64_golden_gate: "e4445e451928da92135dbbb8800d527a58bd53bc3be424c765112022a9bf0423"
-    sha256 arm64_tahoe:       "e5160ba954d21bc69f470619a00ec7c0a77ad6126f97a2af5d0bc428939d1d74"
-    sha256 arm64_sequoia:     "85871e9517a839d3a516fdb7377766f6ea7e04c8dfe63c15bb3a900526c2ffa7"
-    sha256 arm64_linux:       "d4753068ceeb3e21384c19ff6476bccecd6fbabf71781f49a71dde1a7b7567e0"
-    sha256 x86_64_linux:      "4d91d0cc9709076766e193f8fe5e6fbdca1005f46fe9a2427ae38154cd6fe6c1"
+    manifest_sha256 "693948bef30826a48efa9b0055a201637ee4dba47f21e19bc09c96763a25d29c"
+    sha256 arm64_golden_gate: "a8e75e27f511671416c58ee922aac2d882214767bda50a7b47bb713a3ec0e7dd"
+    sha256 arm64_tahoe:       "9050c37f189498b941cb3accd3f09807e448d310bd287afad6342dd80789e2c0"
+    sha256 arm64_sequoia:     "2d8dbe871c3acd8f44bdce38b77ca9fd80a6e113bb7408a2bc4c63cb84c1d379"
+    sha256 arm64_linux:       "525f602e989d350b14c851d7c77413c3b34f58595344b4898ef3bb4cdfea1b8c"
+    sha256 x86_64_linux:      "a62f1fb05e7e9a7af9280eb76a48a37dffe136a9ee4e69d7565ca9b4850cae90"
   end
 
   uses_from_macos "rsync" => :build
