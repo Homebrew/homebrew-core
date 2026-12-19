@@ -1,8 +1,8 @@
 class Webpack < Formula
   desc "Bundler for JavaScript and friends"
   homepage "https://webpack.js.org/"
-  url "https://registry.npmjs.org/webpack/-/webpack-5.114.0.tgz"
-  sha256 "832f68098fcee9d9567d5f82efde2e355b7bf407d4df89e8f02ce03062c0103f"
+  url "https://registry.npmjs.org/webpack/-/webpack-5.114.1.tgz"
+  sha256 "b56e6ef5b9658b56984fd9a02fcb35fbc226edb38155165cab8e8cdfbc752a4c"
   license "MIT"
   head "https://github.com/webpack/webpack.git", branch: "main"
 
