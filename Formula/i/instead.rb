@@ -1,8 +1,8 @@
 class Instead < Formula
   desc "Interpreter of simple text adventures"
   homepage "https://instead.hugeping.ru/"
-  url "https://github.com/instead-hub/instead/releases/download/3.6.0/instead_3.6.0.tar.gz"
-  sha256 "ecc15268824d4cbd1d56ba4e44491069accaebaa642a6d275169878492ede80b"
+  url "https://github.com/instead-hub/instead/releases/download/3.6.1/instead_3.6.1.tar.gz"
+  sha256 "6b3a52d25acf1d912c88d010552bc860bd90f056fed33dc25ed71be4db4e1223"
   license "MIT"
 
   bottle do
