@@ -6,12 +6,12 @@ class Nessie < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b78e21187118c60941535b311c7159c4ddc6fb23ee2c9c329f1820427e6c6539"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c083ea7016582054c80f8d59b19b553c9f3cbf1f29a99bcb99e8c5bc584c2838"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47ddd67d5c8b96dcf21af6ac35fb7f37c3413f5bc6117cbd1616ac72c134dbc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2a34621c91f4e786a45efd323ab28d42215cc27ffbe6e2d74dee0a706dd2e90"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "31f53af279fcd100a80a816d41f6547c1b89d8ea8ea925ca2c02c411a21365f8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6e22082686804bb726536c4afc24d9dd9922096888fc773aaed4fca262007ee8"
+    manifest_sha256 "9ec409776a50edffde102a1982b7b52d7d77b1b4711434bc6e72f9c297212744"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "31e23e9ae64751f18cc78dbde54e42b7422c9bf61d31382d63ffd526549ad330"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a79e340021cfd0b8f29c857e0d5b1068ee9a5fe8c6739e889de7ec19c29f88f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bcff923342d97c2644cf8ebcf1a224d48348355f6498bdbe870f0ca1e1b61f4a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6b4c886f3fcd3db96fff4e3aac4dc9ad47c5f5da99eb8716efef211f2b0406aa"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a16f7d55d41594de401e0f71c25b4aee868e5a439228d5fd0bdb84f0388372c7"
   end
 
   depends_on "gradle" => :build
