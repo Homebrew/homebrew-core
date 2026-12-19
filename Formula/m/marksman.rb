@@ -1,28 +1,21 @@
 class Marksman < Formula
   desc "Language Server Protocol for Markdown"
   homepage "https://github.com/artempyanykh/marksman"
-  url "https://github.com/artempyanykh/marksman/archive/refs/tags/2026-02-08.tar.gz"
-  sha256 "a3ba5f8ef5be5d7ede2ec5ae9f303d2d776f476734ff66254be8e6df0e0f090e"
+  url "https://github.com/artempyanykh/marksman/archive/refs/tags/2026-12-18.tar.gz"
+  sha256 "234d1fff8744a552c91bd1de3f4bb7ed06fb01af7e5396e5531e6aae71210c83"
   license "MIT"
   head "https://github.com/artempyanykh/marksman.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "5ccab5f2cc3c9c4250618408efbda1c13da3804b56dbc42204c343f91e6e368f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a9163fc0dfefc7ed1286f638a9f3d779ccea5ddd0ea243ce19af7556021d749"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "da4817971f267aaa10093ffe12e568b6e1ba29021c794d66086d9a6956d958c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "438ee8a52c1fc8556cfe210d9c63366306d9fa5bd517fe22f2926d63c3241fd2"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "e10962409dc514362c16d9effcb22c38ccd7c2bf481a3652b745097a057305b1"
-    sha256 cellar: :any_skip_relocation, sonoma:            "66ae61aec5ffe5ba77c662fdc59c6eb5f5e573ed5a0484182452fd6d85d1b4eb"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0e02dd83e9db94a0092a8007187a0cc10202bfce5fa657dcd3c7b5a2db01c394"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9d7dc81a783f1866894aaaa40d440034da2230c09389c74a4411697ea9293990"
+    manifest_sha256 "6194847d9f2edfb77052dc8e12b7a3192db0360ef143662a0f3db6f280913123"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "865d644385700adfc554861d1eba18070cc6fe12a375e5ecf1c430a45376bedf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1192b34bb0aa51dddc81024d41982de9dc6e2dddf2558c1e304ec4ab7bca6581"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f9d2d17e960ff45ddbb8b2c6f5a1739fe6b2b1cd477b92236dc8fad4cfa5274b"
+    sha256 cellar: :any,                 arm64_linux:       "8a5c620e206ddc437d54e13f554254f71c2cfcd64be65d8b23785358c91ecf13"
+    sha256 cellar: :any,                 x86_64_linux:      "b34d4848c1ae5e2d770aeee841d4a890511d93c791d4b73ebd27b120f2016a43"
   end
 
-  # Aligned to .NET dependency. Can remove if updated to latest .NET
-  deprecate! date: "2026-11-10", because: "needs end-of-life .NET 9"
-  disable! date: "2027-11-10", because: "needs end-of-life .NET 9"
-
-  depends_on "dotnet@9" # https://github.com/artempyanykh/marksman/pull/446
+  depends_on "dotnet@10"
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -37,7 +30,7 @@ class Marksman < Formula
   def install
     ENV["DOTNET_CLI_TELEMETRY_OPTOUT"] = "true"
 
-    dotnet = Formula["dotnet@9"]
+    dotnet = Formula["dotnet@10"]
     args = %W[
       --configuration Release
       --framework net#{dotnet.version.major_minor}
