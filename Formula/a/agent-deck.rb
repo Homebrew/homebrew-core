@@ -1,8 +1,8 @@
 class AgentDeck < Formula
   desc "Terminal command center for AI coding agents"
   homepage "https://github.com/asheshgoplani/agent-deck"
-  url "https://github.com/asheshgoplani/agent-deck/archive/refs/tags/v1.16.45.tar.gz"
-  sha256 "fc9c8e31beeac2fbf65f9a314dc8ce8b3a9ce3b87c60bcf8c615d49b08465780"
+  url "https://github.com/asheshgoplani/agent-deck/archive/refs/tags/v1.16.46.tar.gz"
+  sha256 "5c8913bc220a92f8693d9b85a3df1168c3a27bc2473130e34f3d5e8642d7e48c"
   license "MIT"
   head "https://github.com/asheshgoplani/agent-deck.git", branch: "main"
 
