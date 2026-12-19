@@ -4,6 +4,7 @@ class Vte3 < Formula
   url "https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz"
   sha256 "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
   license "LGPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
