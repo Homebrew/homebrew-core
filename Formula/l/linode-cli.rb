@@ -3,8 +3,8 @@ class LinodeCli < Formula
 
   desc "CLI for the Linode API"
   homepage "https://github.com/linode/linode-cli"
-  url "https://files.pythonhosted.org/packages/76/98/c4012c94341939f535f47a3791cd1ffa361d07c2208cffb23bb150546269/linode_cli-5.71.0.tar.gz"
-  sha256 "5dcfe192cff3141d9f1fd350ae673c212db086bceae4d9555679a1363032099c"
+  url "https://files.pythonhosted.org/packages/bf/b7/b628522c783dcca11d1e7322bb95145be21dd3c7cf25786f5c512830c4c9/linode_cli-5.72.0.tar.gz"
+  sha256 "fad4686dd89fa4228b1c1822b87e778b5757ee9b8f8cc77b12fb979255ce1e20"
   license "BSD-3-Clause"
   head "https://github.com/linode/linode-cli.git", branch: "dev"
 
