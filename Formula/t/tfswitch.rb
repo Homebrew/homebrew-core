@@ -1,8 +1,8 @@
 class Tfswitch < Formula
   desc "Command-line tool to switch between Terraform versions"
   homepage "https://tfswitch.warrensbox.com"
-  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.21.0.tar.gz"
-  sha256 "d439d200b2ba3c2477da073a1de6e8103efb8740cdab9d7eb0ec5c70dc697a56"
+  url "https://github.com/warrensbox/terraform-switcher/archive/refs/tags/v1.22.0.tar.gz"
+  sha256 "1d3dad0361b2b824a56f11956f9f7c8791aecaa8123285b70a8af9533e74f297"
   license "MIT"
   head "https://github.com/warrensbox/terraform-switcher.git", branch: "master"
 
