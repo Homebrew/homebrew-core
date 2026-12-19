@@ -8,12 +8,12 @@ class Mktxp < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "2cee086a5a2c35edfca2bf446b6e3eda174a4bc9570fa4c01875b38cf7071183"
-    sha256 cellar: :any, arm64_golden_gate: "40424e2a7406c1c62ff360497897aee531e62b0d8250d744748fc493f7e2db18"
-    sha256 cellar: :any, arm64_tahoe:       "8a8066bcd9e351c322eadf35c1cd7ffc238c6eadcaed192594ef78f31040c475"
-    sha256 cellar: :any, arm64_sequoia:     "293a8041475e5290fee3bd5b10d1d39a3fe1e8b613fd22cb381b03a4fd7c48cf"
-    sha256 cellar: :any, arm64_linux:       "b67fcf7e67639566bfb3793eb8495608852f7a37cbcf69dce0cf32e9cff82f70"
-    sha256 cellar: :any, x86_64_linux:      "e31c36cef084b81cc2ec47fd5dd876897a57d819f711ddb79234a5279a45bf1e"
+    manifest_sha256 "39c72d7419058a0a018a9de516948b7795fda9a6c6a86d54cc5c85d119791e8d"
+    sha256 cellar: :any, arm64_golden_gate: "418a4dae1b11393d96e52751cfdcea0a7b868c31b6e5b10990d2a7c0024e4903"
+    sha256 cellar: :any, arm64_tahoe:       "b0732662b148957d72d4b5fafabd6577fa9a37f7bb78b1494484046a4bc081c6"
+    sha256 cellar: :any, arm64_sequoia:     "6d4a908effdf03cc245af8a6165b6133c6fca8de382035389745df230c4ec820"
+    sha256 cellar: :any, arm64_linux:       "99c038d5f685b62d8fbec480de1d4b6ab6dfa8fd2e92460ac63b967ae6143a37"
+    sha256 cellar: :any, x86_64_linux:      "aff4c866d57f05b5874a05f26eacea889904f1fec0388acd69ea7e4722f9fd1c"
   end
 
   depends_on "libyaml"
