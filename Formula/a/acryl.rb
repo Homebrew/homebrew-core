@@ -1,8 +1,8 @@
 class Acryl < Formula
   desc "Build agentic apps from plugins: ACRYL Control Center and its launcher"
   homepage "https://acryl.dev"
-  url "https://registry.npmjs.org/acryl/-/acryl-0.4.3.tgz"
-  sha256 "80212e6b0ac37e6c7ce8f35aebe48f0274fb76af6adf1a0fc5e5c7f8781a2676"
+  url "https://registry.npmjs.org/acryl/-/acryl-0.4.4.tgz"
+  sha256 "92bfba95dd2ffe24c71e06252f816bb567e2b0c5eab743a5505fb691592d54c4"
   license "MIT"
 
   bottle do
