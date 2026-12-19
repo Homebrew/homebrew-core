@@ -1,8 +1,8 @@
 class Scrutineer < Formula
   desc "Security through scrutiny"
   homepage "https://github.com/alpha-omega-security/scrutineer"
-  url "https://github.com/alpha-omega-security/scrutineer/archive/refs/tags/v2026.12.05.1.tar.gz"
-  sha256 "a7ddbc276a136353ed861a8114f6d90d8e6b79a1f90b3b5eebbddc58eaf98fb6"
+  url "https://github.com/alpha-omega-security/scrutineer/archive/refs/tags/v2026.12.19.1.tar.gz"
+  sha256 "b7f337f544e20cdb32afceed787fcf60dd6c8e3474821e10aa50e6e543d79593"
   license "MIT"
   head "https://github.com/alpha-omega-security/scrutineer.git", branch: "main"
 
