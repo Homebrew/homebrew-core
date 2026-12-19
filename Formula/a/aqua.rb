@@ -15,12 +15,12 @@ class Aqua < Formula
   end
 
   bottle do
-    manifest_sha256 "224e18dc6cf0c2087fb2de03ffe8a636f91d571313ec0fe48dc0d7cce9f84424"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a213cf0cde3d5900e8d88ecaa9e46d03afee83e208fd1a76a44610fc8bf11e48"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a213cf0cde3d5900e8d88ecaa9e46d03afee83e208fd1a76a44610fc8bf11e48"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a213cf0cde3d5900e8d88ecaa9e46d03afee83e208fd1a76a44610fc8bf11e48"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ed2838ad511a365805889b3e7e8f7ee75942454385bd41b6fddb0696ce8b326"
-    sha256 cellar: :any,                 x86_64_linux:      "4e15b3b42bc742325444a69372821ee368ce3262359c6b8c87e8888ab9a79ede"
+    manifest_sha256 "54b5418e1670d2d50ad60d18fb2b8679ab36f34975fa9368394d78b0ab4fdee4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9df09f3f643552c184d0e20886a6ac24ecb230468de6ad452d24f600956c2da9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9df09f3f643552c184d0e20886a6ac24ecb230468de6ad452d24f600956c2da9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9df09f3f643552c184d0e20886a6ac24ecb230468de6ad452d24f600956c2da9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6d8d72d1892e6b18ed99b806e3e7ee397fe80a288e8f1a6569e8cce15f30c9e6"
+    sha256 cellar: :any,                 x86_64_linux:      "ef1ffb203f947e8ba8fbbcf7a09c0fcbc334470ed632139c85610da17b02d8d1"
   end
 
   depends_on "go" => :build
