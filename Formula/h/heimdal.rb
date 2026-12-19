@@ -17,12 +17,12 @@ class Heimdal < Formula
   end
 
   bottle do
-    manifest_sha256 "e38eb1804f33073bbb767988e82c54b37f2cd974123fbfa522230d823e0e065c"
-    sha256 arm64_golden_gate: "eb16f1795d41dd0f207143ffaa38675283e1728c0aa26a61269c98673a099f45"
-    sha256 arm64_tahoe:       "d78e8a837942b63912eb6f104f013acc0167ca78476639da885c242616c8e05f"
-    sha256 arm64_sequoia:     "d2213331dbce12ec4d3ee75016e6e04a7fecbc20800ba7244e5ab5a64044f4ee"
-    sha256 arm64_linux:       "598151937a534334d2fd2052b3c90a8ff61e4b6e1a8eb26d17bda6ff302f8a9d"
-    sha256 x86_64_linux:      "e07927309c18c37b64c1ecc7ffe2dddb5e301e928b807795e3886ab393306463"
+    manifest_sha256 "3f039e9d629163b0fd9e4069569758e4815164179ab0d75cf060ebcc8c66bd88"
+    sha256 arm64_golden_gate: "7bd57ca596171a0deeb5e4b1c9e812af988a624057e5ff18f53aab12c1bb1d07"
+    sha256 arm64_tahoe:       "c82d11d5340ec339367f49c57a6fa8e1a44581e31f5f6c08149cf09c5790f718"
+    sha256 arm64_sequoia:     "6275384a862471a0cf5273181c7f14f4d69dbb0ebeb5fa4465bfaa5d54cb1782"
+    sha256 arm64_linux:       "7c3bb2d0fe1736b3c49414af572f45d8ecb141f59ceedf6c26645cf8dbaf3087"
+    sha256 x86_64_linux:      "1ec200511197ca4e7549b59d5d5ecec4736ef08875be8add76f85c0e11bfa5d1"
   end
 
   keg_only "it conflicts with Kerberos"
