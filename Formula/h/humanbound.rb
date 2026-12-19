@@ -8,12 +8,12 @@ class Humanbound < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6690efac94899af0bc2ee5b26fa8b48693bffb55501461cb351c44050543047e"
-    sha256 cellar: :any, arm64_golden_gate: "b84131e240bd6ebaa22b4ed7119a99173ca3717f03967f2eaa7f161840619168"
-    sha256 cellar: :any, arm64_tahoe:       "843c522a8ab3862d3eb392bb5b5255d5e95aeb66eb63a38668a95dfad7bafce9"
-    sha256 cellar: :any, arm64_sequoia:     "b9634d58d615b775374299fe5e57ca7e649146c2562560913b3ee5123755f62a"
-    sha256 cellar: :any, arm64_linux:       "83afd35e6cd44d74499ee86780d319299ef70e62600034fd769c18667470b7f5"
-    sha256 cellar: :any, x86_64_linux:      "ae52cb1b1cd1866ce82a9ac0e75bd8186c85d4806c5aac94c3f601bd9c457af7"
+    manifest_sha256 "92cf52c6c766ba517232eaeba984472a4ee4784704edce4e7f1807ddbe9ea8c5"
+    sha256 cellar: :any, arm64_golden_gate: "a514c15eb4fd744c8a63009df993354699f899e2478249e5dab43efdcc2149f2"
+    sha256 cellar: :any, arm64_tahoe:       "cfd06f96c0023d02011c01917d7cb71b3162060c2d84b9e3becde77870507d85"
+    sha256 cellar: :any, arm64_sequoia:     "e4865e7398004243e4fd77b8a74510e449cbd66ac166ba688bdb8fcd7a761f58"
+    sha256 cellar: :any, arm64_linux:       "2ae5a321ef9237540b318a89e8e176a5a3441e7a5038058de13dd42f1f0567fa"
+    sha256 cellar: :any, x86_64_linux:      "07043a3606c4347355a4246931e71305d792ffff4dca2e5a5e57c4fd48e936df"
   end
 
   depends_on "certifi" => :no_linkage
