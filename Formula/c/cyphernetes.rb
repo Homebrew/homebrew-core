@@ -1,8 +1,8 @@
 class Cyphernetes < Formula
   desc "Kubernetes Query Language"
   homepage "https://cyphernet.es"
-  url "https://github.com/AvitalTamir/cyphernetes/archive/refs/tags/v0.18.2.tar.gz"
-  sha256 "98c48dbc4263854c74c9216274c8ec1cb327d9accbf0458f86c2231de8c889e9"
+  url "https://github.com/AvitalTamir/cyphernetes/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "fe389e252e5167d1760785dd2760829c176b5d9c02119f85616d1259371bfb99"
   license "Apache-2.0"
   head "https://github.com/AvitalTamir/cyphernetes.git", branch: "main"
 
