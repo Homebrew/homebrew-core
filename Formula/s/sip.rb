@@ -10,8 +10,8 @@ class Sip < Formula
   head "https://github.com/Python-SIP/sip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0b011ee15d14e2244f54de7b98ece05bb836e0dada549270672c6ec849e797c0"
-    sha256 cellar: :any_skip_relocation, all: "9d26bdcf911405a0ee2ad0f5246b0f2c3535a8e3194e5d6d6ab5b7b6c32a0ccc"
+    manifest_sha256 "8646dcdf69e2722691d51a0f3cb1fca0e91dad36910338499e71b281b4c38970"
+    sha256 cellar: :any_skip_relocation, all: "74f295d62fa9f5fc53ac64d5584b87c1245a0b16346edad982a1d2c76ede66de"
   end
 
   depends_on "python@3.15"
