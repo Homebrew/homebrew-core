@@ -1,17 +1,18 @@
 class Rubyfmt < Formula
   desc "Ruby autoformatter"
-  homepage "https://github.com/fables-tales/rubyfmt"
-  url "https://github.com/fables-tales/rubyfmt/archive/refs/tags/v0.14.1.tar.gz"
-  sha256 "e008e4ae58680ea884c525eda0df6f70f4e8629182f0808835cb4666114e3de9"
+  homepage "https://forge.external.talenet.org/fable/rubyfmt"
+  url "https://forge.external.talenet.org/fable/rubyfmt/archive/v0.15.0.tar.gz"
+  sha256 "461bd404269e319966d92f0d4e11d93430e0ca2175f61551263e958bac50659d"
   license "MIT"
-  head "https://github.com/fables-tales/rubyfmt.git", branch: "trunk"
+  head "https://forge.external.talenet.org/fable/rubyfmt.git", branch: "trunk"
 
-  # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
-  # labeled as "pre-release" on GitHub before the version is released, so it's
-  # necessary to use the `GithubLatest` strategy.
+  # Upstream pushes version tags before the corresponding release is published
+  # and also creates pre-releases with tags like `v1.2.3-4`, so we check the
+  # release that the "latest" URL redirects to.
   livecheck do
-    url :stable
-    strategy :github_latest
+    url "https://forge.external.talenet.org/fable/rubyfmt/releases/latest"
+    regex(%r{/releases/tag/v?(\d+(?:\.\d+)+)$}i)
+    strategy :header_match
   end
 
   bottle do
