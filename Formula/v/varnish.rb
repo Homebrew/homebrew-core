@@ -105,8 +105,8 @@ class Varnish < Formula
       testpath/"m00062.vtc",
     ]
     tests = testpath.glob("[bm]*.vtc") - timeout_tests - debug_tests
-    # -j: run the tests (using up to half the cores available)
+    # -j: run the tests on all cores as most of their time is spent waiting
     # varnishtest will exit early if a test fails (use -k to continue and find all failures)
-    system bin/"varnishtest", "-j", [Hardware::CPU.cores / 2, 1].max, *tests
+    system bin/"varnishtest", "-j", Hardware::CPU.cores, *tests
   end
 end
