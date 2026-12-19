@@ -1,8 +1,8 @@
 class Proxyfor < Formula
   desc "Proxy CLI for capturing and inspecting HTTP(S) and WS(S) traffic"
   homepage "https://github.com/sigoden/proxyfor"
-  url "https://github.com/sigoden/proxyfor/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "f4e2340dbce232333ce05473b75f3b1eacf27d1699071b52a9cf420a8c47fd96"
+  url "https://github.com/sigoden/proxyfor/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "668ba69a44a9b41a9a5c4f22e44d38fa196ae4d9dcd726e7cf5182bb394fcaa2"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/sigoden/proxyfor.git", branch: "main"
 
