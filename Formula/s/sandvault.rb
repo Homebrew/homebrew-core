@@ -1,8 +1,8 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
   homepage "https://github.com/webcoyote/sandvault"
-  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.50.0.tar.gz"
-  sha256 "07cdbe88663567b791b59d2d55c923f31e2422f9844d8bda41d3564ecbb80e65"
+  url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.51.0.tar.gz"
+  sha256 "3a5fe6f66e8560a463c5eb8c449cebb4d9ebae21140b9bb72a9f92481ca6785c"
   license "Apache-2.0"
 
   bottle do
@@ -49,9 +49,9 @@ class Sandvault < Formula
     if Hardware::CPU.arm?
       assert_match(/^sv2 \d+\.\d+\.\d+$/, shell_output("#{bin}/sv2 --version"))
       # The built-in agent and browser definitions are found in share/sandvault2.
-      help = shell_output("#{bin}/sv2 --help")
+      help = shell_output("#{bin}/sv2 help all")
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
-      assert_match(/--browser=BROWSER .*\bchrome\b/, help)
+      assert_match(/^BROWSERS\n.*\bchrome\b/, help)
     else
       refute_path_exists bin/"sv2"
     end
