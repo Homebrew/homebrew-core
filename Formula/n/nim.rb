@@ -1,11 +1,24 @@
 class Nim < Formula
   desc "Statically typed compiled systems programming language"
   homepage "https://nim-lang.org/"
-  url "https://nim-lang.org/download/nim-2.4.4.tar.xz"
-  sha256 "cbca6a1e440c2b76bd79ba0de4930c7095431609f916c99835a96eb9d67418f0"
   license "MIT"
   compatibility_version 2
   head "https://github.com/nim-lang/Nim.git", branch: "devel"
+
+  stable do
+    url "https://nim-lang.org/download/nim-2.4.4.tar.xz"
+    sha256 "cbca6a1e440c2b76bd79ba0de4930c7095431609f916c99835a96eb9d67418f0"
+
+    resource "atlas" do
+      url "https://github.com/nim-lang/atlas/archive/refs/tags/0.16.4.tar.gz"
+      sha256 "0f7d662a6c14b0be765fe9fbd1238fb1373e4a301b98ac55a3b05d75f08358fd"
+
+      livecheck do
+        url "https://raw.githubusercontent.com/nim-lang/Nim/refs/tags/v#{LATEST_VERSION}/koch.nim"
+        regex(/AtlasStableCommit = "\h+"\s*# v?(\d+(?:\.\d+)+)/i)
+      end
+    end
+  end
 
   livecheck do
     url "https://nim-lang.org/install.html"
@@ -29,14 +42,25 @@ class Nim < Formula
 
   conflicts_with "atlas", "mongodb-atlas-cli", because: "both install `atlas` executable"
 
+  deny_network_access!
+
+  def fetch
+    return unless build.head?
+
+    # this will clone https://github.com/nim-lang/csources_v1
+    # at some hardcoded revision
+    system "/bin/sh", "build_all.sh"
+  end
+
   def install
     if build.head?
-      # this will clone https://github.com/nim-lang/csources_v1
-      # at some hardcoded revision
-      system "/bin/sh", "build_all.sh"
       # Build a new version of the compiler with readline bindings
       system "./koch", "boot", "-d:release", "-d:nimUseLinenoise"
     else
+      # Manually prepare Atlas source so `koch tools` doesn't require network access
+      resource("atlas").stage("dist/atlas")
+      (buildpath/"dist/atlas/dist").install_symlink buildpath/"dist/nimble/vendor/sat"
+
       system "/bin/sh", "build.sh"
       system "bin/nim", "c", "-d:release", "koch"
       system "./koch", "boot", "-d:release", "-d:nimUseLinenoise"
