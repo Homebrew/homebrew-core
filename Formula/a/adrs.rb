@@ -7,12 +7,12 @@ class Adrs < Formula
   head "https://github.com/joshrotenberg/adrs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "24eba1886d45c3f3a528c41745942c511652141e4efeed5511fbb1afa0e8c76e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4ce658811de6043539cb4102a4a920dd03002a9b5c34276d4326aaac3674fbee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3ced402add0df0aa242d05bba79cb114228ac4651043e2dd91799912090788d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ee657a23a9c12fb19d2b7e288bd3d9bcd066a1444e0147242286e1b0cc40bd4"
-    sha256 cellar: :any,                 arm64_linux:       "97af8e0cffba418ed3c7335a671e8acc9f5e8867c29ab3a4eefd5da73fbeb8e3"
-    sha256 cellar: :any,                 x86_64_linux:      "48f05dc9446b6eacd43740a2d50af2f57553c96fdb8314c9caaf4b59d018f084"
+    manifest_sha256 "1b92f83016c25ed7c8107fb976da324753a47a18cee455ef7ae0debe4c0f694c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "58b518fba3542fa04355255b2aeb49e5911dac4d6e8cfe6c039b47c16a397b97"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4c922b15fab4461f252b3e4f0e3d9edfbb7b4e14ca55708351921766a1dcacce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "166f904a246ee07207470846786a23bef5dc144ad661019b65635bcc6c8b0c8a"
+    sha256 cellar: :any,                 arm64_linux:       "d7047ec8caea05e5d60abbee97ca9423b38c2c756c4806992782595de89dc1aa"
+    sha256 cellar: :any,                 x86_64_linux:      "e17a271c1a57c66133fdc502718df49f12e9d504d91a82d23cc0e6b3d5de449e"
   end
 
   depends_on "rust" => :build
