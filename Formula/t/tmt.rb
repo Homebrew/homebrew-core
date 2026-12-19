@@ -3,20 +3,20 @@ class Tmt < Formula
 
   desc "Test Management Tool"
   homepage "https://tmt.readthedocs.io"
-  url "https://files.pythonhosted.org/packages/a6/c8/997f3ae3c18701ca67a826e11ae9ec05766bd5ec7a8759d521fda923052a/tmt-1.81.0.tar.gz"
-  sha256 "9075340d1f80e4416efc23f96c1ad50b57a4f1cf72aa3647a29804bcee1d539a"
+  url "https://files.pythonhosted.org/packages/97/1f/d8081e6dd42b8b04941bcf7cf5f8c102712eba4ae03c74cced9818f1162c/tmt-1.82.0.tar.gz"
+  sha256 "57b8b07c703f1fabe3d56dae4eb43e1d32a7489e7f1cf0046277c572671d62c5"
   license "MIT"
-  revision 1
 
   bottle do
-    manifest_sha256 "ea7cd7b00e0bfe71b7cfe91c2453401952d6f2aef546e1f23fd9abefd983f76c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88ea79ffb1dfb65de10c779b7157c1826fc39acda87a1e055c82b770216d6233"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "33562ed444217a5871244e99e876749239c55afb22b15d703f3da36be479c5af"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5509a28fad6fceeee7e6c3d17f2ee575db31286fe10fa6a249f948b7c58c0062"
-    sha256 cellar: :any,                 arm64_linux:       "46658756fb5bca73bfd87aa50d6c8134d35bda44741db1abcc9eea977de2f2e5"
-    sha256 cellar: :any,                 x86_64_linux:      "1ae5d545beb25a5c62fa9033bec0824efdac26c2587c430e3faa6a256c06a658"
+    manifest_sha256 "df4ec9a54062b3017f1ac30679b4f669faa1d2a1bb88e92956f8bc4f3116712f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acfef2f0513d0845edfdb4902aa7d94bc09ae6a013da3e25aac54a0143152fd3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cec42cea8b238159636f77928805fcaf1e394f494d6948511cafb65cb59db89e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "295d7fccbbbe3f30c66b83e4fa9f66627a2a2a242aed190a5d4d08e92cfc635f"
+    sha256 cellar: :any,                 arm64_linux:       "6871572909cfa2b64832a9bf5f7b63e2e216d08f564f2ea5a206de229eea4a17"
+    sha256 cellar: :any,                 x86_64_linux:      "c9fdb97ba8f91a31282556ae777e35ef5c41900d9240dc2462bf41baac4c21f3"
   end
 
+  depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
   depends_on "beakerlib"
   depends_on "certifi" => :no_linkage
   depends_on "pydantic" => :no_linkage
@@ -41,13 +41,13 @@ class Tmt < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz"
-    sha256 "8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
+    url "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
+    sha256 "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/e1/5a/5bdcce1c2256e39a5d0c9e67f3bfaccdf86d951b418b2efc8736a2a700e0/filelock-4.6.2.tar.gz"
+    sha256 "0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a"
   end
 
   resource "flexcache" do
@@ -66,8 +66,8 @@ class Tmt < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -101,8 +101,8 @@ class Tmt < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pygments" do
@@ -126,8 +126,8 @@ class Tmt < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! :build
