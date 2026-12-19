@@ -3,8 +3,8 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/e1/df/78c24d20449c7312bfc3259961f6eb10b18d5fe6ebff49d0cd7c803b4aa1/pipx-1.21.7.tar.gz"
-  sha256 "861532a1491dc2baafface0cf98f7d71c6411750d9f0715d7f0288445ff265f9"
+  url "https://files.pythonhosted.org/packages/74/02/a3a664ece986b016d0e6f15c93f316804801a2fc2709354def507de7a828/pipx-1.21.8.tar.gz"
+  sha256 "2ebcd0bf832eaed1fb5655ba1b975486468c6ebc67296b4965e1b2d90c565d20"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
@@ -31,8 +31,8 @@ class Pipx < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
-    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
+    url "https://files.pythonhosted.org/packages/e1/5a/5bdcce1c2256e39a5d0c9e67f3bfaccdf86d951b418b2efc8736a2a700e0/filelock-4.6.2.tar.gz"
+    sha256 "0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a"
   end
 
   resource "packaging" do
@@ -41,8 +41,8 @@ class Pipx < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
-    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "userpath" do
