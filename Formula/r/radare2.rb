@@ -36,12 +36,13 @@ class Radare2 < Formula
   end
 
   bottle do
-    manifest_sha256 "54acb22a3c81aff04d798ba2d7b457e9259811b74a4353bf1dcb6ee973af5bcf"
-    sha256 arm64_golden_gate: "0bed9020b7c86c96978a80d221fdec515465fc40cc18c57355b795c788a56c94"
-    sha256 arm64_tahoe:       "71ea634a42bc91f525bf64100e7e6a7289c469e9ce00a65bcafcb7a4aeef20cf"
-    sha256 arm64_sequoia:     "99e156b9163a7617f6573ac804cbecee9066db97a99c0d38f166ff1c610f16d4"
-    sha256 arm64_linux:       "620641c6471c49f1575cb15f767af30ae42652574228e6fb93259c471abf2af5"
-    sha256 x86_64_linux:      "cc6109ceb473994dd891c790512f357ec90b81e6d7a3aff2fcae7fe1459988db"
+    rebuild 1
+    manifest_sha256 "e6efbfb856ca2ca40b41fc5cf255822fe6fa420a92aecb969e4bf1440f85ff7e"
+    sha256 arm64_golden_gate: "cfe3ed68c29dbbb2f3bd9ea0e9c163e87fa565a42628db4bfcb0c55f5d9b6c84"
+    sha256 arm64_tahoe:       "54d0eac9d75d02dbc2fac7c004368629b1826c5a6f7018e79439d1e60f358716"
+    sha256 arm64_sequoia:     "de9cb53ce225038ffee63bf64e4ba2860e907faa339de8ab743492d4c2b71268"
+    sha256 arm64_linux:       "6bff0f82b3d3f6dada726ec177d2cd43163fcffa08b7bec9c17e23bc154c946a"
+    sha256 x86_64_linux:      "e0cb2fb1feaf43430299acd74c2e53d0bf010b30a9c869dfd80a32d24f013663"
   end
 
   depends_on "meson" => :build
