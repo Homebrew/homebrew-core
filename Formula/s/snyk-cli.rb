@@ -1,17 +1,17 @@
 class SnykCli < Formula
   desc "Scans and monitors projects for security vulnerabilities"
   homepage "https://snyk.io"
-  url "https://registry.npmjs.org/snyk/-/snyk-1.1309.1.tgz"
-  sha256 "a58bd6a71bd4c3b759752933d3bee1c4c8b2c12f0206d8668a1ebb1dfb4e8c56"
+  url "https://registry.npmjs.org/snyk/-/snyk-1.1310.0.tgz"
+  sha256 "03704ce8eab401df2229d1ebcf2c0aa60c9f6af48e3a0c1df1ac1bf253dd50b4"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "3d6f2d971e4cc8ff125bccce9f71260ecbc3963c3c1619718d5593d97933da28"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b640c0b7c7abe6bdaf23f831fa76e193020d3104e8e1480e7ad4824b46f840a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b640c0b7c7abe6bdaf23f831fa76e193020d3104e8e1480e7ad4824b46f840a0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b640c0b7c7abe6bdaf23f831fa76e193020d3104e8e1480e7ad4824b46f840a0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fe28b58686a9f7bc7cbfd4c9acc0a89eeabf45adf2193e81c450b6f962d86951"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "63c4a9c0263fad1c2868ca5b12e18ba069574fa9dde1633bd9431130859abe36"
+    manifest_sha256 "ddd07af1817a02be0fe0230a4950a5dca141e1efed7d7451adcf6e1024ac042d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fdf8cd8bc4130e2dc500d67d9dbaedaf90009ee8eeaff7a75303beb14bc193bc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fdf8cd8bc4130e2dc500d67d9dbaedaf90009ee8eeaff7a75303beb14bc193bc"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fdf8cd8bc4130e2dc500d67d9dbaedaf90009ee8eeaff7a75303beb14bc193bc"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d7b47ff947789a9595b81a10f621731e5820dcf220243670bba01c973d538aa2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "17434a81ee30c5c606ed12a620c89f353059c39bdcef41b43e525ca9dee93cd5"
   end
 
   depends_on "node"
