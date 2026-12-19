@@ -67,7 +67,13 @@ class Sysdig < Formula
     resolves "https://github.com/draios/sysdig/pull/2176"
   end
 
+  deny_network_access!
+
   def install
+    # Disable container plugin which downloads prebuilt on Linux.
+    # Can use CMake option if https://github.com/draios/sysdig/pull/2191 is merged
+    inreplace "CMakeLists.txt", /^include\(container_plugin\)/, "# \\0"
+
     falco_prefix = libexec/"falcosecurity-libs"
 
     # Copied installation options from `falcosecurity-libs` formula
