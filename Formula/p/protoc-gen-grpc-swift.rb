@@ -4,6 +4,7 @@ class ProtocGenGrpcSwift < Formula
   url "https://github.com/grpc/grpc-swift-protobuf/archive/refs/tags/2.5.0.tar.gz"
   sha256 "dc6238a467fe3466477e6509773b0f8fe84a9f58dd97bc39f7fb082e3b222cf6"
   license "Apache-2.0"
+  revision 1
   version_scheme 1
   head "https://github.com/grpc/grpc-swift-protobuf.git", branch: "main"
 

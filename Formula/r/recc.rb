@@ -4,6 +4,7 @@ class Recc < Formula
   url "https://gitlab.com/BuildGrid/buildbox/buildbox/-/archive/1.4.37/buildbox-1.4.37.tar.gz"
   sha256 "aafd569070c50da24b8d64a04c63116e383a391a892d518d54e799985914ab6d"
   license "Apache-2.0"
+  revision 1
   head "https://gitlab.com/BuildGrid/buildbox/buildbox.git", branch: "master"
 
   bottle do

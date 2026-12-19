@@ -7,6 +7,7 @@ class SwiftProtobuf < Formula
       tag:      "1.44.0",
       revision: "d872f9c7082449ce9319f7c427afc411422be4de"
   license "Apache-2.0"
+  revision 1
   compatibility_version 1
   head "https://github.com/apple/swift-protobuf.git", branch: "main"
 
