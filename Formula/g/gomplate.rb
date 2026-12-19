@@ -12,12 +12,12 @@ class Gomplate < Formula
   end
 
   bottle do
-    manifest_sha256 "76d753046a8c24b46fee527ffa10ac21863717038ec28b08724539e1070faa3f"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "469f7426de4c5b5f4de93a728fd79a33ceaec11f22381504563b917088d5d3d9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0766cfce61b28c5ccfc5c907a566b352373e6a6131475eb01e571bb35c57bc2d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef039884459381444e30618ed32c9f3113aa4a2d3e03d5102c100ae42eb3ea28"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "796eb8ef0fdc3d4f14c29d90e4f823d430ff2cbff0134641478d4957989d7bf1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f105f054060cd1d8a9e5be2935adb7a60c9a32c57557548c1702f0e7df684a74"
+    manifest_sha256 "c172a463dd1790a12fd2cbff0cb576befa6487cbafbf6b1b2a347b322c74e464"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "408316f961e237ad607dbda1c1ee3145e2804397ee535f60e6bf5786ff037711"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "82ea906d1c17c6907efb372d4474579af05d44fbace724e1caa08d5c98355521"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "67afcf28149cd8f416923073e4570e346a86bc1fa37a2a4d668728247fff13da"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a14fa005dd4491f9e86920dd698e5bf18d00c2121d07aeef4a2f83cc3dbb7efc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "81edb584a96e66cfce3864d45b5cab158ec600dd29444419b88beeacd67ba145"
   end
 
   depends_on "go" => :build
