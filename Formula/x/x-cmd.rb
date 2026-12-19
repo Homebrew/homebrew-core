@@ -1,8 +1,8 @@
 class XCmd < Formula
   desc "Bootstrap 1000+ command-line tools in seconds"
   homepage "https://x-cmd.com"
-  url "https://github.com/x-cmd/x-cmd/archive/refs/tags/v0.10.15.tar.gz"
-  sha256 "a87fbd6fec2e2f6ce4a8991e035fffcaa01797c40328c2a8114fd61d8f977b66"
+  url "https://github.com/x-cmd/x-cmd/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "90f4160c07d938eff5c491d5453d10bc02148ef36186a1400f39ba1b3a725324"
   license all_of: ["Apache-2.0", "MIT", "BSD-3-Clause"]
   head "https://github.com/x-cmd/x-cmd.git", branch: "X"
 
