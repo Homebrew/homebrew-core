@@ -1,8 +1,8 @@
 class Salmon < Formula
   desc "Transcript-level quantification from RNA-seq reads"
   homepage "https://github.com/COMBINE-lab/salmon"
-  url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.13.0.tar.gz"
-  sha256 "735101f6091a0f61885d505a42fab5feb7922bff7882d0e0a62d960d4de54c40"
+  url "https://github.com/COMBINE-lab/salmon/archive/refs/tags/v2.14.0.tar.gz"
+  sha256 "a16d021ec33a3954a084414a55803df9b05943181f32e0cc4255d431f3fb69e2"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/COMBINE-lab/salmon.git", branch: "master"
