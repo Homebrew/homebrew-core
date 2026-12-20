@@ -1,17 +1,17 @@
 class Evince < Formula
   desc "GNOME document viewer"
   homepage "https://apps.gnome.org/Evince/"
-  url "https://download.gnome.org/sources/evince/48/evince-48.5.tar.xz"
-  sha256 "0c7aba9485d0b6fb9f3e0ee75be916544744dc2ed9d58a2f9936a2e0434ac4a6"
+  url "https://download.gnome.org/sources/evince/48/evince-48.6.tar.xz"
+  sha256 "94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "d877617a02760c4c9c01f98fcd759382ab95f2619c469b026fa706d3fc692bca"
-    sha256 arm64_golden_gate: "46463020ba0f562b6fe94d836fcf4a786e9e72661045ed80de2e5fb9d07310c2"
-    sha256 arm64_tahoe:       "b1d5f9ad6fab5f058ad3940b413441692af461bcdaf44dc541af04cd49a8d4be"
-    sha256 arm64_sequoia:     "6d0a8b81ffdab3b822401aae5f00437b800afe058e91c9622dd0551db59f8b14"
-    sha256 arm64_linux:       "3c361b443ce0f91ac9e53b80dfda98a92f952e24b32e1974f37670bd7c11dd51"
-    sha256 x86_64_linux:      "815096b5b4d0f14b68a76e8b00ae65a9609346b8ea3357db91cc3626f9ad653f"
+    manifest_sha256 "e3febe820a67a2517f0256bd7cb1b3e2b8e550ba9e373bf9b279c068ddba0046"
+    sha256 arm64_golden_gate: "85220e3bb5296a77bc6c5a7409d20385f6e5adbd6cb945694ef7758dc57b114d"
+    sha256 arm64_tahoe:       "2d526c6e97fea6dfe17f8034a18c0311612bf11d79a9abe4f28fbf0c9696af39"
+    sha256 arm64_sequoia:     "3817b4d41c5b8fe2d7c9c092aa2ebfb587ab2351843aab8ae3dcd786f1bfc82e"
+    sha256 arm64_linux:       "6420463fdaf22f4aaf176928b4d67e22649b780f2f8e28ca4eb5b9b3a13973ab"
+    sha256 x86_64_linux:      "f27194fa67d2850914b6a6409e945654e02c6ce81508764af5a629a603b911ff"
   end
 
   depends_on "desktop-file-utils" => :build # for update-desktop-database
@@ -48,6 +48,14 @@ class Evince < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Fix test build outside glibc
+  patch do
+    url "https://gitlab.gnome.org/GNOME/evince/-/commit/ab0a03ea9cf9c1a9fcb951685fd37cd4e1a666bd.diff"
+    sha256 "33db05f7fdc361fcec1db65dff339f2dfddbbaa7d4b484e796f6b1bafab8e18a"
+    type :cherry_pick
+    resolves "https://gitlab.gnome.org/GNOME/evince/-/merge_requests/891"
   end
 
   deny_network_access!
