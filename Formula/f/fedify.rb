@@ -1,14 +1,14 @@
 class Fedify < Formula
   desc "CLI toolchain for Fedify"
   homepage "https://fedify.dev/cli"
-  url "https://registry.npmjs.org/@fedify/cli/-/cli-2.4.6.tgz"
-  sha256 "4ebc535523b48ae964f017fece11eb6b921b15c4aa790841bafaac1bbae30181"
+  url "https://registry.npmjs.org/@fedify/cli/-/cli-2.4.7.tgz"
+  sha256 "6196f26bad7502be8579baa6dc9891f8e1117d394129a7139b67bd80179dcb31"
   license "MIT"
   head "https://github.com/fedify-dev/fedify.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7e35c9cbe392dead45bb424ad17713f11ef420dc4ac7832f46c2ea6f52d40d02"
-    sha256 cellar: :any_skip_relocation, all: "8eee8edc7f404afffc540db759531ab35e84144298b80c4be931488ff8342005"
+    manifest_sha256 "d1911f8a13a39f75269fcdf0b7dae2680b2337c0aa84ea1f91a7b8f01800e166"
+    sha256 cellar: :any_skip_relocation, all: "1aa2e0d112fdfe6f98817306afe63edb8304a7c0e19d82ca708c85f39fe1572c"
   end
 
   depends_on "node"
