@@ -1,9 +1,9 @@
 class Libopenmpt < Formula
   desc "Software library to decode tracked music files"
   homepage "https://lib.openmpt.org/libopenmpt/"
-  url "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz"
-  version "0.8.10"
-  sha256 "976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2"
+  url "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.11+release.autotools.tar.gz"
+  version "0.8.11"
+  sha256 "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
   license "BSD-3-Clause"
   compatibility_version 1
 
