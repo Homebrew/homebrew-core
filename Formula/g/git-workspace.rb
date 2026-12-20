@@ -4,6 +4,7 @@ class GitWorkspace < Formula
   url "https://github.com/orf/git-workspace/archive/refs/tags/v1.11.0.tar.gz"
   sha256 "e2cf64219d6235a587448bef093224ceccc144697e2e3ebad2380236f2373404"
   license "MIT"
+  revision 1
   head "https://github.com/orf/git-workspace.git", branch: "master"
 
   no_autobump! because: :bumped_by_upstream
@@ -22,6 +23,14 @@ class GitWorkspace < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "libgit2"
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/orf/git-workspace/commit/3db071f07acdb74eb48627d8e184e1e304c6bfe7.patch?full_index=1"
+    sha256 "966924dd686be1502c490844c6f08b794c6eaccf400eaa48e1504ffeee6d0e8f"
+    type :unofficial
+    resolves "https://github.com/orf/git-workspace/pull/464"
+  end
 
   allow_network_access! :test
 
@@ -48,7 +57,7 @@ class GitWorkspace < Formula
     assert_match "Error fetching repositories from Github user/org foo", output
 
     linked_libraries = [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
     ]
     linked_libraries.each do |library|
       assert Utils.binary_linked_to_library?(bin/"git-workspace", library),
