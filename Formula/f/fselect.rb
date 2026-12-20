@@ -4,6 +4,7 @@ class Fselect < Formula
   url "https://github.com/jhspetersson/fselect/archive/refs/tags/0.10.5.tar.gz"
   sha256 "6bce95ce28acbba074c36911d176c0a38b6799010653afa1abc35084bad642b0"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
 
   bottle do
     manifest_sha256 "db78f917d6c6d828fde8e0af72a31aa2d10f75fdb0877957cedf241b33260a9d"
@@ -17,10 +18,17 @@ class Fselect < Formula
   depends_on "cmake" => :build # for libz-ng-sys
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-
   depends_on "libgit2"
 
   uses_from_macos "bzip2"
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/jhspetersson/fselect/commit/b3f7834deb61eec92a811a9ff73646097df467d9.patch?full_index=1"
+    sha256 "97a161275b44198f8c76640e41da67f3b884e6761770d8fdb89c1d7509086504"
+    type :unofficial
+    resolves "https://github.com/jhspetersson/fselect/pull/188"
+  end
 
   deny_network_access!
 
@@ -42,7 +50,7 @@ class Fselect < Formula
     assert_match "test.txt", shell_output(cmd).chomp
 
     linked_libraries = [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
     ]
     linked_libraries.each do |library|
       assert Utils.binary_linked_to_library?(bin/"fselect", library),
