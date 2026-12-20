@@ -3,17 +3,17 @@ class PydanticAiPax < Formula
 
   desc "Capability-aware terminal client for Pydantic AI agents"
   homepage "https://pydantic.dev/docs/ai/pax/"
-  url "https://files.pythonhosted.org/packages/22/5d/b91eba08d519bf3b15b077853d5bb2d35660059da59df554fd4505f04eac/pydantic_ai_pax-0.82.0.tar.gz"
-  sha256 "83db5365b332eca3e2be7f764954bfb6a4c327338bacb6e0ef924fdf55518ac6"
+  url "https://files.pythonhosted.org/packages/e4/00/89ca6a1e337ad50c33c560fc1f921a03c5ad8db384959f03d063bd7326fb/pydantic_ai_pax-0.83.0.tar.gz"
+  sha256 "86151f56e79302164135dac59c034d463824cfd743339f6793a7a8373ed29a4a"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7a78f24fa9fd8511b349331903e2ea33a56229ca702658c1af328a1c0c1dc2a7"
-    sha256 cellar: :any, arm64_golden_gate: "992fa2e658c6d7fcceff1f14ff1a31cc692f879b320899af0371fedc203a1b2a"
-    sha256 cellar: :any, arm64_tahoe:       "cc13d3da8e95e42f247a39be53f5a87937f6fdbd84444781875fbc1f3dc26196"
-    sha256 cellar: :any, arm64_sequoia:     "8e393663d40bf96e02f786f25db7e7ce58bce3848473005ca580bd9f9f501f8e"
-    sha256 cellar: :any, arm64_linux:       "2065ab77c39ea1b258bea55c044a339744833bb8d86c854af50245f3e2a4915d"
-    sha256 cellar: :any, x86_64_linux:      "ecd9d92906e918e54a0ecf8b45422c98b1efac8d1bbdf26b0ec791505a459f62"
+    manifest_sha256 "630a2ef856a27514bbd188d1c19b2861fb9405561b30104747f000392a7674c7"
+    sha256 cellar: :any, arm64_golden_gate: "b25bd964a3010cc8698532aa9af10bdde91c8cb3b28c6fa73283d0fc420e77d8"
+    sha256 cellar: :any, arm64_tahoe:       "de2ae78668a6da0894a19a7f6dd1a7e35a6407f3d1c6ef65699d981e055e66ca"
+    sha256 cellar: :any, arm64_sequoia:     "a56fb557025a32f5931575f971b9c2f8f3e8b39d3bc0abfa23bcb0aa64292a90"
+    sha256 cellar: :any, arm64_linux:       "773aed72bd5835dd32c411e51a172f50fff051357451113f9b17eb6eeba40f7a"
+    sha256 cellar: :any, x86_64_linux:      "8d16972f0a9a8c9ca5134f08fea22b3d1dd176d20f27a257e7c0fd40fb995f2d"
   end
 
   depends_on "pkgconf" => :build
@@ -50,8 +50,8 @@ class PydanticAiPax < Formula
   end
 
   resource "anthropic" do
-    url "https://files.pythonhosted.org/packages/e6/44/5c48d9632b65c716ad35d096a079766c2a3729cb5021f6cfdcc0276ae2c5/anthropic-2.22.0.tar.gz"
-    sha256 "333df25d6a10e8aae62fd132ebe2571b2eba141cd13d451c588e2743d60031c4"
+    url "https://files.pythonhosted.org/packages/75/79/886272fc4da24d48df64ffd6129f7ccddc8cfdfc764c297dd39def47621e/anthropic-2.23.0.tar.gz"
+    sha256 "20ef5763f40b12ac1410716ae5f834c0db7c9b56bbc3308261943cdd7badbac4"
   end
 
   resource "anyio" do
@@ -125,8 +125,8 @@ class PydanticAiPax < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/de/dd/09a609d780b34e6d4350036f00422574139c3f242bba8436affae96d3f87/fastapi-0.168.1.tar.gz"
-    sha256 "d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28"
+    url "https://files.pythonhosted.org/packages/10/90/26e35edac22d795c259f9c54dc97c28a08b53ec03c35225bfc5426974341/fastapi-0.168.3.tar.gz"
+    sha256 "cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"
   end
 
   resource "fastmcp-slim" do
@@ -145,8 +145,8 @@ class PydanticAiPax < Formula
   end
 
   resource "google-genai" do
-    url "https://files.pythonhosted.org/packages/0b/8c/c66b2735e6a7c4239a5adddd37382381e6b63feb4592d044c6e7b192296c/google_genai-3.11.1.tar.gz"
-    sha256 "b6f9e516e0ac2bc180dc9c9f20b34e270c0ebb7e9cde5fadb7f19ebb9f6efaa4"
+    url "https://files.pythonhosted.org/packages/8c/47/e6300a3eacb9fe8bae0e275f588feeee9437975e6287e6cc3443a8c1b95b/google_genai-3.12.0.tar.gz"
+    sha256 "e233c0abebb06674a3f6f93ba1c98c6886f98b515e68b254a3f5a7d71962dd78"
   end
 
   resource "googleapis-common-protos" do
@@ -210,8 +210,8 @@ class PydanticAiPax < Formula
   end
 
   resource "jiter" do
-    url "https://files.pythonhosted.org/packages/14/74/186d547d973ce15dab68d6cc895ce581242ad398b1565db56e5d317d593f/jiter-0.20.1.tar.gz"
-    sha256 "948631fbd1bd964a076dc39d6356bc6effb2b274c9f8b9ea214bb9040d6d2513"
+    url "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz"
+    sha256 "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8"
   end
 
   resource "joserfc" do
@@ -260,13 +260,13 @@ class PydanticAiPax < Formula
   end
 
   resource "mcp" do
-    url "https://files.pythonhosted.org/packages/9d/8d/e0d339616f4810e9051d4aba6887afab289ab1f81875fe908b606cdfd0e3/mcp-2.3.0.tar.gz"
-    sha256 "8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"
+    url "https://files.pythonhosted.org/packages/41/05/35f6937746fb272bafd1b0b2cabf497babadfec71c3e6bbbff812aa387a0/mcp-2.4.0.tar.gz"
+    sha256 "d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"
   end
 
   resource "mcp-types" do
-    url "https://files.pythonhosted.org/packages/9e/2d/7c251e34207f6c51000312fc8839111ac45cfe02023f90b44e7f1051dd8e/mcp_types-2.3.0.tar.gz"
-    sha256 "d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362"
+    url "https://files.pythonhosted.org/packages/f1/25/ece32408c8088058c25293bf89f440b94365a235cff0fd826470eaad782d/mcp_types-2.4.0.tar.gz"
+    sha256 "e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53"
   end
 
   resource "mdurl" do
@@ -280,8 +280,8 @@ class PydanticAiPax < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/fc/8c/43aed2d4019381d47a60e2a1ffac93ba8874a7f4be55ea085e89cb48ff32/openai-3.72.0.tar.gz"
-    sha256 "f61827ddd51b8bbbe9f889633630f26a0faad93cd3e1aeac6db43578b53d68dd"
+    url "https://files.pythonhosted.org/packages/a8/82/f4d18754e319b8624270c2203045458900114e8f5c552339c3bb86ed9b88/openai-3.74.1.tar.gz"
+    sha256 "d929e767ec9f855e329778ec1d2b10e6620808d7abe2665a70612ce3c33f63ba"
   end
 
   resource "opentelemetry-api" do
@@ -345,8 +345,8 @@ class PydanticAiPax < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
-    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "prompt-toolkit" do
@@ -355,8 +355,8 @@ class PydanticAiPax < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
-    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
+    url "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz"
+    sha256 "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
   end
 
   resource "py-key-value-aio" do
@@ -375,18 +375,18 @@ class PydanticAiPax < Formula
   end
 
   resource "pydantic-ai-harness" do
-    url "https://files.pythonhosted.org/packages/c3/7c/86551bb5601aa29ed7cabe2fd4f955967cb30d952b80c956c6b6f64fc0af/pydantic_ai_harness-0.82.0.tar.gz"
-    sha256 "e13acbb58d58815fcc78e3745f8864f703780e20a6428ef02026451ab4577944"
+    url "https://files.pythonhosted.org/packages/75/25/5debeee831913869ed4a9056642760281c30a0bccdce6f136009015b6700/pydantic_ai_harness-0.83.0.tar.gz"
+    sha256 "bcb628d0c54148dcdb9090bac24b8b1e54722018026d005d97651ffe6bac29f2"
   end
 
   resource "pydantic-ai-slim" do
-    url "https://files.pythonhosted.org/packages/c7/7e/dd7b065fd90fd1bf3c2a5a3be1657dfdddadc7dc7822f7ca6eeddff49d09/pydantic_ai_slim-2.82.0.tar.gz"
-    sha256 "be9bc7c12e41fdd7c80e3f2fe97de7a6c808c6d9e8bb4550635f933d1e80a878"
+    url "https://files.pythonhosted.org/packages/18/5e/d84f990932f17de1b48cdcd7e1b4d566716c93ed76f15e02cf09e898fd47/pydantic_ai_slim-2.83.0.tar.gz"
+    sha256 "1ac106db75a500866026c955f901ea35bf7991dedb3b19b2569ea52f87afa45a"
   end
 
   resource "pydantic-graph" do
-    url "https://files.pythonhosted.org/packages/2b/47/8d7d966bf91a081040929e628d4d81738eba392c3ee036ec668d5829ba2f/pydantic_graph-2.82.0.tar.gz"
-    sha256 "6da1233719e07bb2c37f522a3602cc5524d6c7f88d9b4e451b769ece475a8204"
+    url "https://files.pythonhosted.org/packages/e4/2a/8cf86abc1920beab7cec62523e15f497f9670c3cff16f12f3b1e1422f78f/pydantic_graph-2.83.0.tar.gz"
+    sha256 "0c1fa816466010dd34088fcc3cb9196b57ee4b4ce30812acf70a189a82eeb316"
   end
 
   resource "pydantic-monty" do
@@ -430,8 +430,8 @@ class PydanticAiPax < Formula
   end
 
   resource "python-multipart" do
-    url "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz"
-    sha256 "b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"
+    url "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+    sha256 "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"
   end
 
   resource "pyyaml" do
@@ -445,8 +445,8 @@ class PydanticAiPax < Formula
   end
 
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz"
-    sha256 "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
+    url "https://files.pythonhosted.org/packages/d9/ba/c90ca0c8ab62bd547a9d200c2402c19147c2247f5deb4e21701474398be0/regex-2026.12.19.tar.gz"
+    sha256 "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
   end
 
   resource "requests" do
@@ -475,8 +475,8 @@ class PydanticAiPax < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
   end
 
   resource "tenacity" do
