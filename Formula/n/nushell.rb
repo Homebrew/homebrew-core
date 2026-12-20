@@ -1,8 +1,8 @@
 class Nushell < Formula
   desc "Modern shell for the GitHub era"
   homepage "https://www.nushell.sh"
-  url "https://github.com/nushell/nushell/archive/refs/tags/0.117.0.tar.gz"
-  sha256 "ccb5640f8f88b48787c946daf87a349972b939c2edbc5a3b4ca6fc0921bddd6b"
+  url "https://github.com/nushell/nushell/archive/refs/tags/0.118.0.tar.gz"
+  sha256 "0f9513a044e75503b6b34302f12812886d95d260febd4e0c2bbff0060bfb544b"
   license "MIT"
   head "https://github.com/nushell/nushell.git", branch: "main"
 
