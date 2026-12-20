@@ -5,6 +5,7 @@ class Licensed < Formula
       tag:      "v5.1.0",
       revision: "5cefad36349e5798ab0e4e33551907ff999ccbaa"
   license "MIT"
+  revision 1
 
   bottle do
     rebuild 2
@@ -20,7 +21,7 @@ class Licensed < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "ruby"
 
   uses_from_macos "libxml2"
