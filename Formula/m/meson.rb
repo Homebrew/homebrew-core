@@ -1,10 +1,9 @@
 class Meson < Formula
   desc "Fast and user friendly build system"
   homepage "https://mesonbuild.com/"
-  url "https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz"
-  sha256 "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743"
+  url "https://github.com/mesonbuild/meson/releases/download/1.13.0/meson-1.13.0.tar.gz"
+  sha256 "9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
