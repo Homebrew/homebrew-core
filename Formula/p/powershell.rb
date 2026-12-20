@@ -5,6 +5,7 @@ class Powershell < Formula
       tag:      "v7.7.1",
       revision: "abbce1456961d285e94183bc2e0a243a5cf3fa79"
   license "MIT"
+  revision 1
 
   livecheck do
     url :stable
@@ -21,6 +22,15 @@ class Powershell < Formula
   end
 
   depends_on "dotnet"
+
+  # Backport System.Net.Http.WinHttpHandler 11.0.1 bump from
+  # https://github.com/PowerShell/PowerShell/commit/7875353be05ac2f6538c0283b017a6e801cb7e6f
+  # Remove in v7.7.2: https://github.com/PowerShell/PowerShell/issues/28637
+  patch do
+    file "Patches/powershell/GHSA-8965-ccpx-x224.patch"
+    type :backport
+    resolves "GHSA-8965-ccpx-x224"
+  end
 
   def install
     dotnet = dep("dotnet").to_formula
