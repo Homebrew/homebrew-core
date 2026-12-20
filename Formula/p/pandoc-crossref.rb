@@ -1,20 +1,18 @@
 class PandocCrossref < Formula
   desc "Pandoc filter for numbering and cross-referencing"
   homepage "https://lierdakil.github.io/pandoc-crossref/"
-  url "https://github.com/lierdakil/pandoc-crossref/archive/refs/tags/v0.3.26b.tar.gz"
-  version "0.3.26b"
-  sha256 "c4f3cba662ab5e66a0f3081ac88ecc03b4eda9e2319a4afda1a77fae20392b47"
+  url "https://github.com/lierdakil/pandoc-crossref/archive/refs/tags/v0.3.27.tar.gz"
+  sha256 "86ced57b55af7926f2a1dc818edf94b17ca4c32031df596392512151cb671fc5"
   license "GPL-2.0-or-later"
-  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "c37d05384cce25b7e902dff670735a32d64b275a1801f973c67daa58236e45f8"
-    sha256 cellar: :any, arm64_golden_gate: "6d374f4d785839a54fe5e81daa18dd1d73e99fd41206ff4a1f7a1d4f617b4803"
-    sha256 cellar: :any, arm64_tahoe:       "ede93a83c11cb83bd7229a848a67ac7339f4f81052571063bb5d80874638f511"
-    sha256 cellar: :any, arm64_sequoia:     "7e8f9e26605484b7a0b88e4f95b027f917929baab0471a4e3ded6211d26a08ce"
-    sha256 cellar: :any, arm64_linux:       "d6e415681fb6f2377048e8936e74989828cdebe840aec4bfd19c74fe50a3f260"
-    sha256 cellar: :any, x86_64_linux:      "29e5d44f437f4fbc05117cc4ffea523e96109d3b52481f4e9cbff0e273804dcf"
+    manifest_sha256 "38ea0f665a0cafc2b247685d1f8e8590db52888faa956623571faad93ead501b"
+    sha256 cellar: :any, arm64_golden_gate: "e17b38cbfd52c47c710e5e98d354111bd0b565016e600011084c4171863741bc"
+    sha256 cellar: :any, arm64_tahoe:       "79fa28f841c0083222eb25d115c81faf814dba9ee2b431aaad11ef70e013d1d2"
+    sha256 cellar: :any, arm64_sequoia:     "be3f3bc83257d6f165643dbe1fca705550806186d79b4e6465c830a4001a7862"
+    sha256 cellar: :any, arm64_linux:       "447be58969835e5f71d78e991b1b454083d229cdccad37d4881bad36b1a40e74"
+    sha256 cellar: :any, x86_64_linux:      "9403fc8e94898722dfc3b50c6fa9e11bc5449c4d80994385572f8897e56fcf27"
   end
 
   depends_on "cabal-install" => :build
@@ -27,14 +25,6 @@ class PandocCrossref < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # Support pandoc 3.15
-  patch do
-    url "https://github.com/lierdakil/pandoc-crossref/commit/4f431d2578a8b7cba649d6bdc00ede6ad040ebe0.patch?full_index=1"
-    sha256 "43d8e5d791bdecf5b309e89b00812a954cb644cbb1835de1d4584048be20890b"
-    type :unofficial
-    resolves "https://github.com/lierdakil/pandoc-crossref/pull/522"
   end
 
   deny_network_access!
