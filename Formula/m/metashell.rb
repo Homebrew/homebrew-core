@@ -17,6 +17,11 @@ class Metashell < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "559e19b799f8f41040ba4a770086dccc2dbbb69f72093bf0839fff94066a274b"
   end
 
+  # Last release on 2023-08-06 and no upstream response to issues.
+  # Installs on deprecation were "2 (30 days), 2 (90 days), 30 (365 days)"
+  deprecate! date: "2026-12-19", because: :unsupported
+  disable! date: "2027-06-19", because: :unsupported
+
   depends_on "cmake" => :build
   depends_on "zstd"
 
@@ -45,9 +50,16 @@ class Metashell < Formula
     resolves "https://github.com/metashell/metashell/pull/306"
   end
 
+  deny_network_access!
+
   def install
     # remove -msse4.1 if unsupported, issue ref: https://github.com/metashell/metashell/issues/305
     inreplace "3rd/boost/atomic/CMakeLists.txt", /\btarget_compile_options.*-msse4/, "#\\0" if Hardware::CPU.arm?
+
+    # Workaround for recent CMake
+    inreplace "3rd/templight/clang/tools/templight/CMakeLists.txt",
+              "install(SCRIPT templight_symlink.cmake ",
+              "install(SCRIPT templight_symlink.cmake) # "
 
     # Build internal Clang
     system "cmake", "-S", "3rd/templight/llvm",
