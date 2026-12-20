@@ -3,8 +3,8 @@ class Mycli < Formula
 
   desc "CLI for MySQL with auto-completion and syntax highlighting"
   homepage "https://www.mycli.net/"
-  url "https://files.pythonhosted.org/packages/d8/43/c0633cb8a51f55ffed152313b34fedeb49428fe86a80572f50929adf7178/mycli-2.33.2.tar.gz"
-  sha256 "3cd01a3374d0e1e48f683d831ce473a1dbecca81f7c874a995a1a380ae59de16"
+  url "https://files.pythonhosted.org/packages/a1/81/12ddaa86243192d4d5fa73fb27d8963337255eaa7816a780b31fdf3e387a/mycli-2.33.3.tar.gz"
+  sha256 "b2d8d8e778520647c22b60123f1691b05fb9581526127f03730c45c5091f4dd9"
   license "BSD-3-Clause"
 
   bottle do
@@ -127,8 +127,8 @@ class Mycli < Formula
   end
 
   resource "jiter" do
-    url "https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz"
-    sha256 "ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195"
+    url "https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz"
+    sha256 "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8"
   end
 
   resource "jsonschema" do
@@ -167,8 +167,8 @@ class Mycli < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/a8/77/d50158769fc3c645b55c50c9eb9d35e958b3fe13f1869ccf5144dcc5ad86/openai-3.68.0.tar.gz"
-    sha256 "a04a68c6806814da43fef48d889533437f7407b0ac676444447604b6032e006a"
+    url "https://files.pythonhosted.org/packages/a8/82/f4d18754e319b8624270c2203045458900114e8f5c552339c3bb86ed9b88/openai-3.74.1.tar.gz"
+    sha256 "d929e767ec9f855e329778ec1d2b10e6620808d7abe2665a70612ce3c33f63ba"
   end
 
   resource "packaging" do
@@ -201,11 +201,6 @@ class Mycli < Formula
     sha256 "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
   end
 
-  resource "pycryptodomex" do
-    url "https://files.pythonhosted.org/packages/f3/c2/f5855412372e47d635599a97c00cfcf9fc40accac9436a11bf9ded19f859/pycryptodomex-3.24.2.tar.gz"
-    sha256 "e4dbc29e2575365d15e272f769329106277649aea081e2119cf43d66950f8f8f"
-  end
-
   resource "pygments" do
     url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
     sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
@@ -232,8 +227,8 @@ class Mycli < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "rapidfuzz" do
@@ -277,8 +272,8 @@ class Mycli < Formula
   end
 
   resource "sqlite-utils" do
-    url "https://files.pythonhosted.org/packages/ee/8b/0a7883f71406b9b52183159c11de629f540c8dae8a0ce56f39fc6c7796ce/sqlite_utils-4.3.tar.gz"
-    sha256 "2a53f1d7942c5cc7d8cc4d1cc75007d348c9741e3f86aee757f2bc095c97c92c"
+    url "https://files.pythonhosted.org/packages/00/92/f6d3f6878463ec5994836c43f4475d5b7c4959c1070c9cde018facdc0783/sqlite_utils-4.4.tar.gz"
+    sha256 "4c62aae2e8d491080157172dbb3cb57988d7b547f3b1a8be4b72bb646af9c2fa"
   end
 
   resource "sqlparse" do
