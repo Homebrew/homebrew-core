@@ -1,28 +1,27 @@
 class Rubyfmt < Formula
   desc "Ruby autoformatter"
-  homepage "https://github.com/fables-tales/rubyfmt"
-  url "https://github.com/fables-tales/rubyfmt/archive/refs/tags/v0.14.1.tar.gz"
-  sha256 "e008e4ae58680ea884c525eda0df6f70f4e8629182f0808835cb4666114e3de9"
+  homepage "https://forge.external.talenet.org/fable/rubyfmt"
+  url "https://forge.external.talenet.org/fable/rubyfmt/archive/v0.15.0.tar.gz"
+  sha256 "461bd404269e319966d92f0d4e11d93430e0ca2175f61551263e958bac50659d"
   license "MIT"
-  head "https://github.com/fables-tales/rubyfmt.git", branch: "trunk"
+  head "https://forge.external.talenet.org/fable/rubyfmt.git", branch: "trunk"
 
-  # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
-  # labeled as "pre-release" on GitHub before the version is released, so it's
-  # necessary to use the `GithubLatest` strategy.
+  # Upstream pushes version tags before the corresponding release is published
+  # and also creates pre-releases with tags like `v1.2.3-4`, so we check the
+  # release that the "latest" URL redirects to.
   livecheck do
-    url :stable
-    strategy :github_latest
+    url "https://forge.external.talenet.org/fable/rubyfmt/releases/latest"
+    regex(%r{/releases/tag/v?(\d+(?:\.\d+)+)$}i)
+    strategy :header_match
   end
 
   bottle do
-    manifest_sha256 "38f7dce4a0e8a6b8cfe90d0d1e1e2d9012cdec1b0af2496c03e5649b987f88f8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "900a9e8c743d0c1bccf9f369d1eb1904e76caefd319df4a1596232e365060ec6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c196e389362aa426bac9f7b0c6edf06969eef6ffdc3a477b7671e24a05b98ef9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bed4c85a6140b97fbb79e66e7cbc45361e6588b33ee3f3f943ad229a0d1a115f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b409976d32163aae6e6154aa68b36c60ed32c89196c1258bca268382cfc965bd"
-    sha256 cellar: :any_skip_relocation, sonoma:            "b886bb251833b6833016d78d916565c4e30684fd5713e828dd555099192f9693"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "59b08255cd21a49004288761f58550f6f75986af8938ea9af2b838eb1b97fec4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "46d538b0853be653e8c0f789d768a667b58a627fec9809ee4010de3cd71d15ff"
+    manifest_sha256 "f54e4b04ef1d497982abe9105a5fdc1f84901acba79c7afb565dfc0486f120aa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ed73ee0876faa0f21e7e5a04107f3337d43817b8e331778def870ab38cd5bc5f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2805da573d5f50dd7ee538a88e757c59b7546245b2b040548c644fb406e0e366"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d7b1f1f214f703c90bfd132bb90135a68546ab13b727c31e3981b35d454c68f1"
+    sha256 cellar: :any,                 arm64_linux:       "cfac2aeeba5417a5038e0069e0e791be8653b28c4a63e1e1795249da60171847"
+    sha256 cellar: :any,                 x86_64_linux:      "863e40a8ec2635f021f6d1980fd7ceb643bdfe0cf7279459aaea49da7428a42f"
   end
 
   depends_on "rust" => :build
