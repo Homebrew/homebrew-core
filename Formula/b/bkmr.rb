@@ -1,8 +1,8 @@
 class Bkmr < Formula
   desc "Unified CLI Tool for Bookmark, Snippet, and Knowledge Management"
   homepage "https://github.com/sysid/bkmr"
-  url "https://github.com/sysid/bkmr/archive/refs/tags/v8.11.4.tar.gz"
-  sha256 "f5d3af5558531e5de8f7c100ab14f75e340315553774ee5ef9e2161de4a4e2da"
+  url "https://github.com/sysid/bkmr/archive/refs/tags/v8.12.0.tar.gz"
+  sha256 "85ba1a3491df8b04b1d61627f84fb207e08138db6d95ef0a9517d4ef0608e1f2"
   license "BSD-3-Clause"
   head "https://github.com/sysid/bkmr.git", branch: "main"
 
