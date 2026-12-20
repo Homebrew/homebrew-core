@@ -68,6 +68,8 @@ class LlvmAT18 < Formula
     resolves "https://github.com/llvm/llvm-project/pull/222721"
   end
 
+  deny_network_access!
+
   def install
     # The clang bindings need a little help finding our libclang.
     inreplace "clang/bindings/python/clang/cindex.py",
