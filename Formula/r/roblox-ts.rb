@@ -12,9 +12,19 @@ class RobloxTs < Formula
 
   depends_on "node"
 
+  deny_network_access!
+
+  def fetch
+    system "npm", "install", *std_npm_args(prefix: Dir.mktmpdir)
+  end
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
+
+    # Remove optional fsevents to make an all bottle.
+    # This was default when scripts were run due to `node-gyp rebuild` failing
+    rm_r libexec/"lib/node_modules/roblox-ts/node_modules/fsevents" if OS.mac?
   end
 
   test do
