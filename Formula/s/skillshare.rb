@@ -7,12 +7,12 @@ class Skillshare < Formula
   head "https://github.com/runkids/skillshare.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1e2e525039fb397ab704af66ceb933689e9f58f910ee203e5f04b973ade57621"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b034342a1c261497025ccb7ac274690c3b769514816d6fdb2b5a830a920fc9b1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b034342a1c261497025ccb7ac274690c3b769514816d6fdb2b5a830a920fc9b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b034342a1c261497025ccb7ac274690c3b769514816d6fdb2b5a830a920fc9b1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a55d8127714326439a68931a3b096568a97c5b8b18169d054213077c7d196beb"
-    sha256 cellar: :any,                 x86_64_linux:      "ba7a17308351faa438ce6c534b309d497cf395cc65af5b3d672be31ee9910e41"
+    manifest_sha256 "e762fbe53a45d3c664800f480f8bb360a8c10b3ad4bfd34907fba92a5b20106e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "982da1436074de0a33bc9b8adb7accf09f551d207e4731e9b87bcac7e700cebb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "982da1436074de0a33bc9b8adb7accf09f551d207e4731e9b87bcac7e700cebb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "982da1436074de0a33bc9b8adb7accf09f551d207e4731e9b87bcac7e700cebb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "22a9d7766de6a6cc3fbeedd888baa7f9069d865916870de3f55b3a093c6497ff"
+    sha256 cellar: :any,                 x86_64_linux:      "220e21e49228c8555c2ffd675644faa18bebfb6fc1b1c2c8c86605045124a459"
   end
 
   depends_on "go" => :build
