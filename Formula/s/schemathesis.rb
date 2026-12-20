@@ -3,17 +3,17 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/ca/7f/5471321e584d6c64fb86cebc6fb3d1252d788bac3dba5dcecfadd3ae85f3/schemathesis-4.36.3.tar.gz"
-  sha256 "b8c1d93134c2e85393c40154038add6779a12a7732dd4cda8225fd42503fa7cb"
+  url "https://files.pythonhosted.org/packages/65/64/5ac1d41891131632c9aa212c50d13445016c7f07cbf1c676cca230847b4d/schemathesis-4.36.4.tar.gz"
+  sha256 "ebebc30ae5c51868ecbd2ceaa36e620543722732316629d7e065c8fc67101624"
   license "MIT"
 
   bottle do
-    manifest_sha256 "bf3a89b0bbf941d1eee336301c11924f31ae022fb6e17be8739394515d099e77"
-    sha256 cellar: :any, arm64_golden_gate: "cf9d70923e88945af51c25cf439ea011875a96f0c5b007ff098d3bdd86958391"
-    sha256 cellar: :any, arm64_tahoe:       "f5807d1fc48fc6e6c135c31afc5a57e7051b517378c0dc5d2c83380ae66e1d6c"
-    sha256 cellar: :any, arm64_sequoia:     "68e9c5d6279fe725044239b6ae041ea5eb98097e63a1d79dec77815bcd1e929c"
-    sha256 cellar: :any, arm64_linux:       "ec0c4348dc38a08a0434a7577c850ea155c6fa1f8d0229f6c8a1ed4280953c64"
-    sha256 cellar: :any, x86_64_linux:      "d9d5d964b4a656f6b337c9d3b8eaddfb98039026e169bbde66741fde670b724d"
+    manifest_sha256 "5058c6737c1c1e712ae552a36c2905fbcecf2e4dbd2e8902bc515bc3af4f8382"
+    sha256 cellar: :any, arm64_golden_gate: "854b4c0c9f39d2875fdac3ea0c90f74200e95ce48295bb4aeca6fd45c4e9dd52"
+    sha256 cellar: :any, arm64_tahoe:       "833962bc4908b36cc341ec0f32b722f5857215d9dc93ad15d40d9eb4abcc304b"
+    sha256 cellar: :any, arm64_sequoia:     "005899aaaf992b66ed66fe28b55d1306070b441ca86bfec7bbc85fea3a5c539a"
+    sha256 cellar: :any, arm64_linux:       "a5a3d49b07fd96cdc66f40e02d8d02f530d57ba35596bd287f8d454478a79ad8"
+    sha256 cellar: :any, x86_64_linux:      "be8bfb229a3f84ce31003566521289c16a82fede47b3700f38ce327365fba2a0"
   end
 
   depends_on "rust" => :build # for jsonschema-rs
