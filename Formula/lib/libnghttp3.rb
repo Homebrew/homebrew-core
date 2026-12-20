@@ -1,20 +1,20 @@
 class Libnghttp3 < Formula
   desc "HTTP/3 library written in C"
   homepage "https://nghttp2.org/nghttp3/"
-  url "https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.xz"
-  mirror "http://fresh-center.net/linux/www/nghttp3-1.19.0.tar.xz"
-  sha256 "228e17f5cc3d4de7bfced9912bd09de30e7f45741cc47503cf88d3fa9209e155"
+  url "https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.xz"
+  mirror "http://fresh-center.net/linux/www/nghttp3-1.20.0.tar.xz"
+  sha256 "f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ngtcp2/nghttp3.git", branch: "main"
 
   bottle do
-    manifest_sha256 "27056c91dea2df4c9a35b45b13421a2724f8ace8d084ce8f2007b775aea7eb05"
-    sha256 cellar: :any, arm64_golden_gate: "4aa61da9837c8773e8548bac1f6956446eb5babb5efa70ec02d3955cf7713f43"
-    sha256 cellar: :any, arm64_tahoe:       "4d4260baf29ed38e74806c0e66a31e98af6e7afe4d66e0e9d29692d265751141"
-    sha256 cellar: :any, arm64_sequoia:     "a7e6e8dadb7a218166d75d2849a7afec01588e27fb53fb18f11d3fce7f1ec853"
-    sha256 cellar: :any, arm64_linux:       "3d5d1255df1065b9d1dd2f6cc5f45bf794181f263a83b976d12d70df27231255"
-    sha256 cellar: :any, x86_64_linux:      "a824afb5435ebc4fa4133b95adef827bcda9307455def65e56e88f81daab635c"
+    manifest_sha256 "126df2732f7f993f8a3d456f77a420335458ce1050695b7ea01ae9429ee6c6ca"
+    sha256 cellar: :any, arm64_golden_gate: "ef9861a8c5f4cbe11c0d4b876c3d73bcbffd2a65f2f253eea80f3c9bd9a30a37"
+    sha256 cellar: :any, arm64_tahoe:       "d5c366afdfb08dcd5566a5b041aa1ecf7899562623c61abc6c962099332995f8"
+    sha256 cellar: :any, arm64_sequoia:     "f2fe70154545c6324dcc2b42b6ae0247a63158b4fd0b66f05dd7f2a5d7deb33c"
+    sha256 cellar: :any, arm64_linux:       "778b4892d480fe988ef3c7b44a78ccbb643962db2bb0b5fbc54346585bdbfe8e"
+    sha256 cellar: :any, x86_64_linux:      "259548fdbdea17d92c3ef449bcddbd31eaedd8ac8bba35c877c79d0e8cb025ef"
   end
 
   depends_on "cmake" => :build
