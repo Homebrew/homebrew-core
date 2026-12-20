@@ -31,6 +31,7 @@ class Jabba < Formula
     ENV["JABBA_GET"] = "false"
     inreplace "Makefile", " bash install.sh", " bash install.sh --skip-rc"
     system "make", "install", "VERSION=#{version}", "JABBA_HOME=#{prefix}"
+    generate_completions_from_executable(bin/"jabba", shell_parameter_format: :cobra)
   end
 
   def caveats
