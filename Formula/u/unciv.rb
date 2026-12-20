@@ -13,8 +13,8 @@ class Unciv < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
-    manifest_sha256 "f0feda946b0e831916a9c4a76a545638e51d109ffef41bbdc4698aaf1d2f3f2b"
-    sha256 cellar: :any_skip_relocation, all: "83200b96481e55ef4931731c078c91e64c0e815b3a9b61f03df0d1d192f6ec81"
+    manifest_sha256 "adf925d3ce80fb0c69d915cba054c36672ed21f8f7d924f40457b4d91c7f532e"
+    sha256 cellar: :any_skip_relocation, all: "d780493a0f607bcb4f6fdab627e8faa6ccac6e12e1171976bf542d15161c1bc4"
   end
 
   depends_on "openjdk"
