@@ -14,12 +14,12 @@ class SpirvTools < Formula
   end
 
   bottle do
-    manifest_sha256 "1702cdc592f808ec4ce610e6b5f95596226348b73ed8f4372ca31cb80cef31fa"
-    sha256 cellar: :any, arm64_golden_gate: "be9c608d9d4062e661bf54c48df8eefcda66503655a68bcf251621eb4b4592d3"
-    sha256 cellar: :any, arm64_tahoe:       "f1b075c2a107e314872144082b0ae49c18c15d7002e818fb60fe62f2d1c72e5a"
-    sha256 cellar: :any, arm64_sequoia:     "bb9db0cc79ff0ac541fb4324840527101fb7f57dce9a8c43d92b9252ab12983a"
-    sha256 cellar: :any, arm64_linux:       "df8588d02e23b70111c93e2d015eee5fae1b2b0bcb811814871f5ed7532a9cb5"
-    sha256 cellar: :any, x86_64_linux:      "bd6916b758897be4fa710c214736c83fc46697ea425fdb118cf597b31c4e2a92"
+    manifest_sha256 "0f2bb50f856f3c9436e8a5868d6f253a1cca73287c4d0af3f5da8d32f83a108d"
+    sha256 cellar: :any, arm64_golden_gate: "4307d253d7645408a3694cf0609bec605edf13225702f30db227c141479df77c"
+    sha256 cellar: :any, arm64_tahoe:       "a2043c527c13c8de21da81c96a67202b364dc3c938c15aa54d0cfc64b4af94ef"
+    sha256 cellar: :any, arm64_sequoia:     "0e75973d0d4c58585e857ebd2038889a65e09719eaef4a0e18e6a7ceb79728a1"
+    sha256 cellar: :any, arm64_linux:       "5c2851e52277d99e59cf1c7f981678187536d18d7eb63724ad70cf0f57f65295"
+    sha256 cellar: :any, x86_64_linux:      "313db6681da70c5a45b4627f38f01ac6117a1dad3d34fe54c09f29bac0e79c6c"
   end
 
   depends_on "cmake" => :build
