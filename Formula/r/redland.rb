@@ -36,11 +36,6 @@ class Redland < Formula
   depends_on "sqlite"
   depends_on "unixodbc"
 
-  resource "bindings" do
-    url "https://download.librdf.org/source/redland-bindings-1.0.17.1.tar.gz"
-    sha256 "ff72b587ab55f09daf81799cb3f9d263708fad5df7a5458f0c28566a2563b7f5"
-  end
-
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
     file "Patches/libtool/configure-pre-0.4.2.418-big_sur.diff"
