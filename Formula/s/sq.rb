@@ -1,18 +1,17 @@
 class Sq < Formula
   desc "Data wrangler with jq-like query language"
   homepage "https://sq.io"
-  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.56.1.tar.gz"
-  sha256 "17e11b3de08f5f8fe6b0bdaaa33782e2a6ad64d5ac8c7df25506d47d27fa9165"
+  url "https://github.com/neilotoole/sq/archive/refs/tags/v0.57.0.tar.gz"
+  sha256 "365c492999c71fe60f4bc80ff66994853221d1c96bc49034a890ccdbcb026977"
   license "MIT"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "ccc591afd979ed0e43d62cf6bee31c48920054c90325d4864d708c660c0c6265"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a0ee31dac9c485b0c1f0cb7d79db9cb5ce1c968d9e8249f647fce980074ad6cc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4da7cf7db33e33c312e0ce5a09ad1a6ebb75d0fb6dcce10fa80113734b6326e2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd1d17fd4b19aa340566bb9043df1c21a5a80f6a9f9e42ee2b4baf9a50a54038"
-    sha256 cellar: :any,                 arm64_linux:       "039d5ef133db364ca97b6e38831404ff2eb8458e1159aa6fc188963a04ce2836"
-    sha256 cellar: :any,                 x86_64_linux:      "4026fecd108528f12fc47718a115f9d99cf04d0f3769e80b493c02dbbcd0a3ea"
+    manifest_sha256 "165ff04dd7a592fb78d2bd05a82ba9be47bba14fc951ebc8ff45df57c06b2bd8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b58e93017c0d91bed9c052af66603453bc5a50b900804dc6af205ef69160a618"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a873f1b6b3f5735db87e0f1db3d9360973eb76717e600d9c5da025d5dfd9ff2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef151678ef19de6a1a05bf6b96a7048b5c863ead00ad03710a125faf37afd44d"
+    sha256 cellar: :any,                 arm64_linux:       "6bd55148792ded2356dd98c291533a398952a69dec1fcc37c58cb8c83e6f7f24"
+    sha256 cellar: :any,                 x86_64_linux:      "d33b11e1e3b5256c629fd104deb597cf631aae0b17ee5b0ef774c0006b828e84"
   end
 
   depends_on "go" => :build
