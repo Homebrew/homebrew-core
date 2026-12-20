@@ -1,8 +1,8 @@
 class Onefetch < Formula
   desc "Command-line Git information tool"
   homepage "https://github.com/o2sh/onefetch"
-  url "https://github.com/o2sh/onefetch/archive/refs/tags/3.4.0.tar.gz"
-  sha256 "2f265a3bfbf75a0dbe8bec3a0cb29b89b0f00f9a10473876c7214cefafa9aa3d"
+  url "https://github.com/o2sh/onefetch/archive/refs/tags/3.5.0.tar.gz"
+  sha256 "6536120c1d5d1a8a4de1aca8da58ed3b38fc8d54dfa93cb09e754cb8a9945fe3"
   license "MIT"
   head "https://github.com/o2sh/onefetch.git", branch: "main"
 
