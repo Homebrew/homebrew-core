@@ -1,8 +1,8 @@
 class Libzzip < Formula
   desc "Library providing read access on ZIP-archives"
   homepage "https://github.com/gdraheim/zziplib"
-  url "https://github.com/gdraheim/zziplib/archive/refs/tags/v0.13.80.tar.gz"
-  sha256 "21f40d111c0f7a398cfee3b0a30b20c5d92124b08ea4290055fbfe7bdd53a22c"
+  url "https://github.com/gdraheim/zziplib/archive/refs/tags/v0.13.81.tar.gz"
+  sha256 "264f3d07d66fa32b2d18918c85de702242913970f3bdfaa349d13b0ebf9b3976"
   license any_of: ["LGPL-2.0-or-later", "MPL-1.1"]
 
   bottle do
@@ -25,6 +25,14 @@ class Libzzip < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Fix missing PATH_MAX declaration on Linux
+  patch do
+    url "https://github.com/gdraheim/zziplib/commit/db75ed8a61e60625226ca7cb52a851f8e5cd2fd8.patch?full_index=1"
+    sha256 "634cf1614f014421c9b9eb004fdbca9cf690040147dd19834ca121937cc3861e"
+    type :unofficial
+    resolves "https://github.com/gdraheim/zziplib/pull/201"
   end
 
   deny_network_access!
