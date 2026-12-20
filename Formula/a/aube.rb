@@ -1,8 +1,8 @@
 class Aube < Formula
   desc "Fast Node.js package manager"
   homepage "https://aube.en.dev"
-  url "https://github.com/jdx/aube/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "21bb3c68b0ed370b76adf224f88f850d99d6c4832076958d7507657ffa73da1a"
+  url "https://github.com/jdx/aube/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "a85b272ee80f9e6141b20f1b24ac84c50b260cc7aa8619ba58002d4593a5b4d5"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class Aube < Formula
   end
 
   bottle do
-    manifest_sha256 "a8fd3df207e20a7376a86614223206c01861446c697befb1cb3a443706959d71"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48ec3304f5557f47261a26a6ec7731c08c294e48158ceff548443bacd46d4a40"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d6a54f74c783aeb2ed67f504eec29998be558db694ac2740cc7a042346f7c193"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0039452ea8630be6cdad5fc1e4b344534bd3577a48d6d76af53db3785659f558"
-    sha256 cellar: :any,                 arm64_linux:       "fa16c1a1a0b473f6ef3f29964b917383186de46267a7bc05b636c21e445d5bd8"
-    sha256 cellar: :any,                 x86_64_linux:      "d2ee303a2b87b029701a85e1032aa5128950b45809f9570602d296018d81d5a8"
+    manifest_sha256 "a49fceade3197310f27ae8c67b71ce89f75ee2b0bf3e53794a3048212e942705"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fee6ebf0ceb81496728d4966a2e23a433b92650d760497fa228991ccbbe959e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20794512d4a73666bb01ee076906ec1d7137ce642a24e53dd3a3f4f2058499eb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "14b2e5afd9b97455372225be26f91430fbd53c431a6b3a3f3a02f0dc183480d7"
+    sha256 cellar: :any,                 arm64_linux:       "4aab393a87268e86dd00da9adddfd3940321765127f159ddbd6899f4fcd02c65"
+    sha256 cellar: :any,                 x86_64_linux:      "7c04ebcad76e72a8123a9f19635fb426df946057f2efe7307a93bb7211520da5"
   end
 
   depends_on "cmake" => :build
