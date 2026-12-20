@@ -9,6 +9,7 @@ class PcscLite < Formula
     "GPL-3.0-or-later", # src/spy/ (libpcscspy, pcsc-spy)
     "ISC",              # src/simclist.*
   ]
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -40,10 +41,11 @@ class PcscLite < Formula
       -Dlibsystemd=false
       -Dlibudev=false
       -Dpolkit=false
-      -Dipcdir=#{var}/run
       -Dsysconfdir=#{etc}
       -Dsbindir=#{sbin}
     ]
+    # On Linux, keep the upstream default to connect to the system pcscd.
+    args << "-Dipcdir=#{var}/run" if OS.mac?
 
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
