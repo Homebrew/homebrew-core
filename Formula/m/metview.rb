@@ -57,6 +57,8 @@ class Metview < Formula
     depends_on "util-linux"
   end
 
+  allow_network_access! :test
+
   def install
     args = %W[
       -DENABLE_MIR_DOWNLOAD_MASKS=OFF
