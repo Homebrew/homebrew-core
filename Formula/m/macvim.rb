@@ -25,10 +25,11 @@ class Macvim < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
-    manifest_sha256 "481b3e88d303e80d62f98ddcf028621d78d7a43c70d262b3b82e68c8b1acc8ff"
-    sha256 cellar: :any, arm64_golden_gate: "661234fd4eb2f71a096d9a43334381f7b6242126c6b31a1cfcb50f027094fe51"
-    sha256 cellar: :any, arm64_tahoe:       "370d2e7d96b1eb3eaf14222fda1c7c310f32169adfe1cf3d49d957169410af23"
-    sha256 cellar: :any, arm64_sequoia:     "d5d3094fd0e7439579eef6e8c503207d1395fbd8e3bfbadf0849e3bbfe2ae4b3"
+    rebuild 1
+    manifest_sha256 "5c119afc71ad5ab3698f12c5aacc5788d8d384af818f3769cad2354b4fb3f6e9"
+    sha256 cellar: :any, arm64_golden_gate: "f2f13a2bb108ffe8e8281820d2e2b9ac641489a8aded2352d9f892cf536185ab"
+    sha256 cellar: :any, arm64_tahoe:       "16a84d9edbeedbf55e50b12d90223a1fad4c22409efca5343b445774a578b94a"
+    sha256 cellar: :any, arm64_sequoia:     "a93738f621fd00bea932038d17aed2acbfeb34a8d2f078e5c2e456590de630bd"
   end
 
   depends_on "gettext" => :build
