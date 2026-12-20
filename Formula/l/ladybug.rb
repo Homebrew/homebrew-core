@@ -1,8 +1,8 @@
 class Ladybug < Formula
   desc "Embedded graph database built for query speed and scalability"
   homepage "https://ladybugdb.com/"
-  url "https://github.com/LadybugDB/ladybug/archive/refs/tags/v0.23.1.tar.gz"
-  sha256 "32e5105a49cbd2a4e55e23d0ed0d12bf89019c4d7d3c94f4332fa88d710c1def"
+  url "https://github.com/LadybugDB/ladybug/archive/refs/tags/v0.24.0.tar.gz"
+  sha256 "eb31483156f1e402df3e8ce4508ba29eadf1436c581acd041a3f026b550d8df7"
   license "MIT"
 
   # There can be a notable gap between when a version is tagged and a
