@@ -1,6 +1,6 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
-  homepage "https://github.com/webcoyote/sandvault"
+  homepage "https://sandvault.codeofhonor.com"
   url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.52.0.tar.gz"
   sha256 "ee04ace941868eeb8c592576d60bb116965782c65e4e147df2169a410b147f52"
   license "Apache-2.0"
@@ -38,6 +38,7 @@ class Sandvault < Formula
       system "cargo", "install", *std_cargo_args(root: buildpath/"helper", path: "sv2/crates/helper")
       libexec.install buildpath/"helper/bin/sv2-helper"
       (share/"sandvault2").install "sv2/agents", "sv2/browsers"
+      generate_completions_from_executable(bin/"sv2", "host", "completions")
     end
 
     libexec.install "guest", "helpers", "skills", "sv", "sv-clone", "sv-agentsview-setup", "sv-gh-token"
@@ -52,6 +53,7 @@ class Sandvault < Formula
       help = shell_output("#{bin}/sv2 help all")
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
       assert_match(/^BROWSERS\n.*\bchrome\b/, help)
+      assert_match "#compdef sv2", shell_output("#{bin}/sv2 host completions zsh")
     else
       refute_path_exists bin/"sv2"
     end
