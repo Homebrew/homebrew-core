@@ -35,6 +35,7 @@ class Pdfcpu < Formula
       -X main.date=#{time.iso8601}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/pdfcpu"
+    generate_completions_from_executable(bin/"pdfcpu", shell_parameter_format: :cobra)
   end
 
   test do
