@@ -1,18 +1,18 @@
 class Msolve < Formula
   desc "Library for Polynomial System Solving through Algebraic Methods"
   homepage "https://msolve.lip6.fr"
-  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "0f4e8276cacc26eb6abef47982dcb39a6d98d17c5a20b34488d6fd8676d4822d"
+  url "https://github.com/algebraic-solving/msolve/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "59d2b3d6e9cc44e37c0fd2d9c545a2a56b0938fa0e59efade70c0584d3c6b7ba"
   license "GPL-2.0-or-later"
   head "https://github.com/algebraic-solving/msolve.git", branch: "master"
 
   bottle do
-    manifest_sha256 "04b61f43e0654bf3013bed78854c3c5cb02c603b4167990d789af28b6f42c26b"
-    sha256 cellar: :any, arm64_golden_gate: "6fe1ed9717a909ead0596ccba8505fff926225dcddf9d2a2179178e41305b491"
-    sha256 cellar: :any, arm64_tahoe:       "f36c3ed46e78f9eb35cce93cccad181ab2c4979d8a06a126278030d1d3f06447"
-    sha256 cellar: :any, arm64_sequoia:     "1ea47a3abadcc8b0a18657dcd90024e13d27a0f8d69a810362f2ac0d211ec6ac"
-    sha256 cellar: :any, arm64_linux:       "22d70b346bdf931508b5595cb4b66fda445f61058ef6eeb1989615b79e1dc84a"
-    sha256 cellar: :any, x86_64_linux:      "0d61e2c8d39eda667796a8f30eb24c65930422a0ed4ef2f626fdb5be85521f82"
+    manifest_sha256 "44f8dd55b481bdce65741193dba6791fddd19ae39da3fc1090681cdea5b7b1dd"
+    sha256 cellar: :any, arm64_golden_gate: "81d378906c17d04eb5525610795731cda5a8e28ac21798d5bf61c8b01434fc7d"
+    sha256 cellar: :any, arm64_tahoe:       "b48f196eebfced74d074fa3c76c3ae09e4be63ebcc495e36d88af65cdd5fbbdc"
+    sha256 cellar: :any, arm64_sequoia:     "2806521c459eddf74c61d72f5953cc7710d1d1a8f8595cbc92ca285d5a955e53"
+    sha256 cellar: :any, arm64_linux:       "bd927ebf70ca635781e6adbfdaa745853b7d2603ff9982739ab803819bb5b6e1"
+    sha256 cellar: :any, x86_64_linux:      "16bdffc82fbbd448860a3d66f9f17523389a1b6903ea9ede0350ae831a401513"
   end
 
   depends_on "autoconf" => :build
@@ -37,8 +37,6 @@ class Msolve < Formula
       ENV.append "LDFLAGS", "-L#{formula_opt_lib("libomp")} -lomp"
     end
 
-    # only compile with cpu baseline features for the pre-built binaries
-    inreplace "configure.ac", /AX_EXT/, " " if build.bottle?
     system "autoreconf", "--force", "--install", "--verbose"
     system "./configure", "--disable-silent-rules", "--enable-openmp=yes", *std_configure_args
     system "make", "install"
