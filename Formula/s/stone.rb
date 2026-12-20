@@ -27,6 +27,8 @@ class Stone < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "1986132ca2eabd91ea5b1193fefabc4f5af2253df1b4e720df4ddf4cddf433a0"
   end
 
+  deny_network_access!
+
   def install
     os = OS.mac? ? "macosx" : OS.kernel_name.downcase
     system "make", os
