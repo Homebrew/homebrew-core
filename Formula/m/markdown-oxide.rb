@@ -1,8 +1,8 @@
 class MarkdownOxide < Formula
   desc "Personal Knowledge Management System for the LSP"
   homepage "https://oxide.md"
-  url "https://github.com/Feel-ix-343/markdown-oxide/archive/refs/tags/v0.25.12.tar.gz"
-  sha256 "fc7c472c2bd93a9b8f58848d71f054ed02442310f5328081f3036a7ce79040cb"
+  url "https://github.com/Feel-ix-343/markdown-oxide/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "0d43a5f5e18e1426c1405ccff82d6a02d2e6fca4aaf25c2055a52eea662d95ac"
   license "Apache-2.0"
 
   bottle do
