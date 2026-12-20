@@ -3,17 +3,17 @@ class Tox < Formula
 
   desc "Generic Python virtualenv management and test command-line tool"
   homepage "https://tox.wiki/en/latest/"
-  url "https://files.pythonhosted.org/packages/b6/3a/ed1f6e5fc5a4e1d189d0a0a9992713f904e76d35cb50556a9dfe2b0e0d16/tox-4.71.0.tar.gz"
-  sha256 "85ec96088bcbbc02ba08f0c1b412fdb2d23d6e44d4fa6515c1c814d80ff5598c"
+  url "https://files.pythonhosted.org/packages/46/4f/fbad4a8d9f0f98e2244d60ee9ba4e3588b4100d272bbbc0b1182267fdbc5/tox-4.71.1.tar.gz"
+  sha256 "edb1f1c35f37ad6a8e67d3ce0cf9c06d176da33bf1b6e1f1751e502b8e2a6d20"
   license "MIT"
 
   bottle do
-    manifest_sha256 "9f6db50ed0a99a45f71af90c8801977a74e4e9b16bfa8e5870b2c1a0a803d49a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "12a69d62cc846bde7648b71a116561b1487a821a0215d57ffe7e8694a28f0f8e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "12a69d62cc846bde7648b71a116561b1487a821a0215d57ffe7e8694a28f0f8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12a69d62cc846bde7648b71a116561b1487a821a0215d57ffe7e8694a28f0f8e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "1953d9308575510ffde8d06e064867a176ffe31bd8736057b9a5de38283ac778"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1953d9308575510ffde8d06e064867a176ffe31bd8736057b9a5de38283ac778"
+    manifest_sha256 "9a6842c13674c0e8657d69abd0f48813feffd124af567c1fa6432d4b3ef90a69"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b42bb849c1d506e1e7c17ec370db5f47c4bbe5e07f713a469aa06e856c6d53ce"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b42bb849c1d506e1e7c17ec370db5f47c4bbe5e07f713a469aa06e856c6d53ce"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b42bb849c1d506e1e7c17ec370db5f47c4bbe5e07f713a469aa06e856c6d53ce"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e76a588c44d1f0550bdc5353e8eb9a6b6d3613d207c372402c7cf87fa9225ef"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8e76a588c44d1f0550bdc5353e8eb9a6b6d3613d207c372402c7cf87fa9225ef"
   end
 
   depends_on "rust" => :build # for filelock > python-sbom-backend > uv_build > maturin
