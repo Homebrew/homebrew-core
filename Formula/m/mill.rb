@@ -18,6 +18,8 @@ class Mill < Formula
 
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     libexec.install Dir["*"].shift => "mill"
     chmod 0555, libexec/"mill"
