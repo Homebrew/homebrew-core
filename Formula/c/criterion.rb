@@ -4,7 +4,7 @@ class Criterion < Formula
   url "https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz"
   sha256 "740d5a9c00ca6f58f59dc20ba1ebecb3505d28287a8fe4ea3029c7f8a1906496"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/Snaipe/Criterion.git", branch: "bleeding"
 
   bottle do
@@ -35,7 +35,11 @@ class Criterion < Formula
   end
 
   def install
-    system "meson", "setup", "build", "--force-fallback-for=#{subprojects.join(",")}", *std_meson_args
+    args = ["--force-fallback-for=#{subprojects.join(",")}"]
+    # Avoid linking to `gettext` when it happens to be installed
+    args << "-Di18n=disabled" if OS.mac?
+
+    system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build"
     system "meson", "install", "--skip-subprojects", "-C", "build"
   end
