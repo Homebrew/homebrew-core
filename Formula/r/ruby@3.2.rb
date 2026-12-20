@@ -65,6 +65,8 @@ class RubyAT32 < Formula
     sha256 "0abb96cdeaef1c0a2bfc8e0a4557467d7f2e93cabdd00d0d387afb1d0e1569a9"
   end
 
+  allow_network_access! :test
+
   def api_version
     "3.2.0"
   end
