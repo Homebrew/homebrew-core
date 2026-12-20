@@ -1,9 +1,9 @@
 class Libopenmpt < Formula
   desc "Software library to decode tracked music files"
   homepage "https://lib.openmpt.org/libopenmpt/"
-  url "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz"
-  version "0.8.10"
-  sha256 "976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2"
+  url "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.11+release.autotools.tar.gz"
+  version "0.8.11"
+  sha256 "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -13,12 +13,12 @@ class Libopenmpt < Formula
   end
 
   bottle do
-    manifest_sha256 "f3ccf82271785d17208ea943675089331cc61effcc5473fedcf937da9c8038bf"
-    sha256 cellar: :any, arm64_golden_gate: "d2951c4cbe6442f6e58601460bbfd0e66f6a9a862c05434d7ca4e34d0b5208b2"
-    sha256 cellar: :any, arm64_tahoe:       "a266d370b8b13184d227606da83e96d0c8e0671d3148822c5e280905a5e99d07"
-    sha256 cellar: :any, arm64_sequoia:     "d09b0484f592ab0f2290b046dd7791cdc7958018e04ef286b856e8218e47edee"
-    sha256 cellar: :any, arm64_linux:       "48719958b8b7e63405daebc97eaa831e2fab636767415c7b74b37ea2423e87c8"
-    sha256 cellar: :any, x86_64_linux:      "00f08295d696b1de1bc90e29fdb934f75e5841f0a989e709b430c4d68f1c3054"
+    manifest_sha256 "e2aff60502387aeaaaec7f18c8f89621899152d6a39b4b556f08fc9a9692d161"
+    sha256 cellar: :any, arm64_golden_gate: "e1a49d5ed3c7025aca384834572cc7d8e6a89b0489426a11e065e9415fac34ee"
+    sha256 cellar: :any, arm64_tahoe:       "346c980598f5b03d743cb000cb0709d9172dfa0f7e2e6e9f139df030b0c3e908"
+    sha256 cellar: :any, arm64_sequoia:     "69766ff8b13b5a0ed764093a233a94c4fe9c5d0a79cdf1b8b088dac8f1d30772"
+    sha256 cellar: :any, arm64_linux:       "41542d298ac7f27ef0db87122611c1ec9760fa264646436df488ce878bd830e9"
+    sha256 cellar: :any, x86_64_linux:      "14bba2529bef291591b15854f6336f039f69448dddd18257be4176c904262c30"
   end
 
   depends_on "pkgconf" => :build
