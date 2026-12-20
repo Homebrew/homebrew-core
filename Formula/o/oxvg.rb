@@ -1,8 +1,8 @@
 class Oxvg < Formula
   desc "Fastest SVG toolchain for optimisation, minification, linting, and actions"
   homepage "https://github.com/noahbald/oxvg"
-  url "https://github.com/noahbald/oxvg/archive/refs/tags/v0.0.10.tar.gz"
-  sha256 "9e19bcf36a543d48c25ee52927d46ca75bc8aa1f13b89ee0c1c994a609b7c734"
+  url "https://github.com/noahbald/oxvg/archive/refs/tags/v0.0.11.tar.gz"
+  sha256 "7f4c1c65fc7e4db82b66cc9960afc7df0b3e0a1eb26bfc6870683756462bfbda"
   license "MIT"
 
   bottle do
