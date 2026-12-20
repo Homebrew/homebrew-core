@@ -7,8 +7,8 @@ class Fedify < Formula
   head "https://github.com/fedify-dev/fedify.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7e35c9cbe392dead45bb424ad17713f11ef420dc4ac7832f46c2ea6f52d40d02"
-    sha256 cellar: :any_skip_relocation, all: "8eee8edc7f404afffc540db759531ab35e84144298b80c4be931488ff8342005"
+    manifest_sha256 "d1911f8a13a39f75269fcdf0b7dae2680b2337c0aa84ea1f91a7b8f01800e166"
+    sha256 cellar: :any_skip_relocation, all: "1aa2e0d112fdfe6f98817306afe63edb8304a7c0e19d82ca708c85f39fe1572c"
   end
 
   depends_on "node"
