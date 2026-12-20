@@ -1,10 +1,10 @@
 class Mpich < Formula
   desc "Implementation of the MPI Message Passing Interface standard"
   homepage "https://www.mpich.org/"
-  url "https://www.mpich.org/static/downloads/5.0.2/mpich-5.0.2.tar.gz"
-  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.2/mpich-5.0.2.tar.gz"
-  sha256 "928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d"
-  license "mpich2"
+  url "https://www.mpich.org/static/downloads/5.0.3/mpich-5.0.3.tar.gz"
+  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.3/mpich-5.0.3.tar.gz"
+  sha256 "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
+  license "Apache-2.0"
 
   livecheck do
     url "https://www.mpich.org/static/downloads/"
