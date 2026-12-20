@@ -1,18 +1,18 @@
 class Panache < Formula
   desc "Language server, formatter, and linter for Markdown, Quarto, and R Markdown"
   homepage "https://panache.bz"
-  url "https://github.com/jolars/panache/archive/refs/tags/v3.21.0.tar.gz"
-  sha256 "8131b25c61652b58f253121d64a56556083ce1abd6b4ca345fe66f853b07d86b"
+  url "https://github.com/jolars/panache/archive/refs/tags/v3.21.1.tar.gz"
+  sha256 "b4ceb88d32e806f2e7f16a5ed56943bedff2b8d4fcd0234c7b231d70989c45fe"
   license "MIT"
   head "https://github.com/jolars/panache.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a67e921d1efc7066e17850c722c7173cbaf3bd514e5fc0025599b62f92f4c448"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dfb0a0c4df499d7f5fd6ddde4e566cc1aaab52b594226c1e0e26035eb1e35f4b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "af0a7171fa4161cce55a61088bcb90ae402f5995060380d85069faaa38c64057"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56d85c75eb11864718b3132575a81f815885d89ce68eec1eb1e44b92bb263bad"
-    sha256 cellar: :any,                 arm64_linux:       "9612cced1271e414114efcf19bd978930769a21798634cbec02e8e98df690540"
-    sha256 cellar: :any,                 x86_64_linux:      "a71532fc0727b851038927e4e9b49f7fa1971ca71826a5acfb9e78369c51ceb4"
+    manifest_sha256 "d77462312e698d05bc9f0b432a65c66036cecac692ffafaaaf799efb347738c4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ab5c09023a0cd3c0e42a12b9bf593e2f730142f95019bb7b13fd9fad6ec3ce50"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "337eb2a3af624d65ddb118db7de97588a2a15774e1c119b36f064a0336da9cd9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd718f1b9714fd080771a7e0423710c8ee9a7ef7c5e401016387ffba0c7d4b63"
+    sha256 cellar: :any,                 arm64_linux:       "4849238b76d869cfcf7a146e230d082a89f1e7dab8d11e4c0ae59ad7bb511b2b"
+    sha256 cellar: :any,                 x86_64_linux:      "4b28fe03a1f890f451f6420eae958771ed8e9dbf73997eb467f7428c763249df"
   end
 
   depends_on "rust" => :build
