@@ -3,18 +3,18 @@ class MistralVibe < Formula
 
   desc "Minimal CLI coding agent"
   homepage "https://github.com/mistralai/mistral-vibe"
-  url "https://files.pythonhosted.org/packages/ab/88/e34ffcb39ffbdf35491598e81042bf3eec661a2e1794af0a1d4f99bd039c/mistral_vibe-3.2.5.tar.gz"
-  sha256 "d1f65845bdd8d53409af77d4170045c027df2b62185e3b7e709d26675d99ebda"
+  url "https://files.pythonhosted.org/packages/01/e1/4e1b470c445b80aa93a2219fe2e676be4edce9585e26255cc5e5f7c28ae8/mistral_vibe-3.2.6.tar.gz"
+  sha256 "2ba7a037c62ea78859e0311b79d37d6ab4edf58c6b1918a0047159af796c2a89"
   license "Apache-2.0"
   head "https://github.com/mistralai/mistral-vibe.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dc9be6f052e14c152348c6611604c02ebbfec6c8a9dbacc7f3cfa2d1f5e7c2c2"
-    sha256 cellar: :any, arm64_golden_gate: "bf1ea10b2dd03b52cb71fc78af0636cff544c46ddb66c66ce3ff032593f56e55"
-    sha256 cellar: :any, arm64_tahoe:       "0948d85e07d22a26617123e25ede9666a6aff1d2964940ba875a5d30a4675b13"
-    sha256 cellar: :any, arm64_sequoia:     "7c26ed14434498006b4419eaa2bc00f5c907f9d55e76916e9218e1149a266b0f"
-    sha256 cellar: :any, arm64_linux:       "a17fb65352cecde2b7fdcfca18650d5b0066fd23871400d994ea5f8c8802635d"
-    sha256 cellar: :any, x86_64_linux:      "a4a574b7b7c229bdfe6430316954c7c15541ebf637306cf43ad893944eb95e17"
+    manifest_sha256 "4f8d6bd37c51a7fc02afebac0015bdf0ab8b6d220e8cdf63a5cd9a350d22a632"
+    sha256 cellar: :any, arm64_golden_gate: "b31e58a1a31070be0bbf8989f73e0feb24df506755e1e9a9453e55aec58f73a7"
+    sha256 cellar: :any, arm64_tahoe:       "2e18111a9d41d723df765fb32bb6c081f9fc33bdcd2b1c5adca518f2e553b831"
+    sha256 cellar: :any, arm64_sequoia:     "c6ab4ad93515125667f084ace3130ff3ec3fbe10782d4704403df7303474b408"
+    sha256 cellar: :any, arm64_linux:       "c4152469cb051046d10a96ca36e5638b5ab75fafd9b87ae8d1d7986fafd8f222"
+    sha256 cellar: :any, x86_64_linux:      "1bd04167b1cd6f65e69f75e08b1fada059942f6653ba79f01fdcabd3d0639444"
   end
 
   depends_on "pkgconf" => :build
