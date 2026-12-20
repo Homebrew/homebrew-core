@@ -3,14 +3,14 @@ class Mackup < Formula
 
   desc "Keep your Mac's application settings in sync"
   homepage "https://github.com/lra/mackup"
-  url "https://files.pythonhosted.org/packages/f4/37/3bd9762c3d373a44f8f893c7adeadbd03be713aeac5a973aa16c53f69830/mackup-0.11.4.tar.gz"
-  sha256 "aabdf31c42301051f4a3452e87b83d52e767e9b347e1b59869300b6df64d3cdb"
+  url "https://files.pythonhosted.org/packages/d7/76/f5ed7aac1c36f28fe07e9f3b60f8735ceef0268e388cf13109fcc17db164/mackup-0.12.0.tar.gz"
+  sha256 "0d9b35ef61bdee2cdc8971f3e577eac9dfa8526e4fbba2c469a15cfb522f1171"
   license "GPL-3.0-or-later"
   head "https://github.com/lra/mackup.git", branch: "master"
 
   bottle do
-    manifest_sha256 "09ca74c452eeb8495f615fcb7da85b30313d14d34a9c7a8e1676fa41e85874d2"
-    sha256 cellar: :any_skip_relocation, all: "6d0aae67c4ddb48abaab98139067e94bc54392d595771508a37844d6d6c86f8e"
+    manifest_sha256 "959661f4f3f1dae5957468881bbfe967076f298f9b5cdf109500d5a55becfe30"
+    sha256 cellar: :any_skip_relocation, all: "a096f8741ae1d4df9924c35bddd462a786bad66bce46e742bbd4ae11aae8405c"
   end
 
   depends_on "python@3.15"
