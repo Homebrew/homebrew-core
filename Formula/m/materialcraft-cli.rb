@@ -12,12 +12,12 @@ class MaterialcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "d5d7aa0841dad7f07d9005af235fe101081c0c43c8360909769cc96a78402267"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0dab5778b888d71a2a628cd4499708712af1810ae00ae361e339008044bdcda8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e0f45300640292b9c37b3b83de84526bcd810036f9f30f867798d6ac829d6da4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "078140904d2c50731fac6e326a3d9d193d4be1085c5b522abf928a576ee67e4c"
-    sha256 cellar: :any,                 arm64_linux:       "32616c998b39ac391ab0324865b30e4274ec6b481dd4b7c214c0e17ca21d6054"
-    sha256 cellar: :any,                 x86_64_linux:      "b581e706c8636b7f45d137a8deeda9426002b8ed045061e0121a43b2a2a37827"
+    manifest_sha256 "6b8ae8d5f661c391309786d7c71cb7f89657675c1c85c0d0b4bcee611981d4b3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "458cef129be1c78681489c0e3d19fb07eb35b9bbabe11384a0108b4e81e30fcd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ce9ece51506f5f8f26c14754bf71fb925504c744298baf23d8362bf99ee3380"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eed659de0d2ccba21fe156cb1f97bf38796216c217ad6468138b75a9298457eb"
+    sha256 cellar: :any,                 arm64_linux:       "92f368600109e19178e78f521d872851cc15627f33d44ba9042ccf0019c8829d"
+    sha256 cellar: :any,                 x86_64_linux:      "b4689bb35013dd12148156765b692f069451b270d48e81be0ec384253a30e4d7"
   end
 
   depends_on "rust" => :build
