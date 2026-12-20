@@ -3,8 +3,8 @@ class Schemathesis < Formula
 
   desc "Testing tool for web applications with specs"
   homepage "https://schemathesis.readthedocs.io/"
-  url "https://files.pythonhosted.org/packages/ca/7f/5471321e584d6c64fb86cebc6fb3d1252d788bac3dba5dcecfadd3ae85f3/schemathesis-4.36.3.tar.gz"
-  sha256 "b8c1d93134c2e85393c40154038add6779a12a7732dd4cda8225fd42503fa7cb"
+  url "https://files.pythonhosted.org/packages/65/64/5ac1d41891131632c9aa212c50d13445016c7f07cbf1c676cca230847b4d/schemathesis-4.36.4.tar.gz"
+  sha256 "ebebc30ae5c51868ecbd2ceaa36e620543722732316629d7e065c8fc67101624"
   license "MIT"
 
   bottle do
