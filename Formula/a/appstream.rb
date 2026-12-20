@@ -1,8 +1,8 @@
 class Appstream < Formula
   desc "Tools and libraries to work with AppStream metadata"
   homepage "https://www.freedesktop.org/wiki/Distributions/AppStream/"
-  url "https://github.com/ximion/appstream/archive/refs/tags/v1.2.3.tar.gz"
-  sha256 "12f01e127081c485a3e3056b6d30f54d003101689ff815adac6f1ef2b19af6ab"
+  url "https://github.com/ximion/appstream/archive/refs/tags/v1.2.4.tar.gz"
+  sha256 "c29d7f1985082ce1726b6b52e57197e49a4b194dff6afe54e191596d3ed66442"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
