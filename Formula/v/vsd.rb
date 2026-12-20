@@ -1,8 +1,8 @@
 class Vsd < Formula
   desc "Download video streams over HTTP, DASH (.mpd), and HLS (.m3u8)"
   homepage "https://clitic.github.io/vsd/"
-  url "https://github.com/clitic/vsd/archive/refs/tags/vsd-0.5.0.tar.gz"
-  sha256 "d47092ce89c22d36d0fd976bd558fa9f895384025cb98e568adbf9793134d7dc"
+  url "https://github.com/clitic/vsd/archive/refs/tags/vsd-0.6.0.tar.gz"
+  sha256 "59d70c8c61fcbea92ba923c4bcd97a971e62923bde6d402d797eae27f3cfe05a"
   license "MIT"
   head "https://github.com/clitic/vsd.git", branch: "main"
 
@@ -12,13 +12,12 @@ class Vsd < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "6978701b4e3afd53cf0a0f309d3ae027defd861a3f4f1fa0f62076d67fac0092"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "82282a8a17513fd8dd7de2cca44ef495c051d5ad10ca06974175b49fadf7977c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "71fc506abfabffb5b25a1441bccec05b942cd736ff268e79dc68bbcd2d0a4717"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc6bde619cb080f8df0a85eaf7c1be6c7b8bbc44a5d5c318dfc1f7e30c6f7959"
-    sha256 cellar: :any,                 arm64_linux:       "6f680b091539c063342f794ded64c17bffd726d9819e18036365cf25b02fc615"
-    sha256 cellar: :any,                 x86_64_linux:      "66f0d6658d754d2805eb2f6abf1f217a6553fe9f994e5ff743bf9984c87237fc"
+    manifest_sha256 "b092a2980b1535ee18a402b6a5786fb2d048f61e60c5719ccf1c0866562d4a9d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "13e9cd63146d7b50ca43d790b210588753a48f59040096a919780b592412cbd8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8867e569b1e6d7ae36bcdc1e69ea44bed1c85fa5080c250cea7f871df96fe51f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "27dc1d14b87dd3f7de3868a3c58e5b10304c2af3baacbe460e0fd65cbbf39a54"
+    sha256 cellar: :any,                 arm64_linux:       "ee06fe96f60751d92afff0b1f59ba6260f16d76c0220491bfa120c94e3f9241d"
+    sha256 cellar: :any,                 x86_64_linux:      "04f3447588b2d30e0d974559e68ed4168af9fc1b09a8dd74030b16ab2b558b74"
   end
 
   depends_on "pkgconf" => :build
@@ -40,7 +39,7 @@ class Vsd < Formula
     ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     # Replace rustls + aws-lc with our preferred native TLS backend
-    features = %w[capture license native-tls]
+    features = %w[license native-tls]
 
     system "cargo", "install", "--no-default-features", *std_cargo_args(path: "vsd", features:)
   end
