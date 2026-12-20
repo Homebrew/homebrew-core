@@ -14,12 +14,12 @@ class Ladybug < Formula
   end
 
   bottle do
-    manifest_sha256 "497dcc392d082bb00c8a735e6df36208895df3b37fc0512f269c4b195521378d"
-    sha256 cellar: :any, arm64_golden_gate: "7d1bd9008289ff7edb3979d536a8cf6058243571748cad86c2dd64c68b484cc8"
-    sha256 cellar: :any, arm64_tahoe:       "129b0aeb98f4fd797bededc45dd5eed45b623299eb9ccc6a75a4bbbba5343feb"
-    sha256 cellar: :any, arm64_sequoia:     "fa8a31703624fae6451624df19c6d4a5ad4525e05263c39f009efc2f2ea10158"
-    sha256 cellar: :any, arm64_linux:       "7ac9e84b76d853c31bcebe8765cdbaa1d80b8e9979258c6070cb624f6c21d779"
-    sha256 cellar: :any, x86_64_linux:      "f024357fe24f459ba9d14ec8123437f9e75ac149199abfea468167eb71e29df5"
+    manifest_sha256 "ed5dee174d8b4c0137dc46547e95c9922d4db99fe4765ae57b4f6778ba592856"
+    sha256 cellar: :any, arm64_golden_gate: "88f9e2c77fd5303cbb705ccada6a08eb08a5116ec0943256249250ad3b929f79"
+    sha256 cellar: :any, arm64_tahoe:       "47721a266e8107c0cfd84185e1d852efe235279ce8cef1784899de5346be529d"
+    sha256 cellar: :any, arm64_sequoia:     "c609680e9701998c3ab895f9e9523a9ae783bd04c9a8b3144082c9d388f8b088"
+    sha256 cellar: :any, arm64_linux:       "861950b60c45a7534b4d8bd7d5b2324dfa17f9ee2e3d00a87fb8e087ecbbb553"
+    sha256 cellar: :any, x86_64_linux:      "aeea664bdf18eb7950bcba01682f9a2b11fd2409442b50b828fa23984c5ddd8e"
   end
 
   depends_on "cmake" => :build
