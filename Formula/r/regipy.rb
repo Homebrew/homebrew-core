@@ -9,8 +9,8 @@ class Regipy < Formula
   head "https://github.com/mkorman90/regipy.git", branch: "master"
 
   bottle do
-    manifest_sha256 "959499263033e184a18b267d2ff5cb3bb74ab84b89a643945ec707b4d14961e1"
-    sha256 cellar: :any_skip_relocation, all: "57738fe53628ee77b5565594c9df115561c6f23818ca5e0f1782183d529fc423"
+    manifest_sha256 "21b21dc3edcc91b573c64ed8170cdc876014ff8aae20274717294f59dc530014"
+    sha256 cellar: :any_skip_relocation, all: "01eab4b317a04f7e1e7be1ec5a312072287e0399ea66409ae545180ee984b531"
   end
 
   depends_on "python@3.15"
