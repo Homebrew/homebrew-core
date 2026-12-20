@@ -34,6 +34,8 @@ class MongoCDriverAT1 < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     File.write "VERSION_CURRENT", version.to_s
     inreplace "src/libmongoc/src/mongoc/mongoc-config.h.in", "@MONGOC_CC@", ENV.cc
