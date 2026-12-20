@@ -9,12 +9,12 @@ class AdaUrl < Formula
   head "https://github.com/ada-url/ada.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9f3109340fc7f30baa96e03b52cb738c8459fbf1cd518ab9d5682644fbbdbe9d"
-    sha256 cellar: :any, arm64_golden_gate: "34452472e0262e9289a7fdfaf7bf14733edd8bc4391a01c75c515e1f2dfe4e85"
-    sha256 cellar: :any, arm64_tahoe:       "879ac2eb6c51c6854eedafbc76b426ff0d6e5e579c206a6fc594bcb91b88dfff"
-    sha256 cellar: :any, arm64_sequoia:     "98097de57a11f7e8a564f62ef54a2077d53eb31a62eccf5cf5fe0f40f744e1fb"
-    sha256 cellar: :any, arm64_linux:       "db1c2fec541028d14e14422e05b9ac0e9bbe707de4cf2f4951bef26805c67098"
-    sha256 cellar: :any, x86_64_linux:      "d4c7dced78e4e7b1831ec20d4966305a73bd449bcb5a9ec32fbe35740e43a3ea"
+    manifest_sha256 "386541febbda5bd1f97ce07e2ba3b22bbd5ed7cdfb2f6c0c413efe45e4cf33ed"
+    sha256 cellar: :any, arm64_golden_gate: "5f41eec9afc3b1f215afc878bc57f11a49d41c3766b0d9afd0e20a9065ca6348"
+    sha256 cellar: :any, arm64_tahoe:       "b3d898a784183ac876fef7d4ef78af0306fac91a040d24613b4d070643a00ddd"
+    sha256 cellar: :any, arm64_sequoia:     "f519126a76c9a9e63b17776e981e9e1214eac57f7a5a6b74454f4b8e441638b5"
+    sha256 cellar: :any, arm64_linux:       "e19ed249329ff2f364f245c8ac27479e429ff0b9cc100f18dc1526ae4942c70d"
+    sha256 cellar: :any, x86_64_linux:      "8df91b355b8d051a0c01b3be492a5c776ee23c1e78c3d4e885af80300218cfd2"
   end
 
   depends_on "cmake" => :build
