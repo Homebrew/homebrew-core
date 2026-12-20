@@ -1,18 +1,18 @@
 class Fuc < Formula
   desc "Modern, performance focused unix commands"
   homepage "https://github.com/supercilex/fuc"
-  url "https://github.com/supercilex/fuc/archive/refs/tags/3.2.1.tar.gz"
-  sha256 "c9ee5227aa7344fae0444ff8d1da0c6f74240fea7226796dffc2438cc581aed3"
+  url "https://github.com/supercilex/fuc/archive/refs/tags/3.3.0.tar.gz"
+  sha256 "1eeb1d9098bd1b493054d9683873712de5555b509025bcba0dd2598918a9655d"
   license "Apache-2.0"
   head "https://github.com/supercilex/fuc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "0a8000883e3f7d5fa627bed7f6db903dfcc0a023dce04c4248671451bf1cba31"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a277040eb6e83b60cc1b7b6bf5375745c103fe6287af5037e5027fadf239b0a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d52c38582cdb059fd659e62bbd3b6015018115f857875bb9616063ce5e4addf9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "30ae888377f23bf7e5e77d3519a1b15326d35003888b9b8accf8024534f32d8c"
-    sha256 cellar: :any,                 arm64_linux:       "03012c790d3b8d1e99e2264e21a09b18bcdf69cce4166199a2b94835f0126cc0"
-    sha256 cellar: :any,                 x86_64_linux:      "42aaea9f8eb0c1ccf7788fe21dbfb6deb8bceb0d7dd6797d89fb3877fd65db57"
+    manifest_sha256 "ce608d17e2e3449bbd9e8f0e16b02ea7c36dc14dcd16623c46c34f73b9ccff0a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0998f416beecf272dba3eca5bc48ba2e725632b0053ae5e876c34336ff64b9fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf5456771dc80d754f201ecabef7223263cc6338a4af4dc282896c278fc12969"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a7851ca0ce1916313eaff984504fc482040a18cea39422ec371083d4236fc998"
+    sha256 cellar: :any,                 arm64_linux:       "090a1f7928a8a0295d8450bab5d0feddd915f2c50cffe8b75032301a98edf3c3"
+    sha256 cellar: :any,                 x86_64_linux:      "602e1dc349c904f66ef75a29ef56cbdfe1d65c2087d9e380e9574dac328e4bc2"
   end
 
   depends_on "rust" => :build
