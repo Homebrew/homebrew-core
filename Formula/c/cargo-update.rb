@@ -4,6 +4,7 @@ class CargoUpdate < Formula
   url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.8.tar.gz"
   sha256 "56bbbc1f8591ded2f650b8c33216df1d4cd98122a3103ae41678278e9fa242d2"
   license "MIT"
+  revision 1
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
@@ -29,6 +30,14 @@ class CargoUpdate < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/nabijaczleweli/cargo-update/commit/c11b49cff789241dfa76cf4174e3e349aec3743a.patch?full_index=1"
+    sha256 "7e60d61d9158b61f2975fe182157d3cdfd41f9436601b92cc2f2b9c792b8b00c"
+    type :unofficial
+    resolves "https://github.com/nabijaczleweli/cargo-update/pull/357"
+  end
+
   # The test downloads the beta toolchain using rustup.
   allow_network_access! :test
 
@@ -48,6 +57,9 @@ class CargoUpdate < Formula
   end
 
   test do
+    # `cargo-update` fails if `CARGO_HOME` does not exist.
+    ENV["CARGO_INSTALL_ROOT"] = testpath
+
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
     ENV.prepend_path "PATH", formula_opt_bin("rustup")
