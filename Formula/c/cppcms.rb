@@ -3,8 +3,8 @@ class Cppcms < Formula
 
   desc "Free High Performance Web Development Framework"
   homepage "http://cppcms.com/wikipp/en/page/main"
-  url "https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.2.tar.gz"
-  sha256 "1775beca6118a9908aa75e44f4f1174b62da8bee1ac2047ffb34897d64bc6bf5"
+  url "https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ac5813db4b4adf88413d7703224d40af181e760302ce10f2758bf03f461d6286"
   license "MIT"
 
   bottle do
