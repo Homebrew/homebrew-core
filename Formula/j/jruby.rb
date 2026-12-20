@@ -41,6 +41,21 @@ class Jruby < Formula
     end
   end
 
+  # Backport fix for rdoc download
+  patch do
+    url "https://github.com/jruby/jruby/commit/c33f0a394f688311a3ee55436dfd7e41014b85ca.patch?full_index=1"
+    sha256 "90e4f815e730f00cdd1ade7011270f1c4d670a2b892e203ec0615c21fafe5a9f"
+    type :backport
+  end
+  patch do
+    url "https://github.com/jruby/jruby/commit/fb4ce71f0ada61ad8418b9bfedc34d1d67ac3073.patch?full_index=1"
+    sha256 "11d7184b9e1076c1d0b85a635924de8f96294b1031d1bc12e0d9a85f55e4d88f"
+    type :backport
+  end
+
+  # Unable to get `mvn dependency:go-offline` to fetch dependencies needed by jffi `mvn package`
+  allow_network_access! [:build, :test]
+
   def install
     jffi_version = Version.new(File.read("pom.xml")[/<jffi\.version>([\d.]+)</i, 1])
     resource("jffi").stage do |r|
