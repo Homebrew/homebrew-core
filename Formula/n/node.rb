@@ -4,7 +4,7 @@ class Node < Formula
   url "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
   sha256 "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
   license "MIT"
-  revision 1
+  revision 2
   compatibility_version 1
   head "https://github.com/nodejs/node.git", branch: "main"
 
