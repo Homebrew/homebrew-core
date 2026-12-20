@@ -6,12 +6,12 @@ class Cx < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "61298e72fac1b70b4264331d0d9e13b5b4eeb7fa954de66eb0de5674e32eca9e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c1ff144a3c26cc74c03dfeb7206090e0e2294abbff9ffef064879bf3767a3cb"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0db588cb60c3b35fdb33301aa09be3ec282b18e436cf15b2e0d42906e08687f6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72f80c022a22e1872c963827294994ce6d26a1ce336e5a061c6dfbfc8e66595b"
-    sha256 cellar: :any,                 arm64_linux:       "f1dc50f19f6aa031dd59b2d6665bb451b9b4e70b50304ca7da8ed3b01f5f370a"
-    sha256 cellar: :any,                 x86_64_linux:      "cb6661503561ade4086e88e3bde44a225db0f2e1886c38c8671ae13aca45a033"
+    manifest_sha256 "6ffe28e1832720cebf39963e257bfaddc3caa16445dec718f270cf6b2838a4a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "af1b289fb320dd75fafb7dca6209caf6826dfde54fc5bee45c8a21e007f99165"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bceaf55636e69c89134cf91da0fd9b55b694b181dbc8aa0754309a9d7ff6ac4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2139d8fac58b354a5f7bee8e9881f298436c3005fe83fe023bbfd582238e95a1"
+    sha256 cellar: :any,                 arm64_linux:       "8a34c95191b6c4aec8f8f023468785293e69ed78ad33b982afd7b6ffb6550698"
+    sha256 cellar: :any,                 x86_64_linux:      "00d9281b6353f5a8c5021b145206f94a7f6d252c1fb5da030544e88efd00185a"
   end
 
   depends_on "rust" => :build
