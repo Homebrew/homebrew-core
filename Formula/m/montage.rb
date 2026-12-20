@@ -37,7 +37,13 @@ class Montage < Formula
 
   uses_from_macos "bzip2"
 
+  on_linux do
+    depends_on "libnsl"
+  end
+
   conflicts_with "wdiff", because: "both install an `mdiff` executable"
+
+  allow_network_access! :test
 
   def install
     # Work around multiple definition of `fstatus'. Remove in the next release.
