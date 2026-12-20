@@ -7,12 +7,12 @@ class Rclip < Formula
   head "https://github.com/yurijmikhalevich/rclip.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e4c3e6f3b012f7e096efe4fc2a8be49995f39be993bd067a1bd0811dd0872ffa"
-    sha256 cellar: :any, arm64_golden_gate: "c532fedd6baeb5dbe2d2142fbab7a0e29e99a5007ed4179c75737f7630900a8f"
-    sha256 cellar: :any, arm64_tahoe:       "f86bb8c17be80548eb34f30d7b672c443f5c0a9e3f36878518c50dfe622af502"
-    sha256 cellar: :any, arm64_sequoia:     "afe099a282ada3e9aa132859a0465aebf8fa6de764e4f997b4067d733d8b549a"
-    sha256 cellar: :any, arm64_linux:       "3981daaab6e57abc44151703ab546693cee030be12dbe8f2536469f98c212609"
-    sha256 cellar: :any, x86_64_linux:      "6a8c0bdfaf8158334ac2de3f96ed41d93759ea87f9a0929f996d82080915db2f"
+    manifest_sha256 "f35f56c1da1d1cc448242ea6bbc422a4eb18b7a79b33530480f022aef291f41f"
+    sha256 cellar: :any, arm64_golden_gate: "c2f9ff364a270af674cd0997ba94d47db17f11508343f76d8672f5bc377d4612"
+    sha256 cellar: :any, arm64_tahoe:       "710ddf47b12df62413e1d20396925f6a0b1b27c9891ec34788019e4f674ec73f"
+    sha256 cellar: :any, arm64_sequoia:     "8576cbab5691f18e82d5ead44fb1d46733c21a71eefa878d75e453773d3cbb1a"
+    sha256 cellar: :any, arm64_linux:       "842614319f97312f3b3dd34dc51046a901ea69cb608a0401549840755a607261"
+    sha256 cellar: :any, x86_64_linux:      "6d51a5623db2a6ee6011f895a1c20b881e05a30eb3332873e03dcff8d61f6ecc"
   end
 
   depends_on "cmake" => :build
