@@ -1,8 +1,8 @@
 class Highlight < Formula
   desc "Convert source code to formatted text with syntax highlighting"
   homepage "http://andre-simon.de/doku/highlight/en/highlight.php"
-  url "https://gitlab.com/saalen/highlight/-/archive/v4.22/highlight-v4.22.tar.gz"
-  sha256 "a44b3a8a02ff58d8e3a42aaa2a477d094094a7d962f2e5cd7ac115d3d7d0c779"
+  url "https://gitlab.com/saalen/highlight/-/archive/v4.23/highlight-v4.23.tar.gz"
+  sha256 "478c2c8768940731f2a9c7bb84d2358db15350e93c47ce8c2c2855fcc4f3b8a1"
   license "GPL-3.0-or-later"
   head "https://gitlab.com/saalen/highlight.git", branch: "master"
 
