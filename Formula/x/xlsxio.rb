@@ -1,8 +1,8 @@
 class Xlsxio < Formula
   desc "C library for reading values from and writing values to .xlsx files"
   homepage "https://github.com/brechtsanders/xlsxio"
-  url "https://github.com/brechtsanders/xlsxio/archive/refs/tags/0.2.38.tar.gz"
-  sha256 "ad17f929265895e1e7f5126a0fd43c972c5797ce7c76c7fe100536718a208bb5"
+  url "https://github.com/brechtsanders/xlsxio/archive/refs/tags/0.2.39.tar.gz"
+  sha256 "bf62dd1b715df488919dfa63a225bb028ef2584ec456baff8856cd4049a7ffa5"
   license "MIT"
   head "https://github.com/brechtsanders/xlsxio.git", branch: "master"
 
