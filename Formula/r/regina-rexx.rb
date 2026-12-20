@@ -6,27 +6,30 @@ class ReginaRexx < Formula
   license "GPL-2.0-or-later"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "2450e6c2200042e11e12e0e0159c1b1ba0577c0cc0b3fdd00dd97b55cb1c0ff7"
-    sha256 arm64_golden_gate: "5e6ce8921e567b2f7ecf98c4e8a781c5489f2b969b797860ea1fe9b208b94af6"
-    sha256 arm64_tahoe:       "d76bfed5b0028c56cafecba2170f782ed8931dd6407df7d000bd96d0efdf8e40"
-    sha256 arm64_sequoia:     "d46186cbae2e186143060856047562350893ed578530dc613bf6937d6256fd03"
-    sha256 arm64_sonoma:      "bab4ff512b66e827e7da2dcf394cdf82aba419cc239080d869f57d99a2cfa2d5"
-    sha256 sonoma:            "8145e5d4412439e1e009aa1f4ed9c38f3a09f98a52d95c2ec1a12f3d44615a06"
-    sha256 arm64_linux:       "7af7c2860e82d3491fd3c16780357d93cf5e079faa31818422788639409ef536"
-    sha256 x86_64_linux:      "bfd12c2f8bcc5e7a606df315404dd46fe556613c395bb87f0971c7bf7f85e868"
+    rebuild 2
+    manifest_sha256 "957bd1e9e15ed122e8182c7f3366e090c039ef4c60a237f4cadb0a89b31c7c41"
+    sha256 arm64_golden_gate: "3dc4c62dbd862a94b1fdf0cacdede3da58ad331d6ca93570e5cea44179647089"
+    sha256 arm64_tahoe:       "a143a1843bbe4e614624bfd260ee83d160bf46f570082419cd74544e61b19f4f"
+    sha256 arm64_sequoia:     "1e7dc6180b4a61f84f574ce658fb73fd873674a8b699f8cdc4f47861a43c6faf"
+    sha256 arm64_linux:       "f5f907ddea010fa618c946945158a61ec21b177b2ce42c95b20cf61735ae8cd2"
+    sha256 x86_64_linux:      "3ed9adad3c6587a6be810d8b66cb6cec8503cb01192fa608e64a46d5dc7ebbb4"
   end
 
   uses_from_macos "libxcrypt"
 
+  deny_network_access!
+
   def install
     ENV.deparallelize # No core usage for you, otherwise race condition = missing files.
-    system "./configure", *std_configure_args,
-                          "--with-addon-dir=#{HOMEBREW_PREFIX}/lib/regina-rexx/addons",
-                          "--with-brew-addon-dir=#{lib}/regina-rexx/addons"
+
+    install_addon_dir = lib/"regina-rexx/addons"
+    addon_dir = HOMEBREW_PREFIX/install_addon_dir.relative_path_from(prefix)
+    system "./configure", "--with-addon-dir=#{addon_dir}",
+                          "--with-brew-addon-dir=#{install_addon_dir}",
+                          *std_configure_args
     system "make"
 
-    install_targets = OS.mac? ? ["installbase", "installbrewlib"] : ["install"]
+    install_targets = OS.mac? ? ["installbase", "installbrewlib"] : ["install", "addonsdir=#{install_addon_dir}"]
     system "make", *install_targets
   end
 
