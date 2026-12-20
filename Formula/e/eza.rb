@@ -4,6 +4,7 @@ class Eza < Formula
   url "https://github.com/eza-community/eza/archive/refs/tags/v0.23.5.tar.gz"
   sha256 "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f"
   license "EUPL-1.2"
+  revision 1
   head "https://github.com/eza-community/eza.git", branch: "main"
 
   bottle do
@@ -20,7 +21,7 @@ class Eza < Formula
   depends_on "pandoc" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
 
   deny_network_access!
 
@@ -68,7 +69,7 @@ class Eza < Formula
     assert_equal "--", eza_output.call
 
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"eza", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
