@@ -8,14 +8,13 @@ class Jabba < Formula
   head "https://github.com/Jabba-Team/jabba.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e30d40332d114876bf86cacba2350d255568c4fd5563f38ba400784e86999f5e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "596e8fac61ffd6a4dcb359bb6eb612f65516ca33df360b2adf9b952b0788b31f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0ad1617eea05f061bf712ec27367696f9ce94de19c9640f87b4c826198843f27"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e23e383d60bef6a4a7a62bede2102907a3eb70b410017554b07ec2a19e7129cd"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "072a21b1e3ff6d119ecd82b9fab18ccec57dad41334f5e9e7a78c8ad5fb6e4d9"
-    sha256 cellar: :any_skip_relocation, sonoma:            "b09a6b0160a4a952d440eba94a5ec65a4988faaef0c24b3151cab3b92c082874"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2de862360086fe9b87293e4eb6e2b0ababde201289a570343379dc31ec99368e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ca6d53eede11f5eab0c9b75e53ac133f978a3978491452c2bca2c4411a0e9b36"
+    rebuild 1
+    manifest_sha256 "0a7237aedc93ca754c76705056b54c4b4bd268fd3ebff2d4ffa4993e01942d76"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5b5c7a3c918e988ce397a6ca153037693bcd6a08053d9fd3dc200182dd39df9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cb7bed11f22a8412103ab90b04570279713cd332f5920335024e49bb27df6ea5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "44c9422415d69c684e608ef079f2955a49bd10df6eba5671b9de35d5b619b8e4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2d5fafaa1ab52ad3f468ea6222a8cc9285119f45f7da71991e7f8e864a17871e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fae9ed50ba3220880e9eaac0c92d39121cd937237c3f7ca2d5f27a90b5ff67fc"
   end
 
   depends_on "go" => :build
@@ -31,6 +30,7 @@ class Jabba < Formula
     ENV["JABBA_GET"] = "false"
     inreplace "Makefile", " bash install.sh", " bash install.sh --skip-rc"
     system "make", "install", "VERSION=#{version}", "JABBA_HOME=#{prefix}"
+    generate_completions_from_executable(bin/"jabba", shell_parameter_format: :cobra)
   end
 
   def caveats
