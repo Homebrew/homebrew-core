@@ -4,6 +4,7 @@ class Gitg < Formula
   url "https://download.gnome.org/sources/gitg/50/gitg-50.tar.xz"
   sha256 "331216a86920cd4e8ab9b0036e63cecb3e1a1d1162c61aa31bd6924e985a8154"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -41,8 +42,8 @@ class Gitg < Formula
   depends_on "json-glib"
   depends_on "libdazzle"
   depends_on "libgee"
-  depends_on "libgit2"
   depends_on "libgit2-glib"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libhandy"
   depends_on "libpeas@1"
   depends_on "libsecret"
@@ -98,7 +99,7 @@ class Gitg < Formula
       }
     C
 
-    ENV.prepend_path "PKG_CONFIG_PATH", formula_opt_lib("libgit2")/"pkgconfig"
+    ENV.prepend_path "PKG_CONFIG_PATH", dep("libgit2").opt_lib/"pkgconfig"
     flags = shell_output("pkgconf --cflags --libs libgitg-1.0").chomp.split
     system ENV.cc, "test.c", "-o", "test", *flags
     system "./test"
