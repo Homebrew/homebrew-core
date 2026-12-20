@@ -1,8 +1,8 @@
 class Fedify < Formula
   desc "CLI toolchain for Fedify"
   homepage "https://fedify.dev/cli"
-  url "https://registry.npmjs.org/@fedify/cli/-/cli-2.4.6.tgz"
-  sha256 "4ebc535523b48ae964f017fece11eb6b921b15c4aa790841bafaac1bbae30181"
+  url "https://registry.npmjs.org/@fedify/cli/-/cli-2.4.7.tgz"
+  sha256 "6196f26bad7502be8579baa6dc9891f8e1117d394129a7139b67bd80179dcb31"
   license "MIT"
   head "https://github.com/fedify-dev/fedify.git", branch: "main"
 
