@@ -1,8 +1,8 @@
 class EffectcraftCli < Formula
   desc "Headless EffectCraft motion graphics renderer and scripting tool, with MCP"
   homepage "https://getartcraft.com/apps/effectcraft"
-  url "https://github.com/storytold/effectcraft/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "c63bc708a0190b54ac14d059d80e24530eb6e60367274380738322a0d5954ec7"
+  url "https://github.com/storytold/effectcraft/archive/refs/tags/v0.27.0.tar.gz"
+  sha256 "38375a46f79e5c4c4da3036c91a98c58640b4cabbbf87f9e026a3e87149e8284"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/effectcraft.git", branch: "main"
 
@@ -12,12 +12,12 @@ class EffectcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "2c5915548d210326adb896f0a576cdd2b8447fbfe5470bc94bdba493b1bfbbeb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c601c16c5212ac202e3b6e160453de1a88d513fb7eacbc609541a6c2680a4325"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4b44a102a4e07cc5154a9a492c3555f6648e340fb329e80de738d2f9dc9d7da8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cbd268d24805dffc26129ead77919b49e843072de70f8d34b153660fe5a82426"
-    sha256 cellar: :any,                 arm64_linux:       "0ab625e7f1a8d3274b8e68e43a7eea051f2e16b5704b08267a8d07e998d518fe"
-    sha256 cellar: :any,                 x86_64_linux:      "074923c60cdc4406e14cdd3a1d445b3278f6b7f956ed92c23b386f2f07c72674"
+    manifest_sha256 "0b32b5211086e36690fd195dfe2cf683f2deb10485d2f8d1ebb9f28600fc4632"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "48a431955e09d9546f3f949a7f4c4ad4c681ef8da723b23e16c6ee274980f250"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "30a2ebf117e4ccd60bd6d430b383ac37314502eb007f3afa66bf6bbb27a7b485"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ed3af091113bbb5dfb6310a08c9a85a38959ffff22ee1d5533b55586bbebbac4"
+    sha256 cellar: :any,                 arm64_linux:       "ce32bfe1ead7a2619f9d9c1bcce122cc09ca2b1354323cfd5c61fcc75c68aaf2"
+    sha256 cellar: :any,                 x86_64_linux:      "c71780b8f47131184bdd0399fb2dca5e1750a773abca8eead47d3ea5ecc91518"
   end
 
   depends_on "rust" => :build
