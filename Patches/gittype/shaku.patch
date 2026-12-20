@@ -1,0 +1,15 @@
+--- a/src/component.rs
++++ b/src/component.rs
+@@ -8,6 +8,12 @@
+ use std::hash::Hash;
+ use std::sync::Arc;
+ 
++/// Names the interface of a component without the bounds of its [`Component`] impl.
++#[doc(hidden)]
++pub trait ComponentInterface<M> {
++    type Interface: Interface + ?Sized;
++}
++
+ /// Components provide a service by implementing an interface. They may use
+ /// other components as dependencies.
+ ///

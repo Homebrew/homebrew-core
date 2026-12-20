@@ -4,6 +4,7 @@ class Gittype < Formula
   url "https://github.com/unhappychoice/gittype/archive/refs/tags/v0.10.5.tar.gz"
   sha256 "2b9930fd295842ab753e56fe39a544cb2fbc00afe631b749795960b8ad6d888e"
   license "MIT"
+  revision 1
   head "https://github.com/unhappychoice/gittype.git", branch: "main"
 
   bottle do
@@ -18,12 +19,36 @@ class Gittype < Formula
   depends_on "openssl@4" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/unhappychoice/gittype/pull/564
 
   uses_from_macos "sqlite"
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Work around `shaku` modules hanging Rust 1.99+: https://github.com/rust-lang/rust/issues/164727
+  # Remove the resources and the `database.rs` patch when fixed in Rust or `shaku`.
+  resource "shaku" do
+    url "https://static.crates.io/crates/shaku/shaku-0.6.3.crate"
+    sha256 "5a53439ced3494971c8fd8c314cc526adbf6b924cfa0906e996752f13e36a65c"
+
+    patch do
+      file "Patches/gittype/shaku.patch"
+      type :unofficial
+      resolves "https://github.com/rust-lang/rust/issues/164727"
+    end
+  end
+
+  resource "shaku_derive" do
+    url "https://static.crates.io/crates/shaku_derive/shaku_derive-0.6.1.crate"
+    sha256 "524f791f1f958b9c1825c1e48657d3bc485ee9ac4a1c7c226ab7fc7010afa7dc"
+
+    patch do
+      file "Patches/gittype/shaku_derive.patch"
+      type :unofficial
+      resolves "https://github.com/rust-lang/rust/issues/164727"
+    end
   end
 
   # `cargo update --precise 0.9.114 openssl-sys` for minimum needed to use OpenSSL 4
@@ -38,13 +63,13 @@ class Gittype < Formula
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
-    # TODO: Remove when Rust's trait solver no longer hangs compiling the Shaku module.
-    # https://github.com/rust-lang/rust/issues/151723
-    # Upstream uses Rust 1.98.1: https://github.com/unhappychoice/gittype/commit/eed13acb1520925f46ff118f2e401b82d3e40cbe
-    ENV["RUSTC_BOOTSTRAP"] = "1"
-    ENV.append "RUSTFLAGS", "-Znext-solver=no"
 
-    system "cargo", "install", *std_cargo_args
+    patched_crates = resources.flat_map do |r|
+      path = buildpath/r.name
+      r.stage(path)
+      ["--config", "patch.crates-io.#{r.name}.path=\"#{path}\""]
+    end
+    system "cargo", "install", *patched_crates, *std_cargo_args
   end
 
   test do
@@ -61,6 +86,20 @@ class Gittype < Formula
 end
 
 __END__
+diff --git a/src/infrastructure/database/database.rs b/src/infrastructure/database/database.rs
+--- a/src/infrastructure/database/database.rs
++++ b/src/infrastructure/database/database.rs
+@@ -20,6 +20,10 @@ pub struct Database {
+     connection: Mutex<Connection>,
+ }
+ 
++impl<M> shaku::ComponentInterface<M> for Database {
++    type Interface = dyn DatabaseInterface;
++}
++
+ impl shaku::Component<crate::presentation::di::AppModule> for Database {
+     type Interface = dyn DatabaseInterface;
+     type Parameters = ();
 diff --git a/Cargo.lock b/Cargo.lock
 index 692a8d3..358932b 100644
 --- a/Cargo.lock
