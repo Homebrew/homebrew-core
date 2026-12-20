@@ -5,6 +5,11 @@ class Oxfmt < Formula
   sha256 "89a91384f165a575cd5c52b95833216062c43f04215cdb1c8a8a7ef7496d6d3e"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/^oxfmt[._-]v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     rebuild 1
     manifest_sha256 "aee8ae975c1e7caa606d2d85be9073bab872c31a9dc8bd8086fecd33e83e5624"
