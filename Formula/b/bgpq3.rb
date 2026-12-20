@@ -1,8 +1,8 @@
 class Bgpq3 < Formula
   desc "BGP filtering automation for Cisco, Juniper, BIRD and OpenBGPD routers"
   homepage "http://snar.spb.ru/prog/bgpq3/"
-  url "https://github.com/snar/bgpq3/archive/refs/tags/v0.1.38.tar.gz"
-  sha256 "c4a424825e6c9c9ec48c2583dcbbfc3016d15cc0be1dc55d07827e1b9b79888c"
+  url "https://github.com/snar/bgpq3/archive/refs/tags/v0.1.39.tar.gz"
+  sha256 "662bda05420a597489d17d3349ba425324b0e663b1057156839f29410d1d0ca3"
   license "BSD-2-Clause"
   head "https://github.com/snar/bgpq3.git", branch: "master"
 
