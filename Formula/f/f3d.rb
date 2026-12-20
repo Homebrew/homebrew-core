@@ -4,7 +4,7 @@ class F3d < Formula
   url "https://github.com/f3d-app/f3d/archive/refs/tags/v4.0.1.tar.gz"
   sha256 "336dd26581a0a9b0bf9e6e9c900e3f103cf6df58971cfd5bbaf6fa93cd285560"
   license "BSD-3-Clause"
-  revision 1
+  revision 2
 
   # Upstream creates releases that use a stable tag (e.g., `v1.2.3`) but are
   # labeled as "pre-release" on GitHub before the version is released, so it's
@@ -15,12 +15,12 @@ class F3d < Formula
   end
 
   bottle do
-    manifest_sha256 "9208674368ccc6ec0df11314954776ca290cb6c05d995113ca1713bcf123d5e7"
-    sha256 cellar: :any, arm64_golden_gate: "9939e1a95d84353196c33f1e009a3a0b8c6d5d6c518694c4771221ca95cbe485"
-    sha256 cellar: :any, arm64_tahoe:       "3f65a8f056b57e9d523c3dba2eda125b0a97b434bd0ea244acc624b01ee09c86"
-    sha256 cellar: :any, arm64_sequoia:     "aa9c9c4c87afc834417e0a5719479a7430e336e469da033b2854e31956281d61"
-    sha256 cellar: :any, arm64_linux:       "8478423c2341a34a235ca83c64f953fbd2be0a4ae681b452c36aedd816741bd6"
-    sha256 cellar: :any, x86_64_linux:      "3a446853b904df77229af9549f7be6c25d21e66a2992808fa37ec0af131b94d7"
+    manifest_sha256 "09127a71fdc01548848949e262ca3b606d2d47d47660b7b9763780b061d45b13"
+    sha256 cellar: :any, arm64_golden_gate: "a10e991cd0f794af15f24b15dbb8923c93c9e19ae9ddb86c2e1bfe99c30b7bf1"
+    sha256 cellar: :any, arm64_tahoe:       "c5ca9efcf7d8ae3d0090d3f6ac58b076546baa54365bb77ece7cc436e2a1b066"
+    sha256 cellar: :any, arm64_sequoia:     "15bc0d2b07b3b9f137b75fbb13b10eec0d7a1b62cf19068d3dd50cbf2dfda3c5"
+    sha256 cellar: :any, arm64_linux:       "31864594b7d49f2b44cd0b02c9c7424b9db36b27de853fecbb185f4d8486c9bb"
+    sha256 cellar: :any, x86_64_linux:      "a0db86b30b8ad7f74ebb5c04ce077a32665e97ea3daaefef28212a6809a6ca17"
   end
 
   depends_on "cmake" => :build

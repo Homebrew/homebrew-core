@@ -4,6 +4,7 @@ class Gmsh < Formula
   url "https://gmsh.info/src/gmsh-5.0.0-source.tgz"
   sha256 "53c52947240ef56edd82ca568f82345a0b4b7814e6090bb473233dab32b56851"
   license "GPL-2.0-or-later"
+  revision 1
   head "https://gitlab.onelab.info/gmsh/gmsh.git", branch: "master"
 
   livecheck do
@@ -12,12 +13,12 @@ class Gmsh < Formula
   end
 
   bottle do
-    manifest_sha256 "27b5cb0dc1f1edf973a701b29d7009d91ef972ba75ed1fd449fa563571293c5d"
-    sha256 cellar: :any, arm64_golden_gate: "4afef6d6cf68a3193c34fdf5221c3db3a092d3b7ac88a4465bcac7edfef5aef6"
-    sha256 cellar: :any, arm64_tahoe:       "b00bf97a50c1922999164c664cd01f64b0ef4df04fbbc92f759f7e3d9be28fc0"
-    sha256 cellar: :any, arm64_sequoia:     "0495a9d62bd9deef7610c7b148842f74470cfe3cb1a84630fae43a0d6824c486"
-    sha256 cellar: :any, arm64_linux:       "c0a4692baf571fae5ced7e14df55dd701763154f0847bad5416363355b6b6e36"
-    sha256 cellar: :any, x86_64_linux:      "94c184b91063f6e143acefddb6b4ca0abf518f13ee4c528a2ae27a181ff29861"
+    manifest_sha256 "47b762304231385ae81efd2013b6e2a2cd33fa57b4feec93486519b228bde6b3"
+    sha256 cellar: :any, arm64_golden_gate: "78e376d7d946a40d0e6bc0f296cbccffc98c6265f3fb41b701d452d00cfe2d62"
+    sha256 cellar: :any, arm64_tahoe:       "4eaad1d2f2b0ecb33842248879d85f502dcfae7e1e1cf2de61e9661e192cf655"
+    sha256 cellar: :any, arm64_sequoia:     "14aa85717a8d0e8e7fbf5eed79fdd904478ba604c49a5d3e9e64c6c0cf64b5de"
+    sha256 cellar: :any, arm64_linux:       "dd2418463bf81ab98d438a1e8a3404b470c04ae97dc652b503dcf36f17afb28e"
+    sha256 cellar: :any, x86_64_linux:      "feaa55f37b3c6b71957e1f436f130098149757fb18664e0ef98b1863f02238d5"
   end
 
   depends_on "cmake" => :build
@@ -61,6 +62,7 @@ class Gmsh < Formula
       -DENABLE_PETSC=OFF
       -DENABLE_SLEPC=OFF
       -DENABLE_OCC=ON
+      -DENABLE_CGNS=OFF
       -DENABLE_SYSTEM_CONTRIB=ON
     ]
 

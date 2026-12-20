@@ -1,11 +1,10 @@
 class Opencascade < Formula
   desc "3D modeling and numerical simulation software for CAD/CAM/CAE"
   homepage "https://dev.opencascade.org/"
-  url "https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_9_3.tar.gz"
-  sha256 "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+  url "https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V8_0_2.tar.gz"
+  sha256 "4b3ecaa559cd4f772a8a763668ca692bf79a36b05c41e8871139eb8d4625de9c"
   license "LGPL-2.1-only"
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
 
   # The first-party download page (https://dev.opencascade.org/release)
   # references version 7.5.0 and hasn't been updated for later maintenance
@@ -21,12 +20,12 @@ class Opencascade < Formula
   end
 
   bottle do
-    manifest_sha256 "f7c2f50702ba9ce8da0b0f6ecc247511a6596272c8bb696ecea34a9e19790255"
-    sha256 cellar: :any, arm64_golden_gate: "f3e8a4afb66a07801bd3977a165e9b897d4c49d3b65e41b556167ad1ff0b7cae"
-    sha256 cellar: :any, arm64_tahoe:       "cbbb914aee6197f6ce60cf75b26e8b558be68699265c79cfe7e51e9713a10ea8"
-    sha256 cellar: :any, arm64_sequoia:     "b62765e91c1b704cbee71297fc1901beb9db38d6a08d720735b490c10684b957"
-    sha256 cellar: :any, arm64_linux:       "567e8bba26485d08562963d9c9870ccaeb691e1acbefb07ee2606ff88040ace2"
-    sha256 cellar: :any, x86_64_linux:      "7118d9aee4489f4076b44ec19afa439de79466d5e4e96793467ed3bfb2b52e1d"
+    manifest_sha256 "2f2be272e29d3b1eee1de93b24f1fc9fe545a6b770d865ab96c95890adab3fc2"
+    sha256 cellar: :any, arm64_golden_gate: "c61199347b0ed05240c47d567de71155f2f328ce596d4c2c80dbda9135d96daf"
+    sha256 cellar: :any, arm64_tahoe:       "4b60bc448ae6929579db7ee1cd510dfa536699da041c7a18edd998a8d77b88b9"
+    sha256 cellar: :any, arm64_sequoia:     "67b981cf20b1c50ce81c9f7f229dba99ac6997afc5601f32794d08742a449589"
+    sha256 cellar: :any, arm64_linux:       "19e85b9def3c432442b32ff9a36293d7e72dbd833953d687f97cd900051d605d"
+    sha256 cellar: :any, x86_64_linux:      "b2299fbce1fc70578ef4a4bc0696f171001dab5e26708e344d9b48e417ac6826"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -124,7 +123,7 @@ class Opencascade < Formula
     # Make sure hardcoded library name references in our CMake config files are valid.
     (testpath/"CMakeLists.txt").write <<~CMAKE
       cmake_minimum_required(VERSION 4.0)
-      set(CMAKE_CXX_STANDARD 11)
+      set(CMAKE_CXX_STANDARD 17)
       project(test LANGUAGES CXX)
       find_package(OpenCASCADE REQUIRED)
       add_executable(test main.cpp)
