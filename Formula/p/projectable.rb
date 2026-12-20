@@ -4,7 +4,7 @@ class Projectable < Formula
   url "https://github.com/dzfrias/projectable/archive/refs/tags/1.3.2.tar.gz"
   sha256 "8677aa186b50e28ae1addaa9178b65de9e07b3fcd54056fd92464b49c9f71312"
   license "MIT"
-  revision 1
+  revision 2
   head "https://github.com/dzfrias/projectable.git", branch: "main"
 
   bottle do
@@ -19,7 +19,7 @@ class Projectable < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -67,8 +67,8 @@ class Projectable < Formula
 
     openssl_lib = dep("openssl").opt_lib
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
       formula_opt_lib("libssh2")/shared_library("libssh2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       openssl_lib/shared_library("libcrypto"),
       openssl_lib/shared_library("libssl"),
     ].each do |library|
