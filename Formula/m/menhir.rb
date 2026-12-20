@@ -20,6 +20,8 @@ class Menhir < Formula
   depends_on "ocamlbuild" => :build
   depends_on "ocaml"
 
+  deny_network_access!
+
   def install
     # Use the release profile like opam so `menhirLib` matches copies bundled by other formulae
     system "dune", "build", "--release", "@install"
