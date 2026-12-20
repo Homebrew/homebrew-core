@@ -1,8 +1,8 @@
 class Nushell < Formula
   desc "Modern shell for the GitHub era"
   homepage "https://www.nushell.sh"
-  url "https://github.com/nushell/nushell/archive/refs/tags/0.117.0.tar.gz"
-  sha256 "ccb5640f8f88b48787c946daf87a349972b939c2edbc5a3b4ca6fc0921bddd6b"
+  url "https://github.com/nushell/nushell/archive/refs/tags/0.118.0.tar.gz"
+  sha256 "0f9513a044e75503b6b34302f12812886d95d260febd4e0c2bbff0060bfb544b"
   license "MIT"
   head "https://github.com/nushell/nushell.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Nushell < Formula
   end
 
   bottle do
-    manifest_sha256 "d59c9371408d2d9504f0d74cf6412ad467c9fb886c075de4e71c7eb71a3b26ef"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6140577dbc3fd54dfef8b8a74d7952be152d1fe780389fbd9361e9d4b3e994c6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ac90b102a7fe43b30d6aa75f560680d4fb29c9e76d6456942adf14fd41f9685a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3323239e4bf69c8ef9ddc9f67a92d4d335dfe8c8ef13a647779f6207edc0cbb"
-    sha256 cellar: :any,                 arm64_linux:       "47488a0bc802e4f8229543232fc4c8b50a06ea3335556f541c48920dc66b087a"
-    sha256 cellar: :any,                 x86_64_linux:      "5f8609e016e389b0af8cbd788629ca3db7c41fca3edb5f0264bce23f8c107926"
+    manifest_sha256 "57e309e3cd9063ce123a4cb905719f50bd30cdd5ecca9002bd2f35343717654d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d92000474d465af1be280ffde69eabe0abe63f2ca9c009af75d1cfc0e007be64"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f1646c8533dfbfcf33f344fb3f66178a5fb5b6b340f9357a4a68477fb0e3293f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c269f8f5bec80bf201c782daf569964ed57bf49f33b7ef1121ab08ce3e21851"
+    sha256 cellar: :any,                 arm64_linux:       "1a61a91c7ce3f8227a6fcf18738df48b72359ea5c467bc104a29dbb4c27e4bd5"
+    sha256 cellar: :any,                 x86_64_linux:      "a54cddd1f93ebad641a965d2ad1341e1c249f2a0aa789ca8bf4ac558299222c0"
   end
 
   depends_on "pkgconf" => :build
