@@ -1,18 +1,18 @@
 class Yeet < Formula
   desc "Packaging tool that lets you declare build instructions in JavaScript"
   homepage "https://github.com/TecharoHQ/yeet"
-  url "https://github.com/TecharoHQ/yeet/archive/refs/tags/v0.13.0.tar.gz"
-  sha256 "971be1fd808473672e752e42f305176a5732183f2386e4bc689d39937fca0daf"
+  url "https://github.com/TecharoHQ/yeet/archive/refs/tags/v0.14.0.tar.gz"
+  sha256 "ce5a3844c86bd60c73f13b3afe441298837c9f89e4d43dbdd77dfa77fecc3dd8"
   license "MIT"
   head "https://github.com/TecharoHQ/yeet.git", branch: "main"
 
   bottle do
-    manifest_sha256 "fd667f537e8bdc5a612abcef0ba6139734f817c9df07b5fb61977997a52a9aad"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "737a2f5559852831e3f8a4bc65194d16b4c68c70b3d360635279fea438f79f79"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "737a2f5559852831e3f8a4bc65194d16b4c68c70b3d360635279fea438f79f79"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "737a2f5559852831e3f8a4bc65194d16b4c68c70b3d360635279fea438f79f79"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4ca6d1b34f1aaa9660c88aabb0ab2f60c0bc20f01706cbd3fecb3ffa02c0fefa"
-    sha256 cellar: :any,                 x86_64_linux:      "5a18cdf2626ffa9c36781889417d37d16781baf1d0c21de4439975c0da597ae3"
+    manifest_sha256 "e45b730f520a69eab2dcb65d5c0ef98033e498aa42ba4aa57c1dd2824738f54f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "269010542555aee142c669a8230051b845a6b39b8fecece0f5676e138e84a19c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "269010542555aee142c669a8230051b845a6b39b8fecece0f5676e138e84a19c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "269010542555aee142c669a8230051b845a6b39b8fecece0f5676e138e84a19c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "33dd98476ff9203f53e7775a5b6140458183f79236a2c8c1e2764e1c6a97ed71"
+    sha256 cellar: :any,                 x86_64_linux:      "7dfe7f06cea20eb53ee17b01b83461e30173b44fad6c8a242ee2263fc28bd428"
   end
 
   depends_on "go" => :build
