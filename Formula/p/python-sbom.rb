@@ -3,8 +3,8 @@ class PythonSbom < Formula
 
   desc "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels"
   homepage "https://python-sbom.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/4c/5e/a831f11876d731585c0d5de2f13aed772d1cbc0e13220429be67927159f6/python_sbom-0.7.0.tar.gz"
-  sha256 "fdafa03cb556cf8132b78acbe9a033c56055d3a79e062d7666a5c37da502c4ff"
+  url "https://files.pythonhosted.org/packages/a8/31/70b97fdb048047f113280272c655676285e70c62f3af78389af32c515c07/python_sbom-0.7.1.tar.gz"
+  sha256 "8bd026d6f6b15d6c00d7ae8ff853aec50981496e1fb73a171c0f3ec7c29fda95"
   license "MIT"
   head "https://github.com/tox-dev/python-sbom.git", branch: "main"
 
