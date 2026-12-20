@@ -1,8 +1,8 @@
 class Verovio < Formula
   desc "Command-line MEI music notation engraver"
   homepage "https://www.verovio.org"
-  url "https://github.com/rism-digital/verovio/archive/refs/tags/version-6.4.1.tar.gz"
-  sha256 "401e555ab19825d6843f662c8d4e40a310f0f63f349461d24b685d6e32209fbc"
+  url "https://github.com/rism-digital/verovio/archive/refs/tags/version-6.5.0.tar.gz"
+  sha256 "bdeb6ae5cfecf64c3989eb81563fde8b51e873879151a093b7d9a5fc558aa373"
   license "LGPL-3.0-only"
   head "https://github.com/rism-digital/verovio.git", branch: "develop"
 
@@ -17,6 +17,19 @@ class Verovio < Formula
 
   depends_on "cmake" => :build
 
+  on_sequoia :or_older do
+    depends_on "llvm"
+
+    fails_with :clang do
+      cause "floating-point `std::from_chars` requires macOS 26 libc++"
+    end
+  end
+
+  fails_with :gcc do
+    version "13"
+    cause "Requires C++23 consteval propagation (P2564) for `std::format_string` in `std::map`"
+  end
+
   resource "homebrew-testdata", :test do
     url "https://www.verovio.org/examples/downloads/Ahle_Jesu_meines_Herzens_Freud.mei"
     sha256 "79e6e062f7f0300e8f0f4364c4661835a0baffc3c1468504a555a5b3f9777cc9"
@@ -25,6 +38,12 @@ class Verovio < Formula
   allow_network_access! :test
 
   def install
+    if OS.mac? && MacOS.version <= :sequoia
+      # Link LLVM's libc++ as the system one lacks floating-point `std::from_chars` before macOS 26
+      ENV.prepend_path "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("llvm")/"c++"
+      ENV.append_to_cflags "-D_LIBCPP_DISABLE_AVAILABILITY"
+    end
+
     system "cmake", "-S", "./cmake", "-B", "tools", *std_cmake_args
     system "cmake", "--build", "tools"
     system "cmake", "--install", "tools"
