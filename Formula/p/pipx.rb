@@ -3,8 +3,8 @@ class Pipx < Formula
 
   desc "Execute binaries from Python packages in isolated environments"
   homepage "https://pipx.pypa.io"
-  url "https://files.pythonhosted.org/packages/74/02/a3a664ece986b016d0e6f15c93f316804801a2fc2709354def507de7a828/pipx-1.21.8.tar.gz"
-  sha256 "2ebcd0bf832eaed1fb5655ba1b975486468c6ebc67296b4965e1b2d90c565d20"
+  url "https://files.pythonhosted.org/packages/1d/62/93c6a51694d7d498fd22c2bc238fc90a061cb4ecdeeb36fe4c04ff24ec9f/pipx-1.22.0.tar.gz"
+  sha256 "d0243932515d2424182cf5c679c6f814858bf3ebe77613c22c3ef8381e0f09f7"
   license "MIT"
   head "https://github.com/pypa/pipx.git", branch: "main"
 
@@ -21,8 +21,8 @@ class Pipx < Formula
   depends_on "python@3.15"
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "click" do
@@ -31,8 +31,8 @@ class Pipx < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e1/5a/5bdcce1c2256e39a5d0c9e67f3bfaccdf86d951b418b2efc8736a2a700e0/filelock-4.6.2.tar.gz"
-    sha256 "0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "packaging" do
