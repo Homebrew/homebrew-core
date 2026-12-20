@@ -9,12 +9,12 @@ class Commitizen < Formula
   head "https://github.com/commitizen-tools/commitizen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4b138018fbc0daed4bb0cf30c6196c0f5437479a12bbbe37d619c57e1209d58a"
-    sha256 cellar: :any, arm64_golden_gate: "d36783bea4bb7bdef878ffb60402f6044d8c3dce2f1d7855917b4a0cc9ae8c14"
-    sha256 cellar: :any, arm64_tahoe:       "e08528906be280801ce14c5628f2ef8f9baabe1543510327bba856a091918527"
-    sha256 cellar: :any, arm64_sequoia:     "d1e492cb6978ed85624671bcdcc96cf5efd269d892fd6b2dcee6f06e0a9d5c9d"
-    sha256 cellar: :any, arm64_linux:       "57e3096528e64bc29ab1ea4dddacc42accb118cd435fc55e61cf5279602dbacc"
-    sha256 cellar: :any, x86_64_linux:      "4b4e3297d6ee051654e3f4c4caec7fba8f46a7912fca6cddd3df3acd1fe2b440"
+    manifest_sha256 "3d52b97baef49bd2c8762f5a9b1e6f341cc91e2505334b815e66a2f20a0b47c2"
+    sha256 cellar: :any, arm64_golden_gate: "258b9a262623facb5f70b852243bcbb7754583dd0083fca5803f474b9749109c"
+    sha256 cellar: :any, arm64_tahoe:       "ae858eae95b2b6544ed37be78e78e38fcd54b4e2baea525b6f0a04e868fb6a6c"
+    sha256 cellar: :any, arm64_sequoia:     "8e21915e849785514ec4ef546bce0a302f0ab48312e182de85534a15d495e421"
+    sha256 cellar: :any, arm64_linux:       "17bdd18da35c7b89a6c394565a0c0db127f4490bad7b777c3b572bac85adb7f7"
+    sha256 cellar: :any, x86_64_linux:      "67b1216ec53a16fb587e1545709d5894a000d6b4ed36a3ae319c33ed4acf63e7"
   end
 
   depends_on "rust" => :build
