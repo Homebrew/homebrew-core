@@ -3,17 +3,17 @@ class Cppcms < Formula
 
   desc "Free High Performance Web Development Framework"
   homepage "http://cppcms.com/wikipp/en/page/main"
-  url "https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.2.tar.gz"
-  sha256 "1775beca6118a9908aa75e44f4f1174b62da8bee1ac2047ffb34897d64bc6bf5"
+  url "https://github.com/artyom-beilis/cppcms/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "ac5813db4b4adf88413d7703224d40af181e760302ce10f2758bf03f461d6286"
   license "MIT"
 
   bottle do
-    manifest_sha256 "4676dc451dfc4f2c40ef16f1b4000adba0d96e88f0ef3c68472d94d75404ab22"
-    sha256 cellar: :any, arm64_golden_gate: "0d193ab4a71fec4a93c39b200b9208511d62f4265b99cea957091b8630698c91"
-    sha256 cellar: :any, arm64_tahoe:       "fdbe60780dff88f91746b900e55406d3882aa7aa2a6c44a1823cebc5e1640c51"
-    sha256 cellar: :any, arm64_sequoia:     "0e022eb61efcd8345ff984e1978dabee687bea4a071c22cdcd1c595050a45e5c"
-    sha256 cellar: :any, arm64_linux:       "6968bb4e80c512a3dace6e211b061abfd023a5b2c43f31eb843bc4a2082c2bde"
-    sha256 cellar: :any, x86_64_linux:      "14aa9e648c3bb21136239bd4f14f11bac81c4281447747d70b37aff2108cc439"
+    manifest_sha256 "d5c734a887b61e9024058ece729a1b4ee96c3ed6cf9d218bad6c501a3a4b21e1"
+    sha256 cellar: :any, arm64_golden_gate: "df2d4cc6aa0e93db253e40a143f3bca99829fdf2e3987c06f36d4d1789f3631e"
+    sha256 cellar: :any, arm64_tahoe:       "5164c0ea43ee6a6f15a626096dd2c8dbb528a8db785c6a33159216f990cdff90"
+    sha256 cellar: :any, arm64_sequoia:     "de105c378dd003f64f0ff7133e518623551f7c8851e197dcb5e12c73c1b95105"
+    sha256 cellar: :any, arm64_linux:       "722c11ec09a0fb01fff7a286296b01f985116ae5825c6a6445d8836f75372f30"
+    sha256 cellar: :any, x86_64_linux:      "77e18e9a8fda3ae24e04a4e8c9722dafa32b97e364f6e8bf5814f1504943c4b3"
   end
 
   depends_on "cmake" => :build
