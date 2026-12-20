@@ -4,6 +4,7 @@ class Gfold < Formula
   url "https://github.com/nickgerace/gfold/archive/refs/tags/2026.9.0.tar.gz"
   sha256 "d5bc582d8cd9c2f05097f6e7669f166ded64a0108373e75bbd864e3f6e63997b"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/nickgerace/gfold.git", branch: "main"
 
   livecheck do
@@ -22,7 +23,7 @@ class Gfold < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -58,7 +59,7 @@ class Gfold < Formula
     # libgit2 linkage test to avoid using vendored one
     # https://github.com/Homebrew/homebrew-core/pull/125393#issuecomment-1465250076
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"gfold", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
