@@ -1,8 +1,8 @@
 class Pvetui < Formula
   desc "Terminal UI for Proxmox VE"
   homepage "https://pvetui.org"
-  url "https://github.com/devnullvoid/pvetui/releases/download/v1.4.6/pvetui_1.4.6_source.tar.gz"
-  sha256 "ec439af00aef39df881054788f1418ea41bea0e903ce3e9341cd52f2b772c02f"
+  url "https://github.com/devnullvoid/pvetui/releases/download/v1.4.7/pvetui_1.4.7_source.tar.gz"
+  sha256 "97328b453f1d33aa3ee052373743028f5c263e32293560b1fbd4bea5e71fdb63"
   license "MIT"
   head "https://github.com/devnullvoid/pvetui.git", branch: "master"
 
