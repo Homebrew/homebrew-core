@@ -65,6 +65,8 @@ class Mgba < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     args = []
     # TODO: Remove minimum policy in 0.11. Upstream commit doesn't cleanly apply
