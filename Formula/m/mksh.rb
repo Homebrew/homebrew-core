@@ -2,6 +2,7 @@ class Mksh < Formula
   desc "MirBSD Korn Shell"
   homepage "https://mbsd.evolvis.org/mksh.htm"
   url "https://mbsd.evolvis.org/MirOS/dist/mir/mksh/mksh-R59c.tgz"
+  mirror "https://deb.debian.org/debian/pool/main/m/mksh/mksh_59c.orig.tar.gz"
   version "59c"
   sha256 "77ae1665a337f1c48c61d6b961db3e52119b38e58884d1c89684af31f87bc506"
   license "MirOS"
@@ -27,6 +28,8 @@ class Mksh < Formula
     sha256 cellar: :any_skip_relocation, arm64_linux:       "84fbeb841b6f1cdeb5b8e68daa1b4a4fd72fb689b9a6f597bf9e886e01d3d08f"
     sha256 cellar: :any_skip_relocation, x86_64_linux:      "c371844df8480e29acc7a3f4096944880b9652a4490d0036f6f845b4c6c3d8be"
   end
+
+  deny_network_access!
 
   def install
     system "sh", "./Build.sh", "-r"
