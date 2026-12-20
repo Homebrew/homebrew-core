@@ -24,8 +24,7 @@ class Ronn < Formula
   end
 
   depends_on "groff" => :test
-
-  uses_from_macos "ruby"
+  depends_on "ruby"
 
   on_linux do
     depends_on "util-linux" => :test # for `col`
@@ -33,16 +32,56 @@ class Ronn < Formula
 
   conflicts_with "ronn-ng", because: "both install `ronn` binaries"
 
+  # List with `gem install --cooldown 1 --explain ronn -v #{version}"
+  resource "hpricot" do
+    url "https://github.com/hpricot/hpricot/archive/refs/tags/0.8.6.tar.gz"
+    sha256 "792f63cebe2f2b02058974755b4c8a3aef52e5daf37f779a34885d5ff2876017"
+
+    # Apply FreeBSD patch. Upstream is unmaintained for both hpricot and ronn.
+    patch :p0 do
+      url "https://raw.githubusercontent.com/freebsd/freebsd-ports/5a61c2c8ba854fc5131d45f84e9d84f484631989/www/rubygem-hpricot/files/patch-clang16"
+      sha256 "2d5851223417506ffd5642c5c19f42112668fa6b5a42fb124256f497023bcd33"
+      type :unofficial
+    end
+  end
+
+  resource "mustache" do
+    url "https://rubygems.org/downloads/mustache-1.1.3.gem"
+    sha256 "75bdfeaa17e4af168fae2c262867b2992087aef39d8580965cb90d37a7d093c2"
+  end
+
+  resource "rdiscount" do
+    url "https://rubygems.org/downloads/rdiscount-2.2.7.5.gem"
+    sha256 "acbb9e004c15657800b928aff6bc6d32d87ffd4cdf978fbf95af845c03f1742f"
+  end
+
   # Fixes "undefined method 'has_rdoc=' for an instance of Gem::Specification"
   # Gemspec was last updated in 2010 and uses deprecated syntax
   # Accept the array `template_path` returned by mustache 1.1.3 and later
   patch :DATA
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
-    system "gem", "build", "ronn.gemspec"
-    system "gem", "install", "ronn-#{version}.gem"
-    bin.install libexec/"bin/ronn"
+
+    resources.each do |r|
+      gem = if r.name == "hpricot"
+        r.stage do
+          inreplace "#{r.name}.gemspec", /^\s*s\.has_rdoc = true\n/, ""
+          system "gem", "build", "#{r.name}.gemspec"
+          buildpath.install "#{r.name}-#{r.version}.gem"
+        end
+        buildpath/"#{r.name}-#{r.version}.gem"
+      else
+        r.cached_download
+      end
+      system "gem", "install", gem, "--ignore-dependencies", "--no-document", "--install-dir", libexec
+    end
+    system "gem", "build", "#{name}.gemspec"
+    system "gem", "install", "--ignore-dependencies", "#{name}-#{version}.gem"
+
+    bin.install libexec/"bin/#{name}"
     bin.env_script_all_files(libexec/"bin", GEM_HOME: ENV["GEM_HOME"])
     man1.install "man/ronn.1"
     man7.install "man/ronn-format.7"
@@ -63,6 +102,7 @@ class Ronn < Formula
     assert_match "January 1970", rendered
   end
 end
+
 __END__
 diff --git a/ronn.gemspec b/ronn.gemspec
 index 973a9b6..5708a9a 100644
