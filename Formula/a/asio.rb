@@ -12,9 +12,8 @@ class Asio < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "f6cd170bfa7eaa39ed1d6403e1f4fc3314c57b035eb7f1c087256a36d4caebda"
-    sha256 cellar: :any_skip_relocation, all: "11ef27f86eddd6a508404e15a51fe2b18d87c25bbc93660df71c04fc210fe0a5"
+    manifest_sha256 "86c855a07e5212e2a1a3520789d3a0388b8ab5cd3b29cfa2d9a5d1c176d17b6f"
+    sha256 cellar: :any_skip_relocation, all: "ad9eb4827fa8d9cba5c8557dc549278e1971106c9a311207cda4e9a22cf2bf60"
   end
 
   head do
