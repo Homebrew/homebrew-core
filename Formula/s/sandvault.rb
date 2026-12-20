@@ -1,15 +1,16 @@
 class Sandvault < Formula
   desc "Run AI agents isolated in a sandboxed macOS user account"
-  homepage "https://github.com/webcoyote/sandvault"
+  homepage "https://sandvault.codeofhonor.com"
   url "https://github.com/webcoyote/sandvault/archive/refs/tags/v1.52.0.tar.gz"
   sha256 "ee04ace941868eeb8c592576d60bb116965782c65e4e147df2169a410b147f52"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "b681269b9973a4d4395e54ae7ac756b0f059cadd2e6caa1ff09308f5b9d4ff5e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da0861e22ab8c273a165dadb480d22923294eb88d45cce163fc25335addaf50f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ed130c1d11b590200fbe13871eae8189a3d0fa9bc3e17074d0dcc58798a0b60"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "06658c3cbb0b7e54990119057f931f01d9bbd7a58be91bd88edb82dc93f2a316"
+    rebuild 1
+    manifest_sha256 "f78004e4625902c5a41ad87e3d9649920e9d5d437e47e64475e0416abac36b2b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6d1dc5962a3eead0a1ec50b48d04430524a8c6a237265e5f3d2b1b3d06a78183"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "863e8774ffbffffb5e3c11b32bd2f0f1e25b414f3a116b55cf7d8a5807ac6d48"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "caab68e28d1f2e13fe46590c63158defffac641a835846f60ca566816927f9a6"
   end
 
   depends_on :macos
@@ -38,6 +39,7 @@ class Sandvault < Formula
       system "cargo", "install", *std_cargo_args(root: buildpath/"helper", path: "sv2/crates/helper")
       libexec.install buildpath/"helper/bin/sv2-helper"
       (share/"sandvault2").install "sv2/agents", "sv2/browsers"
+      generate_completions_from_executable(bin/"sv2", "host", "completions")
     end
 
     libexec.install "guest", "helpers", "skills", "sv", "sv-clone", "sv-agentsview-setup", "sv-gh-token"
@@ -52,6 +54,7 @@ class Sandvault < Formula
       help = shell_output("#{bin}/sv2 help all")
       assert_match(/^AGENTS\n.*\bclaude\b/, help)
       assert_match(/^BROWSERS\n.*\bchrome\b/, help)
+      assert_match "#compdef sv2", shell_output("#{bin}/sv2 host completions zsh")
     else
       refute_path_exists bin/"sv2"
     end
