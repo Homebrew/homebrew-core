@@ -1,18 +1,18 @@
 class Flow < Formula
   desc "Static type checker for JavaScript"
   homepage "https://flow.org/"
-  url "https://github.com/meta/flow/archive/refs/tags/v0.348.0.tar.gz"
-  sha256 "2c8bd4a3f4dcd100dc791554041903dd705aac9ec4bdce96be2610b616b8ba5a"
+  url "https://github.com/meta/flow/archive/refs/tags/v0.349.0.tar.gz"
+  sha256 "0ab478fd7c246173197c29d91b3de289eea5b1120881d1bd5a37e2e99b192d06"
   license "MIT"
   head "https://github.com/meta/flow.git", branch: "main"
 
   bottle do
-    manifest_sha256 "07fa431b548992ad2abdba933943b93e8dbee98523dd65054d6b77d5a87d5eb0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0b5b69154a6349f5472f47555c73703ae23f95ede27758dad0bbb7b7a1601b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a06fc417e92c80dddefa1ed17f8dd9d805359274c7098661d22b0e7f8ba8b142"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "880fb5b7868848c0963b462c6e931a55b3767971d872b7b8f8ad6f20393b1476"
-    sha256 cellar: :any,                 arm64_linux:       "5aebca82857ab617a7c64a2c45ebae489d4916bffce5d0ae1e89a2860f386545"
-    sha256 cellar: :any,                 x86_64_linux:      "d6815e6b93b36c6dc3be21a9ca0b3d74b799c430bd1aa7ecbbff67bd8d6b7bdc"
+    manifest_sha256 "ca926fe6cd85b473ab3cc431a9ece55ca69cc1892c2af0bdfdde989f08ba5c00"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8aa1a27a5342e35e92af4620d00d516bcc5c1ee163d783a0077b87dff519bd1a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4057eb31c9ac3977d62a1cad5fb83765de6eeef66874434c4bbe1940489443d7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3bf2379b2489b895ac19d092277337b5b6aa0f1f7ed84a33f76850d130016757"
+    sha256 cellar: :any,                 arm64_linux:       "bfadec7efd2d05354ae96260d7023106c328ace2e23c656576e69d3a1a74d9db"
+    sha256 cellar: :any,                 x86_64_linux:      "cb018226602e0770545bd48544a12be5b5cf5350a6d18d9fe498e80b416d9a7e"
   end
 
   depends_on "rust" => :build
