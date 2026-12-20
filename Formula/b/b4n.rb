@@ -1,8 +1,8 @@
 class B4n < Formula
   desc "Terminal user interface (TUI) for Kubernetes API written in Rust"
   homepage "https://github.com/fioletoven/b4n"
-  url "https://github.com/fioletoven/b4n/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "086c7a19fa7940bf0bf1fe085a9dbec71d61cd0c995ebbc47f25e8a4e05c15b5"
+  url "https://github.com/fioletoven/b4n/archive/refs/tags/v1.6.0.tar.gz"
+  sha256 "71b156e3cc42f0f07804e7ba956805e0fda0e92b6b5e2ccade9bbb37100e6916"
   license "MIT"
   head "https://github.com/fioletoven/b4n.git", branch: "main"
 
