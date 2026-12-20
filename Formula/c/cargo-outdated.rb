@@ -4,6 +4,7 @@ class CargoOutdated < Formula
   url "https://github.com/kbknapp/cargo-outdated/archive/refs/tags/v0.20.0.tar.gz"
   sha256 "dca410981933dff2021e4c7606c6a8aeb13bf67ed9efed6068cb8d6befab3b69"
   license "MIT"
+  revision 1
   head "https://github.com/kbknapp/cargo-outdated.git", branch: "master"
 
   bottle do
@@ -18,7 +19,7 @@ class CargoOutdated < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "rustup" => :test
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "openssl@4"
 
   on_linux do
@@ -69,7 +70,7 @@ class CargoOutdated < Formula
     end
 
     [
-      formula_opt_lib("libgit2")/shared_library("libgit2"),
+      dep("libgit2").opt_lib/shared_library("libgit2"),
       dep("openssl").opt_lib/shared_library("libssl"),
       dep("openssl").opt_lib/shared_library("libcrypto"),
     ].each do |library|
