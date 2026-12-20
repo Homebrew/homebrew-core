@@ -1,18 +1,18 @@
 class D2 < Formula
   desc "Modern diagram scripting language that turns text to diagrams"
   homepage "https://d2lang.com/"
-  url "https://github.com/d2lang/d2/archive/refs/tags/v0.11.0.tar.gz"
-  sha256 "493a8f18459c92897c23c814563e3228d327eb62b2b1f47b42064c26ef6fabf3"
+  url "https://github.com/d2lang/d2/archive/refs/tags/v0.12.0.tar.gz"
+  sha256 "48184898c61e8c9bbbff098e52690893fa871609b2aa46bd5b8961b5b217075b"
   license "MPL-2.0"
   head "https://github.com/d2lang/d2.git", branch: "master"
 
   bottle do
-    manifest_sha256 "bd38a3e974c713ef423e38ea0d5878986f4fcc962de892b419f160178f85f110"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7df8d3a4e0488f6a67b85b53984efc0f85169f60df4ca4ff128a53a357568ae4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7df8d3a4e0488f6a67b85b53984efc0f85169f60df4ca4ff128a53a357568ae4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7df8d3a4e0488f6a67b85b53984efc0f85169f60df4ca4ff128a53a357568ae4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "965b9e91f9210f430fa70b6295fc46d751f10d48c3976144525a80877ad2936b"
-    sha256 cellar: :any,                 x86_64_linux:      "8c0f638ea885d72a127ad8f2feabf63bde14604bc0de866d348dadea051605ae"
+    manifest_sha256 "0f4db023472d90963e024707e65cdc8210600077d9ebf1306d31cdb1d83e2046"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b4609fa186752ab90d7b6ae62ff05cf200b266983a651c7a7662b6192fe234e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b4609fa186752ab90d7b6ae62ff05cf200b266983a651c7a7662b6192fe234e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8b4609fa186752ab90d7b6ae62ff05cf200b266983a651c7a7662b6192fe234e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ea7a47287a881fd8c3897761637c92f24d2ba321e18e4046ff325b9e280d7f84"
+    sha256 cellar: :any,                 x86_64_linux:      "5f59550d54abbeeb9530d06b971e0933e741fd49fd39e16bcdbc040910fd2837"
   end
 
   depends_on "go" => :build
