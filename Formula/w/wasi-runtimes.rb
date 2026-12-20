@@ -1,8 +1,8 @@
 class WasiRuntimes < Formula
   desc "Compiler-RT and libc++ runtimes for WASI"
   homepage "https://wasi.dev"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
-  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+  sha256 "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
   license "Apache-2.0" => { with: "LLVM-exception" }
   compatibility_version 1
   head "https://github.com/llvm/llvm-project.git", branch: "main"
@@ -12,13 +12,12 @@ class WasiRuntimes < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7c5f6d3fd942e5d1aa307c4fe84b928dde3e53983be37fc2c3dac0413c09e7b5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b30b4d2a61a528d5782d4d959569b19de229ead32dd7baa4bb9569e50d3eedce"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b30b4d2a61a528d5782d4d959569b19de229ead32dd7baa4bb9569e50d3eedce"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b30b4d2a61a528d5782d4d959569b19de229ead32dd7baa4bb9569e50d3eedce"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "f7ec432d5f08ac97fe64b8236e022b527a9a07c9a0dec9225351a996e599f0a8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "019a219e78a1d18f874261c1385d9453ffad119f5c44923850f79d3114d69ff9"
+    manifest_sha256 "c03e5dc76b988d24cd4cdbf58fb4dde7b2d5fab9c9a4a46b5598ab4b66d16547"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "24e4121b1c267dbe5c7f1f90fc7eb3a7520c9b1e83fa8dc067753e3ef4d46ee1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24e4121b1c267dbe5c7f1f90fc7eb3a7520c9b1e83fa8dc067753e3ef4d46ee1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "24e4121b1c267dbe5c7f1f90fc7eb3a7520c9b1e83fa8dc067753e3ef4d46ee1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "57f6048471b00cff56f560a2390561c9ee0bbb90341e1725ee71543fa522e532"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "b7ebbcf30c9fcba958d4f021858fdd85f02a85b307ade086e5586366983481fa"
   end
 
   depends_on "cmake" => :build
