@@ -1,8 +1,8 @@
 class Rclip < Formula
   desc "Local, offline image search for the terminal"
   homepage "https://github.com/yurijmikhalevich/rclip"
-  url "https://github.com/yurijmikhalevich/rclip/archive/refs/tags/v5.1.1.tar.gz"
-  sha256 "55c616c2d3698b1fbda74c9b58ce0b1aa8b117e421e98d6f7ca0d8702abba44f"
+  url "https://github.com/yurijmikhalevich/rclip/archive/refs/tags/v5.1.2.tar.gz"
+  sha256 "9f878be4e4f83be6518e594f910ef3a9f2e01cd8ae9436bfebb236b820ce1e71"
   license "MIT"
   head "https://github.com/yurijmikhalevich/rclip.git", branch: "main"
 
