@@ -13,12 +13,12 @@ class VulkanTools < Formula
   end
 
   bottle do
-    manifest_sha256 "8de8789cbb504688b5b740688eff16adb3abaed362e76929685c1783d1b5211f"
-    sha256               arm64_golden_gate: "a9efdfab183d5b6ff4bf8babcb71b856fdd0be5c8385ab8a82a676138d364db4"
-    sha256               arm64_tahoe:       "475df8d2d3a13ee803dd7fbec882ba1979e4c3e62270df35e37159e3cc0e0bad"
-    sha256               arm64_sequoia:     "ac3cd2a2a54842864a752a177b8b9c0e6da671e28bf4e66a1b0fa119bf09bc88"
-    sha256 cellar: :any, arm64_linux:       "24e80b05cd6f8e515f0bec90b81d94fd54c2de901c12cd0bff4e847354b57d2b"
-    sha256 cellar: :any, x86_64_linux:      "0ca777b2c7023787d26faea9fc3eeb4d033a411603b8974c9f9ee39ed8af39ea"
+    manifest_sha256 "ca1dee9e37c946feba31ed43bff2309f0bf363ef5b96ecc1766f42ddc6e684e5"
+    sha256               arm64_golden_gate: "3421cffe828d8a72021bb5ae4c0fdcaabc8116eb253c0132958f46a7ea7ca46b"
+    sha256               arm64_tahoe:       "e307ae335059165e2d3641e5a84e41b2438269d039912d367c9896ad50ded4e4"
+    sha256               arm64_sequoia:     "fae4bba298933a468fb2ddebf4e1beff6c7d19b5a979dc32ea97d284339fef59"
+    sha256 cellar: :any, arm64_linux:       "f4d7a842b8968bfcedc7fbfbedee061f6b5a5386ca5dc2995bdbecbfaef51b9c"
+    sha256 cellar: :any, x86_64_linux:      "74652f0fb500b0fd1c39441540046344d70e5919970a6e8600a8cca4208437d9"
   end
 
   depends_on "cmake" => :build
