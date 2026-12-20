@@ -8,12 +8,12 @@ class Libtatsu < Formula
   head "https://github.com/libimobiledevice/libtatsu.git", branch: "master"
 
   bottle do
-    manifest_sha256 "468bddefd3aa8ed4105efe648a5bf49713084b5799644fc59e71ffd09a790be9"
-    sha256 cellar: :any, arm64_golden_gate: "b98c6d0a8be78ef52e8960b7d696dff98e45018e54f9551e7a237307b77dce6d"
-    sha256 cellar: :any, arm64_tahoe:       "eeb81f1250a7a1da79ea72e6511a37637a1e1bd1d0848ce0fd62819152f5fe3a"
-    sha256 cellar: :any, arm64_sequoia:     "5a56f78092905876385d4b32a91fae011e288fb6de414551af905f33ffaa4792"
-    sha256 cellar: :any, arm64_linux:       "8734e918eb67b666b3216424a424f2b68d413419b0fbfdc71397005c8ca28b7b"
-    sha256 cellar: :any, x86_64_linux:      "a31b28255dfa9d816b95c1a6ce0edd04a00a248cf3d685002a5a55a94041aba2"
+    manifest_sha256 "4e298c8c850ad285e5e287e3cd7e076d26cc2aa53eb390a515497c883eefd69b"
+    sha256 cellar: :any, arm64_golden_gate: "a197b2d100891a3f95a92c01d622a6b4496343a92062ea20dc64a226a6e43dfa"
+    sha256 cellar: :any, arm64_tahoe:       "bb46fc1094a0b88f1d0c5eae24ae937dbcfb34e8f5c4a39646ae03a94e4fa9c1"
+    sha256 cellar: :any, arm64_sequoia:     "d2241749ccbdb19ca1bbd9c183fead1431007a8a66251ac219447121709fe56a"
+    sha256 cellar: :any, arm64_linux:       "77fa43de13dff5fffbc616a91e1ea5c0f05effcc8eb4dabeb359169a876422f1"
+    sha256 cellar: :any, x86_64_linux:      "977115fbbdd2a2847a5ed03280e4effe31076e1c33dcfe6bd53b292836b05e23"
   end
 
   depends_on "autoconf" => :build
