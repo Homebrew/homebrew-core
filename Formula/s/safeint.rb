@@ -16,9 +16,8 @@ class Safeint < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "aac199bad74a69c321d8e77b53c006d1ea4b57af0d7269dfa2317ebdc2e8ed99"
-    sha256 cellar: :any_skip_relocation, all: "ffba215daf83f5a8a3beffae5f56f6e58288ff1f7c9f35d52edf19db5e935663"
+    manifest_sha256 "0159a5cefad6047b2de6c16801c1ebfb55c1cf3dd062cf1369a31760ae3ced29"
+    sha256 cellar: :any_skip_relocation, all: "eb693d9aefab0a6878f2ec7cd75b8013bbab5f8730849e5978d64e07623754b2"
   end
 
   deny_network_access!
