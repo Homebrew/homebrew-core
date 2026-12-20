@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated once a day
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1547.tar.gz"
-  sha256 "020bc4c247fdda82c47ac18d533576b192acf126f9ed732c2fc0be59ccf7fc43"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1559.tar.gz"
+  sha256 "4b56eb773002eb1c0b80505fecf21e1505880dceb03817572f0b33b578a20403"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
