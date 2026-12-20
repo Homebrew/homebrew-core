@@ -18,6 +18,8 @@ class Lunchy < Formula
 
   conflicts_with "lunchy-go", because: "both install a `lunchy` binary"
 
+  deny_network_access!
+
   def install
     ENV["GEM_HOME"] = libexec
     system "gem", "build", "lunchy.gemspec"
