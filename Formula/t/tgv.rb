@@ -6,6 +6,11 @@ class Tgv < Formula
   license "MIT"
   head "https://github.com/zeqianli/tgv.git", branch: "main"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     manifest_sha256 "43cdaaadfe900c09593d44415cccfa486564f0d01c8a3ece67b0ffd579649dce"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fbeefe70d7a830e20e95b9992a6575f3c7078ab74943923c6f2155b5f7e65daf"
