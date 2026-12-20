@@ -14,13 +14,12 @@ class VulkanProfiles < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "e88707d08b0158cd14db1640e8fad4357e936c3802c138dd7c6ef991a92bc7b5"
-    sha256 cellar: :any, arm64_golden_gate: "7476e238f9e4b2f270d6cec730d5f46d788a2268a8b9a54a07c8fd61256cc7a8"
-    sha256 cellar: :any, arm64_tahoe:       "767ec83c78e4e1b5f213a2f3b1de54ab3c32d5b98766b733c76162523879e2f5"
-    sha256 cellar: :any, arm64_sequoia:     "a8843f2bac528d1ac39460b94f05496624e828807de4090f9985933f5208037b"
-    sha256 cellar: :any, arm64_linux:       "02cbd67c3648730b17e0acf68bfda119b920c5c24acb38614c4be6debc9c848b"
-    sha256 cellar: :any, x86_64_linux:      "9f2814ef5425a72a8d274e247d2b9fd933d2a15295f7743757f751e7b5828805"
+    manifest_sha256 "983a99bea0d9349a5610c6eed2cd637557dab8b1944f8397d95f3fe895617c46"
+    sha256 cellar: :any, arm64_golden_gate: "59eea709a884b2d2103a5b85c1591ee89ea12df01202be03cbecbd87f10c7fb5"
+    sha256 cellar: :any, arm64_tahoe:       "8650b7ec8f5c295fbedca06f0b4d5507a5308edd746efa4f0b2e75a18859875b"
+    sha256 cellar: :any, arm64_sequoia:     "edf2cb6a0ab46cbd6d4f45576736dc35ca946bd260e80f05b2760f304e8dc40c"
+    sha256 cellar: :any, arm64_linux:       "d922fb55d12649235ba72ae5069c8304f4be107d4b657ebd61a6a5e9f93deea0"
+    sha256 cellar: :any, x86_64_linux:      "1ce9ea661efe4ba61283f7e2f2e3a57a1bf95583a2e67bc93a1c765225435455"
   end
 
   depends_on "cmake" => :build
