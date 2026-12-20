@@ -1,19 +1,17 @@
 class MarkdownOxide < Formula
   desc "Personal Knowledge Management System for the LSP"
   homepage "https://oxide.md"
-  url "https://github.com/Feel-ix-343/markdown-oxide/archive/refs/tags/v0.25.12.tar.gz"
-  sha256 "fc7c472c2bd93a9b8f58848d71f054ed02442310f5328081f3036a7ce79040cb"
+  url "https://github.com/Feel-ix-343/markdown-oxide/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "0d43a5f5e18e1426c1405ccff82d6a02d2e6fca4aaf25c2055a52eea662d95ac"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "55f95307875922a7b4a559b50428e21813bb2ae77857d2b672d1c6dc446173db"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "33236b148c5941cca0a056cb164c6919aeff97b75dc633aed0cfd1ebe7dab7a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26eee8911b28b3b8df7101eeb5118f12955b5b2ad1e14260e977f4482008cb25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a9aa4008a7d922da5e393b40e54b8a7d5ea095774146d75b8b9fafa29652743"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "78d25cd6ca3a605c3487f5eb52218489b616c973d261a2b53981eae632a3489c"
-    sha256 cellar: :any_skip_relocation, sonoma:            "bfc4714bddfc452bd56377fd9b815b6da589d5368c7420fa9f26886d29d2fb49"
-    sha256 cellar: :any,                 arm64_linux:       "c3ff98f1cf490ea2d039c52fe402e6360890e3112694d8b11f1fd0fb4340372d"
-    sha256 cellar: :any,                 x86_64_linux:      "bb20c018508074fd3cb7ac662415ac0d4c1ccf037499994e65aeb5c216ee2bfa"
+    manifest_sha256 "009e6a96fe7835a5ff1837816a598eebdabd6ed3beb99478ccf914543ac78f9a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d91bcd264948812ba83b93cfe61d67cde74e108da8eba390a7b496daa4886b26"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2bbc1200d1f9602f64d2b192ead86c9a7489b398a6a4bd4eddf0ed41a19d5232"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ac758591d217615ea77cfb832d80494af50b95d24e6d8269f27f778cdeac662"
+    sha256 cellar: :any,                 arm64_linux:       "9e6294ec8e38426c6e6c63f5fd5931bdec9b9369a58e7914989d57b51a157995"
+    sha256 cellar: :any,                 x86_64_linux:      "0f6e2f2b910d8c1adc8822a59a5abc72a630aace1c28c73848c7909be7573713"
   end
 
   depends_on "rust" => :build
