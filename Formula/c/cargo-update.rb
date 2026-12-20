@@ -4,6 +4,7 @@ class CargoUpdate < Formula
   url "https://github.com/nabijaczleweli/cargo-update/archive/refs/tags/v22.1.7.tar.gz"
   sha256 "4b660af764afb26fbb31f2a74d2ef353dda810ba629c421c0ace3ff693bc4fec"
   license "MIT"
+  revision 1
   head "https://github.com/nabijaczleweli/cargo-update.git", branch: "master"
 
   bottle do
@@ -19,7 +20,7 @@ class CargoUpdate < Formula
   depends_on "rust" => :build
   depends_on "rustup" => :test
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "openssl@4"
 
@@ -48,6 +49,7 @@ class CargoUpdate < Formula
   end
 
   test do
+    ENV["HOME"] = testpath
     # Show that we can use a different toolchain than the one provided by the `rust` formula.
     # https://github.com/Homebrew/homebrew-core/pull/134074#pullrequestreview-1484979359
     ENV.prepend_path "PATH", formula_opt_bin("rustup")
