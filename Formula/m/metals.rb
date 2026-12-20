@@ -24,13 +24,20 @@ class Metals < Formula
   depends_on "sbt" => :build
   depends_on "openjdk@25"
 
-  def install
+  deny_network_access!
+
+  def fetch
     ENV["CI"] = "TRUE"
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
     ENV.prepend_path "PATH", dep("openjdk").opt_bin
     inreplace "build.sbt", /version ~=.+?,/m, "version := \"#{version}\","
 
+    # TODO: see if there is a way to prefetch
     system "sbt", "package"
+  end
+
+  def install
+    ENV["JAVA_HOME"] = Language::Java.java_home("25")
 
     # Following Arch AUR to get the dependencies.
     dep_pattern = /^.+?Attributed\((.+?\.jar)\).*$/
