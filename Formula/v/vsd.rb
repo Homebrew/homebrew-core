@@ -1,8 +1,8 @@
 class Vsd < Formula
   desc "Download video streams over HTTP, DASH (.mpd), and HLS (.m3u8)"
   homepage "https://clitic.github.io/vsd/"
-  url "https://github.com/clitic/vsd/archive/refs/tags/vsd-0.5.0.tar.gz"
-  sha256 "d47092ce89c22d36d0fd976bd558fa9f895384025cb98e568adbf9793134d7dc"
+  url "https://github.com/clitic/vsd/archive/refs/tags/vsd-0.6.0.tar.gz"
+  sha256 "59d70c8c61fcbea92ba923c4bcd97a971e62923bde6d402d797eae27f3cfe05a"
   license "MIT"
   head "https://github.com/clitic/vsd.git", branch: "main"
 
@@ -40,7 +40,7 @@ class Vsd < Formula
     ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
 
     # Replace rustls + aws-lc with our preferred native TLS backend
-    features = %w[capture license native-tls]
+    features = %w[license native-tls]
 
     system "cargo", "install", "--no-default-features", *std_cargo_args(path: "vsd", features:)
   end
