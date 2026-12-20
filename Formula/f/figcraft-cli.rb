@@ -12,12 +12,13 @@ class FigcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "dff787a784fdafc7a7884dd6e36a3fa7258eecbcb18ce06a412feed286855775"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "49b61c1a8b0b68112d12eda4ce356b2db099e9c6f075a9fdbe743d514feeea65"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a66257688e6c4ca6ff08f0d9a57288a31f22c5cbc4ed2092ca54fbb174953458"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3960202d6499d5f447a0f6837ce18c4d9bffcd8c17de7e3b65b58398495b37a"
-    sha256 cellar: :any,                 arm64_linux:       "87664398b6a451eba291678acaf4fb405c8036eb7f9f0e12504518de0edc4a16"
-    sha256 cellar: :any,                 x86_64_linux:      "d6a9916b29fc60570d604247e5a4fca45b529419b98227721826c076b7ba23c6"
+    rebuild 1
+    manifest_sha256 "658451ba14f16d303d7251f91a65d5f88b59bc3c604c6b9d82d0b75517d41279"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "153c624610c6d5a96c0668cf06d1e8d16f08d37ea2f0e6c098ab345e655b98d7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "989baec58a06243a78f77a7ae6130968ef8f2d370f3b97dd26b93a163332156b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aee2f9727751d8596ecf03fa580761975faee8b32280711e9be070e396a24cd1"
+    sha256 cellar: :any,                 arm64_linux:       "31f2f78a9b59c5347da07a95dccd13bc9c90bd1abf6546a71558da8f82c9dff4"
+    sha256 cellar: :any,                 x86_64_linux:      "d4cb9e0f36d4b956f8e3b284f3cc16bdac8ca371f3da9b78f0d46351afb5975e"
   end
 
   depends_on "rust" => :build
@@ -30,6 +31,15 @@ class FigcraftCli < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: "apps/figcraft-cli")
+
+    # Shell completions and man pages, generated from the CLI's clap definition by the
+    # project's own example.
+    system "cargo", "run", "--locked", "--release", "--package", "figcraft-cli",
+           "--example", "man-and-completions", "--", buildpath/"cli-docs"
+    bash_completion.install "cli-docs/figcraft-cli.bash" => "figcraft-cli"
+    zsh_completion.install "cli-docs/_figcraft-cli"
+    fish_completion.install "cli-docs/figcraft-cli.fish"
+    man1.install Dir["cli-docs/*.1"]
   end
 
   test do
