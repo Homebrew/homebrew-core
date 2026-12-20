@@ -1,8 +1,8 @@
 class Usage < Formula
   desc "Tool for working with usage-spec CLIs"
   homepage "https://usage.jdx.dev/"
-  url "https://github.com/jdx/usage/archive/refs/tags/v7.6.1.tar.gz"
-  sha256 "67081e6757ebad50307a79f6f99680f9a3c882c034764599295459b1f84427c5"
+  url "https://github.com/jdx/usage/archive/refs/tags/v7.7.0.tar.gz"
+  sha256 "8a9155355d227a772d281b3e2680a88c8e74fd0da429b3b2f06dcc0d0f9f38f4"
   license "MIT"
   compatibility_version 1
   head "https://github.com/jdx/usage.git", branch: "main"
