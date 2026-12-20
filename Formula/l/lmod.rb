@@ -36,10 +36,22 @@ class Lmod < Formula
     sha256 "1142c1876e999b3e28d1c236bf21ffd9b023018e336ac25120fb5373aade1450"
   end
 
+  resource "luarocks-build-luke" do
+    url "https://luarocks.org/manifests/gvvaughan/luarocks-build-luke-0.3.2-1.src.rock"
+    sha256 "ef71604849fd59e2e5d2749ba7f3281b80facadd3fc12094603d561517691331"
+  end
+
+  resource "std.normalize" do
+    url "https://luarocks.org/manifests/gvvaughan/std.normalize-5.1-1.src.rock"
+    sha256 "da55fe69804ee7d1bbae0d37c345f4db9f8f315a758b3b52dd6b6d75ad427353"
+  end
+
   resource "luaposix" do
     url "https://github.com/luaposix/luaposix/archive/refs/tags/v39.tar.gz"
     sha256 "4b7adce5bae6f02523bc6efb6e0c778a2f42cd555f48391f8c8c070f6f408709"
   end
+
+  deny_network_access!
 
   def install
     lua = dep("lua").to_formula
@@ -50,9 +62,14 @@ class Lmod < Formula
                       "#{luapath}/share/lua/#{luaversion}/?/init.lua;;"
     ENV["LUA_CPATH"] = "#{luapath}/lib/lua/#{luaversion}/?.so;;"
 
+    args = ["--tree=#{luapath}", "--lua-dir=#{lua.opt_prefix}"]
     resources.each do |r|
       r.stage do
-        system "luarocks", "make", "--tree=#{luapath}", "--lua-dir=#{lua.opt_prefix}"
+        if r.url.end_with?(".rock")
+          system "luarocks", "build", *args, Dir["*.rock"].first
+        else
+          system "luarocks", "make", *args
+        end
       end
     end
 
