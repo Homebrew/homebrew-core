@@ -7,14 +7,12 @@ class Jd < Formula
   head "https://github.com/josephburnett/jd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "17c7c20de8b3302ebbaebadc2820adeae906fa7fa765bbcb08254ecfddf7c0e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0f9d8cbb699392e5108724b542663ecaaf540b8ebf43e7aa3c5916061c99153e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc0402bdb1aeb99940b6d32eae2eaf516722725b69a002f39122c248c01b037b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc0402bdb1aeb99940b6d32eae2eaf516722725b69a002f39122c248c01b037b"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "dc0402bdb1aeb99940b6d32eae2eaf516722725b69a002f39122c248c01b037b"
-    sha256 cellar: :any_skip_relocation, sonoma:            "be1e7d510c4494671a669db0aa1e49229067565f3ffefa22a46d343a67845223"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5c95f3a9f3c3781181a3686b9108f02befd26448297b877b2a58f9567e772fe2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a1e711c1e129381b62820ac48347eb8e55d19049ce76c6d8062b21cb1e973a42"
+    manifest_sha256 "bc8335e3e928598e3bb2c3ab13b716590eb3179fa34033754cb9958f276987f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6be24b108c5f4c4adb452a8b4859ca23b6f869d078c07e2bd561a429f8222f3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6be24b108c5f4c4adb452a8b4859ca23b6f869d078c07e2bd561a429f8222f3f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6be24b108c5f4c4adb452a8b4859ca23b6f869d078c07e2bd561a429f8222f3f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e85d41ea9fb4899de4d2957ba0ce6bda0d7a289b3304bf29c6f1c7678f7c0da7"
+    sha256 cellar: :any,                 x86_64_linux:      "1ac57111ccd235403337c2001060ead2291e2dc7438bcdc4b0cb94f3d3f33c1d"
   end
 
   depends_on "go" => :build
