@@ -49,6 +49,8 @@ class GccAT11 < Formula
     file "Patches/gcc/gcc-11.5.0.diff"
   end
 
+  deny_network_access!
+
   def install
     # GCC will suffer build errors if forced to use a particular linker.
     ENV.delete "LD"
