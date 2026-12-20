@@ -1,8 +1,8 @@
 class Jd < Formula
   desc "JSON diff and patch"
   homepage "https://github.com/josephburnett/jd"
-  url "https://github.com/josephburnett/jd/archive/refs/tags/v2.5.0.tar.gz"
-  sha256 "f4d141122ad91d1e7628e9cfee95ca183113e144872cce61f6d3d56449efa19b"
+  url "https://github.com/josephburnett/jd/archive/refs/tags/v2.5.1.tar.gz"
+  sha256 "8b9a8309e126eecc4d24ae16d10fc0a5a0c01cde00505d15c009a4a54bfdcd68"
   license "MIT"
   head "https://github.com/josephburnett/jd.git", branch: "master"
 
