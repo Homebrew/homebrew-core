@@ -1,8 +1,8 @@
 class Libuvc < Formula
   desc "Cross-platform library for USB video devices"
   homepage "https://libuvc.github.io/"
-  url "https://github.com/libuvc/libuvc/archive/refs/tags/v0.0.9.tar.gz"
-  sha256 "825775b21b8558ac2afcbc2561ab1e5081898c9b0296673fcaa7cabb6e94078e"
+  url "https://github.com/libuvc/libuvc/archive/refs/tags/v0.0.10.tar.gz"
+  sha256 "a6ca56ce8688be5d593951476faf2e11a4e07d260ebd59596e7fd561ed8d7345"
   license "BSD-3-Clause"
   head "https://github.com/libuvc/libuvc.git", branch: "master"
 
