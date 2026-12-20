@@ -4,6 +4,7 @@ class Aoe < Formula
   url "https://github.com/agent-of-empires/agent-of-empires/archive/refs/tags/v1.30.0.tar.gz"
   sha256 "0b18b373ead07632d6b7dc54b7df91de6601857648513355cfb91c1c72d556aa"
   license "MIT"
+  revision 1
   head "https://github.com/agent-of-empires/agent-of-empires.git", branch: "main"
 
   # There can be a notable gap between when a version is tagged and a
@@ -26,7 +27,7 @@ class Aoe < Formula
   depends_on "node" => :build
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "openssl@4"
   depends_on "tmux" => :no_linkage
 
