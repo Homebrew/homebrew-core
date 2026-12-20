@@ -1,8 +1,8 @@
 class DesigncraftCli < Formula
   desc "Headless DesignCraft CLI and MCP server to script, export and validate layouts"
   homepage "https://getartcraft.com/apps/designcraft"
-  url "https://github.com/storytold/designcraft/archive/refs/tags/v0.22.0.tar.gz"
-  sha256 "3898b5d7c6dfcedbf49a314514992aa04f294f5ad6fd8eeead8f66b0ca7e7db8"
+  url "https://github.com/storytold/designcraft/archive/refs/tags/v0.23.0.tar.gz"
+  sha256 "030f485826b2ffcdd15af65e1d956899cdc60f546a506e4d1467a55c7e183a21"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/designcraft.git", branch: "main"
 
