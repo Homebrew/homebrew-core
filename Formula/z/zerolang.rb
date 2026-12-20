@@ -1,8 +1,8 @@
 class Zerolang < Formula
   desc "AI-native machine-code development system"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "8376256182d955f9deec934c83b43ec75016e142813121f33712bf2ab92f3373"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "892aeb43d19f473735b62c04618c31641a50d5897ef9a41d8cdca69b4c1395d2"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Zerolang < Formula
   end
 
   bottle do
-    manifest_sha256 "cfbb21be490c26f5acc7b670b7255ceda797664617fa2f262f37543ad9aee2d1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "81dbfecea68efa5ef44705f7c81c69c114f6ca729bec335977cb1773e52953c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "81dbfecea68efa5ef44705f7c81c69c114f6ca729bec335977cb1773e52953c1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "81dbfecea68efa5ef44705f7c81c69c114f6ca729bec335977cb1773e52953c1"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "81dbfecea68efa5ef44705f7c81c69c114f6ca729bec335977cb1773e52953c1"
-    sha256 cellar: :any,                 x86_64_linux:      "04ce382b2b0031c9eb5a63d8fe2b2aabd414d90b9c9ef675dc58eb3b9f9fa991"
+    manifest_sha256 "dafdebb92294f0377fcbc82f9161a1fa888a56be588f3a6a479eeee8851297eb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ba68fcbd32df4fb6b9f75673e655304c0163b7a233a887fcde8eda4549d70c6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7ba68fcbd32df4fb6b9f75673e655304c0163b7a233a887fcde8eda4549d70c6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7ba68fcbd32df4fb6b9f75673e655304c0163b7a233a887fcde8eda4549d70c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7ba68fcbd32df4fb6b9f75673e655304c0163b7a233a887fcde8eda4549d70c6"
+    sha256 cellar: :any,                 x86_64_linux:      "283e4dde0feb4ab282e40e1ecb1ddee38d926e9e3525f808258380761b38b9e0"
   end
 
   depends_on "node"
