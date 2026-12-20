@@ -4,15 +4,16 @@ class Vte3 < Formula
   url "https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz"
   sha256 "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
   license "LGPL-2.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "d7b3bd9c80cdc09c36e6791380152988631686782d2075fa3768759648198522"
-    sha256 arm64_golden_gate: "4a5ae5a923ba6800f95033078a5d8a2cbffa3454306288f287315c98bb092be3"
-    sha256 arm64_tahoe:       "a0737bc33df949abc07e4e185dc52796150d5026372212fff6fd47a5573c0f51"
-    sha256 arm64_sequoia:     "5e51883d708d85e083cb7370da34e0d6ec7fd977cd97696f3f3f778e28a3f9a2"
-    sha256 arm64_linux:       "937974c3d9db8eafa64951445ed052c4180dbbcb58819fac614a1477ce2c2871"
-    sha256 x86_64_linux:      "40cd50249e52390f7153128fd4002a38b3eaca6c6f2c8d43d06d6b3ab28b5300"
+    manifest_sha256 "76a3e4d66bc473b23214815deb84f3323ea61857e5f80f0bf61f3ed001713c43"
+    sha256 arm64_golden_gate: "85cb1c4f27577cbe1b06643275c7a527115af87a7692aa84abd17e9c30e54c60"
+    sha256 arm64_tahoe:       "0efc6fe179ebffd0808fd8b4dd08e9e1b214a5a9ffb47d3561da7cc57d90b9c8"
+    sha256 arm64_sequoia:     "7ce429bd534279a14084498f8c231761bda26a6a3768c70a55e70c53a33ddca6"
+    sha256 arm64_linux:       "c74b370d7623bb0df6fc2133fc9ade82cc1ecd5d233f830dc872da73ec55a537"
+    sha256 x86_64_linux:      "e06ed7092ea450beaa9d4d2bc5c6eeaaa5eb122ee5b5496748961374cf51f040"
   end
 
   depends_on "fast_float" => :build
