@@ -24,6 +24,7 @@ class Micasa < Formula
 
   def install
     system "go", "build", *std_go_args(ldflags: "-X main.version=#{version}"), "./cmd/micasa"
+    generate_completions_from_executable(bin/"micasa", shell_parameter_format: :cobra)
   end
 
   test do
