@@ -6,6 +6,15 @@ class Zshireki < Formula
   license "MIT"
   head "https://github.com/zthxxx/zshireki.git", branch: "main"
 
+  bottle do
+    manifest_sha256 "67646b2668bf77a0c3edf5b9c45993d161b59cc0830a0863458ef2759693a59b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fd052a709e14087eca208ffa1cbd892762952dc21b9930795549a7fc1fb94a0c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fd052a709e14087eca208ffa1cbd892762952dc21b9930795549a7fc1fb94a0c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd052a709e14087eca208ffa1cbd892762952dc21b9930795549a7fc1fb94a0c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "7dccc707135a029c7d7ee57c90c106dfc113071f8fcc8aea562d921fdd216255"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "808c4d097b76c325838b2f70cefafa55d81f6a18a2ec6a0c9016955f66c776b6"
+  end
+
   depends_on "go" => :build
 
   uses_from_macos "zsh" => :test
