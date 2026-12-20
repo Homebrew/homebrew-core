@@ -2,6 +2,7 @@ class Rust < Formula
   desc "Safe, concurrent, practical language"
   homepage "https://www.rust-lang.org/"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   compatibility_version 1
   head "https://github.com/rust-lang/rust.git", branch: "main"
 
@@ -92,7 +93,7 @@ class Rust < Formula
     sha256 cellar: :any, x86_64_linux:      "98e4598ac8271f5e388b9ae8b0d394c46a42ad500702c6ccb9189ebabd59add7"
   end
 
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`
   depends_on "libssh2"
   depends_on "llvm"
   depends_on "openssl@4"
@@ -243,8 +244,8 @@ class Rust < Formula
     # We only check the tools' linkage here. No need to check rustc.
     expected_linkage = {
       bin/"cargo" => [
-        formula_opt_lib("libgit2")/shared_library("libgit2"),
         formula_opt_lib("libssh2")/shared_library("libssh2"),
+        dep("libgit2").opt_lib/shared_library("libgit2"),
         dep("openssl").opt_lib/shared_library("libssl"),
       ],
     }
