@@ -1,8 +1,8 @@
 class Just < Formula
   desc "Handy way to save and run project-specific commands"
   homepage "https://just.systems"
-  url "https://github.com/casey/just/archive/refs/tags/1.59.0.tar.gz"
-  sha256 "20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa"
+  url "https://github.com/casey/just/archive/refs/tags/1.60.0.tar.gz"
+  sha256 "cafc7ad44e53829ff49b1c678a7c203490e209b54ba2285a76a76ae28531ef59"
   license "CC0-1.0"
   compatibility_version 1
   head "https://github.com/casey/just.git", branch: "master"
@@ -13,12 +13,12 @@ class Just < Formula
   end
 
   bottle do
-    manifest_sha256 "49a85eae360fe448434956de3c4318e76524add4e2707ab4666f83a97378fbcc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "96f9640b1685d567eb9892c3e83c2c4ded7a7810f04b362cfd5d1976fa9ea873"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7c906374cdd6fa3c195c0b941a2d2717257ee14022f1fef5b65491a8c3bd2415"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "12679b9c4b7427e4edd66e7e8e3dd7f5b3df1bd3470c01e95c21c5e2a10c6f6a"
-    sha256 cellar: :any,                 arm64_linux:       "a4ba7c1bbcd5a25c1aa14b70f5884a6e33428724ab65df59f170908b7daf103a"
-    sha256 cellar: :any,                 x86_64_linux:      "69794e026318d08aa58ae63548734cd77298bf8f3e7d1f709601f2cd494bf8ac"
+    manifest_sha256 "232e4cb5ea3206a286a1b6eb08e6f66c365e3d20a7b67a62dd07f2b6501b80bc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "56f03c16a3a48df631604b5023b8f4ffbcc24afc18ca06a37df699cd4a772c90"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "07cb260f6bae9c868f345c6ec5a1426f0d2ab3bad6fcd6de23e93bda97f86951"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7867dc5ca76d1ab4e505bf6b2db7f693546802d9b11749289b445627b8a7bf02"
+    sha256 cellar: :any,                 arm64_linux:       "d9c377fa6d46669f77a004f3f917503ef8a088874efca66e9e99edbb51c8c93e"
+    sha256 cellar: :any,                 x86_64_linux:      "c157d143751d8039acee140adeec54363c20a2a4c67d8d3970b5f531b344091b"
   end
 
   depends_on "rust" => :build
