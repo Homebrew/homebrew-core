@@ -1,8 +1,8 @@
 class Fuc < Formula
   desc "Modern, performance focused unix commands"
   homepage "https://github.com/supercilex/fuc"
-  url "https://github.com/supercilex/fuc/archive/refs/tags/3.2.1.tar.gz"
-  sha256 "c9ee5227aa7344fae0444ff8d1da0c6f74240fea7226796dffc2438cc581aed3"
+  url "https://github.com/supercilex/fuc/archive/refs/tags/3.3.0.tar.gz"
+  sha256 "1eeb1d9098bd1b493054d9683873712de5555b509025bcba0dd2598918a9655d"
   license "Apache-2.0"
   head "https://github.com/supercilex/fuc.git", branch: "master"
 
