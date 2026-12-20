@@ -6,12 +6,12 @@ class TfstateLookup < Formula
   license "MPL-2.0"
 
   bottle do
-    manifest_sha256 "986cac85672b43f2552bf04ae13e2b313eb18e25440c72464b575fc7a74ba1d5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b2b242dd5798c3a938216c1d10d5e5b41c560752db9dc4e50ee81a2d261f739e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "389af523302bbb9d63c26e615d7b40d51917ae3062c5a1568158741132238897"
-    sha256 cellar: :any,                 x86_64_linux:      "a67651bdef152ac9fae9470c7e98ac85abea224108e916b6dac21e87c9e3524a"
+    manifest_sha256 "8470e712667a5cfe0a3f83ea87c4eb798c3eb37c98a1acac4ef4053815c78a3e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "40fbd351b4a29a98371d4457a41161d959f61ed940db357c66a80cdc34a81850"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "40fbd351b4a29a98371d4457a41161d959f61ed940db357c66a80cdc34a81850"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "40fbd351b4a29a98371d4457a41161d959f61ed940db357c66a80cdc34a81850"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "dcd5e6c54775c0b9c70a89c6e4761bbb60b3c93d7b7bbfa768b4dedc53978721"
+    sha256 cellar: :any,                 x86_64_linux:      "bca362f0a083e67eef8989257f6a42d1572b0b8e75d095c62bcf5bf750636380"
   end
 
   depends_on "go" => :build
