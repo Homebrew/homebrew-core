@@ -77,6 +77,8 @@ class Root < Formula
 
   skip_clean "bin"
 
+  deny_network_access!
+
   def install
     args = %W[
       -DCLING_CXX_PATH=clang++
