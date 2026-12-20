@@ -1,8 +1,8 @@
 class Just < Formula
   desc "Handy way to save and run project-specific commands"
   homepage "https://just.systems"
-  url "https://github.com/casey/just/archive/refs/tags/1.59.0.tar.gz"
-  sha256 "20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa"
+  url "https://github.com/casey/just/archive/refs/tags/1.60.0.tar.gz"
+  sha256 "cafc7ad44e53829ff49b1c678a7c203490e209b54ba2285a76a76ae28531ef59"
   license "CC0-1.0"
   compatibility_version 1
   head "https://github.com/casey/just.git", branch: "master"
