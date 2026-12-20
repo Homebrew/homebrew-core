@@ -1,8 +1,8 @@
 class Dartsim < Formula
   desc "Dynamic Animation and Robotics Toolkit"
   homepage "https://dartsim.github.io/"
-  url "https://github.com/dartsim/dart/archive/refs/tags/v6.20.4.tar.gz"
-  sha256 "e8ea697477d15f2f2f4f6fb1f8c0a7461a416d05018df687f6d03f3fd50154c5"
+  url "https://github.com/dartsim/dart/archive/refs/tags/v6.20.5.tar.gz"
+  sha256 "cc34e9c504d934e5b86ed36307d2c7b19abd33be64168e21122e49501af310ea"
   license "BSD-2-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class Dartsim < Formula
   end
 
   bottle do
-    manifest_sha256 "140b2a8d45138289c2b839f66e08f336a15a5c5863ebba3fe3d259ed4f1424b5"
-    sha256               arm64_golden_gate: "7ba9771a3e0ece0f5347c679bb3a54ac0fdac9dcd21b6c1d3445fd7ee040d033"
-    sha256               arm64_tahoe:       "7f224909f2fff23b08fcb6f674a7d0f6730d0403a19a7ed6a4ff5fd012f7a8d2"
-    sha256               arm64_sequoia:     "5d0fded2c92972a905cd6801c33c02636803dfe61184a752d31efe35bac7aa18"
-    sha256               arm64_linux:       "e7b05cf648cca4d7bfffe9c837507fb6600e1e7d27cc0354e106841e355aa247"
-    sha256 cellar: :any, x86_64_linux:      "dc590853539dd010bb21a34966c2318aa063851eac145960cfaf7f02e2b93d5f"
+    manifest_sha256 "dd5941e4fd3b53f1d1ef6be667ac6ebb08d8b921b83feb881213f226a9893e02"
+    sha256               arm64_golden_gate: "3df3173d715853e184a35143a21414e04c5575c0c5bcac959e86504c64298fdf"
+    sha256               arm64_tahoe:       "b1754de8e305fb52c698b7a2b16357c70b447b2198f53fe33b41e3186cc1a712"
+    sha256               arm64_sequoia:     "f886b48685d836fda7bc072223dcf124377b2961c7fae45f0b2b495f3ea85d66"
+    sha256               arm64_linux:       "6b800835f427437f5a40a4cdd8c77a4a02983bb0b6a374cdb33486ffe9f5a61c"
+    sha256 cellar: :any, x86_64_linux:      "f32d88e1712a6142351a525d24879a1e60389a881aef2f2ff2c9eae5ec707d0d"
   end
 
   depends_on "cmake" => [:build, :test]
