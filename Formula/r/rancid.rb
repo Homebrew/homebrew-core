@@ -36,6 +36,9 @@ class Rancid < Formula
 
   conflicts_with "par", because: "both install `par` binaries"
 
+  # `configure` pings localhost to detect the `ping` count syntax
+  allow_network_access! :build
+
   def install
     system "./configure", "--disable-silent-rules", *std_configure_args
     system "make", "install"
