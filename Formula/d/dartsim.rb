@@ -1,8 +1,8 @@
 class Dartsim < Formula
   desc "Dynamic Animation and Robotics Toolkit"
   homepage "https://dartsim.github.io/"
-  url "https://github.com/dartsim/dart/archive/refs/tags/v6.20.5.tar.gz"
-  sha256 "cc34e9c504d934e5b86ed36307d2c7b19abd33be64168e21122e49501af310ea"
+  url "https://github.com/dartsim/dart/archive/refs/tags/v6.20.6.tar.gz"
+  sha256 "a26910c9cad076854b4da019965351ef9fc1d51a1cbf39af072f586c73572204"
   license "BSD-2-Clause"
 
   livecheck do
