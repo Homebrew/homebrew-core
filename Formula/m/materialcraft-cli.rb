@@ -1,8 +1,8 @@
 class MaterialcraftCli < Formula
   desc "Headless MaterialCraft CLI and MCP server to cook, export and render materials"
   homepage "https://getartcraft.com/apps/materialcraft"
-  url "https://github.com/storytold/materialcraft/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "0b3f0c69b11eb904e3b611ece4f5ca1f6a7e0a143057b86646af98d2d0634a92"
+  url "https://github.com/storytold/materialcraft/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "77ffbac54d1ecaea915d63ad6977f76d1cf4032e6046561d69ce981298266745"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/storytold/materialcraft.git", branch: "main"
 
