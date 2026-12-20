@@ -1,8 +1,8 @@
 class VulkanExtensionlayer < Formula
   desc "Layer providing Vulkan features when native support is unavailable"
   homepage "https://github.com/KhronosGroup/Vulkan-ExtensionLayer"
-  url "https://github.com/KhronosGroup/Vulkan-ExtensionLayer/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "7795b9299e9ac2ae1f3cffbb3eecde8b5153b41a9fa7cb445eee866d13fc9a0c"
+  url "https://github.com/KhronosGroup/Vulkan-ExtensionLayer/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "4bd5ae9de1b4f18fe130b14e2bc1acb4a2c04d2b65a7a1d69f5a90d3c1bc6faf"
   license "Apache-2.0"
   head "https://github.com/KhronosGroup/Vulkan-ExtensionLayer.git", branch: "main"
 
@@ -12,12 +12,12 @@ class VulkanExtensionlayer < Formula
   end
 
   bottle do
-    manifest_sha256 "885d7b08eb2daa9962b5dd11b9db3de7e21bc69b890e586b55bc559b8ff2e201"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d519fe9b2fefd8d7b9898c3f8c6a66e76ef91723af1fb0573fdfb7f96a18cdd2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d09061de10fb5c0fb1895186ba834aacdaeded1b2acd67fe2f6a9dfcb9fecfca"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "43add39da38f0b95b1ec4a4196a4613ea0d40fb0aef42fe646957f8899ce7172"
-    sha256 cellar: :any,                 arm64_linux:       "8618a5997b73cef8c74ff9e73d011d346636d0daccc6547c05796d118cb1dc42"
-    sha256 cellar: :any,                 x86_64_linux:      "87c29c1dcef5b5572c3fb4388735999948a69ce6143fe726cbb9af98d60679f2"
+    manifest_sha256 "a2edce3061172d1b00b9e0e9153e347ac7ca4e094a8ce4e2f55a6e6fea7c452e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f5d221ab66f20f7aee091d38ebe92dcbd22440a865722d4991041e09e55a075c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a19b4820f1b3a5be3346e42d5fad03d39b9b567379199cb6c3223f813c8039bf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e5dc766208e54dd7d0b9f9bf46eda5dc191efd7081357dee708a58283439bb8d"
+    sha256 cellar: :any,                 arm64_linux:       "e4289a7a6d2137938628a3f11a5b2f04e4818ea016f571d166ebed87c339f123"
+    sha256 cellar: :any,                 x86_64_linux:      "10645a3eaa6433e373568ef474557d1e553818d2ad1d7793aa737217e3ba121e"
   end
 
   depends_on "cmake" => :build

@@ -1,8 +1,8 @@
 class VulkanHeaders < Formula
   desc "Vulkan Header files and API registry"
   homepage "https://www.vulkan.org/"
-  url "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "4a078be12bef21cfebc09d878b77a63cff9d68f899254a0b00d0e37ef73e7f7e"
+  url "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "e5c30210ffe513138552c12f5e3cc98224c9982df6ed93a4b7c76e7a8524ac1e"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/Vulkan-Headers.git", branch: "main"
@@ -13,9 +13,8 @@ class VulkanHeaders < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "c1ebfb3529f51bfc61652091f6d3f950f0e130055cfdac7a7247cf8a718c91f1"
-    sha256 cellar: :any_skip_relocation, all: "64cb4ed61848cac6cbe070562d383f6d50a402524dee42f2a19ec0546736fe10"
+    manifest_sha256 "2ea2ec1ddc7320be296e63b1826f146acc893ff82601d2590e5f024c51ce3850"
+    sha256 cellar: :any_skip_relocation, all: "d8a051e013b3801dbe4dc861b3a701bbd602e922f154350aced59d094f106559"
   end
 
   depends_on "cmake" => :build

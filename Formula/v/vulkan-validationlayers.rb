@@ -1,8 +1,8 @@
 class VulkanValidationlayers < Formula
   desc "Vulkan layers that enable developers to verify correct use of the Vulkan API"
   homepage "https://github.com/KhronosGroup/Vulkan-ValidationLayers"
-  url "https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "36720627913a591ae8ffc0f24b3c04f98af65242c9b7215d1944a85ff5b70e00"
+  url "https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "76ee203b7db24865076ad173d1a20246efa8b3373f9a8c33e3cdc7e601bcb072"
   license "Apache-2.0"
   head "https://github.com/KhronosGroup/Vulkan-ValidationLayers.git", branch: "main"
 
@@ -12,12 +12,12 @@ class VulkanValidationlayers < Formula
   end
 
   bottle do
-    manifest_sha256 "c8dda1663aab83519bf42c93a9425ede202db52e61d18d7569696c53e3639caf"
-    sha256 cellar: :any, arm64_golden_gate: "497a4f1542ce1b8bf7a0dace44ef3655f898bc59af3299ee6b7e218f20233d52"
-    sha256 cellar: :any, arm64_tahoe:       "32f049cddf7dbc010cde36684577bb4b3f59d021067481945ecde208bcc9d242"
-    sha256 cellar: :any, arm64_sequoia:     "a67c7fbd06a68d43f8d8462fb621a0ae0b2a26f66bd356eaf3467cc35b720ee6"
-    sha256 cellar: :any, arm64_linux:       "8246dd9c29042281d7f680319a23a6c81d34a640c2e395466b2aa15407147166"
-    sha256 cellar: :any, x86_64_linux:      "b9a6f704a6e8c387d99d4391ca40ec5b81781f1a059663db087bfdfffbf13148"
+    manifest_sha256 "b96a6eeb5f71a6dd7f1208dddc5cad60bad5c1641b26151766e2e0543e277a62"
+    sha256 cellar: :any, arm64_golden_gate: "9151563f6dafd5008b23f306f368545b5e4f92e8efe63d5ae95e232179165638"
+    sha256 cellar: :any, arm64_tahoe:       "90bb4e8e8482f78da51fb4a509c222fea84c8bc44128d41398955c15ca5c73cd"
+    sha256 cellar: :any, arm64_sequoia:     "c12b7fdf522322c80f0818f27a66cb2322f220bfb2bd2a394be7712b571af9ed"
+    sha256 cellar: :any, arm64_linux:       "3fddc34d98b988120aa0f761bf396189560e40bd4b85e8f2b0a5a4581d93c1a2"
+    sha256 cellar: :any, x86_64_linux:      "f78d53b3a225cc75bec16dbf47b8fd974fc5822a67520f7018aacb6c5413a32f"
   end
 
   depends_on "cmake" => :build
