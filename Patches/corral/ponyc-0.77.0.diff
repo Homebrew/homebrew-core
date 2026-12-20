@@ -1,0 +1,93 @@
+diff --git a/corral/logger/_test.pony b/corral/logger/_test.pony
+index ced6b49..f32e6d5 100644
+--- a/corral/logger/_test.pony
++++ b/corral/logger/_test.pony
+@@ -21,11 +21,11 @@ class \nodoc\ iso _TestError is _StringLoggerTest
+   fun tag expected(): String =>
+     "error message\n"
+ 
+-  fun log(logger: Logger[String]) =>
+-    logger(Error) and logger.log("error message")
+-    logger(Warn) and logger.log("warn message")
+-    logger(Info) and logger.log("info message")
+-    logger(Fine) and logger.log("fine message")
++  fun log(logger': Logger[String]) =>
++    logger'(Error) and logger'.log("error message")
++    logger'(Warn) and logger'.log("warn message")
++    logger'(Info) and logger'.log("info message")
++    logger'(Fine) and logger'.log("fine message")
+ 
+ class \nodoc\ iso _TestWarn is _StringLoggerTest
+   fun name(): String => "logger/warn"
+@@ -35,11 +35,11 @@ class \nodoc\ iso _TestWarn is _StringLoggerTest
+   fun tag expected(): String =>
+     "error message\nwarn message\n"
+ 
+-  fun log(logger: Logger[String]) =>
+-    logger(Error) and logger.log("error message")
+-    logger(Warn) and logger.log("warn message")
+-    logger(Info) and logger.log("info message")
+-    logger(Fine) and logger.log("fine message")
++  fun log(logger': Logger[String]) =>
++    logger'(Error) and logger'.log("error message")
++    logger'(Warn) and logger'.log("warn message")
++    logger'(Info) and logger'.log("info message")
++    logger'(Fine) and logger'.log("fine message")
+ 
+ class \nodoc\ iso _TestInfo is _StringLoggerTest
+   fun name(): String => "logger/info"
+@@ -49,11 +49,11 @@ class \nodoc\ iso _TestInfo is _StringLoggerTest
+   fun tag expected(): String =>
+     "error message\nwarn message\ninfo message\n"
+ 
+-  fun log(logger: Logger[String]) =>
+-    logger(Error) and logger.log("error message")
+-    logger(Warn) and logger.log("warn message")
+-    logger(Info) and logger.log("info message")
+-    logger(Fine) and logger.log("fine message")
++  fun log(logger': Logger[String]) =>
++    logger'(Error) and logger'.log("error message")
++    logger'(Warn) and logger'.log("warn message")
++    logger'(Info) and logger'.log("info message")
++    logger'(Fine) and logger'.log("fine message")
+ 
+ class \nodoc\ iso _TestFine is _StringLoggerTest
+   fun name(): String => "logger/fine"
+@@ -63,11 +63,11 @@ class \nodoc\ iso _TestFine is _StringLoggerTest
+   fun tag expected(): String =>
+     "error message\nwarn message\ninfo message\nfine message\n"
+ 
+-  fun log(logger: Logger[String]) =>
+-    logger(Error) and logger.log("error message")
+-    logger(Warn) and logger.log("warn message")
+-    logger(Info) and logger.log("info message")
+-    logger(Fine) and logger.log("fine message")
++  fun log(logger': Logger[String]) =>
++    logger'(Error) and logger'.log("error message")
++    logger'(Warn) and logger'.log("warn message")
++    logger'(Info) and logger'.log("info message")
++    logger'(Fine) and logger'.log("fine message")
+ 
+ class \nodoc\ _TestObjectLogging is _LoggerTest[U64]
+   fun name(): String => "logger/object"
+diff --git a/corral/bundle/locator.pony b/corral/bundle/locator.pony
+index 6c18c3d..8109e33 100644
+--- a/corral/bundle/locator.pony
++++ b/corral/bundle/locator.pony
+@@ -36,14 +36,14 @@ class val Locator is (su.ComparableMixin[Locator] & Hashable & Stringable)
+ 
+   fun path(): String =>
+     """Returns a unique name for this locator without the vcs suffix."""
+-    Path.to_slash(Path.join(repo_path, bundle_path))
++    Path.join(repo_path, bundle_path)
+ 
+   fun flat_name(): String =>
+     _Flattened(path())
+ 
+   fun string(): String iso^ =>
+     """Returns the full string for of this locator."""
+-    Path.to_slash(Path.join(repo_path + vcs_suffix, bundle_path)).clone()
++    Path.join(repo_path + vcs_suffix, bundle_path).clone()
+ 
+   fun compare(that: Locator box): Compare =>
+     if (repo_path != that.repo_path) then return repo_path.compare(that.repo_path) end
