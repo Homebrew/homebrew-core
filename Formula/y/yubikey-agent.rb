@@ -1,21 +1,18 @@
 class YubikeyAgent < Formula
   desc "Seamless ssh-agent for YubiKeys and other PIV tokens"
   homepage "https://github.com/FiloSottile/yubikey-agent"
-  url "https://github.com/FiloSottile/yubikey-agent/archive/refs/tags/v0.1.6.tar.gz"
-  sha256 "f156d089376772a34d2995f8261d821369a96a248ab586d27e3be0d9b72d7426"
+  url "https://github.com/FiloSottile/yubikey-agent/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "98d9252174340e7fccef6668e88d66eefbeac19fe06877a977cd4dae01b13925"
   license "BSD-3-Clause"
   head "https://github.com/FiloSottile/yubikey-agent.git", branch: "main"
 
   bottle do
-    rebuild 2
-    manifest_sha256 "5749c04fcdb3f0ef940cb0d30d1d46922223fa940ed86039905936376344a6b1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "620bac1e940123d988d0560ce59e1695d9fb94900987ce22540d3845df9c6a2e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "58e734ee1f173c8f04aa349617af6f29276a966ecaa6d0a9e0c0988994493f6b"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9496f56ac8c4afd814f2edcadbaa15be410ea87b55b1b60876233b52bd28cdf6"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "de350f79ac010b4b1e0ba8d8844fd1a44da4281076c1ab69612169b227e5f5a0"
-    sha256 cellar: :any_skip_relocation, sonoma:            "2ba5fbcf44305440bec2b3d13c56b60003fd22bd44ed31369babf4b541de8e8e"
-    sha256 cellar: :any,                 arm64_linux:       "f575668710835537bb2d24d6860360209e786ba6a2795fdad598627541bf58dd"
-    sha256 cellar: :any,                 x86_64_linux:      "eb8a7a4740d2bdfccfd6499c5f1d935a71feea2451928c7735d7caf7d21f954b"
+    manifest_sha256 "939cfcb3e37e8dadf26620c941296906d34d1c1fce2ac6be7958ab76ac4c00d9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "71c96a77e3696a32af70defee59edb8149275dbaa4df3914cbc85f1a4560a6c3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fc61cff08f488eae1768d2f0c5c774f442149238960413b151252cfde4127cd5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "476f0fba5852b4166ad5af3a7e9768a401c51c42921c395e0a14cece12cda3d1"
+    sha256 cellar: :any,                 arm64_linux:       "3285bab5157d4346b2bc8fea9a3e75b48170f480e33b6b0ad81e705a0350301c"
+    sha256 cellar: :any,                 x86_64_linux:      "8864f68f06027dd571986699926d47bae5148a580b840e176c061f9613eeb1aa"
   end
 
   depends_on "go" => :build
