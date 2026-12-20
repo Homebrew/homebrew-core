@@ -1,8 +1,8 @@
 class Ccusage < Formula
   desc "CLI tool for analyzing Claude Code usage from local JSONL files"
   homepage "https://github.com/ccusage/ccusage"
-  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.1.3.tar.gz"
-  sha256 "50efa9e4f2d1cd49bf1124b26f262b79882aa17c7b9e7710b7d3853fac77b41d"
+  url "https://github.com/ccusage/ccusage/archive/refs/tags/v20.1.4.tar.gz"
+  sha256 "411449c971e80ab38d4c012c2b5c59cab002b170ce9265e131a58f6486fe85d5"
   license "MIT"
 
   bottle do
@@ -17,9 +17,9 @@ class Ccusage < Formula
   depends_on "rust" => :build
 
   resource "litellm-pricing-json" do
-    url "https://raw.githubusercontent.com/BerriAI/litellm/5ef2d361f991a1786ed1dcc02923b03b36f9923a/model_prices_and_context_window.json"
-    version "5ef2d361f991a1786ed1dcc02923b03b36f9923a"
-    sha256 "4d0def7e3cc34da66e35eef94cf38582adbcba1d3a43071e5287c7e232b0df6b"
+    url "https://raw.githubusercontent.com/BerriAI/litellm/4245250aea426c9f27b39a3f75bb611a036eeb1d/model_prices_and_context_window.json"
+    version "4245250aea426c9f27b39a3f75bb611a036eeb1d"
+    sha256 "5c57274b8b388e6c5e94a22fd1b608b52363c5faebf915a6a7c05f09ce057d56"
 
     # Fetch the latest available resource
     livecheck do
