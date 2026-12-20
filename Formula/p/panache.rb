@@ -1,8 +1,8 @@
 class Panache < Formula
   desc "Language server, formatter, and linter for Markdown, Quarto, and R Markdown"
   homepage "https://panache.bz"
-  url "https://github.com/jolars/panache/archive/refs/tags/v3.21.0.tar.gz"
-  sha256 "8131b25c61652b58f253121d64a56556083ce1abd6b4ca345fe66f853b07d86b"
+  url "https://github.com/jolars/panache/archive/refs/tags/v3.21.1.tar.gz"
+  sha256 "b4ceb88d32e806f2e7f16a5ed56943bedff2b8d4fcd0234c7b231d70989c45fe"
   license "MIT"
   head "https://github.com/jolars/panache.git", branch: "main"
 
