@@ -1,10 +1,10 @@
 class Mpich < Formula
   desc "Implementation of the MPI Message Passing Interface standard"
   homepage "https://www.mpich.org/"
-  url "https://www.mpich.org/static/downloads/5.0.2/mpich-5.0.2.tar.gz"
-  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.2/mpich-5.0.2.tar.gz"
-  sha256 "928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d"
-  license "mpich2"
+  url "https://www.mpich.org/static/downloads/5.0.3/mpich-5.0.3.tar.gz"
+  mirror "https://github.com/pmodels/mpich/releases/download/v5.0.3/mpich-5.0.3.tar.gz"
+  sha256 "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
+  license "Apache-2.0"
 
   livecheck do
     url "https://www.mpich.org/static/downloads/"
@@ -12,12 +12,12 @@ class Mpich < Formula
   end
 
   bottle do
-    manifest_sha256 "f8097e833e05f5856e45cf4bf76129226b28beff5f25e5007cb496bea0bf6613"
-    sha256 cellar: :any, arm64_golden_gate: "7fa7d793d7ef08522a15208bac4a4b8ef9d2d716dcb602cb1f91c3f6cb7f86e2"
-    sha256 cellar: :any, arm64_tahoe:       "8d59adbbb2547d363b71121c4eb7e7fd52ada889332dd1fcd7e1251f1d688710"
-    sha256 cellar: :any, arm64_sequoia:     "932cc239fdbbd5b75f644c5f1271a7d24e6f331f6648fae54ba0180e9ecfd479"
-    sha256 cellar: :any, arm64_linux:       "1d9b96a6fc6ba36227116cee5017ae2faf5e60b763b14926e170c3315f5950fd"
-    sha256 cellar: :any, x86_64_linux:      "6cb3a31b31f2614fad70ff761a048404c71ae10123d84d98516cd38d4b6d07ff"
+    manifest_sha256 "d05ab7587b4107ba1560739c9c59f7bd46fa9e70c030c386414763315ab6c933"
+    sha256 cellar: :any, arm64_golden_gate: "b106523724291e7959667b66efbd47f0a1c2fab3acb7e232a4ce7de05232e28a"
+    sha256 cellar: :any, arm64_tahoe:       "51ea2dd70fc1a5db8dc59563f063150aed1e098507685e7c7914e526af1c8ee5"
+    sha256 cellar: :any, arm64_sequoia:     "a1ad5583487d9a0d9ad97aca79e4481a6512158ebf85ee9e684ca066a1fc32fe"
+    sha256 cellar: :any, arm64_linux:       "702f99c66349a1beb8207481c90277557c5f0e01687c73d232c3dc7117aab47b"
+    sha256 cellar: :any, x86_64_linux:      "de5ca2e2611385f8a04cb198934ad5822f789884efa219e33bf559b774d3fc7c"
   end
 
   head do
