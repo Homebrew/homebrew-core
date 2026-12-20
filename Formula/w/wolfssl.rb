@@ -4,10 +4,10 @@ class Wolfssl < Formula
   # Git checkout automatically enables extra hardening flags
   # Ref: https://github.com/wolfSSL/wolfssl/blob/master/m4/ax_harden_compiler_flags.m4#L71
   url "https://github.com/wolfSSL/wolfssl.git",
-      tag:      "v5.9.4-stable",
-      revision: "3c5eead44904df64e6a5a1f4ebdce377d35a849a"
+      tag:      "v5.9.6-stable",
+      revision: "e45c9bb894c69176b7c1b8c45aa04fbe258a3370"
   license "GPL-3.0-or-later"
-  compatibility_version 2
+  compatibility_version 3
   head "https://github.com/wolfSSL/wolfssl.git", branch: "master"
 
   livecheck do
@@ -17,12 +17,12 @@ class Wolfssl < Formula
   end
 
   bottle do
-    manifest_sha256 "8370ce09cf416bf81bbb346d63be66c8e26751cc8de270b2cfecf5a94f0a7b30"
-    sha256 cellar: :any, arm64_golden_gate: "b20e22f4a91be3dc7adc6c4184c849f362e6df84168b1aa199938f78fe1d460b"
-    sha256 cellar: :any, arm64_tahoe:       "2d20992bcf519985e1fc216362f4312deacc7248f72207afa7b18bd20a95c8cf"
-    sha256 cellar: :any, arm64_sequoia:     "bb1007a3549020c942f1205abec2b8d22dc10519c56e939841cd2e5290acc8ef"
-    sha256 cellar: :any, arm64_linux:       "6bafae64a9a2606037b56a086df814ed4d78ce0236c81ffe2b4500f951cf8bc6"
-    sha256 cellar: :any, x86_64_linux:      "0cfd5b000ec77c9b22edaccbe54e665a3eec50857ebcae2cbd3142a24f3069ce"
+    manifest_sha256 "3fcda2ff9246d64cb40a4ebeb82e2fa2d36435881169d60ae55eaac417a35ac5"
+    sha256 cellar: :any, arm64_golden_gate: "b87b4f1750199d6a43529679be7ab308a63849ef8a77bfc3b9fd2b85ca645e04"
+    sha256 cellar: :any, arm64_tahoe:       "f2c9378cec18eb6972ad790710cb7d8306f853ecb3419d62e0fe51f667ff03fb"
+    sha256 cellar: :any, arm64_sequoia:     "8d1f631f5bfee27b53bcc521edc8b13f3169fdf43d443d1ea5291417d4f2546a"
+    sha256 cellar: :any, arm64_linux:       "513a5d4bab6df1005cfc87f2235069fa0f5bed01a6373b93f8db54b95444cdfd"
+    sha256 cellar: :any, x86_64_linux:      "1b418479bcd18fb93210d92079b19d1a8ca553d10b5ad087e0ff6f32dcad90f0"
   end
 
   depends_on "autoconf" => :build
