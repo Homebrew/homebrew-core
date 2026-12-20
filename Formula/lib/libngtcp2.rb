@@ -1,20 +1,20 @@
 class Libngtcp2 < Formula
   desc "IETF QUIC protocol implementation"
   homepage "https://nghttp2.org/ngtcp2/"
-  url "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.xz"
-  mirror "http://fresh-center.net/linux/www/ngtcp2-1.26.0.tar.xz"
-  sha256 "7804aa0fa1c39942ba322a90805824c37231f7675b08d0c3cc4332858a7b085e"
+  url "https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.0/ngtcp2-1.27.0.tar.xz"
+  mirror "http://fresh-center.net/linux/www/ngtcp2-1.27.0.tar.xz"
+  sha256 "47a45831928b84f6829834326820b25ecc5728a4971dd1b0cbd7dd4aed99c4d7"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ngtcp2/ngtcp2.git", branch: "main"
 
   bottle do
-    manifest_sha256 "1739cd42a8c453549e62e31950383ec9e6102b86584cc335cf1ebb069dc199d0"
-    sha256 cellar: :any, arm64_golden_gate: "d65b079eb551262a42e0087b2324c468f3787d2a43b7ff8ea46c61f31b59d1e2"
-    sha256 cellar: :any, arm64_tahoe:       "c1face4d23af05416918430026ba50211f85f60bd37c48250eb306a1bcec6f36"
-    sha256 cellar: :any, arm64_sequoia:     "ee6c605ea834e91eb3a47c1dc64bf49f005b9f6053eaf9d549ba883a1f80ceef"
-    sha256 cellar: :any, arm64_linux:       "95d4cdea286f7560e42dd01de34872416486ccbd4b32c8e57f13d28ef145382b"
-    sha256 cellar: :any, x86_64_linux:      "8b78cd71163fa19134d6551c5232c08dde780c8c7deeeeec56d403070920c2b5"
+    manifest_sha256 "4ca7e800137183b4087155cd004056558b6be2ed2a83b24bee753c6c662b24b9"
+    sha256 cellar: :any, arm64_golden_gate: "d871c69556e462111204cd5a5bae172c13f00086b6eaf72554b43fa9568d4c59"
+    sha256 cellar: :any, arm64_tahoe:       "9eed74eb2ec8e441c2fb6eb90f7e7d8ae4cdcd017b7aca4bb59772e6967a8d3f"
+    sha256 cellar: :any, arm64_sequoia:     "d142dc20bf977d5549c7872ae310273823840a34c7f8a049b3d1bd9e35ea752a"
+    sha256 cellar: :any, arm64_linux:       "d10bec1dbb226faa641ef507a5861c411912290973bf78023818b1dccd709a25"
+    sha256 cellar: :any, x86_64_linux:      "74588aaf8f86277069d9e314d3460db1e08e92962517b2b9ef78cedd77fbe627"
   end
 
   depends_on "pkgconf" => :build
