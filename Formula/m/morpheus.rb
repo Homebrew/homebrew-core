@@ -26,6 +26,9 @@ class Morpheus < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "ninja" => :build
+  depends_on "xsimd" => :build
+  depends_on "xtensor" => :build
+  depends_on "xtl" => :build
   depends_on "boost"
   depends_on "ffmpeg"
   depends_on "graphviz"
@@ -44,6 +47,8 @@ class Morpheus < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # Avoid statically linking to Boost libraries when `-DBUILD_TESTING=OFF`
     cmakelists = ["CMakeLists.txt", "morpheus/CMakeLists.txt"]
@@ -59,8 +64,10 @@ class Morpheus < Formula
     if OS.mac?
       args << "-DMORPHEUS_RELEASE_BUNDLE=ON"
       args << "-DBREW_FORMULA_DEPLOYMENT=ON"
-      args << "-DMORPHEUS_SBML=OFF" # SBML import currently disabled due to libSBML build errors with some macOS SDKs
     end
+    # SBML import currently disabled due to libSBML build errors with some macOS SDKs.
+    # Can consider building resource or separate formula if formula is undeprecated
+    args << "-DMORPHEUS_SBML=OFF"
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
