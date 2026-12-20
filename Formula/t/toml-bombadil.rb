@@ -4,6 +4,7 @@ class TomlBombadil < Formula
   url "https://github.com/oknozor/toml-bombadil/archive/refs/tags/4.2.0.tar.gz"
   sha256 "b911678642a1229908dfeabbdd7f799354346c0e37f3ac999277655e01b6f229"
   license "MIT"
+  revision 1
   head "https://github.com/oknozor/toml-bombadil.git", branch: "main"
 
   bottle do
@@ -26,6 +27,14 @@ class TomlBombadil < Formula
     depends_on "zlib-ng-compat"
   end
 
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/oknozor/toml-bombadil/commit/d0f9507743e3e2ee3e5e071af523676ed7f8906f.patch?full_index=1"
+    sha256 "1f421db615a48040851407e32022f4d3cc18795a3a41a4917a13db49f6238d36"
+    type :unofficial
+    resolves "https://github.com/oknozor/toml-bombadil/pull/481"
+  end
+
   # Update to openssl-sys 0.9.114 for minimum needed to use OpenSSL 4
   # Issue ref: https://github.com/oknozor/toml-bombadil/issues/480
   patch :DATA
@@ -39,6 +48,7 @@ class TomlBombadil < Formula
   def install
     ENV["LIBGIT2_NO_VENDOR"] = "1"
     ENV["LIBSSH2_SYS_USE_PKG_CONFIG"] = "1"
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
 
     system "cargo", "install", *std_cargo_args
 
