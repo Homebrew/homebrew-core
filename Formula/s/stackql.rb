@@ -1,8 +1,8 @@
 class Stackql < Formula
   desc "SQL interface for arbitrary resources with full CRUD support"
   homepage "https://stackql.io/"
-  url "https://github.com/stackql/stackql/archive/refs/tags/v1.2.1028.tar.gz"
-  sha256 "8d5ab0c1af1dfc36cc8341d9d7c69381979a94ed04834601954efad454537ea8"
+  url "https://github.com/stackql/stackql/archive/refs/tags/v1.2.1139.tar.gz"
+  sha256 "3e2f53f210391d993f68e0138a9214e2587352ff05d57d311f7d8c37928fe5a3"
   license "MIT"
   head "https://github.com/stackql/stackql.git", branch: "main"
 
