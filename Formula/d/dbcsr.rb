@@ -1,10 +1,10 @@
 class Dbcsr < Formula
   desc "Distributed Block Compressed Sparse Row matrix library"
   homepage "https://cp2k.github.io/dbcsr/"
-  url "https://github.com/cp2k/dbcsr/releases/download/v2.10.0/dbcsr-2.10.0.tar.gz"
-  sha256 "3d897220fbb4498215331efad6905eb7744881b4cf04eb5c5fb4db7c48a56ef9"
+  url "https://github.com/cp2k/dbcsr/releases/download/v2.11.1/dbcsr-2.11.1.tar.gz"
+  sha256 "ad936ea6cb2276fbe97463d40b2424f4b0dddd1494f0c85c90657e867db50a65"
   license "GPL-2.0-or-later"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
     rebuild 1
@@ -26,14 +26,6 @@ class Dbcsr < Formula
 
   on_macos do
     depends_on "libomp"
-  end
-
-  # Export C API from PRIVATE modules, hidden by gfortran 16.2 (GCC PR126872)
-  patch do
-    url "https://github.com/cp2k/dbcsr/commit/a5d9bcfcd487e3181b981687334da1b89bc61dce.patch?full_index=1"
-    sha256 "c0f0f43eb108e12076079cbe59d0a9afe486f729bcfb94f4c61b721e093018fc"
-    type :backport
-    resolves "https://github.com/cp2k/dbcsr/pull/1027"
   end
 
   allow_network_access! :test
