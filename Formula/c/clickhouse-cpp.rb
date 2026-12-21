@@ -24,6 +24,8 @@ class ClickhouseCpp < Formula
   depends_on "openssl@4"
   depends_on "zstd"
 
+  allow_network_access! :test
+
   def install
     # We use the vendored version (1.0.2) of `cityhash` because newer versions
     # break hash compatibility. See:
