@@ -1,17 +1,17 @@
 class Nghttp2 < Formula
   desc "HTTP/2 C Library"
   homepage "https://nghttp2.org/"
-  url "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.gz"
-  sha256 "0cdd35ecec77919b4b7b245f87fe8d2216e3d62da854eb0838c594ff058042fc"
+  url "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.gz"
+  sha256 "443b05d6cae9ffe934257d350c6fb93a68d0a082503f09030a08f4b32d798dcd"
   license "MIT"
 
   bottle do
-    manifest_sha256 "cc5b1d54d4e277d0565a68386c6d5cd4b3919220df826da3196433bfa61daced"
-    sha256 cellar: :any, arm64_golden_gate: "9eca791b58c36581a2e9d6960a51792a3ba055ac8b900ba2940fd6559e63384b"
-    sha256 cellar: :any, arm64_tahoe:       "b701875e69912dd316679f30b3fd1ddb62f5761b530ed6f124f9d1cf2b569804"
-    sha256 cellar: :any, arm64_sequoia:     "01614a6e82d92974b1a33d389fc68d4a35d4cdf89c47f67c9b29a0ac4c0ea2b7"
-    sha256 cellar: :any, arm64_linux:       "58f27414ea1c7cd2cacc47b55dc4d15fa973cef8d1a65222432598387e2062f3"
-    sha256 cellar: :any, x86_64_linux:      "21679ffccebfad6c3f8eaf20be17f7aa12c5387e7f55b48365a321ab3a00f787"
+    manifest_sha256 "e633dc9bceb509af21ba61a7ce88856f6a1eba522999aa30da12f74714132596"
+    sha256 cellar: :any, arm64_golden_gate: "e9e7e9d6625472bc87c499f07b75ace5e9427705dff6b343849b9ba73e068736"
+    sha256 cellar: :any, arm64_tahoe:       "5290cd200b030e5c273eb23db41e15b6c560db2fd7cc617af2d89ab3c4007d69"
+    sha256 cellar: :any, arm64_sequoia:     "9bf3f28707c086bd3aefdac453bae33e9fa18dae717522a5c978a8e2a6f5e131"
+    sha256 cellar: :any, arm64_linux:       "862909f088ff37537cd8efd549e535984166d44d4c775624a8afa9073e4b2dab"
+    sha256 cellar: :any, x86_64_linux:      "4c90afe78095e33224b3f1ec8bf62f88997eef6d14ee06a3b35aa60d88070cad"
   end
 
   head do
