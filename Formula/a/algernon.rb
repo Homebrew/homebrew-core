@@ -1,8 +1,8 @@
 class Algernon < Formula
   desc "Pure Go web server with Lua, Markdown, HTTP/2 and template support"
   homepage "https://algernon.roboticoverlords.org"
-  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.19.2.tar.gz"
-  sha256 "484ab91b7fcbff4b6ea24e1e9ce013270937481965f80fc7b5897291b3e9316c"
+  url "https://github.com/xyproto/algernon/archive/refs/tags/v1.19.3.tar.gz"
+  sha256 "5859819ebb93972bbe43dc38f6bafb9e001080a4126669ec49f410e93476be5a"
   license "BSD-3-Clause"
   version_scheme 1
   head "https://github.com/xyproto/algernon.git", branch: "main"
@@ -13,12 +13,12 @@ class Algernon < Formula
   end
 
   bottle do
-    manifest_sha256 "0b5272911d8540a56a22f66b89c37ebf5d261e1ddb8666394e2fce420d4048c5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3506d1c79873b8cdf42fbb2c052693de2393322d24fbe8ae13053c1e02cc943d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3506d1c79873b8cdf42fbb2c052693de2393322d24fbe8ae13053c1e02cc943d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3506d1c79873b8cdf42fbb2c052693de2393322d24fbe8ae13053c1e02cc943d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "25486de8a47789eb133cfd5ad9d192923e3fc8be6aa901af479539dccdb8f224"
-    sha256 cellar: :any,                 x86_64_linux:      "c4ea67398c9756ffdec136f5a9e6624a757ace58b38a1a7002ab7a485d686cb6"
+    manifest_sha256 "e927f197ce0a821ac04ecfe7837d94629d2cf0f08b50962d5d1a1f9689450132"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c14301d5c525ffea14dfd5c2ef036118aab78c8f7a85f155fdfeb14c4f38e951"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c14301d5c525ffea14dfd5c2ef036118aab78c8f7a85f155fdfeb14c4f38e951"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c14301d5c525ffea14dfd5c2ef036118aab78c8f7a85f155fdfeb14c4f38e951"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8bf3f160bcca4c450683f28552fe5f1ab174d18c46095c532e612bff63748d75"
+    sha256 cellar: :any,                 x86_64_linux:      "69267c2b0714497561b7c2354977d6ef92f6051484d666038a59a39b4ee6f335"
   end
 
   depends_on "go" => :build
