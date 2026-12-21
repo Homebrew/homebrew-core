@@ -18,12 +18,12 @@ class Swift < Formula
   end
 
   bottle do
-    manifest_sha256 "1a36f5b05004b3bef2b6a5318c9a5d4fac7246d0b8790e6b27282adcc4cecb58"
-    sha256 arm64_golden_gate: "385a957fc9d5318751d3bca4cee3aea018257d1069cc702e5510e6b31ac1c80f"
-    sha256 arm64_tahoe:       "ab995d6d043114b220702d311bf2cf278717eea070abbec32cc55890ae13a2c8"
-    sha256 arm64_sequoia:     "eb3f03d34f3480bf9e7876b03f8f3752c367c060b7eeabfec1fcf3abecb68085"
-    sha256 arm64_linux:       "30e88efbf741e9ff599f04b5eef51c3197436b9f5d40225ec9c523e82c4b7467"
-    sha256 x86_64_linux:      "a0b69b8ffa3068b291f372a53ce7a6bd79f75abccebf626448d57aea683f0e82"
+    manifest_sha256 "5e9afa0de9b46f41e7d292099515bb8632ff39cd4308ec92d9e72d6ec0323b8e"
+    sha256 arm64_golden_gate: "b0a565799bccf90b1490debb5929138f40c02909b196eadbc20b75e17ce3f169"
+    sha256 arm64_tahoe:       "20cd37ccd61212e69ce9206f1e3ac8093f9269e349c8976d09d141c7853bd00c"
+    sha256 arm64_sequoia:     "13cea0aa16da1c2af4671a2c7548062c338cec28f78c688c588e83b620ce8039"
+    sha256 arm64_linux:       "20f2881f1201aad44e2516bda16a50f9718d1f55b48d9e8feb0ec7463be2e541"
+    sha256 x86_64_linux:      "c112dbd8f4546b8fabe3c6a91a1cf1579a06a97814ba6b305fd4a8710ec5db72"
   end
 
   keg_only :provided_by_macos
