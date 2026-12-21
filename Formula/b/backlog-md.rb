@@ -1,8 +1,8 @@
 class BacklogMd < Formula
   desc "Markdown‑native Task Manager & Kanban visualizer for any Git repository"
   homepage "https://github.com/MrLesk/Backlog.md"
-  url "https://github.com/MrLesk/Backlog.md/archive/refs/tags/v2.0.4.tar.gz"
-  sha256 "234052e46886ee1fbf275e838bc852fe09c5a652dfd43ddecd58a21af51650df"
+  url "https://github.com/MrLesk/Backlog.md/archive/refs/tags/v2.0.5.tar.gz"
+  sha256 "f5ae3ce0e47587571368316c68fbab1e4f9f62c788d00f013f964bf3be8c155c"
   license "MIT"
 
   bottle do
