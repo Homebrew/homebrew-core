@@ -1,21 +1,19 @@
 class Hbase < Formula
   desc "Hadoop database: a distributed, scalable, big data store"
   homepage "https://hbase.apache.org"
-  url "https://www.apache.org/dyn/closer.lua?path=hbase/3.0.0/hbase-3.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/hbase/3.0.0/hbase-3.0.0-bin.tar.gz"
-  sha256 "09ec88a00f238f0ec608fa58b737ceefad60bb7339bd557ea32ea4a7a0a79655"
+  url "https://www.apache.org/dyn/closer.lua?path=hbase/3.0.1/hbase-3.0.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/hbase/3.0.1/hbase-3.0.1-bin.tar.gz"
+  sha256 "93c983f0d2413a6ba443fb513c970c5d04808c1d5f4f422bf0a43d71382b728f"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "717ddc27c96c685e15ec781590ce8e93e311b813334897240eb55a9a42eb9ee8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c6d118044288e0fa75281ec90e5ed5f17e36d1836314f67a1bb339afceb5a63c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7025d1ec841d5776d393dea3395791ceec2fd6d74b31a619916d16ba8c812f3d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7025d1ec841d5776d393dea3395791ceec2fd6d74b31a619916d16ba8c812f3d"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "7025d1ec841d5776d393dea3395791ceec2fd6d74b31a619916d16ba8c812f3d"
-    sha256 cellar: :any_skip_relocation, sonoma:            "a97f665d0f23307fbd5ad20adfd839de0d159014502384398fd15d0109a5c51d"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "694c9345a50aadc318ac75c2c32bc9a7b79f1e31f2429bad04f5cc2655ed881f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "694c9345a50aadc318ac75c2c32bc9a7b79f1e31f2429bad04f5cc2655ed881f"
+    manifest_sha256 "9e3d78d3806b6096d7013f59cde01005de47583f999a4553fce9f879f5b7da43"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7d5196d409d2e5026d937aea93e6a3e0209dd730546827d83d41a39bb6892deb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7d5196d409d2e5026d937aea93e6a3e0209dd730546827d83d41a39bb6892deb"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7d5196d409d2e5026d937aea93e6a3e0209dd730546827d83d41a39bb6892deb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "ec860516aa75226571b6f5b09f8576bde6e25d1059c50d618fae2f4c2e40d1c3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "ec860516aa75226571b6f5b09f8576bde6e25d1059c50d618fae2f4c2e40d1c3"
   end
 
   depends_on "ant" => :build
