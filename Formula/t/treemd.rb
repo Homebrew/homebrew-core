@@ -7,12 +7,12 @@ class Treemd < Formula
   head "https://github.com/epistates/treemd.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3ef97a2e5fe7f7641c82438ef19004c604f0aa7081e9463c06f824285435217a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d931d85027285ee3ded7d12716c3ba2f3cda7a2c92fbfed29ef9f6ba1d3d330"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c56465600b2a1fd2dfe109eac40bc0386414c708fd1e51bf2c6ff67244e3c304"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8c0848c8d1f8be19c3ea448074dffc9ca0ab322202402d1ca51832c71a6b3222"
-    sha256 cellar: :any,                 arm64_linux:       "f77caf34a27dcac9d847bcc1cb5c4ee743e37aff37a16aa33c870cfacc5a1af9"
-    sha256 cellar: :any,                 x86_64_linux:      "3ea0be6300ecd02053f5f535a55ed49fb1863fda232c6fbac94ea675f915ab27"
+    manifest_sha256 "6288ac432b04392c60408d02860c6ed48774ec7ef3cb57ebd714f8f17ae62b32"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c153750d7bf94ba72225e3048adf896c9a80d12732fb0777583459f400fab5b4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "39485559d93f6eb84a3905b871b493b74c71516da39803c289930fb1f923ffdd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "95016f683c27c0c04f91797d4e0ef051e3b8366dbb484a9264cedfbaa664108f"
+    sha256 cellar: :any,                 arm64_linux:       "9b20db382b95708d675da25d21e7700123959af127d2fc876173ac880518ddbc"
+    sha256 cellar: :any,                 x86_64_linux:      "a5271dd06a2bf8f65ffca2fb7b5ae22ac495c95ac576220986de5f31ae1e83e4"
   end
 
   depends_on "rust" => :build
