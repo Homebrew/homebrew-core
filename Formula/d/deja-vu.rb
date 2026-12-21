@@ -1,18 +1,18 @@
 class DejaVu < Formula
   desc "Local searchable memory over the session histories of coding agents"
   homepage "https://github.com/vshulcz/deja-vu"
-  url "https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.26.1.tar.gz"
-  sha256 "c483bfc5c06ba0978368f704ee2f2797e5cb4e67a7a20e652831a43ac15a277c"
+  url "https://github.com/vshulcz/deja-vu/archive/refs/tags/v0.26.2.tar.gz"
+  sha256 "bbbfe1445f3eb0b80eb14d52a21dbd6f56768eb408456f4869020944851f3013"
   license "MIT"
   head "https://github.com/vshulcz/deja-vu.git", branch: "main"
 
   bottle do
-    manifest_sha256 "ab695463efcdae67214c5884cb47330b0bee6648d28ea1117d7f544f4b1009df"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2ec6761bf66fa992f1547594ee62d1beaaa800e2624eee92fcce3567f534056a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ec6761bf66fa992f1547594ee62d1beaaa800e2624eee92fcce3567f534056a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2ec6761bf66fa992f1547594ee62d1beaaa800e2624eee92fcce3567f534056a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "46365f88b18f2033f56be288de31f5096210b755e3994c86547366cdfde82e8d"
-    sha256 cellar: :any,                 x86_64_linux:      "619c6c6ab983cebc47b3b20d43d539b9db3d7765e821759c3686a5026770857a"
+    manifest_sha256 "0010e52f24e86b28583c7a9b387a3f10f3d7732fee416e364add263b7271002a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ccfb1b2607fff2f66fe7fe68767bf90ff331ce34c19789ef3584c1046d6ffdf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6ccfb1b2607fff2f66fe7fe68767bf90ff331ce34c19789ef3584c1046d6ffdf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6ccfb1b2607fff2f66fe7fe68767bf90ff331ce34c19789ef3584c1046d6ffdf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "48a21820069339d8e3a7e896e110175bd93aa2733b7aae921f3b4162e5ecac1e"
+    sha256 cellar: :any,                 x86_64_linux:      "945aeb3c2c3302a4bd2cdef8ad247476d962ff98974e7bdfca502e8c29e4cf52"
   end
 
   depends_on "go" => :build
