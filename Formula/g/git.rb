@@ -19,13 +19,12 @@ class Git < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9e82e57954c9d9e5725fe1d461427d3af2e7eb7f0a8fc736147735c7cf6a92e0"
-    sha256 arm64_golden_gate: "8caaa00047a7ca648393c4f4d2903c847803af37d0ee62cec2108889d1d80b6d"
-    sha256 arm64_tahoe:       "af9b2944636a6e8652de99fb695822c2ef0a71d022959e2601eab9853a02fa91"
-    sha256 arm64_sequoia:     "a564068b6421007b7140189381ff070270964669b2128be09e8110e7f9327516"
-    sha256 arm64_linux:       "cfd7672ea738aa6a03cd934959dd155080c83536fcb4f03ef66795c3c63e1078"
-    sha256 x86_64_linux:      "35689124b38ec283646c1ff25836b119c1c73a72aa797614cd9699d472ba7637"
+    manifest_sha256 "1547dcae744cf867f3adf14b99e77fedfa27c424301dd66703a3208547089ffc"
+    sha256 arm64_golden_gate: "3b38abe9510ed0e4fc527e014dad471ae5e74b68678c059f17aa1fef52059b71"
+    sha256 arm64_tahoe:       "ec38d88dcd5033785acda12e1f02c5615adebf77ddda8b7db01ef4bcef399666"
+    sha256 arm64_sequoia:     "830305d99d7df7cb55dba5fd661f41d7321f86087d07ad2d6544dc3b83e0982f"
+    sha256 arm64_linux:       "50400ac59543f7d17000fc2f43abab8f467eecbbe98f0c7865ebb4ca3b347306"
+    sha256 x86_64_linux:      "dbfa6f31589e2f8af4d91d2dc999b03e9fca9493d9d50b9ad8c4c4c87ea2f64c"
   end
 
   depends_on "gettext" => :build
