@@ -1,19 +1,17 @@
 class Recur < Formula
   desc "Retry a command with exponential backoff and jitter"
   homepage "https://github.com/dbohdan/recur"
-  url "https://github.com/dbohdan/recur/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "394fd4013755b428708d62dafb39b1f767566b3197ae85686b2bac247763ef67"
+  url "https://github.com/dbohdan/recur/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "4203dc039d860ba8597d897da5988d1d3d553f99a0428a28704e485409819719"
   license "MIT"
 
   bottle do
-    manifest_sha256 "f556dde36aa4e842c0631fdce5e16413a104aad4933adb125ce401aff1740ea6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d7639a6d92b9ea12b4a50bdc63ac6b26eb3116f41e1a2d52c36c69c0ce2bdc6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4c24b8b4545201201bd84bb0e471463a64e897491dcbe3880cde57c24efa958"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4c24b8b4545201201bd84bb0e471463a64e897491dcbe3880cde57c24efa958"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "e4c24b8b4545201201bd84bb0e471463a64e897491dcbe3880cde57c24efa958"
-    sha256 cellar: :any_skip_relocation, sonoma:            "d02c171c761ce976deb592af90198e5e33ba668ce9628e4307a19b09bfee3f3c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e9317cb24df10674e4ac4c68415fe1fad38d4fb35e6db35cccf8c9e7a1516562"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "531d96ed804cb9e6155ba777873c30ccdfced5f91bc5d5ecfd8a6cb933e2b6a4"
+    manifest_sha256 "b2bbf76d06a588561d41ae216c5942761edcc16e06a6750a3262279aaffbb23a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b5c822db3312e6500b3a97192204f585b16382f724a3126e5b47fadbc2495d7e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5c822db3312e6500b3a97192204f585b16382f724a3126e5b47fadbc2495d7e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5c822db3312e6500b3a97192204f585b16382f724a3126e5b47fadbc2495d7e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f645e110a9f92b1e0ca8fda5e30a1317fa93d96d0b3f850e03e446d4e4df1650"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "35a53d4464b2d935a2c6bdf788246f17dfaaab6f7530d12c2184303f0f7c0bbd"
   end
 
   depends_on "go" => :build
