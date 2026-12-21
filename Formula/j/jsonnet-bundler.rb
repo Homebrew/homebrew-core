@@ -2,24 +2,18 @@ class JsonnetBundler < Formula
   desc "Package manager for Jsonnet"
   homepage "https://github.com/jsonnet-bundler/jsonnet-bundler"
   url "https://github.com/jsonnet-bundler/jsonnet-bundler.git",
-      tag:      "v0.6.0",
-      revision: "ddded59c7066658f3d5abc7fcfc6be2220c92cad"
+      tag:      "v0.6.1",
+      revision: "d8b643ddd4fa0a023dd62af2ee28d671742f140c"
   license "Apache-2.0"
   head "https://github.com/jsonnet-bundler/jsonnet-bundler.git", branch: "master"
 
   bottle do
-    manifest_sha256 "f7e6226fdbce31512b484379ae0df661d40ab838a5be5b5a63292940b477e729"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a7d106a66e4e3d1f9c890d88f71c972921b3f050d42155ec232728e110f606c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4e614b4857b69871fc27b90b18d4e17d24951b2351f70596b39e247c9c36d67"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68bb147a2c42552de0ad48ba06125c83402858c56650e29f266443cf9974e11a"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "254dc86b4ec480db94c7e1a529d71a1ccdb72924137cb9ea5a5264ec266aeed9"
-    sha256 cellar: :any_skip_relocation, arm64_ventura:     "254dc86b4ec480db94c7e1a529d71a1ccdb72924137cb9ea5a5264ec266aeed9"
-    sha256 cellar: :any_skip_relocation, arm64_monterey:    "254dc86b4ec480db94c7e1a529d71a1ccdb72924137cb9ea5a5264ec266aeed9"
-    sha256 cellar: :any_skip_relocation, sonoma:            "c4c52bef64a185727912ff7b00236894042acbc88e5ecd25796eed36b98296a4"
-    sha256 cellar: :any_skip_relocation, ventura:           "c4c52bef64a185727912ff7b00236894042acbc88e5ecd25796eed36b98296a4"
-    sha256 cellar: :any_skip_relocation, monterey:          "c4c52bef64a185727912ff7b00236894042acbc88e5ecd25796eed36b98296a4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2399698bd1950f20494f2d50bfb636503c34d404781473749688abbc0e2e09ad"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2bb12716302170c607b6887c0ba3601668b3855f29c4041588e8228d754fe6bd"
+    manifest_sha256 "520dd6d94627f6671dc8f7f3a8960ffe005ea2ff086402aae133743e1cd8164b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc6dafba26bf98ab69e912c19db7a5a038007ee7f64839b0e82807b026a482e7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dc6dafba26bf98ab69e912c19db7a5a038007ee7f64839b0e82807b026a482e7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dc6dafba26bf98ab69e912c19db7a5a038007ee7f64839b0e82807b026a482e7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "87992e2311a1b8dd0517ef92cae5935642333f0344d332b20111dd20b86c2ba3"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f90f246ba8a874f34bc0e9166da9249873c7293694437a6b6fe4c48868aeb777"
   end
 
   depends_on "go" => :build
