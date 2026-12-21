@@ -30,6 +30,13 @@ class Copilot < Formula
   depends_on "go" => :build
   depends_on "node" => :build
 
+  deny_network_access!
+
+  def fetch
+    system "go", "mod", "download"
+    system "make", "tools"
+  end
+
   def install
     ENV.deparallelize
     system "make", "VERSION=#{version}"
