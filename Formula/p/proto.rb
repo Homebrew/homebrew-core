@@ -1,8 +1,8 @@
 class Proto < Formula
   desc "Pluggable multi-language version manager"
   homepage "https://moonrepo.dev/proto"
-  url "https://github.com/moonrepo/proto/archive/refs/tags/v0.65.0.tar.gz"
-  sha256 "d1dfd8d311090166850e59fdbab08f53b39c0b240b860c490def639376863db4"
+  url "https://github.com/moonrepo/proto/archive/refs/tags/v0.65.1.tar.gz"
+  sha256 "72627f73478b48d003f796e957d0022ac6e1f14b7a3df74cbd03d3a145265dd0"
   license "MIT"
   head "https://github.com/moonrepo/proto.git", branch: "master"
 
