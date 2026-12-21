@@ -1,12 +1,12 @@
 class Cryptominisat < Formula
   desc "Advanced SAT solver"
   homepage "https://www.msoos.org/cryptominisat5/"
-  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.1.tar.gz"
-  sha256 "4ab7054aa1821e34badd0954fc352110bed1403de34d23066fb61321f0e5315b"
+  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.19.0.tar.gz"
+  sha256 "9e12f90a18bfd883a5c574b015f0706f3af448b5847ad4f41aa2f70f101d26bd"
   # Everything that's needed to run/build/install/link the system is MIT licensed. This allows
   # easy distribution and running of the system everywhere.
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
