@@ -1,10 +1,10 @@
 class Llgo < Formula
   desc "Go compiler based on LLVM integrate with the C ecosystem and Python"
   homepage "https://github.com/xgo-dev/llgo"
-  url "https://github.com/xgo-dev/llgo/archive/refs/tags/v1.0.10.tar.gz"
-  sha256 "6a7a981062bafe849ecab765a7dd03c6893edc2d589541d33753a98dd402e4da"
+  url "https://github.com/xgo-dev/llgo/archive/refs/tags/v1.0.11.tar.gz"
+  sha256 "f5b6b43dafa01cd00444e32873e8808821692b82d03abee1bc893d749daa6196"
   license "Apache-2.0"
-  head "https://github.com/xgo-dev/llgo.git", branch: "main"
+  head "https://github.com/xgo-dev/llgo.git", branch: "dev"
 
   livecheck do
     url :stable
@@ -23,8 +23,8 @@ class Llgo < Formula
   depends_on "bdw-gc" => :no_linkage
   depends_on "go"
   depends_on "libuv" => :no_linkage
-  depends_on "lld@22"
-  depends_on "llvm@22"
+  depends_on "lld"
+  depends_on "llvm"
   depends_on "openssl@4" => :no_linkage # runtime/internal/clite/openssl/openssl.go
   depends_on "pkgconf"
 
@@ -81,7 +81,7 @@ class Llgo < Formula
   end
 
   test do
-    # Let LLGo select an installed SDK supported by LLVM 22.
+    # Let LLGo select an installed SDK supported by LLVM 23.
     ENV.delete "SDKROOT" if OS.mac?
 
     go = dep("go")
