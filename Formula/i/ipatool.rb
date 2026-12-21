@@ -7,12 +7,12 @@ class Ipatool < Formula
   head "https://github.com/majd/ipatool.git", branch: "main"
 
   bottle do
-    manifest_sha256 "59f5596dd34256b1477aeec759105c01af114d1591332f0192f75892fbf321e0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "831dfad7cc2c6c2d7fc8cd525feb23be5af7483514ba34a26744a4b1ebfe5c9e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad205b77d268db2ccb9c362adbe784eb50eca0ab534e3f74bf2a33b881f1e8e1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c838b2ae3b82ba4206d16f9db6df327e33cf6403b6f223c53cde07d2407fa80"
-    sha256 cellar: :any,                 arm64_linux:       "c9f3479cf8df58ec4476206c18614277f04d8063d065474328a262d7570215df"
-    sha256 cellar: :any,                 x86_64_linux:      "8f6452bf05e810de365a4e8e879e646f335f498cf4b4ea13f771cec7bf464852"
+    manifest_sha256 "0061b0030d98cd93a26cbc240861f33672e0c4db93a4c5040d6252d1b72e3702"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bdfa50b67ae3f49a82db5ab41cb926b3810c94c2ebf0099141eeb8b2277866c8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8b6456af4b66bb0004732139d454304a61d95547646ce84e7c68bb7a8ca50d06"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7be90834a6dae82df2d3a6285954788693b121f085efef2aefe4c4460a1cddf1"
+    sha256 cellar: :any,                 arm64_linux:       "3fa7d752bb8577f355d9e298b6ef5cd9b4f60a97a0129d0a439173c0f819af6a"
+    sha256 cellar: :any,                 x86_64_linux:      "4f365b8333f66b5675753a76282b1ad7a942f403f127e2e3aff44a4d946853c9"
   end
 
   depends_on "go" => :build
