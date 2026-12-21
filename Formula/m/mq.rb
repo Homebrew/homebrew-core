@@ -18,12 +18,12 @@ class Mq < Formula
   end
 
   bottle do
-    manifest_sha256 "84c053f1a9f0caa16daf547d69a902aa6c5054b9f86c571d847fabf949a7b51c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da457e38339e72e542be108739e8c0a3c351c14ec828fd53e39196088d276afd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9b3b14489c9957569ada9ca1b2fca0419b4f6f0c09b645871d41fe6d0864eabd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e276447679d669d6df7ed67ffe177f6cee7747e5f509797e38b6988000994915"
-    sha256 cellar: :any,                 arm64_linux:       "5eea43e5f8ba7e45dd467b851460ef0d9c168e004a684db8690304545c36e3c1"
-    sha256 cellar: :any,                 x86_64_linux:      "0310c9f169198a8ab2680cd8fd0b838daa7d20f15b89376fdf8e8d5c66f37d5a"
+    manifest_sha256 "9157531cdf1a1f4864aedc3aa3df6da7e144f04ef996f4d3a6c0314871dcac0e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28021e4207470a02892ce4de037a799715cc7ea7ece111c14f35e0cb646c7239"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "386eb3cf79cd5f4a8c5f8b28332c2b1e1b0dac66eca6012c3a8a0ad0002989c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c87506dfe0bf4e47de93f7f3a01d2743017c18d3de6f93d0d47ba3098b201610"
+    sha256 cellar: :any,                 arm64_linux:       "a78390e48c7729293e85704b2404a996c54a409b730c79d740a9afe19cea2034"
+    sha256 cellar: :any,                 x86_64_linux:      "5dec9658cbcc3b15ef6e3eadb5801e0524d938da91c9449714423beabaea642a"
   end
 
   depends_on "rust" => :build
