@@ -1,11 +1,10 @@
 class Adaptivecpp < Formula
   desc "SYCL and C++ standard parallelism for CPUs and GPUs"
   homepage "https://adaptivecpp.github.io/"
-  url "https://github.com/AdaptiveCpp/AdaptiveCpp/archive/refs/tags/v25.10.0.tar.gz"
-  sha256 "334b16ebff373bd2841f83332c2ae9a45ec192f2cf964d5fdfe94e1140776059"
+  url "https://github.com/AdaptiveCpp/AdaptiveCpp/archive/refs/tags/v26.10.0.tar.gz"
+  sha256 "3c8932945eba3039b46b3acfb709a2402a7dda8148ea62a767881addd833eb9b"
   license "BSD-2-Clause"
-  revision 1
-  compatibility_version 1
+  compatibility_version 2
   head "https://github.com/AdaptiveCpp/AdaptiveCpp.git", branch: "develop"
 
   bottle do
@@ -20,6 +19,8 @@ class Adaptivecpp < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "lld@22"
+  depends_on "llvm@22"
 
   uses_from_macos "python"
 
@@ -28,24 +29,50 @@ class Adaptivecpp < Formula
   end
 
   on_linux do
-    depends_on "lld@21"
-    depends_on "llvm@21" # TODO: LLVM 22: https://github.com/AdaptiveCpp/AdaptiveCpp/pull/1986
     depends_on "numactl"
+  end
+
+  # Included in not_a_binary_url_prefix_allowlist.json
+  # TODO: add on_<system> when autobump supports bumping non-native resources
+  resource "metal-cpp" do
+    url "https://github.com/apple/metal-cpp/archive/refs/tags/release/metal-cpp_macOS26_iOS26.tar.gz"
+    version "macOS26_iOS26"
+    sha256 "afe8ac84e227e1e77de0f20164c4eaecb13e39d2dd10a084a52292a9bc2e9475"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/AdaptiveCpp/AdaptiveCpp/refs/tags/v#{LATEST_VERSION}/src/runtime/CMakeLists.txt"
+      regex(%r{GIT_TAG\s+release/metal-cpp[._-](macOS\d+(?:\.\d+)*_iOS\d+(?:\.\d+)*)}i)
+    end
   end
 
   deny_network_access!
 
   def install
-    args = if OS.mac?
+    llvm_bin = dep("llvm").opt_bin
+    lld_bin = dep("lld").opt_bin
+    lld_name = OS.mac? ? "ld64.lld" : "ld.lld"
+
+    args = %W[
+      -DACPP_LLD_PATH=#{lld_bin}/#{lld_name}
+      -DCLANG_EXECUTABLE_PATH=#{llvm_bin}/clang++
+      -DWITH_OPENCL_BACKEND=OFF
+    ]
+
+    if OS.mac?
       libomp_root = formula_opt_prefix("libomp")
-      ["-DOpenMP_ROOT=#{libomp_root}"]
-    else
-      llvm_bin = dep("llvm").opt_bin
-      lld_bin = dep("lld").opt_bin
-      %W[
-        -DACPP_EXPERIMENTAL_LLVM=ON
-        -DCLANG_EXECUTABLE_PATH=#{llvm_bin}/clang++
-        -DACPP_LLD_PATH=#{lld_bin}/ld.lld
+      args += %W[
+        -DOpenMP_ROOT=#{libomp_root}
+        -DACPP_COMPILER_FEATURE_PROFILE=full
+      ]
+    end
+
+    # Enable experimental Metal backend for GPU support on macOS
+    # https://github.com/AdaptiveCpp/AdaptiveCpp/blob/develop/doc/install-metal.md
+    if OS.mac? && MacOS.version >= :tahoe && Hardware::CPU.arm?
+      resource("metal-cpp").stage("metal-cpp")
+      args += %W[
+        -DMETAL_INCLUDE_DIR=#{buildpath}/metal-cpp
+        -DWITH_METAL_BACKEND=ON
       ]
     end
 
@@ -61,10 +88,10 @@ class Adaptivecpp < Formula
       inreplace prefix/"etc/AdaptiveCpp/acpp-core.json",
                 "\"default-omp-cxx-flags\" : \"",
                 "\"default-omp-cxx-flags\" : \"-I#{libomp_root}/include "
-    else
-      # Move tools to work around brew's non-executable audit
-      (lib/"hipSYCL/llvm-to-backend").install (bin/"hipSYCL/llvm-to-backend").children
     end
+
+    # Move tools to work around brew's non-executable audit
+    (lib/"hipSYCL/llvm-to-backend").install (bin/"hipSYCL/llvm-to-backend").children
   end
 
   test do
@@ -79,10 +106,8 @@ class Adaptivecpp < Formula
     system bin/"acpp", "hellosycl.cpp", "-o", "hello"
     system "./hello"
 
-    unless OS.mac?
-      refute_match Formula["llvm@21"].prefix.realpath.to_s,
-                   (etc/"AdaptiveCpp/acpp-core.json").read,
-                   "`acpp-core.json` references `llvm`'s cellar path"
-    end
+    refute_match HOMEBREW_CELLAR.to_s,
+                 (etc/"AdaptiveCpp/acpp-core.json").read,
+                 "`acpp-core.json` references cellar path(s)"
   end
 end
