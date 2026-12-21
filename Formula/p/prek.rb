@@ -7,12 +7,12 @@ class Prek < Formula
   head "https://github.com/j178/prek.git", branch: "main"
 
   bottle do
-    manifest_sha256 "356e651ca1d3556599feb0459673b0f9919780d77a1d711613c4ba98f5f167a5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "846dae1326d8fea64d9a5f4cd55c4984fc0aca2ba738c8afe3755b7a27a57b1e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72d0c2c4f1e74a07eda0078de1e8163866306364f85eab2fa99f55554c488405"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "99b016e21ccc239a2245e14619718644888569eef3e93a87cc8623e33fed7ee8"
-    sha256 cellar: :any,                 arm64_linux:       "97c634650d8102e3eb9d8252f80053264833d04414fed04c7a021d8508c27987"
-    sha256 cellar: :any,                 x86_64_linux:      "880b2bdc88a010e01bb75ffa8da73dc22f25e8d030f4b00a61e36ab007f34440"
+    manifest_sha256 "e22ebf7c1627c084c66a56de7842b66b69c0a22704e2375784cb8a2630f33b5f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bea98d8e72d6cc8a24054c48a0439248741b5278b3840df70e244ff4d72315d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "98177019327e5a8c5e01e09165792c6f7b619ba83eddf75ee7ebc0cd0d4ff21d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "61ab67a3c03de84e3972e5059f6a8ea0635a78b09c61825f4d7b3b319a68f300"
+    sha256 cellar: :any,                 arm64_linux:       "3055993f68cbb41f643114fee4b01c352553d55c76dfca06f69d83944826d7f0"
+    sha256 cellar: :any,                 x86_64_linux:      "0a0e0c7f71f2a5644c02d926d106da26e9a6a720acae05629d468a25fc0a7f6f"
   end
 
   depends_on "rust" => :build
