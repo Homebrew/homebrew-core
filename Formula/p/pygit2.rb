@@ -1,19 +1,19 @@
 class Pygit2 < Formula
   desc "Bindings to the libgit2 shared library"
   homepage "https://www.pygit2.org/"
-  url "https://files.pythonhosted.org/packages/6a/13/f61226355815c93a2aad4f70b0d5a4df54d043a963bc51e81146623424c2/pygit2-1.21.0.tar.gz"
-  sha256 "1e987fbef899d1bf12aecc10b33acc917d60266ca114428dfc260df4451a555f"
+  url "https://files.pythonhosted.org/packages/bc/98/7bdc6cb5417cd3a0781140d8284d10ac5d81a74733e0df0e1f4db8866eb1/pygit2-1.21.1.tar.gz"
+  sha256 "b83b81c05b2aa9552ed0a8d5a5d1c23f6e5526c2cae1478846718bd1fa35433a"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
   compatibility_version 1
   head "https://github.com/libgit2/pygit2.git", branch: "master"
 
   bottle do
-    manifest_sha256 "dc6fe56797adf824344c3ecc6e926f2d975bca0ec785c9326cc517e94052141f"
-    sha256 cellar: :any, arm64_golden_gate: "c31b03e9d2c538dbe9279bbd27d21ed5f024795ccb4e5340f5182b83aee03403"
-    sha256 cellar: :any, arm64_tahoe:       "a292fa3115fd38d6fc7cba43bba9aa0064b10416edfc0515ef72ad5d61c189e9"
-    sha256 cellar: :any, arm64_sequoia:     "e8ce4ca7836816dcb1e08615c577101253b2785b4bf715242bbd87c2c3ac6238"
-    sha256 cellar: :any, arm64_linux:       "867711008f6b4c1b0880906f04665488f4c075af928e2ec87c1ef863fd76c7b8"
-    sha256 cellar: :any, x86_64_linux:      "0c6ebe0ec00046a4aa73f6dcf83434596a63ba278e833cdeb1758da0a8fba807"
+    manifest_sha256 "91b206181e596e58a1d0e4e656db2090b62bdeb0b85134d0b66c26a51cab7bd6"
+    sha256 cellar: :any, arm64_golden_gate: "fb44dde5203955f300c7b8d8d2ba8d2a8150015f67a17be4d0c9ed51eb546718"
+    sha256 cellar: :any, arm64_tahoe:       "6813fe41cf55a1c0e109ef7284cff809f62cecef83ebf6bccf5eba2693f7cffb"
+    sha256 cellar: :any, arm64_sequoia:     "eaaf8b7e4bc0772cd470c2aed73fbed16982b47fd65c0cd77179d7d46389dc31"
+    sha256 cellar: :any, arm64_linux:       "fb66b8358744a9187f6dc2da59828bc03b6d1a378ec6c2f15b1d4df93841ccfc"
+    sha256 cellar: :any, x86_64_linux:      "fd62aabd50a0cf086a1922d3ed0d97f02bf7cedbc3da4e4aad1d07105b3da800"
   end
 
   depends_on "python-setuptools" => :build
