@@ -1,8 +1,8 @@
 class AwsLc < Formula
   desc "General-purpose cryptographic library"
   homepage "https://github.com/aws/aws-lc"
-  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.18.0.tar.gz"
-  sha256 "f42816a0882ad20bf6d510d5fbafc5976840aa1e6127736d2907ee41b0d06f13"
+  url "https://github.com/aws/aws-lc/archive/refs/tags/v5.19.0.tar.gz"
+  sha256 "c11806b5b53c781916d31e1e966ba68ee76d5c3ec30e0b11fab25702736a2929"
   license all_of: ["Apache-2.0", "ISC", "OpenSSL", "MIT", "BSD-3-Clause"]
   compatibility_version 1
 
