@@ -1,8 +1,8 @@
 class Typical < Formula
   desc "Data interchange with algebraic data types"
   homepage "https://github.com/stepchowfun/typical"
-  url "https://github.com/stepchowfun/typical/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "ccc939b15ab5ae91ab2e9fda95cce08259092dfce7a49e579f7ff9821c748871"
+  url "https://github.com/stepchowfun/typical/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "ca0b3ab13138cf117e1d15e74646965d916ffa95dba193d68c29ccc5ccc83d54"
   license "MIT"
 
   bottle do
