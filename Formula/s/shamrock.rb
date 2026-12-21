@@ -19,13 +19,12 @@ class Shamrock < Formula
   end
 
   bottle do
-    rebuild 2
-    manifest_sha256 "ef44aa8fdc5dc8596de8f0bcfcc050c955cd41fa28ad3588454a7770c0ede0fc"
-    sha256 arm64_golden_gate: "20b3248e2d09c13d4226bae93eae26a932a3329bdd7c8db5fbe70abda103d23d"
-    sha256 arm64_tahoe:       "f131a097feca0ac1423962079dff9fe825bb84a872696439d5489cda430033de"
-    sha256 arm64_sequoia:     "bd6e2d36e0e696849829afb4e4d8b209db2d9b75adb4acd9c37d6e9fc2d7e83d"
-    sha256 arm64_linux:       "fa2d55716aa506e01cb0e1ae1858941fe70791a44584c89ab3fcc50f08c76c95"
-    sha256 x86_64_linux:      "68345e9dd1ed4e67fe9d8b3254377cd300727754528940f6e0aafe0241634a89"
+    manifest_sha256 "18286c9b00e1f2651542f691c687a7644bc8581fbfd474c98f15aebe8fc0fb69"
+    sha256 arm64_golden_gate: "e2f81a1504ec912b0215664fe4b1105866480d839280e7049e98788f040921a9"
+    sha256 arm64_tahoe:       "2a392d71b50329ea41f7b35b7b99b587dc55a7998f45220cfcb86a4b96e7db90"
+    sha256 arm64_sequoia:     "2dea57db7df306f3d126f7a9adbe05812d4484aecfe29a1db2245ef4aec2a4a5"
+    sha256 arm64_linux:       "7b9ee3ec165c146718f12068aac10e6fa993bc97859830211fd7f9f0d2e1961d"
+    sha256 x86_64_linux:      "e2caf7d1db8f8b137ed0aff11786db14bac2229acc5118f6536e9ec27eaa73bb"
   end
 
   depends_on "cmake" => :build
