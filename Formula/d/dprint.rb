@@ -1,8 +1,8 @@
 class Dprint < Formula
   desc "Pluggable and configurable code formatting platform written in Rust"
   homepage "https://dprint.dev/"
-  url "https://github.com/dprint/dprint/archive/refs/tags/0.67.1.tar.gz"
-  sha256 "65e13184be346ae3ee55044842c286dd6c9fb97df892fcd64113479307e9b69d"
+  url "https://github.com/dprint/dprint/archive/refs/tags/0.67.2.tar.gz"
+  sha256 "222c312197aadc92e9318733376f98414d0df204f93fce2dd48280b0e6b475a6"
   license "MIT"
   head "https://github.com/dprint/dprint.git", branch: "main"
 
