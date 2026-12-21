@@ -30,9 +30,13 @@ class Joern < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    system "sbt", "--server", "stage"
+  deny_network_access!
 
+  def fetch
+    system "sbt", "--server", "stage"
+  end
+
+  def install
     cd "joern-cli/target/universal/stage" do
       rm(Dir["**/*.bat"])
       libexec.install Pathname.pwd.children
