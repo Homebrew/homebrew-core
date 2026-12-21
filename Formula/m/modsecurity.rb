@@ -1,17 +1,17 @@
 class Modsecurity < Formula
   desc "Libmodsecurity is one component of the ModSecurity v3 project"
   homepage "https://github.com/owasp-modsecurity/ModSecurity"
-  url "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.18/modsecurity-v3.0.18.tar.gz"
-  sha256 "971e764a456c5b8da431026cfc7bd879d972e25d446e199920722433bdf3f920"
+  url "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.19/modsecurity-v3.0.19.tar.gz"
+  sha256 "4e8f62b55980e8fc922750878105be7720a8f3286faafa57a2bf8c3f5a68dc81"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "cd47367e0e1698fb818178a4fedb787fe3434b4b57f9fca24d30c8bdec705efc"
-    sha256 cellar: :any, arm64_golden_gate: "1aa3efaf5cfa776c6bb3418f17e5d66b56d5faa77a0cdcdc1e03eb8035fda586"
-    sha256 cellar: :any, arm64_tahoe:       "0d7957ce27f099b5f898e2da126a652cedb38bd05c5d00f2c9e4fa8404246084"
-    sha256 cellar: :any, arm64_sequoia:     "bbefd027a6fdc4a3b7445767121ad9defb8bd9ba02f362b9e3c3ad51c6175110"
-    sha256 cellar: :any, arm64_linux:       "4e9bc6b9d6e670a9ff30a3ecea93575c1d1bca3a2cdcdb330a101efcfe4b00c2"
-    sha256 cellar: :any, x86_64_linux:      "008670d4ee19c31bf44f96f1100d3870ebe83af87931c08ce8f594d5b658d062"
+    manifest_sha256 "cfdc07a1c4101ba03cca8ac9f82d7c12caba53e1165c5cf918a78b5477d11a5f"
+    sha256 cellar: :any, arm64_golden_gate: "ceb1a76302a747fff10642cc3a53533e741c0c2eff035c7660f6a3a7b9f1c150"
+    sha256 cellar: :any, arm64_tahoe:       "5b15598d8dd83f3262112eaf43df3711311e187b7f24707da9f6381c3b660bc6"
+    sha256 cellar: :any, arm64_sequoia:     "220b99fa566e0e381a7d5f8bc348d444535062119e3d53c494deca463335e3c0"
+    sha256 cellar: :any, arm64_linux:       "74b90cfdf3c38a6734abfb6b53c3b3d320a1757f105f3d5d778c6c37974642e3"
+    sha256 cellar: :any, x86_64_linux:      "b5356fd48ea8967d9fa5117b27b9f4ff4d1af6d897dbc4a1fc9f06adb17e983e"
   end
 
   depends_on "autoconf" => :build
