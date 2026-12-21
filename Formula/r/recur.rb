@@ -1,8 +1,8 @@
 class Recur < Formula
   desc "Retry a command with exponential backoff and jitter"
   homepage "https://github.com/dbohdan/recur"
-  url "https://github.com/dbohdan/recur/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "394fd4013755b428708d62dafb39b1f767566b3197ae85686b2bac247763ef67"
+  url "https://github.com/dbohdan/recur/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "4203dc039d860ba8597d897da5988d1d3d553f99a0428a28704e485409819719"
   license "MIT"
 
   bottle do
