@@ -14,8 +14,8 @@ class Sbt < Formula
   end
 
   bottle do
-    manifest_sha256 "e1dd7eb9439ac06e706790e35720006920b96d273efa6749d374b7ca3ce5ab2b"
-    sha256 cellar: :any_skip_relocation, all: "206958664af35ee9a2a2d4c93e2adb10777c4c0eef3a97a35e6eb09594d72f8d"
+    manifest_sha256 "987647b1452b022d7fa022e7483a637ba49608d8917e16b00e26e02c2fd0fb6b"
+    sha256 cellar: :any_skip_relocation, all: "78e5c62bfa32fc9ceef10cd96cb709393c958c1141f4b740115476bf0929a86b"
   end
 
   depends_on "openjdk"
