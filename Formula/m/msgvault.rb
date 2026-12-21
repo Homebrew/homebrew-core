@@ -40,12 +40,21 @@ class Msgvault < Formula
     # SDK, while Linux needs Homebrew's sqlite headers.
     ENV.append "CGO_CFLAGS", "-I#{formula_opt_include("sqlite")}" if OS.linux?
 
-    ldflags = "-X go.kenn.io/msgvault/cmd/msgvault/cmd.Version=#{version}"
+    # As in `make homebrew`, make msgvault update defer to brew upgrade.
+    ldflags = %W[
+      -X go.kenn.io/msgvault/cmd/msgvault/cmd.Version=#{version}
+      -X go.kenn.io/msgvault/cmd/msgvault/cmd.Distribution=homebrew
+    ]
     system "go", "build", *std_go_args(ldflags:, tags: "fts5 sqlite_vec duckdb_use_lib"), "./cmd/msgvault"
   end
 
   test do
     ENV["MSGVAULT_HOME"] = testpath
+    output = shell_output("#{bin}/msgvault version")
+    assert_match "package: homebrew", output
+    assert_match(/commit:\s+\h{40}/, output) if build.stable?
+    assert_match "brew upgrade msgvault", shell_output("#{bin}/msgvault update 2>&1", 1)
+
     port = free_port
     (testpath/"config.toml").write <<~TOML
       [server]
