@@ -6,12 +6,12 @@ class Libunicode < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "a06ac5b5d36942110cd8b5520d17a6e1f882d9c39ced70dfd549637ba102269e"
-    sha256 cellar: :any, arm64_golden_gate: "c36eef01f17313f2c9daa223b25093031e0ec9f35f4b67b79007861a691762fa"
-    sha256 cellar: :any, arm64_tahoe:       "279e3ccddfa2ba7e14d30f54034cc52949fb9f4da6ab0f4711bce7e289ad4d15"
-    sha256 cellar: :any, arm64_sequoia:     "7f8c00ea732c7c1bd629f0d50d78b6dcc3b10de66bfe8332734c9e9510916a40"
-    sha256 cellar: :any, arm64_linux:       "8698f0fa266f2977de20b6d96038affcaf2b72a96ce3e3ed594a216a888144a7"
-    sha256 cellar: :any, x86_64_linux:      "1a15a6cd1ef8a0afdc162035e861db112a0f09eee0788bfa78ba619ded7c1023"
+    manifest_sha256 "80560b501a7f39e50f988ee9d8b54eaa59b3c3cd92e9462dcda880188219a339"
+    sha256 cellar: :any, arm64_golden_gate: "067f1b6dc1664be51cfa81e5c2570185987ac15469661860be9802bc9136958b"
+    sha256 cellar: :any, arm64_tahoe:       "14665e65d56ef2a0f809c204d1b123bf53397edc2d7a902d9de88f8f1a60bd6e"
+    sha256 cellar: :any, arm64_sequoia:     "ff491c884c3c13eab0119b91fa43005e35915fbd2ce9ecf09f6b723652bd8677"
+    sha256 cellar: :any, arm64_linux:       "29f51f37598019420bce0f02593b5f45d7860f33b4f8c9fe0960970e895ad172"
+    sha256 cellar: :any, x86_64_linux:      "001008191c5fdc06ec239890f06d92618ca794d4350bddd893cc8b94cc784bff"
   end
 
   depends_on "cmake" => :build
