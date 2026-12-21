@@ -1,11 +1,22 @@
 class Shamrock < Formula
   desc "Astrophysical hydrodynamics using SYCL"
   homepage "https://shamrock-code.github.io"
-  url "https://github.com/Shamrock-code/Shamrock/releases/download/v2025.10.0/shamrock-2025.10.0.tar"
-  sha256 "72683352d862d7b3d39568151a17ea78633bd4976a40eacb77098d3ef0ca3c55"
   license "CECILL-2.1"
-  revision 1
+  revision 2
   head "https://github.com/Shamrock-code/Shamrock.git", branch: "main"
+
+  stable do
+    url "https://github.com/Shamrock-code/Shamrock/releases/download/v2025.10.0/shamrock-2025.10.0.tar"
+    sha256 "72683352d862d7b3d39568151a17ea78633bd4976a40eacb77098d3ef0ca3c55"
+
+    # Backport fix for newer Clang
+    patch do
+      url "https://github.com/Shamrock-code/Shamrock/commit/32f3676a036f21d6b92048dde87a1b636929b0ed.patch?full_index=1"
+      sha256 "75ab79466a190458b663e06fd101089fbea09b32031d2c61798857a33524dc62"
+      type :backport
+      resolves "https://github.com/Shamrock-code/Shamrock/pull/1783"
+    end
+  end
 
   bottle do
     rebuild 2
@@ -29,10 +40,6 @@ class Shamrock < Formula
     depends_on "libomp"
   end
 
-  def site_packages(python)
-    prefix/Language::Python.site_packages(python)
-  end
-
   allow_network_access! :test
 
   def install
@@ -45,7 +52,7 @@ class Shamrock < Formula
     args = %W[
       -DSHAMROCK_ENABLE_BACKEND=SYCL
       -DPYTHON_EXECUTABLE=#{python3}
-      -DCMAKE_INSTALL_PYTHONDIR=#{site_packages(python3)}
+      -DCMAKE_INSTALL_PYTHONDIR=#{prefix}/#{Language::Python.site_packages(python3)}
       -DSYCL_IMPLEMENTATION=ACPPDirect
       -DCMAKE_CXX_COMPILER=acpp
       -DACPP_PATH=#{formula_opt_prefix("adaptivecpp")}
