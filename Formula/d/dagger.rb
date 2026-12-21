@@ -1,8 +1,8 @@
 class Dagger < Formula
   desc "Portable devkit for CI/CD pipelines"
   homepage "https://dagger.io"
-  url "https://github.com/dagger/dagger/archive/refs/tags/v0.21.12.tar.gz"
-  sha256 "4aaca8b6f4f31388b035ca9d2543a4fbc12d79fd7a8723efa3b533f1522d7530"
+  url "https://github.com/dagger/dagger/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "f2f8e98d026cde83928ffd872ee221ef9453043625e392c308649365912fdc8d"
   license "Apache-2.0"
   head "https://github.com/dagger/dagger.git", branch: "main"
 
@@ -43,9 +43,9 @@ class Dagger < Formula
   test do
     ENV["DOCKER_HOST"] = "unix://#{testpath}/invalid.sock"
 
-    assert_match "dagger v#{version}", shell_output("#{bin}/dagger version")
+    assert_match version.to_s, shell_output("#{bin}/dagger version")
 
     output = shell_output("#{bin}/dagger query brewtest 2>&1", 1)
-    assert_match "failed to connect to the docker API", output
+    assert_match "Dagger could not start the local engine using docker", output
   end
 end
