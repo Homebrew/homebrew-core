@@ -1,8 +1,8 @@
 class Trunk < Formula
   desc "Build, bundle & ship your Rust WASM application to the web"
   homepage "https://trunk-rs.github.io/trunk"
-  url "https://github.com/trunk-rs/trunk/archive/refs/tags/v0.22.2.tar.gz"
-  sha256 "66a57a27d156181f8268a15c53755bf09f6119127de71b4a1f059badf80b9a90"
+  url "https://github.com/trunk-rs/trunk/archive/refs/tags/v0.22.3.tar.gz"
+  sha256 "fc9a56d3c000b45ca961905a7ac51f0207784ac1df5d801b4cf7c48c9c9e1440"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/trunk-rs/trunk.git", branch: "main"
 
