@@ -1,19 +1,17 @@
 class Typical < Formula
   desc "Data interchange with algebraic data types"
   homepage "https://github.com/stepchowfun/typical"
-  url "https://github.com/stepchowfun/typical/archive/refs/tags/v0.16.0.tar.gz"
-  sha256 "ccc939b15ab5ae91ab2e9fda95cce08259092dfce7a49e579f7ff9821c748871"
+  url "https://github.com/stepchowfun/typical/archive/refs/tags/v0.16.1.tar.gz"
+  sha256 "ca0b3ab13138cf117e1d15e74646965d916ffa95dba193d68c29ccc5ccc83d54"
   license "MIT"
 
   bottle do
-    manifest_sha256 "7dc2b3c0ec5496177ed8c1896e55759459c85df72a74c159247cbeceebfaf51b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "98e3fdf623f6a841698c9a3f5365f8ed25c17849128311deb2c1d189d41a960d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1a0351aaa6841651ae83a91c1e0fc9d1facf1d5dc6ec70b2a3fe7a93d34c8902"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51d6a28f6bb4f610f16bde8c61d1c0689e68a836d6a93dc1ae76640b75055e49"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "9a2046c6238bcf6a5f3d0da341722bc7264f7e67341be6ec952a76a11fc82699"
-    sha256 cellar: :any_skip_relocation, sonoma:            "94d20db8cc44487be74a63b654dc634195ecaa6e22cdf99f88764dff4762a9b1"
-    sha256 cellar: :any,                 arm64_linux:       "bfc41a42abdcadf4cb4ed6cdb64354772fb63420f821e2d93ac18ee58482b3d4"
-    sha256 cellar: :any,                 x86_64_linux:      "dce479dfabfba66174890461094174d9b1891c6d5595a927a19bdf2baddd310d"
+    manifest_sha256 "ddaa22dde0c2deacbe9799ce0e5473dcefea547856a307f2f47624f821987abf"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f520fb021dd8c7ec9f2c0c3474574766368ab9397b977a33899d8589e239bda8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7a227feb341ad7cef255147c7712b4e529c9eb4fdefcd4235d7c3bff74596dfd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "62362548541c1493571c37904212c4a9e8528d9457ddc875fe47c3910adc3d9a"
+    sha256 cellar: :any,                 arm64_linux:       "f7c1676d157649bf09b5feefa968ee08a77691577a13151e7a3e6153c6b8c545"
+    sha256 cellar: :any,                 x86_64_linux:      "2ea232bd56805f60cd190c2489984ed28a2018d81de7b3ebfc848f8e13c38491"
   end
 
   depends_on "rust" => :build
