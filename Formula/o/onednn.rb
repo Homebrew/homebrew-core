@@ -1,8 +1,8 @@
 class Onednn < Formula
   desc "Basic building blocks for deep learning applications"
-  homepage "https://www.oneapi.io/open-source/"
-  url "https://github.com/uxlfoundation/oneDNN/archive/refs/tags/v3.14.2.tar.gz"
-  sha256 "ed509c84b9d73bacabff00e6aaedbde570568e26dedb129030fee9c8c196f168"
+  homepage "https://uxlfoundation.github.io/oneDNN/"
+  url "https://github.com/uxlfoundation/oneDNN/archive/refs/tags/v3.15.tar.gz"
+  sha256 "dc61084991393f8d4dddecf4577c0de647d2c3b5aad426f64553ff17c1f02b7b"
   license "Apache-2.0"
   head "https://github.com/uxlfoundation/oneDNN.git", branch: "main"
 
