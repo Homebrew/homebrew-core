@@ -3,8 +3,8 @@ class ErlangAT28 < Formula
   homepage "https://www.erlang.org/"
   # Download tarball from GitHub; it is served faster than the official tarball.
   # Don't forget to update the documentation resource along with the url!
-  url "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_src_28.5.0.10.tar.gz"
-  sha256 "b90f92a1be8a55b0c8ce02080ca76350214513817ee9f83e20a5a4c7f03bfe39"
+  url "https://github.com/erlang/otp/releases/download/OTP-28.5.0.11/otp_src_28.5.0.11.tar.gz"
+  sha256 "8a16d1cc815be6c3ae327cfafb56bc84b309334867df2cf477e6778dd215d717"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -37,8 +37,8 @@ class ErlangAT28 < Formula
   end
 
   resource "html" do
-    url "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_doc_html_28.5.0.10.tar.gz"
-    sha256 "22b977ab7c684ce38cab2ec508e81962e7c2cf65637ae5e073c0b6be65647e23"
+    url "https://github.com/erlang/otp/releases/download/OTP-28.5.0.11/otp_doc_html_28.5.0.11.tar.gz"
+    sha256 "5e317cc1ed231a9f34f7ed352265d076a743c3e0d29d72958b820d9f67fedcd8"
 
     livecheck do
       formula :parent
