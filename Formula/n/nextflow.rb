@@ -1,8 +1,8 @@
 class Nextflow < Formula
   desc "Reproducible scientific workflows"
   homepage "https://nextflow.io"
-  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.8.tar.gz"
-  sha256 "8139925b850e049c4d2788d9d1b39949f979b48219a79ce996326154acffefce"
+  url "https://github.com/nextflow-io/nextflow/archive/refs/tags/v26.10.9.tar.gz"
+  sha256 "c178286d03af4d7433d80acecc1d3515d25efe1e9b2591d11c5dae46d375a4ef"
   license "Apache-2.0"
 
   livecheck do
