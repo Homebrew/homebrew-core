@@ -4,6 +4,7 @@ class NodeAT22 < Formula
   url "https://nodejs.org/dist/v22.24.0/node-v22.24.0.tar.xz"
   sha256 "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102"
   license "MIT"
+  revision 1
   compatibility_version 1
 
   livecheck do
