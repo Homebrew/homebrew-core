@@ -1,8 +1,8 @@
 class Proteinortho < Formula
   desc "Detecting orthologous genes within different species"
   homepage "https://gitlab.com/paulklemm_PHD/proteinortho"
-  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.8/proteinortho-v6.3.8.tar.gz"
-  sha256 "3e1c8ea935d39e52e58dcacbba2ac61a5f03b61a2544cb6f2851ef7b621ca27e"
+  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.9/proteinortho-v6.3.9.tar.gz"
+  sha256 "baa8a6aa0de0e79b9c4d85cfed6ca855cbd785b800fb0b48124f79cb2373e4ea"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -24,13 +24,13 @@ class Proteinortho < Formula
   end
 
   resource "DBI" do
-    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.647.tgz"
-    sha256 "0df16af8e5b3225a68b7b592ab531004ddb35a9682b50300ce50174ad867d9aa"
+    url "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz"
+    sha256 "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
   end
 
   resource "DBD::SQLite" do
-    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.78.tar.gz"
-    sha256 "efbad7794bafaa4e7476c07445a33bbfe1040e380baa3395a02635eebe3859d5"
+    url "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.79.tar.gz"
+    sha256 "dce3f4b6959992ed8af971042832e736172a0a4e6101e6b98435dca03a36fc2f"
   end
 
   deny_network_access!
