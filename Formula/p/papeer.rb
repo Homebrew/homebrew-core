@@ -1,8 +1,8 @@
 class Papeer < Formula
   desc "Convert websites into eBooks and Markdown"
   homepage "https://papeer.tech"
-  url "https://github.com/lapwat/papeer/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "102c77d982228794028d83b637a2491de10fb34314a2a9f07a363a45fd73eaea"
+  url "https://github.com/lapwat/papeer/archive/refs/tags/v0.9.2.tar.gz"
+  sha256 "acfab2fccd105ad2770c8c04021f6b4d4c18d48e4e839bdb9d2b6b9c9952a37e"
   license "GPL-3.0-only"
 
   bottle do
