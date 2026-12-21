@@ -103,6 +103,8 @@ class GhcAT96 < Formula
     type :backport
   end
 
+  allow_network_access! :build
+
   def install
     # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.
     # gcc-11 and g++-11 on Ubuntu 22.04. Using such values effectively causes
