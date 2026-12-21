@@ -1,8 +1,8 @@
 class Hcxtools < Formula
   desc "Utils for conversion of cap/pcap/pcapng WiFi dump files"
   homepage "https://github.com/ZerBea/hcxtools"
-  url "https://github.com/ZerBea/hcxtools/archive/refs/tags/8.1.0.tar.gz"
-  sha256 "485ec335cbf51ff418590a94033aae7b8e8d10c73ff9c61243602a27bfd9f9f0"
+  url "https://github.com/ZerBea/hcxtools/archive/refs/tags/8.1.1.tar.gz"
+  sha256 "f43547b7b68b585060b7f9103f45cbd2607e94708d16e49e19c025cf93d6966f"
   license "MIT"
   head "https://github.com/ZerBea/hcxtools.git", branch: "master"
 
