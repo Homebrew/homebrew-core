@@ -1,8 +1,8 @@
 class Mpd < Formula
   desc "Music Player Daemon"
   homepage "https://www.musicpd.org/"
-  url "https://github.com/MusicPlayerDaemon/MPD/archive/refs/tags/v0.25.2.tar.gz"
-  sha256 "54c5f1187e1ad76f759832149db00f048aea58c00b9f0add16b43dd9da254259"
+  url "https://github.com/MusicPlayerDaemon/MPD/archive/refs/tags/v0.25.3.tar.gz"
+  sha256 "46c4419656a288ad797be015f0016bef97168976712b06b40c0ef2d2851822bd"
   license "GPL-2.0-or-later"
   head "https://github.com/MusicPlayerDaemon/MPD.git", branch: "master"
 
