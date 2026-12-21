@@ -2,8 +2,8 @@ class JsonnetBundler < Formula
   desc "Package manager for Jsonnet"
   homepage "https://github.com/jsonnet-bundler/jsonnet-bundler"
   url "https://github.com/jsonnet-bundler/jsonnet-bundler.git",
-      tag:      "v0.6.0",
-      revision: "ddded59c7066658f3d5abc7fcfc6be2220c92cad"
+      tag:      "v0.6.1",
+      revision: "d8b643ddd4fa0a023dd62af2ee28d671742f140c"
   license "Apache-2.0"
   head "https://github.com/jsonnet-bundler/jsonnet-bundler.git", branch: "master"
 
