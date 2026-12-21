@@ -1,8 +1,8 @@
 class Toast < Formula
   desc "Tool for running tasks in containers"
   homepage "https://github.com/stepchowfun/toast"
-  url "https://github.com/stepchowfun/toast/archive/refs/tags/v0.48.1.tar.gz"
-  sha256 "ca7e7f37410ce1e6e168f037d5d201527c373cac35cf3e1262a5cbd760433afe"
+  url "https://github.com/stepchowfun/toast/archive/refs/tags/v0.48.2.tar.gz"
+  sha256 "45fadfadfc7ec64223dfa5a15878a0969ab6d9488471ed0f5b2017ac10d89165"
   license "MIT"
   head "https://github.com/stepchowfun/toast.git", branch: "main"
 
