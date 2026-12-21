@@ -2,17 +2,18 @@ class Mlc < Formula
   desc "Check for broken links in markup files"
   homepage "https://github.com/becheran/mlc"
   url "https://github.com/becheran/mlc/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "202d44b983f1046cb0cbb45250c2ec815f038f8a35a79e425b05168bab1a5823"
+  sha256 "8bc7bccdbbb83d52da3df3f5865211fe7c93cefb2cc1c1ec549909a637b4dddf"
   license "MIT"
   head "https://github.com/becheran/mlc.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8aec1305252a9736017cba7628518576777602e296b171fcd286ebd3976e4022"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad24725817d686ebec7b4b2d4779d0f19869c1f8285720512888baaccdf5929e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "80a82ddd10ba7faf10e672e2e7f512c38e966758f00f3ca0a1aa1c7ea9c93da3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "02b8c027057921525641d5d18ef318eea53678f138f20c7780db8413aeb86572"
-    sha256 cellar: :any,                 arm64_linux:       "68664b6f94e66f5e44c416802b1dd0b867d5313f693bfaec077588fbfdba6bbe"
-    sha256 cellar: :any,                 x86_64_linux:      "98b8ab6939e6535d93b6600f51ec9568502d6e9a2068fd57153fa647bcb9270e"
+    rebuild 1
+    manifest_sha256 "0f755b53603825f0c0119cf9784d5661dbb8665b26c2c9b371175695708541b1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5fdcde8e80fd895b80cecb5328df5a16924c4d08516519ab7ce93d001b8b0388"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "17fcb59d6aaa0be1ceee06b167d2720780ae9867ddc28da2857f829844e1f3c7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6918754ced6525a4ef64c5a567d8012e31148d9cc3f079e72a0584570dd13dc9"
+    sha256 cellar: :any,                 arm64_linux:       "3d59f67a9c6f3155c647ec510980b4c6fa41223d08ad9fe1287f5986483ec1e8"
+    sha256 cellar: :any,                 x86_64_linux:      "d06c45f35a73346d265f80f88f4c03367b1f9eca23059cf61918bfa26dad2b3e"
   end
 
   depends_on "pkgconf" => :build
