@@ -1,12 +1,12 @@
 class Cryptominisat < Formula
   desc "Advanced SAT solver"
   homepage "https://www.msoos.org/cryptominisat5/"
-  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.18.1.tar.gz"
-  sha256 "4ab7054aa1821e34badd0954fc352110bed1403de34d23066fb61321f0e5315b"
+  url "https://github.com/msoos/cryptominisat/archive/refs/tags/release/v5.19.0.tar.gz"
+  sha256 "9e12f90a18bfd883a5c574b015f0706f3af448b5847ad4f41aa2f70f101d26bd"
   # Everything that's needed to run/build/install/link the system is MIT licensed. This allows
   # easy distribution and running of the system everywhere.
   license "MIT"
-  compatibility_version 1
+  compatibility_version 2
 
   livecheck do
     url :stable
@@ -14,12 +14,12 @@ class Cryptominisat < Formula
   end
 
   bottle do
-    manifest_sha256 "51a4227313132bb6e1bf800d99d6fa62fbf3b2ba793dbd492df82edfd3097610"
-    sha256 cellar: :any, arm64_golden_gate: "2f55e85119d46613481ccbb9280bb11b5dd30b6211985e0c7fdd71f787e1e95c"
-    sha256 cellar: :any, arm64_tahoe:       "d8c4130f8c482d8d2a5595801defaa4e7fd884dfc1e77679be0126b38a6487c5"
-    sha256 cellar: :any, arm64_sequoia:     "f470047ec3d381d98ac15d808787b219f621b32354699d58974e638faabf34e6"
-    sha256 cellar: :any, arm64_linux:       "51659635a1ad98e5d602ba59a622d594a06018673d898c98371fa48561e5a56d"
-    sha256 cellar: :any, x86_64_linux:      "1792fff31414464cb9523aef869104670bdba49b8ba20b6e20571386534b7ffa"
+    manifest_sha256 "b0d7e746ad4e695855451e1ca938d86cadd983550943dd51b247e2feb07b73f0"
+    sha256 cellar: :any, arm64_golden_gate: "b5012641a19b81cfd17d92ade7502e850660215ac13734bee329f44ed8c71d1c"
+    sha256 cellar: :any, arm64_tahoe:       "bf4112c1ad008123ee8a04bf8a96734141577c79c1d7b67e5fb52e4e334cbc8a"
+    sha256 cellar: :any, arm64_sequoia:     "37c9abe3d5751be5baac196f8149ccef1bb93d18a0a4fe5438a690dfbd783302"
+    sha256 cellar: :any, arm64_linux:       "e1675344882eeb5cd42fa7b7b58d6b2c34320d0111d1890cba09d99b35443115"
+    sha256 cellar: :any, x86_64_linux:      "841b74d0c3a37916fb48adf160db50da799e7b9ba7d50964051ca9de2c560d19"
   end
 
   depends_on "cmake" => :build
