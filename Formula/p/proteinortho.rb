@@ -1,8 +1,8 @@
 class Proteinortho < Formula
   desc "Detecting orthologous genes within different species"
   homepage "https://gitlab.com/paulklemm_PHD/proteinortho"
-  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.8/proteinortho-v6.3.8.tar.gz"
-  sha256 "3e1c8ea935d39e52e58dcacbba2ac61a5f03b61a2544cb6f2851ef7b621ca27e"
+  url "https://gitlab.com/paulklemm_PHD/proteinortho/-/archive/v6.3.9/proteinortho-v6.3.9.tar.gz"
+  sha256 "baa8a6aa0de0e79b9c4d85cfed6ca855cbd785b800fb0b48124f79cb2373e4ea"
   license "GPL-3.0-or-later"
 
   bottle do
