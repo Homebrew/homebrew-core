@@ -1,8 +1,8 @@
 class Chawan < Formula
   desc "TUI web browser with CSS, inline image and JavaScript support"
   homepage "https://sr.ht/~bptato/chawan/"
-  url "https://git.sr.ht/~bptato/chawan/archive/v0.5.4.tar.gz"
-  sha256 "2be3e06668664e981569c22167543e61cd6ed1a3b114dbcbda6679020eb82ef9"
+  url "https://git.sr.ht/~bptato/chawan/archive/v0.5.5.tar.gz"
+  sha256 "a253dd63ca00868e3a8def8c94c78567844ada8bc55d6968a99571e3c7e5c27a"
   license "Unlicense"
   head "https://git.sr.ht/~bptato/chawan", branch: "master"
 
