@@ -27,6 +27,8 @@ class StressNg < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
   def install
     # disable target_clones so no non-baseline (AVX-512) code lands in the bottle
     ENV.append_to_cflags "-DHAVE_BUILD_SMALL" if Hardware::CPU.intel?
