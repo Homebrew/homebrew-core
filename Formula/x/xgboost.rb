@@ -1,8 +1,8 @@
 class Xgboost < Formula
   desc "Scalable, Portable and Distributed Gradient Boosting Library"
   homepage "https://xgboost.ai/"
-  url "https://github.com/dmlc/xgboost/releases/download/v3.4.2/xgboost-src-3.4.2.tar.gz"
-  sha256 "d7de76bdaf48e9e0bc84b27c0c42f15f3d831e624d102d6c019bab7027b3cabd"
+  url "https://github.com/dmlc/xgboost/releases/download/v3.5.0/xgboost-src-3.5.0.tar.gz"
+  sha256 "f49f05cfdc90b35fcce43fc9ad5447cdff5e46dc732800ab4b07a0bfe7352e6d"
   license "Apache-2.0"
 
   livecheck do
