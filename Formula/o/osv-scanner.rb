@@ -4,6 +4,7 @@ class OsvScanner < Formula
   url "https://github.com/google/osv-scanner/archive/refs/tags/v2.8.0.tar.gz"
   sha256 "24f5d55b3ae6b0deb77591112a10d9646d337cbeeb3226c655ca75b5cc62a25d"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/google/osv-scanner.git", branch: "main"
 
   bottle do
@@ -25,6 +26,7 @@ class OsvScanner < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "0"
     system "go", "build", *std_go_args, "./cmd/osv-scanner"
   end
 
