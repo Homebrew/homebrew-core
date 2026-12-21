@@ -19,6 +19,8 @@ class Star < Formula
 
   depends_on "smake" => :build
 
+  deny_network_access!
+
   def install
     # Disable ACL support to avoid linking an undeclared system libacl
     ENV["ac_cv_header_sys_acl_h"] = "no"
