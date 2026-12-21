@@ -1,17 +1,17 @@
 class MdTui < Formula
   desc "Markdown renderer in the terminal written in rust"
   homepage "https://github.com/henriklovhaug/md-tui"
-  url "https://github.com/henriklovhaug/md-tui/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "40b8f7e51e8949c32a23a18f35c418bf8a9a1434862980e118249079d15978ff"
+  url "https://github.com/henriklovhaug/md-tui/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "e7c8ca65f909a232ed7bd90335e04faf47025486abb2aaf395f1fbaadb174cce"
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "546030fae1bb30dfe1ea2fb2554742c9780640c6ce9ebb328f75e1d685ac653e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6beea9bc3f3d74c144d4b461c25644eb17975ed6c43707a8cd5e1621fd8236bd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bee212811b404d322eb1dfb2f762dc93ec752553583a815b5fa9cc7242f4e0f3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f48bc767fa7830f1e5defacf343feb15b45679a05e554826d6161c46a2dbd05"
-    sha256 cellar: :any,                 arm64_linux:       "b9f79f4acd8b2a9acf9e31c457572d8d91e4729a2fbbae07fbc0c3a2c9fb3445"
-    sha256 cellar: :any,                 x86_64_linux:      "eec1f056bf024955c395fb8e7c10f57c8035d90971b8c00a7ca450eda1f65c54"
+    manifest_sha256 "ea11a745118f2a1ca4ac1f4c32b9b7dd843a67c1fb6007d2664ebe751d7ae6fb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "83ca3e51de30a61a11ffdf7d68a25264dfd13395a6e0038667bbd1712bc8a326"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74de48a0a95c0f65fa8821d15517dd83b77d4337ca031543e9d4a3bab05ff223"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc955dde6ee8949c70dae9ed26479ed04e0fddb0abe4a01b0f7c21d570e10c68"
+    sha256 cellar: :any,                 arm64_linux:       "f7db08ef20049f544438fe2a2e15ec12be621c472623c5af67213f0e5aa7594e"
+    sha256 cellar: :any,                 x86_64_linux:      "a5fbff8d4008f142c71393552d8f909577e2a4e3c854ad376c604bad021d746d"
   end
 
   depends_on "rust" => :build
