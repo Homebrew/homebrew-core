@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v22.1.0/source-full.tar.gz"
-  sha256 "303101655babc2ecc60d147e261a918a82581f3e1c8bf5745730513ee7a5861a"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v22.1.1/source-full.tar.gz"
+  sha256 "5878a13ab0e1805cb73a45a798678d3f530d0741d36b005a1ddc82008e0ecd31"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
