@@ -3,8 +3,8 @@ class Azqr < Formula
   homepage "https://azure.github.io/azqr/"
   # pull from git tag to get submodules
   url "https://github.com/Azure/azqr.git",
-      tag:      "v.4.3.3",
-      revision: "3871f9344306ead037e728a491e4d33682545347"
+      tag:      "v.4.4.0",
+      revision: "7d82ad28005afc4a50dec443c9f32f74974bd818"
   license "MIT"
   head "https://github.com/Azure/azqr.git", branch: "main"
 
