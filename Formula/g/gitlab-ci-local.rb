@@ -6,8 +6,8 @@ class GitlabCiLocal < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "db3845719023e2231b82520684dde613bca5dfd04ad8e56ebb14fb94d6d00165"
-    sha256 cellar: :any_skip_relocation, all: "78c4285733836e93620f3d08410c698069843a2db8a63b87f527c8c7de567fcf"
+    manifest_sha256 "92a7e9903b43ec66786b419bc50aab8b0cfb12036a4f81d6b17ebfe42b5b4132"
+    sha256 cellar: :any_skip_relocation, all: "ae97fa200eac75f5213804738658f088b1df54163f0dc23d6ee897ccdf83de99"
   end
 
   depends_on "node"
