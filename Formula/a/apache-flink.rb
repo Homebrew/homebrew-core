@@ -1,10 +1,10 @@
 class ApacheFlink < Formula
   desc "Scalable batch and stream data processing"
   homepage "https://flink.apache.org/"
-  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz"
-  mirror "https://archive.apache.org/dist/flink/flink-2.3.1/flink-2.3.1-bin-scala_2.12.tgz"
-  version "2.3.1"
-  sha256 "2fda2358074ce886a7d1f869aff70f2ae72e2098d497dfc844ead86cbd64402b"
+  url "https://www.apache.org/dyn/closer.lua?path=flink/flink-2.4.0/flink-2.4.0-bin-scala_2.12.tgz"
+  mirror "https://archive.apache.org/dist/flink/flink-2.4.0/flink-2.4.0-bin-scala_2.12.tgz"
+  version "2.4.0"
+  sha256 "f488520216c9f50003ddf98f1b461f65c782dbf607f38da664ea7de2fe7470c4"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/apache/flink.git", branch: "master"
@@ -15,8 +15,8 @@ class ApacheFlink < Formula
   end
 
   bottle do
-    manifest_sha256 "fd4cfd8d6b6f7190f4d1eb5a81dd1e0c6a80d21b262846ac06e660ffb9a1c887"
-    sha256 cellar: :any_skip_relocation, all: "e001bfcaa59dff6e3c3063a8918db2cf20e3b4756c1a1db9f39e7bf1772c7290"
+    manifest_sha256 "981cc15f18bdf5eb3baa10df1c094eaf8b1a9edaab2c78b3ebb64e432948a204"
+    sha256 cellar: :any_skip_relocation, all: "5858c3f23897f0b635cb00a56f0355715ad726814f66cc3c11743a1bfed4cf09"
   end
 
   # Java 11, 17 (Default), and 21 are supported.
