@@ -1,8 +1,8 @@
 class Astgen < Formula
   desc "Generate AST in json format for JS/TS"
   homepage "https://github.com/joernio/astgen-monorepo"
-  url "https://github.com/joernio/astgen-monorepo/archive/refs/tags/javascript-astgen/v3.57.0.tar.gz"
-  sha256 "024547c95bf47cc50ed024b5514d4ab2240a65049b0655dda4366fcf69731ddf"
+  url "https://github.com/joernio/astgen-monorepo/archive/refs/tags/javascript-astgen/v3.58.0.tar.gz"
+  sha256 "a4a5f5f9eae42fdc49998a49908079849f4eaa9b1b562ec118a601d6241d06e8"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/joernio/astgen-monorepo.git", branch: "main"
@@ -13,12 +13,12 @@ class Astgen < Formula
   end
 
   bottle do
-    manifest_sha256 "79e2604498145462b6b9f9f35f025056c284aae8022ea5336c96060ee466f9dc"
-    sha256 arm64_golden_gate: "8e037eac8ae38678536b7da6ce20944796b6c1d2396671abfd22e204c0dadb85"
-    sha256 arm64_tahoe:       "047efa08cc0ecc87c31c827fd0219f0ff58f14505c6cdf4bfe530ad5533a0688"
-    sha256 arm64_sequoia:     "e64424a1ac7ec686fc926e3a535725872b4767b5ef9a0c7507666880d0038943"
-    sha256 arm64_linux:       "fa7db903829eb097ea052eda51311f17e6b9f06d1248622f2224b4b36dd3ffe6"
-    sha256 x86_64_linux:      "310154ab1526d9250ff2ffe569290f88de5867fe53490a21a6cef3f2a16b4598"
+    manifest_sha256 "afd2398f2306c56cc23d00cd6e7a04be48f4ebecd7e44c5abf8325df2c19b063"
+    sha256 arm64_golden_gate: "7fc73abb20d6fb1281f7f23be67dbdaab5ee131c323891a13646fbb82bd9f76b"
+    sha256 arm64_tahoe:       "97693535a1d692edc0529afb78d5ae88e9d6c7436c5e291e06aa1333ffaf1b82"
+    sha256 arm64_sequoia:     "51dc7995a3a41d61c0a1b1666ee68e97dac77d9fa6bf195d36ad684f6ca70b3b"
+    sha256 arm64_linux:       "ef672c8b7c852a14e3268baabfc8b9fee81fb6eabd2e97e11a89dbb0fc085101"
+    sha256 x86_64_linux:      "2cacd221e25bcd8ffe3f88e067ddeae2526971fd116e1b30961829dd918e3d8c"
   end
 
   depends_on "bun" => :build
@@ -40,9 +40,6 @@ class Astgen < Formula
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
 
     cd "javascript-astgen" do
-      # Only build the host target, as cross-compiling downloads the other targets' bun runtimes
-      inreplace "scripts/build-binaries.ts", "targets.map(",
-                "targets.filter(({outfile}) => outfile === \"./astgen-#{os}-#{arch}\").map("
       system "bun", "run", "binary"
 
       bin.install "astgen-#{os}-#{arch}" => "astgen"
