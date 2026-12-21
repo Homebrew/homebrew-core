@@ -1,8 +1,8 @@
 class Fisher < Formula
   desc "Plugin manager for the Fish shell"
   homepage "https://github.com/jorgebucaran/fisher"
-  url "https://github.com/jorgebucaran/fisher/archive/refs/tags/4.4.8.tar.gz"
-  sha256 "6e1b9cdc8a49918b817f87e15bebf5e8af749f856fb10808cdb9a889f77f1eae"
+  url "https://github.com/jorgebucaran/fisher/archive/refs/tags/5.0.0.tar.gz"
+  sha256 "a58f93c34629bc0e456be5ca2fad6d059dbe3ff1d9035536325e827945f8a968"
   license "MIT"
 
   bottle do
