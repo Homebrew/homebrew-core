@@ -1,9 +1,9 @@
 class Hbase < Formula
   desc "Hadoop database: a distributed, scalable, big data store"
   homepage "https://hbase.apache.org"
-  url "https://www.apache.org/dyn/closer.lua?path=hbase/3.0.0/hbase-3.0.0-bin.tar.gz"
-  mirror "https://archive.apache.org/dist/hbase/3.0.0/hbase-3.0.0-bin.tar.gz"
-  sha256 "09ec88a00f238f0ec608fa58b737ceefad60bb7339bd557ea32ea4a7a0a79655"
+  url "https://www.apache.org/dyn/closer.lua?path=hbase/3.0.1/hbase-3.0.1-bin.tar.gz"
+  mirror "https://archive.apache.org/dist/hbase/3.0.1/hbase-3.0.1-bin.tar.gz"
+  sha256 "93c983f0d2413a6ba443fb513c970c5d04808c1d5f4f422bf0a43d71382b728f"
   license "Apache-2.0"
   compatibility_version 1
 
