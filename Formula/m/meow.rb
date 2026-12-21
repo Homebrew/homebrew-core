@@ -7,12 +7,12 @@ class Meow < Formula
   head "https://github.com/meow-rs/meow-rs.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c093a8a87ac5002b50d8dcd969cc03f46b1031375365e13fb4b4831d50af59e1"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d0ee2e7606d621ac174bdefa0fe1c437c2da6dd21b2a026d9d66527fa0f24f33"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "05154016df6de6b3d8b574666b89c013f68195711928d07022340b0858561a9f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "179436448e207a19f872cc82b1620be2485f76c773e108d5577f85e828c5769f"
-    sha256 cellar: :any,                 arm64_linux:       "557b184adaa251274043dfec1a834b1543af84cb8ab79b1a40a830c805501097"
-    sha256 cellar: :any,                 x86_64_linux:      "f8fdb8eeda8b59cd90b983b8e84cfd1b2a3c44c3d9c3e4921169ea48518cae16"
+    manifest_sha256 "2635ac7f414b3b1283447132a951046ebd0431726ee2622e096ffad2b5b12c64"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d5b35def48c44796385aff50f7f394a12a72dbcd0ec2b062e1e5d2cf7fff202a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7dcf90665cd73f215f44eac4cfda1ed07d8ff895b00a9cd8f7103e248fdf3834"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3ad628978335646723e844ba907f47107ce99ed997bf287719d0e7a1626a6854"
+    sha256 cellar: :any,                 arm64_linux:       "04e81601d76784303aad75f0e6d7f53ddf008cfeb18044a45549335a8deafb36"
+    sha256 cellar: :any,                 x86_64_linux:      "10d0aab9c41a505233ada1139f926b723e4e9559ea883d28a3181dd1c92bdfca"
   end
 
   depends_on "cmake" => :build # For the vendored BoringSSL library
