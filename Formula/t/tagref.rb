@@ -1,17 +1,17 @@
 class Tagref < Formula
   desc "Refer to other locations in your codebase"
   homepage "https://github.com/stepchowfun/tagref"
-  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "a422ed19499436ed126bd9b53c8744cc4ab81832f90b1b6ae8481ecb5ed4b1d8"
+  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "53dbab64d87eff0c774f049f3ccb0ee2f9548fbd2bd5f93f94a6d88591ed3bd0"
   license "MIT"
 
   bottle do
-    manifest_sha256 "6c5c844cc0aad3f66b9cfc541d97f82f5bb17e49cf3c521703a03f2bcab8c8d8"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "28c05dd13d6b9b7904b410fcc83c7f7c144b2e0fd9b872ebf6d98b661e394fc5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f7c935aa0d4d42e47fd935cd98083d1937a66d0e5c33a5683d2ef40e6cdcc53"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3aad5edd2d0b625552ea9c5d7fbedc995bbd40243095d1435b4a8d27777460fb"
-    sha256 cellar: :any,                 arm64_linux:       "617cc3b000daaeba096ef02da2ea3b6f183880fd634daba4bab9897a97f8be76"
-    sha256 cellar: :any,                 x86_64_linux:      "2d9f0edebf2b55aaa44e90927ecc94ec45b07298d2964a5c7d1171aa01dec2ef"
+    manifest_sha256 "940583b748442ee2466c6c29a3f5f0289512e995a475f1d6ae56f10bff74bf7b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "561ce771f00f0324025233b4895a0ed500ec229b2d924ea8cd93ffa4b43b1ea1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5a4fb12af1c83c9ad3d8b9fc8fbf84a81ec14214a60fd03e46064e13ad5c6c9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb007bd20ec77400945764efb123b475cd41fa4eb167c4835ba111319086ad58"
+    sha256 cellar: :any,                 arm64_linux:       "5bb349b4f9844e2a9433314c97b3ce3e86ca8af82433ec0afcf65110dc416d56"
+    sha256 cellar: :any,                 x86_64_linux:      "fee444808e74ea43adf1764874f839114cc1deb416d35c6a392fbfc7a935b76d"
   end
 
   depends_on "rust" => :build
