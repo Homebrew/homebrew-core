@@ -1,8 +1,8 @@
 class Imgproxy < Formula
   desc "Fast and secure server for resizing and converting remote images"
   homepage "https://imgproxy.net"
-  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.27.tar.gz"
-  sha256 "005f89f1dabec112c9ab4e9789fc51dc8f2d3e77525b695f6462cdc16ae64c72"
+  url "https://github.com/imgproxy/imgproxy/archive/refs/tags/v4.0.28.tar.gz"
+  sha256 "b8c1347c5ed914b636957a6dd4073e43f097b4240d795e2dac30557de17eb2d9"
   license "Apache-2.0"
   head "https://github.com/imgproxy/imgproxy.git", branch: "master"
 
