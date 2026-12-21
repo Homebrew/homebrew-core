@@ -18,6 +18,8 @@ class Jsign < Formula
   depends_on "maven" => :build
   depends_on "openjdk@21" # The build fails with more recent JDKs
 
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("21")
     system "mvn", "--batch-mode", "package",
