@@ -1,8 +1,8 @@
 class DexterLsp < Formula
   desc "Elixir LSP optimized for large codebases"
   homepage "https://github.com/remoteoss/dexter"
-  url "https://github.com/remoteoss/dexter/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "cf88eed71b1dc411941ddcfac9c9323e1730d806030be7e851a4b7eb37e3de18"
+  url "https://github.com/remoteoss/dexter/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "aa490fdb92c48ee83a19ccbea789fa153cc5f990cbadd9c80ebe1ce26471829f"
   license "MIT"
   head "https://github.com/remoteoss/dexter.git", branch: "main"
 
