@@ -1,8 +1,8 @@
 class Pake < Formula
   desc "Turn any webpage into a desktop app with Rust with ease"
   homepage "https://github.com/tw93/Pake"
-  url "https://registry.npmjs.org/pake-cli/-/pake-cli-3.22.0.tgz"
-  sha256 "41162902d7e0905836034decee6a5c51642ad5d262ef896a5b8aac57502d2ec2"
+  url "https://registry.npmjs.org/pake-cli/-/pake-cli-3.23.0.tgz"
+  sha256 "1979e4947e7405c3b8fabc2db80800e6b0ebb4533093efb10a54607aa0a0ab54"
   license "GPL-3.0-or-later"
 
   bottle do
@@ -42,8 +42,8 @@ class Pake < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
 
     livecheck do
       url :url
