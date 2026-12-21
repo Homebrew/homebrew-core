@@ -1,8 +1,8 @@
 class Xgboost < Formula
   desc "Scalable, Portable and Distributed Gradient Boosting Library"
   homepage "https://xgboost.ai/"
-  url "https://github.com/dmlc/xgboost/releases/download/v3.4.2/xgboost-src-3.4.2.tar.gz"
-  sha256 "d7de76bdaf48e9e0bc84b27c0c42f15f3d831e624d102d6c019bab7027b3cabd"
+  url "https://github.com/dmlc/xgboost/releases/download/v3.5.0/xgboost-src-3.5.0.tar.gz"
+  sha256 "f49f05cfdc90b35fcce43fc9ad5447cdff5e46dc732800ab4b07a0bfe7352e6d"
   license "Apache-2.0"
 
   livecheck do
@@ -11,12 +11,12 @@ class Xgboost < Formula
   end
 
   bottle do
-    manifest_sha256 "ac848483d11e00e75e9c851028bdbe6385f27f2b6872ade350814519a20b4717"
-    sha256 cellar: :any, arm64_golden_gate: "8c7010d13aa0aea07d8d3bf7cc8b98578b97fb27b60b75036d23de86365d1bba"
-    sha256 cellar: :any, arm64_tahoe:       "a26aa009019faf8c69d33624635fe38898a2e96b8e92c164b7e39ed5364cb776"
-    sha256 cellar: :any, arm64_sequoia:     "2938c45519450e0e9e5c26f2c281c5f9439c6f3051e76fdb71cda5dad124c136"
-    sha256 cellar: :any, arm64_linux:       "41657b5574be4aa3e1084b39d2b0ef63823b6dd65535e9ccb36f75e49964e548"
-    sha256 cellar: :any, x86_64_linux:      "cb886e31cfc2b9f0c96ff806cf373a0063b21467c1b2e206409eb490929c7e73"
+    manifest_sha256 "72f640e8b7072861305ebdf36961c7242091a1f55f210df7f50e5decfb52a069"
+    sha256 cellar: :any, arm64_golden_gate: "ea7cb08a554134da509084c488f414d3c0f6f90392e486c847976e502bbccf2f"
+    sha256 cellar: :any, arm64_tahoe:       "b147cea50f05f31ea9c7b4a46f48ce0f2b92493339ac7d2162a5b2ca9112d17f"
+    sha256 cellar: :any, arm64_sequoia:     "c35c9bec49256cf7655834a7f8c247fd8eb5f8036c2fb136940bcb71b0b0cf6e"
+    sha256 cellar: :any, arm64_linux:       "d463b9304c9b9c74fb193608c046ce0f24faa56b7d23006d2b9bee90af71585d"
+    sha256 cellar: :any, x86_64_linux:      "52b7979f0792f9741829917b6a23eff8540f843e4ccc23cce5e05764c39bc442"
   end
 
   depends_on "cmake" => :build
