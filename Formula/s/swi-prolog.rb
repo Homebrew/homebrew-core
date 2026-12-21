@@ -1,8 +1,8 @@
 class SwiProlog < Formula
   desc "ISO/Edinburgh-style Prolog interpreter"
   homepage "https://www.swi-prolog.org/"
-  url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.3.tar.gz"
-  sha256 "de04ad52e80d89a3eae1ad205ec0af7561d9058bad1148bc0e17929add1a2707"
+  url "https://www.swi-prolog.org/download/stable/src/swipl-11.0.4.tar.gz"
+  sha256 "d25db049f58846c5c3faed19501c0c004d13c568ac5b6e1798357efac6690bb6"
   license "BSD-2-Clause"
   head "https://github.com/SWI-Prolog/swipl-devel.git", branch: "master"
 
