@@ -1,8 +1,8 @@
 class Tagref < Formula
   desc "Refer to other locations in your codebase"
   homepage "https://github.com/stepchowfun/tagref"
-  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.0.tar.gz"
-  sha256 "a422ed19499436ed126bd9b53c8744cc4ab81832f90b1b6ae8481ecb5ed4b1d8"
+  url "https://github.com/stepchowfun/tagref/archive/refs/tags/v1.14.1.tar.gz"
+  sha256 "53dbab64d87eff0c774f049f3ccb0ee2f9548fbd2bd5f93f94a6d88591ed3bd0"
   license "MIT"
 
   bottle do
