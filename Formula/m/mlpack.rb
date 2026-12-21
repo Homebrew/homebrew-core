@@ -1,8 +1,8 @@
 class Mlpack < Formula
   desc "Scalable C++ machine learning library"
   homepage "https://www.mlpack.org"
-  url "https://mlpack.org/files/mlpack-4.8.0.tar.gz"
-  sha256 "0ab06e5c506c7ed5f072faa4c04477c65624e4a1ff62eee8c0d996ef850ec51c"
+  url "https://mlpack.org/files/mlpack-4.9.0.tar.gz"
+  sha256 "f129566bc61a88b9af5fa93543c24763d36cd18f95e72f4453f2ee3eefb2cd5f"
   license all_of: ["BSD-3-Clause", "MPL-2.0", "BSL-1.0", "MIT"]
   head "https://github.com/mlpack/mlpack.git", branch: "master"
 
@@ -30,15 +30,15 @@ class Mlpack < Formula
   depends_on "ensmallen"
 
   resource "stb_image" do
-    url "https://raw.githubusercontent.com/nothings/stb/013ac3beddff3dbffafd5177e7972067cd2b5083/stb_image.h"
-    version "2.30"
-    sha256 "594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3"
+    url "https://raw.githubusercontent.com/nothings/stb/1da9ade1e66195252114f5da497f244704a6c58d/stb_image.h"
+    version "2.34"
+    sha256 "dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020"
   end
 
   resource "stb_image_write" do
-    url "https://raw.githubusercontent.com/nothings/stb/1ee679ca2ef753a528db5ba6801e1067b40481b8/stb_image_write.h"
-    version "1.16"
-    sha256 "cbd5f0ad7a9cf4468affb36354a1d2338034f2c12473cf1a8e32053cb6914a05"
+    url "https://raw.githubusercontent.com/nothings/stb/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h"
+    version "1.19"
+    sha256 "5d89edc8bffd848f3e138b2a1dbec67aadbed591894bde16ade7c83dc233af9b"
   end
 
   deny_network_access!
