@@ -4,6 +4,7 @@ class Bat < Formula
   url "https://github.com/sharkdp/bat/archive/refs/tags/v0.27.0.tar.gz"
   sha256 "e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc"
   license any_of: ["Apache-2.0", "MIT"]
+  revision 1
   compatibility_version 1
   head "https://github.com/sharkdp/bat.git", branch: "master"
 
@@ -18,7 +19,6 @@ class Bat < Formula
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "oniguruma"
 
   deny_network_access!
 
@@ -27,8 +27,6 @@ class Bat < Formula
   end
 
   def install
-    ENV["RUSTONIG_DYNAMIC_LIBONIG"] = "1"
-    ENV["RUSTONIG_SYSTEM_LIBONIG"] = "1"
     # Generate assets outside Cargo's version-dependent build directories.
     ENV["BAT_ASSETS_GEN_DIR"] = buildpath
 
@@ -44,9 +42,5 @@ class Bat < Formula
     pdf = test_fixtures("test.pdf")
     output = shell_output("#{bin}/bat #{pdf} --color=never")
     assert_match "Homebrew test", output
-
-    library = formula_opt_lib("oniguruma")/shared_library("libonig")
-    assert Utils.binary_linked_to_library?(bin/"bat", library),
-           "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end
 end
