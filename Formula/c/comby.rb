@@ -1,10 +1,9 @@
 class Comby < Formula
   desc "Tool for changing code across many languages"
   homepage "https://comby.dev"
-  url "https://github.com/comby-tools/comby/archive/refs/tags/1.8.1.tar.gz"
-  sha256 "04d51cf742bbbf5e5fda064a710be44537fac49bff598d0e9762a3a799d666e2"
+  url "https://github.com/comby-tools/comby/archive/refs/tags/1.9.0.tar.gz"
+  sha256 "6fb001c43af58daefe8b4ad6a36bd9c5166da78358765fcb0433445894319682"
   license "Apache-2.0"
-  revision 1
 
   bottle do
     rebuild 1
@@ -18,66 +17,34 @@ class Comby < Formula
     sha256               x86_64_linux:      "9712877884110dfdc5b25e2bd9ac75960ebecafb5191669894680123bd767664"
   end
 
-  # https://github.com/comby-tools/comby/issues/358
-  # https://github.com/comby-tools/comby/issues/381
-  # https://github.com/comby-tools/comby/issues/392
-  deprecate! date: "2026-01-13", because: "needs EOL `pcre`, OCaml < 5 and multiple workarounds to build"
-  disable! date: "2027-01-13", because: "needs EOL `pcre`, OCaml < 5 and multiple workarounds to build"
-
   depends_on "autoconf" => :build
   depends_on "gmp" => :build
-  depends_on "ocaml@4" => :build # https://github.com/comby-tools/comby/issues/358
+  depends_on "ocaml" => :build
   depends_on "opam" => :build
   depends_on "pkgconf" => :build
-  depends_on "gmp"
   depends_on "libev"
-  depends_on "pcre"
+  depends_on "openssl@4"
 
-  uses_from_macos "m4"
+  uses_from_macos "m4" => :build
   uses_from_macos "sqlite"
   uses_from_macos "unzip"
-
-  # Workaround for error due to `-mpopcnt` on arm64 macOS with Xcode 16.3+.
-  # TODO: Remove once base >= 0.17.3 or if fix is backported to 0.14 and released
-  on_sequoia :or_newer do
-    on_arm do
-      resource "base" do
-        url "https://github.com/janestreet/base/archive/refs/tags/v0.14.3.tar.gz"
-        sha256 "e34dc0dd052a386c84f5f67e71a90720dff76e0edd01f431604404bee86ebe5a"
-      end
-
-      # Getting fixed file from 0.17.3 as commit doesn't cleanly apply
-      # https://github.com/janestreet/base/commit/68f18ed6a5e94dda1ed423c3435d1515259dcc7d
-      resource "discover.ml" do
-        url "https://raw.githubusercontent.com/janestreet/base/refs/tags/v0.17.3/src/discover/discover.ml"
-        sha256 "07654aaab7e891ccae019d008155aaf2a48cfd64b5dc402c0779554d6e59967a"
-      end
-    end
-  end
 
   on_linux do
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    system "opam", "init", "--compiler=ocaml-system", "--disable-sandboxing", "--no-setup"
+    # Dune 3.25.0 fails when it cannot open its RPC socket: https://github.com/ocaml/dune/pull/16597
+    system "opam", "pin", "add", "--no-action", "dune", "3.24.2"
+    system "opam", "install", ".", "--deps-only", "--download-only"
+  end
+
   def install
     ENV.deparallelize
-    opamroot = buildpath/".opam"
-    ENV["OPAMROOT"] = opamroot
-    ENV["OPAMYES"] = "1"
-
-    system "opam", "init", "--compiler=ocaml-system", "--disable-sandboxing", "--no-setup"
-    # Workaround for https://github.com/comby-tools/comby/issues/381
-    system "opam", "pin", "add", "tar-unix", "2.6.0"
-    # Workaround for https://github.com/janestreet/base/issues/164
-    if OS.mac? && MacOS.version >= :sequoia
-      resource("base").stage do
-        resource("discover.ml").stage("src/discover")
-        system "opam", "install", ".", "--yes", "--no-depexts", "--working-dir"
-      end
-    end
-    system "opam", "install", ".", "--deps-only", "--yes", "--no-depexts"
-
-    ENV.prepend_path "LIBRARY_PATH", opamroot/"default/lib/hack_parallel" # for -lhp
+    system "opam", "install", ".", "--deps-only"
     system "opam", "exec", "--", "make", "release"
 
     bin.install "_build/default/src/main.exe" => "comby"
