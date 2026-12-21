@@ -16,11 +16,13 @@ class Apprise < Formula
     sha256 cellar: :any, x86_64_linux:      "52ede8127965ccd0dd9a093fe546ff2a8e1b59b6b74b8a48202405844df6b7c5"
   end
 
+  depends_on "pkgconf" => :build
   depends_on "certifi"
+  depends_on "hidapi"
   depends_on "libyaml"
   depends_on "python@3.15"
 
-  pypi_packages exclude_packages: "certifi"
+  pypi_packages extra_packages: "hidapi", exclude_packages: "certifi"
 
   resource "charset-normalizer" do
     url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
@@ -30,6 +32,11 @@ class Apprise < Formula
   resource "click" do
     url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
     sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+  end
+
+  resource "hidapi" do
+    url "https://files.pythonhosted.org/packages/c0/9a/ee9ba032dd4461652ed0e4b58db9da04a6747f79a5841a0c0fc5ae1def67/hidapi-0.16.0.tar.gz"
+    sha256 "b5c05863d2beacd47a859b2ea161852e5b7e08ef18430fe8f305ec5283132cdc"
   end
 
   resource "idna" do
@@ -70,12 +77,16 @@ class Apprise < Formula
   allow_network_access! :build
 
   def install
+    ENV["HIDAPI_SYSTEM_HIDAPI"] = ENV["HIDAPI_WITH_LIBUSB"] = "1"
     virtualenv_install_with_resources
 
     generate_completions_from_executable(bin/"apprise", shell_parameter_format: :click)
   end
 
   test do
+    # Check that the blink(1) plugin is enabled without requiring USB hardware.
+    assert_match "blink1://", shell_output("#{bin}/apprise --details")
+
     # Setup a custom notifier that can be passed in as a plugin
     file = testpath/"brewtest_notifier.py"
     file.write <<~PYTHON
