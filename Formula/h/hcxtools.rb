@@ -7,9 +7,9 @@ class Hcxtools < Formula
   head "https://github.com/ZerBea/hcxtools.git", branch: "master"
 
   bottle do
-    manifest_sha256 "69aaad33fa13dc71d21642a37abff2af1192de4f31ca10b1274f343daa2c8c97"
-    sha256 cellar: :any, arm64_linux:  "2961da3a9a108cdc9289af339a16c6f3b66e4fe521c943b0fb4c11a55021be2e"
-    sha256 cellar: :any, x86_64_linux: "f5341ec756543df027c59f82950e4f2666a586795c0d64ac25dc05b956f4cd84"
+    manifest_sha256 "8b3878c2a4b0999a58d12325df30748d13e613296549a91a17bfa87f6999bc07"
+    sha256 cellar: :any, arm64_linux:  "f7ae1d87ef165975202a6b256f81dba14e9a35bd6ee1b534f6c13bc3bb272f10"
+    sha256 cellar: :any, x86_64_linux: "51278821b9e7974904e0100b4a0072a63cebf0f76c13ac4ad26ecdca2ef5e79b"
   end
 
   depends_on "pkgconf" => :build
