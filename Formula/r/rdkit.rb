@@ -48,18 +48,15 @@ class Rdkit < Formula
     sha256 "1b1597f0aa5452b971a94ab13d8de3b59cce17d9c43c8081aa62f42b3376df96"
   end
 
-  def postgresqls
-    deps("postgresql").map(&:to_formula).sort_by(&:version)
-  end
+  allow_network_access! :test
 
-  def install
-    odie "Too many postgresql dependencies!" if postgresqls.count > 2
-    (buildpath/"better_enums").install resource("better_enums")
+  def postgresqls = deps("postgresql").map(&:to_formula).sort_by(&:version)
 
+  def cmake_args
     python_rpath = rpath(source: lib/Language::Python.site_packages(python3))
     python_rpaths = [python_rpath, "#{python_rpath}/..", "#{python_rpath}/../.."]
     rpath_flags = python_rpaths.map { |path| "-Wl,-rpath,#{path}" }.join(" ")
-    args = %W[
+    %W[
       -DCMAKE_INSTALL_RPATH=#{rpath}
       -DCMAKE_MODULE_LINKER_FLAGS=#{rpath_flags}
       -DCMAKE_PREFIX_PATH='#{formula_opt_lib("maeparser")};#{formula_opt_lib("coordgen")}'
@@ -80,7 +77,23 @@ class Rdkit < Formula
       -DRDK_BUILD_FREESASA_SUPPORT=ON
       -DPython3_EXECUTABLE=#{python3}
     ]
-    system "cmake", "-S", ".", "-B", "build", "-DRDK_BUILD_PGSQL=OFF", *args, *std_cmake_args
+  end
+
+  def fetch
+    (buildpath/"better_enums").install resource("better_enums")
+
+    # Configure the build during fetch phase to download bundled dependencies:
+    # AvalonToolkit, FreeSASA, YAeHMOP, RingDecomposerLib, pubchem_shape,
+    # chemdraw and comicneue. These are checksum verified (though via MD5).
+    #
+    # TODO: try switching to resources. This currently requires manual resource updates
+    # as we cannot use LATEST_VERSION livecheck when tags don't match formula version.
+    system "cmake", "-S", ".", "-B", "build", "-DRDK_BUILD_PGSQL=OFF", *cmake_args, *std_cmake_args
+  end
+
+  def install
+    odie "Too many postgresql dependencies!" if postgresqls.count > 2
+
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
 
@@ -104,7 +117,7 @@ class Rdkit < Formula
                       "-DRDK_BUILD_PGSQL=ON",
                       "-DPostgreSQL_ROOT=#{postgresql.opt_prefix}",
                       "-DPostgreSQL_ADDITIONAL_VERSIONS=#{postgresql.version.major}",
-                      *args, *std_cmake_args
+                      *cmake_args, *std_cmake_args
       system "cmake", "--build", "#{builddir}/Code/PgSQL/rdkit"
       system "cmake", "--install", builddir, "--component", "pgsql"
     end
