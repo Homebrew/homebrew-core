@@ -2,8 +2,8 @@ class Aztfexport < Formula
   desc "Bring your existing Azure resources under the management of Terraform"
   homepage "https://azure.github.io/aztfexport/"
   url "https://github.com/Azure/aztfexport.git",
-      tag:      "v0.21.0",
-      revision: "102efbe46abb01649b7c6dbfa49da5a8704bf180"
+      tag:      "v0.21.1",
+      revision: "76a00502db14a5cc41f4d14252528cdc55d86319"
   license "MPL-2.0"
   head "https://github.com/Azure/aztfexport.git", branch: "main"
 
