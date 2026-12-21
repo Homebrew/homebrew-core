@@ -1,18 +1,18 @@
 class Maki < Formula
   desc "Efficient AI coding agent extendable by neovim-like Lua plugins"
   homepage "https://maki.sh"
-  url "https://github.com/tontinton/maki/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "f052db82b4cc1673324631eae0a618cdf42ee7b2faf66a1c51a525da51fa6253"
+  url "https://github.com/tontinton/maki/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "69e8c3f64f5a0fa2d0633bec46d1519514d143f270048fe895595a20d65f8514"
   license "MIT"
   head "https://github.com/tontinton/maki.git", branch: "main"
 
   bottle do
-    manifest_sha256 "afdd4c3242d5b72de23b4fb2c944509461bd9525473360d5a2e127edd90eb0f7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "616508d1c182715f9055594ff8a9b3ecefbc6f2ee5d41018221653f7d9a06b1f"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "427e17d20436522dd86568112d80332ed31a13579aa8c31f2456c27474cf283e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2712bac85176745a88bf229f6b602a05a2749ae61d39c6f21c9af38c49371e80"
-    sha256 cellar: :any,                 arm64_linux:       "d931759a3f5db271be4bbd865be65f728c949e64474cb75a569fbde5aea8083c"
-    sha256 cellar: :any,                 x86_64_linux:      "1827751c92abdcd6c7aedc3c4c7ba9493255cad41f2ea052730ad6869a32c9d8"
+    manifest_sha256 "43529637a9b6cd3eddebffeaa3b8f834b86879920798e2454f5a4b3673e456a9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c22c692f05b2ef7ddbff5ca38bcd1e8f49681f45049b809588caca5f09e0dc3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4d654b9e8c7f54e719b33d5fcc6c9fcf4d48c574610bbaf174d599acb725af83"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2d0433a8c305ac18c1deff82d0a468346c363e5b292a40f18ab9cbf7febf270"
+    sha256 cellar: :any,                 arm64_linux:       "1100a8585df5282c17be647341e875a0daadc0b675cc3e502def269bc0a5d46f"
+    sha256 cellar: :any,                 x86_64_linux:      "3e248fcf9e8d7edd75ff73192663f6160c9c065eec25def7518dd6427d41f33d"
   end
 
   depends_on "cmake" => :build
