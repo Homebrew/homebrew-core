@@ -1,8 +1,8 @@
 class Libunicode < Formula
   desc "Modern C++20 Unicode library"
   homepage "https://github.com/contour-terminal/libunicode"
-  url "https://github.com/contour-terminal/libunicode/archive/refs/tags/v0.9.5.tar.gz"
-  sha256 "7c619227c9866ee90c6443a7382df11306619a00c561a76b0a973882bc7b82e2"
+  url "https://github.com/contour-terminal/libunicode/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "4e464495bd399fda956c5649c92157ef3d4591fbd194b4499a000f1c02386c2f"
   license "Apache-2.0"
 
   bottle do
@@ -42,11 +42,22 @@ class Libunicode < Formula
     end
   end
 
+  resource "idna-mapping-table" do
+    url "https://www.unicode.org/Public/17.0.0/idna/IdnaMappingTable.txt"
+    sha256 "87f05505dc026fdb2bff16132bdc68a8014675836882a9a2b1844540ad3be382"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/contour-terminal/libunicode/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
+      regex(/LIBUNICODE_UCD_VERSION "v?(\d+(?:\.\d+)+)"/i)
+    end
+  end
+
   deny_network_access!
 
   def install
     ucd = resource("ucd")
     ucd.stage("_ucd/ucd-#{ucd.version}")
+    resource("idna-mapping-table").stage("_ucd/idna-#{ucd.version}")
 
     args = %W[
       -DLIBUNICODE_EXAMPLES=OFF
