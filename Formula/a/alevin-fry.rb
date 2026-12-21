@@ -1,17 +1,17 @@
 class AlevinFry < Formula
   desc "Efficient and flexible tool for processing single-cell sequencing data"
   homepage "https://github.com/COMBINE-lab/alevin-fry"
-  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.20.0.tar.gz"
-  sha256 "71ff89b2fef2e5bf4d4df5d1252f96b360473eabfe05732b45157d7a0aa8c7d9"
+  url "https://github.com/COMBINE-lab/alevin-fry/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "7f1f4a6c9b4d8093c2bc6f7c499a75ef67916f4601b76d140cc5eed79830db69"
   license "BSD-3-Clause"
 
   bottle do
-    manifest_sha256 "9f5f8bf5e89cf53db491b9f5c9f4eabc311bd85875449c7e41c2b980aaa96aea"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "76e152193022f0983c365c1a85fffabd36c9687d2c4eb0c78b787645c9ed6d41"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e76d0d6b666e13725c4cf66e438bc29316654241fca6ae52155519ee94241b63"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0962f841aa8f8d5e65efc1f2774b5f2a1b432a6f60e28440961dd840052bcb5"
-    sha256 cellar: :any,                 arm64_linux:       "ab3790743342495355552092801f193fb26ff5e40d3c330948f5bb28004e7d3a"
-    sha256 cellar: :any,                 x86_64_linux:      "d5dd8cfbf6971579cdf5979c2378ea828ef5bfa4a749423a25eade88403f0332"
+    manifest_sha256 "dcc34d935d54b22de99ef36540598b0c5ff2600cc2ebd4ea9c787d49a1e30391"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bdd125d9e4fdbdd07da62dd1f4b260dd8bb8c8437ef24cc17c40871e92c5875b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2a4aa678a08d76b5832982cafb5206132786eb90c64f9cf2b1b4a01c42bac8fd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2d730479bd86f3bf944a218f98b043cc7830fa4b8d34f9f1e6c44eda378cf997"
+    sha256 cellar: :any,                 arm64_linux:       "abdcd17bc8b75fdc94a302ffb4b78ea1341871c4a1aa8e5a82d70049cc16d621"
+    sha256 cellar: :any,                 x86_64_linux:      "eacff331fd05658c864c067597e634d94b09775c05523f41d776cce6eeb21c83"
   end
 
   depends_on "cmake" => :build
