@@ -1,8 +1,8 @@
 class MdTui < Formula
   desc "Markdown renderer in the terminal written in rust"
   homepage "https://github.com/henriklovhaug/md-tui"
-  url "https://github.com/henriklovhaug/md-tui/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "40b8f7e51e8949c32a23a18f35c418bf8a9a1434862980e118249079d15978ff"
+  url "https://github.com/henriklovhaug/md-tui/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "e7c8ca65f909a232ed7bd90335e04faf47025486abb2aaf395f1fbaadb174cce"
   license "AGPL-3.0-or-later"
 
   bottle do
