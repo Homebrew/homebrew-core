@@ -8,8 +8,8 @@ class Meson < Formula
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    manifest_sha256 "ab732785bfbea7814d44b26d12574379c6f7d174b5dfed29e07e4af9b4773d9d"
-    sha256 cellar: :any_skip_relocation, all: "b96956c5579a2a86f58b7a32c98f21bc587b58c2a44f6314ad1ef02b5b09a04b"
+    manifest_sha256 "80da2d9816ed6a622191ccc43a46d3192273f4964abe9a35b1e6ed1343c78297"
+    sha256 cellar: :any_skip_relocation, all: "dc948bfb3d92b17805b6d4f2572f0b613e9bba36fc722d64198b454875af5755"
   end
 
   depends_on "ninja"
