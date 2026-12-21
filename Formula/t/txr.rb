@@ -22,6 +22,7 @@ class Txr < Formula
   depends_on "pkgconf" => :build
 
   uses_from_macos "bison" => :build
+  uses_from_macos "cpio" => :build
   uses_from_macos "flex" => :build
   uses_from_macos "libffi"
   uses_from_macos "libxcrypt"
@@ -29,6 +30,9 @@ class Txr < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  # tests/014/socket-basic.tl needs to bind socket
+  allow_network_access! :test
 
   def install
     # FIXME: 305 `hash_equal_op` pushes `lcell` for the right-hand hash, so `equal` fails on reordered hashes
@@ -48,13 +52,20 @@ class Txr < Formula
       system "./configure", "--no-debug-flags", "--prefix=#{prefix}"
     end
     system "make", "VERBOSE=1"
-    system "make", "tests" # run tests as upstream has gotten reports of broken TXR in Homebrew
     system "make", "install"
     (share/"vim/vimfiles/syntax").install Dir["*.vim"]
     Utils::Gzip.compress(*man1.glob("*.1"))
+
+    # Defer tests to avoid network access. When compressed, adds ~150kB
+    system "make", "install-tests"
+    system "tar", "-czf", pkgshare/"tests.tar.gz", "-C", pkgshare, "tests"
+    rm_r(pkgshare/"tests")
   end
 
   test do
     assert_equal "3", shell_output("#{bin}/txr -p '(+ 1 2)'").chomp
+    # Run tests as upstream has gotten reports of broken TXR in Homebrew.
+    system "tar", "-xzf", pkgshare/"tests.tar.gz"
+    system "./tests/run.sh"
   end
 end
