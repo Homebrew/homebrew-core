@@ -24,6 +24,7 @@ class Docuum < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/docuum.1"
   end
 
   # https://github.com/stepchowfun/docuum#configuring-your-operating-system-to-run-the-binary-as-a-daemon
