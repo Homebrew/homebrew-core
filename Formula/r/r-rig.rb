@@ -1,8 +1,8 @@
 class RRig < Formula
   desc "R Installation Manager"
   homepage "https://github.com/r-lib/rig"
-  url "https://github.com/r-lib/rig/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "4b9b035e118b7dacda29553278a75e42184e0646570f9798505d66cfbf07f7c2"
+  url "https://github.com/r-lib/rig/archive/refs/tags/v0.12.1.tar.gz"
+  sha256 "e172c85dde5ea18c61430a42e7ba83f33ef7b62716703aebf0d03be5ff213ec5"
   license "MIT"
 
   livecheck do
@@ -11,12 +11,12 @@ class RRig < Formula
   end
 
   bottle do
-    manifest_sha256 "1ee6d8b4712d02305946f871de9791045d7e4dc473412a313387e523aecc7834"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cf0ae162f7ad21613999d50fe53c2332ae6a0cdccb1317bc5282c75ec27348c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "463a8fba4134e12dfc91e171fa3b1f18903f7991684ba4e25f165653163042b1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d01cb4549b75147b4c8c441ea27cb63c1eb481e81faf23f3c5ecd0d2aa40bea"
-    sha256 cellar: :any,                 arm64_linux:       "2a326abab4e7e3948edcb753a0864be8229bb3ca226805ea0bf0dc2c8a1357ef"
-    sha256 cellar: :any,                 x86_64_linux:      "5621f0fdf63cdddb7ae82868b0642df2da4bbf0908b5d7413488f9c115b5c818"
+    manifest_sha256 "cfabfd4bf1a06dba74f046bada2210dd3ef4c30eff0f2c3da75c8299ac34d2a4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1d25142bc0234ad85c276656341d21bab4f0aba978ecd14ee1e635ca2b4b2eb1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b8c6182645ab4ca8f649a73c0cef01cee59389aa827d3d30c3555811960bdf7d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "15dd34905eecf7af67a03a9c3535dc6b34cc76f1f99d35dc701f920e61e1b7f2"
+    sha256 cellar: :any,                 arm64_linux:       "57f35c8f85d57f17d6a59768ada28bc7bf2bde8674c70b8ba7147b00676f2667"
+    sha256 cellar: :any,                 x86_64_linux:      "70cfbdd7f808642dd859d7b36c2dc303fec297c81683ed71e12c01f130fdb8f1"
   end
 
   depends_on "rust" => :build
