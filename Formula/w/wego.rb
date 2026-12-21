@@ -1,8 +1,8 @@
 class Wego < Formula
   desc "Weather app for the terminal"
   homepage "https://github.com/schachmat/wego"
-  url "https://github.com/schachmat/wego/archive/refs/tags/3.0.tar.gz"
-  sha256 "611e01bbcf3688db526e36aec54965ac9af610c279f3741a8df379c4730ea0ce"
+  url "https://github.com/schachmat/wego/archive/refs/tags/3.0.1.tar.gz"
+  sha256 "5ee182f9a821f148a9e810c442bfe6f082276dc65e48782eb1d8e74c0f6ab234"
   license "ISC"
   head "https://github.com/schachmat/wego.git", branch: "master"
 
