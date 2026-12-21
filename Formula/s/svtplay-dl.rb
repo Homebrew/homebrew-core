@@ -8,12 +8,12 @@ class SvtplayDl < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "3bfd76af74fbb43a7b705dcb1fe004bf6dc734f9c444e0ba6609204c0377f210"
-    sha256 cellar: :any, arm64_golden_gate: "fd253431b7c5f817433c6ccc8307be72478a8c12e7ac6b12ca65439981bc6f93"
-    sha256 cellar: :any, arm64_tahoe:       "fbcd8e4bff6ad2210e10e61a40388768ff3f5f00f2ff8e5b727efb6fd719b539"
-    sha256 cellar: :any, arm64_sequoia:     "32b1f491988c1d4be42f450df1e5d4b5a74035e728bb26ff6137ce703b445624"
-    sha256 cellar: :any, arm64_linux:       "05d8593a140a3b06bfe5cab75f17f1cd9355c9036dda64d8fc2c4e770a08aae9"
-    sha256 cellar: :any, x86_64_linux:      "b2aeb1730f9eb7d0f7b802762e866f292aadb2873eee36a727aaa1d38a85e179"
+    manifest_sha256 "82e843c08c70f7ccf1818bab85b8ff81231a38779978a5b191007ea66d8f153f"
+    sha256 cellar: :any, arm64_golden_gate: "b308a2c0a121832fe75cbb079212aa843f209295234c195c04973e159240d925"
+    sha256 cellar: :any, arm64_tahoe:       "69a434f6480002555edf8da0f15226cef6d94993e4e04d509cde827dd8fabeb3"
+    sha256 cellar: :any, arm64_sequoia:     "22e71b766f8bc03d5706390f784ebe55f4b4e1451bc3f88fd00df98d45c328e0"
+    sha256 cellar: :any, arm64_linux:       "f5d843ba66590d7883c71709b56907596c85cc84e00c5be773b9d9604b7c27b4"
+    sha256 cellar: :any, x86_64_linux:      "74c21d5f765ac0057cf94544ab5bc00c13bd5cdae67463e4b38374dda38471f6"
   end
 
   depends_on "certifi"
