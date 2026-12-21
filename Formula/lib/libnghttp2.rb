@@ -15,12 +15,12 @@ class Libnghttp2 < Formula
   end
 
   bottle do
-    manifest_sha256 "b2253e998b46383fabb549b637169c6f9e03f53eaf0111ba1dac9ca638852ab6"
-    sha256 cellar: :any, arm64_golden_gate: "d9da888bfcca6b9e1cbf53b84d4664b02e12b38e04032fb985c7e4ff7068acb0"
-    sha256 cellar: :any, arm64_tahoe:       "b666811d826d75ddb25caf4ee321f54cb0a750e050b9857681c2b15538ee13f0"
-    sha256 cellar: :any, arm64_sequoia:     "88d1ab4c79c450318c8e65a3070578a533a11eff7dad6d3a4b79c580b0fbe6bb"
-    sha256 cellar: :any, arm64_linux:       "0f30d9054161da6b9b7b2506f8ea7ca7730a1297b8a0766126678ebee1c0873a"
-    sha256 cellar: :any, x86_64_linux:      "82b44983f47398ff3ebfe86e84d97e1bcb71916f93428c90bb95b7bb814b1671"
+    manifest_sha256 "e9dfe7a9f4f69027eda16ee2cb4fa743c5ad056c67bf32cff04070551f7b7886"
+    sha256 cellar: :any, arm64_golden_gate: "ab0e383722f337558a573a0a3521c4e430214e0186e5eb818114f38bb4ac851f"
+    sha256 cellar: :any, arm64_tahoe:       "dfedc443228d046b7874a2f9e66bb3a9ee178fd110226f546fbcac70f777dbd7"
+    sha256 cellar: :any, arm64_sequoia:     "066d2dc9a61119231661882d4ea63be12aa91ce75337c833e64e3486ffc4b0d4"
+    sha256 cellar: :any, arm64_linux:       "4fe125c40eabf9b004814dc5c2ae24b03af7bb4afd5ee5657e671eb76e426edd"
+    sha256 cellar: :any, x86_64_linux:      "8e99d60023a07c5d1f69269977e115f3bab45d0f6be22792a50105f2f0b8cebb"
   end
 
   head do
