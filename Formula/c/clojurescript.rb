@@ -20,6 +20,8 @@ class Clojurescript < Formula
   depends_on "node" => :test
   depends_on "openjdk"
 
+  allow_network_access! :test
+
   def install
     libexec.install "cljs.jar"
     bin.write_jar_script libexec/"cljs.jar", "cljsc"
