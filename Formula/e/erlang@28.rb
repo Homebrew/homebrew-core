@@ -14,12 +14,12 @@ class ErlangAT28 < Formula
   end
 
   bottle do
-    manifest_sha256 "b2d95be5c35e26978f89a2c9732b9a5925890ec327b289c7d79739197fe70ff2"
-    sha256 cellar: :any, arm64_golden_gate: "7d6286d4c228177c0ac9fef9e8df4811c05e18901d34b8d6cdd4e727e41f2551"
-    sha256 cellar: :any, arm64_tahoe:       "1ef2efbf8b1f3501090e78996f6d2e7c8e0eaaa47a21d9992ccc9b5bd27cce1d"
-    sha256 cellar: :any, arm64_sequoia:     "34da3fad05e886977aca4b0507a8cb9c52dfe4b790b8e5f271470a144d4fbdd8"
-    sha256 cellar: :any, arm64_linux:       "5a0881ce14fa2916968e73388e1a35b9bdb6ec1d294694f4c255e933a86fba60"
-    sha256 cellar: :any, x86_64_linux:      "6537cc1f257dcfe2fa654f727a56f3e3903336ad42567f4b839542e323f345ba"
+    manifest_sha256 "4043ec201e632355ac5766a3897a24f90a19f89ae3cfba98d516a2e7a7b9e22d"
+    sha256 cellar: :any, arm64_golden_gate: "6459878ea5d75d8a4abc0a409ff5a882bdce23313a52fe12b3292624a1fece0e"
+    sha256 cellar: :any, arm64_tahoe:       "db6cd583673a7cd9ebdb016fe4d1f231c4f62839b13a11e091b417b22dd2aed0"
+    sha256 cellar: :any, arm64_sequoia:     "b32a897416f7e49f0a7c505673e9a4b8fe0f8e8fbde84d7d11c5d9b140dc4af8"
+    sha256 cellar: :any, arm64_linux:       "0f02a0c2d37b8d645c48e65663533f73aa749e9549d7f6fb74723205b8820aeb"
+    sha256 cellar: :any, x86_64_linux:      "4ee76a192fed45cfd469392df7494e090e75dd2db205e7cfac74673b5c188f7e"
   end
 
   keg_only :versioned_formula
