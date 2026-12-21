@@ -1,18 +1,18 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.6/hopenpgp-tools-0.26.6.tar.gz"
-  sha256 "4e2e14949f88eab8bc61e84d21a471b2d6a0021fb03e9abb3315a00ed80cd46d"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.7/hopenpgp-tools-0.26.7.tar.gz"
+  sha256 "652197822f9ad53d4745c777753107e3982df275592a31a884afdb5fa10a5380"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7ee02413229d181a3fbe22f6ef20eb1e041d4b402c53b12059a4a32b00c11e7d"
-    sha256 cellar: :any, arm64_golden_gate: "2fdc49037e6e9fe4837656480c31dfeaebf9d4342d4349f3f10955a166582d73"
-    sha256 cellar: :any, arm64_tahoe:       "31d60450109d0c2cad90cdcb559001c57502ae28d6f527075a24913507bc3ab3"
-    sha256 cellar: :any, arm64_sequoia:     "f0a0ca965a17ad9f558b7f04a22a710a651b2b0f3fda7fb206a42663bff81299"
-    sha256 cellar: :any, arm64_linux:       "5dd2ae689bc28f75c6486c56b4a967ba8b72189f3722ddb68bbbaa35b7cbe3a7"
-    sha256 cellar: :any, x86_64_linux:      "c0f6442b61f563990a5fbff0f7c0bbe61eca4ec2fb0f7fe8f54be84d1f2aae65"
+    manifest_sha256 "6704f5a6af198a58839b8bfebd55001b49422c8e22c3589dcace5c54aebe4005"
+    sha256 cellar: :any, arm64_golden_gate: "9e8f63f21446b67037e34d58c3687c38e3a24ca62613a9d8eee931836d7035b4"
+    sha256 cellar: :any, arm64_tahoe:       "908748e46cfd10101d7029b571ceed91317016718ccb67e206061a8af7f1bad8"
+    sha256 cellar: :any, arm64_sequoia:     "742050d49a7fb040ce3ef2c66714b97f767747f20385b90434c00baf4daa1f63"
+    sha256 cellar: :any, arm64_linux:       "bf71e2eb5e775887b3bf4877be9fae8c1364e25d941d66bb3d3b0b80b751bde7"
+    sha256 cellar: :any, x86_64_linux:      "4e938ca1f3bbf7437d8d64e796e2dfd1785c81e8d19b12b6cf5362e23cb68c6b"
   end
 
   depends_on "cabal-install" => :build
@@ -22,6 +22,7 @@ class HopenpgpTools < Formula
   depends_on "libyaml"
   depends_on "nettle"
 
+  uses_from_macos "bzip2"
   uses_from_macos "libffi"
 
   on_linux do
