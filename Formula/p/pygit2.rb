@@ -1,8 +1,8 @@
 class Pygit2 < Formula
   desc "Bindings to the libgit2 shared library"
   homepage "https://www.pygit2.org/"
-  url "https://files.pythonhosted.org/packages/6a/13/f61226355815c93a2aad4f70b0d5a4df54d043a963bc51e81146623424c2/pygit2-1.21.0.tar.gz"
-  sha256 "1e987fbef899d1bf12aecc10b33acc917d60266ca114428dfc260df4451a555f"
+  url "https://files.pythonhosted.org/packages/bc/98/7bdc6cb5417cd3a0781140d8284d10ac5d81a74733e0df0e1f4db8866eb1/pygit2-1.21.1.tar.gz"
+  sha256 "b83b81c05b2aa9552ed0a8d5a5d1c23f6e5526c2cae1478846718bd1fa35433a"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
   compatibility_version 1
   head "https://github.com/libgit2/pygit2.git", branch: "master"
