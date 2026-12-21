@@ -1,13 +1,13 @@
 class GitlabCiLocal < Formula
   desc "Run gitlab pipelines locally as shell executor or docker executor"
   homepage "https://github.com/firecow/gitlab-ci-local"
-  url "https://registry.npmjs.org/gitlab-ci-local/-/gitlab-ci-local-4.78.0.tgz"
-  sha256 "8bdbb9152a04e819896799c55193c53be971fb9083a76fc53399fa247aa22639"
+  url "https://registry.npmjs.org/gitlab-ci-local/-/gitlab-ci-local-4.79.1.tgz"
+  sha256 "097679ff92c05a32f75c9981049ee722922c0eb375c8927d1434bddec42e3b97"
   license "MIT"
 
   bottle do
-    manifest_sha256 "db3845719023e2231b82520684dde613bca5dfd04ad8e56ebb14fb94d6d00165"
-    sha256 cellar: :any_skip_relocation, all: "78c4285733836e93620f3d08410c698069843a2db8a63b87f527c8c7de567fcf"
+    manifest_sha256 "92a7e9903b43ec66786b419bc50aab8b0cfb12036a4f81d6b17ebfe42b5b4132"
+    sha256 cellar: :any_skip_relocation, all: "ae97fa200eac75f5213804738658f088b1df54163f0dc23d6ee897ccdf83de99"
   end
 
   depends_on "node"
