@@ -1,8 +1,8 @@
 class Pgbackrest < Formula
   desc "Reliable PostgreSQL Backup & Restore"
   homepage "https://pgbackrest.org"
-  url "https://github.com/pgbackrest/pgbackrest/releases/download/release/2.60.1/pgbackrest-2.60.1.tar.gz"
-  sha256 "c6d8190fee982f0febdd2ca5ca112f83b4b0905ef9949e9cf64a46a6cc138026"
+  url "https://github.com/pgbackrest/pgbackrest/releases/download/release/2.60.2/pgbackrest-2.60.2.tar.gz"
+  sha256 "eef41e7fdafb9259fcbc5ffe7353933b25fbf8ddcafff5ad6ad8d5d1281b3857"
   license "MIT"
 
   bottle do
