@@ -1,18 +1,18 @@
 class Qpdf < Formula
   desc "Tools for and transforming and inspecting PDF files"
   homepage "https://qpdf.sourceforge.io/"
-  url "https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3.tar.gz"
-  sha256 "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
+  url "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz"
+  sha256 "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "55f4fd9ad2cba87a9edf30b31edf1a570f84d3c50c67df583674f1e5cea42d7b"
-    sha256 cellar: :any, arm64_golden_gate: "74ed1d40ee3c1bc20ea4c4653af5fc5fc89b98f12afd7dca1d6326d93596e2b7"
-    sha256 cellar: :any, arm64_tahoe:       "979ec94e0f909d843024b8eee79643769f52b4d217cf763e5326b4c502161230"
-    sha256 cellar: :any, arm64_sequoia:     "32f6aa9b5527a7e585d4e82081e8d07806ce14ac618b825bdabdbedd4e11f03a"
-    sha256 cellar: :any, arm64_linux:       "96e917a0784213e6d1a1e63cd28bf72a26536ba07115e3a48211149ece6f50aa"
-    sha256 cellar: :any, x86_64_linux:      "5307f47c9cc51711099fcb2301f0f373863147971300cfdca089c380c065be7f"
+    manifest_sha256 "c364f3418a8a0d53072dff43f7ca528502cf9789e76a9611ec56859a4e1bbfc3"
+    sha256 cellar: :any, arm64_golden_gate: "cf5470c949ccdaa56a624dd41d8690f26354d5b40dd5dbedf8a6dee431f1ab15"
+    sha256 cellar: :any, arm64_tahoe:       "96af22d3ea53d471bc39b4e5f67db562cf3ad99264b99c54cdc159e35df48df5"
+    sha256 cellar: :any, arm64_sequoia:     "358d1a0a7f0f14a33dad1bf90f5cebac51a6498a1d454c7d99b13777b6c33e6b"
+    sha256 cellar: :any, arm64_linux:       "7fa9539771679ccaa357d26d68b3f923b4f29381608d4e4ef7d9781aafc9e77c"
+    sha256 cellar: :any, x86_64_linux:      "dd8a32a302ae3bd1ad1cfbf675ec6a558f4bebf08bb6c51f85568ff33389c12d"
   end
 
   depends_on "cmake" => :build
