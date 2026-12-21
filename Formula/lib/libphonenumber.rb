@@ -11,12 +11,12 @@ class Libphonenumber < Formula
   end
 
   bottle do
-    manifest_sha256 "e93280b01f26141a6e23f000bed2b04813dcfd986285fed6ee068bfd8f233fc2"
-    sha256 cellar: :any, arm64_golden_gate: "349483da5df4da537c4c722d33d9ecaa68e2b513f1242899c6a271b150cfc243"
-    sha256 cellar: :any, arm64_tahoe:       "a6d4a37ccb8c60b812ba86c4d86a0318adb0cd97b5185f7ec54abeb60a8edb4c"
-    sha256 cellar: :any, arm64_sequoia:     "403a4ec09dddcd174842bbbbd58668c7b704e6412d730e7634454ae9be7f15bf"
-    sha256 cellar: :any, arm64_linux:       "cbe10be2b7110b0f2fc724bbc2cd6137063eab656580f985e659d2ae27352d26"
-    sha256 cellar: :any, x86_64_linux:      "d26029563b968e313b95237f109275cab3359cd68cd8b2bca2bbacc98398496a"
+    manifest_sha256 "502c878058b9a806a6689ddaee5dacfcbc5ae01c8a3a87522170f53681a2fa3c"
+    sha256 cellar: :any, arm64_golden_gate: "e69f62d196fb2ec502dd35abeec9a5878d4d806422a47e621353971d081003b6"
+    sha256 cellar: :any, arm64_tahoe:       "74ad77082118cfd32a845b6439d0a6adcd61c9d7c56ce749751888cf8163b117"
+    sha256 cellar: :any, arm64_sequoia:     "d166599d19d60641a2bb4bb3fed34ec247517b552385cec4925476ea3ebbad22"
+    sha256 cellar: :any, arm64_linux:       "f09049d135a36446afa9eb45b1d8fc49526b9dd5b021c20319ab77539b67c0b0"
+    sha256 cellar: :any, x86_64_linux:      "0fb1dab842d8dc702d2efcddac3ec161e3f871e1bd2b64adb850db4d36539c42"
   end
 
   depends_on "cmake" => [:build, :test]
