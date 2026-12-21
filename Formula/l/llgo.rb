@@ -1,10 +1,10 @@
 class Llgo < Formula
   desc "Go compiler based on LLVM integrate with the C ecosystem and Python"
   homepage "https://github.com/xgo-dev/llgo"
-  url "https://github.com/xgo-dev/llgo/archive/refs/tags/v1.0.10.tar.gz"
-  sha256 "6a7a981062bafe849ecab765a7dd03c6893edc2d589541d33753a98dd402e4da"
+  url "https://github.com/xgo-dev/llgo/archive/refs/tags/v1.0.11.tar.gz"
+  sha256 "f5b6b43dafa01cd00444e32873e8808821692b82d03abee1bc893d749daa6196"
   license "Apache-2.0"
-  head "https://github.com/xgo-dev/llgo.git", branch: "main"
+  head "https://github.com/xgo-dev/llgo.git", branch: "dev"
 
   livecheck do
     url :stable
@@ -12,19 +12,19 @@ class Llgo < Formula
   end
 
   bottle do
-    manifest_sha256 "e9eaf432931539c5a1520966a97fc2ba6b00141c228019c9f8378d9bdce582c6"
-    sha256 cellar: :any, arm64_golden_gate: "9fb2dfeeb8c94e73ecffbd60b4e017d3d3a6b8efc1e0185d1ed1114a4c345823"
-    sha256 cellar: :any, arm64_tahoe:       "63cd9cda2c301532c050f3ccaefd37b9d4208782bfaca320366de1e39578250b"
-    sha256 cellar: :any, arm64_sequoia:     "29d94237fb351b3591120ab02959216d44fbff9057af02368b6223ba9268b419"
-    sha256               arm64_linux:       "5b658bbfef3918513d103b61feb0c102f8e72f89c779ee64aea888aa55a0a2bb"
-    sha256               x86_64_linux:      "ca5d64844ee4f8baf12632165b7aee468571ac91d8669d034dbeca608348850f"
+    manifest_sha256 "a6bd6d18850bfc0c28ff0394e55866538e9bffa34eb8f0da5c29f5029d7a4e03"
+    sha256 cellar: :any, arm64_golden_gate: "c216ee427822a72b2b743696f8eeb7a6826cb69a4d52d483ef5fb33e3dd53f8b"
+    sha256 cellar: :any, arm64_tahoe:       "4a300c8efaca94d1ac59f309e1e0292cf0318a64fc1c30cb2beba4e7e611e2a2"
+    sha256 cellar: :any, arm64_sequoia:     "b20ca0a81db672ef100d8a4e2832880b042371ca625b631123c68fa86030aaf7"
+    sha256               arm64_linux:       "acd7217dc84a5c7900571dfdf78addedc78b7a23b2bcea7211268a2a3a6b5f41"
+    sha256               x86_64_linux:      "fcb6b53c3c79446e527868a12fb7f011808e5517f5e8bb851fdc47a5d05d3062"
   end
 
   depends_on "bdw-gc" => :no_linkage
   depends_on "go"
   depends_on "libuv" => :no_linkage
-  depends_on "lld@22"
-  depends_on "llvm@22"
+  depends_on "lld"
+  depends_on "llvm"
   depends_on "openssl@4" => :no_linkage # runtime/internal/clite/openssl/openssl.go
   depends_on "pkgconf"
 
@@ -81,7 +81,7 @@ class Llgo < Formula
   end
 
   test do
-    # Let LLGo select an installed SDK supported by LLVM 22.
+    # Let LLGo select an installed SDK supported by LLVM 23.
     ENV.delete "SDKROOT" if OS.mac?
 
     go = dep("go")
