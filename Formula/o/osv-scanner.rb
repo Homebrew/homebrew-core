@@ -4,15 +4,16 @@ class OsvScanner < Formula
   url "https://github.com/google/osv-scanner/archive/refs/tags/v2.8.0.tar.gz"
   sha256 "24f5d55b3ae6b0deb77591112a10d9646d337cbeeb3226c655ca75b5cc62a25d"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/google/osv-scanner.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c689212ee75b9a0a35d6972c44779b2adba285ccf07caeec88c301dc4f30b392"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "21273d70fae7fb45f24453fc7e3536b41ca6fd46d6b055e001e7ae851168f9b3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "24c75c0ddeebe4fc040fc01029158be143b18e96e8c177ef49a99539021a5413"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a186cd6c008a872fead00a6cb06be8088999444e9115ab8a78ee27879148d836"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "fa95cdf95a04e0037cec64d6851331bea7c89a3e92b9bab7d684abbee2a6efd3"
-    sha256 cellar: :any,                 x86_64_linux:      "a22efa84c9a13b1d65215e8cf615197767338b960f9e86ad8dcb11579fa4c353"
+    manifest_sha256 "7a8052508b1f0ab7afeb5689bc2cae4d2cc188c6ecc79da4cb2961dfd1e6c486"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dae929b46415f4b9cca6c0d6ae93fcb769e5f7a1cd2820d9bfd75b0e50c7fbb9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dae929b46415f4b9cca6c0d6ae93fcb769e5f7a1cd2820d9bfd75b0e50c7fbb9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dae929b46415f4b9cca6c0d6ae93fcb769e5f7a1cd2820d9bfd75b0e50c7fbb9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "acf3fc7e4a48aa82fae79b5501d56ffb7721b47589cd0032595381c567ec2b08"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5b63a7f5c6326913aa9089c130b27a342b0641900db5f255d93312735319b8c8"
   end
 
   depends_on "go" => :build
@@ -25,6 +26,7 @@ class OsvScanner < Formula
   end
 
   def install
+    ENV["CGO_ENABLED"] = "0"
     system "go", "build", *std_go_args, "./cmd/osv-scanner"
   end
 
