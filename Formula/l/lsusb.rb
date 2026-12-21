@@ -15,6 +15,8 @@ class Lsusb < Formula
 
   conflicts_with "lsusb-laniksj", "usbutils", because: "both provide an `lsusb` binary"
 
+  deny_network_access!
+
   def install
     bin.install "lsusb"
     man8.install "man/lsusb.8"
