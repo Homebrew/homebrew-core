@@ -1,8 +1,8 @@
 class Onednn < Formula
   desc "Basic building blocks for deep learning applications"
-  homepage "https://www.oneapi.io/open-source/"
-  url "https://github.com/uxlfoundation/oneDNN/archive/refs/tags/v3.14.2.tar.gz"
-  sha256 "ed509c84b9d73bacabff00e6aaedbde570568e26dedb129030fee9c8c196f168"
+  homepage "https://uxlfoundation.github.io/oneDNN/"
+  url "https://github.com/uxlfoundation/oneDNN/archive/refs/tags/v3.15.tar.gz"
+  sha256 "dc61084991393f8d4dddecf4577c0de647d2c3b5aad426f64553ff17c1f02b7b"
   license "Apache-2.0"
   head "https://github.com/uxlfoundation/oneDNN.git", branch: "main"
 
@@ -12,12 +12,12 @@ class Onednn < Formula
   end
 
   bottle do
-    manifest_sha256 "2c8f2827ae6c8eb5a1ba56073b7475f8e8f621b230e029dd8b5430696a8d3cd8"
-    sha256 cellar: :any, arm64_golden_gate: "6f62cd1d15b04302e5bbb64354767b35260ad3312f1db47ee26fc999154a465d"
-    sha256 cellar: :any, arm64_tahoe:       "7a01f0f127e6c7fa1984d8a4638a087fc24ec7d9d8aa1a867404d5e472ce416e"
-    sha256 cellar: :any, arm64_sequoia:     "a060e6a5e61114830fed6d8a8e66e63e9d9ed4792ddecb4366b26d1fe926233f"
-    sha256 cellar: :any, arm64_linux:       "fb204f365237fc62e07788f5f1297c8903067cacdb6d699d856954e1a999bca8"
-    sha256 cellar: :any, x86_64_linux:      "00abe0dc32e28cfb98ec5a6959105ad09e9ae2dfd3e15bfe89692280afa9a39c"
+    manifest_sha256 "17b796aa5761a63353c30e29240e702fda07cbc3505d545e37e11fc273065cf8"
+    sha256 cellar: :any, arm64_golden_gate: "680742a09cb1a117df9f45fdff49eda937c6008d3b2cdfd7e9b874e8ad96b7d8"
+    sha256 cellar: :any, arm64_tahoe:       "407acff0a6a896a2e61930607a85548c16c9f98586006e81b4e8630b6e3a7beb"
+    sha256 cellar: :any, arm64_sequoia:     "f0d8965498a223800ce91f26841437a24d711bcb95ce83c04dc6489f160ba6a2"
+    sha256 cellar: :any, arm64_linux:       "06418b918e98066b8966b39e78cc37923c3e2d0ccfc472466246be39189fdbbf"
+    sha256 cellar: :any, x86_64_linux:      "b15421b069a33c46a7b666d09687a40173898087a101b370a6f35eb26077c297"
   end
 
   depends_on "cmake" => :build
