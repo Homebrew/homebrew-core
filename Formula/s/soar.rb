@@ -1,8 +1,8 @@
 class Soar < Formula
   desc "Fast, modern package manager for Static Binaries, Portable Formats and more"
   homepage "https://soar.qaidvoid.dev"
-  url "https://github.com/pkgforge/soar/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "1d9a15865895e1a4e08dc0a24382512a458653e1c959db4bae4760545b3e6a04"
+  url "https://github.com/pkgforge/soar/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "942e9aa9e34dbe696c11ace35ca35859a73560b3cf3c155155fc233ca19699ff"
   license "MIT"
   head "https://github.com/pkgforge/soar.git", branch: "main"
 
@@ -31,7 +31,8 @@ class Soar < Formula
   end
 
   test do
-    system bin/"soar", "defconfig", "-c", "test.toml"
-    assert_match 'default_profile = "default"', (testpath/"test.toml").read
+    system bin/"soar", "defconfig", "-c", "test.stav"
+    assert_path_exists testpath/"test.stav"
+    assert_equal "default", shell_output("#{bin}/soar -c test.stav config get settings.profile").chomp
   end
 end
