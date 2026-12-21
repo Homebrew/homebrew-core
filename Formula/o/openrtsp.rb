@@ -1,11 +1,11 @@
 class Openrtsp < Formula
   desc "Command-line RTSP client"
   homepage "http://www.live555.com/openRTSP"
-  url "https://download.live555.com/live.2026.12.19.tar.gz"
-  mirror "https://download.videolan.org/pub/videolan/testing/contrib/live555/live.2026.12.19.tar.gz"
-  mirror "https://pkg.freebsd.org/ports-distfiles/live.2026.12.19.tar.gz"
+  url "https://download.live555.com/live.2026.12.21.tar.gz"
+  mirror "https://download.videolan.org/pub/videolan/testing/contrib/live555/live.2026.12.21.tar.gz"
+  mirror "https://pkg.freebsd.org/ports-distfiles/live.2026.12.21.tar.gz"
   # Keep a mirror as upstream tarballs are removed after each version
-  sha256 "a390b3fdf02a90c5fe97f067bd04db031f64e9f314cc15501c80cfc30e86ace3"
+  sha256 "621a7c37c305e6d6e7aa6f22bbdb4ffda020060519fadaeca514c3d5bcc0a64e"
   license "LGPL-3.0-or-later"
 
   livecheck do
@@ -14,12 +14,12 @@ class Openrtsp < Formula
   end
 
   bottle do
-    manifest_sha256 "6278ec99154ee1bb620841731c1964855f071d0a91de81a67835b3100359cf93"
-    sha256 cellar: :any, arm64_golden_gate: "5e80893bbafa6bb6b1cd7825f4cbbd916342499e3ae1d3efabd78be5eb45f04d"
-    sha256 cellar: :any, arm64_tahoe:       "de62389b87461690877db28944d0785b2c73a03c5ddc3d1ca9fa436daebd5ce1"
-    sha256 cellar: :any, arm64_sequoia:     "c015eff91bc46fefc49a6ba76ee30ad6df2246f70ba1a0e42a678500cd55efc4"
-    sha256 cellar: :any, arm64_linux:       "d3102436a9b7108e6d6d5c60776dfa15921f0b56b5d051c363668a86b52261bc"
-    sha256 cellar: :any, x86_64_linux:      "11bc37fecf97639da5072e7073b872aec2930c5208433c7a2773e4c825d920b1"
+    manifest_sha256 "ca1d20f6941fda77d3fe16e6475fdd26c34ef005220eb22fddd64c69c4e2834b"
+    sha256 cellar: :any, arm64_golden_gate: "388194daa73dcc871f155e097dd7666d60f04f3a404e038a2327bb35676600b5"
+    sha256 cellar: :any, arm64_tahoe:       "c82d426fd64d7adebb247d3322016e4e3bbbc7020cdc84b3ed9b5d6341d88c9d"
+    sha256 cellar: :any, arm64_sequoia:     "6fca7bc52aa7c69871d0a92a51deaf9288acbb9eb7a28b299178e9376eb0c096"
+    sha256 cellar: :any, arm64_linux:       "0557864fc4fd3962d21d240026b5d245fb4caa930046a1a46017d2456f1c3f70"
+    sha256 cellar: :any, x86_64_linux:      "d0f1e8363c3e16f5976a12b28dadbb451ed8854ad9d52c16a1fe4e3fc99ae9e7"
   end
 
   depends_on "openssl@4"
