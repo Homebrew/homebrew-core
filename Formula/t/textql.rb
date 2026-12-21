@@ -1,8 +1,8 @@
 class Textql < Formula
   desc "Execute SQL against structured text like CSV or TSV"
   homepage "https://dinedal.github.io/textql/"
-  url "https://github.com/dinedal/textql/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "7c0adbfbc918ca3d2930cdb4aeb659470b3a5a880deebb370224f85f74d85fff"
+  url "https://github.com/dinedal/textql/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "314dcb34b9845753f650efd1f4a75e8541b9698b6b16a3f30acc7e8e3bf720fd"
   license all_of: [
     "MIT",
     "BSD-3-Clause", # sqlparser/
