@@ -17,8 +17,13 @@ class Structurizr < Formula
   depends_on "maven" => :build
   depends_on "openjdk"
 
-  def install
+  deny_network_access!
+
+  def fetch
     system "mvn", "-Dapp.revision=#{version}", "-Dmaven.test.skip=true", "package"
+  end
+
+  def install
     libexec.install "structurizr-application/target/structurizr-#{version}.war"
     libexec.install "structurizr-mcp/target/structurizr-mcp-#{version}.war"
     bin.write_jar_script libexec/"structurizr-#{version}.war", "structurizr"
