@@ -15,31 +15,27 @@ class Lunarr < Formula
     sha256 cellar: :any, x86_64_linux:      "8901ebe4cf41d4acf10bf629da5036fb69301e0c2df1f37d8c56474134100f71"
   end
 
+  depends_on "bun" => :build
   depends_on "ffmpeg"
   depends_on "node"
 
-  # `better-auth` needs its exact `@better-auth/core`; npm otherwise resolves a newer one with mismatched peers
-  resource "better-auth-core" do
-    url "https://registry.npmjs.org/@better-auth/core/-/core-1.7.11.tgz"
-    sha256 "ec150a0c7fee44737af5e5bf72dfcf1e80e2c863a8ec06445c7f8e4dd2c167b6"
+  # Test starts a localhost server that binds to a free port
+  allow_network_access! :test
 
-    livecheck do
-      url "https://raw.githubusercontent.com/lunarr-app/lunarr-go/refs/tags/v#{LATEST_VERSION}/package.json"
-      regex(/(\d+(?:\.\d+)+)/)
-      strategy :json do |json, regex|
-        json.dig("dependencies", "better-auth")&.[](regex, 1)
-      end
-    end
+  def fetch
+    system "bun", "install", "--frozen-lockfile", "--ignore-scripts"
   end
 
   def install
-    system "npm", "install", *std_npm_args(prefix: false), *resources.map(&:cached_download)
-    system "npm", "run", "build"
-    system "npm", "prune", "--omit=dev"
+    system "bun", "run", "build"
+    system "bun", "prune", "--production"
 
     # strip the foreign slice of the universal binary to satisfy `brew audit`
     deuniversalize_machos "node_modules/fsevents/fsevents.node" if OS.mac?
 
+    # TODO: replace prebuilt binaries. Partly blocked until libsql-js 0.6.0
+    # is released as prior build system is broken with newer Rust.
+    #
     # keep only the prebuilt native libraries matching this platform;
     # @libsql suffixes the libc (`darwin-arm64`, `linux-arm64-gnu`) while
     # @seydx/node-av prefixes the package name (`node-av-darwin-arm64`)
@@ -49,6 +45,7 @@ class Lunarr < Formula
       base = File.basename(dir)
       rm_r(dir) unless base.end_with?(os_arch, "#{os_arch}-gnu")
     end
+    rm_r(Dir["node_modules/{@rolldown/binding,lightningcss}-#{os_arch}-musl"]) if OS.linux?
 
     libexec.install Dir["*"]
     (bin/"lunarr").write_env_script formula_opt_bin("node")/"node", libexec/"scripts/start.mjs",
