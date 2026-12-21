@@ -3,8 +3,8 @@ class Vsview < Formula
 
   desc "Next-generation VapourSynth previewer"
   homepage "https://jaded-encoding-thaumaturgy.github.io/vs-view/"
-  url "https://files.pythonhosted.org/packages/50/bb/e59ffee3e8c35db4ceb8fb0aed2284161afb0f5cc658d7ab74cdb3ed5cf7/vsview-0.17.0.tar.gz"
-  sha256 "8684b0275b9843f3852c5eb554d4e2fc1c1ef0cd38c2d1235492420ba0ebdd0e"
+  url "https://files.pythonhosted.org/packages/8b/ee/a333404182a8a607724a99b96251fc75db0a1d28f11dd29fe925c16e973b/vsview-0.17.1.tar.gz"
+  sha256 "a9cf08d5beddd06f5760d34c56f93bffe2e8dad0d6e61278ce2f7ba8c5335264"
   license all_of: [
     "EUPL-1.2",
     all_of: ["MIT", "Apache-2.0", "ISC", "OFL-1.1"], # src/vsview/assets/
