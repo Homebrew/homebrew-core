@@ -12,12 +12,13 @@ class SoundcraftCli < Formula
   end
 
   bottle do
-    manifest_sha256 "58b16bdfa609348f36846251d2de69e952f4bf3e1dffa7ca0d17267b363974ab"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac2b2c9d9e40c30941c65330a8cbb3108f721123b6366a1519893a90edbb0074"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2d5cc6e7885bfcf20e58ac20690feeee67ba118d66ed5bcef69fe1e03a80747e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "018d48b235dcd88e3c6cc72d2cb28fb867583dfa1ffea57c896413ae5307994c"
-    sha256 cellar: :any,                 arm64_linux:       "4bee21bb04842d7491c2578aa99416725894c27d10d681b80387b308539afa36"
-    sha256 cellar: :any,                 x86_64_linux:      "b1e76291138ac6200f1178780eba380016dc6dbb8b098ca74a5fd394d4cb2add"
+    rebuild 1
+    manifest_sha256 "2508fc31991a677ffed911ad341dcb27a7827c53aad5256e67ab5730131323f8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "824d88370c852a6a3e64d5b754ebef2037e2922d114ab8b566af64fca35e8ece"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0f1c9cda097b93d119c863527bf8d93d0a708d47dcd0d6653e3c23267d1d6438"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef9f534a81981aa66912a65d26a5be6dec6ae85504436cdfd254c150d80e33c0"
+    sha256 cellar: :any,                 arm64_linux:       "f509b68b651f1dc3fbdd188a9b18c0a67c3db0ba185c9f503db9148c5f5a2dde"
+    sha256 cellar: :any,                 x86_64_linux:      "9d704bd055f1dfb61ba1e11e42b64cfe6d03c1dc3ea7637fb19d92299fd3e4ad"
   end
 
   depends_on "rust" => :build
@@ -30,6 +31,15 @@ class SoundcraftCli < Formula
 
   def install
     system "cargo", "install", *std_cargo_args(path: "apps/soundcraft-cli")
+
+    # Shell completions and man pages, generated from the CLI's clap definition by the
+    # project's own example.
+    system "cargo", "run", "--locked", "--release", "--package", "soundcraft-cli",
+           "--example", "man-and-completions", "--", buildpath/"cli-docs"
+    bash_completion.install "cli-docs/soundcraft-cli.bash" => "soundcraft-cli"
+    zsh_completion.install "cli-docs/_soundcraft-cli"
+    fish_completion.install "cli-docs/soundcraft-cli.fish"
+    man1.install Dir["cli-docs/*.1"]
   end
 
   test do
