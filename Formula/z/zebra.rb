@@ -1,8 +1,8 @@
 class Zebra < Formula
   desc "Information management system"
   homepage "https://www.indexdata.com/resources/software/zebra/"
-  url "https://ftp.indexdata.com/pub/zebra/idzebra-2.2.12.tar.gz"
-  sha256 "02d9c02c86bcdb9a79943fa4cbaa56f9f0efc37e302a4d9d14ad21d2d603db78"
+  url "https://ftp.indexdata.com/pub/zebra/idzebra-2.2.13.tar.gz"
+  sha256 "6d2e98fbaeaf0fd6e4a41f51f80855d56fcb78c54d3434e0bf64ae6c88eae9d9"
   license "GPL-2.0-or-later"
 
   livecheck do
