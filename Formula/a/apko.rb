@@ -1,8 +1,8 @@
 class Apko < Formula
   desc "Build OCI images from APK packages directly without Dockerfile"
   homepage "https://github.com/chainguard-dev/apko"
-  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.5.22.tar.gz"
-  sha256 "262c1596dba0ce626795891e59618f18a1305d7910247f75f53a5a2af4146142"
+  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.5.24.tar.gz"
+  sha256 "236ae193a83c6537a586c38535ef781d41e3c2d2de21b5a544a5d0a397839b99"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/apko.git", branch: "main"
 
