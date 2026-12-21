@@ -1,8 +1,8 @@
 class Astgen < Formula
   desc "Generate AST in json format for JS/TS"
   homepage "https://github.com/joernio/astgen-monorepo"
-  url "https://github.com/joernio/astgen-monorepo/archive/refs/tags/javascript-astgen/v3.57.0.tar.gz"
-  sha256 "024547c95bf47cc50ed024b5514d4ab2240a65049b0655dda4366fcf69731ddf"
+  url "https://github.com/joernio/astgen-monorepo/archive/refs/tags/javascript-astgen/v3.58.0.tar.gz"
+  sha256 "a4a5f5f9eae42fdc49998a49908079849f4eaa9b1b562ec118a601d6241d06e8"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/joernio/astgen-monorepo.git", branch: "main"
@@ -40,9 +40,6 @@ class Astgen < Formula
     arch = Hardware::CPU.arm? ? "arm64" : "x64"
 
     cd "javascript-astgen" do
-      # Only build the host target, as cross-compiling downloads the other targets' bun runtimes
-      inreplace "scripts/build-binaries.ts", "targets.map(",
-                "targets.filter(({outfile}) => outfile === \"./astgen-#{os}-#{arch}\").map("
       system "bun", "run", "binary"
 
       bin.install "astgen-#{os}-#{arch}" => "astgen"
