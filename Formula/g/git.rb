@@ -1,8 +1,8 @@
 class Git < Formula
   desc "Distributed revision control system"
   homepage "https://git-scm.com"
-  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"
-  sha256 "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f"
+  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+  sha256 "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"
   license all_of: [
     "GPL-2.0-only",
     "GPL-2.0-or-later",  # imap-send.c; trace.c; ...
@@ -19,13 +19,12 @@ class Git < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "9e82e57954c9d9e5725fe1d461427d3af2e7eb7f0a8fc736147735c7cf6a92e0"
-    sha256 arm64_golden_gate: "8caaa00047a7ca648393c4f4d2903c847803af37d0ee62cec2108889d1d80b6d"
-    sha256 arm64_tahoe:       "af9b2944636a6e8652de99fb695822c2ef0a71d022959e2601eab9853a02fa91"
-    sha256 arm64_sequoia:     "a564068b6421007b7140189381ff070270964669b2128be09e8110e7f9327516"
-    sha256 arm64_linux:       "cfd7672ea738aa6a03cd934959dd155080c83536fcb4f03ef66795c3c63e1078"
-    sha256 x86_64_linux:      "35689124b38ec283646c1ff25836b119c1c73a72aa797614cd9699d472ba7637"
+    manifest_sha256 "1547dcae744cf867f3adf14b99e77fedfa27c424301dd66703a3208547089ffc"
+    sha256 arm64_golden_gate: "3b38abe9510ed0e4fc527e014dad471ae5e74b68678c059f17aa1fef52059b71"
+    sha256 arm64_tahoe:       "ec38d88dcd5033785acda12e1f02c5615adebf77ddda8b7db01ef4bcef399666"
+    sha256 arm64_sequoia:     "830305d99d7df7cb55dba5fd661f41d7321f86087d07ad2d6544dc3b83e0982f"
+    sha256 arm64_linux:       "50400ac59543f7d17000fc2f43abab8f467eecbbe98f0c7865ebb4ca3b347306"
+    sha256 x86_64_linux:      "dbfa6f31589e2f8af4d91d2dc999b03e9fca9493d9d50b9ad8c4c4c87ea2f64c"
   end
 
   depends_on "gettext" => :build
@@ -53,8 +52,8 @@ class Git < Formula
   end
 
   resource "html" do
-    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-htmldocs-2.56.1.tar.xz"
-    sha256 "e4ef5070b48658d72a301a69c72c7a227e6444258663ee8f93ddfa5ae9d6ff02"
+    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-htmldocs-2.98.0.tar.xz"
+    sha256 "4e60669613ddf2a06ffb68f8ea2d7010b2292133c07f25aece3552f13d365ab9"
 
     livecheck do
       formula :parent
@@ -62,8 +61,8 @@ class Git < Formula
   end
 
   resource "man" do
-    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-2.56.1.tar.xz"
-    sha256 "6ea093f15745a9ac85fe1b1d4fe488413d54e68d0fcb10bab62f047f362cf6de"
+    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-2.98.0.tar.xz"
+    sha256 "36be2202577841bf61fbf5c7fe52bc82e9ad0656df4d01633353396c0df2b39d"
 
     livecheck do
       formula :parent

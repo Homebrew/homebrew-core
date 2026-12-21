@@ -1,8 +1,8 @@
 class GitSvn < Formula
   desc "Bidirectional operation between a Subversion repository and Git"
   homepage "https://git-scm.com"
-  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"
-  sha256 "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f"
+  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+  sha256 "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"
   license "GPL-2.0-or-later"
   head "https://github.com/git/git.git", branch: "master"
 
@@ -11,12 +11,12 @@ class GitSvn < Formula
   end
 
   bottle do
-    manifest_sha256 "e1702fbb33589601a49655b1ff9c48e77c893c18744e754d7c024f88ebe790cc"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "37d38d1e01735601b6e5e0b2598ce64c54fed4193959e4c621ff9ed9213c3bc2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37d38d1e01735601b6e5e0b2598ce64c54fed4193959e4c621ff9ed9213c3bc2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37d38d1e01735601b6e5e0b2598ce64c54fed4193959e4c621ff9ed9213c3bc2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d78716bda9a4257f6031b93c6a2e74a07a3fc4e30e417e56f4b0d4c4ffc9b7b8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "2428a17c6466f7f4d4dade236c6dc8c9b48342e97bd8db145ba9fc34d516b8be"
+    manifest_sha256 "83bae62a16c407b428a71cf88d9adfe07143101eb2bc667bccd1de01702a02fa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e6b3350c077b2b3efdc37c2f6635ac4679dba6635c51047daa9679eeceb76954"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e6b3350c077b2b3efdc37c2f6635ac4679dba6635c51047daa9679eeceb76954"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e6b3350c077b2b3efdc37c2f6635ac4679dba6635c51047daa9679eeceb76954"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "25b296a5204cd2f32aee0c9a2b2a92604af55998af89709c7747ca226bce2af8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f0418474267a91fe1aae764a98c2f91754e4b0204169d25bbe2dc85e1d50d8b7"
   end
 
   depends_on "git"

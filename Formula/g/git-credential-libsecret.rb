@@ -1,8 +1,8 @@
 class GitCredentialLibsecret < Formula
   desc "Git helper for accessing credentials via libsecret"
   homepage "https://git-scm.com"
-  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"
-  sha256 "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f"
+  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+  sha256 "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"
   license "GPL-2.0-or-later"
   head "https://github.com/git/git.git", branch: "master"
 
@@ -11,12 +11,12 @@ class GitCredentialLibsecret < Formula
   end
 
   bottle do
-    manifest_sha256 "8d0e67a93207ad9c115135aa7313928641569d5a7192b35c76eeeda22e33e441"
-    sha256 cellar: :any, arm64_golden_gate: "38a9fb547929058debaa58cf8d151a71a399ef76cb3ecb3cf9e23ef6a7d64a09"
-    sha256 cellar: :any, arm64_tahoe:       "b2f8b9477f2d365e2535c4dd94ec267935b39a417b10d83a479fcdcdd52e776e"
-    sha256 cellar: :any, arm64_sequoia:     "8f6bdbc70aa22524377ab9ebe001a3f5165b7747c77ead4114cee7823e3a84db"
-    sha256 cellar: :any, arm64_linux:       "f968f642f48e341ffb892b56afb60bfcbac6ad03cb69fd6a8118063f7aee9cab"
-    sha256 cellar: :any, x86_64_linux:      "f4a177047021fc59fe11c51cbf2650e0e2f7a4f34eec9713d5b6af01bf1b9728"
+    manifest_sha256 "99ce3d1cb3b24558e845508bdf1b6e3c54c565e6645b4d1411c3ba9d992af7c9"
+    sha256 cellar: :any, arm64_golden_gate: "9a39eb19a4836bc84d7502fa905bee2b5d1aecf5f22610963148b4b539a4b888"
+    sha256 cellar: :any, arm64_tahoe:       "dba20d14e83c35ab967f0e54cc1d578f2fb678c64db1b8d186caa98196a543b1"
+    sha256 cellar: :any, arm64_sequoia:     "655cb6d72fcaaadabe999e74ff2740e3075e26121b86355428662e2b3d04b37c"
+    sha256 cellar: :any, arm64_linux:       "29a184d86efa1a41d37b0b262d6d0c02a453ce229d04bdc27ecbdd41d86ea3b6"
+    sha256 cellar: :any, x86_64_linux:      "c5d47ec8e9bfb4fb4424659393e6a42abe89bf83bb1c36f9ad4a5567ede36aa8"
   end
 
   depends_on "pkgconf" => :build
