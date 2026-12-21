@@ -1,8 +1,8 @@
 class Ddcutil < Formula
   desc "Control monitor settings using DDC/CI and USB"
   homepage "https://www.ddcutil.com"
-  url "https://www.ddcutil.com/tarballs/ddcutil-3.0.2.tar.gz"
-  sha256 "2ebcf0c75ee21e22fcc186d73dc38a2dc4cd7a296ac1fef66d740e795dac80d9"
+  url "https://www.ddcutil.com/tarballs/ddcutil-3.0.3.tar.gz"
+  sha256 "4538f240a162a997a5f09b2bf5be8e2fc4a796533d70b7578df47f86b779a1b2"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
