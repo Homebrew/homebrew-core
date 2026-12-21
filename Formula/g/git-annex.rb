@@ -1,8 +1,8 @@
 class GitAnnex < Formula
   desc "Manage files with git without checking in file contents"
   homepage "https://git-annex.branchable.com/"
-  url "https://hackage.haskell.org/package/git-annex-10.20261215/git-annex-10.20261215.tar.gz"
-  sha256 "0b09dff6c1d42f053042501fb41f15d26e4fc55e10f92adb2a6875fdedd2b7bf"
+  url "https://hackage.haskell.org/package/git-annex-10.20261221/git-annex-10.20261221.tar.gz"
+  sha256 "b51989bf0acb43a919e333dccadabb8ff8e439bd9a71f8ab31188805c8c5373c"
   license all_of: ["AGPL-3.0-or-later", "BSD-2-Clause", "BSD-3-Clause",
                    "GPL-2.0-only", "GPL-3.0-or-later", "MIT"]
   compatibility_version 1
