@@ -4,8 +4,8 @@ class Swift < Formula
   desc "High-performance system programming language"
   homepage "https://www.swift.org"
   # NOTE: Keep version in sync with resources below
-  url "https://github.com/swiftlang/swift/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-  sha256 "bb81b230b21c408b5dd9aae46063961a129c7fbf1b68e844fef4f1871c96a5f2"
+  url "https://github.com/swiftlang/swift/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+  sha256 "610eac504e85cb2d4c1137ba27354f17c61178d8769d2aa37d7e6ef2f3d8a788"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -18,12 +18,12 @@ class Swift < Formula
   end
 
   bottle do
-    manifest_sha256 "1a36f5b05004b3bef2b6a5318c9a5d4fac7246d0b8790e6b27282adcc4cecb58"
-    sha256 arm64_golden_gate: "385a957fc9d5318751d3bca4cee3aea018257d1069cc702e5510e6b31ac1c80f"
-    sha256 arm64_tahoe:       "ab995d6d043114b220702d311bf2cf278717eea070abbec32cc55890ae13a2c8"
-    sha256 arm64_sequoia:     "eb3f03d34f3480bf9e7876b03f8f3752c367c060b7eeabfec1fcf3abecb68085"
-    sha256 arm64_linux:       "30e88efbf741e9ff599f04b5eef51c3197436b9f5d40225ec9c523e82c4b7467"
-    sha256 x86_64_linux:      "a0b69b8ffa3068b291f372a53ce7a6bd79f75abccebf626448d57aea683f0e82"
+    manifest_sha256 "5e9afa0de9b46f41e7d292099515bb8632ff39cd4308ec92d9e72d6ec0323b8e"
+    sha256 arm64_golden_gate: "b0a565799bccf90b1490debb5929138f40c02909b196eadbc20b75e17ce3f169"
+    sha256 arm64_tahoe:       "20cd37ccd61212e69ce9206f1e3ac8093f9269e349c8976d09d141c7853bd00c"
+    sha256 arm64_sequoia:     "13cea0aa16da1c2af4671a2c7548062c338cec28f78c688c588e83b620ce8039"
+    sha256 arm64_linux:       "20f2881f1201aad44e2516bda16a50f9718d1f55b48d9e8feb0ec7463be2e541"
+    sha256 x86_64_linux:      "c112dbd8f4546b8fabe3c6a91a1cf1579a06a97814ba6b305fd4a8710ec5db72"
   end
 
   keg_only :provided_by_macos
@@ -68,8 +68,8 @@ class Swift < Formula
     end
 
     resource "swift-corelibs-foundation" do
-      url "https://github.com/swiftlang/swift-corelibs-foundation/archive/refs/tags/swift-6.4.0-RELEASE.tar.gz"
-      sha256 "4d54f115ca4f24f77117c97e64760f6379bb45745a5c79d52a2877fe84c6ad5c"
+      url "https://github.com/swiftlang/swift-corelibs-foundation/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "b1348bbb9975bded83626e930e288ded59874d139d2806eda71fca588cc2899f"
 
       livecheck do
         formula :parent
@@ -77,8 +77,8 @@ class Swift < Formula
     end
 
     resource "swift-foundation" do
-      url "https://github.com/swiftlang/swift-foundation/archive/refs/tags/swift-6.4.0-RELEASE.tar.gz"
-      sha256 "cd7b137cb279425ee494e61a3552b361fd4e764031fc9ae75cc8c5876b8eec3e"
+      url "https://github.com/swiftlang/swift-foundation/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "95cd59d6454489553d9d042a9e26e691b1df11d8c202bc961fa33ceee559adba"
 
       livecheck do
         formula :parent
@@ -86,8 +86,8 @@ class Swift < Formula
     end
 
     resource "swift-foundation-icu" do
-      url "https://github.com/swiftlang/swift-foundation-icu/archive/refs/tags/swift-6.4.0-RELEASE.tar.gz"
-      sha256 "1bc3f6f49783da52b7d6d65e08f9b3a0ba3063c341176a9139c2cea9c9c348f0"
+      url "https://github.com/swiftlang/swift-foundation-icu/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "70c3a9d4a36e9ec62dc94a756df5aee270ef996c61030c01a2af6267d5d60470"
 
       livecheck do
         formula :parent
@@ -95,8 +95,8 @@ class Swift < Formula
     end
 
     resource "swift-corelibs-libdispatch" do
-      url "https://github.com/swiftlang/swift-corelibs-libdispatch/archive/refs/tags/swift-6.4.0-RELEASE.tar.gz"
-      sha256 "af15fcc3da4514def6454ed672b82daa9ac1d40cb1d08fb69a6611cb8fc104c6"
+      url "https://github.com/swiftlang/swift-corelibs-libdispatch/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "77cb9236fcd365f4c9c36d774e03dc0e1c4de08cb151533d4bdce93dadf6fea9"
 
       livecheck do
         formula :parent
@@ -104,8 +104,8 @@ class Swift < Formula
     end
 
     resource "swift-corelibs-xctest" do
-      url "https://github.com/swiftlang/swift-corelibs-xctest/archive/refs/tags/swift-6.4.0-RELEASE.tar.gz"
-      sha256 "c7fc1058e766270155652311794a660f4b62ca9f8db125d2222e2a8695d9975a"
+      url "https://github.com/swiftlang/swift-corelibs-xctest/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+      sha256 "244b409160be14bb81ece5f2f3fe0e495fed3aaf68f1be85209740852c9abd54"
 
       livecheck do
         formula :parent
@@ -122,8 +122,8 @@ class Swift < Formula
   end
 
   resource "llvm-project" do
-    url "https://github.com/swiftlang/llvm-project/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "bcdad215dea4f344b397f4ede33a311b157c05d9afa814ab2742288518d741ea"
+    url "https://github.com/swiftlang/llvm-project/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "200db4c662350780138de7232bc1dee14a3dad5e59bb4b32f4b8bbd5654e68d0"
 
     livecheck do
       formula :parent
@@ -131,8 +131,8 @@ class Swift < Formula
   end
 
   resource "cmark" do
-    url "https://github.com/swiftlang/swift-cmark/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "e6a8ffb7dd90b8c144481ca9f1ea7cead1b739d83b031bc8422823beb34d8540"
+    url "https://github.com/swiftlang/swift-cmark/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "3f042e4cda0703cab6d7e5bf6ab4384c41c1e98fa1d61647f0d0e1d434ef7a4d"
 
     livecheck do
       formula :parent
@@ -140,8 +140,8 @@ class Swift < Formula
   end
 
   resource "llbuild" do
-    url "https://github.com/swiftlang/swift-llbuild/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "e6345cdb0bc626439185fa9ea81b722f21b25e7056e20c79c580ad4c06505da3"
+    url "https://github.com/swiftlang/swift-llbuild/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "d4536c1fc6d71d06dfbd4880aa37c5299123b5f3075ceef22f89b8d978728cb7"
 
     livecheck do
       formula :parent
@@ -163,8 +163,8 @@ class Swift < Formula
   end
 
   resource "swift-build" do
-    url "https://github.com/swiftlang/swift-build/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "34bda90279b61c768a396f8e201a5057ce3ade25d87a441cb19d2fc4296a9c0a"
+    url "https://github.com/swiftlang/swift-build/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "7f167533ab510e18b7078e235b2225eb118060dfe6826e81ec17ceefd4b3a2e0"
 
     livecheck do
       formula :parent
@@ -180,8 +180,8 @@ class Swift < Formula
   end
 
   resource "swiftpm" do
-    url "https://github.com/swiftlang/swift-package-manager/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "9aba12344f20b2d7c717ced88a8805d884523523a6e7092d00ce0f2914e24723"
+    url "https://github.com/swiftlang/swift-package-manager/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "49cfbc9f3ad6fc42dcf9f053be2bf5d9d9be9256df3b693bf14c8df989f84f88"
 
     livecheck do
       formula :parent
@@ -195,8 +195,8 @@ class Swift < Formula
   end
 
   resource "indexstore-db" do
-    url "https://github.com/swiftlang/indexstore-db/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "0d0bf81ff26c3b4584e769e3a69365f33dd8438103a6e09bc2cd720cad0d0a18"
+    url "https://github.com/swiftlang/indexstore-db/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "b6c84318f8f564c26b6c9dfd1070e495291b779ffc06a636071a109712bc1973"
 
     livecheck do
       formula :parent
@@ -204,8 +204,8 @@ class Swift < Formula
   end
 
   resource "sourcekit-lsp" do
-    url "https://github.com/swiftlang/sourcekit-lsp/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "cbd66985b88989a7d6cb27e53de4830183069cf3f2538f5fe15591431f17f4da"
+    url "https://github.com/swiftlang/sourcekit-lsp/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "e3fc620c93489be49703c31279b9738ad7989ad750142d20142626a5f7cee3f1"
 
     livecheck do
       formula :parent
@@ -213,8 +213,8 @@ class Swift < Formula
   end
 
   resource "swift-driver" do
-    url "https://github.com/swiftlang/swift-driver/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "3dbff9469e061699208575c83b27e44ee64d2e48bdebdeab407de24ba57f470f"
+    url "https://github.com/swiftlang/swift-driver/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "4fd6152447d738a2b6d23d6f93ef65f4214088596c877c409062eaa00dfa8ca2"
 
     livecheck do
       formula :parent
@@ -222,8 +222,8 @@ class Swift < Formula
   end
 
   resource "swift-tools-support-core" do
-    url "https://github.com/swiftlang/swift-tools-support-core/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "a3448e5378d3c83081a25774cc10c9f3129ef14f43eb3370d7f8304d02497b8f"
+    url "https://github.com/swiftlang/swift-tools-support-core/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "3582bc2d7abd21e01e7e735664c4bfe9b35de1a0e3b54f7b34e53d4b9b3e3eee"
 
     livecheck do
       formula :parent
@@ -239,8 +239,8 @@ class Swift < Formula
   end
 
   resource "swift-docc" do
-    url "https://github.com/swiftlang/swift-docc/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "73cb78fb3c5c8a3bfc47c090731042a6d345380daee70533119e7d92cd0f0a50"
+    url "https://github.com/swiftlang/swift-docc/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "72fddb2632fbd992892c697400d3943c189286b197ef36306a43cd5d267a3f54"
 
     livecheck do
       formula :parent
@@ -248,8 +248,8 @@ class Swift < Formula
   end
 
   resource "swift-lmdb" do
-    url "https://github.com/swiftlang/swift-lmdb/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "148da1b5f0e8737cb55f44992152d5bf682a0ede78d85feb20889bc1456f225e"
+    url "https://github.com/swiftlang/swift-lmdb/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "53fc887413af3befa9aa2b151ac8f18e75c93b7dbc85924fdc44c2e56cbd0d4d"
 
     livecheck do
       formula :parent
@@ -257,8 +257,8 @@ class Swift < Formula
   end
 
   resource "swift-docc-render-artifact" do
-    url "https://github.com/swiftlang/swift-docc-render-artifact/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "791ef1aa6af0763dc2c795cc21e37055f05c6984751e44780ef5b1a561f6624f"
+    url "https://github.com/swiftlang/swift-docc-render-artifact/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "0245a44e3347ac9cb51c648d1df9b3cfadcf548287532c30cfa0f6cf324c9ced"
 
     livecheck do
       formula :parent
@@ -266,8 +266,8 @@ class Swift < Formula
   end
 
   resource "swift-docc-symbolkit" do
-    url "https://github.com/swiftlang/swift-docc-symbolkit/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "c8e95818c655d132a0853c5a0f68ba444c821374966a59e6826d109a47988808"
+    url "https://github.com/swiftlang/swift-docc-symbolkit/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "000189e833d402a8c4e776278302258f45a6d0cbd0f0be27184ed5a759a60340"
 
     livecheck do
       formula :parent
@@ -275,8 +275,8 @@ class Swift < Formula
   end
 
   resource "swift-markdown" do
-    url "https://github.com/swiftlang/swift-markdown/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "a2cc222da957c9e1dfdf7b109cd4cf243deb6571fa385700b8b7620d006d9f6f"
+    url "https://github.com/swiftlang/swift-markdown/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "bfc3b00436c2824fd78cbe4c9c9d9ffb9fc9036089cb22e29295a6ce97659d29"
 
     livecheck do
       formula :parent
@@ -284,8 +284,8 @@ class Swift < Formula
   end
 
   resource "swift-experimental-string-processing" do
-    url "https://github.com/swiftlang/swift-experimental-string-processing/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "30f9968612b8a20f07c02d72e3d963a8df0faf7f17f82f888c34ab6b837dec81"
+    url "https://github.com/swiftlang/swift-experimental-string-processing/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "3507a5d89aa650db7ce8faba4e57fea11f6fa13a2ee55688999dad25e744fbd9"
 
     livecheck do
       formula :parent
@@ -293,8 +293,8 @@ class Swift < Formula
   end
 
   resource "swift-syntax" do
-    url "https://github.com/swiftlang/swift-syntax/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "e12c4cf40442b33e2a06830a453594a3480c9b2141f37dc31a3c5fb4185b1812"
+    url "https://github.com/swiftlang/swift-syntax/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "a0672193314a4df1bba0a58d87e79c012121e6283c5bdae0c35195ba2aeb3237"
 
     livecheck do
       formula :parent
@@ -302,8 +302,8 @@ class Swift < Formula
   end
 
   resource "swift-testing" do
-    url "https://github.com/swiftlang/swift-testing/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "229a3c1b6d763c358617fe603d66e93e6da3689f50f87458c77bdfa81deafaa8"
+    url "https://github.com/swiftlang/swift-testing/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "64fee9e14626eefb074bc773c21315fafc4cea83bfc8521ddeddc6499c15d2dc"
 
     livecheck do
       formula :parent
@@ -311,8 +311,8 @@ class Swift < Formula
   end
 
   resource "swift-tools-protocols" do
-    url "https://github.com/swiftlang/swift-tools-protocols/archive/refs/tags/swift-6.4.3-RELEASE.tar.gz"
-    sha256 "6d037891878c9d79de4b8cf9136d62e387815afef6a72670fae60b5191aa3a40"
+    url "https://github.com/swiftlang/swift-tools-protocols/archive/refs/tags/swift-6.4.4-RELEASE.tar.gz"
+    sha256 "07bf0f2ab0d8a6f38c878a3cedb7e2d0af9d4e54563fd560fea82037114c9cdc"
 
     livecheck do
       formula :parent
@@ -685,6 +685,9 @@ class Swift < Formula
             "-D#{stage}_#{Hardware::CPU.arch}-apple-darwin_COMPILER_RT_ENABLE_#{platform}=OFF"
         end
         args << "--extra-llvm-cmake-options=#{extra_llvm_cmake_options.join(" ")}"
+
+        # SwiftPM passes `CC` to Swift Build, which runs it without the environment our shims need.
+        ENV.delete("CC")
 
         ENV.remove "HOMEBREW_LIBRARY_PATHS", formula_opt_lib("sqlite")
         ENV.remove "PKG_CONFIG_PATH", formula_opt_lib("sqlite")/"pkgconfig"
