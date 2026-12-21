@@ -7,6 +7,15 @@ class Darnit < Formula
   sha256 "82ab48d08cde8030fe09799dccacd57a7130eb0f8e255ef5c0ee32a69c3b6586"
   license "Apache-2.0"
 
+  bottle do
+    manifest_sha256 "803c63f880437d40a5bac71ab9fe09385b9129a0772446d0d42021af86d2f455"
+    sha256 cellar: :any, arm64_golden_gate: "603064aeb0ac051301fab18b17ff7dfd2c7d8a3dd45705b161af14cbc1362516"
+    sha256 cellar: :any, arm64_tahoe:       "44e741cc2c4bd374fb940c086979c5390c8bcce5bf091855cbcec692f30291a1"
+    sha256 cellar: :any, arm64_sequoia:     "65ea775fc69c78ab45da4bc770b78dcd6081895fceed59b8d5ff6bfce6a820e4"
+    sha256 cellar: :any, arm64_linux:       "6079298223244a4b70ed34950462bf2f64c1a2c29e2897dfc18306040ef90db1"
+    sha256 cellar: :any, x86_64_linux:      "b720c4cbc4069fcb41fb8c88222cd3c72c02e01f34a248504bb95c175b107c10"
+  end
+
   depends_on "pybind11" => :build # for google-re2
   depends_on "rust" => :build # for jiter, pendulum
 
