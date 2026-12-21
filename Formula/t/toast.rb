@@ -1,18 +1,18 @@
 class Toast < Formula
   desc "Tool for running tasks in containers"
   homepage "https://github.com/stepchowfun/toast"
-  url "https://github.com/stepchowfun/toast/archive/refs/tags/v0.48.1.tar.gz"
-  sha256 "ca7e7f37410ce1e6e168f037d5d201527c373cac35cf3e1262a5cbd760433afe"
+  url "https://github.com/stepchowfun/toast/archive/refs/tags/v0.48.2.tar.gz"
+  sha256 "45fadfadfc7ec64223dfa5a15878a0969ab6d9488471ed0f5b2017ac10d89165"
   license "MIT"
   head "https://github.com/stepchowfun/toast.git", branch: "main"
 
   bottle do
-    manifest_sha256 "2e8812bf2e329dfb9de371dab69270c72a1658d75b210bf80b573a9687ab16db"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7396551189793fec3df3e0522a0cb1cf433b65f15623a99eb6865da90870a421"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5d96cdfd7b19849cb671944e771c0e4dda6d83745eac7230447e46293cffbd90"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf8f25bf6664a12a4f7c71a9124303c88452b647aed1ce6aceed5bb93b908ce6"
-    sha256 cellar: :any,                 arm64_linux:       "2ff7d2395e4cdbdc7af911a507e19acc5b644c915703590d733186834978eb24"
-    sha256 cellar: :any,                 x86_64_linux:      "51c1e0decc0c8ea1ef95962d43b69119117a0724475a6bd4ac6e4a22fce35acf"
+    manifest_sha256 "d8f5d16aedc1a866fda4abf2ca95346c4b8d673b419870f5b7c4290c1206af56"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9d9a80ef79b67a39e578dd06d110775c66ad7035ecb924868f6583bdcd03095"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "923d7886875acdd3156fe7f66ce07a2426f4227fdf016f57ec374fce739ab080"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b59c199708d20c306e473d2918736b2e12fec84fd72b9c540c3ef33365c1bc8"
+    sha256 cellar: :any,                 arm64_linux:       "2c61520279798d678a8bf52af9da792294901665594586d637f1da5d72492b9b"
+    sha256 cellar: :any,                 x86_64_linux:      "01499fa440ceabdc0b6b032e9c93ebe591cffdcbd4982425052fbeb1c1a66892"
   end
 
   depends_on "rust" => :build
