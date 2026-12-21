@@ -9,6 +9,7 @@ class PcscLite < Formula
     "GPL-3.0-or-later", # src/spy/ (libpcscspy, pcsc-spy)
     "ISC",              # src/simclist.*
   ]
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -17,12 +18,12 @@ class PcscLite < Formula
   end
 
   bottle do
-    manifest_sha256 "6462aba45d711d3ce12ea17bffe2f5625e5a0fd2975cb7f3424a6e7ea3811e9d"
-    sha256 cellar: :any, arm64_golden_gate: "df046456233ed53ff4890dec2101a18ca6d95de02c632712f9d8ffe249710627"
-    sha256 cellar: :any, arm64_tahoe:       "ec9fb91a73fb82a03defe5ff68f4512419d0ef928173806723b7079559c38108"
-    sha256 cellar: :any, arm64_sequoia:     "2de88b475cff744467cd1f98d8b451009535434e6aba5f8223fe2b73f16d655a"
-    sha256 cellar: :any, arm64_linux:       "5402d566360974e251a58d3c88dbbdff5f96fddce2b991d3bf355d74f64526d5"
-    sha256 cellar: :any, x86_64_linux:      "bf7d93aec1665325974df7387788ad05bbc4304fc6f9a47b8804f4547c49802c"
+    manifest_sha256 "86da7672cbe9c4c4fb29deb2e8830896210c84a4a5bc9a2412f3f595c6ceb256"
+    sha256 cellar: :any, arm64_golden_gate: "44bf30bde9aeebeb8d0ff9d61236eb41b7aa881fbbf002e2b7a5d9117f51d94c"
+    sha256 cellar: :any, arm64_tahoe:       "c0f6abb917c0794017c4fd56cec5c684824fda65618d5103df3e179dd387ce6b"
+    sha256 cellar: :any, arm64_sequoia:     "f4427cc52bbf96a724ebc45c999b916330d7df0ef28462d3549281fc1ab367b3"
+    sha256 cellar: :any, arm64_linux:       "c8d6011cf8b2137415169c578b5b568e87a49444b440bfcae607a597c8521938"
+    sha256 cellar: :any, x86_64_linux:      "cf3673dbc7ed31f70735970967292d2b8970f9a6fa6df23a7bb9f19af703a17f"
   end
 
   keg_only :shadowed_by_macos, "macOS provides PCSC.framework"
@@ -40,10 +41,11 @@ class PcscLite < Formula
       -Dlibsystemd=false
       -Dlibudev=false
       -Dpolkit=false
-      -Dipcdir=#{var}/run
       -Dsysconfdir=#{etc}
       -Dsbindir=#{sbin}
     ]
+    # On Linux, keep the upstream default to connect to the system pcscd.
+    args << "-Dipcdir=#{var}/run" if OS.mac?
 
     system "meson", "setup", "build", *args, *std_meson_args
     system "meson", "compile", "-C", "build", "--verbose"
