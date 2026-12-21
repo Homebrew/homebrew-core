@@ -1,8 +1,8 @@
 class Pitchfork < Formula
   desc "CLI for managing daemons with a focus on developer experience"
   homepage "https://pitchfork.jdx.dev"
-  url "https://github.com/jdx/pitchfork/archive/refs/tags/v2.39.0.tar.gz"
-  sha256 "50c08ce5436061ce232190655db5c4f4c8784345b06942fe66166ac5e7e51c73"
+  url "https://github.com/jdx/pitchfork/archive/refs/tags/v2.40.0.tar.gz"
+  sha256 "180a8e0bef59cc1ad4b8748f9f42abe7cc6e2afae84d5a00fe9b14ef4df89453"
   license "MIT"
   head "https://github.com/jdx/pitchfork.git", branch: "main"
 
