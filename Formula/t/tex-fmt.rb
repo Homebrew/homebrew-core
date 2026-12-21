@@ -1,18 +1,18 @@
 class TexFmt < Formula
   desc "Extremely fast LaTeX formatter written in Rust"
   homepage "https://wgunderwood.github.io/tex-fmt/"
-  url "https://github.com/WGUNDERWOOD/tex-fmt/archive/refs/tags/v0.5.8.tar.gz"
-  sha256 "6994dca8145cddac10d49ffdd4d3d6fb098c22b68643f5084eb7d69f5a3d3cbd"
+  url "https://github.com/WGUNDERWOOD/tex-fmt/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "87a526546e5cce90a3cc32acd08cba9cf41bc5b68240615ae745fb4146b5a9de"
   license "MIT"
   head "https://github.com/WGUNDERWOOD/tex-fmt.git", branch: "main"
 
   bottle do
-    manifest_sha256 "5f24bf4cb0c3afcb20d1cc1a9de07d2f80766b4178b221ddff8a808a88aad1e2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a457af64cf7f43a03b21695bf62e2ae1170705ecf0c4b3216a57311e808a8454"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "409c96c4d1af50619620abecffc61b2f509c57525a102f5c2979a68cfd656d1a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd1689dfcc70538815b91800a3bb3e5b38d4d2dd36aecd8a7d3e26b8128d2d89"
-    sha256 cellar: :any,                 arm64_linux:       "63c9abeef450d0903a0950a713afc9c3f2e5b2a9cc96e8bb2ceef9991dd14851"
-    sha256 cellar: :any,                 x86_64_linux:      "65018c44b7d998a28121d5b047b9ed1a1e724394e30eb7015a62126d914ca7c7"
+    manifest_sha256 "9541fd3079fccdc58aad65c29bb00543eaf1d9669f7bba70329d4ef180a53bf5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "300ed59a7252c418735d071c0a5f4924260435724d373198fc297a35f4317b29"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5bea7e5a36b700c70b40d7a1e5f02e0c9a8657975a3759fd87d2c20bb0ed1222"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "71348756f58d4b9762016ebedee059b787064aa6f929975535b634addb2ae91c"
+    sha256 cellar: :any,                 arm64_linux:       "2a8844249a52c64715b9bfc8db6cb748301dea1ccef63b091836945856deb2a8"
+    sha256 cellar: :any,                 x86_64_linux:      "1203e172d77d3163d7967208ba3816f4f135811c7e359ec123bee0788ba105e8"
   end
 
   depends_on "rust" => :build
