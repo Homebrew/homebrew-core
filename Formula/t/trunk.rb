@@ -1,18 +1,18 @@
 class Trunk < Formula
   desc "Build, bundle & ship your Rust WASM application to the web"
   homepage "https://trunk-rs.github.io/trunk"
-  url "https://github.com/trunk-rs/trunk/archive/refs/tags/v0.22.2.tar.gz"
-  sha256 "66a57a27d156181f8268a15c53755bf09f6119127de71b4a1f059badf80b9a90"
+  url "https://github.com/trunk-rs/trunk/archive/refs/tags/v0.22.3.tar.gz"
+  sha256 "fc9a56d3c000b45ca961905a7ac51f0207784ac1df5d801b4cf7c48c9c9e1440"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/trunk-rs/trunk.git", branch: "main"
 
   bottle do
-    manifest_sha256 "4aaa492373e5f67fb63e4226e1e7f9254ee5fd1da99db5764bfecd02efeeb0f4"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7fc724be49ada8be33c81340f3235122a28dcbbfc8735734899e902327e836c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfc01c6126142cde0156c9a4cb8d81fc60bb9b0afc4b9b8db3c4a9b07d9f8358"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7f10ee62eee777c1e75a292bf9f710888684c2efe6178f60ae06350412b84c14"
-    sha256 cellar: :any,                 arm64_linux:       "3c3655e49e0aa2e1c390efd27bdcbc8f30d67b4e53b13ea8ca8c3c4e67a62150"
-    sha256 cellar: :any,                 x86_64_linux:      "e6ef087bccade98c97719cf20f0516c98289cf243a76ac473860f6a4a7d8f260"
+    manifest_sha256 "4528b73a0276c7eb15f361fe903cc809eb0959bc4f349789a54e6486c8706f15"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7f231c0afa76214df1f0cf805e87388dc164815b289f081ea6df23549414e48b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "857835b2b26d24aad1067960e3fc0b9c10bafb0528a3de1b5c141fcee827298a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07abcc581384122a8a7fb53b3adfb268010959cf195e3f3cac683a6c4fea1095"
+    sha256 cellar: :any,                 arm64_linux:       "e899fe1b8ae51d40b6995116a807edf421b3fd46aa642b08b8b02018c1596e7f"
+    sha256 cellar: :any,                 x86_64_linux:      "1aa1e9bc9ca927e731c550ac1e276d5792f007ba6bd78f22c5161ccf9e0d21b8"
   end
 
   depends_on "pkgconf" => :build
