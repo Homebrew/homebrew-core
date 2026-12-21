@@ -1,10 +1,9 @@
 class Libkiwix < Formula
   desc "Common code base for all Kiwix ports"
   homepage "https://github.com/kiwix/libkiwix"
-  url "https://github.com/kiwix/libkiwix/archive/refs/tags/14.2.1.tar.gz"
-  sha256 "cff1eb06d62ab42e1720a49f473b7d9364f02ee77a8a455c9adb26db419e0fff"
+  url "https://github.com/kiwix/libkiwix/archive/refs/tags/15.0.0.tar.gz"
+  sha256 "52bb7558f8988eaf5e9bffe63068ab573221c8cafe551e39d12e66c25f0dd373"
   license "GPL-3.0-or-later"
-  revision 1
 
   bottle do
     manifest_sha256 "d910dc3c8f3555cd7ce03d10bff1df2d68a465267fb5c627c1e13ee2abcfb7eb"
@@ -66,26 +65,22 @@ class Libkiwix < Formula
         auto lib = kiwix::Library::create();
         if (lib->getBookCount(true, true) != 0) return 1;
 
-        // Parse a library XML string and verify book metadata is stored correctly
-        const std::string xml = R"(
-          <library version="1.0">
-            <book id="test-id-001"
-                  path="test.zim"
-                  url="https://example.com/test.zim"
-                  title="Test Book Title"
-                  language="eng"
-                  creator="Test Creator"
-                  publisher="Test Publisher"
-                  date="2024-01-01"
-                  name="test_zim"
-                  articleCount="42"
-                  mediaCount="5"
-                  size="1024">
-            </book>
-          </library>)";
+        // Parse an OPDS feed and verify book metadata is stored correctly
+        const std::string opds = R"(
+          <feed xmlns="http://www.w3.org/2005/Atom">
+            <entry>
+              <id>urn:uuid:test-id-001</id>
+              <title>Test Book Title</title>
+              <name>test_zim</name>
+              <language>eng</language>
+              <author><name>Test Creator</name></author>
+              <articleCount>42</articleCount>
+              <link rel="http://opds-spec.org/acquisition/open-access" href="https://example.com/test.zim" />
+            </entry>
+          </feed>)";
 
         kiwix::Manager manager(lib);
-        if (!manager.readXml(xml, true, "", true)) return 1;
+        if (!manager.readOpds(opds, "")) return 1;
         if (lib->getBookCount(true, true) != 1) return 1;
 
         kiwix::Book book = lib->getBookByIdThreadSafe("test-id-001");
