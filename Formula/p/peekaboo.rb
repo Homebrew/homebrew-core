@@ -2,16 +2,16 @@ class Peekaboo < Formula
   desc "macOS screen capture, accessibility inspection and UI automation"
   homepage "https://peekaboo.sh/"
   url "https://github.com/openclaw/Peekaboo.git",
-      tag:      "v4.9.12",
-      revision: "80110f0e0a1fadba580446983150d4e49a93e17f"
+      tag:      "v4.10.0",
+      revision: "c409a8f6adf99a142af54cf6bfe11172d2fc7855"
   license "MIT"
   head "https://github.com/openclaw/Peekaboo.git", branch: "main"
 
   bottle do
-    manifest_sha256 "7c012ccaa3f298bfdcdb49ca9bb092dc55ad6c271d58283d4d3b1d62dc8031c2"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe65cd7ab933870f5e1ffd672ed75ca11c88453258aa3228da48365ae85064ec"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "23947cf8f73c7ab0a711f1cc867f40916f40481443fb7afd8d514d93bf3247a6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c56c95cc0a78ffd226820e37271cdd5e0a3da8b47d674332ecf2ec87165ec1e5"
+    manifest_sha256 "f62b7c6abb26f9a5ad2d7589e2a6c2f13847b41d045faee8a821cf9c7e5ff37e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "608dd8705fd8be24915031b2fe9b98b0ced6aebb563c2fbf7e97699fcfc8fae5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21753d85e03f23e3b767d11fd610e2d8985cd9b869f42e2537557928f70f2019"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8ee0c2988d3379610cb246da72e9fb671a9edf5042c2c910f14f112b2ceb8b3"
   end
 
   depends_on xcode: ["26.0", :build]
