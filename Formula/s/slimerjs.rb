@@ -30,8 +30,8 @@ class Slimerjs < Formula
     ENV["TZ"] = "UTC"
 
     cd "src" do
-      system "zip", "-o", "-X", "-r", "omni.ja", "chrome/", "components/",
-        "modules/", "defaults/", "chrome.manifest", "-x@package_exclude.lst"
+      files = (Dir.glob("{chrome,components,modules,defaults}{,/**/*}") + ["chrome.manifest"]).sort
+      system "zip", "-o", "-X", "omni.ja", *files, "-x@package_exclude.lst"
       libexec.install %w[application.ini omni.ja slimerjs slimerjs.py]
     end
     bin.install_symlink libexec/"slimerjs"
