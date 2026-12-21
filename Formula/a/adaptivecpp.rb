@@ -8,14 +8,12 @@ class Adaptivecpp < Formula
   head "https://github.com/AdaptiveCpp/AdaptiveCpp.git", branch: "develop"
 
   bottle do
-    manifest_sha256 "197e43a160312e0922eb4ca82f4be3ef29d9cbb5fe81b5c3b88a38a56542d506"
-    sha256 arm64_golden_gate: "3a3c7652bc638e00799f49eee8287ecce83c400fb4b513c1d6c260dfedbe3552"
-    sha256 arm64_tahoe:       "b03aa7145c4c95b0eb07bb56a163742e17a95ca172958c93cfab371debbf94e9"
-    sha256 arm64_sequoia:     "20564093bcd1393f762ec007ede0922450ab60012db7bbfa5d723f9807909461"
-    sha256 arm64_sonoma:      "8f2192a582cefc9512f60f14c6f2b8570f445c0ced4055553755f8760b2f0669"
-    sha256 sonoma:            "ca9715cf73fc66f4f305ca7415be18cf892be66cb40e9e5cea1c0e21166e5be3"
-    sha256 arm64_linux:       "8d14507b04a9f0e8e0480609fd5d1c421327817145b01f39474e05b78f7bd99d"
-    sha256 x86_64_linux:      "4a78902bb2bc797d30058c1b31ac600bb07759f09178112d19dce02305367aa4"
+    manifest_sha256 "b3e3aefa2e837b2a3a68908c4029031fc26983fe409244289686fd93ad4f84d3"
+    sha256 arm64_golden_gate: "f8ae28065b9c7b0d50291a7a6314fc6e412033aacfc1d44709c8445fb50416d3"
+    sha256 arm64_tahoe:       "3ae43bed35c279c287d6cc268dd67eaabbca0ad9e6eb9376c2c91b253aee0d86"
+    sha256 arm64_sequoia:     "7542ab8e2e8777b80824dc1491c051b7b862e52d056f517542a17a4c7317f2a6"
+    sha256 arm64_linux:       "916ff556cb9b35e74db2d287015fb2e22ab21ce78d29f075a5ff9c88aed6626c"
+    sha256 x86_64_linux:      "984a9808cee0ed8631eeb8dbece3262fb4d60e6ab4d36f832d8e60b14a7907d6"
   end
 
   depends_on "cmake" => :build
