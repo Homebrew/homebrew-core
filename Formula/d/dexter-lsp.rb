@@ -1,18 +1,18 @@
 class DexterLsp < Formula
   desc "Elixir LSP optimized for large codebases"
   homepage "https://github.com/remoteoss/dexter"
-  url "https://github.com/remoteoss/dexter/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "cf88eed71b1dc411941ddcfac9c9323e1730d806030be7e851a4b7eb37e3de18"
+  url "https://github.com/remoteoss/dexter/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "aa490fdb92c48ee83a19ccbea789fa153cc5f990cbadd9c80ebe1ce26471829f"
   license "MIT"
   head "https://github.com/remoteoss/dexter.git", branch: "main"
 
   bottle do
-    manifest_sha256 "418d1bacc6257dffe49b9f23b40f85134b76534ad5468d2568033afdfaebeaeb"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f1cec10657c8951a3ae5973f7bccc82a432b06275ecc60b72bc085ed9646d6d7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "87394c3f614331e95d2281055ea0671ac9200cf67f934b321416c1fc22338992"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "05a33105d26cfd3d9a6d7b066bff2fe9644e18b0831b8b03073e4a6aa740d096"
-    sha256 cellar: :any,                 arm64_linux:       "f38fb8c8f699581e0feeefa4e525008ac96ca68be513e310dd590a33910ddbb8"
-    sha256 cellar: :any,                 x86_64_linux:      "747765d43fab0a7a0600d988c0abc9fbd3d4b838ff1bfc411db70913814aa5c0"
+    manifest_sha256 "5a0f5db097a13326f6afe6d1b28d89d8e0d2b24d2b0a0747b1b3ce5095221adc"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c4684a56b2ee2050a8d6c6c66c466dfc0bf2c0e9416e1ffd07a2015a9f0b904a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "29ff24a68cc8e152770ee8b31ecc0c79f7940750f6b9643ffd7da64b82e9d663"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eb9ec0afb0c0f29170ced88f8eba4c776d9028fa31d2337c45eeb69861e405bb"
+    sha256 cellar: :any,                 arm64_linux:       "17fcdd5c64aab7556266b72816abfc1edc886bfbd29d2cfb922f126012018ee0"
+    sha256 cellar: :any,                 x86_64_linux:      "a5229dbc9965b906071c4c90542c019170f3cfbcd18ac22970b6cae628c3b3aa"
   end
 
   depends_on "go" => :build
