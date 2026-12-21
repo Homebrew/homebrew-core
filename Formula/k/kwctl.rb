@@ -1,18 +1,18 @@
 class Kwctl < Formula
   desc "CLI tool for the Kubewarden policy engine for Kubernetes"
   homepage "https://www.kubewarden.io/"
-  url "https://github.com/kubewarden/adm-controller/archive/refs/tags/v1.39.0.tar.gz"
-  sha256 "bc8e2808d98fce73b7ef53c249ef7433f354043bd6709463a60dd9587a0d27f1"
+  url "https://github.com/kubewarden/adm-controller/archive/refs/tags/v1.40.0.tar.gz"
+  sha256 "daed71834c096640d44510016ae700d9a58362f4b6fbd7cc6db237ccd3219954"
   license "Apache-2.0"
   head "https://github.com/kubewarden/adm-controller.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e11684fa10ba48e3d754b8c4ad6471efdb742af82058e92e3d010cd8089cb3ce"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01d128ff632c12a0b4f7fc1bbcd32eb9f0eadc2ddbf8257faae1f824499f952b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ed8301587943e6f6d2548b47dbf97d9137ef645110a0b167a0c90f174a17272"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4112214975d6182a04bbc14828c345d9ca7655c5527a677d0748796bb309448d"
-    sha256 cellar: :any,                 arm64_linux:       "70614e891c70cad9ac084927a70892e531e0aed64cee319fd7552734ed6dcafa"
-    sha256 cellar: :any,                 x86_64_linux:      "a5db9f764d9f504b8750e5dd7ebac30a2c75105e1549857babc54976334a8300"
+    manifest_sha256 "6afed851dc33cd3718a1fd92624b85422f3862f90c779a2cf939a700ec61b5d5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e44b25769cf8e90b3c948e34d414d66320504ace86aff65c4c60a42f0bb9c7f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d54a37f9d85b5393c4fc88daf715363721d2f7c7cfb3187947fee64440a673ad"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8906293a7ae43c99cf533b763b9a8c1ad7a026a18375b9fca367f286e1d35959"
+    sha256 cellar: :any,                 arm64_linux:       "c693763f90cbb1afd2420f83a53d987fde4e56a10eedcb62f6f02b45808c452f"
+    sha256 cellar: :any,                 x86_64_linux:      "1b7e5ce5564b3c9043e9e58a995e27a87fc8ccb27f83fc8540fd574ffdac9e56"
   end
 
   depends_on "pkgconf" => :build
