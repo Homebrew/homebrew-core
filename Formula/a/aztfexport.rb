@@ -2,18 +2,18 @@ class Aztfexport < Formula
   desc "Bring your existing Azure resources under the management of Terraform"
   homepage "https://azure.github.io/aztfexport/"
   url "https://github.com/Azure/aztfexport.git",
-      tag:      "v0.21.0",
-      revision: "102efbe46abb01649b7c6dbfa49da5a8704bf180"
+      tag:      "v0.21.1",
+      revision: "76a00502db14a5cc41f4d14252528cdc55d86319"
   license "MPL-2.0"
   head "https://github.com/Azure/aztfexport.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bb50250c177711b86ec829910b62d7a5c3d79674a16c9835a72cc83d0231daee"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9abbe5c279bfd4a7e413de5d2137d1d7d3ce229e4386c518227e82ef916b3482"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9abbe5c279bfd4a7e413de5d2137d1d7d3ce229e4386c518227e82ef916b3482"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9abbe5c279bfd4a7e413de5d2137d1d7d3ce229e4386c518227e82ef916b3482"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a7af68f8606ccf0e8bca9263953dd33ae11a8a9e60332c6ee0910049a9948602"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "61c57b219070a58188815db21fe3792f0351bb7008b5e9eec03a4f68258df5c1"
+    manifest_sha256 "26120d060a18fb8c9f8455239b25485d0640f824eb66df1392e262f9855bdf54"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "86cb1554fbb0f412f40e034dadb72f625c820260417a1cc25414e8ee8e92f649"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "86cb1554fbb0f412f40e034dadb72f625c820260417a1cc25414e8ee8e92f649"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "86cb1554fbb0f412f40e034dadb72f625c820260417a1cc25414e8ee8e92f649"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c4492f9bdc91e05b7c5efa3257e5b836198e0f880402975c887dfb03a3e7966e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0fa704f013889fa8c11ff0663e2142b3cd1cf318cf0040cd0688484af6186b37"
   end
 
   depends_on "go" => :build
