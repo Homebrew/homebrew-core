@@ -1,8 +1,8 @@
 class Zerolang < Formula
   desc "AI-native machine-code development system"
   homepage "https://zerolang.ai/"
-  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "cab2cde9558552c5b6d9bc395f31b4b4ee8bfe4803a5c3133afd5db8d23f4cc1"
+  url "https://github.com/vercel-labs/zerolang/archive/refs/tags/v0.14.3.tar.gz"
+  sha256 "ded1355c062715cb4a8c3cde2c82e5bc28a90181ec045adf65b9726fed22e1ec"
   license "Apache-2.0"
   head "https://github.com/vercel-labs/zerolang.git", branch: "main"
 
