@@ -22,12 +22,17 @@ class Jenkins < Formula
 
   depends_on "openjdk@21"
 
+  allow_network_access! :test
+
+  def fetch
+    return unless build.head?
+
+    system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
+  end
+
   def install
-    if build.head?
-      system "mvn", "clean", "install", "-pl", "war", "-am", "-DskipTests"
-    else
-      system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war"
-    end
+    system dep("openjdk").opt_bin/"jar", "xvf", "jenkins.war" unless build.head?
+
     libexec.install Dir["**/jenkins.war", "**/cli-#{version}.jar"]
     bin.write_jar_script libexec/"jenkins.war", "jenkins", java_version: "21"
     bin.write_jar_script libexec/"cli-#{version}.jar", "jenkins-cli", java_version: "21"
