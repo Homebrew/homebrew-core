@@ -1,8 +1,8 @@
 class Qpdf < Formula
   desc "Tools for and transforming and inspecting PDF files"
   homepage "https://qpdf.sourceforge.io/"
-  url "https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3.tar.gz"
-  sha256 "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
+  url "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz"
+  sha256 "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef"
   license "Apache-2.0"
   compatibility_version 1
 
