@@ -3,18 +3,18 @@ class Azqr < Formula
   homepage "https://azure.github.io/azqr/"
   # pull from git tag to get submodules
   url "https://github.com/Azure/azqr.git",
-      tag:      "v.4.3.3",
-      revision: "3871f9344306ead037e728a491e4d33682545347"
+      tag:      "v.4.4.0",
+      revision: "7d82ad28005afc4a50dec443c9f32f74974bd818"
   license "MIT"
   head "https://github.com/Azure/azqr.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c97ebe35520cc4fc56a73997076b3fe269a7028070069be657acf5f1d935d1ba"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7774cb666fd8bef8b6b45e6f539cd491ad5b149ce4b61f650e1bf56df7e29603"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7774cb666fd8bef8b6b45e6f539cd491ad5b149ce4b61f650e1bf56df7e29603"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7774cb666fd8bef8b6b45e6f539cd491ad5b149ce4b61f650e1bf56df7e29603"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "193d92ee1c28b2e0cf5a1669581af2b8d8a2e4a3519b6ac85d01d74b79cf25df"
-    sha256 cellar: :any,                 x86_64_linux:      "2906cc60c6a1a9b8c4c324b48f9ba330368904ffb30399c66d8746ee2cf3ab03"
+    manifest_sha256 "9c87a5ffce8c8c624d97953e9007cc8e6ceee0491fe9c86425a1859e403956ed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf81546185f86b130271128bb858431a630b14d082a34f7cc48f46335fcbc9cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf81546185f86b130271128bb858431a630b14d082a34f7cc48f46335fcbc9cf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf81546185f86b130271128bb858431a630b14d082a34f7cc48f46335fcbc9cf"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "499bb60d5e1999ee0d81d42e1eef6d911ed7f3ca848f12a5feca35e2fa8dd745"
+    sha256 cellar: :any,                 x86_64_linux:      "8a3e0e0aee6c68a29483a4f77a2bfc6fe6a1236bbe0143698ae65a1e9b6f18c7"
   end
 
   depends_on "go" => :build
