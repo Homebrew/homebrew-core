@@ -4,6 +4,7 @@ class ApacheArrowAdbcGlib < Formula
   url "https://www.apache.org/dyn/closer.lua?path=arrow/apache-arrow-adbc-25/apache-arrow-adbc-25.tar.gz"
   sha256 "de2910f951eeb3c57d882e621a32d133580cc6b0ad01ac25056f4ac709b8b2c0"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/apache/arrow-adbc.git", branch: "main"
 
   livecheck do
