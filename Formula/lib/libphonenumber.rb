@@ -1,10 +1,9 @@
 class Libphonenumber < Formula
   desc "C++ Phone Number library by Google"
   homepage "https://github.com/google/libphonenumber"
-  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.45.tar.gz"
-  sha256 "8d852f586cf0288cc3fefae45301c9b97e50d6d4158882a021217ec9c344ab52"
+  url "https://github.com/google/libphonenumber/archive/refs/tags/v9.0.46.tar.gz"
+  sha256 "4b0bb4096b6b987af6acf2cd7a982307b865664ed32fa5431c07e682c234fa33"
   license "Apache-2.0"
-  revision 1
 
   livecheck do
     url :stable
