@@ -1,8 +1,8 @@
 class Hubble < Formula
   desc "Network, Service & Security Observability for Kubernetes using eBPF"
   homepage "https://github.com/cilium/hubble"
-  url "https://github.com/cilium/hubble/archive/refs/tags/v1.20.5.tar.gz"
-  sha256 "eb31a0e3c4fd21528b644afc79387f1d227ce3cea8a89a361a789d091b18e519"
+  url "https://github.com/cilium/hubble/archive/refs/tags/v1.20.6.tar.gz"
+  sha256 "ded5d306e8a23004635540deaa886ce69e65ad3c681d788056a8b501c69b6e84"
   license "Apache-2.0"
   head "https://github.com/cilium/hubble.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Hubble < Formula
   end
 
   bottle do
-    manifest_sha256 "ab8de8f6ac64745d40bf5d0d34cf21c08b00739c2390d8e549706d71db812e1a"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aafe157cf38a04d148cb1bb4e773e87ffd9cb5f677d7c2be0e9d01eb2e347def"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1ba15afa1dd47862d0ec3ae8bf63b0bf22020aea13ea303fb70415e9e174818c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fc19c35501712602bbd12ffa5a2df1520055a8cd8b7343cb01bb47dccf13851c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "a602cc59ac212e59bbd96b542482449332822d7d22b1e1528c4e2ffd4619dc0f"
-    sha256 cellar: :any,                 x86_64_linux:      "0613f5c04be188746a22001b3fa149054ec2d7d2d73221bcd3bce8b8ab79f568"
+    manifest_sha256 "5771e4431d48f31c00cdeea6ca2bf7b1cc419efda503d972ffa77ef3cd72071e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aab4964fcfb31dd52e3e8431a9b46d75dcd5983c9c68ba71f97a8ecc3a9ac1dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0a3eebfcca90e6030053543ed689f407932c9de866cb405e1f9beb861f9f827"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1b3b65490a0a7c3118fa44c7bd6e711c4c7d0c4aa86a7bbc280d2e514c5de76a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1867e576163854e11752ffdb3583ec2e08df3c05bb1377d67d49cda4f2ca3bc0"
+    sha256 cellar: :any,                 x86_64_linux:      "3bab1369c15f036340d09f2efb597482e8be6dfc5183f6568dd520bbc6253810"
   end
 
   depends_on "go" => :build
