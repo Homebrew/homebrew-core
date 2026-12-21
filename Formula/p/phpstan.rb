@@ -1,8 +1,8 @@
 class Phpstan < Formula
   desc "PHP Static Analysis Tool"
   homepage "https://phpstan.org/"
-  url "https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar"
-  sha256 "1c11abdb3f030d51decea6c533be6d1f7145c672a06bb1213e466857c2a57b76"
+  url "https://github.com/phpstan/phpstan/releases/download/2.4.1/phpstan.phar"
+  sha256 "cffaef13a39181cf196706da6540a9a987430306716044860cb04677d5406690"
   license "MIT"
 
   bottle do
