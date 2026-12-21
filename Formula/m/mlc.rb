@@ -2,7 +2,7 @@ class Mlc < Formula
   desc "Check for broken links in markup files"
   homepage "https://github.com/becheran/mlc"
   url "https://github.com/becheran/mlc/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "202d44b983f1046cb0cbb45250c2ec815f038f8a35a79e425b05168bab1a5823"
+  sha256 "8bc7bccdbbb83d52da3df3f5865211fe7c93cefb2cc1c1ec549909a637b4dddf"
   license "MIT"
   head "https://github.com/becheran/mlc.git", branch: "master"
 
