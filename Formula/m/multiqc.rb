@@ -6,6 +6,7 @@ class Multiqc < Formula
   url "https://files.pythonhosted.org/packages/af/a2/90e1b19ee65ec2619a4ff1767deefe32ba16c87f1363864778bd97ee5800/multiqc-1.35.tar.gz"
   sha256 "5a4aa6480e6def2f9c0af2893358bf7ec5c304d606ecf613cd25ddcd0e244e77"
   license "GPL-3.0-or-later"
+  revision 1
   head "https://github.com/MultiQC/MultiQC.git", branch: "main"
 
   bottle do
