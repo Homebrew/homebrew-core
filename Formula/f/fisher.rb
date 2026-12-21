@@ -6,8 +6,8 @@ class Fisher < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "e47ddbaad7e76eddd203ae5a7bd617a7c92d2c8993b2841bece3103242532e32"
-    sha256 cellar: :any_skip_relocation, all: "87b3e119018e5b07504fd5c9a2dcae8cc52f9c6c7856e2dd00fcce95f877f559"
+    manifest_sha256 "3b8a6f19e806a0bb1d5372a08f16a59d373e2e2794b6be5dcc18aa9ca25abb14"
+    sha256 cellar: :any_skip_relocation, all: "cae7958ea3ce693fed6fcd26a450cac07585bd5966624d8d5242d83750e1aa87"
   end
 
   depends_on "fish"
