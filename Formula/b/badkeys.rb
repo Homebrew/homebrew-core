@@ -3,8 +3,8 @@ class Badkeys < Formula
 
   desc "Tool to find common vulnerabilities in cryptographic public keys"
   homepage "https://badkeys.info"
-  url "https://files.pythonhosted.org/packages/c2/f4/9f1228fda2600578a74f15df33f9a96e40ee30425450e7596f324337b1cc/badkeys-0.0.23.tar.gz"
-  sha256 "fc0592e40820572a7130261f2e113ad48067300cae1eae86e09328b80e8be13e"
+  url "https://files.pythonhosted.org/packages/88/05/20473adb8dddf078263f44d9763abea75dfe205cdacacb8331bbe6122223/badkeys-0.0.24.tar.gz"
+  sha256 "f70301a9cfab14dac77531f69b588027335696db569dbcb2b69eea1173dde65b"
   license "MIT"
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
