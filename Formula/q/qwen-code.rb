@@ -1,8 +1,8 @@
 class QwenCode < Formula
   desc "AI-powered command-line workflow tool for developers"
   homepage "https://github.com/QwenLM/qwen-code"
-  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.30.8.tgz"
-  sha256 "54afad31d02cb94ee2772c3413d1e6772d88d72b2dc21ba831300b8a376ca591"
+  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.30.9.tgz"
+  sha256 "7c84380a34087096042b0859a472a5c57b889194c0561e552fa6a3f9a20b7afd"
   license "Apache-2.0"
 
   bottle do
