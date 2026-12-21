@@ -22,11 +22,33 @@ class Localai < Formula
   depends_on "protoc-gen-go" => :build
   depends_on "protoc-gen-go-grpc" => :build
 
+  allow_network_access! :test
+
+  def fetch
+    # Use local path as need to inject brew formulae paths later on
+    ENV["GOPATH"] = buildpath/"go"
+
+    system "go", "mod", "download"
+    cd "core/http/react-ui" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+    end
+  end
+
   def install
     ENV["SDKROOT"] = MacOS.sdk_path if OS.mac?
+    ENV["GOPATH"] = buildpath/"go"
+
+    # Avoid `make install-go-tools` building protoc-gen-go*
+    touch "install-go-tools"
+    (buildpath/"go/bin").install_symlink formula_opt_bin("protoc-gen-go")/"protoc-gen-go"
+    (buildpath/"go/bin").install_symlink formula_opt_bin("protoc-gen-go-grpc")/"protoc-gen-go-grpc"
+
+    # Avoid `make protoc` downloading prebuilt protoc
+    buildpath.install_symlink formula_opt_bin("protobuf")/"protoc"
 
     # Upstream only treats a `v`-prefixed version as a tagged release
-    system "make", "build", "VERSION=v#{version}"
+    args = ["VERSION=v#{version}"] if build.stable?
+    system "make", "build", *args
     bin.install "local-ai"
   end
 
