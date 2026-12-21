@@ -7,12 +7,12 @@ class Wego < Formula
   head "https://github.com/schachmat/wego.git", branch: "master"
 
   bottle do
-    manifest_sha256 "5cb032dce4a61c8fe820a98c2012819e481e3e07a16ad1c64bf5cca4fa6171a7"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dfad73e794ba830d0a04214c16935f7632f9268b14c2d1b09a5771632abece93"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dfad73e794ba830d0a04214c16935f7632f9268b14c2d1b09a5771632abece93"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dfad73e794ba830d0a04214c16935f7632f9268b14c2d1b09a5771632abece93"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "55cd12c6de47f5c0328b4ce809bb6411ad6f3fa9768da6bb6858469da1aa97b0"
-    sha256 cellar: :any,                 x86_64_linux:      "cfad7dbe4f9f51a949bcecb39ae788b2a870ec6a390479f466bfa86a8f0a4f45"
+    manifest_sha256 "32b4fa07fe854a666a62f148dfdcdfc39573a94da0119e1276af366fcb602dd2"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8ab3d4dedf57756b5102241f79033753f72bce8f86685d92ca1b9ee86ec1ebfd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8ab3d4dedf57756b5102241f79033753f72bce8f86685d92ca1b9ee86ec1ebfd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8ab3d4dedf57756b5102241f79033753f72bce8f86685d92ca1b9ee86ec1ebfd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "76714eec9070532318eab54a53f59d03448bafa6dc37668add4f57bedb9dfb9f"
+    sha256 cellar: :any,                 x86_64_linux:      "74280b7dfea344b094cc83e275d24bcc3df510ae26a85e3488e1267be4c98a4d"
   end
 
   depends_on "go" => :build
