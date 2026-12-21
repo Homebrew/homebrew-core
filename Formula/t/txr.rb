@@ -11,12 +11,13 @@ class Txr < Formula
   end
 
   bottle do
-    manifest_sha256 "48ddf4c2d49ba86a40ecf067dae89375e5e6299f923ba46a0acc53a2b799a78e"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "101b1921ee719b33bdc37a6f30cdd231ea263ffa4701a3172bbfe931dc7575db"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1bcd6d3fdf6cb1ecb0ae312e5373d55d517d7e84a52e0e51f558767e99698042"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f4ecab5bf0e69a57950dce6507d069b926d565b09b106a2b3b1df419bd670cb9"
-    sha256 cellar: :any,                 arm64_linux:       "d9c90811171cbb343aae71ee397734a1bb28d4a96f5472b62c2b24530c29299b"
-    sha256 cellar: :any,                 x86_64_linux:      "3afc8628904270d0b212b83372a611013927286d198497981a6e6cb39e4fd1ce"
+    rebuild 1
+    manifest_sha256 "a73c3c4aed3c79d81913ba11c13d599392feb7ef4c79b61d2deee8eb0981571a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9cfcad0a05584fc0257bf01ce79f0d6be19f105f466aaf15f312909b6680581c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eaf3154a67ef817506718b32f82c794e10c2bb0039c46b18ee4d35f30d5a874b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6cf20774f68e8823571f96c5a802c038fd2a1369875482a2e63cbcec95d3ff35"
+    sha256 cellar: :any,                 arm64_linux:       "5771842c96568935b4d6e7a4c817bf873b643da4012b57ac9f4c5cfc14e5e527"
+    sha256 cellar: :any,                 x86_64_linux:      "d5cb2a65796325f8e5d3e8bdc64de26b4c96507361d40615b6f3a591e507cd0a"
   end
 
   depends_on "pkgconf" => :build
