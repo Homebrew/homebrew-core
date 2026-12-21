@@ -12,8 +12,8 @@ class GitGui < Formula
   end
 
   bottle do
-    manifest_sha256 "af6f212ca4f18fd5433483db7a4a5832bca97917414a6db0db483e58cafa94de"
-    sha256 cellar: :any_skip_relocation, all: "0be414352f3d9bfed6b5137abb4333a9754fe1b6b7f664cd42877878c37c77d1"
+    manifest_sha256 "f466d84203f1d10b16982936a7f770e8f11854f10d5a275bd6a277ec67ffc9f8"
+    sha256 cellar: :any_skip_relocation, all: "ee382418cc4e56442b1e3123ab722984b5628513b1a198c83209b1a95648a4c6"
   end
 
   depends_on "tcl-tk"
