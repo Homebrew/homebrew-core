@@ -1,8 +1,8 @@
 class Cweb < Formula
   desc "Literate documentation system for C, C++, and Java"
   homepage "https://cs.stanford.edu/~knuth/cweb.html"
-  url "https://github.com/ascherer/cweb/archive/refs/tags/cweb-4.12.2.tar.gz"
-  sha256 "519ac1c03610eea18956ed62d2996dc5a629f0c3af91f38cf4621d5deab749fd"
+  url "https://github.com/ascherer/cweb/archive/refs/tags/cweb-4.12.3.tar.gz"
+  sha256 "572541388e8c2d0647873bc4c6bb1019fa6382309e7234d7d4b8164c29ffea0c"
   license "Knuth-CTAN" # https://ctan.org/pkg/cweb
   compatibility_version 1
 
