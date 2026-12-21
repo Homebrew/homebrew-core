@@ -1,8 +1,8 @@
 class Sesh < Formula
   desc "Smart session manager for the terminal"
   homepage "https://github.com/joshmedeski/sesh"
-  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.38.0.tar.gz"
-  sha256 "9305e6c3cb0cbd007be148c9edfb8f289bd9d0dce2ba33747df83a73c2d137f6"
+  url "https://github.com/joshmedeski/sesh/archive/refs/tags/v2.39.0.tar.gz"
+  sha256 "15260da3baf58e78ad4399e48d9e73c364913a5308bb8a81a3d1186f811e6611"
   license "MIT"
   head "https://github.com/joshmedeski/sesh.git", branch: "main"
 
