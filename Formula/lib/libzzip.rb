@@ -1,20 +1,17 @@
 class Libzzip < Formula
   desc "Library providing read access on ZIP-archives"
   homepage "https://github.com/gdraheim/zziplib"
-  url "https://github.com/gdraheim/zziplib/archive/refs/tags/v0.13.80.tar.gz"
-  sha256 "21f40d111c0f7a398cfee3b0a30b20c5d92124b08ea4290055fbfe7bdd53a22c"
+  url "https://github.com/gdraheim/zziplib/archive/refs/tags/v0.13.81.tar.gz"
+  sha256 "264f3d07d66fa32b2d18918c85de702242913970f3bdfaa349d13b0ebf9b3976"
   license any_of: ["LGPL-2.0-or-later", "MPL-1.1"]
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7cded0c34b858882a4bb7a81558a019ee02946f1a9d1ac1194eba46aeee2d7f5"
-    sha256 cellar: :any,                 arm64_golden_gate: "029e70175740c7c4d0b8ed2f3e4bd1b4525a65c37dff4640c98332ccf479444d"
-    sha256 cellar: :any,                 arm64_tahoe:       "69735dbc14d4c13a8f0c66f8dd6012e2f9618a79033d87a899cac0c84e31cf22"
-    sha256 cellar: :any,                 arm64_sequoia:     "41c0248393555b1c550213bb84e033a57182585de9f305a2834b371911842261"
-    sha256 cellar: :any,                 arm64_sonoma:      "284eb1a2fba26c513f28eb79f8a2126f4ef419393d0f6a5ad7acbe791502277c"
-    sha256 cellar: :any,                 sonoma:            "ea36297cb31148dec501489f673b73bd6975582c6ceab0cef2c1958c02a0bfad"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e9eb837697a4f0bbaf369811bf8a58f0598c333886438a3ed5934b163f0cb99"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "893de6dc5addc31b890f9815d24a1f4f1fa4dfc4a497132ecc12f224c205e4de"
+    manifest_sha256 "014da6b684341f6d8ca29a66c068a027abf196a77c579cb7f669f9369235c55c"
+    sha256 cellar: :any, arm64_golden_gate: "737c960136f30c83e10835df16503ee9b632d325d4b698a4851e3ae7ca520bf9"
+    sha256 cellar: :any, arm64_tahoe:       "09b4dd5be95240c51cc91675ed49ddf4b1eb31da95b6f6c13a4a38670ceb8610"
+    sha256 cellar: :any, arm64_sequoia:     "a5af084ef2118bb13ff008095ee1a6af9987cabd995effcd0f537e7361b9a972"
+    sha256 cellar: :any, arm64_linux:       "ec38dad8ae0a0c2aa2724cd02ac4535e15494569f90c36782a645cb7c7c6d686"
+    sha256 cellar: :any, x86_64_linux:      "862db003fb7ed2c72cccef0e6810de7271d82e64bfbfb022bc747174f12cb243"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +22,14 @@ class Libzzip < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
+  end
+
+  # Fix missing PATH_MAX declaration on Linux
+  patch do
+    url "https://github.com/gdraheim/zziplib/commit/db75ed8a61e60625226ca7cb52a851f8e5cd2fd8.patch?full_index=1"
+    sha256 "634cf1614f014421c9b9eb004fdbca9cf690040147dd19834ca121937cc3861e"
+    type :unofficial
+    resolves "https://github.com/gdraheim/zziplib/pull/201"
   end
 
   deny_network_access!
