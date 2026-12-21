@@ -1,8 +1,8 @@
 class Epinio < Formula
   desc "CLI for Epinio, the Application Development Engine for Kubernetes"
   homepage "https://epinio.io/"
-  url "https://github.com/epinio/epinio/archive/refs/tags/v1.14.4.tar.gz"
-  sha256 "0b6a5506c84077fd9fa39e812e171622a2273beea3af9d1b693cb4247646a1b6"
+  url "https://github.com/epinio/epinio/archive/refs/tags/v1.14.5.tar.gz"
+  sha256 "3b5e9b1cae181d6c885dd636ac69bc0badf2f9f7cee9bb5602a98a5996c6f422"
   license "Apache-2.0"
 
   # Upstream creates a stable version tag ahead of release but a version isn't
