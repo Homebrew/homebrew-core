@@ -1,8 +1,8 @@
 class HopenpgpTools < Formula
   desc "Command-line tools for OpenPGP-related operations"
   homepage "https://hackage.haskell.org/package/hopenpgp-tools"
-  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.6/hopenpgp-tools-0.26.6.tar.gz"
-  sha256 "4e2e14949f88eab8bc61e84d21a471b2d6a0021fb03e9abb3315a00ed80cd46d"
+  url "https://hackage.haskell.org/package/hopenpgp-tools-0.26.7/hopenpgp-tools-0.26.7.tar.gz"
+  sha256 "652197822f9ad53d4745c777753107e3982df275592a31a884afdb5fa10a5380"
   license "AGPL-3.0-or-later"
   head "https://salsa.debian.org/clint/hOpenPGP.git", branch: "main"
 
@@ -22,6 +22,7 @@ class HopenpgpTools < Formula
   depends_on "libyaml"
   depends_on "nettle"
 
+  uses_from_macos "bzip2"
   uses_from_macos "libffi"
 
   on_linux do
