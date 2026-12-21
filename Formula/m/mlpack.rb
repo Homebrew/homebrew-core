@@ -12,14 +12,12 @@ class Mlpack < Formula
   end
 
   bottle do
-    manifest_sha256 "cd0de587a28d674d51a2610dda54c022b567a4cf0cfc9faddf3c1b012c1b60bf"
-    sha256 cellar: :any, arm64_golden_gate: "6c3692744f5ede2870da3e3ee424d3e7f892c924bfeddf516072067e60d85d73"
-    sha256 cellar: :any, arm64_tahoe:       "2e6b526883e1455de59704ca34e42e2775df5f78bd4d2e04497eb0b5cc9f420f"
-    sha256 cellar: :any, arm64_sequoia:     "75c24e1ad876fe3a34c4c07a86cec2988c7d3d40e41b81c57f883f345cca2840"
-    sha256 cellar: :any, arm64_sonoma:      "d9cccf1f37ecd870e0441b8602339e0fad4fa45638f7e21c62a87618ca80ce2c"
-    sha256 cellar: :any, sonoma:            "e7c72b5ecc5ddb54eff470da1c312508a98d78a269d1b0e7c28682157c9cb00d"
-    sha256 cellar: :any, arm64_linux:       "ebae5bee89f2b4dab5fd04eb9d142922260d99967b1c64a952567b752e01056e"
-    sha256 cellar: :any, x86_64_linux:      "2750a2505f386a5dd7fd4d31247b0f3b52a4b21b57d121937dba27569e240cb2"
+    manifest_sha256 "534baaae7ea4f71dc08097beb1853cb485633729a6ed61129e21d9b9b34c3e2d"
+    sha256 cellar: :any, arm64_golden_gate: "5179e28780acb4b820ab4ea37f46e6942ec6830c71df6d3399440722af542ecf"
+    sha256 cellar: :any, arm64_tahoe:       "7d3b0626eae7186e416b73ea0b4eda294b7aeff4d03e94c2ce420bc4566f12a6"
+    sha256 cellar: :any, arm64_sequoia:     "83891a42767407cfc957ace7af37100623d723713c9144aee5f1b8b73806e4f4"
+    sha256 cellar: :any, arm64_linux:       "dfa13110bf110ca5f29104d7c795ee136a367b146f92143fe6ffdc0705dde0df"
+    sha256 cellar: :any, x86_64_linux:      "4077edea5f0a7e5688aa2930af706c5614bc4b89613c7f657c8cf7b05c0d8eaa"
   end
 
   depends_on "cmake" => :build
