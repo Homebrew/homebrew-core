@@ -1,8 +1,8 @@
 class RattlerBuild < Formula
   desc "Universal conda package builder"
   homepage "https://rattler.build"
-  url "https://github.com/prefix-dev/rattler-build/archive/refs/tags/v0.81.0.tar.gz"
-  sha256 "e4796afaeabb93094dfb990c9718ddf420f96a8c468845afcbb3dd48bba1dbc8"
+  url "https://github.com/prefix-dev/rattler-build/archive/refs/tags/v0.82.0.tar.gz"
+  sha256 "9b06f15e8ec22bc892832531ae36db344938271e9f944872bd5c7ed10c5eddb4"
   license "BSD-3-Clause"
   head "https://github.com/prefix-dev/rattler-build.git", branch: "main"
 
