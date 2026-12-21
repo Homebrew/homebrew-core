@@ -1,20 +1,20 @@
 class Textql < Formula
   desc "Execute SQL against structured text like CSV or TSV"
   homepage "https://dinedal.github.io/textql/"
-  url "https://github.com/dinedal/textql/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "7c0adbfbc918ca3d2930cdb4aeb659470b3a5a880deebb370224f85f74d85fff"
+  url "https://github.com/dinedal/textql/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "314dcb34b9845753f650efd1f4a75e8541b9698b6b16a3f30acc7e8e3bf720fd"
   license all_of: [
     "MIT",
     "BSD-3-Clause", # sqlparser/
   ]
 
   bottle do
-    manifest_sha256 "d9489e0ec7c68ec831e3ccf455c4cad77b27639650790b751417f6e92eedda1c"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4b2405670104a19de3fd26f343af78cf2b892809502c7a79b045612a80919be6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74640001cc078bcfa95c8c1f186ff23fae3d19c6ef9da5fa7fcd97355f64c385"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b4d54a1151e30d67ef51bd827d16113e77438f2a45a4ed759ca90539a256fc03"
-    sha256 cellar: :any,                 arm64_linux:       "1d6b26652430f9d51691e38213694b9e9d74f15bdd7238454a93553c9d95e134"
-    sha256 cellar: :any,                 x86_64_linux:      "518df1b24b2ce0983ac6ab81d88661167f52f932cd351ef06f571520621db85b"
+    manifest_sha256 "7d4bf29a6431a2ae31d1af0f2ce3ce6d90b6265624b157353c9d8e8cb102ef16"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "073fa954f0d8209c27632cfef5f837c4bb92520b0be8c33ce304680865cd6f5e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "91ac651449c669ec2d5d34e1115b3df98e2842e199db7cdda90bdd8873f7dbfd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2de4e66d586a8d8bce8c93a5b465597efc70a2cd37a98403a87677ab15de2234"
+    sha256 cellar: :any,                 arm64_linux:       "0137fbf343657d70e5f9875dd50d41452d101711973c1c0d5dff7a9a9df2d19b"
+    sha256 cellar: :any,                 x86_64_linux:      "6f16c4e80a48e200bf55ac7044d721d171cb85d1106a1e7c961c13ab7e219c06"
   end
 
   depends_on "go" => :build
