@@ -1,18 +1,18 @@
 class Pyscn < Formula
   desc "Intelligent Python Code Quality Analyzer"
   homepage "https://ludo-technologies.github.io/pyscn/"
-  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.33.4.tar.gz"
-  sha256 "b569349a89f5e120e3608b6dbe05e24b335367aa383e191d3a73f01e33aabd8e"
+  url "https://github.com/ludo-technologies/pyscn/archive/refs/tags/v1.34.0.tar.gz"
+  sha256 "114ff77ba9d628adc1fc2dd7b8d3521b2363d0c9cf8a405a6519a87193160e4b"
   license "MIT"
   head "https://github.com/ludo-technologies/pyscn.git", branch: "main"
 
   bottle do
-    manifest_sha256 "88a1f40847d881fb7f0d2203ff81228dabe51e87943261507c7bd82d9312bdb6"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4df74ab4c3b4bc8e3d839ac1c4081095c68748f992c5495487f8cdde42970c70"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6795f6913c9cf4ea9c5a0436ad7a889a81efb1a287fe0c01374fcc82bd0d5b38"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cc75fb5fdc3a6f9244690900abaef15295add3d907ac611629240a2fed6483ef"
-    sha256 cellar: :any,                 arm64_linux:       "d86116af422177cab40cd28be7d2e40dfa69f53dcfa38dd7245d5845d6ea2861"
-    sha256 cellar: :any,                 x86_64_linux:      "cfff48f29c97ccc91ac6cda83c5f435f6de4a2d2e72c9d6820b29a00b8c193a3"
+    manifest_sha256 "60bb380156a9907f81c35aa5d4713e385629772dc57056a77af13ad2fffdfd29"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6ca6da4e89f96c8678648d8abbabae060dfb30dd730cbd23353009fe20ae9cd7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "28ede7f3855b4185e7363f52774e8f66b54e6a9678fd0058fc865cc495e98341"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "08bb82324bffcd171be5d7a36a6fbed5cde1b6fa6f82e8e3e658acb1e7a4c8e6"
+    sha256 cellar: :any,                 arm64_linux:       "52e3497382c4689b685b44912da26b043f5746d351c785116284bd327f234bc7"
+    sha256 cellar: :any,                 x86_64_linux:      "78031f5fff98aa71bece62979e58219211cf836b5e71bec78db05da44aa5a501"
   end
 
   depends_on "go" => :build
