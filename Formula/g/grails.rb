@@ -11,8 +11,8 @@ class Grails < Formula
   end
 
   bottle do
-    manifest_sha256 "7b675631412e4aa4fd34f2106e86d2555540dc97f740b6d98bfda6017a3cd4b3"
-    sha256 cellar: :any_skip_relocation, all: "0d5a2d4394fcedda080c6c01ad0febe416da88e572bba856215d03dd828b90f3"
+    manifest_sha256 "b737c2f403d3b406f177e55598847987a7e3c2d1a876b6f0f99a5577ea9f274e"
+    sha256 cellar: :any_skip_relocation, all: "cc5c84dec74bbbe69f82d7cbe745ba3a045a370d3cb34fb86696e65f62d516b7"
   end
 
   depends_on "openjdk@21"
