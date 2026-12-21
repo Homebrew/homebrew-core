@@ -1,8 +1,8 @@
 class Simde < Formula
   desc "Implementations of SIMD intrinsics for systems which don't natively support them"
   homepage "https://simd-everywhere.github.io/blog/"
-  url "https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "ed2a3268658f2f2a9b5367628a85ccd4cf9516460ed8604eed369653d49b25fb"
+  url "https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.4.tar.gz"
+  sha256 "922bd25ef695f5e518418170c9b91f14255eee9216447d63bc2bb61d92d39cd0"
   license "MIT"
   compatibility_version 1
   head "https://github.com/simd-everywhere/simde.git", branch: "master"
