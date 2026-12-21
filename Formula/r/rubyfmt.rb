@@ -1,8 +1,8 @@
 class Rubyfmt < Formula
   desc "Ruby autoformatter"
   homepage "https://forge.external.talenet.org/fable/rubyfmt"
-  url "https://forge.external.talenet.org/fable/rubyfmt/archive/v0.15.0.tar.gz"
-  sha256 "461bd404269e319966d92f0d4e11d93430e0ca2175f61551263e958bac50659d"
+  url "https://forge.external.talenet.org/fable/rubyfmt/archive/v1.0.0.tar.gz"
+  sha256 "a8855aa0617aca6bf0ff4790defc9a37a2285cae39e1d5a5bcec6e06ec5ad51e"
   license "MIT"
   head "https://forge.external.talenet.org/fable/rubyfmt.git", branch: "trunk"
 
