@@ -1,10 +1,21 @@
 class Mq < Formula
   desc "Jq-like command-line tool for markdown processing"
   homepage "https://mqlang.org/"
-  url "https://github.com/harehare/mq/archive/refs/tags/v0.11.1.tar.gz"
-  sha256 "30771a06bf63b89673c7e4c7dc2f6a9e57957ec450698f80d21a08d8c6a3ab79"
   license "MIT"
   head "https://github.com/harehare/mq.git", branch: "main"
+
+  stable do
+    url "https://github.com/harehare/mq/archive/refs/tags/v0.12.0.tar.gz"
+    sha256 "35c0fcbc7115fabb9f04fb80eb04fd40027e7a6b16aa49c77e0d94caca65a55f"
+
+    # Update `Cargo.lock` file
+    patch do
+      url "https://github.com/harehare/mq/commit/0d7114b051c33e6126a685a188f465c3fb9d21c2.patch?full_index=1"
+      sha256 "70a51126b53378896716041f09c866204e2bd9dbdbd3e1070e5340a17cf4b866"
+      type :backport
+      resolves "https://github.com/harehare/mq/pull/3282"
+    end
+  end
 
   bottle do
     manifest_sha256 "84c053f1a9f0caa16daf547d69a902aa6c5054b9f86c571d847fabf949a7b51c"
