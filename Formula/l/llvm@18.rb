@@ -243,7 +243,7 @@ class LlvmAT18 < Formula
   def caveats
     on_macos do
       <<~EOS
-        To use the bundled libc++ please add the following LDFLAGS:
+        If your project requires LLVM's bundled libc++, set:
           LDFLAGS="-L#{opt_lib}/c++ -L#{opt_lib} -lunwind"
       EOS
     end
