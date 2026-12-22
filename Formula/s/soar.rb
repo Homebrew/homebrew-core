@@ -12,9 +12,9 @@ class Soar < Formula
   end
 
   bottle do
-    manifest_sha256 "d4f325e3d00f4c00b1e8603ac61f11e5dba1fef071ce0e216c92707543a94ea7"
-    sha256 cellar: :any, arm64_linux:  "64b3c32b9b247e519fee4f82ebb2efa2cd19aec3df357387fa3dfaa35f21fe12"
-    sha256 cellar: :any, x86_64_linux: "a8fedf33318b607041338f0494f3bc678d7a1d79d8d90cc10a2c10c8a989e682"
+    manifest_sha256 "809cb6978f753692f70f84a73388e98583d35f14b8f770e19b2ba4ee28d0f151"
+    sha256 cellar: :any, arm64_linux:  "8094dd1cd0b1940e508c7d333e7f72f675c65d2888894fa2f36acfe2611bd8c3"
+    sha256 cellar: :any, x86_64_linux: "a6ae3e3e0beb6b98d47bda29591581d2b93814eac6fecac44a122ba9a9c22d2e"
   end
 
   depends_on "rust" => :build
