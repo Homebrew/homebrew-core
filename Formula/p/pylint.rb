@@ -3,25 +3,25 @@ class Pylint < Formula
 
   desc "It's not just a linter that annoys you!"
   homepage "https://pylint.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/30/5e/5a1e8c476c1a5905cbd7bc19057e1e21bab8d24dc3e6379538ad77351728/pylint-4.2.0.tar.gz"
-  sha256 "6549f5534b6236aaa0848657a049b1a87cf95613f2bc7927aeb8301f744307d2"
+  url "https://files.pythonhosted.org/packages/a4/9c/9514cdeb4390fc6b7a681117a6bf31b8ea45b6fe5a44c99d5c46e72dc9ee/pylint-4.2.1.tar.gz"
+  sha256 "a3ef6a6e0d8028dcc89ca7226e4e52dafd3d1c9fd713142be9e8aeaa1e54bd0f"
   license "GPL-2.0-or-later"
 
   bottle do
-    manifest_sha256 "fcaf6b0d75508be4464a52587c3c79362e756eb93a8d21693d6794c2d8ab4a58"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "03ea32bbbe1c2bc37135342fb0d8f1e2fd7169d6d5cc187cbb4c27f61cdf3a02"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "03ea32bbbe1c2bc37135342fb0d8f1e2fd7169d6d5cc187cbb4c27f61cdf3a02"
+    manifest_sha256 "2c67f94ca1dc0fe3e90a968f0e95f96da833de392d891f29941d556608b61769"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fe4487e396538b9138cb0f49935239a7d2f4b6c9f22a52c46fda1967b056067e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fe4487e396538b9138cb0f49935239a7d2f4b6c9f22a52c46fda1967b056067e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe4487e396538b9138cb0f49935239a7d2f4b6c9f22a52c46fda1967b056067e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "230c78e4e9c4f4c176717a6d67f6ab17e5a591b6be3186eb7edfbe84a3257291"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "230c78e4e9c4f4c176717a6d67f6ab17e5a591b6be3186eb7edfbe84a3257291"
   end
 
   depends_on "rust" => :build # for `isort`
   depends_on "python@3.15"
 
   resource "astroid" do
-    url "https://files.pythonhosted.org/packages/81/eb/733b277584a6b87059e42b97891eb34a5c347589cddd010636231ac6a5a4/astroid-4.4.1.tar.gz"
-    sha256 "952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b"
+    url "https://files.pythonhosted.org/packages/29/c5/305d7512148b4d40b012a34edd6d448e27532bc2070d206ef0d1b503b574/astroid-4.4.2.tar.gz"
+    sha256 "9766f4ee4294b678dc73455546fc9a6ee403d711629a7a324dd77d61fef12dbe"
   end
 
   resource "dill" do
@@ -45,8 +45,8 @@ class Pylint < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
-    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "tomlkit" do
