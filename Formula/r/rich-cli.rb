@@ -9,9 +9,8 @@ class RichCli < Formula
   revision 7
 
   bottle do
-    rebuild 1
-    manifest_sha256 "597306567aee5a18e8c31c58e464a47d92f2ee53ea2fa7a5055800ab8e12da7e"
-    sha256 cellar: :any_skip_relocation, all: "3a369b9982741fb5cc3479091004ec62767e434a9ade7b118cf58c10fc2b18ca"
+    manifest_sha256 "cff6d85bfe4189d4e0e39bfbccdcbcffe04597df0cbd96d4aca86611b5b167aa"
+    sha256 cellar: :any_skip_relocation, all: "ba7880759d49060d020453c7a02d54136a62bb5c225fb16b12b39728b7163c57"
   end
 
   depends_on "certifi" => :no_linkage
