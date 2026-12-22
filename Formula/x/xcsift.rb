@@ -1,8 +1,8 @@
 class Xcsift < Formula
   desc "Swift tool to parse xcodebuild output for coding agents"
   homepage "https://ldomaradzki.github.io/xcsift/"
-  url "https://github.com/ldomaradzki/xcsift/archive/refs/tags/v1.7.6.tar.gz"
-  sha256 "6002ea03adbcff1e002766455925aa34c6fd196864118b5f7d4923615feed981"
+  url "https://github.com/ldomaradzki/xcsift/archive/refs/tags/v1.7.7.tar.gz"
+  sha256 "c16b65f5d0436f59e0e8f4689c0b4ab57a6aa67b041f9a55eae0b97817e4a2e3"
   license "MIT"
   head "https://github.com/ldomaradzki/xcsift.git", branch: "master"
 
@@ -30,7 +30,10 @@ class Xcsift < Formula
   def install
     inreplace "Sources/xcsift/main.swift", "VERSION_PLACEHOLDER", version.to_s
 
-    system "swift", "build", *std_swift_args
+    # Swift Build bypasses our compiler and linker shims, so use the native build system.
+    args = %w[--build-system native --static-swift-stdlib -Xswiftc -use-ld=ld] if OS.linux?
+
+    system "swift", "build", *args, *std_swift_args
     bin.install ".build/release/xcsift"
   end
 
