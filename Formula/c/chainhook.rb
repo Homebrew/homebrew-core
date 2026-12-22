@@ -31,6 +31,8 @@ class Chainhook < Formula
 
   uses_from_macos "llvm" => :build # for libclang
 
+  allow_network_access! :build
+
   def install
     features = ["cli", "debug"]
     system "cargo", "install", "--no-default-features", *std_cargo_args(path: "components/chainhook-cli", features:)
