@@ -10,12 +10,12 @@ class MetaPackageManager < Formula
   head "https://github.com/kdeldycke/meta-package-manager.git", branch: "main"
 
   bottle do
-    manifest_sha256 "dcfa3c8bd052a9998e0f2ae7795f5965281d155460616f09b5c66651d834bd4b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fae1b4b20e8a6ca050c64525581a9fffa37021169f8409eadb86df67244ae2f6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "506d15294a10a37f617769d694f34bfd9a740f1f538c645dcef511ad9745076e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "63f13b304a667680d33861daf9f10776d23a60bb9415ab0ca39a1a9b0288d98d"
-    sha256 cellar: :any,                 arm64_linux:       "e6de853f890fcb673df90ac6d0f13bb8d9c1b42c28d166f3c2639d10943e3616"
-    sha256 cellar: :any,                 x86_64_linux:      "d7e24e85d7ee2fe6750ee043fb6dda20fca62332a9eb2cfae6b6013e72861bc1"
+    manifest_sha256 "0babc263a35795ef5c198ffefaf61a4a9decc55e86e261737606bf091cf8d804"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d3a07021a6376fc25a92a1259d54afca5d9eed2f75d3478aa1646b0d48b507f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3fbe1edbcf1f0d4ba04e44fd0da28ff56af47cc8f0990adbab144a334e684d9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "68d55d7a1c2eb4f3ca40f09d4f0f00e43e0a875c12145ff25c1d155444850031"
+    sha256 cellar: :any,                 arm64_linux:       "33d5bb3b2b51d7c608ea84c3cd66c5c3c29a68ae51df7e3100b5db2a7592d88d"
+    sha256 cellar: :any,                 x86_64_linux:      "6e0749d02f89b3636afb40d1c39d2f0c841b621a79520641f36684b87aefb3d7"
   end
 
   depends_on "rust" => :build
