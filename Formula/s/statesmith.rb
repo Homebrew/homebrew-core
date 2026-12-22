@@ -23,10 +23,16 @@ class Statesmith < Formula
 
   depends_on "dotnet@9"
 
+  deny_network_access!
+
+  def fetch
+    system "dotnet", "restore", "src/StateSmith.Cli", "--use-current-runtime"
+  end
+
   def install
     dotnet = Formula["dotnet@9"]
     args = %W[
-      -c Release
+      --configuration Release
       --framework net#{dotnet.version.major_minor}
       --output #{libexec}
       --no-self-contained
