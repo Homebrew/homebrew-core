@@ -1,8 +1,8 @@
 class Ratify < Formula
   desc "Artifact Ratification Framework"
   homepage "https://ratify.dev"
-  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.9.tar.gz"
-  sha256 "d899555e0961d92a656921b6387dd9f928cab179c95f2c68359f5067c46dfb55"
+  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.10.tar.gz"
+  sha256 "8906f61e40f685519f07a188b6f1b1f91bf6d40685f5826438be6af40f6c047b"
   license "Apache-2.0"
   head "https://github.com/notaryproject/ratify.git", branch: "main"
 
