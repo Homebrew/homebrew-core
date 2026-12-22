@@ -12,8 +12,8 @@ class Mysqltuner < Formula
   end
 
   bottle do
-    manifest_sha256 "8bf2a63d85b52e76a8fbf2f88fb5e6eb27fce47e0bb7330133249cdc56c095b8"
-    sha256 cellar: :any_skip_relocation, all: "2a13257351682b1d2f1aafab11fbf070804786fd68e0a9634c1cdffcb702a784"
+    manifest_sha256 "4a7c0088cece55e610e563613212a233601efa7f7d9df7b6e8c230b364ac8f76"
+    sha256 cellar: :any_skip_relocation, all: "fa53e1ed35aa6d7bdbb78ed041d18f357443c4b2d4ffdd785aba830a856317a8"
   end
 
   deny_network_access!
