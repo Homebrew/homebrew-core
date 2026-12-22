@@ -1,18 +1,18 @@
 class Ppsspp < Formula
   desc "PlayStation Portable emulator"
   homepage "https://ppsspp.org/"
-  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/ppsspp-2.0.1.tar.xz"
-  sha256 "a06ddc7820e0a411bfd55eef87a2a9d5508a1d01aec70b4825e361fc87b0e196"
+  url "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/ppsspp-2.0.2.tar.xz"
+  sha256 "e3d26045861453796908c3319fef7e2ffd55ebe8af269b8dfc903f1206849462"
   license all_of: ["GPL-2.0-or-later", "BSD-3-Clause"]
   head "https://github.com/hrydgard/ppsspp.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c0a86baa4f29db8f156f3934d7d3f31d6db89192961088816c3255d3c9b769e2"
-    sha256 arm64_golden_gate: "bbc7494317c71c511319ac0c7dcc8a7dff851b9384852158b077b7686f14a3f6"
-    sha256 arm64_tahoe:       "b02111d483e6a717c7e00b190e362e05b090ce4cdc7d34e669ae44526d794729"
-    sha256 arm64_sequoia:     "16061f83dd470503e61201ae7707307515cffde0678e5b612f3599274ea601e1"
-    sha256 arm64_linux:       "5dbb9058d120f8e47fea6bb1b739cb185bf0fc42e5d4d5e3fd72f76a0ecd5965"
-    sha256 x86_64_linux:      "c9a6f1d8283a11cd0dce61e5e5e95090fa3bcdc6078d2e1a5024423881887176"
+    manifest_sha256 "bb96eedcdb35ec8e61ff0243f2570a6eefe7e36ac8dc030c92f9175034b35d7a"
+    sha256 arm64_golden_gate: "1f6d35227e2ede99dc283545718f82dc632a2cbeb948099f9e19cbb9e6fafabe"
+    sha256 arm64_tahoe:       "c93bc9d7c6788626daaa80b396a2e2b7fc1c18196ee5cfa7ac979c632e7fdae1"
+    sha256 arm64_sequoia:     "bf7e5f10b963883c53109a9aad33f962bdccec845116736c919ecca83c152052"
+    sha256 arm64_linux:       "f7aa114c1acfbc3749d95b57cfb95011c419caffeb6ad127947f6292b7ee7da8"
+    sha256 x86_64_linux:      "5f1eb9dc5ea7228c5303d93a7f70fda6c0f2ca81b5cadcb1266f0d5469c65068"
   end
 
   depends_on "cmake" => :build
