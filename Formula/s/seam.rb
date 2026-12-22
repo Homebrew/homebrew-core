@@ -16,12 +16,17 @@ class Seam < Formula
 
   depends_on "node"
 
-  def install
+  deny_network_access!
+
+  def fetch
     # Optional dependencies include `@anthropic-ai` packages
     # which uses proprietary license.
-    (libexec/"seam").install buildpath.children
+    system "npm", "install", "--omit=optional", "--omit=dev", "--legacy-peer-deps", *std_npm_args(prefix: false)
+  end
+
+  def install
+    (libexec/"seam").install Dir["*"] # exclude .brew_home
     cd libexec/"seam" do
-      system "npm", "install", "--omit=optional", "--omit=dev", "--legacy-peer-deps", *std_npm_args(prefix: false)
       with_env(npm_config_prefix: libexec) do
         system "npm", "link"
       end
