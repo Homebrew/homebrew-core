@@ -1,18 +1,18 @@
 class Flex < Formula
   desc "Fast Lexical Analyzer, generates Scanners (tokenizers)"
   homepage "https://github.com/westes/flex"
-  url "https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz"
-  sha256 "d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b"
+  url "https://github.com/westes/flex/releases/download/v2.7.25/flex-2.7.25.tar.gz"
+  sha256 "9129cc37c086f87de7b25138bb098180d5cdc77bc66a9230b39f8028ee82734e"
   license "BSD-2-Clause"
   compatibility_version 2
 
   bottle do
-    manifest_sha256 "807fcb4b63a648137c6ce02c32a3997e18944038d3a3d3da8378eb53ca913dd8"
-    sha256 cellar: :any, arm64_golden_gate: "dfedeafae99feaeac1340957246e559a9c6171deaa51aa9e39b9613d9f77fabd"
-    sha256 cellar: :any, arm64_tahoe:       "0ef6551eb0a10743274b560837d986dc0eac31d21744b31f8f32b46d970d8005"
-    sha256 cellar: :any, arm64_sequoia:     "ae25eb9af0593a13018f243bb5b39ca8fa9ba9171900d23ec703d40d139b493d"
-    sha256               arm64_linux:       "b6d38f1f1a87bcabbb4443cf84d64c13cd0d39a98ccca3a50f5a9abc1b0763c0"
-    sha256               x86_64_linux:      "e2d874a35276bbb1081ec8527bdfdfff229b3b2a0e508d07b1082536ef14133a"
+    manifest_sha256 "5d353399270627e34515d1fabfd809a774c81e65e2eac860dbcceaed8ccf7cdd"
+    sha256 cellar: :any, arm64_golden_gate: "e776aeb3b1949c3d416f13beba3867db6109d85672fcd368758a151e38f1e4ce"
+    sha256 cellar: :any, arm64_tahoe:       "6d07fbba43b955a9b5acaf97ef8ac165ca56e240ff8c3074d2082d96bc64ba0c"
+    sha256 cellar: :any, arm64_sequoia:     "843a80c93a7c3a4c8156938827f357466d30717660360672e81911981ce4eec2"
+    sha256               arm64_linux:       "10b5684bb33c170d7c23942a09c5f4e91a6f393cc506a491c8853246c1fa9d77"
+    sha256               x86_64_linux:      "14a84e377c4d79a62130f8e1f93bc6e23108c6c48fe8bb18f4b9707e10ff84c3"
   end
 
   head do
