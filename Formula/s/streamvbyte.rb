@@ -7,12 +7,12 @@ class Streamvbyte < Formula
   head "https://github.com/fast-pack/streamvbyte.git", branch: "master"
 
   bottle do
-    manifest_sha256 "824cbdd590d6bd42d0716d4fbf48590bc4709ea3c03b8f617c9b6328c3ba6cdf"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "df8e725ff1fd3eca60ed59a27246a099ce0baf316a7a86fc82f10bf4b073bf49"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "482ec99b8fc6f9d8ca00c47a99a3e4386d8b42af5befaf4f3866121816b471cf"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "7b9176d7b1e41c9ced2c7a80e0a24f32b3413dc5878f46bf77f8774451c9d755"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "ebc016bdac50b42b25cab6ec7ee39fb18f822d4fed4d9897206045c867d604df"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "437082ce3385b0f2352d8fdb8d568c15aef9056a7400b15bddeff2b704e11433"
+    manifest_sha256 "22406f1de15d4e8908e330465f212e57c3902dca5b61f7e04ec8219663e61d75"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d82f9bb4a94514a6b6171541ff50f6812c381311c1355cce13149b22286e773"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "72575414f7b633e7125c2b8a00ad697c7baf746432b4c8c04ffe7afa895f8ec1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fbaa60b88f02b8744627a67aceeeeb5ceef83490a3f640d7228ef9e89fd8aa6d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "30bd4d558e1e5f72f757361590736d0a2a1f65a922d0c85828fa7534352fb2cd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "0103483211c1f6a7469a94d8ee2de750de64e8d2b84a2c5ff3dc2ef7f711da40"
   end
 
   depends_on "cmake" => :build
