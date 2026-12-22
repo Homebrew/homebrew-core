@@ -1,8 +1,8 @@
 class Asimov < Formula
   desc "Automatically exclude development dependencies from Time Machine backups"
   homepage "https://github.com/AsimovMac/asimov"
-  url "https://github.com/AsimovMac/asimov/archive/refs/tags/v0.12.0.tar.gz"
-  sha256 "1bd90fbf33d5e72bf578be3959c3a9e3cfb36951e364572d5f9f607889da86db"
+  url "https://github.com/AsimovMac/asimov/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "a5dc0753523fa02f27c6e48e795e4560aa7e2d55eba365257998a8192a2032aa"
   license "MIT"
   head "https://github.com/AsimovMac/asimov.git", branch: "main"
 
