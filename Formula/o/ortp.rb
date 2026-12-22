@@ -7,12 +7,12 @@ class Ortp < Formula
   head "https://gitlab.linphone.org/BC/public/linphone-sdk.git", branch: "master"
 
   bottle do
-    manifest_sha256 "cfec8ac87cf35b3d5985190ea1fb6a988cf8d6668dc6f0deeca19f061d2b0a84"
-    sha256 cellar: :any, arm64_golden_gate: "cb564e8765efbfd71f8efcdfc8f2358e11b787de47af8e4a1193cf611ebd1dda"
-    sha256 cellar: :any, arm64_tahoe:       "97f0e8acb0b1eb1f57b250bdb42c45ad92613fbbf32b9c20d085da9016c09296"
-    sha256 cellar: :any, arm64_sequoia:     "72127aaa79819cd81b765cd25dc13d9f898b61ec97baf059f90dfdee800f7d68"
-    sha256 cellar: :any, arm64_linux:       "3dc23b737bc30a92f8980848f890cdb1da03d16c4986d0864223c8d76cf6b5b1"
-    sha256 cellar: :any, x86_64_linux:      "4bcb355fc20a5552289a2b89c4b5b4212b4cf12e50f18e213d7e87e3fd14b16c"
+    manifest_sha256 "a58fd9916bf50e42894c8b87e1a131027ee7f2e3d11be70b360ec86bb845ffd8"
+    sha256 cellar: :any, arm64_golden_gate: "cdc56becbaa986e1454d38c344d97568daa8b73fc085238c7507eb5a99cbb4c7"
+    sha256 cellar: :any, arm64_tahoe:       "45b67714b0520c10eb833b4936f660e885e9b47a29a32b1216f961c4211b85a1"
+    sha256 cellar: :any, arm64_sequoia:     "b0e7bf177c4728b53d7144edb1d8c3aa26d9d6ee37adeba072100a58d1dd1090"
+    sha256 cellar: :any, arm64_linux:       "30a5131051ad9534581e5a6dc12bddfb622682f76d86d0410a3da2a4bef8889f"
+    sha256 cellar: :any, x86_64_linux:      "54810535538b3f6f6ba88cef1c25ee9b70a62a2029966a8114d88c2414b14b3b"
   end
 
   depends_on "cmake" => :build
