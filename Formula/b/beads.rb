@@ -8,12 +8,12 @@ class Beads < Formula
   head "https://github.com/gastownhall/beads.git", branch: "main"
 
   bottle do
-    manifest_sha256 "99997e5997f92e90ef32969958ae9ba8235f4700476c6f71de99312ae93e6c15"
-    sha256 cellar: :any, arm64_golden_gate: "3a129f35a45d3cfa8ee179d65b5e8393de63b9d5f1b28ee699100ca60c9d23d1"
-    sha256 cellar: :any, arm64_tahoe:       "52b29eea48b4f1bf46d38ae96216ed67da753af982f556e8e054bcfdc60cc333"
-    sha256 cellar: :any, arm64_sequoia:     "844e94e8286b929b3d1e0b783a451c9ec6cc0391291b0a25dae25dbc3a22b218"
-    sha256 cellar: :any, arm64_linux:       "ea7d4790cf3c5431b74c692b436fa721028b6dcd50aa9fea173e6a7c68f8b15c"
-    sha256 cellar: :any, x86_64_linux:      "3976de5a5a3a0750dc2685db036187f3c4d6896da2c8f628d3bb462896ac326b"
+    manifest_sha256 "d44b730f9c9b4f48f9d712a383148e707891bc1e84712125c72372be0f15518e"
+    sha256 cellar: :any, arm64_golden_gate: "cff65b3ab45c8816aacb98eb6be15653e911256a4850a05147a3afbb35a89372"
+    sha256 cellar: :any, arm64_tahoe:       "6a4357ec17fb72a5d8b72b973b0bb18deb7fd6f55774e2dff35f525d76f3619b"
+    sha256 cellar: :any, arm64_sequoia:     "42ba2cc2a9915e6d586b512c1b2711a2e849aed38c056d678ef7c280ca222725"
+    sha256 cellar: :any, arm64_linux:       "4193d66667ebe1ffd79703b97d3ea926cdd5c8890da290d8a2f219822b1757ca"
+    sha256 cellar: :any, x86_64_linux:      "5d9a78757f212455913028d075be11bec466caf0f24e68391f27132ad46a3fb3"
   end
 
   depends_on "go" => :build
