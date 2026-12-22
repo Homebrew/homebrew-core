@@ -4,6 +4,7 @@ class Weave < Formula
   url "https://github.com/Ataraxy-Labs/weave/archive/refs/tags/v0.7.1.tar.gz"
   sha256 "2c3c913b1b2ae8c2c90ec152211a5818828714f142436c32df6b21391ad9cc35"
   license any_of: ["MIT", "Apache-2.0"]
+  revision 1
   head "https://github.com/Ataraxy-Labs/weave.git", branch: "main"
 
   bottle do
