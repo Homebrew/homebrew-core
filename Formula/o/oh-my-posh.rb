@@ -1,8 +1,8 @@
 class OhMyPosh < Formula
   desc "Prompt theme engine for any shell"
   homepage "https://ohmyposh.dev"
-  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.4.3.tar.gz"
-  sha256 "7622e59ca5b65b2be737ad299f5ae80c8280abde3256d0a38d5e455c8a9b7696"
+  url "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v33.4.4.tar.gz"
+  sha256 "7b1d1d32d0813a8f5dbd53aac584b9aac153bc06cf53c927ce6d7410174d3646"
   license "MIT"
   head "https://github.com/JanDeDobbeleer/oh-my-posh.git", branch: "main"
 
