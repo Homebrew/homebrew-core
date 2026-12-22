@@ -3,18 +3,18 @@ class Badkeys < Formula
 
   desc "Tool to find common vulnerabilities in cryptographic public keys"
   homepage "https://badkeys.info"
-  url "https://files.pythonhosted.org/packages/c2/f4/9f1228fda2600578a74f15df33f9a96e40ee30425450e7596f324337b1cc/badkeys-0.0.23.tar.gz"
-  sha256 "fc0592e40820572a7130261f2e113ad48067300cae1eae86e09328b80e8be13e"
+  url "https://files.pythonhosted.org/packages/88/05/20473adb8dddf078263f44d9763abea75dfe205cdacacb8331bbe6122223/badkeys-0.0.24.tar.gz"
+  sha256 "f70301a9cfab14dac77531f69b588027335696db569dbcb2b69eea1173dde65b"
   license "MIT"
   head "https://github.com/badkeys/badkeys.git", branch: "main"
 
   bottle do
-    manifest_sha256 "c18c414fcfcd78e97a784ff6808140faa8e0be3c4ad05e71b46e52e54cb2173e"
-    sha256 cellar: :any, arm64_golden_gate: "afa0d4588cd38f661194e7e51734a0eada76843328c498db749ce4881106f786"
-    sha256 cellar: :any, arm64_tahoe:       "5a0eb5dcb1a83c08a8c26f33255ac642401dd7050bfcdfc646a0303fc2413b09"
-    sha256 cellar: :any, arm64_sequoia:     "2c24bc91d34b49433185ccec389134cd83d23c86bffe50584a780945df1b67ab"
-    sha256 cellar: :any, arm64_linux:       "c07ab3b12f0d91d56efda260c06252f4430d058f7eaf0cbd59f88e2f05c34ee5"
-    sha256 cellar: :any, x86_64_linux:      "7ff82abc876766664fd847fcd9553b211c5a9062ff43489014ca870caa98d5e1"
+    manifest_sha256 "8ceae200245bbfb470dc95b34a0c9339c1e927f21d9a60c5bda122cbbc7631e0"
+    sha256 cellar: :any, arm64_golden_gate: "910d660a25c605eced5f6416148e3ec94b5b4e0fa885e265c3a36301c1a785b6"
+    sha256 cellar: :any, arm64_tahoe:       "c8018e1bc0a298cc8ea6ed10f07503079686b1a8e4f47a99ecb2baf8027c77a0"
+    sha256 cellar: :any, arm64_sequoia:     "7b6c7604300f8010430c938fa34cb8cf88d7b9054362c25e894227ba8ed28df3"
+    sha256 cellar: :any, arm64_linux:       "9d2eb6bdb71a565ad11903ef1da9c92651cd127744a4f4dcaf4c6d38f0169bd8"
+    sha256 cellar: :any, x86_64_linux:      "4f56e7a8e3c45b164efd9fd4e86657655b512e7891682af2598e722de26b2dfd"
   end
 
   depends_on "cryptography" => :no_linkage
