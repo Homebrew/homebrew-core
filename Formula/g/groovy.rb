@@ -1,8 +1,8 @@
 class Groovy < Formula
   desc "Java-based scripting language"
   homepage "https://www.groovy-lang.org/"
-  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.1.zip"
-  sha256 "aa04f3eded7761171c2d4260d352bd72ce742b2b6aa3284e5d531e5355ede881"
+  url "https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.2.zip"
+  sha256 "b8556abcdd2b9b397b0ae66ca60a9d6ef4ff8002b62dce4d6083964f29005ad2"
   license "Apache-2.0"
 
   livecheck do
