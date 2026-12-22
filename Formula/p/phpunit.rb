@@ -1,8 +1,8 @@
 class Phpunit < Formula
   desc "Programmer-oriented testing framework for PHP"
   homepage "https://phpunit.de"
-  url "https://phar.phpunit.de/phpunit-13.5.4.phar"
-  sha256 "e978f66df57964888cc98c6a7734b4a4cdde7b87110f4a387603ed186c144f0b"
+  url "https://phar.phpunit.de/phpunit-13.5.5.phar"
+  sha256 "69f5fc6e83f10f9e157f052264e6d2693b27f9b9ea1e0102c27e7ea15c620cb8"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,8 +12,8 @@ class Phpunit < Formula
   end
 
   bottle do
-    manifest_sha256 "2be79119896eaf5e01b7d45c1e11a38baa4a59000a369cb2fbcff77e80530f1a"
-    sha256 cellar: :any_skip_relocation, all: "887f5b810c83f5e441e40e6c9a1cedf3366972fc706be7a903701e5ccb80a8f3"
+    manifest_sha256 "c00011e065674cff498edb144896c5bc6510a2ce39751e44b5768aae95640a0a"
+    sha256 cellar: :any_skip_relocation, all: "89a5708adab7619f712dfbc57a83c66f3b7e7281f68fbe0a4622ea5859e851f6"
   end
 
   depends_on "php" => :test
