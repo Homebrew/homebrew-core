@@ -3,18 +3,18 @@ class Commitizen < Formula
 
   desc "Defines a standard way of committing rules and communicating it"
   homepage "https://commitizen-tools.github.io/commitizen/"
-  url "https://files.pythonhosted.org/packages/91/dc/c2854b1e0fd62cae14f79ab478e8f212308508347807a9953c7f9bb56ad5/commitizen-4.20.5.tar.gz"
-  sha256 "18231276395f24feb40c76d438493cbf8e33d1dfcf2f182af5b09eb705e1fc94"
+  url "https://files.pythonhosted.org/packages/94/4a/0e8afb78ef3ad484470170d0b6c4101da822c8219cceeb685e496da827e3/commitizen-4.20.6.tar.gz"
+  sha256 "a1870eb4354ae8bce445e47dfb845be298696a766380e1b635f91c61ca0b03d7"
   license "MIT"
   head "https://github.com/commitizen-tools/commitizen.git", branch: "master"
 
   bottle do
-    manifest_sha256 "4000c55298fc0dde5fc7331da3e56e548acb569778fb4c01ff03fd7582c512a5"
-    sha256 cellar: :any, arm64_golden_gate: "6cec4ba7d94404a8ae3556f8b43afab15f64ef58bf914ac2e9b4b6fa0f7b4531"
-    sha256 cellar: :any, arm64_tahoe:       "f863b74861de64cda9049f6c25ac571cf4346746f25822fc39a6bb81c3d13af9"
-    sha256 cellar: :any, arm64_sequoia:     "2af55e90a5b8c962b6ea7e17d23bbc67aa0b03b5e431702ff6750913962adb89"
-    sha256 cellar: :any, arm64_linux:       "aeb82a6b117693550a3adc07e0d34a65a50985f4cf39931fae62117fafbefc23"
-    sha256 cellar: :any, x86_64_linux:      "8545b379aacb64efe34b070b69dc1f2def68c34f1b766c1d932daaff04126179"
+    manifest_sha256 "c66650d49ad44653046bb7c7f295de709943e00e2d6848d5423fe4c7be5bce48"
+    sha256 cellar: :any, arm64_golden_gate: "6d844014ed298a4183b840db3332a724cebb12fdd421ca95aa69179a3a7d836b"
+    sha256 cellar: :any, arm64_tahoe:       "be66297ced349887d30a2502e64790c05038754f1d62dffb5e052b361728000f"
+    sha256 cellar: :any, arm64_sequoia:     "2a90c654d7ac27561ae79ff772f842aa6bf85cb9db42e4eb42be148361e57f0e"
+    sha256 cellar: :any, arm64_linux:       "ef752bcb882c674cde7dd2a859be10fce2c304153159ec63146895450848d0ee"
+    sha256 cellar: :any, x86_64_linux:      "0c76aa36e12956fd8c5db76628ed98b6a6c2817e72e6ef78d491b6200d7d28ee"
   end
 
   depends_on "rust" => :build
