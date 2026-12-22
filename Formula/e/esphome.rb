@@ -3,8 +3,8 @@ class Esphome < Formula
 
   desc "Make creating custom firmwares for ESP32/ESP8266 super easy"
   homepage "https://esphome.io/"
-  url "https://files.pythonhosted.org/packages/d1/9d/f3b33236dcdbeb802bd7cb76f9d852387cd148223cbc316312266ff3fa6c/esphome-2026.12.1.tar.gz"
-  sha256 "11ba47e9da5a617cbc224003acb55bc4e065133851335e2ae2f4ca81c5f2d6da"
+  url "https://files.pythonhosted.org/packages/61/a1/46ce3a9503c0ad0b2c4954fed618ad5e92ea6efca62b67ee9439d2b3ac1d/esphome-2026.12.2.tar.gz"
+  sha256 "eb00d233fc189f7a878e6327e09a8d49b0d0678eba7b58f0f32794e79c0b9808"
   license "MIT"
   head "https://github.com/esphome/esphome.git", branch: "dev"
 
@@ -12,12 +12,12 @@ class Esphome < Formula
   no_autobump! because: "macOS resources cannot be updated on linux CI"
 
   bottle do
-    manifest_sha256 "65f667d90ef6bfd9fa11d2d23c2edbc382172bbdd4be8a057e66bb368baf2311"
-    sha256 cellar: :any, arm64_golden_gate: "dff61455b5182bb1d6c5784d384341969d734007dd5b17954f9cc76ce3c9f7ef"
-    sha256 cellar: :any, arm64_tahoe:       "cd19d60196e6b1a87e0c7f1f5b0525df6fab5cd6165972bc8eb45aad6a509169"
-    sha256 cellar: :any, arm64_sequoia:     "98d80f73a7a353d7168b3e0e7541ff6eb44c5117291e5ea8b189e2835b82bf68"
-    sha256 cellar: :any, arm64_linux:       "ef3f508a89282285ec9630488a4296ec1d2df05b13a95a454423c0391e02bc82"
-    sha256 cellar: :any, x86_64_linux:      "daebd87f91676794e4e4a5521cb79444ae85be0e0200537e48545a1940629ed4"
+    manifest_sha256 "1e8d4f83d43d242dfbd3d1f37d4f6caea8f8f674d73996985e0b8f58dd3bbf8d"
+    sha256 cellar: :any, arm64_golden_gate: "59b39d6ec780c0462477cd32c6e0dc5139da7857944a25cb86815f36340f83df"
+    sha256 cellar: :any, arm64_tahoe:       "65e2d1b2f1ee3ffe07651f589ab9b4bf13d17f53ce69d2c8d9cb29ec66073100"
+    sha256 cellar: :any, arm64_sequoia:     "84e5b1b9f3f6bc7319fd5b68779db81d56fb266901a376d13ae53c2eff33029a"
+    sha256 cellar: :any, arm64_linux:       "beacffdce6f5460d9326b036fcb44c95f079d45c97e9e5ca64de3d4da11bccf8"
+    sha256 cellar: :any, x86_64_linux:      "709b3cd46e2e2f494e5c570ec9ed598a64756e67ef627e40c8442d81549fb942"
   end
 
   depends_on "cmake" => :build
@@ -62,8 +62,8 @@ class Esphome < Formula
   end
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/5b/cb/cfe53c9a30fdd57bc0bf69b8b25cf3f7b136e871ea381282cf8a77c3da3d/argcomplete-3.9.1.tar.gz"
-    sha256 "d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"
+    url "https://files.pythonhosted.org/packages/81/49/ed5eda857def796df933e7f09e44af15f585408f5baa80fe0415197ff751/argcomplete-3.9.3.tar.gz"
+    sha256 "4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"
   end
 
   resource "async-interrupt" do
@@ -232,8 +232,8 @@ class Esphome < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
-    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
+    url "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz"
+    sha256 "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
   end
 
   resource "psutil" do
@@ -362,8 +362,8 @@ class Esphome < Formula
   end
 
   resource "starlette" do
-    url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-    sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+    url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+    sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
   end
 
   resource "tabulate" do
