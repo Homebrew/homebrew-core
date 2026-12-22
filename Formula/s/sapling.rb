@@ -57,6 +57,8 @@ class Sapling < Formula
     odie "Unable to pick watchman tag based on sapling patch version #{version.patch}!"
   end
 
+  deny_network_access!
+
   def install
     # Workaround to improve reproducibility as Cargo.toml uses branch for some dependencies.
     # Actual reproducible builds won't be possible without a Cargo.lock.
