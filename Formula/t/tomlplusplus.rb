@@ -1,15 +1,15 @@
 class Tomlplusplus < Formula
   desc "Header-only TOML config file parser and serializer for C++17"
   homepage "https://marzer.github.io/tomlplusplus/"
-  url "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.1.tar.gz"
-  sha256 "4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b"
+  url "https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.2.tar.gz"
+  sha256 "d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17"
   license "MIT"
   compatibility_version 2
   head "https://github.com/marzer/tomlplusplus.git", branch: "master"
 
   bottle do
-    manifest_sha256 "8a422b49ce815cdd5ee614eeedc0044113546c0ff1dd33da3db185382214eb2c"
-    sha256 cellar: :any_skip_relocation, all: "9f5ccc0fba3d61f0e6b5035e1eab6acf609296369ee4dbd2fac7d8f6795494f8"
+    manifest_sha256 "1709e7d97ce8c9a2474209f57bb5bac453195f4f7a234b3b7223d620f42569a2"
+    sha256 cellar: :any_skip_relocation, all: "5c67e9807bc3812e16a600a1c465ed1d95d5fa7c7ee36a55ed153679cd872c3d"
   end
 
   depends_on "cmake" => :build
