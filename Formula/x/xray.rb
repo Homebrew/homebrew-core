@@ -1,8 +1,8 @@
 class Xray < Formula
   desc "Platform for building proxies to bypass network restrictions"
   homepage "https://xtls.github.io/"
-  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.11.9.tar.gz"
-  sha256 "d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d"
+  url "https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.22.tar.gz"
+  sha256 "afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f"
   license all_of: ["MPL-2.0", "CC-BY-SA-4.0"]
   head "https://github.com/XTLS/Xray-core.git", branch: "main"
 
@@ -23,9 +23,9 @@ class Xray < Formula
   depends_on "go" => :build
 
   resource "geoip" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261108215333/geoip-lite.dat"
-    version "20261108215333"
-    sha256 "283119b5c7679d3cc9a750e1b6da693ecfd42e5d5036b57f0c2d0505f76e36f4"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geoip-lite.dat"
+    version "20261222001533"
+    sha256 "0e5380f9386523be10408024796895cf020c723f5983beb16776ea6db697ed6a"
 
     livecheck do
       url :url
@@ -33,9 +33,9 @@ class Xray < Formula
   end
 
   resource "geosite" do
-    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261108215333/geosite.dat"
-    version "20261108215333"
-    sha256 "daaae9760ab5e687845817967257a6e9883d42ac9c09f4b774a32bd5cb39b4d7"
+    url "https://github.com/XTLS/Xray-rules-dat/releases/download/20261222001533/geosite.dat"
+    version "20261222001533"
+    sha256 "4abb2103fb786456108124e82271ea99ca6f9dd109937f33e7181da614f295ba"
 
     livecheck do
       url :url
@@ -44,8 +44,8 @@ class Xray < Formula
 
   resource "example_config" do
     # borrow v2ray example config
-    url "https://raw.githubusercontent.com/v2fly/v2ray-core/v5.56.0/release/config/config.json"
-    sha256 "15a66415d72df4cd77fcd037121f36604db244dcfa7d45d82a0c33de065c6a87"
+    url "https://raw.githubusercontent.com/v2fly/v2ray-core/v5.57.2/release/config/config.json"
+    sha256 "53b8028f525e728e1a5ee5a58854081701779e5b6c174a345458a9ffbf8524fe"
 
     livecheck do
       url "https://github.com/v2fly/v2ray-core.git"
