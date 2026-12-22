@@ -1,8 +1,8 @@
 class Evince < Formula
   desc "GNOME document viewer"
   homepage "https://apps.gnome.org/Evince/"
-  url "https://download.gnome.org/sources/evince/48/evince-48.6.tar.xz"
-  sha256 "94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f"
+  url "https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz"
+  sha256 "a8f2a33fd417a9def45373ed2254a3129c702731115682471b457da047b6b830"
   license "GPL-2.0-or-later"
 
   bottle do
@@ -48,14 +48,6 @@ class Evince < Formula
 
   on_linux do
     depends_on "zlib-ng-compat"
-  end
-
-  # Fix test build outside glibc
-  patch do
-    url "https://gitlab.gnome.org/GNOME/evince/-/commit/ab0a03ea9cf9c1a9fcb951685fd37cd4e1a666bd.diff"
-    sha256 "33db05f7fdc361fcec1db65dff339f2dfddbbaa7d4b484e796f6b1bafab8e18a"
-    type :cherry_pick
-    resolves "https://gitlab.gnome.org/GNOME/evince/-/merge_requests/891"
   end
 
   deny_network_access!
