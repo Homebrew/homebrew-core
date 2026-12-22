@@ -10,6 +10,9 @@ class SchemaEvolutionManager < Formula
     sha256 cellar: :any_skip_relocation, all: "aa5bef1a178f5ae9ceae3131f8e92d5b7d3fc093fd1a83771864996a18dd9450"
   end
 
+  deprecate! date: "2026-12-22", because: :repo_archived
+  disable! date: "2027-12-22", because: :repo_archived
+
   uses_from_macos "ruby"
 
   deny_network_access!
