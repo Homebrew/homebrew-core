@@ -6,8 +6,8 @@ class RedoclyCli < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "8f1d26317d3a6b21c0e0481aab76d840d0332721af5285e4f366be0c138c0b71"
-    sha256 cellar: :any_skip_relocation, all: "1063c61e780e4383290c553147d1221b7dd6828601806a4a791d400b0fc46ff0"
+    manifest_sha256 "6f74af9bca4dd8cc8f89405921eb575c2d241acdb1238ed9323fbb8bb49c2f4a"
+    sha256 cellar: :any_skip_relocation, all: "20c3173e7d0fab481acbbdf11c9cf412616c9bad61fbd06cf23a9abdef7ff9dd"
   end
 
   depends_on "node"
