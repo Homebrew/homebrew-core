@@ -1,19 +1,17 @@
 class CargoChef < Formula
   desc "Cargo subcommand to speed up Rust Docker builds using Docker layer caching"
   homepage "https://github.com/LukeMathWalker/cargo-chef"
-  url "https://github.com/LukeMathWalker/cargo-chef/archive/refs/tags/v0.1.78.tar.gz"
-  sha256 "994607ada64cd0f03881996d4d07b93077ac181a7751599748ac6a0af703d869"
+  url "https://github.com/LukeMathWalker/cargo-chef/archive/refs/tags/v0.1.79.tar.gz"
+  sha256 "61096f71ddb0318a0001addd1a221ce532d7d0ae99e03aa4f817a24b42cc07e7"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "1957fd3404c24d322ad700c217eebba1675a7647da6e4ff8958a08a428f1c98b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "733168df649be3f6b3249bcca25b843a9e08e606ce93e810972a64441c0d5ab3"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0a9f15275a1f0e042bb2e6681a3ae78e4f82df0bd87bfaba50fae02505a10a69"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f844df2f951eb772b31353861d85ded4c7fc93d04af14b52db27eaf2356d2044"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "b5262f266937c870fbe412960f1b53c4c6826fe1da5ae1c72a78dd260a24d84e"
-    sha256 cellar: :any_skip_relocation, sonoma:            "53f3aed8ac4a258b4f1cb89118b33b9161ac409a08244b21c09b3f647138c244"
-    sha256 cellar: :any,                 arm64_linux:       "470374f1395537c5748ffba44d295f897e923cbf7f1964f30a1148e710598f85"
-    sha256 cellar: :any,                 x86_64_linux:      "b3329ed53ed3b59706bf4555109e1a04573871520241507867bb3ef9234f7ffe"
+    manifest_sha256 "ba3e85ca0e7f31305163b2ff64ee436d2559ebd4eccbf29e3d34e5b3cf9f3e84"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0b9fd0c86d9e86a75f7e25adf3c294592ae8b33031fa66cc9ea1a74cae9392e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d60d69361162672fdd882ecb914ef83b66e8579d637960138a5dc1c0e1ef1c3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9421647639393b73f7585ed841daa1ca2e54770e1c1eccc5684f6a82a57f9f9"
+    sha256 cellar: :any,                 arm64_linux:       "938ab91479e50f8cc57d2cd6b5d087c1c168e8fc8afb8e957c344ea1b5f39c5e"
+    sha256 cellar: :any,                 x86_64_linux:      "70526e5b421a4496242b549c94c61fcde3f9e141a8ffc356a5195b74d2fa7fcc"
   end
 
   depends_on "rust" => :build
