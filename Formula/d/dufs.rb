@@ -1,17 +1,17 @@
 class Dufs < Formula
   desc "Static file server"
   homepage "https://github.com/sigoden/dufs"
-  url "https://github.com/sigoden/dufs/archive/refs/tags/v0.47.0.tar.gz"
-  sha256 "bab9d4fa1654adc6c88523b61bb8697f575334248cf554282e1f87e2329c0569"
+  url "https://github.com/sigoden/dufs/archive/refs/tags/v0.48.0.tar.gz"
+  sha256 "c13a4df0ad3aa08929a40fc9538885694e75963fe8a84281ff0acf0fe517eafe"
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
-    manifest_sha256 "7018330aae625a643fe171df775f8018c6a26dbbb63e6394fabede5f15c84b00"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6baa9d5e40b56599699c831aa4adc697219ab735584104bfe715ffad07a7ea3c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca0fc8ecbf366d49cdfdbc5015005a9de1b209d6c57a271c86e2b08499033ad1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ecc87a1101986de063f156f6c5bfec989694ac966d82ab0cc993e8556d4eca8f"
-    sha256 cellar: :any,                 arm64_linux:       "1e9d181d9bed62aa9025d92153f2df1b1f071e452cf5868feb7f086945a6c10a"
-    sha256 cellar: :any,                 x86_64_linux:      "42511a2cd5c3ff1ee9eeacc4fd028f1ebbf76f89c638dca687efd2ff0ade7d8f"
+    manifest_sha256 "8d07a4d133b7e4c126c071866e7d59bb8e070214a33742d15d62d37593967a7e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de0c5149de51bb6b3b2f27851bbb42719b3a49c43e30dbcb34c2a7f44073fad6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cfeb35f67c722717f0176a19182a5f94414b949de6b887593d956e7d30d33069"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3dc15658eaf3a9c8ed0656c785aa03d121c6427d836d26f9383061978b3d88a4"
+    sha256 cellar: :any,                 arm64_linux:       "9037369f3f1adee1be63452fb057da0b7cd9955e2df5289f2b7d63c85cd93b24"
+    sha256 cellar: :any,                 x86_64_linux:      "c50f204abe5ce1f76e37e4ed12b3b213c1fe9b1d199d3fbd4cb2385ff9ec2a0d"
   end
 
   depends_on "rust" => :build
