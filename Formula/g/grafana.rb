@@ -1,8 +1,8 @@
 class Grafana < Formula
   desc "Gorgeous metric visualizations and dashboards for timeseries databases"
   homepage "https://grafana.com"
-  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.0.tar.gz"
-  sha256 "b1e8b23b2e5cfdc5979d122f305951803ae600c648f084f6d212461abe5d2b51"
+  url "https://github.com/grafana/grafana/archive/refs/tags/v13.4.1.tar.gz"
+  sha256 "e9c0963e8bcb7f8d1fc81b1d1f74a3d001942ffcd10a0abbfcb94ea4c99f8866"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/grafana.git", branch: "main"
 
