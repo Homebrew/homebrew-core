@@ -6,8 +6,8 @@ class ImmichCli < Formula
   license "AGPL-3.0-only"
 
   bottle do
-    manifest_sha256 "1468824cd801ba5fe3cf39f7f097447940ecc1acae41f2daec04a1657357f2cb"
-    sha256 cellar: :any_skip_relocation, all: "6b4e293b1fa1597860438e8697fd4c2b16391baba184f601c205457481247e69"
+    manifest_sha256 "725ce33dab04e5c1adf6797a9d3f24727c2b7f64ee2eb00cda06549cd47ee5f1"
+    sha256 cellar: :any_skip_relocation, all: "07cacf1e3acb4fc87098edfacf73f07fb5a5875892bdd55daac383f8a343022b"
   end
 
   depends_on "node"
