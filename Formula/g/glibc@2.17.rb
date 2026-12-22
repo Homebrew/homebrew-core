@@ -102,6 +102,8 @@ class GlibcAT217 < Formula
     file "Patches/glibc/2.17-aarch64-dl-machine.diff"
   end
 
+  deny_network_access!
+
   def install
     # Fix checking version of gnumake... 4.3, bad
     inreplace "configure",
