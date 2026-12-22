@@ -1,8 +1,8 @@
 class VapoursynthVszip < Formula
   desc "VapourSynth Zig Image Process"
   homepage "https://github.com/dnjulek/vapoursynth-zip"
-  url "https://files.pythonhosted.org/packages/73/15/da43c2789c6381fb98897617a7a9d9415b5fa4be198089e12900f7ee7d31/vapoursynth_vszip-24.0.0.tar.gz"
-  sha256 "b2d6157228d0e786a19ac9055814e6141841ffc2c7b42ac1858b0600fc4a69cb"
+  url "https://files.pythonhosted.org/packages/93/6d/300c235696442d78bf7a646b265992474f09c7011fbd151fb00902c348e5/vapoursynth_vszip-25.0.0.tar.gz"
+  sha256 "3137f34211adcce91845a92d54f84249adad2e668e9366d9fb382b267242114a"
   license "MIT"
   compatibility_version 1
 
@@ -26,7 +26,7 @@ class VapoursynthVszip < Formula
   deny_network_access!
 
   def fetch
-    system "zig", "build", "--fetch"
+    system "zig", "build", "--fetch=all"
   end
 
   def install
