@@ -1,8 +1,8 @@
 class Libtensorflow < Formula
   desc "C interface for Google's OS library for Machine Intelligence"
   homepage "https://www.tensorflow.org/"
-  url "https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.0.tar.gz"
-  sha256 "9e46fa040ad7f960555679515b189ba2b342fd4c96517c952eee490b0eb52a91"
+  url "https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.1.tar.gz"
+  sha256 "bab727610c4ba0b825d5d6d6b8c316fe18614dcaef3244394322f3a63968d607"
   license "Apache-2.0"
 
   bottle do
