@@ -1,13 +1,13 @@
 class SafeChain < Formula
   desc "Malware protection for npm, yarn, pnpm, pip, uv and other package managers"
   homepage "https://github.com/AikidoSec/safe-chain"
-  url "https://registry.npmjs.org/@aikidosec/safe-chain/-/safe-chain-1.5.31.tgz"
-  sha256 "aea2d064b88631b10c2e546864ce34abfe751f9e3471c3a184c4598f14af02dd"
+  url "https://registry.npmjs.org/@aikidosec/safe-chain/-/safe-chain-1.5.32.tgz"
+  sha256 "4e971d41eaa6f6a0a44c3314b9564efeb484cdc079b26dd9bccf8c985bf3543d"
   license "AGPL-3.0-or-later"
 
   bottle do
-    manifest_sha256 "256f85331f19060d05423cea702c60a2d56e4dfcf7146b8ced821231f74965f8"
-    sha256 cellar: :any_skip_relocation, all: "ca1e1c4339dc5915329214fe24fb3721203d5090a9a721c4eaebc1e21d7eb205"
+    manifest_sha256 "3171c5dbf94672435d56c96b9e9018514cf174c34d8aa88de4f4d3fc2d52721b"
+    sha256 cellar: :any_skip_relocation, all: "4fd67470997cd46a8b8bd04c60df5aeaddb95d88a530bee3540f9042d6c17eb7"
   end
 
   depends_on "node"
