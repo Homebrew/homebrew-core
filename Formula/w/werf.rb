@@ -1,8 +1,8 @@
 class Werf < Formula
   desc "Consistent delivery tool for Kubernetes"
   homepage "https://werf.io/"
-  url "https://github.com/werf/werf/archive/refs/tags/v3.14.0.tar.gz"
-  sha256 "b2b6027fe87047f483f5275ca94eb53c25fe2887fa3aea11aa21a12ef3507b89"
+  url "https://github.com/werf/werf/archive/refs/tags/v3.15.0.tar.gz"
+  sha256 "6dfff8546967535b75c3c878bfd2ff315d9b6a0cfe8ddada134548e45244d9fc"
   license "Apache-2.0"
   head "https://github.com/werf/werf.git", branch: "main"
 
@@ -15,12 +15,12 @@ class Werf < Formula
   end
 
   bottle do
-    manifest_sha256 "abb79ffe71233567eed9cc530056eedb36e770358a73b9b5dec651c52ee84f73"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "88c333cbe678f9ad42d35500c09c577ec2f33c7d3ac737813bd0014f1f357a75"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "73b45fbcb41bc1f757d75f1e603ba09a72d2800cd6c68cbf912e0c86afe6de65"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "69e6b3aab49810460446d23171a44f71c3a5a5772ed0f43787715981bd405a16"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2ff0bc1ceead94dae7207e370ce291b27345502b434b865524e9f13ec81e6ae8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "a3286d3c3fd6e9edcbce568fd74822170b520fbd46a191d27cd497582bf8163f"
+    manifest_sha256 "92442e9f64d27f7bac4c2857e250e694f1b2dec7b61674eab5df9daa1c6356ac"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d677da2dd0dddc7034f77f308b31e609caa5131fc013dbb13cb9c7876a20ed3f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "25b084e25e2691036763d3069a292d404e664acfe673fc15d47138d9ca8329a0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9ed44022ccf548b310d707bd270da800ce4cc45174d63da087a502c645cb2741"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "0423d148b8170eb4c2a31f1d7d981ba7fa5806828ea2ad989e097078114e78c0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7bd67af00b8fe3fc61e28459e17fe16418f9a35420e2d5da71cea6a299c770ee"
   end
 
   depends_on "go" => :build
