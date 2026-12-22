@@ -1,17 +1,17 @@
 class RustParallel < Formula
   desc "Run commands in parallel with Rust's Tokio framework"
   homepage "https://github.com/aaronriekenberg/rust-parallel"
-  url "https://github.com/aaronriekenberg/rust-parallel/archive/refs/tags/v1.25.0.tar.gz"
-  sha256 "14c1e1a4d160f1e5cfac12c9003d4c713215633ce7b978d99d2b9e7fa6bcbbf5"
+  url "https://github.com/aaronriekenberg/rust-parallel/archive/refs/tags/v1.25.1.tar.gz"
+  sha256 "a47dc1809c96b0316d2d717481fc84a88e8b0f00b90bcb8ec37c876014c453fc"
   license "MIT"
 
   bottle do
-    manifest_sha256 "ae65eaf607ab7784c09e45f8bcc9f0d783eb09ad20a03c66cec5e12299d7b801"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fed3b3dbe4544577ec3705f6ee546d21bb30f813f2b254f384ff656120541ab1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e3518b7cf9802be67726cbe873d4d2b5acb468a51bf4f27cd5ed40630dcaa6d2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8594e9c9c528d65728fb83d33966b8fc23ff68b3e5171bab8b55fa40c29b993f"
-    sha256 cellar: :any,                 arm64_linux:       "f04146b84cbb051270c740f0aff2834b7e1d6638e11e9551f93707930ff23d6f"
-    sha256 cellar: :any,                 x86_64_linux:      "6c4f4f1560767396cda7b1ce7454fbe0950f2e2f3fdb6f84288253e58fc7cbb9"
+    manifest_sha256 "e4c221cc81bdb23bfd3f95846e2d17cc2365f314a8e628c9cb41ae26e3570424"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8648a4101c9d393c8994c25e9f430d13dd3b8002d986d1f9fee4fb74378722f5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "53c858bb80c5497e8c7e9bd76682d2682fc81a2ecad3c9ba7fe6dba3fbe32cbf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dae65a88bcbccfad497de607dc65e46034fd918841fcda74e1946c19f60855e1"
+    sha256 cellar: :any,                 arm64_linux:       "a24d7462ea269556a73881774e61071431825c466bb584e65a794cc0d227fbd2"
+    sha256 cellar: :any,                 x86_64_linux:      "2c0eca2b7722a0f6ecca2143b0bada3631dc35e2ba7b8fcb9e2feee09de7a1ed"
   end
 
   depends_on "rust" => :build
