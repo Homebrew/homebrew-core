@@ -12,8 +12,8 @@ class Xbyak < Formula
   end
 
   bottle do
-    manifest_sha256 "4a7c78b15c9761dfa7b10fdc0760d33b9860f445e8c164cb9162ee133dfe31d0"
-    sha256 cellar: :any_skip_relocation, all: "9ba05210664f6d89463d12d4cc1f72cd7f14d77b8293b0b45e5bdbc6aa107369"
+    manifest_sha256 "8a7495772ac32bd543ad5ad1f147b8a6a4b7b1a33792d14cc6df8717052229df"
+    sha256 cellar: :any_skip_relocation, all: "c4b23c5ad3a2098d734e5d5286f64cd0cf2ea9746ab07de09e57c39beadf0a32"
   end
 
   depends_on "cmake" => :build
