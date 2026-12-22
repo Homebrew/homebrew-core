@@ -1,8 +1,8 @@
 class Ni < Formula
   desc "Selects the right Node package manager based on lockfiles"
   homepage "https://github.com/antfu-collective/ni"
-  url "https://registry.npmjs.org/@antfu/ni/-/ni-30.6.0.tgz"
-  sha256 "239e6b5c626cbb7405d5605e304504534b43c8a7584aeeba9a58e1a55caa1eb0"
+  url "https://registry.npmjs.org/@antfu/ni/-/ni-30.7.0.tgz"
+  sha256 "246e9538f799e04c0ab9860ae00178fd6ac1c31e21a12abbd943a3fc227f1ee9"
   license "MIT"
 
   bottle do
