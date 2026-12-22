@@ -6,12 +6,12 @@ class Tmuxai < Formula
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "82815b2b0f14eb13bcea3ecf7d66ac660aa00c0e1d2242a0adb5498e2c16a7a3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6f15c320e296e55229b090dbf01fc1e1683ab7f737db12533097405151ff2714"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6f15c320e296e55229b090dbf01fc1e1683ab7f737db12533097405151ff2714"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6f15c320e296e55229b090dbf01fc1e1683ab7f737db12533097405151ff2714"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd597fe8817421c271d2a804bdadd130c3d54fe6b3ccfa31b797d6c4cd8fdef0"
-    sha256 cellar: :any,                 x86_64_linux:      "a8c115a4471e1487e47ed08352057486e2554a73710f420c7b5d09debe730edb"
+    manifest_sha256 "7c8d9c300e580abeec68502d4e36c03ec45107f5e4147901b3aa38e897e95ddb"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d8dbf62a7515ff1bb7f1fb7116df3246a85cae9112a08fb731da3bccca7cd760"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d8dbf62a7515ff1bb7f1fb7116df3246a85cae9112a08fb731da3bccca7cd760"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d8dbf62a7515ff1bb7f1fb7116df3246a85cae9112a08fb731da3bccca7cd760"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "9be18af1674e0b9fd4b4f44180905690c48074a6ab8456a01159236d9362250f"
+    sha256 cellar: :any,                 x86_64_linux:      "5e5adeb7f1bbdee3b99d0454b153f5bb90a84ad8ebe43dda83df5610d56ea107"
   end
 
   depends_on "go" => :build
