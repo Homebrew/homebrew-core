@@ -1,8 +1,8 @@
 class Imposm3 < Formula
   desc "Imports OpenStreetMap data into PostgreSQL/PostGIS databases"
   homepage "https://imposm.org/docs/imposm3/latest/"
-  url "https://github.com/omniscale/imposm3/archive/refs/tags/v0.14.2.tar.gz"
-  sha256 "dc779a274a7ec7e86ffdb97c881b6410f82a6d21924d08b9ed0785d2cf266113"
+  url "https://github.com/omniscale/imposm3/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "085af7c015f638c1dd06caad354030406b57f0e48a5d9873d4cd359c2ec0ce3e"
   license "Apache-2.0"
   head "https://github.com/omniscale/imposm3.git", branch: "master"
 
