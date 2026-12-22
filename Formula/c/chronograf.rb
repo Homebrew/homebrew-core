@@ -28,15 +28,24 @@ class Chronograf < Formula
     depends_on "llvm" => :build
   end
 
+  allow_network_access! :test
+
+  def fetch
+    gopath = Utils.safe_popen_read("go", "env", "GOPATH").strip
+    flux_version = File.read("go.mod")[%r{influxdata/flux v(\d+(?:\.\d+)+)}, 1]
+    libflux_manifest = "#{gopath}/pkg/mod/github.com/influxdata/flux@v#{flux_version}/libflux/Cargo.toml"
+
+    system "go", "mod", "download"
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", libflux_manifest
+    system "yarn", "--cwd=ui", "install", "--immutable", "--ignore-scripts"
+  end
+
   def install
     ENV["PKG_CONFIG"] = formula_opt_bin("pkg-config-wrapper")/"pkg-config-wrapper"
     ENV["OBJCOPY"] = formula_opt_bin("llvm")/"llvm-objcopy" if OS.mac?
     ENV["CGO_ENABLED"] = "1" if OS.linux?
-    ENV["npm_config_build_from_source"] = "true"
 
-    system "yarn", "--cwd=ui", "install"
     system "yarn", "--cwd=ui", "build", "--no-cache"
-
     system "go", "build", *std_go_args(ldflags: :goreleaser), "./cmd/chronograf"
     system "go", "build", *std_go_args(ldflags: :goreleaser, output: bin/"chronoctl"), "./cmd/chronoctl"
   end
