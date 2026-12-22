@@ -10,13 +10,12 @@ class Twine < Formula
   head "https://github.com/pypa/twine.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b42aef11e87783ec50cad9a9e5f5a381618129ebdd834ae76af293e4a472c249"
-    sha256 cellar: :any, arm64_golden_gate: "502ddcfb4f2a843bc8b3e2b8cbf1ca7095edd83f6a9ae9641e9b70035a3cd49d"
-    sha256 cellar: :any, arm64_tahoe:       "f68c8ae1c86fb25d96907d38b66c4e3cddbf7589106cbcd2609bb1aae1fb12d4"
-    sha256 cellar: :any, arm64_sequoia:     "6846ce419e9ffaef2e3e4e536004a19afa04f7ab69d6d1bac7e7b3b6473491bf"
-    sha256 cellar: :any, arm64_linux:       "c04900f9d407f014279ddae634b75992a6b9dde8a55c2ebb26e9033e72345691"
-    sha256 cellar: :any, x86_64_linux:      "d8a1dc668a73dbe6534f33b49f60cf109079b63b827f35f95079e7144842d094"
+    manifest_sha256 "d266a6d44f5e71ba45049e458f57979f922b2f4a3c9c7760b882e2739343b258"
+    sha256 cellar: :any, arm64_golden_gate: "ca6b1373fff4562f9bf4e75137e371b33e67a49b902db4350d4589077a1d262f"
+    sha256 cellar: :any, arm64_tahoe:       "2703a543458d1a3b9ee902e93acd39b7964ef7d182c3d4218f696f4da1294b8a"
+    sha256 cellar: :any, arm64_sequoia:     "be426d2165ece18ef7ed079db144a96df8480ffca5984ddb0cfdac80b0d9e74b"
+    sha256 cellar: :any, arm64_linux:       "c130b9a35119a2f0556b2e065e6a7c953c8e04da41463b4e49cad32f79f85e4f"
+    sha256 cellar: :any, x86_64_linux:      "c0e34c55f6babdd88cf571c5cab319e99e03dfd180b1921e7c802033b840cd6e"
   end
 
   depends_on "rust" => :build
