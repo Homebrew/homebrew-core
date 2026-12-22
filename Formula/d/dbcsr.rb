@@ -7,13 +7,12 @@ class Dbcsr < Formula
   compatibility_version 2
 
   bottle do
-    rebuild 1
-    manifest_sha256 "4caf8b29c6a725bcf7e053e7a3206c5e73d8fb0f011b0f109fc17daa290d748d"
-    sha256 cellar: :any, arm64_golden_gate: "24e1669b0c5787d34b3be316f0ce4225023dc5c2c0b99d05c738ff95fac9c99c"
-    sha256 cellar: :any, arm64_tahoe:       "c4cb0c2df34a6a58232b42b9f8d3a45b41ffb2bdd64fa9a2d8c4dd4b5e3dd751"
-    sha256 cellar: :any, arm64_sequoia:     "08dc2f7403b390e6075f787418dec44ee36715b8969800f0b67a5f1dba529e7e"
-    sha256 cellar: :any, arm64_linux:       "cc96409550cbbefd6e5aa54745fdb572c8dfa0563c48b84f7147d52916db8391"
-    sha256 cellar: :any, x86_64_linux:      "117e28b08638f6f6b4ebd9cc12fc04d94856bd03b6d5bb390acb4f6f249933fd"
+    manifest_sha256 "665ef39d9bec4e96d5d66b6387c8c2ba59435264af6ca8fa7744ce9d2b2c755d"
+    sha256 cellar: :any, arm64_golden_gate: "8471fc81468156e61dce8fdff322b3e6365a13f3633ef8639193b7df6e43578f"
+    sha256 cellar: :any, arm64_tahoe:       "3da383b4ef871dd46794abad94dc2489c8ea711069fbdc03d83f7b9761d87362"
+    sha256 cellar: :any, arm64_sequoia:     "7c52ca89e8b65af9bec85c8abd9c753bc3ceede9f1f69c2eafec08749685a1c1"
+    sha256 cellar: :any, arm64_linux:       "e75d3e1e949709679cdec13d70b35f77c5ae41ae3fbaaa801b324c36e5b28c0d"
+    sha256 cellar: :any, x86_64_linux:      "9c1af54491186f671535e8bb66376f5180e6fee7cab7919288f84fffcc5ee953"
   end
 
   depends_on "cmake" => [:build, :test]
