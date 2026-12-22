@@ -7,12 +7,12 @@ class Mddog < Formula
   head "https://github.com/qu8n/mddog.git", branch: "main"
 
   bottle do
-    manifest_sha256 "64141a2365f58068e8e46907de858ed2524f96243a9961237bd57afe7b130619"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2c2aa30e6d74c222a0df7ba3dd821ce99cec019875614e988cd9ff7ea5d26990"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4344f99dada7e67c6d682e681a14e852c614bfadb552dc14d371d87ff6bf50df"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "01b4a23fe9323a7ef0fd5daa90e4898149d9950a38493e6cdd8a4e55f6ddebc3"
-    sha256 cellar: :any,                 arm64_linux:       "2739d7356aeccbaf825802c6092864ba87d0f626eec41047b1ab274aa51e9b0b"
-    sha256 cellar: :any,                 x86_64_linux:      "302f80f1eb9ceeacb22005cc54852331b1bf519d3a23063269c4ee40021aa65c"
+    manifest_sha256 "2d59d28dfe94104fe85d2f1cf97d8ade6ed54fb97c3068387cdece72d8d1ecfa"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8191a15c159a8cc4322855b1e284d22d3ff40a2c940f68931fa96f35382077dc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e59ae8d75bd905b0c8c1224c12187ebe8d6bd4eacfdca1e3df5dd5c4e3f5c0da"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "505aa04b46c90244099c6461d937f37d73ce5cac1a86210a3b83f47512e511d7"
+    sha256 cellar: :any,                 arm64_linux:       "da7f85c2f2d805a2e564dcda7f98b3a3ae78136b4adf6945ccfe00b7d060dd78"
+    sha256 cellar: :any,                 x86_64_linux:      "e21713aecc769028992456d8882e15d48bc4502bf50fecd3f7f1ceca3010e941"
   end
 
   depends_on "rust" => :build
