@@ -1,8 +1,8 @@
 class Libslirp < Formula
   desc "General purpose TCP-IP emulator"
   homepage "https://gitlab.freedesktop.org/slirp/libslirp"
-  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.8/libslirp-v4.9.8.tar.gz"
-  sha256 "8e6419aba575d9b35a188ae3c1f2c4ba5140469100823561122bd890e5b94bae"
+  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.9/libslirp-v4.9.9.tar.gz"
+  sha256 "687025a9920bbb2ac22359b7fba0a29f445d2707d40e3177b1c4609f5cadf2e3"
   license "BSD-3-Clause"
   compatibility_version 1
 
