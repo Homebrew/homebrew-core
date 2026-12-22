@@ -1,19 +1,19 @@
 class Xrootd < Formula
   desc "High performance, scalable, fault-tolerant access to data"
   homepage "https://xrootd.org/"
-  url "https://github.com/xrootd/xrootd/releases/download/v6.2.2/xrootd-6.2.2.tar.gz"
-  sha256 "8dfee49a75d7a30b7597c69d2f72c35c91be730a68b33e8a544e64d707aca207"
+  url "https://github.com/xrootd/xrootd/releases/download/v6.2.3/xrootd-6.2.3.tar.gz"
+  sha256 "72451cc978e40c1c91c43b900b46d15d685211a3d84c61476e737bb8a416258d"
   license "LGPL-3.0-or-later"
   compatibility_version 1
   head "https://github.com/xrootd/xrootd.git", branch: "master"
 
   bottle do
-    manifest_sha256 "e6b3b8e4960e7e2131262de75ced59569b8fbbccf238be1905dda103451acaa0"
-    sha256 cellar: :any, arm64_golden_gate: "a730271a33893af6a8c74030ccbbf194acdd4e8f106c4482a9e951dfcbbf7da7"
-    sha256 cellar: :any, arm64_tahoe:       "3a6b57c62fdf22f0403a7e8c8670e63c843380c83c02c895e31d75d9ff89d41d"
-    sha256 cellar: :any, arm64_sequoia:     "b4cb66800f5befd7ea101b867870511e7449b7bcdbd864a76e49bb06128f45fd"
-    sha256 cellar: :any, arm64_linux:       "aefd5625d3cb5c1a1bd06522baf60bc041d2da91121e436d261fa91b5284c55f"
-    sha256 cellar: :any, x86_64_linux:      "96ea6cdd4f29aa7c0a2cb56d83b790c8780e97e4394a42e7f0026aa61df07225"
+    manifest_sha256 "676cff58dfebe9dbf0148e64dc9c2c6e3fc98fd455255a692e4736e0db373e3d"
+    sha256 cellar: :any, arm64_golden_gate: "549fa5481c13b5e5fa8259d3866b0e13a9667c8b77474d240d6baaa0231f0f47"
+    sha256 cellar: :any, arm64_tahoe:       "bbc6e9d65bbfa639f5d3e1dadedac401bd2ac62137089f86508c381e12f32461"
+    sha256 cellar: :any, arm64_sequoia:     "9ce144169c253fc2579d0c82ac1b88d9c660371fa3673f210aab876226be9eee"
+    sha256 cellar: :any, arm64_linux:       "6cef98583bc1a5ce7f9083cc7f1e454976302ae654e988b0881ae826d1f94da6"
+    sha256 cellar: :any, x86_64_linux:      "812831ca586ce3d0d05ead18c90de60ea4d986efe4741879e74800ce77559e48"
   end
 
   depends_on "cmake" => :build
