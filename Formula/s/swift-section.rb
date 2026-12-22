@@ -1,8 +1,8 @@
 class SwiftSection < Formula
   desc "CLI tool for parsing mach-o files to obtain Swift information"
   homepage "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection"
-  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.28.0.tar.gz"
-  sha256 "6d1fdc03cf3a8885e064c5756df9d6516d57f6e8e14d8e9a6babc13ac2afe7a3"
+  url "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection/archive/refs/tags/0.29.0.tar.gz"
+  sha256 "630f55fb1cb75a72fa0def4d220e7bde321d7953935630bee81822d42540dac9"
   license "MIT"
   head "https://github.com/MxIris-Reverse-Engineering/MachOSwiftSection.git", branch: "main"
 
