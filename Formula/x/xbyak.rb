@@ -1,8 +1,8 @@
 class Xbyak < Formula
   desc "C++ JIT assembler for x86 (IA32), x64 (AMD64, x86-64)"
   homepage "https://github.com/herumi/xbyak"
-  url "https://github.com/herumi/xbyak/archive/refs/tags/v7.48.tar.gz"
-  sha256 "7588658cc4b61cefd9323ac2fb1bb4010206b6ecd38ef0b6bdac9ba3ecc67ad5"
+  url "https://github.com/herumi/xbyak/archive/refs/tags/v7.49.tar.gz"
+  sha256 "9e4c50218be41dfb15d509f4859c3f7f611afe73ead5fbc3d1d68ef98abae875"
   license "BSD-3-Clause"
   head "https://github.com/herumi/xbyak.git", branch: "master"
 
