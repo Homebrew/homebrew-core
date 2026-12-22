@@ -1,20 +1,18 @@
 class Mdq < Formula
   desc "Like jq but for Markdown"
   homepage "https://github.com/yshavit/mdq"
-  url "https://github.com/yshavit/mdq/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "81d6ecb8602930483c234cc3a4242f8c66e82d93010114062b394d46f7c464ef"
+  url "https://github.com/yshavit/mdq/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "2af0ddfb06b8809705293d5271c99b7d520881fc26c1b5534ba90f4ef97ffd46"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/yshavit/mdq.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3315ffc1d7ce82afc5f9f8f02a198a9bbef518c3da35cd4dba131d5592d5ce0b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2d70e6891d8dfde8d97a77d1008a0b7f46d5135ba692a7bf2d4cf4cdd9a966ee"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "44dbf65e532102fab1fe3696799e103e33914180cc4ff55f53c27581211dab8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cedf5a7d73236bde6a4b2c844b89f7c684345d55f1772c52cc626e3f3903b713"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "68e29e84b838d2cfc8ccac060bdf6ae0a39525938f9550e9469691209e3e66be"
-    sha256 cellar: :any_skip_relocation, sonoma:            "94e90583bd84c1b738f32ce66319f15f5f85d5750407fb28547736440bc86596"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e5a5192fb6b5fc71e3f182d67073708c550c02e4c7ac46938c835b58bf62de8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "8a16dd3968228e3fa3edee20fb3e43b74c309ac8eb12174591d2ee527add7806"
+    manifest_sha256 "0c9dd5474f1887cd315c135a768eebdcfd15c638422b343910da4713c68c9c1e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c5984fd89f7b92965a8921fe39405a7150982ff87487cf9c5768bb2347c33268"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d0d625ae307bd413f61870a0a73bfda2532e7f5be85403b6269a4bcf395d2de2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c2798da86bdb04424591a8c35c45f367a5397f68ef8d0ccba4e65b3937186aee"
+    sha256 cellar: :any,                 arm64_linux:       "dc559cb534fa98e04d6e7a5f293ac716fecdbf71fed1383b97ef3414b8d93f8a"
+    sha256 cellar: :any,                 x86_64_linux:      "e8c9134df5be06732e8501530c9dd29499e89098a6664bd1561a0cd77e4713b3"
   end
 
   depends_on "rust" => :build
