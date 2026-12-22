@@ -7,9 +7,9 @@ class Strace < Formula
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "1d9c9b3dd66a1ec013bb3e2d3e0474a7cb44360ea892714700de2a74fb234c4a"
-    sha256 cellar: :any, arm64_linux:  "8cad55fb8ea563d24c4a52bbdb4433c651197af9d1d1b4b2cf3179961c06165c"
-    sha256 cellar: :any, x86_64_linux: "fe3622f74dcfcc8ee78a3a7efd0b6f0e00540c1e2fe29928e8a1a88be57fef5d"
+    manifest_sha256 "0428d2f523db1319fc4207886223607096bb010bce664b010021398b0700be89"
+    sha256 cellar: :any, arm64_linux:  "c97a11e6ae2f2b8d958ab412261b44c8d9d6dd256c09c4f5c815bba54ab1f48f"
+    sha256 cellar: :any, x86_64_linux: "47f9eeefe8bcee6bc9162a66f9c5b734129f37e0299dec87a3d8bac8193c451a"
   end
 
   head do
