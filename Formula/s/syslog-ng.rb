@@ -23,6 +23,7 @@ class SyslogNg < Formula
   end
 
   depends_on "pkgconf" => :build
+  depends_on "python-setuptools" => :build
   depends_on "rust" => :build # for kubernetes > pydantic > pydantic-core
 
   depends_on "abseil"
@@ -60,6 +61,16 @@ class SyslogNg < Formula
     depends_on "zlib-ng-compat"
   end
 
+  deny_network_access!
+
+  def fetch
+    # Build and cache wheels
+    pip_args = std_pip_args(prefix: false, build_isolation: true) - %w[--ignore-installed --no-compile --no-deps]
+    system python3, "-m", "pip", "wheel", *pip_args,
+                                          "--wheel-dir=#{buildpath}/wheels",
+                                          "--requirement=#{buildpath}/requirements.txt"
+  end
+
   def install
     ENV["VERSION"] = version
 
@@ -72,6 +83,7 @@ class SyslogNg < Formula
     args = std_pip_args(prefix: false, build_isolation: true).reject { |s| s["--no-deps"] }
     system python3, "-m", "pip", "--python=#{venv.root}/bin/python",
                           "install", *args, "--requirement=#{buildpath}/requirements.txt"
+    ENV["PYTHON"] = venv.root/"bin/python"
 
     system "./configure", "--disable-silent-rules",
                           "--enable-all-modules",
@@ -80,6 +92,7 @@ class SyslogNg < Formula
                           "--with-ivykis=system",
                           "--with-python=#{Language::Python.major_minor_version python3}",
                           "--with-python-venv-dir=#{venv.root}",
+                          "--with-python-packages=system", # actually a venv but managed by Homebrew
                           "--disable-example-modules",
                           "--disable-java",
                           "--disable-java-modules",
