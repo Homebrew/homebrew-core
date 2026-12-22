@@ -3,8 +3,8 @@ class Mesa < Formula
 
   desc "Graphics Library"
   homepage "https://www.mesa3d.org/"
-  url "https://archive.mesa3d.org/mesa-26.3.2.tar.xz"
-  sha256 "a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d"
+  url "https://archive.mesa3d.org/mesa-26.3.3.tar.xz"
+  sha256 "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025"
   license all_of: [
     "MIT",
     "Apache-2.0", # include/{EGL,GLES*,vk_video,vulkan}, src/egl/generate/egl.xml, src/mapi/glapi/registry/gl.xml
@@ -24,12 +24,12 @@ class Mesa < Formula
   head "https://gitlab.freedesktop.org/mesa/mesa.git", branch: "main"
 
   bottle do
-    manifest_sha256 "3d2386cede28082cd9370a6e5269227c30ceaa74932bc419a7e6b5ba3e260bc6"
-    sha256 arm64_golden_gate: "33174dc76a2001f1c4ab9b9043ee3b54b7dc50a39f99ed304c1d353900b68cd8"
-    sha256 arm64_tahoe:       "38ec429c837ffeead78a142eafaccb5ad1c53f8baf2ed22f861d5192b10b7292"
-    sha256 arm64_sequoia:     "30607f189c8fa61dfa87596239dceca5ee5236f5a554bcc18311c28657e986b7"
-    sha256 arm64_linux:       "e4c0e214836182ff2d1e6dfec219e0692b2abe4e78fae04b085832561494c10e"
-    sha256 x86_64_linux:      "1a165027a7ef4a8dc1671757a617b5dae577a0e77a7c1b287af8aea9fb9cd3db"
+    manifest_sha256 "d4bafba4e97eecb74a21b6e0abb30cde81104bda31f3c54299e42c74df5df9d7"
+    sha256 arm64_golden_gate: "44760941440970da51393ca6adfbb6494a20219f60ba05dc578cb871546acaf2"
+    sha256 arm64_tahoe:       "6abc2726d92efcf595cdfb6e2e852a400dd18212dc437a9395359cd2db70ee61"
+    sha256 arm64_sequoia:     "7e887be8f7e0d471643a1175f7492b3b762ca9a0538d08750ca1da2026af1961"
+    sha256 arm64_linux:       "dd0ad09d173be2832ddb75fbdc20cf9654bae254305432c473589ef586e8bc72"
+    sha256 x86_64_linux:      "c5dc24479af7a7bd8662b86a799bf2943cd595df8a183edebfb42c1e57cc2eab"
   end
 
   depends_on "bindgen" => :build
@@ -117,8 +117,8 @@ class Mesa < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "glxgears.c", :test do
