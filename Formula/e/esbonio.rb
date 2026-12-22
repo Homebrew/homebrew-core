@@ -6,17 +6,18 @@ class Esbonio < Formula
   url "https://files.pythonhosted.org/packages/68/e6/b40e53f2efc28fc18319795800cd3cc1dca6215cf34b55d0183361adebff/esbonio-2.1.0.tar.gz"
   sha256 "7fd6973616c88689800ff3de17ce929c6dfe34fedf6e2c142e2b7ceab8b2ebbd"
   license "MIT"
+  revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "7be92819a47aad376168b96de9194bf6340194d3a2ddeb96ee96ebe1f3b49a96"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "278831a9f7ef18b32165461987eb4293d9ae26e6933c152e976774a4314506e9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4de7dff017cf56b5463b1fa7a2ab744eea8c9e45df515dd74fcb738c5eae903f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "183da30c35fba7960d5aae46e549fa85ddf5578223d1667b830293982f388fb6"
-    sha256 cellar: :any,                 arm64_linux:       "dbaa8ed7b88b739f3fb1ffb9ba55d113364b7b77e56bcbb96233c699b8a6f148"
-    sha256 cellar: :any,                 x86_64_linux:      "94fe365da023c42d0882f9026f48ec00e3f0b84ab92824a652f1499a1e88fab8"
+    manifest_sha256 "c5ba9d4beae7f5d792dc172737cc4c0bb26004b90fe9cab463c5c629bdc42763"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "425d39d856378c4162a604f48a5713bd59c155377e0211f9f96926b4f821529a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "67ddf711d540b159c9647170d4f2c3fec3dc70ce51cd5c69979e3b63894567dd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4981c1b2884db8cff5a273dd3965604053b2a1fe48ccb4cb15be8c3aaab0b1fe"
+    sha256 cellar: :any,                 arm64_linux:       "57ce5e5f078dd6bcd218d1e8ad68cd51932beebff616b01e162142316c50accd"
+    sha256 cellar: :any,                 x86_64_linux:      "e3c31f5596835765c0a4c4ab9b79a2a1b351c47e1b3a17ee0cd206ea7ac3ddd7"
   end
 
+  depends_on "rust" => :build # for platformdirs > python-sbom-backend > uv_build > maturin
   depends_on "python@3.15"
 
   resource "aiosqlite" do
@@ -35,8 +36,8 @@ class Esbonio < Formula
   end
 
   resource "docutils" do
-    url "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
-    sha256 "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e"
+    url "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce03735e02bbd9ce2f140817a0768f728cfa7307f7acc5/docutils-0.23.2.tar.gz"
+    sha256 "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
   end
 
   resource "lsprotocol" do
@@ -45,13 +46,13 @@ class Esbonio < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/90/a1/d5f9002a70298c64a789779077d8dd90c10aa1f47fe40c86802df874f2a6/platformdirs-4.12.4.tar.gz"
-    sha256 "63743c02414e755de4e31b8f68125c1407495b86c5a006e203c01ff8b9924250"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pygls" do
-    url "https://files.pythonhosted.org/packages/da/2e/7bbe061d175c0baddde8fc9edb908a4c31ba5d9165b8c68e3439c3a9f138/pygls-2.1.1.tar.gz"
-    sha256 "1da03ba9053201bb337dcdd8d121df70feb2a91e1a0dcc74de5da79755b1a201"
+    url "https://files.pythonhosted.org/packages/51/04/6d5571a4963ae8ec2adc958445c40c463c7863fb49ac7af7065729581b9e/pygls-3.0.0.tar.gz"
+    sha256 "dc13873fda9b194120d5b0cb30491fdf77b2ff2b59632fd7f17b04b8814dbbd4"
   end
 
   resource "typing-extensions" do
@@ -60,8 +61,8 @@ class Esbonio < Formula
   end
 
   resource "websockets" do
-    url "https://files.pythonhosted.org/packages/01/89/3f825ab71c242fffb62ea8fe638741c290f62f8d7aadf8125ff897747af3/websockets-17.2.tar.gz"
-    sha256 "36c2fb94c990cc2545143b12690e2de6c16300f9dbe5b4f33fa300cf57dc8792"
+    url "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
+    sha256 "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb"
   end
 
   allow_network_access! :build
