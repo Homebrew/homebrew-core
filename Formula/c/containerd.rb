@@ -1,8 +1,8 @@
 class Containerd < Formula
   desc "Open and reliable container runtime"
   homepage "https://containerd.io"
-  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.3.tar.gz"
-  sha256 "8358a8a09b482f86dd16398503ec76841bb8ea9bc6facc3322d83a55fbd6dac4"
+  url "https://github.com/containerd/containerd/archive/refs/tags/v2.4.4.tar.gz"
+  sha256 "2b0627201f26aae996f7b38497be1b1468b15f686a1222be3fd9f6cf1e7fe4f0"
   license "Apache-2.0"
   compatibility_version 1
 
