@@ -9,12 +9,12 @@ class Borgmatic < Formula
   head "https://projects.torsion.org/borgmatic-collective/borgmatic.git", branch: "main"
 
   bottle do
-    manifest_sha256 "0fdfe6d9db9f5fb40e85fabd115dfef824bf9e8a6723d12134b95a019f4e0f61"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "08aab2467a327fc55e893c2db62505a2c87fe2d0c37cfc390ce59c7d5e6cfc88"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a02c5e27b7de15e4924c4faca75b593385a989c8465eac22a8a8963330aa7e30"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0f9f700b5799b137c5df6b2b563c7b831fa3e3e48cf8bcdc29466f2395e58ab3"
-    sha256 cellar: :any,                 arm64_linux:       "3ad7e1e63ef674eb23fa4caf29b89c0818d425dbba667b3f2dc1f195d56482bb"
-    sha256 cellar: :any,                 x86_64_linux:      "2e2c512eb0d28bad2f95a5cfb4e3344b9d1ab3ab2e99f3b35e20c12478dd139c"
+    manifest_sha256 "f493af79fdd38f188a899b1fc70816b30bc90fbaeb9d66b9f3b9b9f43e607f37"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc68e7605dfe6c99bb08089be5357efde934f65baa160d9398409f9ec23e7c65"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1c51574fe2332a41bfe78c3e43183ee42c4b798a998088ded2bf890100207602"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2087e937c0320d647044cc293074aeadc2bfc63a313754c46189db0275d8f1d7"
+    sha256 cellar: :any,                 arm64_linux:       "743795115504e935263854e6b7667a4b8281effbabee417d3027b3fb0e20498c"
+    sha256 cellar: :any,                 x86_64_linux:      "a09200ef91ca5283a8c4d58ab03dd6a4e6be7c603391f09ee0c5c3b39ccaf91f"
   end
 
   depends_on "certifi" => :no_linkage
