@@ -4,6 +4,7 @@ class Cp2k < Formula
   url "https://github.com/cp2k/cp2k/releases/download/v2026.2/cp2k-2026.2.tar.bz2"
   sha256 "f9bd86f580f57a53a0768c0045d1417f9f9a1d66d851ed7f662f496200043373"
   license "GPL-2.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -11,14 +12,12 @@ class Cp2k < Formula
   end
 
   bottle do
-    manifest_sha256 "d4f0c567a219023c75c8e5dcfbd27cb692b3c403dbc258ca19ec0e8e5ef8144a"
-    sha256 arm64_golden_gate: "75a631faa05b4ae4d4f36a199d14a0027719fda35bbf41979b18df7168e55170"
-    sha256 arm64_tahoe:       "1f620938be50bc0d11008196f8bf5753c898403e8fcada96a90f7834e238ed58"
-    sha256 arm64_sequoia:     "5162daa2c7b513221e36306165fc9b6a706e3252c92c463a45a792cafd4d0573"
-    sha256 arm64_sonoma:      "2f6867d95c43533e39d60db7459f4483f0dc82e3d5c3f417689d33fb1ebe2132"
-    sha256 sonoma:            "5303b0a4f6d783ab6d074536d54ea52f2738f596ff43d8a1bc399b4ca6b545f9"
-    sha256 arm64_linux:       "2be5d917d067209333974a1e7efb377b639709a71a3b317b9988920844942579"
-    sha256 x86_64_linux:      "9190e9449a9cf4f3a519b1b34e7f0da5335f4b93d28a8b07fd229d2e36dadc9f"
+    manifest_sha256 "cee4b5e70c89ebe06fbff713afc19ff912d76e3d8e313b4833c12b1a3df92dc0"
+    sha256 arm64_golden_gate: "fac22451d3fabfa0b5f2aad55c27b6cb8367774793d5a7e00c420a1becb35407"
+    sha256 arm64_tahoe:       "0ced8d7614fc97e9c77e38a265663d0bcfc1cd2e7811f1469b964600fc0eca2f"
+    sha256 arm64_sequoia:     "e864befabfaa0c96fab46f0e12bebaaac571798abceeb08a08ac650d5b931092"
+    sha256 arm64_linux:       "1e570cebcd3cc2ad6494129cf94b21fd1ac97b3b3d4a8c955addede4cc2268c6"
+    sha256 x86_64_linux:      "c4380effdc87b591355b8d976a3b6f86b66f7932ebcbbc6f366f4c440e287c22"
   end
 
   depends_on "cmake" => :build
