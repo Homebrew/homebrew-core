@@ -1,20 +1,18 @@
 class Svlang < Formula
   desc "SystemVerilog compiler and language services"
   homepage "https://sv-lang.com/"
-  url "https://github.com/MikePopoloski/slang/archive/refs/tags/v12.2.tar.gz"
-  sha256 "29c8dee801e489e10f84ebc8a65b641bbcee18614fd183223b35e85c2461b6ab"
+  url "https://github.com/MikePopoloski/slang/archive/refs/tags/v12.3.tar.gz"
+  sha256 "73d938971bfd8bd08c536077540ce8077250c39185c9b724663cf959990ac071"
   license "MIT"
-  revision 1
   head "https://github.com/MikePopoloski/slang.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "b81786851715f8a1628f73c2348021a15f2621f4cb8be677e35924bfb315015c"
-    sha256 cellar: :any, arm64_golden_gate: "9d0849c6f22e6f2f2f24676d123fe50e004ffe7592723dd6e6e82153063a42e8"
-    sha256 cellar: :any, arm64_tahoe:       "19530b3e481a6e6f4d7b751072729002d34b077b9c9254531f52334284905a52"
-    sha256 cellar: :any, arm64_sequoia:     "4267fb30cf46d0854e2b6204ed94b247dc386f93eb66cec7f0f1122f688550b6"
-    sha256 cellar: :any, arm64_linux:       "b8b64fe35535174a6662e29a4655e19cae86f600d04b713b808a08f399b77e80"
-    sha256 cellar: :any, x86_64_linux:      "f5f5a9634355b50d7e8c2c6b562912a05983c0efda62d2abc2fd1bc171d6e6af"
+    manifest_sha256 "1a1a2c8dfab371b8e41ca8c100d32f8be45e781954d7f08e8d152896bcca12fd"
+    sha256 cellar: :any, arm64_golden_gate: "67f89279ba03ac3f9f0f9e7e59dc65fbb86b46c10693783779124f194aa00fc0"
+    sha256 cellar: :any, arm64_tahoe:       "6d60acd536195dcc7f20016d79c8187ae5a1494da2e16a921e3eb3148373250a"
+    sha256 cellar: :any, arm64_sequoia:     "edb8e342e4372ff5fa1b904604826df7915432360333ecfc9d369133bfcd168c"
+    sha256 cellar: :any, arm64_linux:       "21a02a2c8311ddfc05ece314c4f8af4bf44d4a4177cdecc34fda8648db04ebb5"
+    sha256 cellar: :any, x86_64_linux:      "90dd093efb292e5e57f01dce0f9d82a110afe1992f84241f128cb43cfd0732de"
   end
 
   depends_on "boost" => :build
