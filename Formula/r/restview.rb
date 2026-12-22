@@ -10,9 +10,8 @@ class Restview < Formula
   head "https://github.com/mgedmin/restview.git", branch: "master"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "baf778a1a166f25f89a699445088c44a65a3b983279416364cb38aa6fac40853"
-    sha256 cellar: :any_skip_relocation, all: "1748f0fcbf60c7a1b82fd8ef7fbc89e336d4dfe198d03cacc5bb484f1d2540ed"
+    manifest_sha256 "2b588f118aab25bd7c061966e9170463b6143df6c25d7b779bbb95c77ba19594"
+    sha256 cellar: :any_skip_relocation, all: "298d35de8c2dc5e5617d9539f44ce4cd08a6a877d1adbf363c90f2ab3dbefb22"
   end
 
   depends_on "python@3.15"
