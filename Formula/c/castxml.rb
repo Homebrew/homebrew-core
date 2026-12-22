@@ -1,8 +1,8 @@
 class Castxml < Formula
   desc "C-family Abstract Syntax Tree XML Output"
   homepage "https://github.com/CastXML/CastXML"
-  url "https://github.com/CastXML/CastXML/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "68e91af54851ef341fae72299f7576892c3317f7b40d00590ed79d00dc30a16c"
+  url "https://github.com/CastXML/CastXML/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "14ccfdde18b0714d86e970a89761341eb2b3f5b5283d67272d268e781a8e0bfa"
   license "Apache-2.0"
   head "https://github.com/CastXML/castxml.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Castxml < Formula
   end
 
   bottle do
-    manifest_sha256 "6c18ac146985ae5b10258c4f0d9ac0a6ccf194ab577ea95e52eac188094b6bfd"
-    sha256 cellar: :any, arm64_golden_gate: "039a14ae39047740a8b6850f53d88148b722bc071cd37395bb8a44c71cfae1f9"
-    sha256 cellar: :any, arm64_tahoe:       "66736a050176a0b00c1e9e4ce673d27d54bf71de45418a1fdf4237f9802febaa"
-    sha256 cellar: :any, arm64_sequoia:     "c9731c93b32a473bd9068438e8d5d883a20b26c2c5320779af2ada2d291aede8"
-    sha256 cellar: :any, arm64_linux:       "d95073b63b918f63e3539542ddb83ceb1f695df7f2460e1ab2264564e8295ffe"
-    sha256 cellar: :any, x86_64_linux:      "55dd10254d28551c47b417bd90e058dc37ee7389442816de913f4a1a9fa88cb4"
+    manifest_sha256 "6f4b4c3c57817bec116a2834409b23ba747ea211e949dbf481c4ad6d82cb2861"
+    sha256 cellar: :any, arm64_golden_gate: "096884b0ed9fe3bedc2c78f869f998838b33c5f31cea3c0d112d3922d131489d"
+    sha256 cellar: :any, arm64_tahoe:       "2058c5e63235a12b2860be511e0164a89329c2d882e21569408d99e7450010a0"
+    sha256 cellar: :any, arm64_sequoia:     "37118fa0047b3dd3493dba34af9dffe2680a154a5ffefa623e7a403f9089f843"
+    sha256 cellar: :any, arm64_linux:       "562d217f998dacb4c2a402a0469b382b84e44874dcc012e88f134a4d23eb2891"
+    sha256 cellar: :any, x86_64_linux:      "e401bdaa4ad847ade6056aea7b24210cdfa1254092ecea3b56ee124e6fe6faad"
   end
 
   depends_on "cmake" => :build
