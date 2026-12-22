@@ -12,12 +12,12 @@ class Xray < Formula
   end
 
   bottle do
-    manifest_sha256 "e19078af3a35d3bddced4e73737346290705bc26e36a1c379f62c034e16f7865"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a8c10206281cc0843d67f694c3c1ca381ed160444c1a422a031235e93ada0d6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a8c10206281cc0843d67f694c3c1ca381ed160444c1a422a031235e93ada0d6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4a8c10206281cc0843d67f694c3c1ca381ed160444c1a422a031235e93ada0d6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7d94fab621dc45557871d9f34f9fbec3caa6bcb3f4d20bd99a07938da06b4735"
-    sha256 cellar: :any,                 x86_64_linux:      "2baa19a52a058aef57419dddafc59a8f75e9fb237feb5f81d4778e006a996bf8"
+    manifest_sha256 "7cadbb4085e25a455fef7ce30359ea8b124dab1c1017e9cd55edd5502ef6817c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e4b3bf8b60a312b0026db233bb5483f7a8b02f7802081e9d15e10f306dc3cf81"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "20579adb6c9fdf8d22a9de45eace1e6c1ac8a5f0d19c4f7b78a60654fcfb1d80"
+    sha256 cellar: :any,                 x86_64_linux:      "95cfe61865a8d58df68a9daf41ef5c5bff22ddd1403ca06800f6aadc5c0cc4be"
   end
 
   depends_on "go" => :build
