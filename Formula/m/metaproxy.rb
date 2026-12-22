@@ -1,8 +1,8 @@
 class Metaproxy < Formula
   desc "Z39.50 proxy and router utilizing Yaz toolkit"
   homepage "https://www.indexdata.com/resources/software/metaproxy/"
-  url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-2.0.1.tar.gz"
-  sha256 "788e61cbada08b08de1876079dda05edf310c1070f15cf07ca451e6bdb02f999"
+  url "https://ftp.indexdata.com/pub/metaproxy/metaproxy-2.0.2.tar.gz"
+  sha256 "f1f43ddfa76d548fa877ea2f95ff3bf477c3233500481492ed7351cd81f7da1a"
   license "GPL-2.0-or-later"
 
   # The homepage doesn't link to the latest source file, so we have to check
