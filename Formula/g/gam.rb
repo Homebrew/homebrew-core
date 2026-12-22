@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.01.tar.gz"
-  sha256 "75ddf0916f26deb8bffe31ffa037d9be55a551f3dc69371a99449cff72d0e255"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.57.02.tar.gz"
+  sha256 "13b04bff87b291f1f723dd5a76cd2f13b8515b75fc06634ce07dfe516ff5efc5"
   license "Apache-2.0"
 
   livecheck do
@@ -14,12 +14,12 @@ class Gam < Formula
   end
 
   bottle do
-    manifest_sha256 "886ccdedfc0e91b1cab690d1ecae04f911050c6a100db14cb8713a45bc35f82d"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e8d6491a6a8837bd40f528faaacf6a7255020ac4bff2fa1fa01dc8e37495ace4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "03ef47aae98331f0e4fd9ffbc9f6b7d11c11514ab1bd2ad5722dad3bb3ef69e0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "635b16e089955e9143261873079fad3557807a04b148c3eaf188b623495531a6"
-    sha256 cellar: :any,                 arm64_linux:       "4e1d30788adcd2f71fef860b0cf82784a9b965cef6f826788249c98db4bbe717"
-    sha256 cellar: :any,                 x86_64_linux:      "d464198b479cb6fce90f7e6eb4183ef7431d93d48f0681e4fc31628d8e24c83d"
+    manifest_sha256 "cd70639f961a0d31f5cf6d0f325599c2fdec1b880df22a0856cc57a9c4ce5318"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f22feb8d3f833d476d0ea32630ff6eb090266cfcdfe5310f629779d6307c0bb3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "584c3af6963c8d08442b95e3f09c18b1ce6e0d6f8c566dfa698a9d873c2c0fe7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c3e0d82695c6bcef7783abc70667c7dc1cbb38fba369ae006ce33b0767df0053"
+    sha256 cellar: :any,                 arm64_linux:       "3fd32e6665a35d8670f28373ca1345477ab6619fd8fa483d920a323af01c57e7"
+    sha256 cellar: :any,                 x86_64_linux:      "df8d9c9bd6624becec1995fd0424773a5e29c19d30e618fe991af38a86811af8"
   end
 
   depends_on "cmake" => :build # for pyscard
@@ -66,8 +66,8 @@ class Gam < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz"
-    sha256 "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "google-api-core" do
@@ -126,8 +126,8 @@ class Gam < Formula
   end
 
   resource "hyperframe" do
-    url "https://files.pythonhosted.org/packages/02/e7/94f8232d4a74cc99514c13a9f995811485a6903d48e5d952771ef6322e30/hyperframe-6.1.0.tar.gz"
-    sha256 "f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08"
+    url "https://files.pythonhosted.org/packages/90/be/9d9fb776e6789acec43efbc0b22b311fc5390397712d1c55ed4036dbd4b2/hyperframe-6.2.0.tar.gz"
+    sha256 "80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f"
   end
 
   resource "idna" do
@@ -201,8 +201,8 @@ class Gam < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
-    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
+    url "https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz"
+    sha256 "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
   end
 
   resource "pyasn1" do
