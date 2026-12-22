@@ -2,7 +2,7 @@ class Beagle < Formula
   desc "Evaluate the likelihood of sequence evolution on trees"
   homepage "https://github.com/beagle-dev/beagle-lib"
   url "https://github.com/beagle-dev/beagle-lib/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "b62bcfce58dadacece78d140c0b2f0e2c255408c96cb95d23f01ea5b7eea1970"
+  sha256 "afad5eb2f0288b35ee62cf7ef66e9532c6c271908e4b8a00465464765183e57d"
   license "MIT"
   compatibility_version 1
 
