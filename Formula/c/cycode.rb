@@ -3,18 +3,18 @@ class Cycode < Formula
 
   desc "Boost security in your dev lifecycle via SAST, SCA, Secrets & IaC scanning"
   homepage "https://github.com/cycodehq/cycode-cli"
-  url "https://files.pythonhosted.org/packages/3f/bc/03bcd9c1f08db59866b0ff614fc878e33c41109b2f0d887ca61e81f2baba/cycode-3.29.0.tar.gz"
-  sha256 "d89532e5539e6dffa9fb8673771f098630a5eb641a05e4e424774769813ff843"
+  url "https://files.pythonhosted.org/packages/86/8c/bb9f4ef8c589bb1f252ba4759b0b778fc956518262446924fb6c758fb1ce/cycode-3.29.1.tar.gz"
+  sha256 "b207dbe3a7192b9f92d84d8565fb000351d091dd46054fca0a02c3c20f41b24a"
   license "MIT"
   head "https://github.com/cycodehq/cycode-cli.git", branch: "main"
 
   bottle do
-    manifest_sha256 "bbb464fa0167fdbec49e52f25f0e404651b689403df4ae522b8758fd567e6d60"
-    sha256 cellar: :any, arm64_golden_gate: "882b69c8148d947e0d25d5568300ef9b7f104965c5e7120b914b1efbe94644f1"
-    sha256 cellar: :any, arm64_tahoe:       "daf70e23a131cc804af9fad6d18fc1e0e4f8d96b848af65a78b44e4bf4823208"
-    sha256 cellar: :any, arm64_sequoia:     "338716196eb874ee14c607f73b5b9ba1837ce4d80adfba07abeb6899a2ef46f2"
-    sha256 cellar: :any, arm64_linux:       "03e8db5ce5de18805d40106025aaf6afaa5388d3c2b316ed245c632234845e6c"
-    sha256 cellar: :any, x86_64_linux:      "e584942a58c057f48098afedfe47426b7b3853d32280eb1c8d59e1000c4c4b8d"
+    manifest_sha256 "4cd679eb1dbf39fa7b6fff8423e50059401b7f0e97c1869ebfce7fbaee3cd285"
+    sha256 cellar: :any, arm64_golden_gate: "f5d0cf82711e70b0a00adcdb1beb78b065a497b949472f60b45cb82ca5b6ac67"
+    sha256 cellar: :any, arm64_tahoe:       "aa2cfbdeab3539255b56ee74083faa8328243a4882d0cc358a45cdbe4ab91f25"
+    sha256 cellar: :any, arm64_sequoia:     "de9d895bb94fdb7337ee8fdac77fa6c0ee14054bc5f5f3aaf5b754d6cd3a142c"
+    sha256 cellar: :any, arm64_linux:       "c36053dd0921b1e5a36638cc0763716b908eb476ac0876d8e1888df359a69269"
+    sha256 cellar: :any, x86_64_linux:      "a08b969cf99586084c0b4d82c8fe3f9a5aa16d32749895d9fa8d14936e1312d1"
   end
 
   depends_on "certifi" => :no_linkage
