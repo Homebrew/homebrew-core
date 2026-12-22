@@ -5,6 +5,14 @@ class Kotofetch < Formula
   sha256 "19afeff83d166bb31410b2fd7c69b12468f918534f22a435ce2e6e3b620d5594"
   license "MIT"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
     manifest_sha256 "de59c9aa1d15cbed61965d06598936333d77e82a633263078ae7e6e4424d6c4c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "273ad98dbbed88bb285897ff60fc2c6afcbcc3df45c3566d8f4a85cccd3be506"
