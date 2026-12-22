@@ -1,8 +1,8 @@
 class Tmuxai < Formula
   desc "AI-powered, non-intrusive terminal assistant"
   homepage "https://tmuxai.dev/"
-  url "https://github.com/alvinunreal/tmuxai/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "324dfd4e55fcddb50d38fab3237d69bc618527c6f67e05426adc3ac3eaeedc45"
+  url "https://github.com/alvinunreal/tmuxai/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "a64d54e0cfc79ceef0b97403abbc241f66651fbc1a93f76b246462b6940dce65"
   license "Apache-2.0"
 
   bottle do
