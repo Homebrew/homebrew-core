@@ -24,6 +24,8 @@ class Ghidra < Formula
   depends_on "python@3.15" => :build
   depends_on "openjdk@25"
 
+  allow_network_access! :build
+
   def install
     ENV["JAVA_HOME"] = Language::Java.java_home("25")
     inreplace "Ghidra/application.properties", "DEV", "PUBLIC" # Mark as a release
