@@ -1,17 +1,17 @@
 class Libtensorflow < Formula
   desc "C interface for Google's OS library for Machine Intelligence"
   homepage "https://www.tensorflow.org/"
-  url "https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.0.tar.gz"
-  sha256 "9e46fa040ad7f960555679515b189ba2b342fd4c96517c952eee490b0eb52a91"
+  url "https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.22.1.tar.gz"
+  sha256 "bab727610c4ba0b825d5d6d6b8c316fe18614dcaef3244394322f3a63968d607"
   license "Apache-2.0"
 
   bottle do
-    manifest_sha256 "6262a46553dc5c106cc9a54e540db57fca95db3736021c328230e8edd097f8fa"
-    sha256 cellar: :any,                 arm64_golden_gate: "f20a55d9ad5fbb34e518a0bd0b55c91d54ca3a83a9313594374a4f81a4ba815a"
-    sha256 cellar: :any,                 arm64_tahoe:       "1b432633397faa24461ff841a3266383d41386cbd68f8ddb0e348ae62722cdff"
-    sha256 cellar: :any,                 arm64_sequoia:     "f158637cda7f3ecafe705cbf0e24c10678b2500c0ff7d0c6d14fc9c7d669f24e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "adb572d3795e1564e364585d49ff3ad91a5272d8e13e6fce625f5f11fd7d2717"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6b522d5763cd1f47cfb05ac0d498cc6b4fce1e88ed10d8fd5d91fa93353ae733"
+    manifest_sha256 "44100d2becd4583081b1ea46ac1810cf821bc290f48356b4ded41ce1b20bbfa1"
+    sha256 cellar: :any,                 arm64_golden_gate: "8caf226d287d5c4b323afce85306af400287c27db1176b622c63b0270c2b74be"
+    sha256 cellar: :any,                 arm64_tahoe:       "d49040e3f4b16f56563c43d8bd11e62cc57cda90aea44c8575cffb243519435e"
+    sha256 cellar: :any,                 arm64_sequoia:     "cfaf5f74419f9cf48d2e42382a26879b52d6d7a28b2a9a74e868adb0e6848a81"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4531a12008e7f304ac5809561d9c5e06e96ddfd16ebec40be049a194e01b835b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "f4baeacabaab206605c2dd576fbb057a7f36a69fedcf764f6fcf65ebae70083e"
   end
 
   depends_on "bazel@7" => :build # TODO: `bazel@8` in 2.23 - https://github.com/tensorflow/tensorflow/pull/129584
