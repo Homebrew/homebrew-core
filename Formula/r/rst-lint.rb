@@ -9,9 +9,8 @@ class RstLint < Formula
   revision 1
 
   bottle do
-    rebuild 1
-    manifest_sha256 "3112cb67fcd89d6df33ee31f206f43cd475781ce2307946ccf4bf4b585bbd4bf"
-    sha256 cellar: :any_skip_relocation, all: "5bfe4a9c45ae4a7a3ffad5221d179e5ef2054a9ff4ffd1579c7cafe4eca60264"
+    manifest_sha256 "af2182a2f511378f5ffb3d6e7164d18999fab5541332500ec00eaeec88fc02d2"
+    sha256 cellar: :any_skip_relocation, all: "e8de91bfa1ffc5a502378f1c01415c16823b9a09ef1f3cff4926c3f40c71a273"
   end
 
   depends_on "python@3.15"
