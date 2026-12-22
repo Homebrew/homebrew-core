@@ -1,8 +1,8 @@
 class Debianutils < Formula
   desc "Miscellaneous utilities specific to Debian"
   homepage "https://tracker.debian.org/pkg/debianutils"
-  url "https://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.24.tar.xz"
-  sha256 "bf79c301ad48e82ddb09d8c0770f6d44294ee9529ae5e54164072f7bf5c57016"
+  url "https://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.25.tar.xz"
+  sha256 "2cbabbf898d22f118ddd4afdb9b394d70ee66f3a1b2591cd7f127e4f12b0c167"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -11,13 +11,12 @@ class Debianutils < Formula
   end
 
   bottle do
-    manifest_sha256 "f0c6047ac8cc71ba0361fad6023b55e45c6981f61d3702a997f411450176ccb0"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c74754e405c7195416a6eee7185c7fc6cc5667911d3c15eff4a299616f0ae4c2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bfb469effa35c07c7e0f45d63dfa6ac0829cf2c50c1e043dc9443dcd0f08f993"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "65e5a7a6ddd283487b870de85d0923236cf73a859cb9d6eef4a7cefd23ff5d9f"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma:      "01995d50a7cdf817d4c385cb46f81b23e341db6c221ac3ed8a7c0ba618f458e9"
-    sha256 cellar: :any,                 arm64_linux:       "c8477c286845207791beae9fbdd4c3bba1a784d90eebba6760a23c61776cda4e"
-    sha256 cellar: :any,                 x86_64_linux:      "eecd6810a9b410c133cb88b65f6855fd46c9073f2ae410a5daf784815d44cddf"
+    manifest_sha256 "1cc74b36859d5753d340d34a0643aff9ed2435fae53102f65b98f5de4671b271"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7a06881169d775d737c4251167e0ab15f7536c927347f714b296e25424e37312"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "19e7ff70cf9a1930056b086d8dc37fa6ecc37f3e1175ded1645f111c7058f548"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e55aa415f7f8fc71e3fbec3ee6765f42748abd8c04e9f16003facddd785e8a95"
+    sha256 cellar: :any,                 arm64_linux:       "54317c97b15392df8ad4f923b91bba1e534bd240afaee82ac3c4e227ceaf2a19"
+    sha256 cellar: :any,                 x86_64_linux:      "762e1691feff155df903f404ae94401fd0bfeef7194d25b5ed9f12fa5987f0a8"
   end
 
   depends_on "autoconf" => :build
