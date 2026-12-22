@@ -32,6 +32,8 @@ class Pay < Formula
     depends_on "openssl@4"
   end
 
+  deny_network_access!
+
   def install
     ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.linux?
     system "just", "install", "pay", *std_cargo_args(path: "rust/crates/cli")
