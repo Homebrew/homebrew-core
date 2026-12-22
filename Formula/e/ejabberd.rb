@@ -1,8 +1,8 @@
 class Ejabberd < Formula
   desc "XMPP application server"
   homepage "https://www.ejabberd.im"
-  url "https://github.com/processone/ejabberd/archive/refs/tags/26.09.tar.gz"
-  sha256 "2853a0ccafc0343ba47a3a848267fd9971c521d594a29c4caa8114bc511f10ab"
+  url "https://github.com/processone/ejabberd/archive/refs/tags/26.12.tar.gz"
+  sha256 "9944fa2dcecbd6802ccd775d624292bfb0941be397984e7c41c21fdb5ff1eb62"
   license "GPL-2.0-or-later"
   head "https://github.com/processone/ejabberd.git", branch: "master"
 
