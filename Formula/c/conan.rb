@@ -3,18 +3,18 @@ class Conan < Formula
 
   desc "Distributed, open source, package manager for C/C++"
   homepage "https://conan.io"
-  url "https://files.pythonhosted.org/packages/4c/14/d3824894e79e48cf8b9c039db10c31304611dd4dd7e7e4b3defc7d0a89b6/conan-2.35.0.tar.gz"
-  sha256 "eb983548c58f384ee7c147dcc6b30bc8605c6e522cbc973f23d600568ff6e5be"
+  url "https://files.pythonhosted.org/packages/be/8b/a8da578cd1c845ee17c96681933ebfb51ca449628b87629189a8aa52e8d6/conan-2.36.0.tar.gz"
+  sha256 "1edf6405e6e9ec8ae4e8c9433d9a8ec71eec73c381144c58997062c45db4eee0"
   license "MIT"
   head "https://github.com/conan-io/conan.git", branch: "develop2"
 
   bottle do
-    manifest_sha256 "acbb24e056a28a25b6a98558ccf484205ad45003060c13f0650c4fba0fb887d7"
-    sha256 cellar: :any, arm64_golden_gate: "b9b60132aa5dbfe9d4dfcf9bb34d4569c83dd9c60758dd4600404050eb7290af"
-    sha256 cellar: :any, arm64_tahoe:       "eadc42e2ad87f3bfc72e9aca7365114f244ade5ac7ac2086f38869e108d0aa85"
-    sha256 cellar: :any, arm64_sequoia:     "d7c61700b50cbe071f40ff1cadcf91bc088ca5de74e5f0b5e2ca141cbafa832e"
-    sha256 cellar: :any, arm64_linux:       "3e903db2dc6c03d601f67217255c80d938df6b58509aacaaf8f4472635a4f6ff"
-    sha256 cellar: :any, x86_64_linux:      "534bf76f6056941ca5f1eed9087ec064f5bef0416686d7a884a5a542d13f7f1a"
+    manifest_sha256 "46e088e1a098b7771ff842afd744b0ed104d46ae8d08dac493a445f466a0f272"
+    sha256 cellar: :any, arm64_golden_gate: "25018f377a5b3855040dfd1dae3e1ff4bf5bf6e52af2df759974277bcddef6d0"
+    sha256 cellar: :any, arm64_tahoe:       "b4a876bfb33f8e1b9db1858845baec0337e163e1278efb3a0aaad5b14c094f2a"
+    sha256 cellar: :any, arm64_sequoia:     "1e8e7835e7b380b92aec794b66cf5268e43e565c75df2477f07ef8f2794ef887"
+    sha256 cellar: :any, arm64_linux:       "7992e962ff72abbbd30b6f5d74bce8cf0a86eb7ef3fa8e95bcf267367a071143"
+    sha256 cellar: :any, x86_64_linux:      "734b0d6a006c6b89a8be2664a75e1af8ffe9a5de9bef2b3a4e6448624490f620"
   end
 
   depends_on "pkgconf" => :build
@@ -47,8 +47,8 @@ class Conan < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -67,8 +67,8 @@ class Conan < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "requests" do
@@ -82,8 +82,8 @@ class Conan < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
 
   allow_network_access! [:build, :test]
