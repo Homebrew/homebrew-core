@@ -1,8 +1,8 @@
 class HeadscaleCli < Formula
   desc "CLI for headscale, an open-source implementation of the Tailscale control server"
   homepage "https://github.com/juanfont/headscale"
-  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.8.tar.gz"
-  sha256 "77dcadd5e9f6620a20152508af38d65e61aef2c9977bdc031d76db3355e54300"
+  url "https://github.com/juanfont/headscale/archive/refs/tags/v0.29.9.tar.gz"
+  sha256 "da22d4b2abaa40290de89de672dd390435cc919febe5e64f72b64b341e2bfe2e"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,12 +11,12 @@ class HeadscaleCli < Formula
   end
 
   bottle do
-    manifest_sha256 "164774b7356f28fbb2bbee417414be8ae7410017d14d6842a2d1cdd0eac0f1e3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4d1dcf1460c0080350ff31f767d89a3a33cbe614334c724cf6f59173b53f171a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f3652852edbe58f70d8f852041291406f144bbe615b7c89e0e38cdf277aaeb12"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5be05454fba2ead90d0e8bb010ba9bb798545163af6d113d55ca22da692675be"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "2e0f186ad785934df6e6261fad79b9ef7e7c04190c619462537be79a27fe21f7"
-    sha256 cellar: :any,                 x86_64_linux:      "ec8d118830b7b50a9644bda43beb805d37f1b9a5c84ada1e340ee41fea99b081"
+    manifest_sha256 "e2a40eb5795a3cbb593a9e7120fca2840c6b77316c9593e6bd142579b6b71674"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5f97a0cb1bfae61e9f42319191da0583973f4be47f56fa988043ab83fd54c61e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e8b2817c4d1f4c23bb750d8377e37dc5883105ced141299f3e64ec4738eef526"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ab5ad35485c0801535bf5bcd9c97d82ce75f2c66ee801dad07be990f0dc79ce5"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8f7ad41310475ee8bfa01943a9d3cce53d5343ab420d0c891bf9f0cf4bac206f"
+    sha256 cellar: :any,                 x86_64_linux:      "b06670e07a22a7f6644d48baf0fdf660cddc931ff9a4a87c2f1b8edfd91e374b"
   end
 
   depends_on "go" => :build
