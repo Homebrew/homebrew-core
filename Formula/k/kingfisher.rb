@@ -1,8 +1,8 @@
 class Kingfisher < Formula
   desc "MongoDB's blazingly fast secret scanning and validation tool"
   homepage "https://mongodb.github.io/kingfisher/"
-  url "https://github.com/mongodb/kingfisher/archive/refs/tags/v2.24.0.tar.gz"
-  sha256 "1389e46476c182b96c6f3cc6bca148687c4bc87e3301a2f0950fa3ab018bc2c3"
+  url "https://github.com/mongodb/kingfisher/archive/refs/tags/v2.25.0.tar.gz"
+  sha256 "f54b0eeabc70dde3e4dea5d257f39f7f255f941ae1fa7006c6bb5c8f0a95c5a5"
   license "Apache-2.0"
   compatibility_version 1
 
