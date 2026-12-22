@@ -1,19 +1,19 @@
 class Maturin < Formula
   desc "Build and publish Rust crates as Python packages"
   homepage "https://github.com/PyO3/maturin"
-  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.16.0.tar.gz"
-  sha256 "b22d15b7dc4f27af50b831af0866bcd901bcce2433182c5b2f252dd420531c0d"
+  url "https://github.com/PyO3/maturin/archive/refs/tags/v1.17.0.tar.gz"
+  sha256 "7720884d604a2bcfa2fc1ba7af160b5937ef57469b58c6e35b7e3c948427df2a"
   license any_of: ["Apache-2.0", "MIT"]
   compatibility_version 1
   head "https://github.com/PyO3/maturin.git", branch: "main"
 
   bottle do
-    manifest_sha256 "e112f4b1dcc3dcb6c3cc269064acb93df217e4d1c2e12fdcda9338b447c157a5"
-    sha256 cellar: :any, arm64_golden_gate: "47518a23fcf2088986e099be71de79541b9be7eb0fad4c293cd655f6d91cea13"
-    sha256 cellar: :any, arm64_tahoe:       "40f95b534ebee4f9a7c4b6319cebfc7aa40c7defdacb9abcc89d37f352a9f1b2"
-    sha256 cellar: :any, arm64_sequoia:     "64f7c0cfe9297954a1d7b7a8a9f149a5719b7360a6d37b75a075201e591d411e"
-    sha256 cellar: :any, arm64_linux:       "024566cd51195d70510dbb0c45c5efb88b50ffc832c9c8fe403ac2fd6fc50620"
-    sha256 cellar: :any, x86_64_linux:      "964114a2c9bbbeffd950d1ea036957048bd6f1c3cb1eeb489a4bd3a61ab9d267"
+    manifest_sha256 "b5cd4dd5c6ab8ba12544300e1ab04928d7cd0abe21bc8c5fbf41be9c4efdf531"
+    sha256 cellar: :any, arm64_golden_gate: "22ff520a9f5ad3ffa8bc5136a11954b41682c1ad1a23265ab534a9df6a65fd22"
+    sha256 cellar: :any, arm64_tahoe:       "0ff62d23d5a81871ec163337b454d168458c4b33efbece0c36c5261b57f6ec9d"
+    sha256 cellar: :any, arm64_sequoia:     "da8e000471b823521d23b1ef2ab940858cba5c74b62bbb07fc649fc88fc42346"
+    sha256 cellar: :any, arm64_linux:       "5d566fcb088c9f39b9f7c0c2cddfa7e0e5004d6d29557c8036202b259ca0ee1c"
+    sha256 cellar: :any, x86_64_linux:      "cbda6c88b51c064acd33315c970da948c0aec88133b1c721e8f5d983ae69f6a5"
   end
 
   depends_on "pkgconf" => :build
