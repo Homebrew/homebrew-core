@@ -1,8 +1,8 @@
 class Libplist < Formula
   desc "Library for Apple Binary- and XML-Property Lists"
   homepage "https://libimobiledevice.org/"
-  url "https://github.com/libimobiledevice/libplist/releases/download/2.8.1/libplist-2.8.1.tar.bz2"
-  sha256 "2a1792e5820e1657c173735fde75baeebd6dd967d2ac47be1e3891ddc64ebefa"
+  url "https://github.com/libimobiledevice/libplist/releases/download/2.9.0/libplist-2.9.0.tar.bz2"
+  sha256 "4319a1c0941d8f6613246d107943a153b54cc0cfc55ae40ab735a1fe253b915e"
   license "LGPL-2.1-or-later"
   compatibility_version 2
   head "https://github.com/libimobiledevice/libplist.git", branch: "master"
