@@ -9,13 +9,12 @@ class Aerleon < Formula
   head "https://github.com/aerleon/aerleon.git", branch: "main"
 
   bottle do
-    rebuild 1
-    manifest_sha256 "32321506b6767f69d206d9e54e423fa517b44b1e5b4fcbfde1ae30e3a0828adc"
-    sha256 cellar: :any, arm64_golden_gate: "82b6072b7119e80184baf11f8bd1f54bdb52904869c54b227f6387c23276e3db"
-    sha256 cellar: :any, arm64_tahoe:       "d03ec72cd6b33e50a9ed9ba406f9668d39f6ef4682369e229576e4042d49084f"
-    sha256 cellar: :any, arm64_sequoia:     "32f390d55ae2bbf6cf3414350acecd2951cd60dcb352533de5a1f59bba65a3dd"
-    sha256 cellar: :any, arm64_linux:       "54116f0362403bd122a09ed85b0fbf45f32413930e46117ad5b8f8c7ab2f1dcd"
-    sha256 cellar: :any, x86_64_linux:      "593ea26e2dbc7410db8aaa4ba620621ade3af20df41ec5dcc09215ffdab07be1"
+    manifest_sha256 "9624cf803618e7c4092d2b34b5b519ea96386ea220db88f6b88a1a4191a33322"
+    sha256 cellar: :any, arm64_golden_gate: "c2f3bb06bd8392cfffe5f0f91da71938f1a6ddcd66c5859e55d8d477b0132aa2"
+    sha256 cellar: :any, arm64_tahoe:       "77370b8b4f780d5df692e401316d7f14eb6175db6c9b5f54fa4251fd1c795dc8"
+    sha256 cellar: :any, arm64_sequoia:     "30fabf2e4b7562520f7c0b948c9219c83f97ea20840b62a6acf1f495165b0b83"
+    sha256 cellar: :any, arm64_linux:       "bedcb1dff0b3d77467ea1b51770e8db391da7058ec0f531c43962f3b482284e7"
+    sha256 cellar: :any, x86_64_linux:      "69524321a316a79859fdf695abe1f974c73ff2e84c058753756148f1f0071b42"
   end
 
   depends_on "libyaml"
