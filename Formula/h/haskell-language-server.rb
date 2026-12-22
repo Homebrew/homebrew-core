@@ -4,7 +4,7 @@ class HaskellLanguageServer < Formula
   url "https://github.com/haskell/haskell-language-server/releases/download/2.15.0.0/haskell-language-server-2.15.0.0-src.tar.gz"
   sha256 "a6ecf9eeac802dfa358f151d4309803ca082671ed18195d1db0d60771a2159e2"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/haskell/haskell-language-server.git", branch: "master"
 
   # we need :github_latest here because otherwise
@@ -15,13 +15,12 @@ class HaskellLanguageServer < Formula
   end
 
   bottle do
-    rebuild 1
-    manifest_sha256 "0a6cabee6e465a66f4fcb63c87acae8c2a904ff4c66299aa848bd9a202b250a9"
-    sha256 cellar: :any, arm64_golden_gate: "b5b6fa989291c838e53f0a713768d21d004662ac35321bc914daeea929d19732"
-    sha256 cellar: :any, arm64_tahoe:       "9bef49d4d54ec5eab2a34d1c24df8b631db0975ecef8571bc3d5a3524227f7e3"
-    sha256 cellar: :any, arm64_sequoia:     "80ae0611b5cfa0ef547f2b8e1f3801cc7454da894abd296bd914c7466c5f3b7f"
-    sha256 cellar: :any, arm64_linux:       "1df3395b34aaf6895a5b0a3700148f030a9e142026279634f37f7db2a7fcd39a"
-    sha256 cellar: :any, x86_64_linux:      "326f789ef1b852dc2f658433d7a8be642feba57641d900dd67203c42ed0862dc"
+    manifest_sha256 "47a33c5f4d9ebbf32e9403530fb4cd26dc4e2bc93a48e483a3df4d9330bb2467"
+    sha256 cellar: :any, arm64_golden_gate: "b2f930507dbcc3a08ebd191f87f9a97de420f825d3a04943c0990613c7e611d8"
+    sha256 cellar: :any, arm64_tahoe:       "8c8671fe33d587a20c4dddd32dae6a6a0cdaf13d757ebab21b7ae92582ba245b"
+    sha256 cellar: :any, arm64_sequoia:     "30a00922790467a9cfc3c1a2688b6c8836b55e0c0cd3587a8b6982c77b0a0ee5"
+    sha256 cellar: :any, arm64_linux:       "1b8ece4c3573e4a49873648bc6bc6bde06829d8d2b82315a28367492f7d017d5"
+    sha256 cellar: :any, x86_64_linux:      "20b0adf968d7dea0a6276b821643200c872a0b57f02dea96406f99337e45d6f8"
   end
 
   depends_on "cabal-install" => [:build, :test]

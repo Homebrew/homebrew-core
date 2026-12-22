@@ -1,8 +1,8 @@
 class GhcAT912 < Formula
   desc "Glorious Glasgow Haskell Compilation System"
   homepage "https://haskell.org/ghc/"
-  url "https://downloads.haskell.org/~ghc/9.12.4/ghc-9.12.4-src.tar.xz"
-  sha256 "02d1ee5080acf00e135b93b238f09015b06ff27254cde59669cf57c42c2bee43"
+  url "https://downloads.haskell.org/~ghc/9.12.5/ghc-9.12.5-src.tar.xz"
+  sha256 "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -15,12 +15,12 @@ class GhcAT912 < Formula
   end
 
   bottle do
-    manifest_sha256 "7a082805aacb371d66f77a888947515027511160ef63024e6b8f496d7067707d"
-    sha256 cellar: :any, arm64_golden_gate: "e2c23f3f66da5105a223973127cccbc7c390026dd82f8a312aaad25916b3a48b"
-    sha256 cellar: :any, arm64_tahoe:       "b77c10e1ebf331a8a90c022f1eb3578c18c9f841fc736e47f50ca51f98da51b9"
-    sha256 cellar: :any, arm64_sequoia:     "1611dc3f9cfb311161482efad812660eda84fd14cf0c30e482c02c28730a0fe9"
-    sha256               arm64_linux:       "8629b6af9428b10fa30d79c772b4c8170e5f02c83448b8704d1b6ca8a199186c"
-    sha256               x86_64_linux:      "99e0f11fa78962b4003b2d55ce52fe5c54c15e102e4c811f78d15c0994e7f978"
+    manifest_sha256 "7fa8f78c836397cb1e643737b19501466d4327cc3f96354b1f0a87a3ebbad911"
+    sha256 cellar: :any, arm64_golden_gate: "5816e5ce27919e89f0a8be87b251b77ab9379ce49f720d209d4b224086748eb1"
+    sha256 cellar: :any, arm64_tahoe:       "8648b9f53187543191302f60f8eeb7eaa5d3dd5d550e5fbd32038739c725a475"
+    sha256 cellar: :any, arm64_sequoia:     "29fd27a65ba2dda94327b239ba0f0ac5be37827f53f2fafccb18e99b6d4f98ad"
+    sha256               arm64_linux:       "ad441ad538d68b1883a13703fbc1488ef12f12319fc021a2a5e5c16c1af1a8f6"
+    sha256               x86_64_linux:      "bfe04b8f641d54456060050cd79484b85516a4a27cf8a8d97e2a3d2dbf618bc0"
   end
 
   keg_only :versioned_formula
@@ -38,60 +38,51 @@ class GhcAT912 < Formula
 
   on_linux do
     on_arm do
-      # _build/stage1/compiler/build/GHC.p_dyn_o:(.text..LsO5W_info+0x198): relocation truncated to fit:
-      # R_AARCH64_JUMP26 against symbol `ghczm9zi12zi3zminplace_GHCziUtilsziPanic_showGhcException_info'
-      # defined in .text.ghczm9zi12zi3zminplace_GHCziUtilsziPanic_showGhcException_info section in
-      # _build/stage1/compiler/build/GHC/Utils/Panic.p_dyn_o
+      # https://gitlab.haskell.org/ghc/ghc/-/work_items/26994
       depends_on "binutils" => :build
     end
   end
 
   # A binary of ghc is needed to bootstrap ghc
   resource "binary" do
+    livecheck do
+      url "https://downloads.haskell.org/~ghc/#{LATEST_VERSION}/hadrian-bootstrap-sources/"
+      regex(/href=.*?hadrian-bootstrap-sources[._-]v?(\d+(?:\.\d+)+)\.t/i)
+    end
+
     on_macos do
       on_arm do
-        url "https://downloads.haskell.org/~ghc/9.10.3/ghc-9.10.3-aarch64-apple-darwin.tar.xz"
-        sha256 "9f50ddd87be5cb994c719402778d6c7fdd341934fd4fbc0fcc3ecb40d49f860c"
+        url "https://downloads.haskell.org/~ghc/9.10.1/ghc-9.10.1-aarch64-apple-darwin.tar.xz"
+        sha256 "ffaf83b5d7a8b2c04920c6e3909c0be21dde27baf380d095fa27e840a3a2e804"
       end
       on_intel do
-        url "https://downloads.haskell.org/~ghc/9.10.3/ghc-9.10.3-x86_64-apple-darwin.tar.xz"
-        sha256 "01e4ff9530c124408db0b0f9ec7e4be35b300a6aee939c5758d1acf22d51693f"
+        url "https://downloads.haskell.org/~ghc/9.10.1/ghc-9.10.1-x86_64-apple-darwin.tar.xz"
+        sha256 "8cf22188930e10d7ac5270d425e21a3dab606af73a655493639345200c650be9"
       end
     end
     on_linux do
       on_arm do
-        url "https://downloads.haskell.org/~ghc/9.10.3/ghc-9.10.3-aarch64-deb10-linux.tar.xz"
-        sha256 "99b85c1948e58e310f4e29cd2c8724a18c246c07e12637d8cbd591a064138236"
+        url "https://downloads.haskell.org/~ghc/9.10.1/ghc-9.10.1-aarch64-deb10-linux.tar.xz"
+        sha256 "e6df50e62b696e3a8b759670fc79207ccc26e88a79a047561ca1ccb8846157dd"
       end
       on_intel do
-        url "https://downloads.haskell.org/~ghc/9.10.3/ghc-9.10.3-x86_64-ubuntu20_04-linux.tar.xz"
-        sha256 "b6200c32a56f26f5d2ff77c92481a47a53bb3d43cbc82b59a997aed2ad5fd937"
+        url "https://downloads.haskell.org/~ghc/9.10.1/ghc-9.10.1-x86_64-ubuntu20_04-linux.tar.xz"
+        sha256 "ae3be406fdb73bd2b0c22baada77a8ff2f8cde6220dd591dc24541cfe9d895eb"
       end
     end
   end
 
-  resource "cabal-install" do
-    on_macos do
-      on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-aarch64-darwin.tar.xz"
-        sha256 "e02f4561fbce72b198a3c6c81b9f211f9c7cbf40c073f8f2ee59f835dd1dd502"
-      end
-      on_intel do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-x86_64-darwin.tar.xz"
-        sha256 "e09fec9aa6379d79a749d337446fa72f03f880a577d149c7b039592860bea095"
-      end
-    end
-    on_linux do
-      on_arm do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-aarch64-linux-deb10.tar.xz"
-        sha256 "88363ac9f40849adf050872c14c0891eafcba5482f73537c9f2892943d135aa7"
-      end
-      on_intel do
-        url "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/cabal-install-3.16.1.0-x86_64-linux-ubuntu20_04.tar.xz"
-        sha256 "4396b9beb4e77e9a732aea35c3f12fa0993a64ea32d257add4b7b7d5b23c7894"
-      end
+  resource "hadrian-bootstrap-sources" do
+    url "https://downloads.haskell.org/~ghc/9.12.5/hadrian-bootstrap-sources/hadrian-bootstrap-sources-9.10.1.tar.gz", using: :nounzip
+    version "9.12.5"
+    sha256 "78a71037a3a33bcb0ea741a18a3205b1d18bc5e44edbf4a6b726b4fffc1d61c0"
+
+    livecheck do
+      formula :parent
     end
   end
+
+  deny_network_access!
 
   def install
     # ENV.cc and ENV.cxx return specific compiler versions on Ubuntu, e.g.
@@ -117,8 +108,7 @@ class GhcAT912 < Formula
     end
 
     ENV.prepend_path "PATH", binary/"bin"
-    resource("cabal-install").stage { (binary/"bin").install "cabal" }
-    system "cabal", "v2-update"
+    system "hadrian/bootstrap/bootstrap.py", "-s", resource("hadrian-bootstrap-sources").cached_download
 
     if OS.mac?
       # https://gitlab.haskell.org/ghc/ghc/-/issues/22595#note_468423
@@ -127,10 +117,11 @@ class GhcAT912 < Formula
     end
 
     system "./configure", "--prefix=#{prefix}", "--disable-numa", "--with-system-libffi", *args
+    # Skip profiled libraries: they are over half of the installed size and only used to profile Haskell programs
     hadrian_args = %W[
       -j#{ENV.make_jobs}
       --prefix=#{prefix}
-      --flavour=release
+      --flavour=release+no_profiled_libs
       --docs=no-haddocks
       --docs=no-sphinx-html
       --docs=no-sphinx-pdfs
@@ -140,7 +131,7 @@ class GhcAT912 < Formula
     hadrian_args << "*.*.ghc.*.opts += -fPIC -fexternal-dynamic-refs" if OS.linux? && !Hardware::CPU.arm?
 
     # Let hadrian handle its own parallelization
-    ENV.deparallelize { system "hadrian/build", "install", *hadrian_args }
+    ENV.deparallelize { system "_build/bin/hadrian", "install", *hadrian_args }
 
     bash_completion.install "utils/completion/ghc.bash" => "ghc"
     (lib/"ghc-#{version}/lib/package.conf.d/package.cache").unlink
