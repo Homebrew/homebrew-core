@@ -10,8 +10,8 @@ class Flit < Formula
   head "https://github.com/pypa/flit.git", branch: "main"
 
   bottle do
-    manifest_sha256 "9d82d994a4dccc88d3b0b4976054d517cc0222dd5914b8f285147fd991b574dc"
-    sha256 cellar: :any_skip_relocation, all: "20df208a1b9fee13ca2dca5eb6f4fb4471e66f08d3f1428d6df3eb91722e0f17"
+    manifest_sha256 "e9a4895086a91c23dba64dd1f1521614f49f6900ece3ba2367084218edcedefb"
+    sha256 cellar: :any_skip_relocation, all: "5ac321e8ed2c38aa8bd6592b256a81eb3109202e8d270c6a9cf2d768f84fd23e"
   end
 
   depends_on "certifi"
