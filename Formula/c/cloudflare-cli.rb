@@ -1,8 +1,8 @@
 class CloudflareCli < Formula
   desc "Official CLI for the Cloudflare API and developer platform"
   homepage "https://developers.cloudflare.com/cf/"
-  url "https://registry.npmjs.org/cf/-/cf-1.2.0.tgz"
-  sha256 "ac12d50a31fe51359c298632cf9a74670194366dbf414bcfb2c304b99907a951"
+  url "https://registry.npmjs.org/cf/-/cf-1.3.0.tgz"
+  sha256 "55db9f74243d0606c59734f736b5466b61023c7be60b4ba0ed0f12ced7932099"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
