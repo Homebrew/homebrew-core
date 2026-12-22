@@ -1,18 +1,18 @@
 class Gomi < Formula
   desc "Functions like rm but with the ability to restore files"
   homepage "https://gomi.dev"
-  url "https://github.com/babarot/gomi/archive/refs/tags/v1.14.1.tar.gz"
-  sha256 "c93afd2aaf191d332a0c57da5503b37f36907c805716718071b3b1fcf15263ca"
+  url "https://github.com/babarot/gomi/archive/refs/tags/v1.14.2.tar.gz"
+  sha256 "3a87d46ee83b878dbeb3a2e0ab4be1fccdf795b27abb215ecce4b2eb67af1e23"
   license "MIT"
   head "https://github.com/babarot/gomi.git", branch: "main"
 
   bottle do
-    manifest_sha256 "a3b8bdac25ea38426bd26c0604c0fb0124fb74d7dd0920d4f49be6f41b1e9c4b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "26a5fdbb6cdc406be390b42de22d152a7ceeed5c5b16881fbfee48227cfd1327"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "26a5fdbb6cdc406be390b42de22d152a7ceeed5c5b16881fbfee48227cfd1327"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26a5fdbb6cdc406be390b42de22d152a7ceeed5c5b16881fbfee48227cfd1327"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c750d36b0148931215d1cbe35c5b9ef32851f9c7b03562b26c92d21eb75487d3"
-    sha256 cellar: :any,                 x86_64_linux:      "69470918a2baf4801c0e24164c76e72ffe9d20c40461261affdff74efbce433a"
+    manifest_sha256 "f607174ae2ba74175bc89f36f26d461fe8f8d0c0beac0236c8a357495f8f26dd"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6bad0820d56ec15b018680a36837450d4c562d375c6672eb218ed595062b4c22"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6bad0820d56ec15b018680a36837450d4c562d375c6672eb218ed595062b4c22"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6bad0820d56ec15b018680a36837450d4c562d375c6672eb218ed595062b4c22"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f10c16772c73b395a70eb26f9ed12df0b62511b6c4cc8caa4ae73351477da6de"
+    sha256 cellar: :any,                 x86_64_linux:      "99384c436da4a8de0056e27b925fbd10df04e65a54e94039240aabff762888ba"
   end
 
   depends_on "go" => :build
