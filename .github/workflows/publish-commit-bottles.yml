@@ -204,6 +204,45 @@ jobs:
           gh pr comment "$PR" --body "$MESSAGE" --repo "$GITHUB_REPOSITORY"
           gh pr edit --add-label 'no push access' "$PR" --repo "$GITHUB_REPOSITORY"
 
+      # A PR branch can't be pushed to while the PR is in the merge queue, so the PR
+      # would be merged without its bottles. `upload` queues it again after pushing them.
+      - name: Dequeue PR until bottles are published
+        if: >
+          fromJson(steps.pr-branch-check.outputs.requires_merge) &&
+          fromJson(steps.pr-branch-check.outputs.bottles)
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_PUBLIC_REPO_TOKEN }}
+          ID: ${{ steps.pr-branch-check.outputs.node_id }}
+          QUERY: |-
+            query ($id: ID!) {
+              node(id: $id) {
+                ... on PullRequest {
+                  isInMergeQueue
+                }
+              }
+            }
+          MUTATION: |-
+            mutation ($input: DequeuePullRequestInput!) {
+              dequeuePullRequest(input: $input) {
+                clientMutationId
+              }
+            }
+        run: |
+          in_merge_queue="$(
+            gh api graphql \
+              --field id="$ID" \
+              --raw-field query="$QUERY" \
+              --jq '.data.node.isInMergeQueue'
+          )"
+
+          if [[ "$in_merge_queue" = "true" ]]
+          then
+            echo "::notice ::Removing PR #$PR from the merge queue until its bottles are published."
+            gh api graphql \
+              --field "input[id]=$ID" \
+              --raw-field query="$MUTATION"
+          fi
+
       - name: Dispatch replacement pull request
         if: >
           fromJson(steps.pr-branch-check.outputs.replace) &&
