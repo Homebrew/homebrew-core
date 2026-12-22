@@ -1,18 +1,18 @@
 class Tbb < Formula
   desc "Rich and complete approach to parallelism in C++"
   homepage "https://uxlfoundation.github.io/oneTBB/"
-  url "https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.2.0.tar.gz"
-  sha256 "80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c"
+  url "https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.3.0.tar.gz"
+  sha256 "f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
-    manifest_sha256 "33156a1c12c04afc7d606ad571c9fb1e364934656a08cc51888e632fb7455ef5"
-    sha256 cellar: :any, arm64_golden_gate: "3d1677c85dad2c9d18fce14e69d12d3a0521226afa1c1b9e87bc6f2ed4e6078e"
-    sha256 cellar: :any, arm64_tahoe:       "245d6a77dc0e52db1c57c41558b175f9746bb08dea5cadc8fe0a46683479871d"
-    sha256 cellar: :any, arm64_sequoia:     "b42c154310ff3819dd5efcef8a52e6f12547bf52d2299c9e60bf88e4c22b46bd"
-    sha256 cellar: :any, arm64_linux:       "2f9bc4dafac1d7c87755199bb4473ab56ad2e614069e6a8ec552ccd2be215ab7"
-    sha256 cellar: :any, x86_64_linux:      "a487a69a8296f6f1cf116ab66fa01113dd2729993bf64da38030f5523c983805"
+    manifest_sha256 "e1222f7c71ce57529dbe3bc4ddbabf952f7febaf6efaf688e035a9ee2e8fb0c9"
+    sha256 cellar: :any, arm64_golden_gate: "0eba2d475191fd415e234942644f48d5a5f3f48a0dee30843f6875dcae94a267"
+    sha256 cellar: :any, arm64_tahoe:       "bb0da2f6a4f2d9360ef732529c401ba9d3b6b3323d6612136a3f5ceb69e52ae8"
+    sha256 cellar: :any, arm64_sequoia:     "9feb932c2415b7086c3ae49cb7dcf9eb994feff07e8b1dc0a78856a71d90712b"
+    sha256 cellar: :any, arm64_linux:       "6a5d614d5f266547e2008f660a4b72712c8ac2963ae1288d6ad069473f2c7d78"
+    sha256 cellar: :any, x86_64_linux:      "5989590e2d23fb9d4423d83fa240d84f11b9ac560528c0a2ed7166d1996c9b76"
   end
 
   depends_on "cmake" => :build
