@@ -9,12 +9,12 @@ class Conan < Formula
   head "https://github.com/conan-io/conan.git", branch: "develop2"
 
   bottle do
-    manifest_sha256 "acbb24e056a28a25b6a98558ccf484205ad45003060c13f0650c4fba0fb887d7"
-    sha256 cellar: :any, arm64_golden_gate: "b9b60132aa5dbfe9d4dfcf9bb34d4569c83dd9c60758dd4600404050eb7290af"
-    sha256 cellar: :any, arm64_tahoe:       "eadc42e2ad87f3bfc72e9aca7365114f244ade5ac7ac2086f38869e108d0aa85"
-    sha256 cellar: :any, arm64_sequoia:     "d7c61700b50cbe071f40ff1cadcf91bc088ca5de74e5f0b5e2ca141cbafa832e"
-    sha256 cellar: :any, arm64_linux:       "3e903db2dc6c03d601f67217255c80d938df6b58509aacaaf8f4472635a4f6ff"
-    sha256 cellar: :any, x86_64_linux:      "534bf76f6056941ca5f1eed9087ec064f5bef0416686d7a884a5a542d13f7f1a"
+    manifest_sha256 "46e088e1a098b7771ff842afd744b0ed104d46ae8d08dac493a445f466a0f272"
+    sha256 cellar: :any, arm64_golden_gate: "25018f377a5b3855040dfd1dae3e1ff4bf5bf6e52af2df759974277bcddef6d0"
+    sha256 cellar: :any, arm64_tahoe:       "b4a876bfb33f8e1b9db1858845baec0337e163e1278efb3a0aaad5b14c094f2a"
+    sha256 cellar: :any, arm64_sequoia:     "1e8e7835e7b380b92aec794b66cf5268e43e565c75df2477f07ef8f2794ef887"
+    sha256 cellar: :any, arm64_linux:       "7992e962ff72abbbd30b6f5d74bce8cf0a86eb7ef3fa8e95bcf267367a071143"
+    sha256 cellar: :any, x86_64_linux:      "734b0d6a006c6b89a8be2664a75e1af8ffe9a5de9bef2b3a4e6448624490f620"
   end
 
   depends_on "pkgconf" => :build
