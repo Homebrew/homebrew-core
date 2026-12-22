@@ -2,18 +2,18 @@ class Revive < Formula
   desc "Fast, configurable, extensible, flexible, and beautiful linter for Go"
   homepage "https://revive.run"
   url "https://github.com/mgechev/revive.git",
-      tag:      "v1.17.1",
-      revision: "a13d6ab1804751f8f4f964fb1154d057fc9c9ff6"
+      tag:      "v1.18.0",
+      revision: "38ff3dbe39ff492f827df85a9714237c8eb7d839"
   license "MIT"
   head "https://github.com/mgechev/revive.git", branch: "master"
 
   bottle do
-    manifest_sha256 "c8f85c9525e7376bb45a8adb97aa95cd78f95572e4d4d4d29ba08b298e12bd04"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8904d4423c264c19996af00d262ca04615eca6c78c0979403970ac08f47569fa"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8904d4423c264c19996af00d262ca04615eca6c78c0979403970ac08f47569fa"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8904d4423c264c19996af00d262ca04615eca6c78c0979403970ac08f47569fa"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "71f750c4ab2b86ffeac2ac1031ec98c17f0e190caea58f7579a9eca1a3a0f552"
-    sha256 cellar: :any,                 x86_64_linux:      "185e99ac86bd12caa23c951e5075264db36e35efe01aaa75c528a63642646038"
+    manifest_sha256 "d5dd6c36d019f9af831b50a9108974ec0efd713165b32c1ad87bb85f7810fe78"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "97eaa3fb3d66c3960610f7c76565afa755b933966fc63ddaeab425404eecae35"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "97eaa3fb3d66c3960610f7c76565afa755b933966fc63ddaeab425404eecae35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "97eaa3fb3d66c3960610f7c76565afa755b933966fc63ddaeab425404eecae35"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "d320b5e560f24e80017691faedea023c76a785a59dec0d730c71b09c86299aaf"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "04fb1b991490f35c3992eaabb089bbf9356b9cf92431de70ad934ac72284ea97"
   end
 
   depends_on "go" => [:build, :test]
