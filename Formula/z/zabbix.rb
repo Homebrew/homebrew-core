@@ -1,8 +1,8 @@
 class Zabbix < Formula
   desc "Availability and monitoring solution"
   homepage "https://www.zabbix.com/"
-  url "https://cdn.zabbix.com/zabbix/sources/stable/8.0/zabbix-8.0.0.tar.gz"
-  sha256 "55469ac599fd1443370ecf4288655d4d62109ad3a686711c4f3e0d428338ca77"
+  url "https://cdn.zabbix.com/zabbix/sources/stable/8.0/zabbix-8.0.1.tar.gz"
+  sha256 "0e4f5255ea8b7a46898e066d4eb0b4b8c32709de6ac4d60584085b748e953d23"
   license "AGPL-3.0-only"
   head "https://github.com/zabbix/zabbix.git", branch: "master"
 
@@ -12,12 +12,12 @@ class Zabbix < Formula
   end
 
   bottle do
-    manifest_sha256 "1e99d07abc4df7a83a9c819ad819568bed0cf9371ed1d4244e4ca79ea29490d6"
-    sha256 arm64_golden_gate: "092107b6433b7d8884edd6fea7bc616a8addb78cbe5619be0eff029d026541c2"
-    sha256 arm64_tahoe:       "a80413d48e2f16cd024dc46478db39bbdd4f7806a10c81bf9b04c0d280a4c3c0"
-    sha256 arm64_sequoia:     "3f5729633a6f591dbb5fa6a77950ca309e257cbea871e8c7dc691a2fa608e7d6"
-    sha256 arm64_linux:       "4ef2a223881b9712adbc34a993d105bd512360c8ec74915035fdd24f99bc7639"
-    sha256 x86_64_linux:      "174a2ce5e286943892da800bedfbb211108081781f1e9d163efd36054cb7bedd"
+    manifest_sha256 "bd0ca724b91112b6000426a565958eb9113c7b5dd542d73a78e8082a5461fe87"
+    sha256 arm64_golden_gate: "a093a4e4125c7b6c011fc395737fab29557cffd4e69ec5c11a17186233a1f1ef"
+    sha256 arm64_tahoe:       "1d0ec36dd4148430cafdf62055f9f6a1108bbfe972de20c18f132629c61cb2a8"
+    sha256 arm64_sequoia:     "38d2950293dd50468746a95055692d9e84ba3f631e0ea7442be6ba842f835bbc"
+    sha256 arm64_linux:       "383bf693ffdd3185ee13aa052a2df812d0a8a25a7fe83d9ca45759f5ca184b89"
+    sha256 x86_64_linux:      "7d0dbc50c3838086001fd37fb4e4df8dd582b124235663ef809a0ea9365fd25a"
   end
 
   depends_on "pkgconf" => :build
