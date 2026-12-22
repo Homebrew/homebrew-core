@@ -1,8 +1,8 @@
 class Auth0 < Formula
   desc "Build, manage and test your Auth0 integrations from the command-line"
   homepage "https://auth0.github.io/auth0-cli"
-  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.41.0.tar.gz"
-  sha256 "40cd6fdd7008bac1b2987cd126513f976b8a51edcf3a24d09be32dd263e81ead"
+  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.42.0.tar.gz"
+  sha256 "5f09fc60182116b735ecf6428541ccb8d1f3bdf5840fb6dbe87438c1245dee98"
   license "MIT"
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
