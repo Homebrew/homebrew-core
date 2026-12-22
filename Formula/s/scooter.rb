@@ -1,8 +1,8 @@
 class Scooter < Formula
   desc "Interactive find and replace in the terminal"
   homepage "https://github.com/thomasschafer/scooter"
-  url "https://github.com/thomasschafer/scooter/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "724b874f11814d02bf08f4dc74d47251ef7ec5b93ecc855b663c2def8e1ccef5"
+  url "https://github.com/thomasschafer/scooter/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "e2768b73ca145b908afd9c0299f0883144b9b38afaa638466e2fa2db3becd988"
   license "MIT"
   head "https://github.com/thomasschafer/scooter.git", branch: "main"
 
