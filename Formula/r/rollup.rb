@@ -6,12 +6,12 @@ class Rollup < Formula
   license all_of: ["ISC", "MIT"]
 
   bottle do
-    manifest_sha256 "1cf39136e3c2796e95b271d0391473e411f74e7823e36286ba751f62f4927cb8"
-    sha256 cellar: :any,                 arm64_golden_gate: "f418fdaa122c2a7625366aff133ea1d6790b2ebe8c07691a8f980e238fe6569e"
-    sha256 cellar: :any,                 arm64_tahoe:       "f418fdaa122c2a7625366aff133ea1d6790b2ebe8c07691a8f980e238fe6569e"
-    sha256 cellar: :any,                 arm64_sequoia:     "f418fdaa122c2a7625366aff133ea1d6790b2ebe8c07691a8f980e238fe6569e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8414b3e57b5ee661e3cedf03469e69dde4ed44ed147977522b961b8980b3fde"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "369062ded6ac5450d968bd29d0de9f95f6a261ab4f2885dec09bff6bebf81865"
+    manifest_sha256 "d16b27ec31f0edbd04038c6b3198a7b0a5408a6acd2546f9002ea375c511317b"
+    sha256 cellar: :any,                 arm64_golden_gate: "3b6f490d4e19bcfb3f477488cc25b63093a31e30d17ff50b951f1f3735fafc51"
+    sha256 cellar: :any,                 arm64_tahoe:       "3b6f490d4e19bcfb3f477488cc25b63093a31e30d17ff50b951f1f3735fafc51"
+    sha256 cellar: :any,                 arm64_sequoia:     "3b6f490d4e19bcfb3f477488cc25b63093a31e30d17ff50b951f1f3735fafc51"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "91e31b1ac96ffb94f5d6d094a742328d5b067947c894f9bb91110d3a90f2d8e9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "185f9401e955cb3002340640adf675b7916c05ce2b17158925a110c57acde445"
   end
 
   depends_on "node"
