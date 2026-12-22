@@ -27,6 +27,7 @@ class Toast < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/toast.1"
   end
 
   test do
