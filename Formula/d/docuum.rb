@@ -6,12 +6,13 @@ class Docuum < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "df8647b6eb591788d5416dc1d0bc3888e85d04f184e8e8a37b7492dc37954002"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6ec1a29d002107f4eef12dde710f2151456acc9e7041a76e8cf7a3c52cfb725"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "74d800072ba1da7b048586971ebd3480fdd1c5c0d1e8323b2b668d1c1e870043"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ecb8830c5b3c45d7b32bf8f77ebf923f04bb741ce040bc2a6506dad580cad928"
-    sha256 cellar: :any,                 arm64_linux:       "ac0114c6c0dd27d27ae9fe54a88839f22b4b028ad37cb925237994be68c4d0dc"
-    sha256 cellar: :any,                 x86_64_linux:      "0b3940f79281bc75c3741861762641f8bd573af33aa15b6e69c72170a054b58e"
+    rebuild 1
+    manifest_sha256 "2673beff82be276f82010216b0bbb177d7825bd52239b84f049cd41ce746bbf8"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "30fbb232fcb0a051ee8fb0c97640fd64df220ba32f0bc367d39eb8fb8b94a9fd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "50115aff27fe7c06e33770e38dc1c05b18b0d491e38579bc7de3de92ef76a345"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e22b394e58933a2b5bc053b65bca23fb5d491239dca5f65f70bcf0bcb98b5b1e"
+    sha256 cellar: :any,                 arm64_linux:       "7e784600c24866efe65705acc33e8319ff20a338e28cba2d93d6ee4b500f6daf"
+    sha256 cellar: :any,                 x86_64_linux:      "3f8b23261bb869e84960394f53981a4f653a8351590f98af6beb4316a58b7b49"
   end
 
   depends_on "rust" => :build
@@ -24,6 +25,7 @@ class Docuum < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/docuum.1"
   end
 
   # https://github.com/stepchowfun/docuum#configuring-your-operating-system-to-run-the-binary-as-a-daemon
