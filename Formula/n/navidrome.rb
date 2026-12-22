@@ -1,8 +1,8 @@
 class Navidrome < Formula
   desc "Modern Music Server and Streamer compatible with Subsonic/Airsonic"
   homepage "https://www.navidrome.org"
-  url "https://github.com/navidrome/navidrome/archive/refs/tags/v0.65.0.tar.gz"
-  sha256 "38d2dbc43168f8e2952483a2d06555b48afd563b7d424ccea364b18bb0eab622"
+  url "https://github.com/navidrome/navidrome/archive/refs/tags/v0.66.0.tar.gz"
+  sha256 "d309a27808e596e8f1b5ac166a7052c34fe952a5afe75a01b1d3010b002afcee"
   license "GPL-3.0-only"
   head "https://github.com/navidrome/navidrome.git", branch: "master"
 
