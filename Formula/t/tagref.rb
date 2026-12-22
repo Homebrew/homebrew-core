@@ -6,12 +6,13 @@ class Tagref < Formula
   license "MIT"
 
   bottle do
-    manifest_sha256 "940583b748442ee2466c6c29a3f5f0289512e995a475f1d6ae56f10bff74bf7b"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "561ce771f00f0324025233b4895a0ed500ec229b2d924ea8cd93ffa4b43b1ea1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a5a4fb12af1c83c9ad3d8b9fc8fbf84a81ec14214a60fd03e46064e13ad5c6c9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cb007bd20ec77400945764efb123b475cd41fa4eb167c4835ba111319086ad58"
-    sha256 cellar: :any,                 arm64_linux:       "5bb349b4f9844e2a9433314c97b3ce3e86ca8af82433ec0afcf65110dc416d56"
-    sha256 cellar: :any,                 x86_64_linux:      "fee444808e74ea43adf1764874f839114cc1deb416d35c6a392fbfc7a935b76d"
+    rebuild 1
+    manifest_sha256 "c7c14d52f3ccff77e40862a0f08828afd70d92b948d9ab5feaaf179791bd1e4f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c1edab561752768bf302c081a5e99ac3b1f1b2ccb2e326df6cd192f312113443"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ea6bf49e40377729b2f4ab7c20aac3944500237dcb8808c35089a4beb108627a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "73ad6d453c0453f9cdc4eb076ba95d453da804e7058b83ff140ec7cc1ca76081"
+    sha256 cellar: :any,                 arm64_linux:       "2b71a66ebe7b26c02efb7b4aebfbaf3f3e0b3db331fc73a30c9fabba222bf039"
+    sha256 cellar: :any,                 x86_64_linux:      "570727ced9d07690f113d89cbd4325ff03b9f6adb633b0a8875645bf657375ff"
   end
 
   depends_on "rust" => :build
@@ -24,6 +25,7 @@ class Tagref < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/tagref.1"
   end
 
   test do
