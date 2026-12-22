@@ -1,8 +1,8 @@
 class Ratify < Formula
   desc "Artifact Ratification Framework"
   homepage "https://ratify.dev"
-  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.9.tar.gz"
-  sha256 "d899555e0961d92a656921b6387dd9f928cab179c95f2c68359f5067c46dfb55"
+  url "https://github.com/notaryproject/ratify/archive/refs/tags/v1.4.10.tar.gz"
+  sha256 "8906f61e40f685519f07a188b6f1b1f91bf6d40685f5826438be6af40f6c047b"
   license "Apache-2.0"
   head "https://github.com/notaryproject/ratify.git", branch: "main"
 
@@ -14,12 +14,12 @@ class Ratify < Formula
   end
 
   bottle do
-    manifest_sha256 "31ce85b73cfdeee2dc4aa15eb49004a1cb74f6cfcaaa2ea63eb859fa72743087"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1072de7c4e5ac1872f25ff98a304ef9e852238636febbb4b16c1f5eae4d71f10"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c0a446ee4ed0f4f08c12b5332b2bf1c619cc7a7dcecf997bd60075937d670a63"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "26c234d4ec108b42f7d8924221542a370e9eae3239c83e2d68d8f554a2ecc215"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "8e5013fb806a483a9cfc686f44ba51a8fb7da7ee84b264fefa89e25e76893bed"
-    sha256 cellar: :any,                 x86_64_linux:      "8ab9f324bbfee1ad8d32713dd786f666e259a5664e379c342811ffcf675653db"
+    manifest_sha256 "2b3aae570edbf968dd221feedefab1a79d383e2e83ab34a026dc8348d7a98a35"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "07c8b0fa86b71420055150cca38062a92c356e95ebb3f2d1ba42235acee1fddd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5f50ad4f2c776e0378ee6de53f9ae41763f7241ebf4ce921594c9ebe4ca72956"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4c41489fdffba8e82f95f305c9a3fb0e4274c67a23259ce423fb12aa5d7c4618"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "721f4bb0720da07fd57011c64d1c55a6fc23a82db2180372708c834ccc4781e3"
+    sha256 cellar: :any,                 x86_64_linux:      "5774f3ffcd80b2877fe6cacac9666ec69417a3d943d4ad32eb2f114cc328ec39"
   end
 
   depends_on "go" => :build
