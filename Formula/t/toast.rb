@@ -7,12 +7,13 @@ class Toast < Formula
   head "https://github.com/stepchowfun/toast.git", branch: "main"
 
   bottle do
-    manifest_sha256 "d8f5d16aedc1a866fda4abf2ca95346c4b8d673b419870f5b7c4290c1206af56"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9d9a80ef79b67a39e578dd06d110775c66ad7035ecb924868f6583bdcd03095"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "923d7886875acdd3156fe7f66ce07a2426f4227fdf016f57ec374fce739ab080"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b59c199708d20c306e473d2918736b2e12fec84fd72b9c540c3ef33365c1bc8"
-    sha256 cellar: :any,                 arm64_linux:       "2c61520279798d678a8bf52af9da792294901665594586d637f1da5d72492b9b"
-    sha256 cellar: :any,                 x86_64_linux:      "01499fa440ceabdc0b6b032e9c93ebe591cffdcbd4982425052fbeb1c1a66892"
+    rebuild 1
+    manifest_sha256 "d0e51bbf1730e56fca6cdc678821357d400f0e499233c4077f63e1ca7be1395c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de8af4b6fd62fb73ae92b16384d95b0c3162711a64fb74d68e1789122ea022f7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b77813184ec415d5e61c306974a78e6cd705b7abf6c58c102a372cf013a797d1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1684385fae4c2fe86eef9cefe7c4fbf8efc769915d4b653ab6388ce86dae4a27"
+    sha256 cellar: :any,                 arm64_linux:       "eabdad0ad6a6b333225ff7cc3339a330ea4ae54d4f3979de6dcab34f665fd1a4"
+    sha256 cellar: :any,                 x86_64_linux:      "30cabcedfa77067a5633ea3e697b10383a3c6376db65d23feee1a451ea49b726"
   end
 
   depends_on "rust" => :build
@@ -27,6 +28,7 @@ class Toast < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    man1.install "man/toast.1"
   end
 
   test do
