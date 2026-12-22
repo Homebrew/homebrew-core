@@ -5,6 +5,7 @@ class Julia < Formula
   url "https://github.com/JuliaLang/julia/releases/download/v1.13.5/julia-1.13.5-full.tar.gz"
   sha256 "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0", "BSL-1.0"]
+  revision 1
   compatibility_version 1
   head "https://github.com/JuliaLang/julia.git", branch: "master"
 
@@ -34,7 +35,7 @@ class Julia < Formula
   depends_on "gcc" # for gfortran
   depends_on "gmp" => :no_linkage
   depends_on "libblastrampoline" => :no_linkage
-  depends_on "libgit2"
+  depends_on "libgit2@1.9" # TODO: migrate to `libgit2`, https://github.com/JuliaLang/julia/issues/66210
   depends_on "libnghttp2" => :no_linkage
   depends_on "libssh2" => :no_linkage
   depends_on "mpfr" => :no_linkage
